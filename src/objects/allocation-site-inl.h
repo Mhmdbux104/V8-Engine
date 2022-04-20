@@ -78,22 +78,12 @@ void AllocationSite::Initialize() {
                      SKIP_WRITE_BARRIER);
 }
 
-bool AllocationSite::IsZombie() const {
-  return pretenure_decision() == kZombie;
-}
-
 bool AllocationSite::IsMaybeTenure() const {
   return pretenure_decision() == kMaybeTenure;
 }
 
 bool AllocationSite::PretenuringDecisionMade() const {
   return pretenure_decision() != kUndecided;
-}
-
-void AllocationSite::MarkZombie() {
-  DCHECK(!IsZombie());
-  Initialize();
-  set_pretenure_decision(kZombie);
 }
 
 ElementsKind AllocationSite::GetElementsKind() const {
@@ -181,8 +171,6 @@ void AllocationSite::set_memento_create_count(int count) {
 }
 
 bool AllocationSite::IncrementMementoFoundCount(int increment) {
-  if (IsZombie()) return false;
-
   int value = memento_found_count();
   set_memento_found_count(value + increment);
   return memento_found_count() >= kPretenureMinimumCreated;
@@ -195,8 +183,7 @@ inline void AllocationSite::IncrementMementoCreateCount() {
 }
 
 bool AllocationMemento::IsValid() const {
-  return allocation_site().IsAllocationSite() &&
-         !AllocationSite::cast(allocation_site()).IsZombie();
+  return allocation_site().IsAllocationSite();
 }
 
 AllocationSite AllocationMemento::GetAllocationSite() const {

@@ -1398,25 +1398,8 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
     DCHECK(!marking_state_->IsGrey(heap_object));
     if (marking_state_->IsBlack(heap_object)) {
       return object;
-    } else if (object.IsAllocationSite() &&
-               !(AllocationSite::cast(object).IsZombie())) {
-      // "dead" AllocationSites need to live long enough for a traversal of new
-      // space. These sites get a one-time reprieve.
-
-      Object nested = object;
-      while (nested.IsAllocationSite()) {
-        AllocationSite current_site = AllocationSite::cast(nested);
-        // MarkZombie will override the nested_site, read it first before
-        // marking
-        nested = current_site.nested_site();
-        current_site.MarkZombie();
-        marking_state_->WhiteToBlack(current_site);
-      }
-
-      return object;
-    } else {
-      return Object();
     }
+    return Object();
   }
 
  private:
