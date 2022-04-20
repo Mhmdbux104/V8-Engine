@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57774e39_c337f634",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 13
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Does `generateWebDriverValue` sound good?\nAdded sentence about being `mutually exclusive`.",
+      "parentUuid": "d28c7ea6_a5cb21d5",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d647d7c_9d9b38c8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "s/BiDi/WebDriver/, since this is how you call it elsewhere?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f79afa_1f66903c",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "The comment seems outdated. It\u0027s `WebDriverValue` in the final version.",
+      "parentUuid": "9d647d7c_9d9b38c8",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41532046_6e964ed2",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0e01b6_0ec6b766",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c31ca51e_03739cc3",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "s/web/Web/?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8124a681_f1ac495c",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "kGenerateWebDriverValue",
+      "parentUuid": "c31ca51e_03739cc3",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "831ae342_d0a82a6e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "outdated. For now serialize as an object without value.",
+      "parentUuid": "66d83928_97f96e48",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d4664c1_00944508",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "Can we DCHECK() on this?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2def4be_87573f14",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4664c1_00944508",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6917552a_3f25c0f6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "outdated",
+      "parentUuid": "295e8b65_4926901a",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a4629b_6e52f803",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "{}",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bafb075_e24c2705",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a4629b_6e52f803",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56881663_c1f4b627",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145d03e8_ac24db58",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ecffc3d_7b953da5",
@@ -167,6 +329,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "{}",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d277a11b_1d13803e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ecffc3d_7b953da5",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd20a8ee_b8287682",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8575a7c3_d689e571",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5015bd3_58042310",
@@ -201,6 +399,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "Does it ever happen with successful response? Can we DCHECK() on that?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a0107c_1c96398c",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5015bd3_58042310",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478ec527_1d3ca2cf",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "`key_value_list`",
+      "parentUuid": "1556b793_5cab1a9b",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8aa33bc_834c61ca",
@@ -235,6 +469,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "Remove?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13180a98_c7734bc6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8aa33bc_834c61ca",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f6a865_eda6024c",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d040c09_185c045f",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cf8b0a_a94c84f6",
@@ -273,6 +543,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9624e31a_55ecf062",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cf8b0a_a94c84f6",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4758cd20_ca1693dd",
@@ -286,6 +574,24 @@
       "writtenOn": "2022-04-11T18:11:32Z",
       "side": 1,
       "message": "2022",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52126792_1b9dcd6c",
+        "filename": "test/inspector/runtime/add-web-driver-value.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4758cd20_ca1693dd",
       "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

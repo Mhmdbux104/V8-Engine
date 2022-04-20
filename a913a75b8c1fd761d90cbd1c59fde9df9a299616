@@ -34,6 +34,23 @@
       "parentUuid": "94df8303_dd677ec5",
       "revId": "a913a75b8c1fd761d90cbd1c59fde9df9a299616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29925013_48f0281b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436067
+      },
+      "writtenOn": "2022-04-20T16:32:04Z",
+      "side": 1,
+      "message": "Created follow-up CL https://crrev.com/c/3596173 with the requested by @caseq changes.",
+      "revId": "a913a75b8c1fd761d90cbd1c59fde9df9a299616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
