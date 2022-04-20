@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60b29df9_37a3e942",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-20T11:06:06Z",
+      "side": 1,
+      "message": "Where\u0027s the definition of this method? It\u0027s now gone completely which should fail?\n\nOtherwise, I\u0027d try including the -inl.h file explicitly where we instantiate `OldSpace`.",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b5f3def_1c9c8d98",
         "filename": "src/heap/paged-spaces.h",
         "patchSetId": 3
