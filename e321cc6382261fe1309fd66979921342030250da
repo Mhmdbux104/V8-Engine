@@ -50,6 +50,24 @@
       "message": "super nit (remove \u0027.\u0027 after embedder)",
       "revId": "e321cc6382261fe1309fd66979921342030250da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bf90fe_e63cb7e2",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-20T11:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659a9ab2_c1d5473e",
+      "revId": "e321cc6382261fe1309fd66979921342030250da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
