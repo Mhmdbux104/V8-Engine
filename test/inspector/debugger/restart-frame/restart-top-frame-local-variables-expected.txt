@@ -5,7 +5,7 @@ Paused at (after evaluation):
 }
 
 Pause stack:
-    foo:5 (canBeRestarted = true)
+  foo:5 (canBeRestarted = true)
 
 Evaluating x:
 {
@@ -37,36 +37,4 @@ Evaluating z:
         }
     }
 }
-Restarting function "foo" ...
-Paused at (after restart):
-function foo() {
-  var x = #'some var';
-  const y = 'some const';
-
-Evaluating x:
-{
-    id : <messageId>
-    result : {
-        result : {
-            type : undefined
-        }
-    }
-}
-Evaluating y:
-{
-    id : <messageId>
-    result : {
-        result : {
-            type : undefined
-        }
-    }
-}
-Evaluating z:
-{
-    id : <messageId>
-    result : {
-        result : {
-            type : undefined
-        }
-    }
-}
+Debugger.restartFrame not implemented yet ... Aborting test.

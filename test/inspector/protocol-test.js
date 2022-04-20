@@ -520,20 +520,10 @@ InspectorTest.evaluateAndWaitForPause = async (expression) => {
 };
 
 InspectorTest.restartFrameAndWaitForPause = async (callFrames, index) => {
-  const pausedPromise = Protocol.Debugger.oncePaused();
-  const frame = callFrames[index];
+  // Until Debugger.restartFrame is implemented, we quit the test early.
+  // TODO(crbug.com/1303521): Remove unconditional exit and call Debugger.restartFrame.
+  InspectorTest.log('Debugger.restartFrame not implemented yet ... Aborting test.');
+  InspectorTest.completeTest();
 
-  InspectorTest.log(`Restarting function "${frame.functionName}" ...`);
-  const response = await Protocol.Debugger.restartFrame({ callFrameId: frame.callFrameId, mode: 'StepInto' });
-  if (response.error) {
-    InspectorTest.log(`Failed to restart function "${frame.functionName}":`);
-    InspectorTest.logMessage(response.error);
-    return;
-  }
-
-  const { params: { callFrames: pausedCallFrames } } = await pausedPromise;
-  InspectorTest.log('Paused at (after restart):');
-  await session.logSourceLocation(pausedCallFrames[0].location);
-
-  return callFrames;
+  return;
 };

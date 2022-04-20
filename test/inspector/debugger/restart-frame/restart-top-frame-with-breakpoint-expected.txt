@@ -5,11 +5,6 @@ Paused at (after evaluation):
 }
 
 Pause stack:
-    foo:3 (canBeRestarted = true)
+  foo:3 (canBeRestarted = true)
 
-Restarting function "foo" ...
-Paused at (after restart):
-function foo() {
-  const x = #1;
-  const y = 2;
-
+Debugger.restartFrame not implemented yet ... Aborting test.
