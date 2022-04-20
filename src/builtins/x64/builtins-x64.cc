@@ -1149,11 +1149,21 @@ namespace {
 void ResetBytecodeAgeAndOsrState(MacroAssembler* masm,
                                  Register bytecode_array) {
   // Reset the bytecode age and OSR state (optimized to a single write).
-  static_assert(BytecodeArray::kOsrStateAndBytecodeAgeAreContiguous32Bits);
+  // TODO: Update.
   STATIC_ASSERT(BytecodeArray::kNoAgeBytecodeAge == 0);
   __ movl(FieldOperand(bytecode_array,
                        BytecodeArray::kOsrUrgencyAndInstallTargetOffset),
           Immediate(0));
+}
+
+void ResetFeedbackVectorOsrUrgency(MacroAssembler* masm,
+                                   Register feedback_vector) {
+  __ movb(kScratchRegister,
+          FieldOperand(feedback_vector, FeedbackVector::kOsrStateOffset));
+  __ andb(kScratchRegister,
+          Immediate(FeedbackVector::MaybeHasOptimizedOsrCodeBit::kMask));
+  __ movb(FieldOperand(feedback_vector, FeedbackVector::kOsrStateOffset),
+          kScratchRegister);
 }
 
 }  // namespace
@@ -1215,8 +1225,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   LoadTieringStateAndJumpIfNeedsProcessing(
       masm, optimization_state, feedback_vector, &has_optimized_code_or_state);
 
-  Label not_optimized;
-  __ bind(&not_optimized);
+  ResetFeedbackVectorOsrUrgency(masm, feedback_vector);
 
   // Increment invocation count for the function.
   __ incl(
@@ -1709,6 +1718,8 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   Label has_optimized_code_or_state;
   LoadTieringStateAndJumpIfNeedsProcessing(
       masm, optimization_state, feedback_vector, &has_optimized_code_or_state);
+
+  ResetFeedbackVectorOsrUrgency(masm, feedback_vector);
 
   // Increment invocation count for the function.
   __ incl(
@@ -2736,30 +2747,6 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   DCHECK(!AreAliased(kScratchRegister, current_loop_depth,
                      encoded_current_bytecode_offset,
                      osr_urgency_and_install_target));
-  // OSR based on urgency, i.e. is the OSR urgency greater than the current
-  // loop depth?
-  Label try_osr;
-  STATIC_ASSERT(BytecodeArray::OsrUrgencyBits::kShift == 0);
-  Register urgency = kScratchRegister;
-  __ Move(urgency, osr_urgency_and_install_target);
-  __ andq(urgency, Immediate(BytecodeArray::OsrUrgencyBits::kMask));
-  __ cmpq(urgency, current_loop_depth);
-  __ j(above, &try_osr, Label::kNear);
-
-  // OSR based on the install target offset, i.e. does the current bytecode
-  // offset match the install target offset?
-  static constexpr int kMask = BytecodeArray::OsrInstallTargetBits::kMask;
-  Register install_target = osr_urgency_and_install_target;
-  __ andq(install_target, Immediate(kMask));
-  __ cmpq(install_target, encoded_current_bytecode_offset);
-  __ j(equal, &try_osr, Label::kNear);
-
-  // Neither urgency nor the install target triggered, return to the caller.
-  // Note: the return value must be nullptr or a valid Code object.
-  __ Move(rax, Immediate(0));
-  __ ret(0);
-
-  __ bind(&try_osr);
 
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
@@ -5113,6 +5100,8 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   // allocate it.
   __ CmpObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, kScratchRegister);
   __ j(not_equal, &install_baseline_code);
+
+  ResetFeedbackVectorOsrUrgency(masm, feedback_vector);
 
   // Save BytecodeOffset from the stack frame.
   __ SmiUntag(
