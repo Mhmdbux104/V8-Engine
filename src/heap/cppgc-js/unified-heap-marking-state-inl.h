@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 #define V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 
+#include <atomic>
+
 #include "include/v8-traced-handle.h"
 #include "src/base/logging.h"
 #include "src/handles/global-handles.h"
@@ -26,10 +28,13 @@ class BasicTracedReferenceExtractor {
     // `cppgc::Visitor::TraceEphemeron()` for non-Member values.
     if (!global_handle_location) return Object();
 
-    GlobalHandles::MarkTraced(global_handle_location);
-    return Object(
+    // The load synchronizes internal bitfields that are also read atomically
+    // from the concurrent marker.
+    Object object(
         reinterpret_cast<std::atomic<Address>*>(global_handle_location)
-            ->load(std::memory_order_relaxed));
+            ->load(std::memory_order_acquire));
+    GlobalHandles::MarkTraced(global_handle_location);
+    return object;
   }
 };
 
@@ -37,7 +42,6 @@ void UnifiedHeapMarkingState::MarkAndPush(
     const TracedReferenceBase& reference) {
   // The following code will crash with null pointer derefs when finding a
   // non-empty `TracedReferenceBase` when `CppHeap` is in detached mode.
-
   Object object = BasicTracedReferenceExtractor::GetObjectForMarking(reference);
   if (!object.IsHeapObject()) {
     // The embedder is not aware of whether numbers are materialized as heap
