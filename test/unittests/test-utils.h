@@ -101,6 +101,25 @@ class WithIsolateScopeMixin : public TMixin {
     return reinterpret_cast<v8::internal::Isolate*>(this->v8_isolate());
   }
 
+  void EXPECT_INT32(const char* source, int expected) {
+    Local<Value> result = RunJS(source);
+    EXPECT_TRUE(result->IsInt32());
+    EXPECT_EQ(expected,
+              result->Int32Value(isolate()->GetCurrentContext()).FromJust());
+  }
+
+  void EXPECT_STRING(const char* source, const char* expected) {
+    Local<Value> result = RunJS(source);
+    EXPECT_TRUE(result->IsString());
+    String::Utf8Value utf8(isolate(), result);
+    EXPECT_STREQ(expected, *utf8);
+  }
+
+  void EXPECT_UNDEFINED(const char* source) {
+    Local<Value> result = RunJS(source);
+    EXPECT_TRUE(result->IsUndefined());
+  }
+
   Local<Value> RunJS(const char* source) {
     return RunJS(
         v8::String::NewFromUtf8(this->v8_isolate(), source).ToLocalChecked());
