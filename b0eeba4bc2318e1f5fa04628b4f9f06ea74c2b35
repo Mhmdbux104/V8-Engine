@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "b0eeba4bc2318e1f5fa04628b4f9f06ea74c2b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e6daea_1a3887b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T08:14:49Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "b0eeba4bc2318e1f5fa04628b4f9f06ea74c2b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4e406a_1c835df2",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T08:14:49Z",
+      "side": 1,
+      "message": "I am not a pythonian, but why do we check this twice?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 46
+      },
+      "revId": "b0eeba4bc2318e1f5fa04628b4f9f06ea74c2b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
