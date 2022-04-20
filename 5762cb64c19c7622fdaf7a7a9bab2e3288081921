@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3397fc2_399a6c23",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-20T11:04:58Z",
+      "side": 1,
+      "message": "Drive-by: Moved outside the enum to avoid the unreachable switch cases.",
+      "revId": "5762cb64c19c7622fdaf7a7a9bab2e3288081921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
