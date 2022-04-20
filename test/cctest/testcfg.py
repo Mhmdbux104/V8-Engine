@@ -56,7 +56,8 @@ class TestLoader(testsuite.TestLoader):
       print(output.stderr)
       return []
 
-    return sorted(output.stdout.strip().split())
+    filtered_output = [test for test in output if test.startswith('test-')]
+    return sorted(filtered_output.stdout.strip().split())
 
 
 class TestSuite(testsuite.TestSuite):
