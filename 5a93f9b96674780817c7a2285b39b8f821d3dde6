@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1ba7f4_f3b82a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-20T14:35:17Z",
+      "side": 1,
+      "message": "Unfortunately this is still required today. I updated the comment with the concrete case that\u0027s breaking.",
+      "revId": "5a93f9b96674780817c7a2285b39b8f821d3dde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
