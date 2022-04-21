@@ -234,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6742632_b3d451ff",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5002,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-04-21T05:39:47Z",
+      "side": 1,
+      "message": "Having been running functionally equivalent code in Edge for a long time, we see that this is the correct outcome: internal data are stored as UTF-8.",
+      "parentUuid": "04fda453_04acdb47",
+      "range": {
+        "startLine": 5002,
+        "startChar": 49,
+        "endLine": 5002,
+        "endChar": 58
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49d6db2d_d7e9797d",
