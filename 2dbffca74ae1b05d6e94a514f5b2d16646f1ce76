@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7869602b_a1b9e6ee",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:23:29Z",
+      "side": 0,
+      "message": "The hits/misses counters still seem useful, we know the compilation-cache could use some work. Let\u0027s please keep them around for now.",
+      "revId": "2dbffca74ae1b05d6e94a514f5b2d16646f1ce76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
