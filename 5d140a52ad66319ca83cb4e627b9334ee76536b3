@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813a592d_5470f726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-21T16:42:20Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot for cleaning this up!",
+      "revId": "5d140a52ad66319ca83cb4e627b9334ee76536b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9836dd_95c0fa53",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-21T16:42:20Z",
+      "side": 1,
+      "message": "Since we are here: Can we merge this with the definition below and just use `V8_INLINE`. (Also above if possible.)",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "5d140a52ad66319ca83cb4e627b9334ee76536b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
