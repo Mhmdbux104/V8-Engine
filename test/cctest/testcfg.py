@@ -47,7 +47,7 @@ class TestLoader(testsuite.TestLoader):
     cmd = command.Command(
         cmd_prefix=self.test_config.command_prefix,
         shell=shell,
-        args=["--list"] + self.test_config.extra_flags)
+        args=["--list-to-file"] + self.test_config.extra_flags)
     output = cmd.execute()
     # TODO make errors visible (see duplicated code in 'unittests')
     if output.exit_code != 0:
@@ -56,11 +56,8 @@ class TestLoader(testsuite.TestLoader):
       print(output.stderr)
       return []
 
-    filtered_output = [
-        test for test in output.stdout.strip().split()
-        if test.startswith('test-')
-    ]
-    return sorted(filtered_output)
+    test_list = open("cctest_list.log", "r").read().splitlines()
+    return sorted(test_list)
 
 
 class TestSuite(testsuite.TestSuite):
