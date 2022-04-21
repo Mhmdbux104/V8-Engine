@@ -119,6 +119,11 @@ class WithIsolateScopeMixin : public TMixin {
     return script->Run(context);
   }
 
+  static MaybeLocal<Value> RunJS(Isolate* isolate, const char* source) {
+    return TryRunJS(isolate,
+                    v8::String::NewFromUtf8(isolate, source).ToLocalChecked());
+  }
+
   Local<Value> RunJS(v8::String::ExternalOneByteStringResource* source) {
     return RunJS(v8::String::NewExternalOneByte(this->v8_isolate(), source)
                      .ToLocalChecked());
@@ -204,6 +209,25 @@ using TestWithContext =                    //
             WithIsolateMixin<              //
                 WithDefaultPlatformMixin<  //
                     ::testing::Test>>>>;
+
+// Run a ScriptStreamingTask in a separate thread.
+class StreamerThread : public v8::base::Thread {
+ public:
+  static void StartThreadForTaskAndJoin(
+      v8::ScriptCompiler::ScriptStreamingTask* task) {
+    StreamerThread thread(task);
+    CHECK(thread.Start());
+    thread.Join();
+  }
+
+  explicit StreamerThread(v8::ScriptCompiler::ScriptStreamingTask* task)
+      : Thread(Thread::Options()), task_(task) {}
+
+  void Run() override { task_->Run(); }
+
+ private:
+  v8::ScriptCompiler::ScriptStreamingTask* task_;
+};
 
 namespace internal {
 
