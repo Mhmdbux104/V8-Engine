@@ -24,6 +24,12 @@ The suite json format is expected to be:
   "retry_count": <how many times to retry failures (in addition to first try)",
   "retry_count_XXX": <how many times to retry failures for arch XXX>
   "resources": [<js file to be moved to android device>, ...]
+  "variants": [
+    {
+      "name": <name of the variant>,
+      "flags": [<flag to the test file>, ...],
+    }, ...
+  ]
   "main": <main js perf runner file>,
   "results_regexp": <optional regexp>,
   "results_processor": <optional python results processor script>,
@@ -57,6 +63,10 @@ The results_regexp will be applied to the processed output.
 
 A suite without "tests" is considered a performance test itself.
 
+Variants can be used to run different configurations at the current level. This
+essentially copies the sub suites at the current level and can be used to avoid
+duplicating a lot of nested "tests" were for instance only the "flags" change.
+
 Full example (suite with one runner):
 {
   "path": ["."],
@@ -81,10 +91,17 @@ Full example (suite with several runners):
 {
   "path": ["."],
   "owners": ["username@chromium.org", "otherowner@google.com"],
-  "flags": ["--expose-gc"],
   "archs": ["ia32", "x64"],
   "run_count": 5,
   "units": "score",
+  "variants:" {
+    {"name": "default",
+     "flags": ["--expose-gc"]},
+    {"name": "future",
+     "flags": ["--expose-gc", "--future"]},
+    {"name": "noopt",
+     "flags": ["--expose-gc", "--noopt"]},
+  }
   "tests": [
     {"name": "Richards",
      "path": ["richards"],
@@ -403,6 +420,14 @@ class TraceConfig(GraphConfig):
     Returns:
       The raw extracted result value or None if an error occurred.
     """
+
+    if len(self.children) > 0:
+      results_for_total = []
+      for trace in self.children:
+        result = trace.ConsumeOutput(output, result_tracker)
+        if result:
+          results_for_total.append(result)
+
     result = None
     stddev = None
 
@@ -435,7 +460,44 @@ class TraceConfig(GraphConfig):
     return result
 
 
-class RunnableConfig(GraphConfig):
+class ParentTraceConfig(GraphConfig):
+  """
+  A ParentTraceConfig contains either ParentTraceConfigs or TraceConfigs
+  """
+
+  def ConsumeOutput(self, output, result_tracker):
+    """Processes test run output and updates result tracker.
+
+    Args:
+      output: Output object from the test run.
+      result_tracker: ResultTracker object to be updated.
+      count: Index of the test run (used for better logging).
+    """
+    results_for_total = []
+    for trace in self.children:
+      result = trace.ConsumeOutput(output, result_tracker)
+      if result:
+        results_for_total.append(result)
+
+    if self.total:
+      # Produce total metric only when all traces have produced results.
+      if len(self.children) != len(results_for_total):
+        result_tracker.AddError(
+            'Not all traces have produced results. Can not compute total for '
+            '%s.' % self.name)
+        return
+
+      # Calculate total as a the geometric mean for results from all traces.
+      total_trace = TraceConfig(
+          {
+              'name': 'Total',
+              'units': self.children[0].units
+          }, self, self.arch)
+      result_tracker.AddTraceResult(total_trace,
+                                    GeometricMean(results_for_total), '')
+
+
+class RunnableConfig(ParentTraceConfig):
   """Represents a runnable suite definition (i.e. has a main file).
   """
   def __init__(self, suite, parent, arch):
@@ -491,25 +553,7 @@ class RunnableConfig(GraphConfig):
     if self.results_processor:
       output = RunResultsProcessor(self.results_processor, output, count)
 
-    results_for_total = []
-    for trace in self.children:
-      result = trace.ConsumeOutput(output, result_tracker)
-      if result:
-        results_for_total.append(result)
-
-    if self.total:
-      # Produce total metric only when all traces have produced results.
-      if len(self.children) != len(results_for_total):
-        result_tracker.AddError(
-            'Not all traces have produced results. Can not compute total for '
-            '%s.' % self.name)
-        return
-
-      # Calculate total as a the geometric mean for results from all traces.
-      total_trace = TraceConfig(
-          {'name': 'Total', 'units': self.children[0].units}, self, self.arch)
-      result_tracker.AddTraceResult(
-          total_trace, GeometricMean(results_for_total), '')
+    self.ConsumeOutput(output, result_tracker)
 
 
 class RunnableTraceConfig(TraceConfig, RunnableConfig):
@@ -524,8 +568,10 @@ class RunnableTraceConfig(TraceConfig, RunnableConfig):
 
 def MakeGraphConfig(suite, arch, parent):
   """Factory method for making graph configuration objects."""
-  if isinstance(parent, RunnableConfig):
-    # Below a runnable can only be traces.
+  if isinstance(parent, RunnableConfig) or isinstance(
+      parent, TraceConfig) or isinstance(parent, ParentTraceConfig):
+    if suite.get("tests"):
+      return ParentTraceConfig(suite, parent, arch)
     return TraceConfig(suite, parent, arch)
   elif suite.get('main') is not None:
     # A main file makes this graph runnable. Empty strings are accepted.
@@ -539,7 +585,7 @@ def MakeGraphConfig(suite, arch, parent):
     # This is neither a leaf nor a runnable.
     return GraphConfig(suite, parent, arch)
   else:  # pragma: no cover
-    raise Exception('Invalid suite configuration.')
+    raise Exception('Invalid suite configuration.' + str(suite))[:200]
 
 
 def BuildGraphConfigs(suite, arch, parent):
@@ -551,11 +597,23 @@ def BuildGraphConfigs(suite, arch, parent):
   if arch not in suite.get('archs', SUPPORTED_ARCHS):
     return None
 
-  graph = MakeGraphConfig(suite, arch, parent)
-  for subsuite in suite.get('tests', []):
-    BuildGraphConfigs(subsuite, arch, graph)
-  parent.AppendChild(graph)
-  return graph
+  variants = suite.get('variants', [])
+  if len(variants) == 0:
+    graph = MakeGraphConfig(suite, arch, parent)
+    for subsuite in suite.get('tests', []):
+      BuildGraphConfigs(subsuite, arch, graph)
+    parent.AppendChild(graph)
+    return graph
+  else:
+    for variant in variants:
+      suite_copy = dict(suite)
+      suite_copy.update(variant)
+      variant_graph = MakeGraphConfig(suite, arch, parent)
+      parent.AppendChild(variant_graph)
+      for subsuite in suite.get('tests', []):
+        BuildGraphConfigs(subsuite, arch, variant_graph)
+    # We only use the return value for the root node.
+    return parent
 
 
 def FlattenRunnables(node, node_cb):
