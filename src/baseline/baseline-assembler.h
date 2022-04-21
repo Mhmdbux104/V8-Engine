@@ -90,6 +90,9 @@ class BaselineAssembler {
                            Label::Distance distance = Label::kFar);
   inline void JumpIfByte(Condition cc, Register value, int32_t byte,
                          Label* target, Label::Distance distance = Label::kFar);
+  inline void JumpIfOsrUrgencyLessThanEqualLoopDepth(
+      Register osr_state_clobbered, int loop_depth, Label* target,
+      Label::Distance distance);
 
   inline void LoadMap(Register output, Register value);
   inline void LoadRoot(Register output, RootIndex index);
@@ -166,6 +169,14 @@ class BaselineAssembler {
   inline void LoadFixedArrayElement(Register output, Register array,
                                     int32_t index);
   inline void LoadPrototype(Register prototype, Register object);
+
+  // Falls through and sets scratch_and_result to 0 on failure, jumps to
+  // on_result on success.
+  inline void TryLoadOptimizedOsrCode(LocalIsolate* local_isolate,
+                                      Register scratch_and_result,
+                                      Register feedback_vector,
+                                      FeedbackSlot slot, Label* on_result,
+                                      Label::Distance distance);
 
   // Loads the feedback cell from the function, and sets flags on add so that
   // we can compare afterward.
