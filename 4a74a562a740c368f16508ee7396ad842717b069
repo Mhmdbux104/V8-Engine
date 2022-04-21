@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "071ed3b9_00338508",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-21T12:52:39Z",
+      "side": 1,
+      "message": "Can we also mention that we need this for node-\u003eIsUsed() \u0026 IsOnStack() as well? It wasn\u0027t obvious to us, so I think it would be nice to add it to commit message and maybe also add it as a comment to Publish().",
+      "revId": "4a74a562a740c368f16508ee7396ad842717b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "22e3f5d8_49716383",
@@ -14,6 +31,40 @@
       "writtenOn": "2022-04-20T14:13:04Z",
       "side": 1,
       "message": "ptal",
+      "revId": "4a74a562a740c368f16508ee7396ad842717b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eb36f6_72e2a3ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-21T12:52:39Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "4a74a562a740c368f16508ee7396ad842717b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20235e12_14cb3e28",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-21T12:52:39Z",
+      "side": 1,
+      "message": "Should we move that closer to Publish() into global-handles.cc/h e.g. simply as GlobalHandles::Acquire(global_handle_location). Maybe then it becomes easier to find all acquires with code search.",
       "revId": "4a74a562a740c368f16508ee7396ad842717b069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
