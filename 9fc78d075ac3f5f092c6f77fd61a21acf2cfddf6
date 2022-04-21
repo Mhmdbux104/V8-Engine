@@ -16,6 +16,24 @@
       "message": "these will probably be useful in other tests, maybe add them to TestWithIsolate?",
       "revId": "9fc78d075ac3f5f092c6f77fd61a21acf2cfddf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df256197_08ba1ab1",
+        "filename": "test/unittests/objects/concurrent-descriptor-array-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:37:38Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "26a4290c_0256513b",
+      "revId": "9fc78d075ac3f5f092c6f77fd61a21acf2cfddf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
