@@ -203,6 +203,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   void ApplyPersistentHandleVisitor(v8::PersistentHandleVisitor* visitor,
                                     Node* node);
 
+  void HandleDeadWeakNode(Node* node);
+
   Isolate* const isolate_;
   bool is_marking_ = false;
 
