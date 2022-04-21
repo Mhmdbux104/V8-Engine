@@ -667,6 +667,24 @@
       "parentUuid": "5208157c_31aaf4e7",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c94aa6_2ae71eac",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-21T10:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178aee6b_ef5539f5",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
