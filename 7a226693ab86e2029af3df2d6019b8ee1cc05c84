@@ -86,6 +86,138 @@
       "parentUuid": "252140ea_2dbb0494",
       "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af959d07_b41e691b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "Looks good, thanks, I only have some minor comments. Thank you!",
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21824b35_350f8bdd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "nit: `DCHECK_NOT_NULL`",
+      "range": {
+        "startLine": 1464,
+        "startChar": 4,
+        "endLine": 1464,
+        "endChar": 10
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25231adf_c6a9f62d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "Ah, it\u0027s really a pity that there is no nice way to wire up graphs like this, what you did is among the best options available 😞.\nCould you add a debug-mode check in the end that none of the `dead` inputs remains?",
+      "range": {
+        "startLine": 1474,
+        "startChar": 62,
+        "endLine": 1475,
+        "endChar": 73
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e98b9fb_fc1f0649",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "typo: \"uses\".",
+      "range": {
+        "startLine": 1482,
+        "startChar": 42,
+        "endLine": 1482,
+        "endChar": 45
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbe23e0_ba31ebd3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "Instead of hard-coding the index here, how about using a local variable as a counter and DCHECK in the end that it reached the input count of the merge/phi nodes? Also for the other nodes and above/below.",
+      "range": {
+        "startLine": 1514,
+        "startChar": 37,
+        "endLine": 1514,
+        "endChar": 38
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4135972a_5ace06a0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6341,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-21T07:42:14Z",
+      "side": 1,
+      "message": "typo: \"then\"",
+      "range": {
+        "startLine": 6341,
+        "startChar": 25,
+        "endLine": 6341,
+        "endChar": 28
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
