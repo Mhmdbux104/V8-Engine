@@ -16,6 +16,24 @@
       "message": "Oh, did ICU add a new method?",
       "revId": "8447cdd947e7233d662e38ac622c8b503140484c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a87b8a0_b98c914b",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-21T19:43:00Z",
+      "side": 1,
+      "message": "Yes, ::icu::number::Precision::incrementExact() is the new method Shane added to ICU 71-1 specifically to solve this issue.\nsee https://unicode-org.github.io/icu-docs/apidoc/dev/icu4c/classicu_1_1number_1_1Precision.html#aedfb413e5a37c69868594c870a87134b\n\nAPI proposal - https://docs.google.com/document/d/1EcHeC1e3S1ZhXFDr5VmRtp9CVbQrRgDHZZXqjVcA3b4/edit#heading\u003dh.h14wjxq4al0c",
+      "parentUuid": "a5b1677f_34315518",
+      "revId": "8447cdd947e7233d662e38ac622c8b503140484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
