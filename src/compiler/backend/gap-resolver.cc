@@ -9,6 +9,7 @@
 
 #include "src/base/enum-set.h"
 #include "src/codegen/register-configuration.h"
+#include "src/compiler/backend/instruction.h"
 
 namespace v8 {
 namespace internal {
@@ -81,6 +82,35 @@ MoveOperandKind GetKind(const InstructionOperand& move) {
   LocationOperand loc_op = LocationOperand::cast(move);
   if (loc_op.location_kind() != LocationOperand::REGISTER) return kStack;
   return IsFloatingPoint(loc_op.representation()) ? kFpReg : kGpReg;
+}
+
+// Returns the number of bits in |op|, based on its MachineRepresentation type.
+int InstructionOperandSizeLog2Of(InstructionOperand op) {
+  LocationOperand allocated = LocationOperand::cast(op);
+  return ElementSizeLog2Of(allocated.representation());
+}
+
+// Returns true if |op1| is smaller than |op2|, in the sense that |op1| is on
+// less bits than |op2|.
+bool IsSmaller(InstructionOperand op1, InstructionOperand op2) {
+  return InstructionOperandSizeLog2Of(op1) < InstructionOperandSizeLog2Of(op2);
+}
+
+// Changes the MachineRepresentation of |op| to the MachineRepresentation of
+// |target|, where the MachineRepresentation of |target| is assumed to contain
+// more bits than that of |op|.
+void ExpandRegisterMachineRepresentation(InstructionOperand* op,
+                                         InstructionOperand target) {
+  DCHECK_LT(InstructionOperandSizeLog2Of(*op),
+            InstructionOperandSizeLog2Of(target));
+  LocationOperand allocated = LocationOperand::cast(*op);
+  if (op->IsAnyRegister()) {
+    LocationOperand new_op =
+        LocationOperand(allocated.kind(), allocated.location_kind(),
+                        LocationOperand::cast(target).representation(),
+                        allocated.register_code());
+    InstructionOperand::ReplaceWith(op, &new_op);
+  }
 }
 
 }  // namespace
@@ -231,6 +261,19 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // Ensure source is a register or both are stack slots, to limit swap cases.
   if (source.IsStackSlot() || source.IsFPStackSlot()) {
     std::swap(source, destination);
+  }
+
+  // Making sure that this swap will not lose some bits that would be useful for
+  // the blocker.
+  // TODO(thibaudm): If the source or the destination of this move is a stack
+  // slot, then it's not possible to convert it to a larger type (since this
+  // would either read unrelated bits on the stack, or overwrite other stack
+  // slots). This case can't be handled with the current algorithm though.
+  if (IsSmaller(source, (*blocker)->source())) {
+    ExpandRegisterMachineRepresentation(&source, (*blocker)->source());
+  }
+  if (IsSmaller(destination, (*blocker)->source())) {
+    ExpandRegisterMachineRepresentation(&destination, (*blocker)->source());
   }
   assembler_->AssembleSwap(&source, &destination);
   move->Eliminate();
