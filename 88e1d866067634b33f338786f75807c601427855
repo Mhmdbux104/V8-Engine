@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dae67b_2f8feac0",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T13:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "270cfa4d_4727be7b",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "88e1d866067634b33f338786f75807c601427855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149e3831_937ceb25",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-21T08:08:51Z",
       "side": 1,
       "message": "will this be used outside of compiler-unittest? if not, just move it in there.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "88e1d866067634b33f338786f75807c601427855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ab3dea_c5262f65",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T13:22:32Z",
+      "side": 1,
+      "message": "Yes, this will be used in other ports.",
+      "parentUuid": "149e3831_937ceb25",
       "range": {
         "startLine": 209,
         "startChar": 6,
