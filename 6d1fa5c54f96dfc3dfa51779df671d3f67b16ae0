@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bc7cdf_8ec591a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-04-21T17:28:17Z",
+      "side": 1,
+      "message": "Thanks for the review! If you have any thoughts about how I picked up some of these unittest changes by rebasing, I\u0027d be interested in figuring that out. But otherwise I took your suggestions -- thanks!",
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3270681_13ae022c",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-04-21T08:11:15Z",
       "side": 1,
       "message": "What are the cases where initialising the hash in ActualScript::Initialize fails and we have to fallback to calculate it in the inspector?\n\nFrom looking at the code its only the opaque_origin check in Script::GetScriptHash, which would trigger hash calculation in the inspector.\n\nI\u0027m just wondering if we can remove the `calculateHash` function here altogether and rely fully on V8 doing it for us.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a86eeb_21701cbb",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-04-21T17:28:17Z",
+      "side": 1,
+      "message": "The other case is if the `source` isn\u0027t a string. I didn\u0027t actually suppose this was a likely case -- I thought perhaps it might be related to whether the script was WASM. But it seems like WASM scripts always return the same hash regardless of whether it\u0027s the old implementation or the current one. (The opaque origin check wouldn\u0027t apply in the inspector case anyway).\n\nI\u0027ll do some more checking on this, hopefully before Yang gets back.",
+      "parentUuid": "c3270681_13ae022c",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -83,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a5d1b63_24b702d6",
+        "filename": "src/objects/call-site-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-04-21T17:28:17Z",
+      "side": 1,
+      "message": "That fits, I\u0027ll make the change. Good eye.",
+      "parentUuid": "35af9e01_0950b857",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "529e29be_8e385133",
         "filename": "src/objects/objects.cc",
         "patchSetId": 17
@@ -94,6 +159,30 @@
       "writtenOn": "2022-04-21T08:11:15Z",
       "side": 1,
       "message": "left-over?",
+      "range": {
+        "startLine": 5069,
+        "startChar": 0,
+        "endLine": 5072,
+        "endChar": 50
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd005cf_8a15cbae",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5072,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-04-21T17:28:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "529e29be_8e385133",
       "range": {
         "startLine": 5069,
         "startChar": 0,
