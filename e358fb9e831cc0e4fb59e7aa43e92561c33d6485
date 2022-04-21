@@ -105,6 +105,24 @@
       "parentUuid": "6f775c53_9a59c5fc",
       "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a040a87f_a759a5e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-04-21T09:20:47Z",
+      "side": 1,
+      "message": "Hi Deepti, Thank you for clarify this, I misunderstood! This CL contains simd256 representation only now.",
+      "parentUuid": "8ce45169_96240de8",
+      "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
