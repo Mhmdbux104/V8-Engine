@@ -341,6 +341,17 @@ static void PrintTestList() {
   }
 }
 
+static void FileTestList() {
+  FILE* tFile;
+  tFile = fopen("cctest_list.log", "w");
+
+  for (const auto& entry : g_cctests.Get()) {
+    fprintf(tFile, "%s\n", entry.first.c_str());
+  }
+  printf("\nList of tests can also be found in the file: %s\n",
+         "cctest_list.log");
+}
+
 int main(int argc, char* argv[]) {
 #if V8_OS_WIN
   UINT new_flags =
@@ -380,6 +391,7 @@ int main(int argc, char* argv[]) {
     const char* arg = argv[i];
     if (strcmp(arg, "--list") == 0) {
       PrintTestList();
+      FileTestList();
       return 0;
     }
     if (*arg == '-') {

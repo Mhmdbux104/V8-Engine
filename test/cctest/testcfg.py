@@ -56,11 +56,8 @@ class TestLoader(testsuite.TestLoader):
       print(output.stderr)
       return []
 
-    filtered_output = [
-        test for test in output.stdout.strip().split()
-        if test.startswith('test-')
-    ]
-    return sorted(filtered_output)
+    test_list = open("cctest_list.log", "r").read().splitlines()
+    return sorted(test_list)
 
 
 class TestSuite(testsuite.TestSuite):
