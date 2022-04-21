@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee81061_bae81d69",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-21T09:39:27Z",
+      "side": 1,
+      "message": "Resolved the failures by marking the definition as inline instead of the declaration. Since users anyway include the -inl.h file, this should be equivalent in practice.",
+      "parentUuid": "6f3a0335_3d6bd1f4",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5f3def_1c9c8d98",
