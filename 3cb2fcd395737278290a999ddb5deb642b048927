@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "3cb2fcd395737278290a999ddb5deb642b048927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c76c671_1cc42f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-21T10:52:51Z",
+      "side": 1,
+      "message": "The bots are unhappy about a missing HandleScope. Looking good otherwise!",
+      "revId": "3cb2fcd395737278290a999ddb5deb642b048927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
