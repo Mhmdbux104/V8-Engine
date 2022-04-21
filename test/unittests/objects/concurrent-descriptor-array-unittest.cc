@@ -1,4 +1,4 @@
-// Copyright 2020 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -11,10 +11,24 @@
 #include "src/heap/local-heap-inl.h"
 #include "src/heap/local-heap.h"
 #include "src/heap/parked-scope.h"
-#include "test/cctest/cctest.h"
-#include "test/cctest/heap/heap-utils.h"
+#include "test/unittests/test-utils.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
+
+class ConcurrentDescriptorArrayTest : public TestWithContext {
+ public:
+  i::Handle<i::String> MakeName(const char* str, int suffix) {
+    v8::base::EmbeddedVector<char, 128> buffer;
+    v8::base::SNPrintF(buffer, "%s%d", str, suffix);
+    return MakeString(buffer.begin());
+  }
+  i::Handle<i::String> MakeString(const char* str) {
+    i::Factory* factory = i_isolate()->factory();
+    return factory->InternalizeUtf8String(str);
+  }
+};
+
 namespace internal {
 
 static constexpr int kNumHandles = kHandleBlockSize * 2 + kHandleBlockSize / 2;
@@ -69,21 +83,18 @@ class ConcurrentSearchThread final : public v8::base::Thread {
 };
 
 // Uses linear search on a flat object, with up to 8 elements.
-TEST(LinearSearchFlatObject) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-
-  std::unique_ptr<PersistentHandles> ph = isolate->NewPersistentHandles();
+TEST_F(ConcurrentDescriptorArrayTest, LinearSearchFlatObject) {
+  std::unique_ptr<PersistentHandles> ph = i_isolate()->NewPersistentHandles();
   std::vector<Handle<JSObject>> handles;
 
-  auto factory = isolate->factory();
-  HandleScope handle_scope(isolate);
+  auto factory = i_isolate()->factory();
+  HandleScope handle_scope(i_isolate());
 
   Handle<JSFunction> function =
       factory->NewFunctionForTesting(factory->empty_string());
   Handle<JSObject> js_object = factory->NewJSObject(function);
-  Handle<String> name = CcTest::MakeString("property");
-  Handle<Object> value = CcTest::MakeString("dummy_value");
+  Handle<String> name = MakeString("property");
+  Handle<Object> value = MakeString("dummy_value");
   // For the default constructor function no in-object properties are reserved
   // hence adding a single property will initialize the property-array.
   JSObject::DefinePropertyOrElementIgnoreAttributes(js_object, name, value,
@@ -100,7 +111,7 @@ TEST(LinearSearchFlatObject) {
 
   // Pass persistent handles to background thread.
   std::unique_ptr<ConcurrentSearchThread> thread(new ConcurrentSearchThread(
-      isolate->heap(), std::move(handles), std::move(ph), persistent_name,
+      i_isolate()->heap(), std::move(handles), std::move(ph), persistent_name,
       &sema_started));
   CHECK(thread->Start());
 
@@ -108,8 +119,8 @@ TEST(LinearSearchFlatObject) {
 
   // Exercise descriptor in main thread too.
   for (int i = 0; i < 7; ++i) {
-    Handle<String> filler_name = CcTest::MakeName("filler_property_", i);
-    Handle<Object> filler_value = CcTest::MakeString("dummy_value");
+    Handle<String> filler_name = MakeName("filler_property_", i);
+    Handle<Object> filler_value = MakeString("dummy_value");
     JSObject::DefinePropertyOrElementIgnoreAttributes(js_object, filler_name,
                                                       filler_value, NONE)
         .Check();
@@ -120,21 +131,18 @@ TEST(LinearSearchFlatObject) {
 }
 
 // Uses linear search on a flat object, which has more than 8 elements.
-TEST(LinearSearchFlatObject_ManyElements) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-
-  std::unique_ptr<PersistentHandles> ph = isolate->NewPersistentHandles();
+TEST_F(ConcurrentDescriptorArrayTest, LinearSearchFlatObject_ManyElements) {
+  std::unique_ptr<PersistentHandles> ph = i_isolate()->NewPersistentHandles();
   std::vector<Handle<JSObject>> handles;
 
-  auto factory = isolate->factory();
-  HandleScope handle_scope(isolate);
+  auto factory = i_isolate()->factory();
+  HandleScope handle_scope(i_isolate());
 
   Handle<JSFunction> function =
       factory->NewFunctionForTesting(factory->empty_string());
   Handle<JSObject> js_object = factory->NewJSObject(function);
-  Handle<String> name = CcTest::MakeString("property");
-  Handle<Object> value = CcTest::MakeString("dummy_value");
+  Handle<String> name = MakeString("property");
+  Handle<Object> value = MakeString("dummy_value");
   // For the default constructor function no in-object properties are reserved
   // hence adding a single property will initialize the property-array.
   JSObject::DefinePropertyOrElementIgnoreAttributes(js_object, name, value,
@@ -145,8 +153,8 @@ TEST(LinearSearchFlatObject_ManyElements) {
   // since we are going search in a background thread, we force a linear search
   // that is safe to do in the background.
   for (int i = 0; i < 10; ++i) {
-    Handle<String> filler_name = CcTest::MakeName("filler_property_", i);
-    Handle<Object> filler_value = CcTest::MakeString("dummy_value");
+    Handle<String> filler_name = MakeName("filler_property_", i);
+    Handle<Object> filler_value = MakeString("dummy_value");
     JSObject::DefinePropertyOrElementIgnoreAttributes(js_object, filler_name,
                                                       filler_value, NONE)
         .Check();
@@ -163,7 +171,7 @@ TEST(LinearSearchFlatObject_ManyElements) {
 
   // Pass persistent handles to background thread.
   std::unique_ptr<ConcurrentSearchThread> thread(new ConcurrentSearchThread(
-      isolate->heap(), std::move(handles), std::move(ph), persistent_name,
+      i_isolate()->heap(), std::move(handles), std::move(ph), persistent_name,
       &sema_started));
   CHECK(thread->Start());
 
@@ -171,8 +179,8 @@ TEST(LinearSearchFlatObject_ManyElements) {
 
   // Exercise descriptor in main thread too.
   for (int i = 10; i < 20; ++i) {
-    Handle<String> filler_name = CcTest::MakeName("filler_property_", i);
-    Handle<Object> filler_value = CcTest::MakeString("dummy_value");
+    Handle<String> filler_name = MakeName("filler_property_", i);
+    Handle<Object> filler_value = MakeString("dummy_value");
     JSObject::DefinePropertyOrElementIgnoreAttributes(js_object, filler_name,
                                                       filler_value, NONE)
         .Check();
