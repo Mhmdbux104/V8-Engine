@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb4244e_69c0245b",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-21T12:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdc2566_0ca51cac",
+      "range": {
+        "startLine": 138,
+        "startChar": 50,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4e7f76_8f08da84",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403d7e41_4a82c503",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-21T12:22:31Z",
+      "side": 1,
+      "message": "if predecessors_so_far_ \u003e 1 then there was a non-dead Merge into this loop (thanks to the predecessor count trimming this CL also adds). But, actually we should never have the case that we reach the loop and it still has other dead entries (the trimming should have removed them by now), so I can simplify this to check predecessor_count_.",
+      "parentUuid": "fc4e7f76_8f08da84",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c397c16d_89249b01",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-21T11:26:58Z",
       "side": 1,
       "message": "nit: with?",
+      "range": {
+        "startLine": 476,
+        "startChar": 13,
+        "endLine": 476,
+        "endChar": 17
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd4c40c_5d0fd1da",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-21T12:22:31Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "c397c16d_89249b01",
       "range": {
         "startLine": 476,
         "startChar": 13,
