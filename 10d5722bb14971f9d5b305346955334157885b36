@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b22974f_778e2f55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-21T14:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d512473_7e7fdcb6",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8145c0b_23467d56",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c016765f_01ec9e6c",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-21T14:45:38Z",
+      "side": 1,
+      "message": "Right it should be more strict (will make this clearer):\n\n  ...\n  RunnableConfig\n    ParentTraceConfig (optional)\n      TraceConfig\n      TraceConfig\n      ....\n   \nI don\u0027t plan to immediately update existing benchmarks due to potentially changed paths.\n\nLet me double check if injecting a GraphConfig works.",
+      "parentUuid": "3d0aa670_f5632776",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37e98e8_254e9c05",
         "filename": "tools/run_perf.py",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-21T12:26:16Z",
       "side": 1,
       "message": "IIUC a variant here is a dict with a name and flags. This update call will overwrite whatever was set as \u0027name\u0027 and \u0027flags\u0027 key, right? The name might be used in the config as a graph name and is now overwritten with the variant name. There might be a flags key set with some other flags already in there. They are now overwritten and not merged.\n\nAlso weird: the suite_copy is not used? Was the intention to use suite_copy below instead of suite?",
+      "range": {
+        "startLine": 610,
+        "startChar": 24,
+        "endLine": 610,
+        "endChar": 31
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8032cc0_d00a14ed",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-21T14:45:38Z",
+      "side": 1,
+      "message": "Ups, missed this, suite_copy was supposed to be used.\n\nFor now I chose the most simple approach, just overwriting it.\nI could inject an unused GraphConfig and set the new one as children to have the same-ish behavior with other properties.",
+      "parentUuid": "f37e98e8_254e9c05",
       "range": {
         "startLine": 610,
         "startChar": 24,
