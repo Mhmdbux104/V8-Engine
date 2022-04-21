@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67316328_954d8323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T14:09:17Z",
+      "side": 1,
+      "message": "Do we already have a gitignore entry for all .log files?",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "953422118687842b8dce8df0c0b3a70e79842d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9ed0a4_2781fc9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T14:09:17Z",
+      "side": 1,
+      "message": "Some suggestions. We could also go with this, but also check out the tempfile suggestion below.\n\nDid you check in test output that with this still all cctest files are executed in the same way?",
+      "revId": "953422118687842b8dce8df0c0b3a70e79842d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9f5a16_b384350b",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T14:09:17Z",
+      "side": 1,
+      "message": "I\u0027d be in favor of passing the path of the file as a parameter and then opening it here.\n\nThe responsibility to provide a file location would then be outside of cctests. The testcfg.py file could then just use tempfile from python to create a tempfile on the system, cctests add the results and the test framework cleans it up afterwards.",
+      "range": {
+        "startLine": 346,
+        "startChar": 16,
+        "endLine": 346,
+        "endChar": 38
+      },
+      "revId": "953422118687842b8dce8df0c0b3a70e79842d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2c65ff_0f4eb0c8",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T14:09:17Z",
+      "side": 1,
+      "message": "This looks like it might not be robust from tests being started from a different directory. Ideally all paths should be absolute. E.g. get the base dir and the path to this file like:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/test262/testcfg.py;l\u003d67?q\u003dtest262%2Ftestcf",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "953422118687842b8dce8df0c0b3a70e79842d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
