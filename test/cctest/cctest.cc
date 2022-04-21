@@ -341,6 +341,16 @@ static void PrintTestList() {
   }
 }
 
+static void FileTestList() {
+  FILE* tFile;
+  tFile = fopen("cctest_list.log", "w");
+
+  for (const auto& entry : g_cctests.Get()) {
+    fprintf(tFile, "%s\n", entry.first.c_str());
+  }
+  printf("List of tests can be found in the file: %s\n", "cctest_list.log");
+}
+
 int main(int argc, char* argv[]) {
 #if V8_OS_WIN
   UINT new_flags =
@@ -358,11 +368,13 @@ int main(int argc, char* argv[]) {
 #endif  // V8_CC_MSVC
 #endif  // V8_OS_WIN
 
-  std::string usage = "Usage: " + std::string(argv[0]) + " [--list]" +
-                      " [[V8_FLAGS] CCTEST]\n\n" + "Options:\n" +
-                      "  --list:   list all cctests\n" +
-                      "  CCTEST:   cctest identfier returned by --list\n" +
-                      "  V8_FLAGS: see V8 options below\n\n\n";
+  std::string usage =
+      "Usage: " + std::string(argv[0]) + " [--list]" + " [--list-to-file]" +
+      " [[V8_FLAGS] CCTEST]\n\n" + "Options:\n" +
+      "  --list:   list all cctests\n" +
+      "  --list-to-file:   list all cctests toa file called cctest_list.log\n" +
+      "  CCTEST:   cctest identfier returned by --list\n" +
+      "  V8_FLAGS: see V8 options below\n\n\n";
 
 #ifdef V8_USE_PERFETTO
   // Set up the in-process backend that the tracing controller will connect to.
@@ -380,6 +392,10 @@ int main(int argc, char* argv[]) {
     const char* arg = argv[i];
     if (strcmp(arg, "--list") == 0) {
       PrintTestList();
+      return 0;
+    }
+    if (strcmp(arg, "--list-to-file") == 0) {
+      FileTestList();
       return 0;
     }
     if (*arg == '-') {
