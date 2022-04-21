@@ -128,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d80f8d1_8ea71fc6",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21824b35_350f8bdd",
+      "range": {
+        "startLine": 1464,
+        "startChar": 4,
+        "endLine": 1464,
+        "endChar": 10
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25231adf_c6a9f62d",
@@ -141,6 +165,30 @@
       "writtenOn": "2022-04-21T07:42:14Z",
       "side": 1,
       "message": "Ah, it\u0027s really a pity that there is no nice way to wire up graphs like this, what you did is among the best options available 😞.\nCould you add a debug-mode check in the end that none of the `dead` inputs remains?",
+      "range": {
+        "startLine": 1474,
+        "startChar": 62,
+        "endLine": 1475,
+        "endChar": 73
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15b9019_34b70f40",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25231adf_c6a9f62d",
       "range": {
         "startLine": 1474,
         "startChar": 62,
@@ -174,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7cebc7_7d8ce9e4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e98b9fb_fc1f0649",
+      "range": {
+        "startLine": 1482,
+        "startChar": 42,
+        "endLine": 1482,
+        "endChar": 45
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbe23e0_ba31ebd3",
@@ -197,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6ba7e6_3403e9e0",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbe23e0_ba31ebd3",
+      "range": {
+        "startLine": 1514,
+        "startChar": 37,
+        "endLine": 1514,
+        "endChar": 38
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4135972a_5ace06a0",
@@ -210,6 +306,30 @@
       "writtenOn": "2022-04-21T07:42:14Z",
       "side": 1,
       "message": "typo: \"then\"",
+      "range": {
+        "startLine": 6341,
+        "startChar": 25,
+        "endLine": 6341,
+        "endChar": 28
+      },
+      "revId": "7a226693ab86e2029af3df2d6019b8ee1cc05c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6c890a_058febb3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6341,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-21T15:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4135972a_5ace06a0",
       "range": {
         "startLine": 6341,
         "startChar": 25,
