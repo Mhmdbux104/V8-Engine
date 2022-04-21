@@ -33,6 +33,24 @@
       "message": "lgtm, I wonder if that means though that we always anways get a vtable entry",
       "revId": "b7677c9480370dfbfef0dcb893c2e17bde7f0d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391b6a35_fb790b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-21T12:12:41Z",
+      "side": 1,
+      "message": "I suppose so. Frankly I don\u0027t care if the compiler keeps a copy of the method uninlined. My goal in this CL is to allow it to inline where possible to improve allocation speed (and that should actually be possible for all allocations afaict).",
+      "parentUuid": "2d1f73de_a79f2106",
+      "revId": "b7677c9480370dfbfef0dcb893c2e17bde7f0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
