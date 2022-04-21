@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d512473_7e7fdcb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T12:26:16Z",
+      "side": 1,
+      "message": "nit: differ",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8145c0b_23467d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T12:26:16Z",
+      "side": 1,
+      "message": "I have some comments below. Has been a while that I looked into this code. Did you run the python tests? There are run_perf_tests in unittests, which should be run as part of presubmit. This should probably get a test there if possible. Though the test set-up is a bit archaic.\n\nFor detailed Python review I also refer to Tamer.\n\nSince this will require some follow ups changing the json configs and rolling this out, I suggest a tracker bug. Also commented below: Do the paths on ChromePerf need to stay the same and be backwards-compatible? If they change we get new traces, but maybe a new organization would be helpful in the future?",
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0aa670_f5632776",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T12:26:16Z",
+      "side": 1,
+      "message": "This one seems odd. If the parent is of type TraceConfig the child becomes a ParentTraceConfig?\n\nThe convention so far was that a TraceConfig is a leave and can\u0027t have child nodes. E.g. on Chromeperf the thing that contains the trace. Everything else is just a node in the tree i.e. here GraphConfig. The exception is a special status of the level that runs d8, which is either a trace itself if it contains only one number output, then it\u0027s a RunnableTraceConfig or it runs d8 and spits out several traces, then it\u0027s a RunnableConfig.\n\nIIUC the new notion of a \u0027variant\u0027 seems like it\u0027s just a GraphConfig, creating a node in the tree with the variant name and then instructing the runnable below to run with different flags. However I can see that this might not be backwards-compatible. E.g. change the path on Chromeperf. So I assume the variant is just a different runnable and should change its name? Is being backwards-compatible a requirement?",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37e98e8_254e9c05",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-21T12:26:16Z",
+      "side": 1,
+      "message": "IIUC a variant here is a dict with a name and flags. This update call will overwrite whatever was set as \u0027name\u0027 and \u0027flags\u0027 key, right? The name might be used in the config as a graph name and is now overwritten with the variant name. There might be a flags key set with some other flags already in there. They are now overwritten and not merged.\n\nAlso weird: the suite_copy is not used? Was the intention to use suite_copy below instead of suite?",
+      "range": {
+        "startLine": 610,
+        "startChar": 24,
+        "endLine": 610,
+        "endChar": 31
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
