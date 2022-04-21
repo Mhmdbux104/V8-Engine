@@ -87,6 +87,24 @@
       "parentUuid": "b2dd902f_48585921",
       "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce45169_96240de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-04-21T06:25:18Z",
+      "side": 1,
+      "message": "Hi, I\u0027m sorry about the confusion, by my previous comment, the original CL is in good shape, I requested that we split the changes out to different CLs in this form: \n\n1. This CL adds the simd256 representation\n2. Subsequent CLs can add the opcodes when code that uses the opcodes are added instead of adding them upfront.",
+      "parentUuid": "6f775c53_9a59c5fc",
+      "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

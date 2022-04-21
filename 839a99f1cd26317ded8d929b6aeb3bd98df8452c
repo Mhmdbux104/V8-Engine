@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381c9be6_a4bf28fb",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-04-21T06:25:18Z",
+      "side": 1,
+      "message": "Do you have a link to how this will be used in the future?",
+      "revId": "839a99f1cd26317ded8d929b6aeb3bd98df8452c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
