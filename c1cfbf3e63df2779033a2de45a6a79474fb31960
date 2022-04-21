@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f92baf6_b6db9331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-21T11:26:58Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdc2566_0ca51cac",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-21T11:26:58Z",
+      "side": 1,
+      "message": "This comment is incorrect now, right? We continue if it is an unreachable loop so far.",
+      "range": {
+        "startLine": 138,
+        "startChar": 50,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4e7f76_8f08da84",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-21T11:26:58Z",
+      "side": 1,
+      "message": "Should we called is_unreachable_loop_so_far?\nIf precesssor_count_ \u003e 1, does this imply that necessary all predecessor_[i] will be null?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c397c16d_89249b01",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-21T11:26:58Z",
+      "side": 1,
+      "message": "nit: with?",
+      "range": {
+        "startLine": 476,
+        "startChar": 13,
+        "endLine": 476,
+        "endChar": 17
+      },
+      "revId": "c1cfbf3e63df2779033a2de45a6a79474fb31960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
