@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7112d648_d8221fac",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cfb0a16_acaa8ac4",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b57afd1_74f9c88e",
@@ -474,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51969e5d_72247e41",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "Sry maybe I wasn\u0027t clear myself, I meant to clarify that `Build` is not intended to be used for inlined functions.",
+      "parentUuid": "87e67bd8_51701acb",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314bef6e_e9ffa066",
@@ -611,6 +647,24 @@
       "side": 1,
       "message": "not sure yet -- probably nothing, since we don\u0027t need to merge anything? maybe I\u0027ll want to DCHECK some things?",
       "parentUuid": "492d9d24_8d5feaa9",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178aee6b_ef5539f5",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "nit: please say so in the TODO unless you intend to address it right away.",
+      "parentUuid": "5208157c_31aaf4e7",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

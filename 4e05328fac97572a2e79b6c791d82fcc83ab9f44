@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ab62de_cc21bcc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "Thanks! lgtm % comments.",
+      "revId": "4e05328fac97572a2e79b6c791d82fcc83ab9f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f819530_17b382d7",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "Optional: imo `inlining_depth() \u003d\u003d 0` or `!is_inlined_function()` or so is slightly clearer.",
+      "revId": "4e05328fac97572a2e79b6c791d82fcc83ab9f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7650fd71_8838e00f",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": "Yeah `compilation_unit` was too long, nice.",
+      "revId": "4e05328fac97572a2e79b6c791d82fcc83ab9f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b64650_a04fb0a0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-21T06:20:28Z",
+      "side": 1,
+      "message": ".. used for?",
+      "revId": "4e05328fac97572a2e79b6c791d82fcc83ab9f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
