@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd31aacf_4380ed5a",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 17
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-21T08:11:15Z",
+      "side": 0,
+      "message": "nit: maybe leave one sentence in the CL description why the test was moved from unit to cctest.",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "9eb426cb2e3de64068b7d0b0bfb72b02b3123079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

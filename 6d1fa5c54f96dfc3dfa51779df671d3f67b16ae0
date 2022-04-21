@@ -16,6 +16,92 @@
       "message": "@Yang / @Simon - I believe that you both have the most context on this change. I believe it\u0027s ready for review. I\u0027m sorry that it\u0027s taken so long - working out the version header and some of the tests required some extra attention :)\n\nThis is the outcome of what we\u0027ve discussed at our various engineering syncs. I\u0027ve also updated the explainer to reflect all of that, and the link is on the Google doc.\n\nThanks!",
       "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d69bed9_5900ca6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-21T08:11:15Z",
+      "side": 1,
+      "message": "looks mostly good from my side. Yang is OOO this week so please wait for his comments once he is back next week :)",
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3270681_13ae022c",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-21T08:11:15Z",
+      "side": 1,
+      "message": "What are the cases where initialising the hash in ActualScript::Initialize fails and we have to fallback to calculate it in the inspector?\n\nFrom looking at the code its only the opaque_origin check in Script::GetScriptHash, which would trigger hash calculation in the inspector.\n\nI\u0027m just wondering if we can remove the `calculateHash` function here altogether and rely fully on V8 doing it for us.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35af9e01_0950b857",
+        "filename": "src/objects/call-site-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-21T08:11:15Z",
+      "side": 1,
+      "message": "I think for handlified accessors, we should use static accessors (see below):\n\n static Handle\u003cString\u003e GetScriptHash(Handle\u003cCallSiteInfo\u003e info);\n \ninstead. But maybe someone from V8 can confirm?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529e29be_8e385133",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5072,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-21T08:11:15Z",
+      "side": 1,
+      "message": "left-over?",
+      "range": {
+        "startLine": 5069,
+        "startChar": 0,
+        "endLine": 5072,
+        "endChar": 50
+      },
+      "revId": "6d1fa5c54f96dfc3dfa51779df671d3f67b16ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
