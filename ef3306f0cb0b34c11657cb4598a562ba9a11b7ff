@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0914744a_0779ccfa",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-04-21T13:39:14Z",
+      "side": 1,
+      "message": "Don\u0027t you need to close this file?",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "ef3306f0cb0b34c11657cb4598a562ba9a11b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
