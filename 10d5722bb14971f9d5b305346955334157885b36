@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78d77e35_54527407",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-22T13:06:52Z",
+      "side": 1,
+      "message": "So, Runnable is the level on which we were supposed to run d8. TraceConfig is the actual number we upload. Wouldn\u0027t it be more intuitive the other way around?\n\n  VariantConfig -- a configuration that lists all the variants\n    RunnableConfig  -- run d8 with variant 1\n      TraceConfig   -- line item 1 -- output one number\n      TraceConfig   -- line item 2 -- output one number\n    RunnableConfig  -- run d8 with variant 2\n      TraceConfig\n      TraceConfig\n    ...\n\nAnd for benchmarks where trace and d8 run are the same thing it\u0027s:\n  VariantConfig\n    RunnableTraceConfig  -- run d8 with variant 1 -- output one number\n    RunnableTraceConfig  -- run d8 with variant 2 -- output one number\n    ...",
+      "parentUuid": "c016765f_01ec9e6c",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37e98e8_254e9c05",
         "filename": "tools/run_perf.py",
         "patchSetId": 4
