@@ -196,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcebaa5_23e263d4",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-22T14:15:47Z",
+      "side": 1,
+      "message": "Thanks for taking a look.\n\nRe MapSpace and CompactionSpace, when I comment out CodeSpace and OldSpace the file builds successfully (i.e. it\u0027s not a matter of the compiler bailing out before reaching them).\nI observed that if I had a new unused virtual method to OldSpace and CodeSpace, that also resolves the issue. I assume the new method forces the compiler to create a new vtable for these types (where before it possibly could have reused the PagedSpace vtable), which maybe made the compiler ignore the inline marker for EnsureAllocation for these classes (I tried that after noticing that MapSpace and CompactionSpace redefine some virtual methods).\nWdyt? Do you know what\u0027s going here?",
+      "parentUuid": "b0123450_164ab4bb",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5f3def_1c9c8d98",
