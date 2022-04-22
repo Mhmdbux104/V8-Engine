@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45e8e34_a7a65a39",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T14:44:01Z",
+      "side": 1,
+      "message": "I like RegisterFrameState! Will do that!",
+      "parentUuid": "fdbc5c29_cd69ad37",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeaa433d_92cc28e0",
@@ -142,6 +166,30 @@
       "writtenOn": "2022-04-20T15:44:33Z",
       "side": 1,
       "message": "This is used in a couple of function as an example, but we do not support double registers yet.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf898b8_b48d9659",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T14:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff2757c_a853bfed",
       "range": {
         "startLine": 97,
         "startChar": 2,

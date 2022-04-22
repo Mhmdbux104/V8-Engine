@@ -71,6 +71,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f963756_22ec240d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T14:44:01Z",
+      "side": 1,
+      "message": "That assumes max 32 general registers, right? I will have a look at Liftoff. Maybe it is worth it, maybe it is not. I will land this to move on, but we can iterate and improve later. For instance we could have the RegisterFrameState as a single class that deals with both kind of registers.",
+      "parentUuid": "d58d2186_6b7991c3",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "071f5733_2966494f",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 5
