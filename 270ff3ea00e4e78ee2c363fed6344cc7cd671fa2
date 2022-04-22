@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nThe bazel bot is fails, but that\u0027s not because of this CL, but because it\u0027s always red.",
       "revId": "270ff3ea00e4e78ee2c363fed6344cc7cd671fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97495b85_3a261a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T09:22:07Z",
+      "side": 1,
+      "message": "Please check if that works locally by running:\n`bazel build :noicu/d8`\nOtherwise LGTM!",
+      "revId": "270ff3ea00e4e78ee2c363fed6344cc7cd671fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
