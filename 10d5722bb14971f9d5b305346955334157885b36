@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d40e06ef_8be7a0b4",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-22T14:31:59Z",
+      "side": 1,
+      "message": "I guess I can split this CL into two parts: \na) Support nesting trace configs (currently they have to be immediately under a runnable, but this doesn\u0027t match well with complex benchmarks like JetStream2 where we have many nested metrics)\n\nb) Adding Variant support, Adding an explicit VariantConfig sounds like a good idea",
+      "parentUuid": "78d77e35_54527407",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37e98e8_254e9c05",
         "filename": "tools/run_perf.py",
         "patchSetId": 4

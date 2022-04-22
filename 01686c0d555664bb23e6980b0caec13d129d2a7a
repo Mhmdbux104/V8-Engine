@@ -16,6 +16,24 @@
       "message": "One more downside of organizing variants like this:\nWhen we run a json that lists variants we\u0027d always run all variants. It might be still useful to be able to select the variant, e.g. by name with an argument to run-perf. Otherwise we breach the existing sharding boundaries on our bots. There we distribute multiple variants onto different physical machines for balanced throughput. If we run all variants of a slow benchmark in one go, we can\u0027t split this on multiple bots.\n\nBut we could enable a configuration like this, but then select a variant by name. It\u0027d reduce config duplication, but keep control over which variant to run on the outside.",
       "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c40460_18446338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-22T14:31:59Z",
+      "side": 1,
+      "message": "Making this an explicit argument to run_perf sounds good 👍",
+      "parentUuid": "060a1687_d4d7a5b9",
+      "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
