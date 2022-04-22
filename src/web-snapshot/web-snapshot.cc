@@ -788,6 +788,10 @@ void WebSnapshotSerializer::DiscoverContext(Handle<Context> context) {
   contexts_ = ArrayList::Add(isolate_, contexts_, context);
 
   Handle<ScopeInfo> scope_info = handle(context->scope_info(), isolate_);
+  if (!scope_info->HasInlinedLocalNames()) {
+    Throw("Too many local names in scope");
+    return;
+  }
   int count = scope_info->ContextLocalCount();
 
   for (int i = 0; i < count; ++i) {
