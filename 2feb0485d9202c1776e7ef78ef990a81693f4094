@@ -141,6 +141,24 @@
       "parentUuid": "63c73861_da1039b5",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2ce9f1_8b8320de",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-22T21:17:07Z",
+      "side": 1,
+      "message": "click on my first reply in Mar 30 on top of this. I listed that different if check all lead to calling ToTemporalDate(temporalDateLike) there . Notice there are 4 groups of conditions to call ToTemporalDate\nGroup A : Temporal.Calendar.prototype.year / month / daysInMonth / daysInYear / monthsInYear / inLeapYear\nGroup B : Temporal.Calendar.prototype.monthCode\nGroup C: Temporal.Calendar.prototype.day\nGroup D: Temporal.Calendar.prototype.dayOfWeek / dayOfYear / weekOfYear / daysInWeek",
+      "parentUuid": "413bf6f1_ef584828",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
