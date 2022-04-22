@@ -71,18 +71,18 @@ def Worker(fn, work_queue, done_queue,
   """
   try:
     kwargs = {}
-    if process_context_fn and process_context_args is not None:
-      kwargs.update(process_context=process_context_fn(*process_context_args))
-    for args in iter(work_queue.get, "STOP"):
-      try:
-        done_queue.put(NormalResult(fn(*args, **kwargs)))
-      except command.AbortException:
-        # SIGINT, SIGTERM or internal hard timeout.
-        break
-      except Exception as e:
-        traceback.print_exc()
-        print(">>> EXCEPTION: %s" % e)
-        done_queue.put(ExceptionResult(e))
+    with process_context_fn(*process_context_args) as process_context:
+      kwargs.update(process_context=process_context)
+      for args in iter(work_queue.get, "STOP"):
+        try:
+          done_queue.put(NormalResult(fn(*args, **kwargs)))
+        except command.AbortException:
+          # SIGINT, SIGTERM or internal hard timeout.
+          break
+        except Exception as e:
+          traceback.print_exc()
+          print(">>> EXCEPTION: %s" % e)
+          done_queue.put(ExceptionResult(e))
     # When we reach here on normal tear down, all items have been pulled from
     # the done_queue before and this should have no effect. On fast abort, it's
     # possible that a fast worker left items on the done_queue in memory, which
@@ -154,9 +154,9 @@ class Pool():
     the real result.
 
     Args:
-      process_context_fn: Function executed once by each worker. Expected to
-          return a process-context object. If present, this object is passed
-          as additional argument to each call to fn.
+      process_context_fn: Context manager executed once by each worker.
+          Expected to yield a process-context object.
+          This object is passed as additional argument to each call to fn.
       process_context_args: List of arguments for the invocation of
           process_context_fn. All arguments will be pickled and sent beyond the
           process boundary.

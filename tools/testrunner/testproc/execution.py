@@ -5,8 +5,12 @@
 import collections
 import traceback
 
+from contextlib import contextmanager
+
 from . import base
 from ..local import pool
+from ..local import fuchsia_adapter
+from ..objects import output
 
 
 # Global function for multiprocessing, because pickling a static method doesn't
@@ -15,12 +19,15 @@ def run_job(job, process_context):
   return job.run(process_context)
 
 
-def create_process_context(result_reduction):
-  return ProcessContext(result_reduction)
+@contextmanager
+def create_process_context(result_reduction, port):
+  with fuchsia_adapter.create_device_target(port) as target:
+    yield ProcessContext(result_reduction, target)
 
 
 JobResult = collections.namedtuple('JobResult', ['id', 'result'])
-ProcessContext = collections.namedtuple('ProcessContext', ['result_reduction'])
+ProcessContext = collections.namedtuple(
+    'ProcessContext', ['result_reduction', 'target'])
 
 
 class Job(object):
@@ -31,9 +38,20 @@ class Job(object):
     self.keep_output = keep_output
 
   def run(self, process_ctx):
-    output = self.cmd.execute()
+    # output = self.cmd.execute()
+    name = self.cmd.execute()
+    stdout = fuchsia_adapter.call_unittest(process_ctx.target, name)
+    # Fake output. Need to get it from call above.
+    out = output.Output(
+      0,
+      False,
+      stdout,
+      '',
+      0,
+      1.0
+    )
     reduction = process_ctx.result_reduction if not self.keep_output else None
-    result = self.outproc.process(output, reduction)
+    result = self.outproc.process(out, reduction)
     return JobResult(self.test_id, result)
 
 
@@ -53,14 +71,15 @@ class ExecutionProc(base.TestProc):
     assert False, 'ExecutionProc cannot be connected to anything'
 
   def run(self):
-    it = self._pool.imap_unordered(
-        fn=run_job,
-        gen=[],
-        process_context_fn=create_process_context,
-        process_context_args=[self._prev_requirement],
-    )
-    for pool_result in it:
-      self._unpack_result(pool_result)
+    with fuchsia_adapter.create_target() as port:
+      it = self._pool.imap_unordered(
+          fn=run_job,
+          gen=[],
+          process_context_fn=create_process_context,
+          process_context_args=[self._prev_requirement, port],
+      )
+      for pool_result in it:
+        self._unpack_result(pool_result)
 
   def next_test(self, test):
     if self.is_stopped:
