@@ -41,6 +41,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63cd5d7_d963c70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-22T09:42:41Z",
+      "side": 1,
+      "message": "Sorry for not thinking about it earlier. This solution won\u0027t work on Android:\nhttps://chromium-swarm.appspot.com/task?id\u003d5a696f6223180410\n\nWe\u0027d need more infrastructure for copying this log file from the phones. Even though this might be doable, also on Fuchsia we get the same problem and would need logic to determine this file\u0027s location on the emulator and copy it back.\n\nAs discussed elsewhere, let\u0027s go with a slightly more robust band-aid solution then, e.g. with Al\u0027s suggestion of printing prefixes in each line.",
+      "revId": "953422118687842b8dce8df0c0b3a70e79842d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9f5a16_b384350b",
