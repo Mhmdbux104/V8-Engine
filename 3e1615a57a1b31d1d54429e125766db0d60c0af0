@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068c1fb7_e18c9ee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-22T13:17:43Z",
+      "side": 1,
+      "message": "Victor, please take a look at the additional changes in BUILD.bazel and thread-local-top.cc\nThibaud, please take a look at code-generator.*\nClemens, please take a look at the rest.\nThanks!",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
