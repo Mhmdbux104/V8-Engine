@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5ebc5d_e0342b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-22T07:56:15Z",
+      "side": 1,
+      "message": "lgtm from my side\n\n+cbruni for possibly more ideas on trivial things that we could add in this category right away",
+      "revId": "f13b9d1370c639cbd7df148ec9550932035d611e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
