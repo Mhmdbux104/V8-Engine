@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8801a62_93120f12",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2862,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Almost identical, but not completely. For example, the `StateValues` nodes are re-created with possibly less sharing. And as soon as we do any optimizations in TurboShaft, we loose this property anyway. So while it\u0027s useful to manually compare the two graphs for debugging at this stage, I\u0027m not sure we can/should really build validation based on it.",
+      "parentUuid": "466799a9_8b0c2ae4",
+      "range": {
+        "startLine": 2862,
+        "startChar": 14,
+        "endLine": 2862,
+        "endChar": 30
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51e8cc0c_114d5241",
         "filename": "src/compiler/turboshaft/deopt-data.h",
         "patchSetId": 20
@@ -156,6 +180,30 @@
       "writtenOn": "2022-04-12T18:05:35Z",
       "side": 1,
       "message": "nit: DCHECK_EQ? (same thing for the next 3 DCHECK)",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bd1e27_52e118a4",
+        "filename": "src/compiler/turboshaft/deopt-data.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e8cc0c_114d5241",
       "range": {
         "startLine": 79,
         "startChar": 6,
@@ -179,6 +227,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "nit: `it-\u003e`",
+      "range": {
+        "startLine": 92,
+        "startChar": 41,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1d45b4_679e4bb5",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "`it-\u003e` doesn\u0027t work because the custom iterator type of `StateValueAccess` doesn\u0027t overload `operator-\u003e`.",
+      "parentUuid": "33952c6b_34ebe8a0",
       "range": {
         "startLine": 92,
         "startChar": 41,
@@ -235,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7867c1_0e2181a5",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Because it behaves differently for negative numbers.\nMy version interprets the 32bit value as an unsigned 32bit number and then casts it to 64bit while staying in the value range 0..2^32-1. A direct cast from `int32_t` to `uint64_t` however conceptually first turns the negative value into a 64bit signed value and then casts it to unsigned.\nFor TurboShaft, I made all the integral constants unsigned and store 32bit unsigned values in 64bit unsigned values. Therefore, it makes sense to not sign-extend in this case, at least for normal 32bit constants. For `TaggedIndex`, the situation is not so clear and it doesn\u0027t really matter. I chose to handle `TaggedIndex` the same as normal 32bit constants for consistency.",
+      "parentUuid": "8b157cb7_a6555d1a",
+      "range": {
+        "startLine": 254,
+        "startChar": 10,
+        "endLine": 254,
+        "endChar": 40
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "08d57a6f_a625a05a",
@@ -248,6 +344,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "Woohoo for the non-abreviated names!",
+      "range": {
+        "startLine": 313,
+        "startChar": 44,
+        "endLine": 313,
+        "endChar": 62
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2efaccc_074ed94a",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Yeah, I constantly mix up `shr`, `sar` and co...",
+      "parentUuid": "08d57a6f_a625a05a",
       "range": {
         "startLine": 313,
         "startChar": 44,
@@ -305,6 +425,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f1d084_20f7d67b",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "I introduced new enum values `kSignedToFloat` and `kUnsignedToFloat` to avoid confusion. Thanks!",
+      "parentUuid": "53cd9fdd_2cfae5c4",
+      "range": {
+        "startLine": 480,
+        "startChar": 49,
+        "endLine": 480,
+        "endChar": 60
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1016defd_5b36e637",
@@ -318,6 +462,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "nit: Could you define constants for theses and the zeros below?",
+      "range": {
+        "startLine": 559,
+        "startChar": 74,
+        "endLine": 559,
+        "endChar": 78
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcef7f2_3a3061b3",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "I used local variables to make it more readable.",
+      "parentUuid": "1016defd_5b36e637",
       "range": {
         "startLine": 559,
         "startChar": 74,
@@ -412,6 +580,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "nit: unsupported",
+      "range": {
+        "startLine": 697,
+        "startChar": 20,
+        "endLine": 697,
+        "endChar": 30
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead26a93_b8542607",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1099f5a4_1fea80b1",
       "range": {
         "startLine": 697,
         "startChar": 20,
@@ -540,6 +732,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c19604_4bef13f0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af095c6_d70f3c91",
+      "range": {
+        "startLine": 962,
+        "startChar": 10,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e02ee48_01d39787",
@@ -553,6 +769,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "nit: What about renaming this to `graph`, `ts_graph` or `input_graph`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a9e280_45872802",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e02ee48_01d39787",
       "range": {
         "startLine": 29,
         "startChar": 15,
@@ -611,6 +851,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "505b9576_747175f4",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "I named the parameter as a local variable `node_count_estimate` to clarify that this is just an estimate.",
+      "parentUuid": "e84ab296_5caed743",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de85414_fe8e516e",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "It\u0027s only used here and is just a crude guess. I used a local variable to make the meaning of the expression more clear, wdyt?",
+      "parentUuid": "05693999_2b4776e9",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cba4f09_33f8b9af",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -656,6 +944,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66c0d76_929fbf51",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a064f9_9dd6e964",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b80fd9f_3121f14a",
@@ -669,6 +981,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "nit: Add a comment for this + 1.",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdcbb15_c713e1d2",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b80fd9f_3121f14a",
       "range": {
         "startLine": 103,
         "startChar": 17,
@@ -750,6 +1086,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c6f60d_a8d11127",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "792b9010_5319783f",
+      "range": {
+        "startLine": 112,
+        "startChar": 67,
+        "endLine": 112,
+        "endChar": 70
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b885fcd_c7738389",
@@ -787,6 +1147,30 @@
       "side": 1,
       "message": "Oops, this could explain the bug I observed without pointer compression...\nGood catch, thanks!",
       "parentUuid": "6b885fcd_c7738389",
+      "range": {
+        "startLine": 568,
+        "startChar": 54,
+        "endLine": 568,
+        "endChar": 61
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912b08b5_bc5f93bf",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b30177_c6e71190",
       "range": {
         "startLine": 568,
         "startChar": 54,
@@ -844,6 +1228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e72649_21e2a176",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b865f6cb_f4e029c5",
+      "range": {
+        "startLine": 591,
+        "startChar": 4,
+        "endLine": 591,
+        "endChar": 28
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e5f784_109203bf",
@@ -857,6 +1265,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "nit: CHECK_GE and below too.",
+      "range": {
+        "startLine": 599,
+        "startChar": 4,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a00356_d8c9ed10",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e5f784_109203bf",
       "range": {
         "startLine": 599,
         "startChar": 4,
@@ -962,6 +1394,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446094a0_2864f681",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "551dab00_c3a599d9",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f40d89_d62e109c",
@@ -999,6 +1455,30 @@
       "side": 1,
       "message": "good idea!",
       "parentUuid": "43f40d89_d62e109c",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 47
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370bfcaf_0cdd2db1",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7bfcc81_4c3d9a88",
       "range": {
         "startLine": 711,
         "startChar": 0,
@@ -1082,6 +1562,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6bcac01_56c06fa1",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "I tried to make things clearer, PTAL.",
+      "parentUuid": "b4bbf69e_39b9fdb5",
+      "range": {
+        "startLine": 752,
+        "startChar": 40,
+        "endLine": 752,
+        "endChar": 52
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ab5a1e_b14b52f9",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -1105,6 +1609,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52a088c2_16269029",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Hmm, this can actually go below 0, even though it doesn\u0027t affect correctness. Let me rephrase this code... 😊",
+      "parentUuid": "a8ab5a1e_b14b52f9",
+      "range": {
+        "startLine": 776,
+        "startChar": 6,
+        "endLine": 776,
+        "endChar": 34
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96804f6a_cb583c9d",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -1116,6 +1644,30 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "A tiny refactoring idea - I saw we\u0027re doing this in few of the ProcesOperations. How about we add a helper method to ScheduleBuilder that we call here and return, something like\n\n```\nNode* EndCurrentBlock() {\n  current_block \u003d nullptr;\n  return nullptr;\n}\n```",
+      "range": {
+        "startLine": 820,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 17
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c529c2_d40b7753",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "The two things are conceptually independent: One could imagine a block-terminating operation that also produces a value that can be used in the successors. In fact, I\u0027m thinking about introducing such an operation for exception handling. Therefore, I\u0027d suggest to keep it like this.",
+      "parentUuid": "96804f6a_cb583c9d",
       "range": {
         "startLine": 820,
         "startChar": 2,
@@ -1210,6 +1762,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "nit: 1 line of spacing",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acc2263_58248818",
+        "filename": "src/compiler/turboshaft/recreate-schedule.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adb45fe_d81446ae",
       "range": {
         "startLine": 29,
         "startChar": 0,
