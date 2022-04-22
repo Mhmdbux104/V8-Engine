@@ -5963,7 +5963,7 @@ void v8::Object::SetAlignedPointerInInternalField(int index, void* value) {
 
   // There's no need to invalidate slots as embedder fields are always
   // tagged.
-  obj->GetHeap()->NotifyObjectLayoutChange(*obj, no_gc,
+  obj->GetHeap()->NotifyObjectLayoutChange(*obj, 0, no_gc,
                                            i::InvalidateRecordedSlots::kNo);
 
   Utils::ApiCheck(i::EmbedderDataSlot(i::JSObject::cast(*obj), index)
@@ -5984,7 +5984,7 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
   i::DisallowGarbageCollection no_gc;
   // There's no need to invalidate slots as embedder fields are always
   // tagged.
-  obj->GetHeap()->NotifyObjectLayoutChange(*obj, no_gc,
+  obj->GetHeap()->NotifyObjectLayoutChange(*obj, 0, no_gc,
                                            i::InvalidateRecordedSlots::kNo);
 
   const char* location = "v8::Object::SetAlignedPointerInInternalFields()";
