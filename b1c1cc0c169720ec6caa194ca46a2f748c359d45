@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09256e31_462cbab2",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T08:28:56Z",
+      "side": 1,
+      "message": "I decided to remove ForceAllocate functions and duplicate them in StraightForwardRegisterAllocator.",
+      "parentUuid": "aeaa433d_92cc28e0",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff2757c_a853bfed",
