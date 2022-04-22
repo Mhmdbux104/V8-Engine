@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58d2186_6b7991c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-22T13:26:15Z",
+      "side": 1,
+      "message": "General thought: how often do we want these registers to be treated differently? Liftoff does a neat trick where they have a combined RegList for both general-purpose and floating-point registers (the latter being shifted up by 32). Maybe our register state could do the same thing?",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071f5733_2966494f",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-22T13:26:15Z",
+      "side": 1,
+      "message": "very neat! maybe forget what I said in the other CL about iterators then...",
+      "range": {
+        "startLine": 203,
+        "startChar": 19,
+        "endLine": 203,
+        "endChar": 27
+      },
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e12ae42_4b5e0b16",
