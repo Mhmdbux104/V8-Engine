@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68c92fc_b6881576",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-22T23:50:03Z",
+      "side": 1,
+      "message": "Let\u0027s put it into anonymous namespace and ditch the leading underscore, we don\u0027t use these much.\nAlso, the name kinda implies there will be some sort of recursion, but I don\u0027t see it.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880fd3bb_def932b6",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-22T23:50:03Z",
+      "side": 1,
+      "message": "So we have to resort to using clone() just because the generated CDP bindings don\u0027t let us to take the value from the object we\u0027re going to destroy anyway. Maybe we should just use our own type (i.e. WebDriverValue you define in v8-inspector.h) rather than generated type for intermediate representation. It\u0027s cheap and easy to convert *to* protocol value, but no cheap the other way around.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37526848_e48d62f8",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-22T23:50:03Z",
+      "side": 1,
+      "message": "as above, no underscore and anonymous namespace.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901beb48_c28c9ab3",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-22T23:50:03Z",
+      "side": 1,
+      "message": "When do we hit it? Can it be a DCHECK()?",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61391873_2f069691",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-22T23:50:03Z",
+      "side": 1,
+      "message": "If it\u0027s never supposed to indicate an error, let\u0027s make it void and instead DCHECK() where you now return errors -- this will both give you a more meaningful interface and a better indication of where the invariant was violated.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
