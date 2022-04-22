@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114f473c_a276ff02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T09:45:56Z",
+      "side": 1,
+      "message": "Thanks Toon!",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e12ae42_4b5e0b16",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514410db_6ddd4a78",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T09:45:56Z",
+      "side": 1,
+      "message": "Yes, I know. This CL only adds the RegisterListState. I will adapt the allocator with double registers in a WIP followup! 😊",
+      "parentUuid": "9e12ae42_4b5e0b16",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f36e9da1_4c778d8b",
@@ -65,6 +100,24 @@
       "writtenOn": "2022-04-22T09:43:44Z",
       "side": 1,
       "message": "presumably we need to do this for both register kinds",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b0e1d7_caea0db7",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-22T09:45:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f36e9da1_4c778d8b",
       "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
