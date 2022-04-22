@@ -63,6 +63,30 @@
       },
       "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c17a5fc_36c6c320",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4248,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-22T11:59:44Z",
+      "side": 1,
+      "message": "I suspect it was always wrong (or maybe it works by accident?), and it doesn\u0027t make sense. There is `InvokeFunction` on arm64 that\u0027s used on most other platforms, and the signature seems to fit. I\u0027d expect that to work.",
+      "parentUuid": "199319f7_035728b1",
+      "range": {
+        "startLine": 4248,
+        "startChar": 5,
+        "endLine": 4248,
+        "endChar": 32
+      },
+      "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
