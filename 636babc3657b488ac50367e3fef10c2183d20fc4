@@ -16,6 +16,125 @@
       "message": "ptal at the promised follow up with more removals and clarifications",
       "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9028656a_e2ed225d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Very cool! LGTM\n\nPlease understand all these comments as possible suggestions - not necessarily something you need to change because it might be subjective.",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942fa475_37b3c8f7",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: Now all possible are kPhantomWeakXXX, so imho kPhantomWeak doesn\u0027t give us much information anymore. Wdyt about something like kCallback, kCallbackWithEmbedderFields and kNoCallback as names instead?",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5de6d58_bb0a0615",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: Since you are already improving this: That old comment isn\u0027t super helpful anymore in describing why we have `NEAR_DEATH` and what it\u0027s doing. Can we add here that NEAR_DEATH\u0027s scope is limited to a GC (a sanity state between resetting the handle and running the first-pass weak callback).",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6261e0a_c96b004d",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: Should we switch here to `state() \u003d\u003d NORMAL || state() \u003d\u003d WEAK`. Also what do you think of renaming this to `IsWeakOrStrongRetainer()`?",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a5483f_4f96e753",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: I think it would be a bit simpler to understand the return value of HandlePossiblyDeadWeakNode when the IsWeakRetainer() invocation would be here in the loop, e.g. `if (node.IsWeakRetainer() \u0026\u0026 !ResetWeakNodeIfDead(node, should_reset_handle)) { VisitRootPointer(..) }`. IMHO that little bit of repetition here is worth it.\n\nOr maybe renaming `HandlePossiblyDeadWeakNode` to `ResetWeakNodeIfDead` would clarify meaning of the return value as well (e.g. \"if return value is true, handle was reset\").",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e358e00_cdc3378a",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: Wdyt about `ResetOrForwardWeakYoungObjects()`?",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54987d3_542e535c",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-22T13:50:02Z",
+      "side": 1,
+      "message": "Nit: Wdyt about `ComputeWeaknessForYoungObjects()`?",
+      "revId": "636babc3657b488ac50367e3fef10c2183d20fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
