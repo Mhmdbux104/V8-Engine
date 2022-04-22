@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d81d815_e353d69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-22T08:15:29Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe bazel bot is fails, but that\u0027s not because of this CL, but because it\u0027s always red.",
+      "revId": "270ff3ea00e4e78ee2c363fed6344cc7cd671fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
