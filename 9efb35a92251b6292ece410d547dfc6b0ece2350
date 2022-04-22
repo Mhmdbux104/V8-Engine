@@ -16,6 +16,57 @@
       "message": "PTAL again!",
       "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4cc80f_c1922060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-22T09:43:44Z",
+      "side": 1,
+      "message": "Lgtm. Stopped writing the comment after 2 times since I guess you\u0027re aware that a bunch of functions handling only general registers will now need to handle both types.",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e12ae42_4b5e0b16",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-22T09:43:44Z",
+      "side": 1,
+      "message": "presumably we\u0027ll need to do this for both kinds?",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36e9da1_4c778d8b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-22T09:43:44Z",
+      "side": 1,
+      "message": "presumably we need to do this for both register kinds",
+      "revId": "9efb35a92251b6292ece410d547dfc6b0ece2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
