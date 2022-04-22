@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48d34d7_fe792000",
+        "filename": "tools/get_hints.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-04-22T22:51:56Z",
+      "side": 1,
+      "message": "I think these assumptions are true. V8\u0027s control-flow graph is always in edge-split form, meaning if a block has multiple successors, there is a strict guarantee that each of those successors have only one predecessor. This makes register allocation more convenient, since there\u0027s always a place to put a move operation without having to invent a new block along a critical edge.",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "62ae1a765ab9f8beb900a1436bcffaae41784537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

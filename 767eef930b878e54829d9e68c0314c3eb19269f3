@@ -46,6 +46,30 @@
       },
       "revId": "767eef930b878e54829d9e68c0314c3eb19269f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4073ae42_44a6ba86",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-04-22T22:51:56Z",
+      "side": 0,
+      "message": "Then could they go in src/compiler/operator.h? I see that common-operator.h already includes operator.h via linkage.h. We should only put things in globals.h if they\u0027re needed all throughout V8.",
+      "parentUuid": "f8b9aee9_87115782",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 70
+      },
+      "revId": "767eef930b878e54829d9e68c0314c3eb19269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
