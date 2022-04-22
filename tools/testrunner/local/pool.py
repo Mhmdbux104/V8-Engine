@@ -71,18 +71,22 @@ def Worker(fn, work_queue, done_queue,
   """
   try:
     kwargs = {}
-    if process_context_fn and process_context_args is not None:
-      kwargs.update(process_context=process_context_fn(*process_context_args))
-    for args in iter(work_queue.get, "STOP"):
-      try:
-        done_queue.put(NormalResult(fn(*args, **kwargs)))
-      except command.AbortException:
-        # SIGINT, SIGTERM or internal hard timeout.
-        break
-      except Exception as e:
-        traceback.print_exc()
-        print(">>> EXCEPTION: %s" % e)
-        done_queue.put(ExceptionResult(e))
+    #if process_context_fn and process_context_args is not None:
+    #  kwargs.update(process_context=process_context_fn(*process_context_args))
+
+    print("Created the stuff for *************************** " )
+    with process_context_fn(*process_context_args) as process_context:
+      kwargs.update(process_context=process_context)
+      for args in iter(work_queue.get, "STOP"):
+        try:
+          done_queue.put(NormalResult(fn(*args, **kwargs)))
+        except command.AbortException:
+          # SIGINT, SIGTERM or internal hard timeout.
+          break
+        except Exception as e:
+          traceback.print_exc()
+          print(">>> EXCEPTION: %s" % e)
+          done_queue.put(ExceptionResult(e))
     # When we reach here on normal tear down, all items have been pulled from
     # the done_queue before and this should have no effect. On fast abort, it's
     # possible that a fast worker left items on the done_queue in memory, which
@@ -171,6 +175,7 @@ class Pool():
       # Disable sigint and sigterm to prevent subprocesses from capturing the
       # signals.
       with without_sig():
+
         for w in range(self.num_workers):
           p = Process(target=Worker, args=(fn,
                                           self.work_queue,
