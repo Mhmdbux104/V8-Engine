@@ -16,6 +16,23 @@
       "message": "lgtm from my side\n\n+cbruni for possibly more ideas on trivial things that we could add in this category right away",
       "revId": "f13b9d1370c639cbd7df148ec9550932035d611e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220d41b5_62d45393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-04-22T15:25:31Z",
+      "side": 1,
+      "message": "Thanks, everyone!",
+      "revId": "f13b9d1370c639cbd7df148ec9550932035d611e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
