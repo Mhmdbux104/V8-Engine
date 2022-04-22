@@ -33,6 +33,23 @@
       "message": "Still +1!",
       "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6f30a1_13518969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-22T14:58:57Z",
+      "side": 1,
+      "message": "code-generator.* LGTM",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
