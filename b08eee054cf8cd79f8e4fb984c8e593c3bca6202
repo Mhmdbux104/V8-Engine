@@ -39,6 +39,30 @@
       },
       "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199319f7_035728b1",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4248,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-22T07:58:24Z",
+      "side": 1,
+      "message": "I copied the builtins from https://crrev.com/c/2854750 and only removed the frame pointer argument. If InvokeFunctionWithNewTarget is no longer the right thing to use (or maybe never was), then I need some guidance how to implement this properly.",
+      "parentUuid": "67155375_2967b55a",
+      "range": {
+        "startLine": 4248,
+        "startChar": 5,
+        "endLine": 4248,
+        "endChar": 32
+      },
+      "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
