@@ -22,6 +22,30 @@
       },
       "revId": "767eef930b878e54829d9e68c0314c3eb19269f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b9aee9_87115782",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-04-22T09:36:33Z",
+      "side": 0,
+      "message": "If I leave this function in common-operator.h/cc I get the compiler complaining about missing the function in operator.h.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/operator.h;drc\u003da5cea1bfc38ceafc74f4baddd6ab94ea13757ef8;l\u003d198",
+      "parentUuid": "5a3a5d54_d796e807",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 70
+      },
+      "revId": "767eef930b878e54829d9e68c0314c3eb19269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
