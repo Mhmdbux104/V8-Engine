@@ -150,6 +150,8 @@ bool HasOrigin(Isolate* isolate, Handle<SharedFunctionInfo> function_info,
   if (length != script_options->length()) return false;
 
   for (int i = 0; i < length; i++) {
+    // Skip nonce.
+    if (i == 2) continue;
     // host-defined options is a v8::PrimitiveArray.
     DCHECK(host_defined_options->get(i).IsPrimitive());
     DCHECK(script_options->get(i).IsPrimitive());
