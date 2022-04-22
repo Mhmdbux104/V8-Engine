@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b50ffc7_0382aeef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-22T16:12:46Z",
+      "side": 1,
+      "message": "Should this CL be abandoned?",
+      "revId": "bb72d9aa4fa370b4b8e3a12e2af0c8554a359a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
