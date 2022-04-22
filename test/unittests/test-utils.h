@@ -274,6 +274,13 @@ class StreamerThread : public v8::base::Thread {
   v8::ScriptCompiler::ScriptStreamingTask* task_;
 };
 
+static inline uint16_t* AsciiToTwoByteString(const char* source) {
+  size_t array_length = strlen(source) + 1;
+  uint16_t* converted = i::NewArray<uint16_t>(array_length);
+  for (size_t i = 0; i < array_length; i++) converted[i] = source[i];
+  return converted;
+}
+
 namespace internal {
 
 // Forward declarations.
