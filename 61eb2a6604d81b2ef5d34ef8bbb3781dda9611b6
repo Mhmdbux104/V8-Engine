@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161cab90_70fa3522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-04-22T03:16:14Z",
+      "side": 1,
+      "message": "Hi Camillo, could you please take a look? Thank you!",
+      "revId": "61eb2a6604d81b2ef5d34ef8bbb3781dda9611b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9319b7ed_6157eaeb",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-04-22T03:16:14Z",
+      "side": 1,
+      "message": "The nonce works with CSP, when the browser request a same script from same origin, the nonce will be different every time.\n\nIn other words, the cache will never be hit if the script has a nonce, I think the check of nonce should be skip.",
+      "revId": "61eb2a6604d81b2ef5d34ef8bbb3781dda9611b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
