@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d181ee20_2c3c9164",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "Maybe \"Support non-inlined ScopeInfo locals\" would be clearer.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e26d53_a545c8db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "Mega-nit: its",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "29912200_b26a9b52",
@@ -31,6 +77,92 @@
       "writtenOn": "2022-04-22T13:10:45Z",
       "side": 1,
       "message": "Marja, PTAL",
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224f7120_2e6a12da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "Thanks for fixing!\n\nJust some minor comments:",
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b356f71_c0c87c72",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "If this happens, should we still do the source_intervals_.emplace above? Why? When does this happen?",
+      "range": {
+        "startLine": 808,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 3
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebc6481_fc9d3dd6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "A comment about why this is true could be useful, since when reading only this part of the code it\u0027s not obvious.\n\n// The hash table didn\u0027t grow, since it was preallocated to be large enough.\n\nor something like that.",
+      "range": {
+        "startLine": 1676,
+        "startChar": 10,
+        "endLine": 1676,
+        "endChar": 56
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd52fddb_13c2eb64",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-22T13:24:51Z",
+      "side": 1,
+      "message": "This could be a parameter to the function, so that you don\u0027t need to have the logic for computing it in 2 places.",
+      "range": {
+        "startLine": 1747,
+        "startChar": 7,
+        "endLine": 1747,
+        "endChar": 30
+      },
       "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
