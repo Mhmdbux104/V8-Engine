@@ -38,6 +38,9 @@ class RegisterListState {
       AllocatableRegisters<RegisterT>::kRegisters;
   static constexpr RegList kEmptyRegList = {};
 
+  bool IsFreeEmpty() const { return free_ == kEmptyRegList; }
+
+  RegList empty() const { return kEmptyRegList; }
   RegList free() const { return free_; }
   RegList used() const {
     // Only allocatable registers should be free.
@@ -74,12 +77,7 @@ class RegisterListState {
     return node;
   }
 
-  template <typename Function>
-  compiler::AllocatedOperand ForceAllocate(RegisterT reg, ValueNode* node,
-                                           Function&& DropRegisterValue);
-
   compiler::InstructionOperand TryAllocateRegister(ValueNode* node);
-  compiler::AllocatedOperand AllocateRegister(ValueNode* node);
 
  private:
   ValueNode* values_[RegisterT::kNumRegisters];
@@ -128,18 +126,35 @@ class StraightForwardRegisterAllocator {
   void AssignTemporaries(NodeBase* node);
   void TryAllocateToInput(Phi* phi);
 
-  void FreeSomeRegister();
-  void DropRegisterValue(Register reg);
+  void FreeRegistersUsedBy(ValueNode* node);
+  void FreeSomeGeneralRegister();
+  void FreeSomeDoubleRegister();
+
   void AddMoveBeforeCurrentNode(compiler::AllocatedOperand source,
                                 compiler::AllocatedOperand target);
+
+  template <typename RegisterT>
+  void DropRegisterValue(RegisterListState<RegisterT>& registers,
+                         RegisterT reg);
+  void DropRegisterValue(Register reg);
+  void DropRegisterValue(DoubleRegister reg);
 
   void AllocateSpillSlot(ValueNode* node);
   void Spill(ValueNode* node);
   void SpillAndClearRegisters();
   void SpillRegisters();
 
-  compiler::AllocatedOperand ForceAllocateGeneralRegister(Register reg,
-                                                          ValueNode* node);
+  template <typename Function>
+  void ForEachMergePointRegisterState(
+      MergePointRegisterState& merge_point_state, Function&& f);
+
+  compiler::AllocatedOperand AllocateRegister(ValueNode* node);
+
+  template <typename RegisterT>
+  compiler::AllocatedOperand ForceAllocate(
+      RegisterListState<RegisterT>& registers, RegisterT reg, ValueNode* node);
+  compiler::AllocatedOperand ForceAllocate(Register reg, ValueNode* node);
+  compiler::AllocatedOperand ForceAllocate(DoubleRegister reg, ValueNode* node);
 
   void InitializeRegisterValues(MergePointRegisterState& target_state);
   void EnsureInRegister(MergePointRegisterState& target_state,
