@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9de582_7fd2616a",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-22T12:48:33Z",
+      "side": 1,
+      "message": "Why do we need the number? How about just \u0027Test: \u0027? And to make it less likely that some other output starts like this you could add some magic extra chars like:\n\u0027**\u003eTest: \u0027\n\nCode could be simplified to \n  prefix \u003d \u0027**\u003eTest: \u0027\n  return sorted(\n      line[len(prefix):] for line in output.stdout.strip().split()\n      if line.startswith(prefix)\n  )",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "dcb6b615ba0b01646d04dce1761dfb324132423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
