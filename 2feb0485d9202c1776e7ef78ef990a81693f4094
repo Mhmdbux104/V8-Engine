@@ -123,6 +123,24 @@
       "parentUuid": "1e06db71_8b9872e2",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413bf6f1_ef584828",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-22T20:06:03Z",
+      "side": 1,
+      "message": "For the existing uses in js-temporal-objects.cc where this helper is used it looks to me like the conversions are the same (they just call ToTemporalDate). Are there as-yet-unimplemented cases that check for the same slots on the object but do a different conversion?",
+      "parentUuid": "63c73861_da1039b5",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
