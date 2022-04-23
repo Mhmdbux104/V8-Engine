@@ -26,12 +26,19 @@ export class DeoptLogEntry extends LogEntry {
       type, time, entry, deoptReason, deoptLocation, scriptOffset,
       instructionStart, codeSize, inliningId) {
     super(type, time);
+    /** @type {CodeEntry} */
     this._entry = entry;
+    /** @type {string} */
     this._reason = deoptReason;
+    /** @type {Sourc} */
     this._location = deoptLocation;
+    /** @type {number} */
     this._scriptOffset = scriptOffset;
+    /** @type {number} */
     this._instructionStart = instructionStart;
+    /** @type {number} */
     this._codeSize = codeSize;
+    /** @type {string} */
     this._inliningId = inliningId;
     this.fileSourcePosition = undefined;
   }
@@ -67,8 +74,10 @@ export class DeoptLogEntry extends LogEntry {
 class CodeLikeLogEntry extends LogEntry {
   constructor(type, time, profilerEntry) {
     super(type, time);
+    /** @type {CodeEntry} */
     this._entry = profilerEntry;
     profilerEntry.logEntry = this;
+    /** @type {Array.<LogEntry>} */
     this._relatedEntries = [];
   }
 
@@ -89,7 +98,9 @@ export class CodeLogEntry extends CodeLikeLogEntry {
   constructor(type, time, kindName, kind, profilerEntry) {
     super(type, time, profilerEntry);
     this._kind = kind;
+    /** @param {string} */
     this._kindName = kindName;
+    /** @param {?FeedbackVectorEntry} */
     this._feedbackVector = undefined;
   }
 
@@ -111,6 +122,10 @@ export class CodeLogEntry extends CodeLikeLogEntry {
 
   get functionName() {
     return this._entry.functionName ?? this._entry.getRawName();
+  }
+
+  get name() {
+    return this.functionName;
   }
 
   get size() {
@@ -215,9 +230,9 @@ export class FeedbackVectorEntry extends LogEntry {
   }
 }
 
-export class SharedLibLogEntry extends CodeLikeLogEntry {
-  constructor(profilerEntry) {
-    super('SHARED_LIB', 0, profilerEntry);
+export class BaseCPPLogEntry extends CodeLikeLogEntry {
+  constructor(prefix, profilerEntry) {
+    super(prefix, 0, profilerEntry);
   }
 
   get name() {
@@ -230,5 +245,17 @@ export class SharedLibLogEntry extends CodeLikeLogEntry {
 
   static get propertyNames() {
     return ['name'];
+  }
+}
+
+export class CPPCodeLogEntry extends BaseCPPLogEntry {
+  constructor(profilerEntry) {
+    super('CPP', profilerEntry);
+  }
+}
+
+export class SharedLibLogEntry extends BaseCPPLogEntry {
+  constructor(profilerEntry) {
+    super('SHARED_LIB', profilerEntry);
   }
 }

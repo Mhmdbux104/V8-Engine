@@ -26,6 +26,7 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import { SplayTree } from "./splaytree.mjs";
+import { RemoteLinuxCppEntriesProvider } from "./tickprocessor.mjs";
 
 /**
 * The number of alignment bits in a page address.
@@ -38,8 +39,6 @@ const kPageSize =  1 << kPageAlignment;
 
 /**
  * Constructs a mapper that maps addresses into code entries.
- *
- * @constructor
  */
 export class CodeMap {
   /**
@@ -264,21 +263,16 @@ export class CodeMap {
 }
 
 
-/**
- * Creates a code entry object.
- *
- * @param {number} size Code entry size in bytes.
- * @param {string} opt_name Code entry name.
- * @param {string} opt_type Code entry type, e.g. SHARED_LIB, CPP.
- * @param {object} source Optional source position information
- * @constructor
- */
 export class CodeEntry {
   constructor(size, opt_name, opt_type) {
+    /** @type {number} */
     this.size = size;
+    /** @type {string} */
     this.name = opt_name || '';
+    /** @type {string} */
     this.type = opt_type || '';
     this.nameUpdated_ = false;
+    /** @type {?string} */
     this.source = undefined;
   }
 
@@ -292,6 +286,10 @@ export class CodeEntry {
 
   getSourceCode() {
     return '';
+  }
+
+  get sourcePosition() {
+    return this.logEntry.sourcePosition;
   }
 }
 
