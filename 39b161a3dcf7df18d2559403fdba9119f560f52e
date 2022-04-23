@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807c434a_9ccca97a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-23T01:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d181ee20_2c3c9164",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e26d53_a545c8db",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-22T13:24:51Z",
       "side": 1,
       "message": "Mega-nit: its",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5bedaf_f07de413",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-23T01:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e26d53_a545c8db",
       "range": {
         "startLine": 15,
         "startChar": 29,
@@ -123,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a7727fa_97c38757",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-23T01:22:18Z",
+      "side": 1,
+      "message": "This may happen when the function doesn\u0027t have source code, e.g. we DiscoverSource for builtin function. E.g.\n```\n(function TestBuiltinFunction() {\n  function createObjects() {\n    globalThis.foo \u003d Error;\n  }\n  const {foo} \u003d takeAndUseWebSnapshot(createObjects, [\u0027foo\u0027]);\n  assertEquals(Error, foo);\n})();\n```\nAnd the `function-\u003eshared().script().IsScript()` is false here. Because In SerializeFunctionInfo, we also check if the function has source code, and I changed it to throw the same error here if the function doesn\u0027t have source code to be consistent with SerializeFunctionInfo. WDYT?",
+      "parentUuid": "9b356f71_c0c87c72",
+      "range": {
+        "startLine": 808,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 3
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aebc6481_fc9d3dd6",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 5
@@ -134,6 +206,30 @@
       "writtenOn": "2022-04-22T13:24:51Z",
       "side": 1,
       "message": "A comment about why this is true could be useful, since when reading only this part of the code it\u0027s not obvious.\n\n// The hash table didn\u0027t grow, since it was preallocated to be large enough.\n\nor something like that.",
+      "range": {
+        "startLine": 1676,
+        "startChar": 10,
+        "endLine": 1676,
+        "endChar": 56
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d88d78f_360051e6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-23T01:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebc6481_fc9d3dd6",
       "range": {
         "startLine": 1676,
         "startChar": 10,
@@ -157,6 +253,30 @@
       "writtenOn": "2022-04-22T13:24:51Z",
       "side": 1,
       "message": "This could be a parameter to the function, so that you don\u0027t need to have the logic for computing it in 2 places.",
+      "range": {
+        "startLine": 1747,
+        "startChar": 7,
+        "endLine": 1747,
+        "endChar": 30
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81abc9a0_20fc1f1a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-23T01:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd52fddb_13c2eb64",
       "range": {
         "startLine": 1747,
         "startChar": 7,
