@@ -496,11 +496,6 @@ constexpr auto AsyncFunctionStackParameterDescriptor::registers() {
 }
 
 // static
-constexpr auto GetIteratorStackParameterDescriptor::registers() {
-  return RegisterArray();
-}
-
-// static
 constexpr auto LoadWithVectorDescriptor::registers() {
   return RegisterArray(LoadDescriptor::ReceiverRegister(),
                        LoadDescriptor::NameRegister(),

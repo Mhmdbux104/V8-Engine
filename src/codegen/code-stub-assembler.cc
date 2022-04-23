@@ -13524,6 +13524,64 @@ TNode<Oddball> CodeStubAssembler::HasProperty(TNode<Context> context,
   return result.value();
 }
 
+void CodeStubAssembler::GetIterator(
+    TNode<Context> context, TNode<Object> receiver,
+    TNode<UintPtrT> load_iterator_slot, TNode<UintPtrT> call_slot,
+    TNode<UintPtrT> load_next_slot, TNode<HeapObject> maybe_feedback_vector,
+    TNode<Object>* iterator_out, TNode<Object>* next_method_out,
+    UpdateFeedbackMode update_feedback_mode) {
+  Label end(this);
+  TVARIABLE(Object, var_iterator);
+  TVARIABLE(Object, var_next_method);
+  if (update_feedback_mode == UpdateFeedbackMode::kOptionalFeedback) {
+    Label if_feedback(this);
+    GotoIfNot(IsUndefined(maybe_feedback_vector), &if_feedback);
+    {
+      TNode<Object> iterator_method = CallBuiltin(
+          Builtin::kGetProperty, context, receiver, IteratorSymbolConstant());
+      Label if_not_callable(this);
+      GotoIf(TaggedIsSmi(iterator_method), &if_not_callable);
+      GotoIfNot(IsCallable(CAST(iterator_method)), &if_not_callable);
+      TNode<Object> iterator = Call(context, iterator_method, receiver);
+      ThrowIfNotJSReceiver(context, iterator,
+                           MessageTemplate::kSymbolIteratorInvalid, "");
+      var_iterator = iterator;
+      TNode<Object> next_method = CallBuiltin(Builtin::kGetProperty, context,
+                                              iterator, NextStringConstant());
+      var_next_method = next_method;
+      Goto(&end);
+
+      Bind(&if_not_callable);
+      CallRuntime(Runtime::kThrowIteratorError, context, receiver);
+      Unreachable();
+    }
+    Bind(&if_feedback);
+  }
+  TNode<Object> iterator_method =
+      CallBuiltin(Builtin::kLoadIC, context, receiver, IteratorSymbolConstant(),
+                  load_iterator_slot, maybe_feedback_vector);
+
+  CollectCallFeedback(
+      iterator_method, [=] { return receiver; }, context, maybe_feedback_vector,
+      call_slot);
+  Label if_not_callable(this);
+  GotoIf(TaggedIsSmi(iterator_method), &if_not_callable);
+  GotoIfNot(IsCallable(CAST(iterator_method)), &if_not_callable);
+  TNode<Object> iterator = Call(context, iterator_method, receiver);
+  ThrowIfNotJSReceiver(context, iterator,
+                       MessageTemplate::kSymbolIteratorInvalid, "");
+  var_iterator = iterator;
+  TNode<Object> next_method =
+      CallBuiltin(Builtin::kLoadIC, context, iterator, NextStringConstant(),
+                  load_next_slot, maybe_feedback_vector);
+  var_next_method = next_method;
+  Goto(&end);
+  Bind(&end);
+  *iterator_out = var_iterator.value();
+  *next_method_out = var_next_method.value();
+  return;
+}
+
 void CodeStubAssembler::ForInPrepare(TNode<HeapObject> enumerator,
                                      TNode<UintPtrT> slot,
                                      TNode<HeapObject> maybe_feedback_vector,

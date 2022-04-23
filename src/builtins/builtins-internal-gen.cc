@@ -959,6 +959,25 @@ TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {
   TailCallRuntime(Runtime::kForInEnumerate, context, receiver);
 }
 
+TF_BUILTIN(GetIteratorBaseline, CodeStubAssembler) {
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto load_iterator_index = Unsigned(TaggedIndexToIntPtr(
+      Parameter<TaggedIndex>(Descriptor::kLoadIteratorSlot)));
+  auto call_index = Unsigned(
+      TaggedIndexToIntPtr(Parameter<TaggedIndex>(Descriptor::kCallSlot)));
+  auto load_next_index = Unsigned(
+      TaggedIndexToIntPtr(Parameter<TaggedIndex>(Descriptor::kLoadNextSlot)));
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  TNode<Object> next_method;
+  TNode<Object> iterator;
+  GetIterator(context, receiver, load_iterator_index, call_index,
+              load_next_index, feedback_vector, &iterator, &next_method,
+              UpdateFeedbackMode::kGuaranteedFeedback);
+  Return(iterator, next_method);
+}
+
 TF_BUILTIN(ForInPrepare, CodeStubAssembler) {
   // The {enumerator} is either a Map or a FixedArray.
   auto enumerator = Parameter<HeapObject>(Descriptor::kEnumerator);

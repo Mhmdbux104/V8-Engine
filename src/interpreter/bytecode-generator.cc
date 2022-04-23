@@ -6289,7 +6289,11 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
       .CallRuntime(Runtime::kDynamicImportCall, args);
 }
 
-void BytecodeGenerator::BuildGetIterator(IteratorType hint) {
+// Returns an IteratorRecord which is valid for the lifetime of the current
+// register_allocation_scope.
+BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
+    Register next, Register object, IteratorType hint) {
+  DCHECK(next.is_valid() && object.is_valid());
   if (hint == IteratorType::kAsync) {
     RegisterAllocationScope scope(this);
 
@@ -6331,37 +6335,31 @@ void BytecodeGenerator::BuildGetIterator(IteratorType hint) {
         Runtime::kInlineCreateAsyncFromSyncIterator, sync_iter);
 
     builder()->Bind(&done);
+    builder()
+        ->StoreAccumulatorInRegister(object)
+        .LoadNamedProperty(object, ast_string_constants()->next_string(),
+                           feedback_index(feedback_spec()->AddLoadICSlot()))
+        .StoreAccumulatorInRegister(next);
   } else {
-    {
-      RegisterAllocationScope scope(this);
+    RegisterAllocationScope scope(this);
 
-      Register obj = register_allocator()->NewRegister();
-      int load_feedback_index =
-          feedback_index(feedback_spec()->AddLoadICSlot());
-      int call_feedback_index =
-          feedback_index(feedback_spec()->AddCallICSlot());
+    Register obj = register_allocator()->NewRegister();
+    int load_iterator_feedback_index =
+        feedback_index(feedback_spec()->AddLoadICSlot());
+    int call_feedback_index = feedback_index(feedback_spec()->AddCallICSlot());
+    int load_next_feedback_index =
+        feedback_index(feedback_spec()->AddLoadICSlot());
 
-      // Let method be GetMethod(obj, @@iterator) and
-      // iterator be Call(method, obj). If iterator is
-      // not JSReceiver, then throw TypeError.
-      builder()->StoreAccumulatorInRegister(obj).GetIterator(
-          obj, load_feedback_index, call_feedback_index);
-    }
+    // Let method be GetMethod(obj, @@iterator) and
+    // iterator be Call(method, obj). If iterator is
+    // not JSReceiver, then throw TypeError.
+
+    builder()->StoreAccumulatorInRegister(obj).GetIterator(
+        obj, next, load_iterator_feedback_index, call_feedback_index,
+        load_next_feedback_index);
+    builder()->StoreAccumulatorInRegister(object);
   }
-}
 
-// Returns an IteratorRecord which is valid for the lifetime of the current
-// register_allocation_scope.
-BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
-    Register next, Register object, IteratorType hint) {
-  DCHECK(next.is_valid() && object.is_valid());
-  BuildGetIterator(hint);
-
-  builder()
-      ->StoreAccumulatorInRegister(object)
-      .LoadNamedProperty(object, ast_string_constants()->next_string(),
-                         feedback_index(feedback_spec()->AddLoadICSlot()))
-      .StoreAccumulatorInRegister(next);
   return IteratorRecord(object, next, hint);
 }
 

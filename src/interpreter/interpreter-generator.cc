@@ -2937,12 +2937,17 @@ IGNITION_HANDLER(GetIterator, InterpreterAssembler) {
   TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
   TNode<Context> context = GetContext();
   TNode<HeapObject> feedback_vector = LoadFeedbackVector();
-  TNode<TaggedIndex> load_slot = BytecodeOperandIdxTaggedIndex(1);
-  TNode<TaggedIndex> call_slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<UintPtrT> load_iterator_slot = BytecodeOperandIdx(2);
+  TNode<UintPtrT> call_slot = BytecodeOperandIdx(3);
+  TNode<UintPtrT> load_next_slot = BytecodeOperandIdx(4);
 
-  TNode<Object> iterator =
-      CallBuiltin(Builtin::kGetIteratorWithFeedback, context, receiver,
-                  load_slot, call_slot, feedback_vector);
+  TNode<Object> next_method;
+  TNode<Object> iterator;
+  GetIterator(context, receiver, load_iterator_slot, call_slot, load_next_slot,
+              feedback_vector, &iterator, &next_method,
+              UpdateFeedbackMode::kOptionalFeedback);
+
+  StoreRegisterAtOperandIndex(next_method, 1);
   SetAccumulator(iterator);
   Dispatch();
 }

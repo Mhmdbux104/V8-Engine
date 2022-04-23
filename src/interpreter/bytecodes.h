@@ -426,7 +426,8 @@ namespace interpreter {
                                                                                \
   /* Iterator protocol operations */                                           \
   V(GetIterator, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,    \
-    OperandType::kIdx, OperandType::kIdx)                                      \
+    OperandType::kRegOut, OperandType::kIdx, OperandType::kIdx,                \
+    OperandType::kIdx)                                                         \
                                                                                \
   /* Debugger */                                                               \
   V(Debugger, ImplicitRegisterUse::kNone)                                      \

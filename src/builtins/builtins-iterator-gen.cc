@@ -456,30 +456,46 @@ TF_BUILTIN(IterableToListWithSymbolLookup, IteratorBuiltinsAssembler) {
   }
 }
 
-TF_BUILTIN(GetIteratorWithFeedbackLazyDeoptContinuation,
-           IteratorBuiltinsAssembler) {
+TF_BUILTIN(GetIteratorLazyDeoptContinuation, IteratorBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   auto receiver = Parameter<Object>(Descriptor::kReceiver);
   // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
-  auto call_slot_smi = Parameter<Smi>(Descriptor::kCallSlot);
-  auto feedback = Parameter<FeedbackVector>(Descriptor::kFeedback);
+  auto call_slot = Unsigned(
+      TaggedIndexToIntPtr(Parameter<TaggedIndex>(Descriptor::kCallSlot)));
+  auto load_next_slot = Unsigned(
+      TaggedIndexToIntPtr(Parameter<TaggedIndex>(Descriptor::kLoadNextSlot)));
+
+  auto feedback = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
   auto iterator_method = Parameter<Object>(Descriptor::kResult);
 
   // Note, that the builtin also expects the call_slot as a Smi.
-  TNode<Object> result =
-      CallBuiltin(Builtin::kCallIteratorWithFeedback, context, receiver,
-                  iterator_method, call_slot_smi, feedback);
-  Return(result);
+  CollectCallFeedback(
+      iterator_method, [=] { return receiver; }, context, feedback, call_slot);
+  Label if_not_callable(this);
+  GotoIf(TaggedIsSmi(iterator_method), &if_not_callable);
+  GotoIfNot(IsCallable(CAST(iterator_method)), &if_not_callable);
+  TNode<Object> iterator = Call(context, iterator_method, receiver);
+  ThrowIfNotJSReceiver(context, iterator,
+                       MessageTemplate::kSymbolIteratorInvalid, "");
+  TNode<Object> next_method =
+      CallBuiltin(Builtin::kLoadIC, context, iterator, NextStringConstant(),
+                  load_next_slot, feedback);
+  Return(iterator, next_method);
 }
 
-TF_BUILTIN(CallIteratorWithFeedbackLazyDeoptContinuation,
-           IteratorBuiltinsAssembler) {
+TF_BUILTIN(CallIteratorLazyDeoptContinuation, IteratorBuiltinsAssembler) {
   TNode<Context> context = Parameter<Context>(Descriptor::kContext);
-  TNode<Object> iterator = Parameter<Object>(Descriptor::kArgument);
+  TNode<Object> iterator = Parameter<Object>(Descriptor::kResult);
+  auto load_next_slot = Unsigned(
+      TaggedIndexToIntPtr(Parameter<TaggedIndex>(Descriptor::kLoadNextSlot)));
+  auto feedback = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
 
   ThrowIfNotJSReceiver(context, iterator,
                        MessageTemplate::kSymbolIteratorInvalid, "");
-  Return(iterator);
+  TNode<Object> next_method =
+      CallBuiltin(Builtin::kLoadIC, context, iterator, NextStringConstant(),
+                  load_next_slot, feedback);
+  Return(iterator, next_method);
 }
 
 // This builtin creates a FixedArray based on an Iterable and doesn't have a
