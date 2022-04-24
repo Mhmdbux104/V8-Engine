@@ -104,6 +104,24 @@
       "message": "\u003e Patch Set 5:\n\u003e \n\u003e 📍 Job complete.\n\u003e \n\u003e See results at: https://pinpoint-dot-chromeperf.appspot.com/job/1299ddef4a0000\n\nLooks like there might still be a statistically significant regression on crypto-md5-SP.Worst?",
       "revId": "7074f50ed9b1ad58b1f69c68dff28f6dddc1c052",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2928178b_6f447c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-24T09:50:57Z",
+      "side": 1,
+      "message": "It may be caused by that the new added optimization for ReduceReferenceEqual in typed-optimization.cc will spend more time to optimize the new added kReferenceEqual opcode in BuildJumpIfTrue and BuildJumpIfFalse in bytecode-graph-builder.cc, which will cause compiling time longer and `crypto-md5-SP.Worst` has the regression problem. I don\u0027t find a good way to optimize this part of compiling time. I updated the CL to only optimize strict equal boolean literal from TestStrictEqual to TestReferenceEqual, and removed the part of directly emiting JumpIfTrue/JumpIfFalse for cases where `execution_result()-\u003eIsTest()` in BuildLiteralStrictCompareBoolean. And I tested locally that the `crypto-md5-SP.Worst` benchmark has recovered. WDYT?",
+      "parentUuid": "24421404_72c9a995",
+      "revId": "7074f50ed9b1ad58b1f69c68dff28f6dddc1c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
