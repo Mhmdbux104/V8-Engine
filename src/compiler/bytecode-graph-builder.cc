@@ -3980,11 +3980,11 @@ void BytecodeGraphBuilder::BuildJumpIfFalse() {
   NewBranch(environment()->LookupAccumulator(), BranchHint::kNone);
   {
     SubEnvironment sub_environment(this);
-    NewIfFalse();
+    NewIfTrue();
     environment()->BindAccumulator(jsgraph()->FalseConstant());
     MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
   }
-  NewIfTrue();
+  NewIfFalse();
   environment()->BindAccumulator(jsgraph()->TrueConstant());
 }
 
