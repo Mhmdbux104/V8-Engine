@@ -1465,20 +1465,20 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
     DCHECK_NOT_NULL(iterator_exception_node);
     // If there exists an IfException node for the iterator node, we need
     // to merge all the desugared nodes exception. The iterator node will be
-    // desugared to LoadNamed, Call, CallRuntime, we can pre-allocate the
-    // nodes with 4 inputs here and we use dead_node as a placeholder for the
-    // input, which will be replaced.
+    // desugared to LoadNamed, Call, CallRuntime, LoadNamed, we can pre-allocate
+    // the nodes with 5 inputs here and we use dead_node as a placeholder for
+    // the input, which will be replaced.
     // We use dead_node as a placeholder for the original exception node before
     // it's uses are rewired.
 
     Node* dead_node = jsgraph()->Dead();
-    if_exception_merge = graph()->NewNode(common()->Merge(4), dead_node,
+    if_exception_merge = graph()->NewNode(common()->Merge(5), dead_node,
                                           dead_node, dead_node, dead_node);
     if_exception_effect_phi =
-        graph()->NewNode(common()->EffectPhi(4), dead_node, dead_node,
+        graph()->NewNode(common()->EffectPhi(5), dead_node, dead_node,
                          dead_node, dead_node, if_exception_merge);
     if_exception_phi = graph()->NewNode(
-        common()->Phi(MachineRepresentation::kTagged, 4), dead_node, dead_node,
+        common()->Phi(MachineRepresentation::kTagged, 5), dead_node, dead_node,
         dead_node, dead_node, if_exception_merge);
     // Rewire the original exception node uses.
     ReplaceWithValue(iterator_exception_node, if_exception_phi,
@@ -1494,23 +1494,27 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
 
   // Load iterator property operator
   NameRef iterator_symbol = MakeRef(broker(), factory()->iterator_symbol());
-  const Operator* load_op =
-      javascript()->LoadNamed(iterator_symbol, p.loadFeedback());
+  const Operator* load_iterator_op =
+      javascript()->LoadNamed(iterator_symbol, p.loadIteratorFeedback());
 
   // Lazy deopt of the load iterator property
   // TODO(v8:10047): Use TaggedIndexConstant here once deoptimizer supports it.
-  Node* call_slot = jsgraph()->SmiConstant(p.callFeedback().slot.ToInt());
+  Node* call_slot =
+      jsgraph()->TaggedIndexConstant(p.callFeedback().slot.ToInt());
+  Node* load_next_slot =
+      jsgraph()->TaggedIndexConstant(p.loadNextFeedback().slot.ToInt());
   Node* call_feedback = jsgraph()->HeapConstant(p.callFeedback().vector);
-  Node* lazy_deopt_parameters[] = {receiver, call_slot, call_feedback};
+  Node* lazy_deopt_parameters[] = {receiver, call_slot, load_next_slot,
+                                   call_feedback};
   Node* lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
-      jsgraph(), Builtin::kGetIteratorWithFeedbackLazyDeoptContinuation,
-      context, lazy_deopt_parameters, arraysize(lazy_deopt_parameters),
-      frame_state, ContinuationFrameStateMode::LAZY);
-  Node* load_property =
-      graph()->NewNode(load_op, receiver, n.feedback_vector(), context,
+      jsgraph(), Builtin::kGetIteratorLazyDeoptContinuation, context,
+      lazy_deopt_parameters, arraysize(lazy_deopt_parameters), frame_state,
+      ContinuationFrameStateMode::LAZY);
+  Node* load_iterator_property =
+      graph()->NewNode(load_iterator_op, receiver, n.feedback_vector(), context,
                        lazy_deopt_frame_state, effect, control);
-  effect = load_property;
-  control = load_property;
+  effect = load_iterator_property;
+  control = load_iterator_property;
 
   // Merge the exception path for LoadNamed.
   if (has_exception_node) {
@@ -1524,10 +1528,12 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   }
 
   // Eager deopt of call iterator property
-  Node* parameters[] = {receiver, load_property, call_slot, call_feedback};
+  Node* parameters[] = {receiver, call_slot, load_next_slot, call_feedback,
+                        load_iterator_property};
   Node* eager_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
-      jsgraph(), Builtin::kCallIteratorWithFeedback, context, parameters,
-      arraysize(parameters), frame_state, ContinuationFrameStateMode::EAGER);
+      jsgraph(), Builtin::kGetIteratorLazyDeoptContinuation, context,
+      parameters, arraysize(parameters), frame_state,
+      ContinuationFrameStateMode::EAGER);
   Node* deopt_checkpoint = graph()->NewNode(
       common()->Checkpoint(), eager_deopt_frame_state, effect, control);
   effect = deopt_checkpoint;
@@ -1544,11 +1550,11 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
       CallFeedbackRelation::kTarget);
   // Lazy deopt to check the call result is JSReceiver.
   Node* call_lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
-      jsgraph(), Builtin::kCallIteratorWithFeedbackLazyDeoptContinuation,
-      context, nullptr, 0, frame_state, ContinuationFrameStateMode::LAZY);
-  Node* call_property = effect = control =
-      graph()->NewNode(call_op, load_property, receiver, n.feedback_vector(),
-                       context, call_lazy_deopt_frame_state, effect, control);
+      jsgraph(), Builtin::kCallIteratorLazyDeoptContinuation, context, nullptr,
+      0, frame_state, ContinuationFrameStateMode::LAZY);
+  Node* call_property = effect = control = graph()->NewNode(
+      call_op, load_iterator_property, receiver, n.feedback_vector(), context,
+      call_lazy_deopt_frame_state, effect, control);
 
   // Merge the exception path for Call.
   if (has_exception_node) {
@@ -1589,8 +1595,31 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
         graph()->NewNode(common()->Throw(), call_runtime, control_not_receiver);
     NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
   }
-  Node* if_receiver = graph()->NewNode(common()->IfTrue(), branch_node);
-  ReplaceWithValue(node, call_property, effect, if_receiver);
+  control = graph()->NewNode(common()->IfTrue(), branch_node);
+
+  // Load iterator property operator
+  NameRef next_name = MakeRef(broker(), factory()->next_string());
+  const Operator* load_next_op =
+      javascript()->LoadNamed(next_name, p.loadNextFeedback());
+
+  // Lazy deopt of the load next property
+  // TODO(v8:10047): Use TaggedIndexConstant here once deoptimizer supports it.
+  Node* load_next_property =
+      graph()->NewNode(load_next_op, receiver, n.feedback_vector(), context,
+                       frame_state, effect, control);
+  effect = load_next_property;
+  control = load_next_property;
+
+  // Merge the exception path for LoadNamed.
+  if (has_exception_node) {
+    Node* if_exception =
+        graph()->NewNode(common()->IfException(), effect, control);
+    if_exception_merge->ReplaceInput(exception_node_index, if_exception);
+    if_exception_phi->ReplaceInput(exception_node_index, if_exception);
+    if_exception_effect_phi->ReplaceInput(exception_node_index, if_exception);
+    exception_node_index++;
+    control = graph()->NewNode(common()->IfSuccess(), control);
+  }
 
   if (has_exception_node) {
     DCHECK_EQ(exception_node_index, if_exception_merge->InputCount());
@@ -1608,7 +1637,32 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
     }
 #endif
   }
-  return Replace(if_receiver);
+
+  // Update the uses of {node}.
+  for (Edge edge : node->use_edges()) {
+    Node* const user = edge.from();
+    if (NodeProperties::IsEffectEdge(edge)) {
+      edge.UpdateTo(effect);
+      Revisit(user);
+    } else if (NodeProperties::IsControlEdge(edge)) {
+      edge.UpdateTo(control);
+      Revisit(user);
+    } else {
+      DCHECK(NodeProperties::IsValueEdge(edge));
+      switch (ProjectionIndexOf(user->op())) {
+        case 0:
+          Replace(user, load_next_property);
+          break;
+        case 1:
+          Replace(user, call_property);
+          break;
+        default:
+          UNREACHABLE();
+      }
+    }
+  }
+  node->Kill();
+  return Replace(control);
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSSetNamedProperty(Node* node) {

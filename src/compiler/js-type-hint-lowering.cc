@@ -485,19 +485,23 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceConstructOperation(
 }
 
 JSTypeHintLowering::LoweringResult
-JSTypeHintLowering::ReduceGetIteratorOperation(const Operator* op,
-                                               Node* receiver, Node* effect,
-                                               Node* control,
-                                               FeedbackSlot load_slot,
-                                               FeedbackSlot call_slot) const {
+JSTypeHintLowering::ReduceGetIteratorOperation(
+    const Operator* op, Node* receiver, Node* effect, Node* control,
+    FeedbackSlot load_iterator_slot, FeedbackSlot call_slot,
+    FeedbackSlot load_next_slot) const {
   DCHECK_EQ(IrOpcode::kJSGetIterator, op->opcode());
   if (Node* node = BuildDeoptIfFeedbackIsInsufficient(
-          load_slot, effect, control,
+          load_iterator_slot, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
   if (Node* node = BuildDeoptIfFeedbackIsInsufficient(
           call_slot, effect, control,
+          DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
+    return LoweringResult::Exit(node);
+  }
+  if (Node* node = BuildDeoptIfFeedbackIsInsufficient(
+          load_next_slot, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
     return LoweringResult::Exit(node);
   }
