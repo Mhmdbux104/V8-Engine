@@ -496,7 +496,12 @@ constexpr auto AsyncFunctionStackParameterDescriptor::registers() {
 }
 
 // static
-constexpr auto GetIteratorStackParameterDescriptor::registers() {
+constexpr auto GetIteratorLazyDeoptParameterDescriptor::registers() {
+  return RegisterArray();
+}
+
+// static
+constexpr auto CallIteratorLazyDeoptParameterDescriptor::registers() {
   return RegisterArray();
 }
 

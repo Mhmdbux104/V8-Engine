@@ -330,6 +330,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kIfSuccess: {
       // IfSuccess and IfException continuation only on throwing nodes.
       Node* input = NodeProperties::GetControlInput(node, 0);
+      if (input->op()->HasProperty(Operator::kNoThrow)) {
+        input->Print();
+      }
       CHECK(!input->op()->HasProperty(Operator::kNoThrow));
       CheckNotTyped(node);
       break;

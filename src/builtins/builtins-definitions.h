@@ -589,8 +589,9 @@ namespace internal {
   TFC(ResumeGeneratorBaseline, ResumeGeneratorBaseline)                        \
                                                                                \
   /* Iterator Protocol */                                                      \
-  TFC(GetIteratorWithFeedbackLazyDeoptContinuation, GetIteratorStackParameter) \
-  TFC(CallIteratorWithFeedbackLazyDeoptContinuation, SingleParameterOnStack)   \
+  TFC(GetIteratorLazyDeoptContinuation, GetIteratorLazyDeoptParameter)         \
+  TFC(CallIteratorLazyDeoptContinuation, CallIteratorLazyDeoptParameter)       \
+  TFC(GetIteratorBaseline, GetIteratorBaseline)                                \
                                                                                \
   /* Global object */                                                          \
   CPP(GlobalDecodeURI)                                                         \
