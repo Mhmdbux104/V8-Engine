@@ -630,13 +630,15 @@ const CloneObjectParameters& CloneObjectParametersOf(const Operator* op) {
 }
 
 std::ostream& operator<<(std::ostream& os, GetIteratorParameters const& p) {
-  return os << p.loadFeedback() << ", " << p.callFeedback();
+  return os << p.loadIteratorFeedback() << ", " << p.callFeedback() << ", "
+            << p.loadNextFeedback();
 }
 
 bool operator==(GetIteratorParameters const& lhs,
                 GetIteratorParameters const& rhs) {
-  return lhs.loadFeedback() == rhs.loadFeedback() &&
-         lhs.callFeedback() == rhs.callFeedback();
+  return lhs.loadIteratorFeedback() == rhs.loadIteratorFeedback() &&
+         lhs.callFeedback() == rhs.callFeedback() &&
+         lhs.loadNextFeedback() == rhs.loadNextFeedback();
 }
 
 bool operator!=(GetIteratorParameters const& lhs,
@@ -650,8 +652,9 @@ GetIteratorParameters const& GetIteratorParametersOf(const Operator* op) {
 }
 
 size_t hash_value(GetIteratorParameters const& p) {
-  return base::hash_combine(FeedbackSource::Hash()(p.loadFeedback()),
-                            FeedbackSource::Hash()(p.callFeedback()));
+  return base::hash_combine(FeedbackSource::Hash()(p.loadIteratorFeedback()),
+                            FeedbackSource::Hash()(p.callFeedback()),
+                            FeedbackSource::Hash()(p.loadNextFeedback()));
 }
 
 size_t hash_value(ForInMode const& mode) { return static_cast<uint8_t>(mode); }
@@ -1033,12 +1036,15 @@ const Operator* JSOperatorBuilder::LoadProperty(
 }
 
 const Operator* JSOperatorBuilder::GetIterator(
-    FeedbackSource const& load_feedback, FeedbackSource const& call_feedback) {
-  GetIteratorParameters access(load_feedback, call_feedback);
+    FeedbackSource const& load_iterator_feedback,
+    FeedbackSource const& call_feedback,
+    FeedbackSource const& load_next_feedback) {
+  GetIteratorParameters access(load_iterator_feedback, call_feedback,
+                               load_next_feedback);
   return zone()->New<Operator1<GetIteratorParameters>>(   // --
       IrOpcode::kJSGetIterator, Operator::kNoProperties,  // opcode
       "JSGetIterator",                                    // name
-      2, 1, 1, 1, 1, 2,                                   // counts
+      2, 1, 1, 2, 1, 2,                                   // counts
       access);                                            // parameter
 }
 

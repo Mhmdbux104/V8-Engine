@@ -289,8 +289,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   // Create an IteratorRecord with pre-allocated registers holding the next
   // method and iterator object.
-  IteratorRecord BuildGetIteratorRecord(Register iterator_next,
-                                        Register iterator_object,
+  IteratorRecord BuildGetIteratorRecord(RegisterList next_and_iterator,
                                         IteratorType hint);
 
   // Create an IteratorRecord allocating new registers to hold the next method
