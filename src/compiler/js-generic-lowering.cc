@@ -388,15 +388,18 @@ void JSGenericLowering::LowerJSGetIterator(Node* node) {
 
   JSGetIteratorNode n(node);
   GetIteratorParameters const& p = n.Parameters();
-  Node* load_slot =
-      jsgraph()->TaggedIndexConstant(p.loadFeedback().slot.ToInt());
+  Node* load_iterator_slot =
+      jsgraph()->TaggedIndexConstant(p.loadIteratorFeedback().slot.ToInt());
   Node* call_slot =
       jsgraph()->TaggedIndexConstant(p.callFeedback().slot.ToInt());
+  Node* load_next_slot =
+      jsgraph()->TaggedIndexConstant(p.loadNextFeedback().slot.ToInt());
   STATIC_ASSERT(n.FeedbackVectorIndex() == 1);
-  node->InsertInput(zone(), 1, load_slot);
+  node->InsertInput(zone(), 1, load_iterator_slot);
   node->InsertInput(zone(), 2, call_slot);
+  node->InsertInput(zone(), 3, load_next_slot);
 
-  ReplaceWithBuiltinCall(node, Builtin::kGetIteratorWithFeedback);
+  ReplaceWithBuiltinCall(node, Builtin::kGetIteratorBaseline);
 }
 
 void JSGenericLowering::LowerJSSetKeyedProperty(Node* node) {

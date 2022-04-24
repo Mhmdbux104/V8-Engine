@@ -3659,6 +3659,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                        HasPropertyLookupMode::kHasProperty);
   }
 
+  void GetIterator(TNode<Context> context, TNode<Object> receiver,
+                   TNode<TaggedIndex> load_iterator_slot,
+                   TNode<TaggedIndex> call_slot,
+                   TNode<TaggedIndex> load_next_slot,
+                   TNode<HeapObject> maybe_feedback_vector,
+                   TNode<Object>* iterator_out, TNode<Object>* next_method_out,
+                   UpdateFeedbackMode update_feedback_mode);
+
   void ForInPrepare(TNode<HeapObject> enumerator, TNode<UintPtrT> slot,
                     TNode<HeapObject> maybe_feedback_vector,
                     TNode<FixedArray>* cache_array_out,

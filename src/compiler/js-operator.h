@@ -802,16 +802,23 @@ const CloneObjectParameters& CloneObjectParametersOf(const Operator* op);
 // called. This is used as a parameter by JSGetIterator operator.
 class GetIteratorParameters final {
  public:
-  GetIteratorParameters(const FeedbackSource& load_feedback,
-                        const FeedbackSource& call_feedback)
-      : load_feedback_(load_feedback), call_feedback_(call_feedback) {}
+  GetIteratorParameters(const FeedbackSource& load_iterator_feedback,
+                        const FeedbackSource& call_feedback,
+                        const FeedbackSource& load_next_feedback)
+      : load_iterator_feedback_(load_iterator_feedback),
+        call_feedback_(call_feedback),
+        load_next_feedback_(load_next_feedback) {}
 
-  FeedbackSource const& loadFeedback() const { return load_feedback_; }
+  FeedbackSource const& loadIteratorFeedback() const {
+    return load_iterator_feedback_;
+  }
   FeedbackSource const& callFeedback() const { return call_feedback_; }
+  FeedbackSource const& loadNextFeedback() const { return load_next_feedback_; }
 
  private:
-  FeedbackSource const load_feedback_;
+  FeedbackSource const load_iterator_feedback_;
   FeedbackSource const call_feedback_;
+  FeedbackSource const load_next_feedback_;
 };
 
 bool operator==(GetIteratorParameters const&, GetIteratorParameters const&);
@@ -1104,8 +1111,9 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* ParseInt();
   const Operator* RegExpTest();
 
-  const Operator* GetIterator(FeedbackSource const& load_feedback,
-                              FeedbackSource const& call_feedback);
+  const Operator* GetIterator(FeedbackSource const& load_iterator_feedback,
+                              FeedbackSource const& call_feedback,
+                              FeedbackSource const& load_next_feedback);
 
  private:
   Zone* zone() const { return zone_; }
