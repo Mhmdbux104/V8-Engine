@@ -2274,9 +2274,16 @@ void BaselineCompiler::VisitResumeGenerator() {
 }
 
 void BaselineCompiler::VisitGetIterator() {
-  CallBuiltin<Builtin::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
-                                             IndexAsTagged(1),    // load_slot
-                                             IndexAsTagged(2));   // call_slot
+  CallBuiltin<Builtin::kGetIteratorBaseline>(
+      kInterpreterAccumulatorRegister,  // receiver
+      IndexAsTagged(1),                 // load_iterator_slot
+      IndexAsTagged(2),                 // call_slot
+      IndexAsTagged(3),                 // load_next_slot,
+      FeedbackVector());
+  interpreter::Register first = iterator().GetRegisterOperand(0);
+  interpreter::Register second(first.index() + 1);
+  __ StoreRegister(first, kReturnRegister0);
+  __ StoreRegister(second, kReturnRegister1);
 }
 
 void BaselineCompiler::VisitDebugger() {

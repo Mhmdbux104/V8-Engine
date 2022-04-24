@@ -2934,16 +2934,20 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
 // the result in the accumulator. If the result is not JSReceiver,
 // throw SymbolIteratorInvalid runtime exception.
 IGNITION_HANDLER(GetIterator, InterpreterAssembler) {
-  TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
+  TNode<Object> receiver = GetAccumulator();
   TNode<Context> context = GetContext();
   TNode<HeapObject> feedback_vector = LoadFeedbackVector();
-  TNode<TaggedIndex> load_slot = BytecodeOperandIdxTaggedIndex(1);
+  TNode<TaggedIndex> load_iterator_slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<TaggedIndex> call_slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<TaggedIndex> load_next_slot = BytecodeOperandIdxTaggedIndex(3);
 
-  TNode<Object> iterator =
-      CallBuiltin(Builtin::kGetIteratorWithFeedback, context, receiver,
-                  load_slot, call_slot, feedback_vector);
-  SetAccumulator(iterator);
+  TNode<Object> next_method;
+  TNode<Object> iterator;
+  GetIterator(context, receiver, load_iterator_slot, call_slot, load_next_slot,
+              feedback_vector, &iterator, &next_method,
+              UpdateFeedbackMode::kOptionalFeedback);
+  SetAccumulator(next_method);
+  StoreRegisterPairAtOperandIndex(next_method, iterator, 0);
   Dispatch();
 }
 

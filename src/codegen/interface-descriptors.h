@@ -73,8 +73,10 @@ namespace internal {
   V(CopyDataPropertiesWithExcludedPropertiesOnStack) \
   V(CppBuiltinAdaptor)                               \
   V(FastNewObject)                                   \
+  V(GetIteratorBaseline)                             \
   V(ForInPrepare)                                    \
-  V(GetIteratorStackParameter)                       \
+  V(GetIteratorLazyDeoptParameter)                   \
+  V(CallIteratorLazyDeoptParameter)                  \
   V(GetProperty)                                     \
   V(GrowArrayElements)                               \
   V(I32PairToBigInt)                                 \
@@ -1192,15 +1194,37 @@ class AsyncFunctionStackParameterDescriptor final
   static constexpr auto registers();
 };
 
-class GetIteratorStackParameterDescriptor final
+class GetIteratorLazyDeoptParameterDescriptor final
     : public StaticCallInterfaceDescriptor<
-          GetIteratorStackParameterDescriptor> {
+          GetIteratorLazyDeoptParameterDescriptor> {
  public:
-  DEFINE_PARAMETERS(kReceiver, kCallSlot, kFeedback, kResult)
-  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(), MachineType::AnyTagged(),
-                         MachineType::AnyTagged(), MachineType::AnyTagged())
-  DECLARE_DESCRIPTOR(GetIteratorStackParameterDescriptor)
+  DEFINE_RESULT_AND_PARAMETERS(2, kReceiver, kCallSlot, kLoadNextSlot,
+                               kFeedbackVector, kResult)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(
+      MachineType::AnyTagged(),  // result 1 (next method)
+      MachineType::AnyTagged(),  // result 2 (iterator)
+      MachineType::AnyTagged(),  // kReceiver
+      MachineType::AnyTagged(),  // kCallSlot
+      MachineType::AnyTagged(),  // kLoadNextSlot
+      MachineType::AnyTagged(),  // kFeedbackVector
+      MachineType::AnyTagged())  // kResult
+  DECLARE_DESCRIPTOR(GetIteratorLazyDeoptParameterDescriptor)
 
+  static constexpr auto registers();
+};
+
+class CallIteratorLazyDeoptParameterDescriptor final
+    : public StaticCallInterfaceDescriptor<
+          CallIteratorLazyDeoptParameterDescriptor> {
+ public:
+  DEFINE_RESULT_AND_PARAMETERS(2, kLoadNextSlot, kFeedbackVector, kResult)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(
+      MachineType::AnyTagged(),  // result 1 (next method)
+      MachineType::AnyTagged(),  // result 2 (iterator)
+      MachineType::AnyTagged(),  // kLoadNextSlot
+      MachineType::AnyTagged(),  // kFeedbackVector
+      MachineType::AnyTagged())  // kResult
+  DECLARE_DESCRIPTOR(CallIteratorLazyDeoptParameterDescriptor)
   static constexpr auto registers();
 };
 
@@ -1808,6 +1832,22 @@ class InterpreterCEntry2Descriptor
   DECLARE_DESCRIPTOR(InterpreterCEntry2Descriptor)
 
   static constexpr auto registers();
+};
+
+class GetIteratorBaselineDescriptor
+    : public StaticCallInterfaceDescriptor<GetIteratorBaselineDescriptor> {
+ public:
+  DEFINE_RESULT_AND_PARAMETERS(2, kReceiver, kLoadIteratorSlot, kCallSlot,
+                               kLoadNextSlot, kFeedbackVector)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(
+      MachineType::AnyTagged(),     // result 1 (next method)
+      MachineType::AnyTagged(),     // result 2 (iterator)
+      MachineType::AnyTagged(),     // kReceiver
+      MachineType::TaggedSigned(),  // kLoadIteratorSlot
+      MachineType::TaggedSigned(),  // kCallSlot
+      MachineType::TaggedSigned(),  // kLoadNextSlot
+      MachineType::AnyTagged())     // kFeedbackVector
+  DECLARE_DESCRIPTOR(GetIteratorBaselineDescriptor)
 };
 
 class ForInPrepareDescriptor

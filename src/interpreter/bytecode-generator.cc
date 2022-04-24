@@ -4833,11 +4833,12 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
   {
     RegisterAllocationScope register_scope(this);
-    RegisterList iterator_and_input = register_allocator()->NewRegisterList(2);
+    RegisterList triple = register_allocator()->NewRegisterList(3);
+    RegisterList next_and_iterator = triple.Truncate(2);
+    RegisterList iterator_and_input = triple.PopLeft();
     VisitForAccumulatorValue(expr->expression());
-    IteratorRecord iterator = BuildGetIteratorRecord(
-        register_allocator()->NewRegister() /* next method */,
-        iterator_and_input[0], iterator_type);
+    IteratorRecord iterator =
+        BuildGetIteratorRecord(next_and_iterator, iterator_type);
 
     Register input = iterator_and_input[1];
     builder()->LoadUndefined().StoreAccumulatorInRegister(input);
@@ -6289,7 +6290,13 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
       .CallRuntime(Runtime::kDynamicImportCall, args);
 }
 
-void BytecodeGenerator::BuildGetIterator(IteratorType hint) {
+// Returns an IteratorRecord which is valid for the lifetime of the current
+// register_allocation_scope.
+BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
+    RegisterList next_and_iterator, IteratorType hint) {
+  DCHECK_EQ(next_and_iterator.register_count(), 2);
+  Register next = next_and_iterator[0];
+  Register iterator = next_and_iterator[1];
   if (hint == IteratorType::kAsync) {
     RegisterAllocationScope scope(this);
 
@@ -6331,45 +6338,36 @@ void BytecodeGenerator::BuildGetIterator(IteratorType hint) {
         Runtime::kInlineCreateAsyncFromSyncIterator, sync_iter);
 
     builder()->Bind(&done);
+    builder()
+        ->StoreAccumulatorInRegister(iterator)
+        .LoadNamedProperty(iterator, ast_string_constants()->next_string(),
+                           feedback_index(feedback_spec()->AddLoadICSlot()))
+        .StoreAccumulatorInRegister(next);
   } else {
-    {
-      RegisterAllocationScope scope(this);
+    RegisterAllocationScope scope(this);
 
-      Register obj = register_allocator()->NewRegister();
-      int load_feedback_index =
-          feedback_index(feedback_spec()->AddLoadICSlot());
-      int call_feedback_index =
-          feedback_index(feedback_spec()->AddCallICSlot());
+    int load_iterator_feedback_index =
+        feedback_index(feedback_spec()->AddLoadICSlot());
+    int call_feedback_index = feedback_index(feedback_spec()->AddCallICSlot());
+    int load_next_feedback_index =
+        feedback_index(feedback_spec()->AddLoadICSlot());
 
-      // Let method be GetMethod(obj, @@iterator) and
-      // iterator be Call(method, obj). If iterator is
-      // not JSReceiver, then throw TypeError.
-      builder()->StoreAccumulatorInRegister(obj).GetIterator(
-          obj, load_feedback_index, call_feedback_index);
-    }
+    // Let method be GetMethod(obj, @@iterator) and
+    // iterator be Call(method, obj). If iterator is
+    // not JSReceiver, then throw TypeError. Then let
+    // next_method be GetMethod(iterator, @@next).
+
+    builder()->GetIterator(next_and_iterator, load_iterator_feedback_index,
+                           call_feedback_index, load_next_feedback_index);
   }
-}
 
-// Returns an IteratorRecord which is valid for the lifetime of the current
-// register_allocation_scope.
-BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
-    Register next, Register object, IteratorType hint) {
-  DCHECK(next.is_valid() && object.is_valid());
-  BuildGetIterator(hint);
-
-  builder()
-      ->StoreAccumulatorInRegister(object)
-      .LoadNamedProperty(object, ast_string_constants()->next_string(),
-                         feedback_index(feedback_spec()->AddLoadICSlot()))
-      .StoreAccumulatorInRegister(next);
-  return IteratorRecord(object, next, hint);
+  return IteratorRecord(iterator, next, hint);
 }
 
 BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
     IteratorType hint) {
-  Register next = register_allocator()->NewRegister();
-  Register object = register_allocator()->NewRegister();
-  return BuildGetIteratorRecord(next, object, hint);
+  RegisterList next_and_iterator = register_allocator()->NewRegisterList(2);
+  return BuildGetIteratorRecord(next_and_iterator, hint);
 }
 
 void BytecodeGenerator::BuildIteratorNext(const IteratorRecord& iterator,
