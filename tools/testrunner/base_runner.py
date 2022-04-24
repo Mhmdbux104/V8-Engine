@@ -23,6 +23,7 @@ sys.path.insert(
 
 
 from testrunner.local import command
+from testrunner.local import system_context
 from testrunner.local import testsuite
 from testrunner.local import utils
 from testrunner.test_config import TestConfig
@@ -309,18 +310,19 @@ class BaseTestRunner(object):
       except TestRunnerError:
         parser.print_help()
         raise
-
-      args = self._parse_test_args(args)
-      tests = self._load_testsuite_generators(args, options)
-      self._setup_env()
-      print(">>> Running tests for %s.%s" % (self.build_config.arch,
-                                             self.mode_options.label))
-      exit_code = self._do_execute(tests, args, options)
-      if exit_code == utils.EXIT_CODE_FAILURES and options.json_test_results:
-        print("Force exit code 0 after failures. Json test results file "
-              "generated with failure information.")
-        exit_code = utils.EXIT_CODE_PASS
-      return exit_code
+      context = system_context.FuchsiaSystemContext()
+      with context.main_process_context() as command_context:
+        args = self._parse_test_args(args)
+        tests = self._load_testsuite_generators(args, options, command_context)
+        self._setup_env()
+        print(">>> Running tests for %s.%s" % (self.build_config.arch,
+                                               self.mode_options.label))
+        exit_code = self._do_execute(tests, args, options, context, command_context)
+        if exit_code == utils.EXIT_CODE_FAILURES and options.json_test_results:
+          print("Force exit code 0 after failures. Json test results file "
+                "generated with failure information.")
+          exit_code = utils.EXIT_CODE_PASS
+        return exit_code
     except TestRunnerError:
       traceback.print_exc()
       return utils.EXIT_CODE_INTERNAL_ERROR
@@ -469,6 +471,7 @@ class BaseTestRunner(object):
 
     # Represents the OS where tests are run on. Same as host OS except for
     # Android, which is determined by build output.
+    # TODO: get this right for fuchsia
     if self.build_config.is_android:
       self.target_os = 'android'
     else:
@@ -630,9 +633,9 @@ class BaseTestRunner(object):
   def _get_default_suite_names(self):
     return []
 
-  def _load_testsuite_generators(self, args, options):
+  def _load_testsuite_generators(self, args, options, command_context):
     names = self._args_to_suite_names(args, options.test_root)
-    test_config = self._create_test_config(options)
+    test_config = self._create_test_config(options, command_context)
     variables = self._get_statusfile_variables(options)
 
     # Head generator with no elements
@@ -742,7 +745,7 @@ class BaseTestRunner(object):
     """Extra default flags specific to the test runner implementation."""
     return []
 
-  def _create_test_config(self, options):
+  def _create_test_config(self, options, command_context):
     timeout = options.timeout * self._timeout_scalefactor(options)
     return TestConfig(
         command_prefix=options.command_prefix,
@@ -757,6 +760,7 @@ class BaseTestRunner(object):
         timeout=timeout,
         verbose=options.verbose,
         regenerate_expected_files=options.regenerate_expected_files,
+        command_context=command_context,
     )
 
   def _timeout_scalefactor(self, options):
@@ -778,7 +782,7 @@ class BaseTestRunner(object):
     return factor
 
   # TODO(majeski): remove options & args parameters
-  def _do_execute(self, suites, args, options):
+  def _do_execute(self, suites, args, options, context, command_context):
     raise NotImplementedError()
 
   def _prepare_procs(self, procs):

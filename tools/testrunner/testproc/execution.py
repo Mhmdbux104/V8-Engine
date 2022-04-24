@@ -5,8 +5,11 @@
 import collections
 import traceback
 
+from contextlib import contextmanager
+
 from . import base
 from ..local import pool
+from ..local import fuchsia_adapter
 
 
 # Global function for multiprocessing, because pickling a static method doesn't
@@ -15,12 +18,15 @@ def run_job(job, process_context):
   return job.run(process_context)
 
 
-def create_process_context(result_reduction):
-  return ProcessContext(result_reduction)
+@contextmanager
+def create_process_context(result_reduction, fun, args):
+  with fun(*args) as command_context:
+    yield ProcessContext(result_reduction, command_context)
 
 
 JobResult = collections.namedtuple('JobResult', ['id', 'result'])
-ProcessContext = collections.namedtuple('ProcessContext', ['result_reduction'])
+ProcessContext = collections.namedtuple(
+    'ProcessContext', ['result_reduction', 'command_context'])
 
 
 class Job(object):
@@ -31,7 +37,7 @@ class Job(object):
     self.keep_output = keep_output
 
   def run(self, process_ctx):
-    output = self.cmd.execute()
+    output = process_ctx.command_context.execute(self.cmd)
     reduction = process_ctx.result_reduction if not self.keep_output else None
     result = self.outproc.process(output, reduction)
     return JobResult(self.test_id, result)
@@ -43,11 +49,13 @@ class ExecutionProc(base.TestProc):
   sends results to the previous processor.
   """
 
-  def __init__(self, jobs, outproc_factory=None):
+  def __init__(self, jobs, outproc_factory=None, system_context=None, command_context=None):
     super(ExecutionProc, self).__init__()
     self._pool = pool.Pool(jobs, notify_fun=self.notify_previous)
     self._outproc_factory = outproc_factory or (lambda t: t.output_proc)
     self._tests = {}
+    self._system_context = system_context
+    self._command_context = command_context
 
   def connect_to(self, next_proc):
     assert False, 'ExecutionProc cannot be connected to anything'
@@ -57,7 +65,7 @@ class ExecutionProc(base.TestProc):
         fn=run_job,
         gen=[],
         process_context_fn=create_process_context,
-        process_context_args=[self._prev_requirement],
+        process_context_args=[self._prev_requirement, self._system_context.worker_process_context, self._system_context.worker_process_args(self._command_context)],
     )
     for pool_result in it:
       self._unpack_result(pool_result)

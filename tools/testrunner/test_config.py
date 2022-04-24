@@ -20,7 +20,8 @@ class TestConfig(object):
                shell_dir,
                timeout,
                verbose,
-               regenerate_expected_files=False):
+               regenerate_expected_files=False,
+               command_context=None):
     self.command_prefix = command_prefix
     self.extra_flags = extra_flags
     self.isolates = isolates
@@ -34,3 +35,4 @@ class TestConfig(object):
     self.timeout = timeout
     self.verbose = verbose
     self.regenerate_expected_files = regenerate_expected_files
+    self.command_context = command_context

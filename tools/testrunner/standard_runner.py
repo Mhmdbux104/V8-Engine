@@ -279,7 +279,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     """Create processor for sequencing heavy tests on swarming."""
     return SequenceProc(options.max_heavy_tests) if options.swarming else None
 
-  def _do_execute(self, tests, args, options):
+  def _do_execute(self, tests, args, options, context, command_context):
     jobs = options.j
 
     print('>>> Running with test processors')
@@ -291,7 +291,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     outproc_factory = None
     if self.build_config.predictable:
       outproc_factory = predictable.get_outproc
-    execproc = ExecutionProc(jobs, outproc_factory)
+    execproc = ExecutionProc(jobs, outproc_factory, context, command_context)
     sigproc = self._create_signal_proc()
 
     procs = [

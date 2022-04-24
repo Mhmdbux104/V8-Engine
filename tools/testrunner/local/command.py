@@ -19,6 +19,15 @@ from ..objects import output
 BASE_DIR = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), '..' , '..', '..'))
 
+FUCHSIA_DIR = os.path.join(BASE_DIR, 'build', 'fuchsia')
+
+sys.path.insert(0, FUCHSIA_DIR)
+
+import device_target
+import fvdl_target
+import run_test_package
+
+
 SEM_INVALID_VALUE = -1
 SEM_NOGPFAULTERRORBOX = 0x0002  # Microsoft Platform SDK WinBase.h
 
@@ -327,6 +336,37 @@ class AndroidCommand(BaseCommand):
     )
 
 
+PACKAGE_PATHS = ['out/fuchsia/gen/test/unittests/v8_unittests/v8_unittests.far']
+
+
+class MyStream():
+  def __init__(self):
+    self.buffer = []
+
+  def print(self, text):
+    self.buffer.append(text)
+
+
+class FuchsiaCommand(BaseCommand):
+  def execute(self, command_context):
+    start_time = time.time()
+    st = MyStream()
+    # TODO: Use correct shell from test definition.
+    return_code = run_test_package.RunTest(
+        command_context.target, None, PACKAGE_PATHS, 'v8_unittests', '1',
+        self.args, command_context.run_package_args, command_context.kernel_logger,
+        print_stream=st)
+    duration = time.time() - start_time
+    return output.Output(
+        return_code,
+        False,  # TODO: Figure out timeouts.
+        '\n'.join(st.buffer),
+        '',  # No stderr available.
+        -1,  # No pid available.
+        duration,
+    )
+
+
 Command = None
 def setup(target_os, device):
   """Set the Command class to the OS-specific version."""
@@ -336,6 +376,8 @@ def setup(target_os, device):
     Command = AndroidCommand
   elif target_os == 'windows':
     Command = WindowsCommand
+  elif True:  # target_os == 'fuchsia':
+    Command = FuchsiaCommand
   else:
     Command = PosixCommand
 
