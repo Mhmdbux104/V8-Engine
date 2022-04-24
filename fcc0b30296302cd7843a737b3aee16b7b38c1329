@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2832852b_00479b70",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-24T17:13:10Z",
+      "side": 1,
+      "message": "I am very sorry to bother you. I changed `GetIterator` bytecode to write a `OperandType::kRegOutPair`, which includes next_method and iterator, to extend GetIterator to get the \"next\" method of the iterator. And in turbofan, I add two projection nodes with `JSGetIterator` as the next_method and iterator value edges. `JSGetIterator` will be reduced to `LoadNamed(receiver, @@iterator)`, `Call(iterator_method)` and `LoadNamed(iterator, @@next)` in `JSNativeContextSpecialization::ReduceJSGetIterator`. And I try to return multiple values as the projection values in `GetIteratorLazyDeoptContinuation` which is used when lazy deopt happens in loading `@@iterator` property in `JSNativeContextSpecialization::ReduceJSGetIterator`, but the return values are not be projected to the correct index, e.g. next_method is projected to the index 0 and iterator is projected to the index 1. I wonder how could I make the return values in the lazy deopt builtin like here `GetIteratorLazyDeoptContinuation`, correctly be projected into the subsequent projection nodes. I don\u0027t find a good way to do this. Could you please give me some guide about this? Thanks very much!",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 32
+      },
+      "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
