@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "c9bbb4a4c8351c51ff0c37394eefde412be855e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acd00dc_fe03db83",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-25T13:57:29Z",
+      "side": 1,
+      "message": "This silently dropped running all cctests. E.g. search for cctest in the output of one of the runs:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8815906621604195505/+/u/Check/stdout\n\nThis demonstrates how trappy all this is.\n\nI think the bug is this split? I assume it splits by all whitespace, e.g. line breaks and spaces. Now the line contains a space, so the prefixes are chopped of.\n\nHow about using splitlines() instead?",
+      "range": {
+        "startLine": 62,
+        "startChar": 42,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "c9bbb4a4c8351c51ff0c37394eefde412be855e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
