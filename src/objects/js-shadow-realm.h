@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_OBJECTS_JS_SHADOW_REALMS_H_
-#define V8_OBJECTS_JS_SHADOW_REALMS_H_
+#ifndef V8_OBJECTS_JS_SHADOW_REALM_H_
+#define V8_OBJECTS_JS_SHADOW_REALM_H_
 
 #include "src/objects/js-objects.h"
 #include "torque-generated/bit-fields.h"
@@ -36,4 +36,4 @@ class JSShadowRealm
 
 #include "src/objects/object-macros-undef.h"
 
-#endif  // V8_OBJECTS_JS_SHADOW_REALMS_H_
+#endif  // V8_OBJECTS_JS_SHADOW_REALM_H_
