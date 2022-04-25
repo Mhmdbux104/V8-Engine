@@ -106,7 +106,6 @@ void StubCache::Set(Name name, Map map, MaybeObject handler) {
   primary->key = StrongTaggedValue(name);
   primary->value = TaggedValue(handler);
   primary->map = StrongTaggedValue(map);
-  isolate()->counters()->megamorphic_stub_cache_updates()->Increment();
 }
 
 MaybeObject StubCache::Get(Name name, Map map) {

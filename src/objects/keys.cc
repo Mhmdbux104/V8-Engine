@@ -375,7 +375,6 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
     DCHECK(map->OnlyHasSimpleProperties());
     DCHECK_LE(enum_length, keys->length());
     DCHECK_EQ(enum_length, map->NumberOfEnumerableProperties());
-    isolate->counters()->enum_cache_hits()->Increment();
     return ReduceFixedArrayTo(isolate, keys, enum_length);
   }
 
@@ -386,13 +385,11 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
   // DescriptorArray with sufficient number of entries.
   if (enum_length <= keys->length()) {
     if (map->OnlyHasSimpleProperties()) map->SetEnumLength(enum_length);
-    isolate->counters()->enum_cache_hits()->Increment();
     return ReduceFixedArrayTo(isolate, keys, enum_length);
   }
 
   Handle<DescriptorArray> descriptors =
       Handle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
-  isolate->counters()->enum_cache_misses()->Increment();
 
   // Create the keys array.
   int index = 0;
