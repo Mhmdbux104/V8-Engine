@@ -2485,6 +2485,19 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   Bind(&done);
 }
 
+void MacroAssembler::TestCodeTIsMarkedForDeoptimization(Register codet,
+                                                        Register scratch) {
+  Ldr(scratch, FieldMemOperand(codet, Code::kCodeDataContainerOffset));
+  Ldr(scratch,
+      FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
+  Tst(scratch, Operand(1 << Code::kMarkedForDeoptimizationBit));
+}
+
+Operand MacroAssembler::ClearedValue() const {
+  return Operand(
+      static_cast<int32_t>(HeapObjectReference::ClearedValue(isolate()).ptr()));
+}
+
 Operand MacroAssembler::ReceiverOperand(Register arg_count) {
   return Operand(0);
 }

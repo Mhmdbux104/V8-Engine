@@ -1838,6 +1838,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
     DecodeField<Field>(reg, reg);
   }
 
+  void TestCodeTIsMarkedForDeoptimization(Register codet, Register scratch);
+  Operand ClearedValue() const;
+
   Operand ReceiverOperand(const Register arg_count);
 
   // ---- SMI and Number Utilities ----
