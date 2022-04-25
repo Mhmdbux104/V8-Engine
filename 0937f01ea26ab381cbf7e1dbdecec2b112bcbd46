@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0937f01ea26ab381cbf7e1dbdecec2b112bcbd46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e148e126_00af3756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-25T12:43:54Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "0937f01ea26ab381cbf7e1dbdecec2b112bcbd46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68847615_f1b239df",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-25T12:43:54Z",
+      "side": 1,
+      "message": "Nit complain by a non-pythonian: Is there a way to be less ad-hoc? To wait for the subprocess call instead of randomly sleep for 3 (seconds? miliseconds?)",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "0937f01ea26ab381cbf7e1dbdecec2b112bcbd46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
