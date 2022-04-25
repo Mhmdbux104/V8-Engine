@@ -16,6 +16,103 @@
       "message": "PTAL",
       "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e307d1ca_5cafbc5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T12:39:01Z",
+      "side": 1,
+      "message": "Thanks for the lengthy CL description; having this scope makes a lot of sense. The implementation could be improved a bit to reduce complexity, see comments.",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47c686e_79e37e53",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T12:39:01Z",
+      "side": 1,
+      "message": "This should be one line, using {base::in_place}. See https://en.cppreference.com/w/cpp/utility/in_place for the {std} definition of {in_place}.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272d4828_0b60a3a6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T12:39:01Z",
+      "side": 1,
+      "message": "This API looks unnecessarily complex. Why don\u0027t we either\n1) pass the thrower to {CompileLazy}, and leave the error-throwing code there, or\n2) allocate the thrower inside {ThrowLazyCompilationError}?",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 79
+      },
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11438e2_33b3c8f4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T12:39:01Z",
+      "side": 1,
+      "message": "This {NativeModule*} is really all you need, no need have a specific instance.",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccea6d50_5987b3aa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T12:39:01Z",
+      "side": 1,
+      "message": "It looks like those counters go unused in the end? If so, please remove them.",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
