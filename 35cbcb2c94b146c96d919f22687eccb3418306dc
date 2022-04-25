@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbde8c42_74524943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-25T08:09:01Z",
+      "side": 1,
+      "message": "@pthier: Can you PTAL at string.cc? I\u0027ve moved the NotifyObjectLayoutChange invocations down (after locking that mutex) and since you\u0027ve recently worked on that, I think it\u0027s good to check whether I am not breaking anything by doing that.",
+      "revId": "35cbcb2c94b146c96d919f22687eccb3418306dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb28f17_a20f1899",
