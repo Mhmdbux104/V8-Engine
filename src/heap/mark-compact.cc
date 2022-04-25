@@ -2538,10 +2538,10 @@ void MarkCompactCollector::ClearNonLiveReferences() {
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_WEAK_GLOBAL_HANDLES);
-    // We depend on `IterateWeakRootsForPhantomHandles()` being called before
-    // `ProcessOldCodeCandidates()` in order to identify flushed bytecode in the
-    // CPU profiler.
-    heap()->isolate()->global_handles()->IterateWeakRootsForPhantomHandles(
+    // We depend on `ClearPhantomHandlesAndResetYoungNodes()` being called
+    // before `ProcessOldCodeCandidates()` in order to identify flushed bytecode
+    // in the CPU profiler.
+    heap()->isolate()->global_handles()->ClearPhantomHandlesAndResetYoungNodes(
         &IsUnmarkedHeapObject);
   }
 
@@ -5420,6 +5420,8 @@ void MinorMarkCompactCollector::CollectGarbage() {
   CleanupPromotedPages();
 
   SweepArrayBufferExtensions();
+
+  heap()->isolate()->global_handles()->UpdateListOfYoungNodes();
 }
 
 void MinorMarkCompactCollector::MakeIterable(
