@@ -271,7 +271,9 @@ class V8_BASE_EXPORT OS {
     intptr_t aslr_slide;
   };
 
-  static std::vector<SharedLibraryAddress> GetSharedLibraryAddresses();
+  // The fp parameter is for testing, to pass a fake /proc/self/maps file.
+  static std::vector<SharedLibraryAddress> GetSharedLibraryAddresses(
+      FILE* fp = nullptr);
 
   // Support for the profiler.  Notifies the external profiling
   // process that a code moving garbage collection starts.  Can do
