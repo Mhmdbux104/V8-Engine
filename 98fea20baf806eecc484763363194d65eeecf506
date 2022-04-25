@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1fe2b2_3be3d62e",
+        "filename": "src/baseline/x64/baseline-assembler-x64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-25T07:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45d0c4c_081172cf",
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a03ac7c_faed249a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-22T11:18:50Z",
       "side": 1,
       "message": "This probably isn\u0027t architecture specific?",
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd6f55b_992aefd4",
+        "filename": "src/baseline/x64/baseline-assembler-x64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-25T07:54:40Z",
+      "side": 1,
+      "message": "Currently I think it\u0027s easier to keep the high-level operation as arch-specific BaselineAssembler code rather than defining a bunch of helper functions (LoadWeakValue, a low-level JumpIf, TestCodeTIsMarkedForDeopt, StoreClearedValue).",
+      "parentUuid": "3a03ac7c_faed249a",
       "revId": "98fea20baf806eecc484763363194d65eeecf506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51b4af8_8d7c3942",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-25T07:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f70ff8_0d345f9d",
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd37039_7c7c8f93",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-22T11:18:50Z",
       "side": 1,
       "message": "This seems turbofan specific right?",
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1343c787_bc7f4c72",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-25T07:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd37039_7c7c8f93",
       "revId": "98fea20baf806eecc484763363194d65eeecf506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
