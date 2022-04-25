@@ -197,7 +197,6 @@ v8_source_set("cctest_sources") {
     "test-circular-queue.cc",
     "test-code-stub-assembler.cc",
     "test-concurrent-prototype.cc",
-    "test-concurrent-transition-array.cc",
     "test-constantpool.cc",
     "test-conversions.cc",
     "test-cpu-profiler.cc",
