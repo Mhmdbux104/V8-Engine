@@ -244,6 +244,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa8fe76_cafba2d4",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-25T10:05:48Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.\nI guess that means that if we moved the definition of `OldSpace::ExternalBackingStoreBytes` to the .cc file, then the compiler wouldn\u0027t have complained about `OldSpace` anymore.\nRegardless, `CodeSpace` doesn\u0027t override any virtual methods, so I think the current solution is still preferable.",
+      "parentUuid": "1801548b_045d8cff",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5f3def_1c9c8d98",
