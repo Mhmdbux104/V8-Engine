@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24886bb6_5d1df05e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-25T23:13:19Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear why these are int32s while everything else in this function is a double.\n\nCan you add a comment to the top of this function explaining the use of numeric types throughout the function?",
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133fb828_f39133d9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-25T23:13:19Z",
+      "side": 1,
+      "message": "Typo: s/ns/mis/",
+      "range": {
+        "startLine": 5070,
+        "startChar": 13,
+        "endLine": 5070,
+        "endChar": 15
+      },
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fee1981_e3a802b2",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-25T23:13:19Z",
+      "side": 1,
+      "message": "Please add a constant for this (e.g., ParsedISO8601Duration::kEmpty).\n\nAlternatively, if you want to get fancier, you could use Optional (that may be overkill) or perhaps ParsedISO8601Duration shouldn\u0027t actually be a struct but a proper class. \n\nMy concern is I don\u0027t want \"-1\" to be used as a magic value in js-temporal-objects.cc; probably the constant is the simplest way to handle this.",
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
