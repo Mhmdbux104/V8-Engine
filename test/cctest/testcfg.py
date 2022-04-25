@@ -56,9 +56,11 @@ class TestLoader(testsuite.TestLoader):
       print(output.stderr)
       return []
 
+    test_prefix = '**>Test: '
     filtered_output = [
-        test for test in output.stdout.strip().split()
-        if test.startswith('test-')
+        test[len(test_prefix):]
+        for test in output.stdout.strip().splitlines()
+        if test.startswith(test_prefix)
     ]
     return sorted(filtered_output)
 

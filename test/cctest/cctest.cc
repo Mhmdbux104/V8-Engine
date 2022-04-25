@@ -337,7 +337,7 @@ i::Handle<i::JSFunction> Optimize(
 
 static void PrintTestList() {
   for (const auto& entry : g_cctests.Get()) {
-    printf("%s\n", entry.first.c_str());
+    printf("**>Test: %s\n", entry.first.c_str());
   }
 }
 
