@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77f6e8d_b5264fdf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-25T06:14:06Z",
+      "side": 1,
+      "message": "Yea, this particular example doesn\u0027t do what the user probably wants it to do; after deserializing the snapshot, foo is not Error any more. We don\u0027t support correctly identifiying built-in objects and deserializing them to the corresponding built-in.\n\nThrowing here sounds good.",
+      "parentUuid": "8a7727fa_97c38757",
+      "range": {
+        "startLine": 808,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 3
+      },
+      "revId": "39b161a3dcf7df18d2559403fdba9119f560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebc6481_fc9d3dd6",
