@@ -1645,10 +1645,11 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
 
 namespace {
 
-Maybe<bool> IcuFormatNumber(
+Maybe<icu::number::FormattedNumber> IcuFormatNumber(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
-    Handle<Object> numeric_obj, icu::number::FormattedNumber* formatted) {
+    Handle<Object> numeric_obj) {
+  icu::number::FormattedNumber formatted;
   // If it is BigInt, handle it differently.
   UErrorCode status = U_ZERO_ERROR;
   if (numeric_obj->IsBigInt()) {
@@ -1656,7 +1657,7 @@ Maybe<bool> IcuFormatNumber(
     Handle<String> big_int_string;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, big_int_string,
                                      BigInt::ToString(isolate, big_int),
-                                     Nothing<bool>());
+                                     Nothing<icu::number::FormattedNumber>());
     big_int_string = String::Flatten(isolate, big_int_string);
     DisallowGarbageCollection no_gc;
     const String::FlatContent& flat = big_int_string->GetFlatContent(no_gc);
@@ -1664,7 +1665,7 @@ Maybe<bool> IcuFormatNumber(
     DCHECK(flat.IsOneByte());
     const char* char_buffer =
         reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
-    *formatted = number_format.formatDecimal({char_buffer, length}, status);
+    formatted = number_format.formatDecimal({char_buffer, length}, status);
   } else {
     if (FLAG_harmony_intl_number_format_v3 && numeric_obj->IsString()) {
       // TODO(ftang) Correct the handling of string after the resolution of
@@ -1677,30 +1678,31 @@ Maybe<bool> IcuFormatNumber(
       if (flat.IsOneByte()) {
         const char* char_buffer =
             reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
-        *formatted = number_format.formatDecimal({char_buffer, length}, status);
+        formatted = number_format.formatDecimal({char_buffer, length}, status);
       } else {
         // We may have two bytes string such as "漢 123456789".substring(2)
         // The value will be "123456789" only in ASCII range, but encoded
         // in two bytes string.
         // ICU accepts UTF8 string, so if the source is two-byte encoded,
         // copy into a UTF8 string via ToCString.
-        *formatted = number_format.formatDecimal(
+        formatted = number_format.formatDecimal(
             {string->ToCString().get(), string->length()}, status);
       }
     } else {
       double number = numeric_obj->IsNaN()
                           ? std::numeric_limits<double>::quiet_NaN()
                           : numeric_obj->Number();
-      *formatted = number_format.formatDouble(number, status);
+      formatted = number_format.formatDouble(number, status);
     }
   }
   if (U_FAILURE(status)) {
     // This happen because of icu data trimming trim out "unit".
     // See https://bugs.chromium.org/p/v8/issues/detail?id=8641
-    THROW_NEW_ERROR_RETURN_VALUE(
-        isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<bool>());
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NewTypeError(MessageTemplate::kIcuError),
+                                 Nothing<icu::number::FormattedNumber>());
   }
-  return Just(true);
+  return Just(formatted);
 }
 
 Maybe<icu::Formattable> ToFormattable(Isolate* isolate, Handle<Object> obj,
@@ -2105,11 +2107,11 @@ MaybeHandle<String> JSNumberFormat::FormatNumeric(
     Handle<Object> numeric_obj) {
   DCHECK(numeric_obj->IsNumeric() || FLAG_harmony_intl_number_format_v3);
 
-  icu::number::FormattedNumber formatted;
-  Maybe<bool> maybe_format =
-      IcuFormatNumber(isolate, number_format, numeric_obj, &formatted);
+  Maybe<icu::number::FormattedNumber> maybe_format =
+      IcuFormatNumber(isolate, number_format, numeric_obj);
   MAYBE_RETURN(maybe_format, Handle<String>());
 
+  icu::number::FormattedNumber formatted = maybe_format.FromJust();
   return FormatToString(isolate, &formatted, &number_format,
                         numeric_obj->IsNaN());
 }
@@ -2122,10 +2124,10 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
       number_format->icu_number_formatter().raw();
   CHECK_NOT_NULL(fmt);
 
-  icu::number::FormattedNumber formatted;
-  Maybe<bool> maybe_format =
-      IcuFormatNumber(isolate, *fmt, numeric_obj, &formatted);
+  Maybe<icu::number::FormattedNumber> maybe_format =
+      IcuFormatNumber(isolate, *fmt, numeric_obj);
   MAYBE_RETURN(maybe_format, Handle<JSArray>());
+  icu::number::FormattedNumber formatted = maybe_format.FromJust();
 
   return FormatToJSArray(isolate, &formatted, fmt, numeric_obj->IsNaN(), false);
 }
