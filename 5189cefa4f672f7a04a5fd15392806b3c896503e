@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7faad1_356dccd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-25T15:53:13Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "5189cefa4f672f7a04a5fd15392806b3c896503e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7f6c90_8263fff4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-25T15:53:13Z",
+      "side": 1,
+      "message": "This line fixes a second bug.",
+      "range": {
+        "startLine": 6511,
+        "startChar": 6,
+        "endLine": 6511,
+        "endChar": 51
+      },
+      "revId": "5189cefa4f672f7a04a5fd15392806b3c896503e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
