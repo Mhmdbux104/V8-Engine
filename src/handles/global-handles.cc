@@ -1302,7 +1302,7 @@ void GlobalHandles::UpdateAndCompactListOfYoungNode(
   size_t last = 0;
   for (T* node : *node_list) {
     DCHECK(node->is_in_young_list());
-    if (node->IsInUse()) {
+    if (node->IsInUse() && node->state() != T::NEAR_DEATH) {
       if (ObjectInYoungGeneration(node->object())) {
         (*node_list)[last++] = node;
         isolate_->heap()->IncrementNodesCopiedInNewSpace();
@@ -1391,26 +1391,18 @@ void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate,
   callback(data);
 }
 
-bool GlobalHandles::InRecursiveGC(unsigned gc_processing_counter) {
-  return gc_processing_counter != post_gc_processing_count_;
-}
-
 void GlobalHandles::PostGarbageCollectionProcessing(
     GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags) {
   // Process weak global handle callbacks. This must be done after the
   // GC is completely done, because the callbacks may invoke arbitrary
   // API functions.
   DCHECK_EQ(Heap::NOT_IN_GC, isolate_->heap()->gc_state());
-  const unsigned post_processing_count = ++post_gc_processing_count_;
-  bool synchronous_second_pass =
+  const bool synchronous_second_pass =
       isolate_->heap()->IsTearingDown() ||
       (gc_callback_flags &
        (kGCCallbackFlagForced | kGCCallbackFlagCollectAllAvailableGarbage |
         kGCCallbackFlagSynchronousPhantomCallbackProcessing)) != 0;
   InvokeOrScheduleSecondPassPhantomCallbacks(synchronous_second_pass);
-  if (InRecursiveGC(post_processing_count)) return;
-
-  UpdateListOfYoungNodes();
 }
 
 void GlobalHandles::IterateStrongRoots(RootVisitor* v) {
