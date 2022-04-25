@@ -16,6 +16,23 @@
       "message": "\u003e Patch Set 10:\n\u003e \n\u003e 📍 Job complete.\n\u003e \n\u003e See results at: https://pinpoint-dot-chromeperf.appspot.com/job/10882b7f4a0000\n\nThere is no significant regression problem now 😊.",
       "revId": "673c7b26b43ceed79f2ee7addd8767d897fb0797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696c07ad_c52ba862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T09:08:26Z",
+      "side": 1,
+      "message": "Nice, then let\u0027s give it a go.",
+      "revId": "673c7b26b43ceed79f2ee7addd8767d897fb0797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
