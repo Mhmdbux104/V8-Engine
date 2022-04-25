@@ -1167,12 +1167,40 @@ V8_INLINE bool GlobalHandles::ResetWeakNodeIfDead(
 }
 
 DISABLE_CFI_PERF
-void GlobalHandles::IterateWeakRootsForPhantomHandles(
+void GlobalHandles::ClearPhantomHandlesAndResetYoungNodes(
     WeakSlotCallbackWithHeap should_reset_handle) {
+#ifdef DEBUG
+  for (auto* node : young_nodes_) {
+    DCHECK(node->is_in_young_list());
+    DCHECK(!node->IsInUse() || node->state() == Node::NEAR_DEATH);
+  }
+#endif  // DEBUG
+  isolate()->heap()->IncrementNodesDiedInNewSpace(
+      static_cast<int>(young_nodes_.size()));
+  young_nodes_.clear();
+  young_nodes_.shrink_to_fit();
+
   for (Node* node : *regular_nodes_) {
+    node->set_in_young_list(false);
+
     if (node->IsWeakRetainer()) ResetWeakNodeIfDead(node, should_reset_handle);
   }
+
+#ifdef DEBUG
+  for (auto* traced_young_node : traced_young_nodes_) {
+    DCHECK(traced_young_node->is_in_young_list());
+    DCHECK(!traced_young_node->IsInUse() ||
+           traced_young_node->state() == TracedNode::NEAR_DEATH);
+  }
+#endif  // DEBUG
+  isolate()->heap()->IncrementNodesDiedInNewSpace(
+      static_cast<int>(traced_young_nodes_.size()));
+  traced_young_nodes_.clear();
+  traced_young_nodes_.shrink_to_fit();
+
   for (TracedNode* node : *traced_nodes_) {
+    node->set_in_young_list(false);
+
     if (!node->IsInUse()) continue;
     // Detect unreachable nodes first.
     if (!node->markbit()) {
@@ -1296,23 +1324,24 @@ void GlobalHandles::InvokeSecondPassPhantomCallbacks() {
   running_second_pass_callbacks_ = false;
 }
 
+namespace {
+
 template <typename T>
-void GlobalHandles::UpdateAndCompactListOfYoungNode(
-    std::vector<T*>* node_list) {
+void UpdateListOfYoungNodesImpl(Isolate* isolate, std::vector<T*>* node_list) {
   size_t last = 0;
   for (T* node : *node_list) {
     DCHECK(node->is_in_young_list());
-    if (node->IsInUse()) {
+    if (node->IsInUse() && node->state() != T::NEAR_DEATH) {
       if (ObjectInYoungGeneration(node->object())) {
         (*node_list)[last++] = node;
-        isolate_->heap()->IncrementNodesCopiedInNewSpace();
+        isolate->heap()->IncrementNodesCopiedInNewSpace();
       } else {
         node->set_in_young_list(false);
-        isolate_->heap()->IncrementNodesPromoted();
+        isolate->heap()->IncrementNodesPromoted();
       }
     } else {
       node->set_in_young_list(false);
-      isolate_->heap()->IncrementNodesDiedInNewSpace();
+      isolate->heap()->IncrementNodesDiedInNewSpace(1);
     }
   }
   DCHECK_LE(last, node_list->size());
@@ -1320,9 +1349,11 @@ void GlobalHandles::UpdateAndCompactListOfYoungNode(
   node_list->shrink_to_fit();
 }
 
+}  // namespace
+
 void GlobalHandles::UpdateListOfYoungNodes() {
-  UpdateAndCompactListOfYoungNode(&young_nodes_);
-  UpdateAndCompactListOfYoungNode(&traced_young_nodes_);
+  UpdateListOfYoungNodesImpl(isolate_, &young_nodes_);
+  UpdateListOfYoungNodesImpl(isolate_, &traced_young_nodes_);
 }
 
 template <typename T>
@@ -1391,26 +1422,18 @@ void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate,
   callback(data);
 }
 
-bool GlobalHandles::InRecursiveGC(unsigned gc_processing_counter) {
-  return gc_processing_counter != post_gc_processing_count_;
-}
-
 void GlobalHandles::PostGarbageCollectionProcessing(
     GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags) {
   // Process weak global handle callbacks. This must be done after the
   // GC is completely done, because the callbacks may invoke arbitrary
   // API functions.
   DCHECK_EQ(Heap::NOT_IN_GC, isolate_->heap()->gc_state());
-  const unsigned post_processing_count = ++post_gc_processing_count_;
-  bool synchronous_second_pass =
+  const bool synchronous_second_pass =
       isolate_->heap()->IsTearingDown() ||
       (gc_callback_flags &
        (kGCCallbackFlagForced | kGCCallbackFlagCollectAllAvailableGarbage |
         kGCCallbackFlagSynchronousPhantomCallbackProcessing)) != 0;
   InvokeOrScheduleSecondPassPhantomCallbacks(synchronous_second_pass);
-  if (InRecursiveGC(post_processing_count)) return;
-
-  UpdateListOfYoungNodes();
 }
 
 void GlobalHandles::IterateStrongRoots(RootVisitor* v) {
