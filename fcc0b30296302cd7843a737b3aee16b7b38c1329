@@ -22,6 +22,30 @@
       },
       "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be888d91_8c03451d",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T09:02:32Z",
+      "side": 1,
+      "message": "First of all, you\u0027ll need two continuation builtins -- one for the @@iterator deopt, and one for the @@next deopt. Otherwise, I\u0027m not sure I understand the question, GetIteratorLazyDeoptContinuation shouldn\u0027t be projected into subsequent nodes, it should return to the interpreter.",
+      "parentUuid": "2832852b_00479b70",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 32
+      },
+      "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
