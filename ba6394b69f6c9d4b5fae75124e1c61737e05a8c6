@@ -33,6 +33,23 @@
       "message": "PTAL",
       "revId": "ba6394b69f6c9d4b5fae75124e1c61737e05a8c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21405dae_c2407908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-25T16:43:47Z",
+      "side": 1,
+      "message": "Hi, as per https://v8.dev/docs/contribute, have you signed https://cla.developers.google.com/about/google-individual already?",
+      "revId": "ba6394b69f6c9d4b5fae75124e1c61737e05a8c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
