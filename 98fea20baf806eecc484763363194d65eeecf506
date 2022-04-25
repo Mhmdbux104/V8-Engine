@@ -225,6 +225,30 @@
       },
       "revId": "98fea20baf806eecc484763363194d65eeecf506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a7224f_22d51a96",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T11:49:33Z",
+      "side": 1,
+      "message": "Ignore me, I missed the ResetFeedbackVectorOsrUrgency change where we keep the maybe_has_optimized_osr_code bit.",
+      "parentUuid": "570960b9_7345c17f",
+      "range": {
+        "startLine": 2207,
+        "startChar": 8,
+        "endLine": 2207,
+        "endChar": 35
+      },
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
