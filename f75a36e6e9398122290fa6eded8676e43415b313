@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51232779_9a761dc0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T13:31:00Z",
+      "side": 1,
+      "message": "nit: stray \u0027//\u0027",
+      "revId": "f75a36e6e9398122290fa6eded8676e43415b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
