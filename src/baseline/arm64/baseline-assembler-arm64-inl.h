@@ -484,7 +484,7 @@ void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
                                                 FeedbackSlot slot,
                                                 Label* on_result,
                                                 Label::Distance) {
-  Label fallthrough;
+  Label fallthrough, clear_slot;
   LoadTaggedPointerField(scratch_and_result, feedback_vector,
                          FeedbackVector::OffsetOfElementAt(slot.ToInt()));
   __ LoadWeakValue(scratch_and_result, scratch_and_result, &fallthrough);
@@ -492,14 +492,16 @@ void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
   // Is it marked_for_deoptimization? If yes, clear the slot.
   {
     ScratchRegisterScope temps(this);
-    Register scratch = temps.AcquireScratch();
-    __ TestCodeTIsMarkedForDeoptimization(scratch_and_result, scratch);
-    __ B(eq, on_result);
-    __ Mov(scratch, __ ClearedValue());
-    StoreTaggedFieldNoWriteBarrier(
-        feedback_vector, FeedbackVector::OffsetOfElementAt(slot.ToInt()),
-        scratch);
+    __ JumpIfCodeTIsMarkedForDeoptimization(
+        scratch_and_result, temps.AcquireScratch(), &clear_slot);
+    __ B(on_result);
   }
+
+  __ bind(&clear_slot);
+  __ Mov(scratch_and_result, __ ClearedValue());
+  StoreTaggedFieldNoWriteBarrier(
+      feedback_vector, FeedbackVector::OffsetOfElementAt(slot.ToInt()),
+      scratch_and_result);
 
   __ bind(&fallthrough);
   Move(scratch_and_result, 0);

@@ -1936,8 +1936,8 @@ void BaselineCompiler::VisitJumpLoop() {
     __ LoadWord8Field(osr_state, feedback_vector,
                       FeedbackVector::kOsrStateOffset);
     const int loop_depth = iterator().GetImmediateOperand(1);
-    __ JumpIfImmediate(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
-                       &osr_not_armed, Label::kNear);
+    __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
+                  &osr_not_armed, Label::kNear);
 
     Label osr;
     Register maybe_target_code = D::MaybeTargetCodeRegister();

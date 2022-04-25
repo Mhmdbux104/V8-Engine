@@ -891,8 +891,7 @@ bool FinalizeDeferredUnoptimizedCompilationJobs(
   return true;
 }
 
-// A wrapper to access either the OSR optimized code cache (one per native
-// context), or the optimized code cache slot on the feedback vector.
+// A wrapper to access the optimized code cache slots on the feedback vector.
 class OptimizedCodeCache : public AllStatic {
  public:
   static V8_WARN_UNUSED_RESULT MaybeHandle<CodeT> Get(
@@ -938,7 +937,6 @@ class OptimizedCodeCache : public AllStatic {
     const CodeKind kind = compilation_info->code_kind();
     if (!CodeKindIsStoredInOptimizedCodeCache(kind)) return;
 
-    // Cache optimized code.
     Handle<JSFunction> function = compilation_info->closure();
     Handle<CodeT> code = ToCodeT(compilation_info->code(), isolate);
     const BytecodeOffset osr_offset = compilation_info->osr_offset();

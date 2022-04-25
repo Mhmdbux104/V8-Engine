@@ -2485,12 +2485,22 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   Bind(&done);
 }
 
-void MacroAssembler::TestCodeTIsMarkedForDeoptimization(Register codet,
-                                                        Register scratch) {
-  Ldr(scratch, FieldMemOperand(codet, Code::kCodeDataContainerOffset));
-  Ldr(scratch,
-      FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
-  Tst(scratch, Operand(1 << Code::kMarkedForDeoptimizationBit));
+void MacroAssembler::JumpIfCodeTIsMarkedForDeoptimization(
+    Register codet, Register scratch, Label* if_marked_for_deoptimization) {
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    Ldr(scratch.W(),
+        FieldMemOperand(codet, CodeDataContainer::kKindSpecificFlagsOffset));
+    Tbnz(scratch.W(), Code::kMarkedForDeoptimizationBit,
+         if_marked_for_deoptimization);
+
+  } else {
+    LoadTaggedPointerField(
+        scratch, FieldMemOperand(codet, Code::kCodeDataContainerOffset));
+    Ldr(scratch.W(),
+        FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
+    Tbnz(scratch.W(), Code::kMarkedForDeoptimizationBit,
+         if_marked_for_deoptimization);
+  }
 }
 
 Operand MacroAssembler::ClearedValue() const {
