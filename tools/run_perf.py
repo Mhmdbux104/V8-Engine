@@ -24,6 +24,13 @@ The suite json format is expected to be:
   "retry_count": <how many times to retry failures (in addition to first try)",
   "retry_count_XXX": <how many times to retry failures for arch XXX>
   "resources": [<js file to be moved to android device>, ...]
+  "variants": [
+    {
+      "name": <name of the variant>,
+      "flags": [<flag to the test file>, ...],
+      <other suite properties>
+    }, ...
+  ]
   "main": <main js perf runner file>,
   "results_regexp": <optional regexp>,
   "results_processor": <optional python results processor script>,
@@ -57,6 +64,10 @@ The results_regexp will be applied to the processed output.
 
 A suite without "tests" is considered a performance test itself.
 
+Variants can be used to run different configurations at the current level. This
+essentially copies the sub suites at the current level and can be used to avoid
+duplicating a lot of nested "tests" were for instance only the "flags" change.
+
 Full example (suite with one runner):
 {
   "path": ["."],
@@ -81,10 +92,15 @@ Full example (suite with several runners):
 {
   "path": ["."],
   "owners": ["username@chromium.org", "otherowner@google.com"],
-  "flags": ["--expose-gc"],
   "archs": ["ia32", "x64"],
+  "flags": ["--expose-gc"]},
   "run_count": 5,
   "units": "score",
+  "variants:" {
+    {"name": "default", "flags": []},
+    {"name": "future",  "flags": ["--future"]},
+    {"name": "noopt",   "flags": ["--noopt"]},
+  }
   "tests": [
     {"name": "Richards",
      "path": ["richards"],
@@ -243,7 +259,7 @@ class ResultTracker(object):
     Returns:
       True if specified confidence level have been achieved.
     """
-    if not isinstance(graph_config, TraceConfig):
+    if not isinstance(graph_config, LeafTraceConfig):
       return all(self.HasEnoughRuns(child, confidence_level)
                  for child in graph_config.children)
 
@@ -300,6 +316,11 @@ class Node(object):
   def children(self):
     return self._children
 
+  def __iter__(self):
+    yield self
+    for child in self.children:
+      yield from iter(child)
+
 
 class DefaultSentinel(Node):
   """Fake parent node with all default values."""
@@ -321,6 +342,10 @@ class DefaultSentinel(Node):
     self.units = 'score'
     self.total = False
     self.owners = []
+    self.main = None
+
+  def __str__(self):
+    return type(self).__name__
 
 
 class GraphConfig(Node):
@@ -338,6 +363,11 @@ class GraphConfig(Node):
     assert isinstance(suite.get('flags', []), list)
     assert isinstance(suite.get('test_flags', []), list)
     assert isinstance(suite.get('resources', []), list)
+
+    # Only used by child classes
+    self.main = suite.get('main', parent.main)
+    # Keep parent for easier debugging
+    self.parent = parent
 
     # Accumulated values.
     self.path = parent.path[:] + suite.get('path', [])
@@ -385,11 +415,30 @@ class GraphConfig(Node):
   def name(self):
     return '/'.join(self.graphs)
 
+  def __str__(self):
+    return "%s(%s)" % (type(self).__name__, self.name)
 
-class TraceConfig(GraphConfig):
+
+class VariantConfig(GraphConfig):
+  """Represents an intermediate node that has children that are all
+  variants of each other"""
+
+  def __init__(self, suite, parent, arch):
+    super(VariantConfig, self).__init__(suite, parent, arch)
+    assert "variants" in suite
+    for variant in suite.get('variants'):
+      assert "variants" not in variant, \
+        "Cannot directly nest variants:" + str(variant)[:100]
+      assert "name" in variant, \
+          "Variant must have 'name' property: " + str(variant)[:100]
+      assert len(variant) >= 2, \
+          "Variant must define other properties than 'name': " + str(variant)
+
+
+class LeafTraceConfig(GraphConfig):
   """Represents a leaf in the suite tree structure."""
   def __init__(self, suite, parent, arch):
-    super(TraceConfig, self).__init__(suite, parent, arch)
+    super(LeafTraceConfig, self).__init__(suite, parent, arch)
     assert self.results_regexp
     assert self.owners
 
@@ -403,6 +452,14 @@ class TraceConfig(GraphConfig):
     Returns:
       The raw extracted result value or None if an error occurred.
     """
+
+    if len(self.children) > 0:
+      results_for_total = []
+      for trace in self.children:
+        result = trace.ConsumeOutput(output, result_tracker)
+        if result:
+          results_for_total.append(result)
+
     result = None
     stddev = None
 
@@ -435,16 +492,50 @@ class TraceConfig(GraphConfig):
     return result
 
 
-class RunnableConfig(GraphConfig):
+class TraceConfig(GraphConfig):
+  """
+  A TraceConfig contains either TraceConfigs or LeafTraceConfigs
+  """
+
+  def ConsumeOutput(self, output, result_tracker):
+    """Processes test run output and updates result tracker.
+
+    Args:
+      output: Output object from the test run.
+      result_tracker: ResultTracker object to be updated.
+      count: Index of the test run (used for better logging).
+    """
+    results_for_total = []
+    for trace in self.children:
+      result = trace.ConsumeOutput(output, result_tracker)
+      if result:
+        results_for_total.append(result)
+
+    if self.total:
+      # Produce total metric only when all traces have produced results.
+      if len(self.children) != len(results_for_total):
+        result_tracker.AddError(
+            'Not all traces have produced results. Can not compute total for '
+            '%s.' % self.name)
+        return
+
+      # Calculate total as a the geometric mean for results from all traces.
+      total_trace = LeafTraceConfig(
+          {
+              'name': 'Total',
+              'units': self.children[0].units
+          }, self, self.arch)
+      result_tracker.AddTraceResult(total_trace,
+                                    GeometricMean(results_for_total), '')
+
+
+class RunnableConfig(TraceConfig):
   """Represents a runnable suite definition (i.e. has a main file).
   """
   def __init__(self, suite, parent, arch):
     super(RunnableConfig, self).__init__(suite, parent, arch)
     self.arch = arch
-
-  @property
-  def main(self):
-    return self._suite.get('main', '')
+    assert self.main, "No main file provided for a RunnableConfig"
 
   def ChangeCWD(self, suite_path):
     """Changes the cwd to to path defined in the current graph.
@@ -491,58 +582,46 @@ class RunnableConfig(GraphConfig):
     if self.results_processor:
       output = RunResultsProcessor(self.results_processor, output, count)
 
-    results_for_total = []
-    for trace in self.children:
-      result = trace.ConsumeOutput(output, result_tracker)
-      if result:
-        results_for_total.append(result)
-
-    if self.total:
-      # Produce total metric only when all traces have produced results.
-      if len(self.children) != len(results_for_total):
-        result_tracker.AddError(
-            'Not all traces have produced results. Can not compute total for '
-            '%s.' % self.name)
-        return
-
-      # Calculate total as a the geometric mean for results from all traces.
-      total_trace = TraceConfig(
-          {'name': 'Total', 'units': self.children[0].units}, self, self.arch)
-      result_tracker.AddTraceResult(
-          total_trace, GeometricMean(results_for_total), '')
+    self.ConsumeOutput(output, result_tracker)
 
 
-class RunnableTraceConfig(TraceConfig, RunnableConfig):
+class RunnableLeafTraceConfig(LeafTraceConfig, RunnableConfig):
   """Represents a runnable suite definition that is a leaf."""
   def __init__(self, suite, parent, arch):
-    super(RunnableTraceConfig, self).__init__(suite, parent, arch)
+    super(RunnableLeafTraceConfig, self).__init__(suite, parent, arch)
 
   def ProcessOutput(self, output, result_tracker, count):
     result_tracker.AddRunnableDuration(self, output.duration)
     self.ConsumeOutput(output, result_tracker)
 
 
-def MakeGraphConfig(suite, arch, parent):
+def MakeGraphConfig(suite, parent, arch):
+  clazz = GetGraphConfigClass(suite, parent)
+  return clazz(suite, parent, arch)
+
+
+def GetGraphConfigClass(suite, parent):
   """Factory method for making graph configuration objects."""
-  if isinstance(parent, RunnableConfig):
-    # Below a runnable can only be traces.
-    return TraceConfig(suite, parent, arch)
+  if isinstance(parent, TraceConfig):
+    if suite.get("tests"):
+      return TraceConfig
+    return LeafTraceConfig
   elif suite.get('main') is not None:
     # A main file makes this graph runnable. Empty strings are accepted.
     if suite.get('tests'):
       # This graph has subgraphs (traces).
-      return RunnableConfig(suite, parent, arch)
+      return RunnableConfig
     else:
       # This graph has no subgraphs, it's a leaf.
-      return RunnableTraceConfig(suite, parent, arch)
+      return RunnableLeafTraceConfig
   elif suite.get('tests'):
     # This is neither a leaf nor a runnable.
-    return GraphConfig(suite, parent, arch)
+    return GraphConfig
   else:  # pragma: no cover
-    raise Exception('Invalid suite configuration.')
+    raise Exception('Invalid suite configuration.' + str(suite)[:200])
 
 
-def BuildGraphConfigs(suite, arch, parent):
+def BuildGraphConfigs(suite, parent, arch):
   """Builds a tree structure of graph objects that corresponds to the suite
   configuration.
   """
@@ -551,9 +630,19 @@ def BuildGraphConfigs(suite, arch, parent):
   if arch not in suite.get('archs', SUPPORTED_ARCHS):
     return None
 
-  graph = MakeGraphConfig(suite, arch, parent)
-  for subsuite in suite.get('tests', []):
-    BuildGraphConfigs(subsuite, arch, graph)
+  variants = suite.get('variants', [])
+  if len(variants) == 0:
+    graph = MakeGraphConfig(suite, parent, arch)
+    for subsuite in suite.get('tests', []):
+      BuildGraphConfigs(subsuite, graph, arch)
+  else:
+    graph = VariantConfig(suite, parent, arch)
+    variant_class = GetGraphConfigClass(suite, parent)
+    for variant_suite in variants:
+      variant_graph = variant_class(variant_suite, graph, arch)
+      graph.AppendChild(variant_graph)
+      for subsuite in suite.get('tests', []):
+        BuildGraphConfigs(subsuite, variant_graph, arch)
   parent.AppendChild(graph)
   return graph
 
@@ -1061,7 +1150,12 @@ def Main(argv):
 
       # Build the graph/trace tree structure.
       default_parent = DefaultSentinel(default_binary_name)
-      root = BuildGraphConfigs(suite, args.arch, default_parent)
+      root = BuildGraphConfigs(suite, default_parent, args.arch)
+
+      if logging.DEBUG >= logging.root.level:
+        logging.debug("Config tree:")
+        for node in iter(root):
+          logging.debug("  %s", node)
 
       # Callback to be called on each node on traversal.
       def NodeCB(node):
