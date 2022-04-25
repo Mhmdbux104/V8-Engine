@@ -46,6 +46,30 @@
       },
       "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5add0e53_75ccd9ef",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-25T12:07:42Z",
+      "side": 1,
+      "message": "Thanks very much for the reply! Get it. And I wonder how could I write the return values from lazy deopt continuation builtins to the registers specified by the kRegOutPair when it returns to the interpreter frame after the lazy deopt continuation builtin. In the interpreter, `GetIterator` bytecode will write the kRegOutPair with the next method and the iterator.\n```\nIGNITION_HANDLER(GetIterator, InterpreterAssembler) {\n  ...\n  GetIterator(context, receiver, load_iterator_slot, call_slot, load_next_slot,\n              feedback_vector, \u0026iterator, \u0026next_method,\n              UpdateFeedbackMode::kOptionalFeedback);\n  SetAccumulator(next_method);\n  // Write the kRegOutPair with next_method and iterator.\n  StoreRegisterPairAtOperandIndex(next_method, iterator, 0);\n  Dispatch();\n}\n```\nAnd when the lazy deopt happens, `GetIteratorLazyDeoptContinuation` will also return the next method and the iterator.\n```\nTF_BUILTIN(GetIteratorLazyDeoptContinuation, IteratorBuiltinsAssembler) {\n  ...\n  Bind(\u0026end);\n  // Return the next method and the iterator\n  Return(next_method, iterator);\n}\n```\nI wonder how could I make the returned \nnext method and iterator saved into the registers specified by the kRegOutPair in the interpreter frame when it returns to the interpreter. Thanks!",
+      "parentUuid": "be888d91_8c03451d",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 32
+      },
+      "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
