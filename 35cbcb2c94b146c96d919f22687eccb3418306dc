@@ -50,6 +50,24 @@
       "message": "Since UncompiledDataWithPreparseData is a subtype of UncompiledDataWithoutPreparseData, we shouldn\u0027t need to invalidate recorded slots (no possible tagged-\u003euntagged overwrites). So we should be able to change that thir argument to kNo. I will do this in a follow-up CL though.",
       "revId": "35cbcb2c94b146c96d919f22687eccb3418306dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58b52b3_e017d1f2",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-25T13:57:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fb28f17_a20f1899",
+      "revId": "35cbcb2c94b146c96d919f22687eccb3418306dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
