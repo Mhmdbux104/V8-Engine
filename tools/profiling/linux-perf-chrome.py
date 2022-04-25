@@ -14,7 +14,7 @@ import time
 import psutil
 import multiprocessing
 
-renderer_cmd_file = Path(__file__).parent / 'linux-perf-renderer-cmd.sh'
+renderer_cmd_file = Path(__file__).parent / 'linux-perf-chrome-renderer-cmd.sh'
 assert renderer_cmd_file.is_file()
 renderer_cmd_prefix = f"{renderer_cmd_file} --perf-data-prefix=chrome_renderer"
 
@@ -157,6 +157,8 @@ with tempfile.TemporaryDirectory(prefix="chrome-") as tmp_dir_path:
   if options.timeout is None:
     try:
       subprocess.check_call(cmd)
+      log("Waiting for linux-perf to flush all perf data")
+      time.sleep(3)
     except:
       log("ERROR running perf record")
   else:
@@ -169,8 +171,8 @@ with tempfile.TemporaryDirectory(prefix="chrome-") as tmp_dir_path:
       if "chrome" in child.name() or "content_shell" in child.name():
         print(f"  quitting PID={child.pid}")
         child.send_signal(signal.SIGQUIT)
-    # Wait for linux-perf to write out files
-    time.sleep(1)
+    log("Waiting for linux-perf to flush all perf data")
+    time.sleep(3)
     return_status = process.poll()
     if return_status is None:
       log("Force quitting linux-perf")
