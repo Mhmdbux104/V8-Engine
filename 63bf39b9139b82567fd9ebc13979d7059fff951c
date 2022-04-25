@@ -1,0 +1,520 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad270a9b_27d650ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "Overall looks awesome!\n\nI just did a high-level review round now.\nWill do another more in-depth review tomorrow.",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e1b774_c5e8579c",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: Comment doesn\u0027t seem to be accurate for this method.",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49589cc_855b13f2",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: \"Wrong\" indentation. This probably also messed up the indentation of this whole method.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398e7971_7b5d5ffd",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: I think this comment also requires an update.",
+      "range": {
+        "startLine": 481,
+        "startChar": 3,
+        "endLine": 481,
+        "endChar": 49
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762a7da3_f7bf9fa9",
+        "filename": "tools/system-analyzer/log/code.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "to be honest I don\u0027t know this \"JavaDoc style annotation in JS\". But as you are annotating a member variable and not a parameter here, I think it should be `@type`?",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db890a4b_c761ca7e",
+        "filename": "tools/system-analyzer/log/code.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "Duplicate getter for name.\nI suppose this one should be removed, since `name` was added.",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628263ab_95d7e113",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: Maybe const values for direction instead of `1` and `-1` makes this easier to understand.",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d22b00_f42b9706",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: Can you remove the default values for the parameters? I don\u0027t think they make a lot of sense and having default values for the first 2 parameters, but not the last also isn\u0027t really useful.",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4a786f_2c9790c5",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "not sure, but shouldn\u0027t this be `\u003e\u003d`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac337400_64b38422",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: +\" insertionIndex\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869d6e11_f21a4725",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10c743c_eec94e5c",
+        "filename": "tools/system-analyzer/profiling.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon",
+      "range": {
+        "startLine": 198,
+        "startChar": 52,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91d38cb_db45ba70",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: missing `\u003e`",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6721e6ad_fd7f16f3",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: missing `\u003e`",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60447424_9a4f06c3",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "missing \"trick\". scr ;)",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d5962a_2c962124",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: missing `\u003e`",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3f8053_0fea339f",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: missing `\u003e`",
+      "range": {
+        "startLine": 73,
+        "startChar": 35,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4934f6eb_0e94bebe",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 127,
+        "startChar": 27,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48880979_50df1cf8",
+        "filename": "tools/system-analyzer/view/profiler-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: remove \"the\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 61,
+        "endLine": 155,
+        "endChar": 64
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde82204_aebce5fc",
+        "filename": "tools/system-analyzer/view/timeline/timeline-overview.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a4ada0_60cdb494",
+        "filename": "tools/system-analyzer/view/timeline/timeline-overview.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon",
+      "range": {
+        "startLine": 145,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 50
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e23ac5_b443bb79",
+        "filename": "tools/system-analyzer/view/timeline/timeline-overview.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 37
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e492819_de5da319",
+        "filename": "tools/system-analyzer/view/timeline/timeline-overview.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon\n\nthe missing semicolon also seems to mess up indentation on the next lines.",
+      "range": {
+        "startLine": 258,
+        "startChar": 51,
+        "endLine": 258,
+        "endChar": 52
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8989113_5521b1cb",
+        "filename": "tools/system-analyzer/view/timeline/timeline-overview.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-25T15:03:10Z",
+      "side": 1,
+      "message": "nit: semicolon",
+      "range": {
+        "startLine": 259,
+        "startChar": 29,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "63bf39b9139b82567fd9ebc13979d7059fff951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
