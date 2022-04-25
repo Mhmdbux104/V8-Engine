@@ -16,6 +16,29 @@
       "message": "Alright, ports done, ptal again.",
       "revId": "cde5d9ab00b879ec67a659fc89b8e645b508b4d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c080f6f_f5d4d79d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T11:54:42Z",
+      "side": 1,
+      "message": "maybe you should static_assert here (and in the baseline code) that `kMaybeHasOptimizedOsrCode::encode(true) \u003d\u003d kOsrUrgency::kMax + 1`, since you\u0027re relying on it for this being a single check.",
+      "range": {
+        "startLine": 2182,
+        "startChar": 12,
+        "endLine": 2182,
+        "endChar": 36
+      },
+      "revId": "cde5d9ab00b879ec67a659fc89b8e645b508b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
