@@ -50,6 +50,160 @@
       "message": "code-generator.* LGTM",
       "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2482d4c_88ddfb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a number of comments.\nIf the trap-handler now depends on Wasm being enabled, we should as a next step move it into the wasm directory.",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923e95da_b0638905",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "Is this \"#endif\" has a comment, the line below should also have it.",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3f0182_5f8bed15",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4c0b91_5a52e2ef",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d33c8a_6bee7a2c",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 454,
+        "startChar": 11,
+        "endLine": 454,
+        "endChar": 33
+      },
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f1cbeb_6a6c9fb9",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "Newline before this line?",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aff9951_0a093a25",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "Can we move this block down, separated by newlines, like the existing conditional includes?",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576d83e0_b1fb8ad6",
+        "filename": "src/execution/thread-local-top.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-25T11:07:40Z",
+      "side": 1,
+      "message": "Newline before this line, please.",
+      "revId": "3e1615a57a1b31d1d54429e125766db0d60c0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
