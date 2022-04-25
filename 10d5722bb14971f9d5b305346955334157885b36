@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88a5460e_30851c0e",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-25T16:01:52Z",
+      "side": 1,
+      "message": "Made this now cleaner:\n\n  VariantConfig\n   RunnableConfig\n    LeafTraceConfig\n    ...\n    LeafTraceConfig\n    TraceConfig\n      LeafTraceConfig\n      ...\n      LeafTraceConfig\n    ...\n    TraceConfig\n     ...\n     \nRenamed `TraceConfig` \u003d\u003e LeafTraceConfig",
+      "parentUuid": "d40e06ef_8be7a0b4",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37e98e8_254e9c05",
         "filename": "tools/run_perf.py",
         "patchSetId": 4
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Ups, missed this, suite_copy was supposed to be used.\n\nFor now I chose the most simple approach, just overwriting it.\nI could inject an unused GraphConfig and set the new one as children to have the same-ish behavior with other properties.",
       "parentUuid": "f37e98e8_254e9c05",
+      "range": {
+        "startLine": 610,
+        "startChar": 24,
+        "endLine": 610,
+        "endChar": 31
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0c1b1c_9020097d",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-25T16:01:52Z",
+      "side": 1,
+      "message": "Piped through `main` to make this work out of the box with combining flags.",
+      "parentUuid": "b8032cc0_d00a14ed",
       "range": {
         "startLine": 610,
         "startChar": 24,
