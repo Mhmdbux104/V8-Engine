@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6bfd91_8afd33cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-25T09:34:34Z",
+      "side": 1,
+      "message": "Marking as abandoned to clean out our CL lists.",
+      "revId": "8a8f0a667fe39849f7fc3b3d0cabf4b3f624df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
