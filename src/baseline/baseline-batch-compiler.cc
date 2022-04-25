@@ -198,7 +198,7 @@ class ConcurrentBaselineCompiler {
   explicit ConcurrentBaselineCompiler(Isolate* isolate) : isolate_(isolate) {
     if (FLAG_concurrent_sparkplug) {
       job_handle_ = V8::GetCurrentPlatform()->PostJob(
-          TaskPriority::kUserVisible,
+          TaskPriority::kUserBlocking,
           std::make_unique<JobDispatcher>(isolate_, &incoming_queue_,
                                           &outgoing_queue_));
     }
