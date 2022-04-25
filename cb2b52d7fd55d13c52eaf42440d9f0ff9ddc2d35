@@ -220,6 +220,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1801548b_045d8cff",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-04-25T09:54:16Z",
+      "side": 1,
+      "message": "Indeed it\u0027s not the compiler bailing out.\n\nThe difference is that `MapSpace`/`CompactionSpace` have their own vtables (they override some virtual functions). However, these vtables are not emitted in this translation unit (the empty .cc file that includes \"paged-spaces.h\"), because the so-called \u0027key-function\u0027 is not defined in that translation unit (for `CompactionSpace` this function is `RefillLabMain()`, you can read about the key-function here: https://gcc.gnu.org/wiki/VerboseDiagnostics#missing_vtable).\n\nSince the vtable is not emitted in that translation unit, the compiler doesn\u0027t complain about the inline function being used before defined. If you define `RefillLabMain` out-of-line in this translation unit, the compiler will emit the vtable for `CompactionSpace` and the compiler will complain again.\n\nI\u0027ve created a minimized example to play around: https://godbolt.org/z/Gs5nhWYG1",
+      "parentUuid": "2bcebaa5_23e263d4",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5f3def_1c9c8d98",
