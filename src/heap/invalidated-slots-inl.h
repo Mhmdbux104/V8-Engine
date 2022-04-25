@@ -5,8 +5,10 @@
 #ifndef V8_HEAP_INVALIDATED_SLOTS_INL_H_
 #define V8_HEAP_INVALIDATED_SLOTS_INL_H_
 
+#include "src/base/logging.h"
 #include "src/heap/invalidated-slots.h"
 #include "src/heap/spaces.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/objects-inl.h"
 #include "src/utils/allocation.h"
 
@@ -35,8 +37,10 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
   DCHECK_IMPLIES(remembered_set_type_ != OLD_TO_OLD, offset > 0);
 
   if (offset < invalidated_size_) {
+    if (!invalidated_live_) return false;
     if (offset == 0) return true;
     HeapObject invalidated_object = HeapObject::FromAddress(invalidated_start_);
+    DCHECK_IMPLIES(marking_state_, marking_state_->IsBlack(invalidated_object));
     DCHECK(MarkCompactCollector::IsMapOrForwarded(invalidated_object.map()));
     return invalidated_object.IsValidSlot(invalidated_object.map(), offset);
   }
@@ -48,13 +52,17 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
 void InvalidatedSlotsFilter::NextInvalidatedObject() {
   invalidated_start_ = next_invalidated_start_;
   invalidated_size_ = next_invalidated_size_;
+  invalidated_live_ = next_invalidated_live_;
 
   if (iterator_ == iterator_end_) {
     next_invalidated_start_ = sentinel_;
     next_invalidated_size_ = 0;
+    next_invalidated_live_ = false;
   } else {
     next_invalidated_start_ = iterator_->first.address();
     next_invalidated_size_ = iterator_->second;
+    next_invalidated_live_ =
+        marking_state_ ? marking_state_->IsBlack(iterator_->first) : true;
     iterator_++;
   }
 }
