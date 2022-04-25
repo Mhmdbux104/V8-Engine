@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8264512_b98ca765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T12:53:24Z",
+      "side": 1,
+      "message": "Tobias, do you know the answer to the question in https://chromium-review.googlesource.com/c/v8/v8/+/3600533/5/src/builtins/builtins-iterator-gen.cc#487 ? Do we have functionality for deopt continuation builtins to set multiple return values on multiple registers?",
+      "revId": "8bafdf0fd66fd37b663bdeb44d5b15fe56057d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
