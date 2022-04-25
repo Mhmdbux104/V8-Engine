@@ -196,8 +196,9 @@ inline bool ObjectInYoungGeneration(Object object) {
   // v8_use_third_party_heap.
   if (FLAG_single_generation) return false;
   if (object.IsSmi()) return false;
-  return heap_internals::MemoryChunk::FromHeapObject(HeapObject::cast(object))
-      ->InYoungGeneration();
+  auto* chunk =
+      heap_internals::MemoryChunk::FromHeapObject(HeapObject::cast(object));
+  return chunk->InYoungGeneration();
 }
 
 inline bool IsReadOnlyHeapObject(HeapObject object) {

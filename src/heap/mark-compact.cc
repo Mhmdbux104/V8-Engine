@@ -2543,6 +2543,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     // CPU profiler.
     heap()->isolate()->global_handles()->IterateWeakRootsForPhantomHandles(
         &IsUnmarkedHeapObject);
+    heap()->isolate()->global_handles()->ClearListOfYoungNodes();
   }
 
   {
@@ -5420,6 +5421,8 @@ void MinorMarkCompactCollector::CollectGarbage() {
   CleanupPromotedPages();
 
   SweepArrayBufferExtensions();
+
+  heap()->isolate()->global_handles()->UpdateListOfYoungNodes();
 }
 
 void MinorMarkCompactCollector::MakeIterable(
