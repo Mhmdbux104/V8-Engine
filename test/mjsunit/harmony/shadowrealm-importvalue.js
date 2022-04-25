@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 // Flags: --harmony-shadow-realm --allow-natives-syntax
+// Resources: test/mjsunit/harmony/shadowrealm-skip-1.mjs
+// Resources: test/mjsunit/harmony/shadowrealm-skip-2-throw.mjs
 
 var shadowRealm = new ShadowRealm();
 globalThis.foobar = 'outer-scope';
