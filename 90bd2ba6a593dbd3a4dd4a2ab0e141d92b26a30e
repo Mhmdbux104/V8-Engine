@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354de484_2ac7ea0d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-25T06:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81bf45b7_538dfe8d",
+      "range": {
+        "startLine": 807,
+        "startChar": 5,
+        "endLine": 807,
+        "endChar": 25
+      },
+      "revId": "90bd2ba6a593dbd3a4dd4a2ab0e141d92b26a30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65fcb70_a51b18e0",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-25T06:14:06Z",
       "side": 1,
       "message": "Mega-nit: these are wrapped to something shorter than 80 columns, you could increase the width here.",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 32
+      },
+      "revId": "90bd2ba6a593dbd3a4dd4a2ab0e141d92b26a30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382ff34c_8da658c4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-25T06:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65fcb70_a51b18e0",
       "range": {
         "startLine": 806,
         "startChar": 0,
