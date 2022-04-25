@@ -125,6 +125,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa908bd4_4e545cec",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T11:32:19Z",
+      "side": 1,
+      "message": "if we have a feedback vector, we probably don\u0027t need this check. Maybe DCHECK?",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 54
+      },
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfd37039_7c7c8f93",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 11
@@ -154,6 +177,52 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dfd37039_7c7c8f93",
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589473db_e7958e60",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T11:32:19Z",
+      "side": 1,
+      "message": "deferred?",
+      "range": {
+        "startLine": 2179,
+        "startChar": 42,
+        "endLine": 2179,
+        "endChar": 69
+      },
+      "revId": "98fea20baf806eecc484763363194d65eeecf506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570960b9_7345c17f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-25T11:32:19Z",
+      "side": 1,
+      "message": "this means that we\u0027ll only try TF OSR code once maybe_has_optimized_osr_code is set, or urgency is high enough, right? Should we not consider checking the feedback slot unconditionally? We already load the FBV for the osr_state check so it shouldn\u0027t be much more expensive. Then we could even get rid of maybe_has_optimized_osr_code entirely, so that existence of OSR code is not wiped on function entry?",
+      "range": {
+        "startLine": 2207,
+        "startChar": 8,
+        "endLine": 2207,
+        "endChar": 35
+      },
       "revId": "98fea20baf806eecc484763363194d65eeecf506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
