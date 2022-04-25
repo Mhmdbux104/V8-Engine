@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c81cb2b_6d21149f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-04-25T14:49:48Z",
+      "side": 1,
+      "message": "Hello Tobias, do you have a design doc that can share externally? This sounds like a major milestone of the year. What\u0027s the goal/purpose of this?",
+      "revId": "e4cc6ed44b61d4431d3efcda3a1a298c1155719d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
