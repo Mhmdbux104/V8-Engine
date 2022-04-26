@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f42a39ad_354a162f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T13:33:40Z",
+      "side": 1,
+      "message": "Given that we have a pending TODO to replace PageAllocator API with VirtualAddressSpace, how about delaying API refactoring until that point? I can add a TODO to consider combining `DiscardSystemPages` with `DecommitPages`.",
+      "parentUuid": "8b9f0466_5cd8b7a2",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ee9926_abb538cd",
         "filename": "include/v8-platform.h",
         "patchSetId": 8
