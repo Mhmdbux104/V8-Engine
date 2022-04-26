@@ -526,6 +526,10 @@ class Heap {
   V8_EXPORT_PRIVATE HeapObject CreateFillerObjectAt(
       Address addr, int size, ClearRecordedSlots clear_slots_mode);
 
+  HeapObject CreateFillerObjectAt(Address addr, int size,
+                                  ClearFreedMemoryMode clear_memory_mode,
+                                  ClearRecordedSlots clear_slots_mode);
+
   void CreateFillerObjectAtBackground(Address addr, int size,
                                       ClearFreedMemoryMode clear_memory_mode);
 
@@ -1108,7 +1112,6 @@ class Heap {
 
   // The runtime uses this function to notify potentially unsafe object layout
   // changes that require special synchronization with the concurrent marker.
-  // The old size is the size of the object before layout change.
   // By default recorded slots in the object are invalidated. Pass
   // InvalidateRecordedSlots::kNo if this is not necessary or to perform this
   // manually.
@@ -1116,6 +1119,12 @@ class Heap {
       HeapObject object, const DisallowGarbageCollection&,
       InvalidateRecordedSlots invalidate_recorded_slots =
           InvalidateRecordedSlots::kYes);
+
+  // The runtime uses this function to inform the GC of object size changes. The
+  // GC will fill this area with a filler object and might clear recorded slots
+  // in that area.
+  void NotifyObjectSizeChange(HeapObject, int old_size, int new_size,
+                              ClearRecordedSlots clear_recorded_slots);
 
 #ifdef VERIFY_HEAP
   // This function checks that either
@@ -1805,6 +1814,9 @@ class Heap {
   CreateFillerObjectAt(Address addr, int size,
                        ClearFreedMemoryMode clear_memory_mode =
                            ClearFreedMemoryMode::kDontClearFreedMemory);
+
+  V8_EXPORT_PRIVATE HeapObject CreateFillerObjectAndClearSlots(
+      Address addr, int size, ClearRecordedSlots clear_slots_mode);
 
   // Range write barrier implementation.
   template <int kModeMask, typename TSlot>
