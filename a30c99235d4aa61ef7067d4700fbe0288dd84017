@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e60b46d1_e60b5933",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-26T13:34:49Z",
+      "side": 1,
+      "message": "Printing the number on each line still has the problem that we might miss lines in the end. E.g. if we only read the first 3 lines, the code won\u0027t complain. It\u0027d be more secure to print the test number in the end as a kind of checksum. Then we read this line separately and compare the final number of tests to the reported number.",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 15
+      },
+      "revId": "a30c99235d4aa61ef7067d4700fbe0288dd84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "973790c7_0f1a2ff9",
         "filename": "test/cctest/testcfg.py",
         "patchSetId": 5
@@ -14,6 +37,30 @@
       "writtenOn": "2022-04-26T11:22:32Z",
       "side": 1,
       "message": "do you think this is necessary? I added it in case `test_nums` was empty",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "a30c99235d4aa61ef7067d4700fbe0288dd84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed6b5b2_ee443d25",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-26T13:34:49Z",
+      "side": 1,
+      "message": "It\u0027s ok to have it. Doesn\u0027t hurt.",
+      "parentUuid": "973790c7_0f1a2ff9",
       "range": {
         "startLine": 70,
         "startChar": 4,
