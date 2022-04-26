@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a34e88_15ef319a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T08:57:50Z",
+      "side": 1,
+      "message": "Please add a Bug: (maybe last/next cleanup\u0027s Friday\u0027s one).",
+      "revId": "cd88bc272864671fe19f2b46f43a146e145a3909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e58033_208ded87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T08:57:50Z",
+      "side": 1,
+      "message": "lgtm with suggestion to keep some counters for now",
+      "revId": "cd88bc272864671fe19f2b46f43a146e145a3909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
