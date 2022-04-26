@@ -150,11 +150,11 @@ class Vector {
                      input.size() * sizeof(S) / sizeof(T));
   }
 
-  bool operator==(const Vector<const T> other) const {
+  V8_INLINE bool operator==(const Vector<const T> other) const {
     return std::equal(begin(), end(), other.begin(), other.end());
   }
 
-  bool operator!=(const Vector<const T> other) const {
+  V8_INLINE bool operator!=(const Vector<const T> other) const {
     return !operator==(other);
   }
 

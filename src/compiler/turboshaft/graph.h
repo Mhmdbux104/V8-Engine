@@ -12,6 +12,7 @@
 #include <type_traits>
 
 #include "src/base/iterator.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
 #include "src/compiler/turboshaft/operations.h"
@@ -220,7 +221,15 @@ class Block {
     return result;
   }
 
+  Block* LastPredecessor() const { return last_predecessor_; }
+  Block* NeigboringPredecessor() const { return neighboring_predecessor_; }
   bool HasPredecessors() const { return last_predecessor_ != nullptr; }
+
+  void SetOrigin(const Block* origin) {
+    DCHECK_NULL(origin_);
+    origin_ = origin;
+  }
+  const Block* Origin() const { return origin_; }
 
   OpIndex begin() const {
     DCHECK(begin_.valid());
@@ -243,6 +252,7 @@ class Block {
   BlockIndex index_ = BlockIndex::Invalid();
   Block* last_predecessor_ = nullptr;
   Block* neighboring_predecessor_ = nullptr;
+  const Block* origin_ = nullptr;
 #ifdef DEBUG
   Graph* graph_ = nullptr;
 #endif
@@ -342,7 +352,7 @@ class Graph {
     return result;
   }
 
-  bool Add(Block* block) {
+  V8_INLINE bool Add(Block* block) {
     DCHECK_EQ(block->graph_, this);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
     bool deferred = true;
@@ -364,6 +374,7 @@ class Graph {
 
   void Finalize(Block* block) {
     DCHECK(!block->end_.valid());
+    DCHECK(next_operation_index().valid());
     block->end_ = next_operation_index();
   }
 
@@ -435,12 +446,16 @@ class Graph {
 
   base::iterator_range<ConstOperationIterator> operations(OpIndex begin,
                                                           OpIndex end) const {
+    DCHECK(begin.valid());
+    DCHECK(end.valid());
     return {ConstOperationIterator(begin, this),
             ConstOperationIterator(end, this)};
   }
 
   base::iterator_range<MutableOperationIterator> operations(OpIndex begin,
                                                             OpIndex end) {
+    DCHECK(begin.valid());
+    DCHECK(end.valid());
     return {MutableOperationIterator(begin, this),
             MutableOperationIterator(end, this)};
   }
