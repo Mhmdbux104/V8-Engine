@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4ac7db_33ce55b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-26T09:09:50Z",
+      "side": 1,
+      "message": "lgtm with optional suggestions",
+      "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9845cb27_f8b5b08e",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-26T09:09:50Z",
+      "side": 1,
+      "message": "Maybe it\u0027s worth adding an early exit for the case where `deopt_exit_offset \u003d\u003d it.current_offset()`?\n\n(I think I had this suggestion on the original CL too)",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 5
+      },
+      "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132c686e_d2efc97f",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-26T09:09:50Z",
+      "side": 1,
+      "message": "add a \"should deoptimize\" helper? or is that overkill?",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
