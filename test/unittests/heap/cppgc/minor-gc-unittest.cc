@@ -63,8 +63,15 @@ struct OtherType<Large> {
 }  // namespace
 
 class MinorGCTest : public testing::TestWithHeap {
+  static cppgc::Heap::HeapOptions GetOptions() {
+    auto opts = cppgc::Heap::HeapOptions::Default();
+    opts.generation_support =
+        cppgc::Heap::GenerationSupport::kYoungAndOldGenerations;
+    return opts;
+  }
+
  public:
-  MinorGCTest() {
+  MinorGCTest() : testing::TestWithHeap(GetOptions()) {
     CollectMajor();
     SimpleGCedBase::destructed_objects = 0;
   }
