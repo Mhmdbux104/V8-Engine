@@ -69,7 +69,7 @@ class CompactInterpreterFrameState;
   V(Call)                  \
   V(Constant)              \
   V(InitialValue)          \
-  V(LoadField)             \
+  V(LoadTaggedField)       \
   V(LoadGlobal)            \
   V(LoadNamedGeneric)      \
   V(Phi)                   \
@@ -295,10 +295,17 @@ class ValueLocation {
     operand_ = compiler::ConstantOperand(args...);
   }
 
-  Register AssignedRegister() const {
-    return Register::from_code(
-        compiler::AllocatedOperand::cast(operand_).register_code());
+  Register AssignedGeneralRegister() const {
+    DCHECK(!IsDoubleRegister());
+    return compiler::AllocatedOperand::cast(operand_).GetRegister();
   }
+
+  DoubleRegister AssignedDoubleRegister() const {
+    DCHECK(IsDoubleRegister());
+    return compiler::AllocatedOperand::cast(operand_).GetDoubleRegister();
+  }
+
+  bool IsDoubleRegister() const { return operand_.IsDoubleRegister(); }
 
   const compiler::InstructionOperand& operand() const { return operand_; }
   const compiler::InstructionOperand& operand() { return operand_; }
@@ -351,7 +358,7 @@ class DeoptInfo {
   CheckpointedInterpreterState state;
   InputLocation* input_locations = nullptr;
   Label deopt_entry_label;
-  int deopt_index = -1;
+  int translation_index = -1;
 };
 
 class EagerDeoptInfo : public DeoptInfo {
@@ -774,6 +781,17 @@ class ValueNode : public Node {
             ValueRepresentation::kFloat64);
   }
 
+  constexpr MachineRepresentation GetMachineRepresentation() const {
+    switch (properties().value_representation()) {
+      case ValueRepresentation::kTagged:
+        return MachineRepresentation::kTagged;
+      case ValueRepresentation::kInt32:
+        return MachineRepresentation::kWord32;
+      case ValueRepresentation::kFloat64:
+        return MachineRepresentation::kFloat64;
+    }
+  }
+
   void AddRegister(Register reg) {
     DCHECK(!use_double_register());
     registers_with_result_.set(reg);
@@ -811,8 +829,8 @@ class ValueNode : public Node {
   compiler::AllocatedOperand allocation() const {
     if (has_register()) {
       return compiler::AllocatedOperand(compiler::LocationOperand::REGISTER,
-                                        MachineRepresentation::kTagged,
-                                        registers_with_result_.first().code());
+                                        GetMachineRepresentation(),
+                                        FirstRegisterCode());
     }
     DCHECK(is_spilled());
     return compiler::AllocatedOperand::cast(spill_or_hint_);
@@ -832,6 +850,13 @@ class ValueNode : public Node {
     } else {
       registers_with_result_ = kEmptyRegList;
     }
+  }
+
+  int FirstRegisterCode() const {
+    if (use_double_register()) {
+      return double_registers_with_result_.first().code();
+    }
+    return registers_with_result_.first().code();
   }
 
   // Rename for better pairing with `end_id`.
@@ -1190,16 +1215,16 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
   const compiler::MapRef map_;
 };
 
-class LoadField : public FixedInputValueNodeT<1, LoadField> {
-  using Base = FixedInputValueNodeT<1, LoadField>;
+class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
+  using Base = FixedInputValueNodeT<1, LoadTaggedField>;
 
  public:
-  explicit LoadField(uint32_t bitfield, int handler)
-      : Base(bitfield), handler_(handler) {}
+  explicit LoadTaggedField(uint32_t bitfield, int offset)
+      : Base(bitfield), offset_(offset) {}
 
   static constexpr OpProperties kProperties = OpProperties::Reading();
 
-  int handler() const { return handler_; }
+  int offset() const { return offset_; }
 
   static constexpr int kObjectIndex = 0;
   Input& object_input() { return input(kObjectIndex); }
@@ -1209,7 +1234,7 @@ class LoadField : public FixedInputValueNodeT<1, LoadField> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
  private:
-  const int handler_;
+  const int offset_;
 };
 
 class StoreField : public FixedInputNodeT<2, StoreField> {

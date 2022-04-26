@@ -947,6 +947,8 @@ DEFINE_FLOAT(script_delay_fraction, 0.0,
              "run's duration")
 
 DEFINE_BOOL(turboshaft, false, "enable TurboFan's TurboShaft phases")
+DEFINE_BOOL(turboshaft_trace_reduction, false,
+            "trace individual TurboShaft reduction steps")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,

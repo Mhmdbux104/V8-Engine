@@ -78,6 +78,7 @@
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/optimization-phase.h"
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
@@ -2010,6 +2011,16 @@ struct BuildTurboshaftPhase {
   }
 };
 
+struct OptimizeTurboshaftPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(OptimizeTurboShaft)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    turboshaft::OptimizationPhase<
+        turboshaft::LivenessAnalyzer,
+        turboshaft::Assembler>::Run(&data->turboshaft_graph(), temp_zone);
+  }
+};
+
 struct TurboshaftRecreateSchedulePhase {
   DECL_PIPELINE_PHASE_CONSTANTS(TurboshaftRecreateSchedule)
 
@@ -2853,6 +2864,8 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
           << "\n-- TurboShaft Graph ----------------------------\n"
           << data->turboshaft_graph();
     }
+
+    Run<OptimizeTurboshaftPhase>();
 
     Run<TurboshaftRecreateSchedulePhase>(linkage);
     if (data->info()->trace_turbo_graph() || FLAG_trace_turbo_scheduler) {
