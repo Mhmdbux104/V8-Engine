@@ -495,6 +495,21 @@ void TurboAssembler::Drop(Register count, Register scratch) {
   AddS64(sp, sp, scratch);
 }
 
+void MacroAssembler::TestCodeTIsMarkedForDeoptimization(Register codet,
+                                                        Register scratch1,
+                                                        Register scratch2) {
+  LoadTaggedPointerField(
+      scratch1, FieldMemOperand(codet, Code::kCodeDataContainerOffset));
+  LoadS32(scratch1, FieldMemOperand(
+                        scratch1, CodeDataContainer::kKindSpecificFlagsOffset));
+  TestBit(scratch1, Code::kMarkedForDeoptimizationBit, scratch2);
+}
+
+Operand MacroAssembler::ClearedValue() const {
+  return Operand(
+      static_cast<int32_t>(HeapObjectReference::ClearedValue(isolate()).ptr()));
+}
+
 void TurboAssembler::Call(Label* target) { b(r14, target); }
 
 void TurboAssembler::Push(Handle<HeapObject> handle) {
