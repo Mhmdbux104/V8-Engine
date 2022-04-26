@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973790c7_0f1a2ff9",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-04-26T11:22:32Z",
+      "side": 1,
+      "message": "do you think this is necessary? I added it in case `test_nums` was empty",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "a30c99235d4aa61ef7067d4700fbe0288dd84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
