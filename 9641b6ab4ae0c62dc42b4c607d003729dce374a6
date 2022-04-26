@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a173cf87_4865f35d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-04-26T10:53:48Z",
+      "side": 1,
+      "message": "So this is for pages discarded using `DiscardSystemPages`? The name of the API to me suggests that it\u0027s the opposite of `DecommitPages`, but I guess that\u0027s not the case then?\n\nI do think that a lot of the use cases of `SetPermission` in V8 are actually decommit/recommit patterns, so it\u0027d be great to have dedicated APIs for that. But maybe this use case here for RWX regions is special?",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ee9926_abb538cd",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-04-26T10:53:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this since there currently is no implementation of VirtualAddressSpace on the Chromium side",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
