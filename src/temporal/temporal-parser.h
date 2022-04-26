@@ -84,6 +84,8 @@ struct ParsedISO8601Result {
  * ParsedISO8601Duration contains the parsed result of ISO 8601 grammar
  * documented in #prod-TemporalDurationString
  * for TemporalDurationString.
+ * A special value -1 is used to represent the
+ * field is "undefined" after parsing for all fields except sign.
  */
 struct ParsedISO8601Duration {
   int64_t sign;              // Sign production
@@ -101,16 +103,16 @@ struct ParsedISO8601Duration {
 
   ParsedISO8601Duration()
       : sign(1),
-        years(0),
-        months(0),
-        weeks(0),
-        days(0),
-        whole_hours(0),
-        hours_fraction(0),
-        whole_minutes(0),
-        minutes_fraction(0),
-        whole_seconds(0),
-        seconds_fraction(0) {}
+        years(-1),
+        months(-1),
+        weeks(-1),
+        days(-1),
+        whole_hours(-1),
+        hours_fraction(-1),
+        whole_minutes(-1),
+        minutes_fraction(-1),
+        whole_seconds(-1),
+        seconds_fraction(-1) {}
 };
 
 /**
