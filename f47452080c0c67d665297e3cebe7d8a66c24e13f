@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e036396_a7a2ee9f",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-26T20:53:01Z",
+      "side": 1,
+      "message": "Nit: extra space",
+      "range": {
+        "startLine": 381,
+        "startChar": 40,
+        "endLine": 381,
+        "endChar": 41
+      },
+      "revId": "f47452080c0c67d665297e3cebe7d8a66c24e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
