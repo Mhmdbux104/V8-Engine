@@ -16,6 +16,24 @@
       "message": "This CL broke chrome integration, see https://ci.chromium.org/p/v8/g/integration/console\n\nShould we temporarily skip tests there?",
       "revId": "2f535cdf8958a4242dc2d68ecdadbe441820ee05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87a0a2d_74c2ffa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T13:56:00Z",
+      "side": 1,
+      "message": "Ah, yes. I will prepare the CL.",
+      "parentUuid": "bf1f7070_3bfaec3b",
+      "revId": "2f535cdf8958a4242dc2d68ecdadbe441820ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
