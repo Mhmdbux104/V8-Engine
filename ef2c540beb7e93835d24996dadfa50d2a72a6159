@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8891da2b_ce4c17d3",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-26T10:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9845cb27_f8b5b08e",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 5
+      },
+      "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "132c686e_d2efc97f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-26T09:09:50Z",
       "side": 1,
       "message": "add a \"should deoptimize\" helper? or is that overkill?",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "ef2c540beb7e93835d24996dadfa50d2a72a6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9055eb_169a7183",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-26T10:27:54Z",
+      "side": 1,
+      "message": "IMO it\u0027s clearer to keep the conditions inline (even if it\u0027s a bit more visually cluttered).",
+      "parentUuid": "132c686e_d2efc97f",
       "range": {
         "startLine": 262,
         "startChar": 6,
