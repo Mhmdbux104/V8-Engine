@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb4cf57_a263c043",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T05:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47c686e_79e37e53",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "272d4828_0b60a3a6",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-25T12:39:01Z",
       "side": 1,
       "message": "This API looks unnecessarily complex. Why don\u0027t we either\n1) pass the thrower to {CompileLazy}, and leave the error-throwing code there, or\n2) allocate the thrower inside {ThrowLazyCompilationError}?",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 79
+      },
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2a2522_e605ea6b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T05:39:26Z",
+      "side": 1,
+      "message": "That\u0027s true, it is not necessary to allocate the ErrorThrower here anymore. I implemented 2) now. For 1), I don\u0027t like the way how I would have to scope the ErrorThrower so that it only allocates outside the DisallowGarbageCollection scope.\n\nThank you very much for the suggestions.",
+      "parentUuid": "272d4828_0b60a3a6",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -100,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61a639e0_4fdeb4af",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T05:39:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment either. The instance is all I have in the runtime function, I don\u0027t have the NativeModule. Do you mean I don\u0027t need to create a handle for the ModuleObject? I removed that now.",
+      "parentUuid": "e11438e2_33b3c8f4",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccea6d50_5987b3aa",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -111,6 +177,24 @@
       "writtenOn": "2022-04-25T12:39:01Z",
       "side": 1,
       "message": "It looks like those counters go unused in the end? If so, please remove them.",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06595097_7dca3772",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T05:39:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment. Isn\u0027t {counters} used in {ValidateSingleFunction}?",
+      "parentUuid": "ccea6d50_5987b3aa",
       "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
