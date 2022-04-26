@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be82f9d_5a2a8583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-26T15:58:38Z",
+      "side": 1,
+      "message": "https://pinpoint-dot-chromeperf.appspot.com/job/102f7e28ca0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14a43994ca0000",
+      "revId": "91a7a61af54fd710fda083e7b6234a493691dd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
