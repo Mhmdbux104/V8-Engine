@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b9f0466_5cd8b7a2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-26T13:10:58Z",
+      "side": 1,
+      "message": "\u003e The name is not ideal because we have `DiscardSystemPages` and `DecommitPages`. Maybe it would be better to combine the two to `DecommitPages` with a `bool enforce` argument.\n\u003e \n\nWould that be possible? I think we have `DiscardSystemPages()` on our APIs :/",
+      "parentUuid": "13ecaba4_21e5bddb",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ee9926_abb538cd",
         "filename": "include/v8-platform.h",
         "patchSetId": 8
