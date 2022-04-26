@@ -33,6 +33,23 @@
       "message": "Thanks for explaining. I think it\u0027s okay to go in as is but maybe Samuel has ideas on how to improve the API naming.",
       "revId": "c017ea5167b1978a6977b075133bc80d600b4e73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7fb11b_25ff2e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-04-26T14:29:22Z",
+      "side": 1,
+      "message": "LGTM! There\u0027s already a `TODO(v8) maybe refactor the methods below before stabilizing the API` covering those De/Re-commit and Discard methods, so I think that\u0027s fine for now.",
+      "revId": "c017ea5167b1978a6977b075133bc80d600b4e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
