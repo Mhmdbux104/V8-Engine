@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "290c3ac0_44424830",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T14:01:21Z",
+      "side": 1,
+      "message": "Re (a):\n(1) is required on M1 for RWX pages only (which are necessary for fast W^X). For data pages and for RW-RX pages we are free to use (2).\n\nSo, in the follow-up CL I\u0027m\n* changing how we allocate/deallocate executable pages on M1 across the whole code base (there are only a couple of bottlenecks which I had to update),\n* setting RWX permissions of the whole code range on M1 and avoid changing them afterwards thus replacing approach (2) with approach (1).\n\nRe (b):\nTouching the page should still bring it back transparently as before, however, I noticed that we might actually need to call RecommitPages() on MacOS in general for memory accounting reasons. See [2] and respective chromium issue.\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/page_allocator_internals_posix.h;l\u003d325;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "fe249117_ec5330ee",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ee9926_abb538cd",
         "filename": "include/v8-platform.h",
         "patchSetId": 8
