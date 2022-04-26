@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39aa81c1_dd02fa35",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-26T11:51:24Z",
+      "side": 0,
+      "message": "Ah, so this comment already told what needs to be done, but looks like we both missed it? :)",
+      "range": {
+        "startLine": 1647,
+        "startChar": 0,
+        "endLine": 1648,
+        "endChar": 55
+      },
+      "revId": "acd134dea1e44e6746d6d43d2d85dbfb0ce89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

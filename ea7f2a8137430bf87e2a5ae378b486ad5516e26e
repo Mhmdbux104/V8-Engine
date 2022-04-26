@@ -16,6 +16,46 @@
       "message": "PTAL. Thanks!",
       "revId": "ea7f2a8137430bf87e2a5ae378b486ad5516e26e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2290ae_8492416e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-26T11:51:24Z",
+      "side": 1,
+      "message": "lgtm ,thanks for fixing!",
+      "revId": "ea7f2a8137430bf87e2a5ae378b486ad5516e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8669c552_26a47046",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-26T11:51:24Z",
+      "side": 1,
+      "message": "I think this would be clearer:\n\n// - For each variable:\n//   - String id (name)\n// - For each variable:\n//   - Serialized value",
+      "range": {
+        "startLine": 926,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 30
+      },
+      "revId": "ea7f2a8137430bf87e2a5ae378b486ad5516e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
