@@ -343,12 +343,11 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   }
 
   ThinString thin = ThinString::cast(*this);
-  Address thin_end = thin.address() + ThinString::kSize;
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
     if (!Heap::IsLargeObject(thin)) {
-      isolate->heap()->CreateFillerObjectAt(
-          thin_end, size_delta,
+      isolate->heap()->NotifyObjectSizeChange(
+          thin, old_size, ThinString::kSize,
           has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
     } else {
       // We don't need special handling for the combination IsLargeObject &&
@@ -420,8 +419,8 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // Byte size of the external String object.
   int new_size = this->SizeFromMap(new_map);
   if (!isolate->heap()->IsLargeObject(*this)) {
-    isolate->heap()->CreateFillerObjectAt(
-        this->address() + new_size, size - new_size,
+    isolate->heap()->NotifyObjectSizeChange(
+        *this, size, new_size,
         has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
   } else {
     // We don't need special handling for the combination IsLargeObject &&
@@ -504,8 +503,8 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
     // Byte size of the external String object.
     int new_size = this->SizeFromMap(new_map);
 
-    isolate->heap()->CreateFillerObjectAt(
-        this->address() + new_size, size - new_size,
+    isolate->heap()->NotifyObjectSizeChange(
+        *this, size, new_size,
         has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
   } else {
     // We don't need special handling for the combination IsLargeObject &&
