@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ecaba4_21e5bddb",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T11:27:37Z",
+      "side": 1,
+      "message": "The name is not ideal because we have `DiscardSystemPages` and `DecommitPages`. Maybe it would be better to combine the two to `DecommitPages` with a `bool enforce` argument.\n\nSo, currently it\u0027s kinda special for RWX on MacOS/Arm64 and implementation-wise it\u0027s the opposite of `DiscardSystemPages` which doesn\u0027t use `mprotect`.",
+      "parentUuid": "a173cf87_4865f35d",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ee9926_abb538cd",
         "filename": "include/v8-platform.h",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-26T10:53:48Z",
       "side": 1,
       "message": "I don\u0027t think we need this since there currently is no implementation of VirtualAddressSpace on the Chromium side",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd88fd1_4a641171",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-26T11:27:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5ee9926_abb538cd",
       "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
