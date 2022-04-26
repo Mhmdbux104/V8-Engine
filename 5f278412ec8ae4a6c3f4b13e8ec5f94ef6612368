@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e72907c_bdf90c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-26T00:53:19Z",
+      "side": 1,
+      "message": "`TestTransitionsAccessor` will be used in other ports, so I added it in `test-utils.h`.",
+      "revId": "5f278412ec8ae4a6c3f4b13e8ec5f94ef6612368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
