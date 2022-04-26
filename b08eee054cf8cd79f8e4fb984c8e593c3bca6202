@@ -87,6 +87,30 @@
       },
       "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34264a2e_314978a2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4248,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-26T09:45:49Z",
+      "side": 1,
+      "message": "Changed to `InvokeFunction`. I also tested the change against the prototype inspector tests and verified that they are working.",
+      "parentUuid": "7c17a5fc_36c6c320",
+      "range": {
+        "startLine": 4248,
+        "startChar": 5,
+        "endLine": 4248,
+        "endChar": 32
+      },
+      "revId": "b08eee054cf8cd79f8e4fb984c8e593c3bca6202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
