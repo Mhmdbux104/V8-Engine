@@ -3374,16 +3374,23 @@ void Heap::CreateFillerObjectAtBackground(
 
 HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
                                       ClearRecordedSlots clear_slots_mode) {
+  return CreateFillerObjectAt(addr, size,
+                              clear_slots_mode == ClearRecordedSlots::kYes
+                                  ? ClearFreedMemoryMode::kClearFreedMemory
+                                  : ClearFreedMemoryMode::kDontClearFreedMemory,
+                              clear_slots_mode);
+}
+
+HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
+                                      ClearFreedMemoryMode clear_memory_mode,
+                                      ClearRecordedSlots clear_slots_mode) {
   // TODO(mlippautz): It would be nice to DCHECK that we never call this
   // with {addr} pointing into large object space; however we currently
   // initialize LO allocations with a filler, see
   // LargeObjectSpace::AllocateLargePage.
   if (size == 0) return HeapObject();
-  HeapObject filler = CreateFillerObjectAtImpl(
-      this, addr, size,
-      clear_slots_mode == ClearRecordedSlots::kYes
-          ? ClearFreedMemoryMode::kClearFreedMemory
-          : ClearFreedMemoryMode::kDontClearFreedMemory);
+  HeapObject filler =
+      CreateFillerObjectAtImpl(this, addr, size, clear_memory_mode);
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
       ClearRecordedSlotRange(addr, addr + size);
@@ -3977,6 +3984,21 @@ void Heap::NotifyObjectLayoutChange(
     pending_layout_change_object_ = object;
   }
 #endif
+}
+
+void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
+                                  ClearRecordedSlots clear_recorded_slots) {
+  DCHECK_LE(new_size, old_size);
+  if (new_size < old_size) {
+    bool is_background = LocalHeap::Current() != nullptr;
+    ClearFreedMemoryMode clear_memory_mode =
+        is_background ? ClearFreedMemoryMode::kDontClearFreedMemory
+                      : ClearFreedMemoryMode::kClearFreedMemory;
+    DCHECK_IMPLIES(is_background,
+                   clear_recorded_slots == ClearRecordedSlots::kNo);
+    CreateFillerObjectAt(object.address() + new_size, old_size - new_size,
+                         clear_memory_mode, clear_recorded_slots);
+  }
 }
 
 #ifdef VERIFY_HEAP
