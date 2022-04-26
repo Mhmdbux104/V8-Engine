@@ -33,6 +33,24 @@
       "message": "Didn\u0027t do a very thorough review of the changes, but looks good at a brief glance. Tested it out and it worked as expected. LGTM",
       "revId": "ebb4d74a77190d2df38f8a8cdbe716cad1b976ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c32cdc2_5ba14904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-04-26T08:42:31Z",
+      "side": 1,
+      "message": "Thanks Nico! Do you know who would be best to add as second reviewer?",
+      "parentUuid": "d52d59b0_f6fe7341",
+      "revId": "ebb4d74a77190d2df38f8a8cdbe716cad1b976ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
