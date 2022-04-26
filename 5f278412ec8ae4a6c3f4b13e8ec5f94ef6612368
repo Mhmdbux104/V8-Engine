@@ -16,6 +16,52 @@
       "message": "`TestTransitionsAccessor` will be used in other ports, so I added it in `test-utils.h`.",
       "revId": "5f278412ec8ae4a6c3f4b13e8ec5f94ef6612368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505b3267_a3417e12",
+        "filename": "test/unittests/objects/concurrent-transition-array-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-26T07:16:16Z",
+      "side": 1,
+      "message": "why cast here? This should already be internal::Isolate*?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "5f278412ec8ae4a6c3f4b13e8ec5f94ef6612368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b14f5b4_a6d621e9",
+        "filename": "test/unittests/objects/concurrent-transition-array-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-26T07:16:16Z",
+      "side": 1,
+      "message": "same question",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 57
+      },
+      "revId": "5f278412ec8ae4a6c3f4b13e8ec5f94ef6612368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
