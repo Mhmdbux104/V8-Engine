@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc988544_b76e6ce6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-26T08:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24886bb6_5d1df05e",
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133fb828_f39133d9",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe5be0f_b10d2b01",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-26T08:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133fb828_f39133d9",
+      "range": {
+        "startLine": 5070,
+        "startChar": 13,
+        "endLine": 5070,
+        "endChar": 15
+      },
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fee1981_e3a802b2",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-04-25T23:13:19Z",
       "side": 1,
       "message": "Please add a constant for this (e.g., ParsedISO8601Duration::kEmpty).\n\nAlternatively, if you want to get fancier, you could use Optional (that may be overkill) or perhaps ParsedISO8601Duration shouldn\u0027t actually be a struct but a proper class. \n\nMy concern is I don\u0027t want \"-1\" to be used as a magic value in js-temporal-objects.cc; probably the constant is the simplest way to handle this.",
+      "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdb0769_ed733165",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-26T08:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fee1981_e3a802b2",
       "revId": "5743a9df65420536edf038731b6a311caad8c0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
