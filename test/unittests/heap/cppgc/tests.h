@@ -68,7 +68,8 @@ class TestWithPlatform : public ::testing::Test {
 
 class TestWithHeap : public TestWithPlatform {
  public:
-  TestWithHeap();
+  explicit TestWithHeap(
+      cppgc::Heap::HeapOptions = cppgc::Heap::HeapOptions::Default());
 
   void PreciseGC() {
     heap_->ForceGarbageCollectionSlow(

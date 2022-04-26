@@ -45,8 +45,8 @@ void TestWithPlatform::TearDownTestSuite() {
   platform_.reset();
 }
 
-TestWithHeap::TestWithHeap()
-    : heap_(Heap::Create(platform_)),
+TestWithHeap::TestWithHeap(cppgc::Heap::HeapOptions opts)
+    : heap_(Heap::Create(platform_, std::move(opts))),
       allocation_handle_(heap_->GetAllocationHandle()) {}
 
 void TestWithHeap::ResetLinearAllocationBuffers() {

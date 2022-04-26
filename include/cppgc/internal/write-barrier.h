@@ -404,7 +404,8 @@ void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
   const CagedHeapLocalData& local_data = params.caged_heap();
   const AgeTable& age_table = local_data.age_table;
 
-  // Bail out if the slot is in young generation.
+  // Bail out if the slot is in young generation. If the young generation is
+  // disabled, this check will bail out.
   if (V8_LIKELY(age_table.GetAge(params.slot_offset) == AgeTable::Age::kYoung))
     return;
 
@@ -420,7 +421,8 @@ void WriteBarrier::GenerationalBarrierForSourceObject(
   const AgeTable& age_table = local_data.age_table;
 
   // Assume that if the first element is in young generation, the whole range is
-  // in young generation.
+  // in young generation. If the young generation is disabled, this check will
+  // bail out.
   if (V8_LIKELY(age_table.GetAge(params.slot_offset) == AgeTable::Age::kYoung))
     return;
 
