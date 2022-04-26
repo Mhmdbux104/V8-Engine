@@ -166,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f4b745f_681e664c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-26T10:56:50Z",
+      "side": 1,
+      "message": "What I meant is: If this function only needs the NativeModule* for its operation, we should pass that instead of the Handle\u003cWasmInstanceObject\u003e. As this is public (internal) API (exposed in module-compiler.h), we should only take as input what we really need.",
+      "parentUuid": "61a639e0_4fdeb4af",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccea6d50_5987b3aa",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -195,6 +213,24 @@
       "side": 1,
       "message": "I don\u0027t understand this comment. Isn\u0027t {counters} used in {ValidateSingleFunction}?",
       "parentUuid": "ccea6d50_5987b3aa",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e541ad_9a478446",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-26T10:56:50Z",
+      "side": 1,
+      "message": "No, it\u0027s dead there, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1088;drc\u003dbe72cc8b7f5893da2752cbdf15b26ad974455e62.",
+      "parentUuid": "06595097_7dca3772",
       "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
