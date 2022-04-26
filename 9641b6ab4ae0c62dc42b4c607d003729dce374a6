@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe249117_ec5330ee",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-26T13:37:11Z",
+      "side": 1,
+      "message": "So, IIUC, the use cases are\n1) `DiscardSystemPages()` -\u003e `RecommitPages()`\n2) `SetPermissions()` -\u003e `SetPermissions`\n\n2) is what we mostly use (it\u0027s also synchronous). So on M1 we need to opt for 1).\n\nCurrently, the weirdness around 1) for me is that\na. on M1 it\u0027s required to call `RecommitSystemPages()`, right?\nb. on anything else we may assume that memory just gets mapped back in as soon as we touch it.\n\nDoes your follow up address b. throughout the whole codebase? Is that even possible? We sometimes use `DiscardSystemPages()` in the GC, assuming that memory just comes back transparently [1] and we don\u0027t keep track of the ranges afaics.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk.cc;l\u003d29;drc\u003dc5e1d7dd6c3ffb90c34b26b96178378dfd0c6db8",
+      "parentUuid": "8b9f0466_5cd8b7a2",
+      "revId": "9641b6ab4ae0c62dc42b4c607d003729dce374a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ee9926_abb538cd",
         "filename": "include/v8-platform.h",
         "patchSetId": 8
