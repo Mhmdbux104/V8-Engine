@@ -259,3 +259,47 @@ gdb.events.new_objfile.connect(newobj_handler)
 gdb.execute("set environment V8_GDBINIT_SOURCED=1")
 
 end
+
+# Add a simple unwinder which, on x64, walks frame pointers when there
+# is no source information available.
+python
+
+from gdb.unwinder import Unwinder
+
+class FrameId(object):
+  def __init__(self, sp, pc):
+    self.sp = sp
+    self.pc = pc
+
+class V8Unwinder(Unwinder):
+  def __init__(self):
+    super(V8Unwinder, self).__init__("V8Unwinder")
+    self.enabled = True
+
+  def __call__(self, pending_frame):
+    # Only supported on x64.
+    if gdb.selected_inferior().architecture().name() != "i386:x86-64":
+      return None
+
+    pc = pending_frame.read_register("rip")
+    sym_and_line = gdb.current_progspace().find_pc_line(int(pc))
+
+    if sym_and_line.symtab is not None:
+      return None
+    fp = pending_frame.read_register("rbp").reinterpret_cast(
+        gdb.lookup_type("void").pointer().pointer())
+    sp = pending_frame.read_register("rsp")
+
+    next_sp = fp
+    next_fp = fp.dereference()
+    next_pc = (fp+1).dereference()
+
+    unwind_info = pending_frame.create_unwind_info(FrameId(next_sp, next_pc))
+    unwind_info.add_saved_register("rsp", next_sp)
+    unwind_info.add_saved_register("rip", next_pc)
+    unwind_info.add_saved_register("rbp", next_fp)
+    return unwind_info
+
+gdb.unwinder.register_unwinder(None, V8Unwinder(), replace=True)
+
+end
