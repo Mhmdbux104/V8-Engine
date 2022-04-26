@@ -182,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "482cbf5b_df2b5a34",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T13:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4b745f_681e664c",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccea6d50_5987b3aa",
@@ -231,6 +249,24 @@
       "side": 1,
       "message": "No, it\u0027s dead there, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1088;drc\u003dbe72cc8b7f5893da2752cbdf15b26ad974455e62.",
       "parentUuid": "06595097_7dca3772",
+      "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06e97b7_d1e2023b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-04-26T13:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e541ad_9a478446",
       "revId": "b2db031f6d80ebe30e34d14b9d8aaeeae90be682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
