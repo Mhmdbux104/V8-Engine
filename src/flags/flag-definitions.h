@@ -1265,6 +1265,8 @@ DEFINE_INT(scavenge_task_trigger, 80,
 DEFINE_BOOL(scavenge_separate_stack_scanning, false,
             "use a separate phase for stack scanning in scavenge")
 DEFINE_BOOL(trace_parallel_scavenge, false, "trace parallel scavenge")
+DEFINE_BOOL(cppgc_young_generation, false,
+            "run young generation garbage collections in Oilpan")
 #if MUST_WRITE_PROTECT_CODE_MEMORY
 DEFINE_BOOL_READONLY(write_protect_code_memory, true,
                      "write protect code memory")
