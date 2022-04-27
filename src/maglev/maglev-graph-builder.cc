@@ -80,7 +80,8 @@ void MaglevGraphBuilder::StartPrologue() {
 }
 
 BasicBlock* MaglevGraphBuilder::EndPrologue() {
-  BasicBlock* first_block = CreateBlock<Jump>({}, &jump_targets_[0]);
+  BasicBlock* first_block =
+      CreateBlock<Jump>({}, &jump_targets_[0], JumpBytecodeData::None());
   MergeIntoFrameState(first_block, 0);
   return first_block;
 }
@@ -719,8 +720,11 @@ void MaglevGraphBuilder::InlineCallFromRegisters(
   inner_graph_builder.ProcessMergePoint(
       inner_graph_builder.inline_exit_offset());
   inner_graph_builder.StartNewBlock(inner_graph_builder.inline_exit_offset());
+  // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
+  JumpBytecodeData* d = zone()->New<JumpBytecodeData>(
+      inner_graph_builder.iterator_.current_offset());
   BasicBlock* end_block =
-      inner_graph_builder.CreateBlock<JumpFromInlined>({}, &end_ref);
+      inner_graph_builder.CreateBlock<JumpFromInlined>({}, &end_ref, d);
   inner_graph_builder.ResolveJumpsToBlockAtOffset(
       end_block, inner_graph_builder.inline_exit_offset());
 
@@ -921,20 +925,25 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(CreateUnmappedArguments)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CreateRestParameter)
 
 void MaglevGraphBuilder::VisitJumpLoop() {
+  JumpLoopBytecodeData* d = zone()->New<JumpLoopBytecodeData>(
+      iterator_.GetUnsignedImmediateOperand(0),
+      iterator_.GetImmediateOperand(1), iterator_.GetSlotOperand(1));
   int target = iterator_.GetJumpTargetOffset();
   BasicBlock* block =
       target == iterator_.current_offset()
-          ? FinishBlock<JumpLoop>(next_offset(), {}, &jump_targets_[target])
+          ? FinishBlock<JumpLoop>(next_offset(), {}, &jump_targets_[target], d)
           : FinishBlock<JumpLoop>(next_offset(), {},
-                                  jump_targets_[target].block_ptr());
+                                  jump_targets_[target].block_ptr(), d);
 
   merge_states_[target]->MergeLoop(*compilation_unit_,
                                    current_interpreter_frame_, block, target);
   block->set_predecessor_id(0);
 }
 void MaglevGraphBuilder::VisitJump() {
+  JumpBytecodeData* d =
+      zone()->New<JumpBytecodeData>(iterator_.GetUnsignedImmediateOperand(0));
   BasicBlock* block = FinishBlock<Jump>(
-      next_offset(), {}, &jump_targets_[iterator_.GetJumpTargetOffset()]);
+      next_offset(), {}, &jump_targets_[iterator_.GetJumpTargetOffset()], d);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
   DCHECK_LT(next_offset(), bytecode().length());
 }
@@ -1061,8 +1070,11 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(SetPendingMessage)
 MAGLEV_UNIMPLEMENTED_BYTECODE(Throw)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ReThrow)
 void MaglevGraphBuilder::VisitReturn() {
+  // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
+  JumpBytecodeData* d =
+      zone()->New<JumpBytecodeData>(iterator_.current_offset());
   if (!is_inline()) {
-    FinishBlock<Return>(next_offset(), {GetAccumulatorTagged()});
+    FinishBlock<Return>(next_offset(), {GetAccumulatorTagged()}, d);
     return;
   }
 
@@ -1071,8 +1083,8 @@ void MaglevGraphBuilder::VisitReturn() {
   // execution of the caller.
   // TODO(leszeks): Consider shortcutting this Jump for cases where there is
   // only one return and no need to merge return states.
-  BasicBlock* block = FinishBlock<Jump>(next_offset(), {},
-                                        &jump_targets_[inline_exit_offset()]);
+  BasicBlock* block = FinishBlock<Jump>(
+      next_offset(), {}, &jump_targets_[inline_exit_offset()], d);
   MergeIntoInlinedReturnFrameState(block);
 }
 MAGLEV_UNIMPLEMENTED_BYTECODE(ThrowReferenceErrorIfHole)

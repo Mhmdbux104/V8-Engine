@@ -921,6 +921,8 @@ void Return::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ DropArguments(actual_params_size, r9, TurboAssembler::kCountIsInteger,
                    TurboAssembler::kCountIncludesReceiver);
   __ Ret();
+
+  USE(jump_bytecode_data_);
 }
 
 void Deopt::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -938,6 +940,7 @@ void Jump::GenerateCode(MaglevCodeGenState* code_gen_state,
   if (target() != state.next_block()) {
     __ jmp(target()->label());
   }
+  USE(jump_bytecode_data_);
 }
 
 void JumpToInlined::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -962,6 +965,7 @@ void JumpFromInlined::GenerateCode(MaglevCodeGenState* code_gen_state,
   if (target() != state.next_block()) {
     __ jmp(target()->label());
   }
+  USE(jump_bytecode_data_);
 }
 
 void JumpLoop::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -969,6 +973,8 @@ void JumpLoop::AllocateVreg(MaglevVregAllocationState* vreg_state,
 void JumpLoop::GenerateCode(MaglevCodeGenState* code_gen_state,
                             const ProcessingState& state) {
   __ jmp(target()->label());
+
+  USE(jump_loop_bytecode_data_);
 }
 
 void BranchIfTrue::AllocateVreg(MaglevVregAllocationState* vreg_state,

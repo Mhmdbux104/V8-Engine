@@ -67,7 +67,8 @@ class MaglevGraphBuilder {
   BasicBlock* CreateEmptyBlock(int offset, BasicBlock* predecessor) {
     DCHECK_NULL(current_block_);
     current_block_ = zone()->New<BasicBlock>(nullptr);
-    BasicBlock* result = CreateBlock<Jump>({}, &jump_targets_[offset]);
+    BasicBlock* result =
+        CreateBlock<Jump>({}, &jump_targets_[offset], JumpBytecodeData::None());
     result->set_empty_block_predecessor(predecessor);
     return result;
   }
@@ -192,7 +193,8 @@ class MaglevGraphBuilder {
         // TODO(leszeks): Re-evaluate this DCHECK, we might hit it if the only
         // bytecodes in this basic block were only register juggling.
         // DCHECK(!current_block_->nodes().is_empty());
-        FinishBlock<Jump>(offset, {}, &jump_targets_[offset]);
+        FinishBlock<Jump>(offset, {}, &jump_targets_[offset],
+                          JumpBytecodeData::None());
 
         merge_states_[offset]->Merge(*compilation_unit_,
                                      current_interpreter_frame_,

@@ -327,6 +327,35 @@ class InputLocation : public ValueLocation {
   NodeIdT next_use_id_ = kInvalidNodeId;
 };
 
+// Extra data needed for nodes corresponding to Jump* and Return bytecodes
+// (except JumpLoop, see below).
+class JumpBytecodeData final : public ZoneObject {
+ public:
+  static JumpBytecodeData* None() { return nullptr; }
+  explicit JumpBytecodeData(uint32_t relative_jump_bytecode_offset)
+      : relative_jump_bytecode_offset(relative_jump_bytecode_offset) {}
+
+  // For maintaining the interrupt_budget.
+  const uint32_t relative_jump_bytecode_offset;
+};
+
+// Extra data needed for nodes corresponding to JumpLoop bytecodes.
+class JumpLoopBytecodeData final : public ZoneObject {
+ public:
+  static JumpLoopBytecodeData* None() { return nullptr; }
+  JumpLoopBytecodeData(uint32_t relative_jump_bytecode_offset,
+                       int32_t loop_depth, FeedbackSlot feedback_slot)
+      : relative_jump_bytecode_offset(relative_jump_bytecode_offset),
+        loop_depth(loop_depth),
+        feedback_slot(feedback_slot) {}
+
+  // For maintaining the interrupt_budget.
+  const uint32_t relative_jump_bytecode_offset;
+  // For OSR.
+  const int32_t loop_depth;
+  const FeedbackSlot feedback_slot;
+};
+
 class Input : public InputLocation {
  public:
   explicit Input(ValueNode* node) : node_(node) {}
@@ -1669,27 +1698,38 @@ class Jump : public UnconditionalControlNodeT<Jump> {
   using Base = UnconditionalControlNodeT<Jump>;
 
  public:
-  explicit Jump(uint32_t bitfield, BasicBlockRef* target_refs)
-      : Base(bitfield, target_refs) {}
+  explicit Jump(uint32_t bitfield, BasicBlockRef* target_refs,
+                JumpBytecodeData* jump_bytecode_data)
+      : Base(bitfield, target_refs), jump_bytecode_data_(jump_bytecode_data) {}
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  JumpBytecodeData* const jump_bytecode_data_;
 };
 
 class JumpLoop : public UnconditionalControlNodeT<JumpLoop> {
   using Base = UnconditionalControlNodeT<JumpLoop>;
 
  public:
-  explicit JumpLoop(uint32_t bitfield, BasicBlock* target)
-      : Base(bitfield, target) {}
+  explicit JumpLoop(uint32_t bitfield, BasicBlock* target,
+                    JumpLoopBytecodeData* jump_loop_bytecode_data)
+      : Base(bitfield, target),
+        jump_loop_bytecode_data_(jump_loop_bytecode_data) {}
 
-  explicit JumpLoop(uint32_t bitfield, BasicBlockRef* ref)
-      : Base(bitfield, ref) {}
+  explicit JumpLoop(uint32_t bitfield, BasicBlockRef* ref,
+                    JumpLoopBytecodeData* jump_loop_bytecode_data)
+      : Base(bitfield, ref),
+        jump_loop_bytecode_data_(jump_loop_bytecode_data) {}
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  JumpLoopBytecodeData* const jump_loop_bytecode_data_;
 };
 
 class JumpToInlined : public UnconditionalControlNodeT<JumpToInlined> {
@@ -1714,17 +1754,22 @@ class JumpFromInlined : public UnconditionalControlNodeT<JumpFromInlined> {
   using Base = UnconditionalControlNodeT<JumpFromInlined>;
 
  public:
-  explicit JumpFromInlined(uint32_t bitfield, BasicBlockRef* target_refs)
-      : Base(bitfield, target_refs) {}
+  explicit JumpFromInlined(uint32_t bitfield, BasicBlockRef* target_refs,
+                           JumpBytecodeData* jump_bytecode_data)
+      : Base(bitfield, target_refs), jump_bytecode_data_(jump_bytecode_data) {}
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  JumpBytecodeData* const jump_bytecode_data_;
 };
 
 class Return : public ControlNode {
  public:
-  explicit Return(uint32_t bitfield) : ControlNode(bitfield) {
+  explicit Return(uint32_t bitfield, JumpBytecodeData* jump_bytecode_data)
+      : ControlNode(bitfield), jump_bytecode_data_(jump_bytecode_data) {
     DCHECK_EQ(NodeBase::opcode(), opcode_of<Return>);
   }
 
@@ -1733,6 +1778,9 @@ class Return : public ControlNode {
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  JumpBytecodeData* const jump_bytecode_data_;
 };
 
 class Deopt : public ControlNode {
