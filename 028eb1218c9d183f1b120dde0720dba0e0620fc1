@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7db8cc4_1fd02d5a",
+        "filename": "test/unittests/regexp/regexp-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-27T08:55:55Z",
+      "side": 1,
+      "message": "Sorry, my fault. Done. Thanks!",
+      "parentUuid": "e3b58f0e_22ebef6f",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "028eb1218c9d183f1b120dde0720dba0e0620fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74010c0e_dd618f2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-27T07:36:24Z",
       "side": 1,
       "message": "is this namespace still useful?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "028eb1218c9d183f1b120dde0720dba0e0620fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591b6076_4520e006",
+        "filename": "test/unittests/regexp/regexp-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-27T08:55:55Z",
+      "side": 1,
+      "message": "I removed it. Done. Thanks!",
+      "parentUuid": "74010c0e_dd618f2b",
       "range": {
         "startLine": 66,
         "startChar": 0,
