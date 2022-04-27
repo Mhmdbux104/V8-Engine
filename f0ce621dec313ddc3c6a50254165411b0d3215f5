@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2490bea0_280f5a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-04-27T12:20:34Z",
+      "side": 1,
+      "message": "Hey! Any opinions on this change? There are CHECK failures in users of SetPermission which I suspect are just OOM failures, but I can\u0027t be certain so I\u0027ve added these changes to make sure that only (expected) OOM failures are passed back to the users of these APIs. WDYT?",
+      "revId": "f0ce621dec313ddc3c6a50254165411b0d3215f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
