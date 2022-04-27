@@ -8,6 +8,7 @@
 #include <limits>
 #include <memory>
 
+#include "include/cppgc/heap.h"
 #include "include/cppgc/platform.h"
 #include "src/base/bounded-page-allocator.h"
 #include "src/heap/cppgc/globals.h"
@@ -22,6 +23,7 @@ class HeapBase;
 class CagedHeap final {
  public:
   using AllocatorType = v8::base::BoundedPageAllocator;
+  using GenerationSupport = cppgc::Heap::GenerationSupport;
 
   template <typename RetType = uintptr_t>
   static RetType OffsetFromAddress(const void* address) {
@@ -37,10 +39,15 @@ class CagedHeap final {
            ~(kCagedHeapReservationAlignment - 1);
   }
 
-  CagedHeap(HeapBase& heap, PageAllocator& platform_allocator);
+  CagedHeap(HeapBase& heap, PageAllocator& platform_allocator,
+            GenerationSupport);
 
   CagedHeap(const CagedHeap&) = delete;
   CagedHeap& operator=(const CagedHeap&) = delete;
+
+#if defined(CPPGC_YOUNG_GENERATION)
+  void EnableGenerationalGC();
+#endif  // defined(CPPGC_YOUNG_GENERATION)
 
   AllocatorType& allocator() { return *bounded_allocator_; }
   const AllocatorType& allocator() const { return *bounded_allocator_; }

@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "cppgc/heap.h"
 #include "cppgc/internal/api-constants.h"
 #include "cppgc/internal/logging.h"
 #include "cppgc/platform.h"
@@ -72,9 +73,10 @@ static_assert(sizeof(AgeTable) == 1 * api_constants::kMB,
 #endif  // CPPGC_YOUNG_GENERATION
 
 struct CagedHeapLocalData final {
-  CagedHeapLocalData(HeapBase&, PageAllocator&);
+  CagedHeapLocalData(HeapBase&, PageAllocator&, cppgc::Heap::GenerationSupport);
 
   bool is_incremental_marking_in_progress = false;
+  bool is_young_generation_enabled = false;
   HeapBase& heap_base;
 #if defined(CPPGC_YOUNG_GENERATION)
   AgeTable age_table;

@@ -76,6 +76,7 @@ class StatsCollector;
 class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
  public:
   using StackSupport = cppgc::Heap::StackSupport;
+  using GenerationSupport = cppgc::Heap::GenerationSupport;
   using MarkingType = cppgc::Heap::MarkingType;
   using SweepingType = cppgc::Heap::SweepingType;
 
@@ -89,7 +90,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   HeapBase(std::shared_ptr<cppgc::Platform> platform,
            const std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces,
            StackSupport stack_support, MarkingType marking_support,
-           SweepingType sweeping_support);
+           SweepingType sweeping_support, GenerationSupport generation_support);
   virtual ~HeapBase();
 
   HeapBase(const HeapBase&) = delete;
@@ -167,6 +168,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   }
 
 #if defined(CPPGC_YOUNG_GENERATION)
+  void EnableGenerationalGCIfNeeded();
   OldToNewRememberedSet& remembered_set() { return remembered_set_; }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
@@ -213,6 +215,11 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   MarkingType marking_support() const { return marking_support_; }
   SweepingType sweeping_support() const { return sweeping_support_; }
+
+  bool generational_gc_supported() const {
+    return generation_support_ ==
+           cppgc::Heap::GenerationSupport::kYoungAndOldGenerations;
+  }
 
  protected:
   // Used by the incremental scheduler to finalize a GC if supported.
@@ -286,6 +293,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   const MarkingType marking_support_;
   const SweepingType sweeping_support_;
+  GenerationSupport generation_support_;
 
   friend class MarkerBase::IncrementalMarkingTask;
   friend class cppgc::subtle::DisallowGarbageCollectionScope;

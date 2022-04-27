@@ -222,11 +222,13 @@ struct WriteBarrierTypeForCagedHeapPolicy::ValueModeDispatch<
     }
 #endif  // !CPPGC_YOUNG_GENERATION
     bool within_cage = TryGetCagedHeap(slot, value, params);
-    if (!within_cage) {
-      return WriteBarrier::Type::kNone;
-    }
-    if (V8_LIKELY(!params.caged_heap().is_incremental_marking_in_progress)) {
+    if (!within_cage) return WriteBarrier::Type::kNone;
+
+    const auto& caged_heap = params.caged_heap();
+    if (V8_LIKELY(!caged_heap.is_incremental_marking_in_progress)) {
 #if defined(CPPGC_YOUNG_GENERATION)
+      if (!caged_heap.is_young_generation_enabled)
+        return WriteBarrier::Type::kNone;
       params.heap = reinterpret_cast<HeapHandle*>(params.start);
       params.slot_offset = reinterpret_cast<uintptr_t>(slot) - params.start;
       params.value_offset = reinterpret_cast<uintptr_t>(value) - params.start;
@@ -235,6 +237,8 @@ struct WriteBarrierTypeForCagedHeapPolicy::ValueModeDispatch<
       return SetAndReturnType<WriteBarrier::Type::kNone>(params);
 #endif  // !CPPGC_YOUNG_GENERATION
     }
+
+    // Use marking barrier.
     params.heap = reinterpret_cast<HeapHandle*>(params.start);
     return SetAndReturnType<WriteBarrier::Type::kMarking>(params);
   }
@@ -251,6 +255,8 @@ struct WriteBarrierTypeForCagedHeapPolicy::ValueModeDispatch<
     HeapHandle& handle = callback();
     if (V8_LIKELY(!IsMarking(handle, params))) {
       // params.start is populated by IsMarking().
+      if (!params.caged_heap().is_young_generation_enabled)
+        return WriteBarrier::Type::kNone;
       params.heap = &handle;
       params.slot_offset = reinterpret_cast<uintptr_t>(slot) - params.start;
       // params.value_offset stays 0.
