@@ -22,6 +22,30 @@
       },
       "revId": "15e1127efe830adafdbeb3fdf556b31f1e5f47f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7db80cb_0f66b586",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-27T11:38:51Z",
+      "side": 0,
+      "message": "This is fine. We can keep the trybot so that V8 folks can use it when starting the implementation again.\n\nSince this is planned to be picked up again we can also keep the MB config in.",
+      "parentUuid": "b3f30c81_93a2b51a",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "15e1127efe830adafdbeb3fdf556b31f1e5f47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
