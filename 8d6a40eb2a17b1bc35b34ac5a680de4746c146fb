@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c97a3ad_02de1de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-27T12:50:36Z",
+      "side": 1,
+      "message": "Thanks! Looks good, I have a few more small suggestions to make the assembly more uniform across platforms.",
+      "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec93af79_f558ae4c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4263,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-27T12:50:36Z",
+      "side": 1,
+      "message": "This could use `LeaveFrame` too.",
+      "range": {
+        "startLine": 4262,
+        "startChar": 0,
+        "endLine": 4263,
+        "endChar": 42
+      },
+      "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d8bec4_a7a51163",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4382,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-27T12:50:36Z",
+      "side": 1,
+      "message": "I think this could use `LeaveFrame` for consistency. It\u0027s the same anyway (except for checking an expected frame type in debug mode).",
+      "range": {
+        "startLine": 4382,
+        "startChar": 2,
+        "endLine": 4382,
+        "endChar": 13
+      },
+      "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11878b7_af44ef84",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3780,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-27T12:50:36Z",
+      "side": 1,
+      "message": "Isn\u0027t the frame we leave an interpreter frame? If so, I think the correct frame type here would be `StackFrame::INTERPRETED`. This parameter is only used for debug-mode checking, and even that only on ia32/x64 as far as I can see. (Where we, very suspiciously, didn\u0027t use `LeaveFrame`.)\nAlso below...",
+      "range": {
+        "startLine": 3780,
+        "startChar": 28,
+        "endLine": 3780,
+        "endChar": 36
+      },
+      "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
