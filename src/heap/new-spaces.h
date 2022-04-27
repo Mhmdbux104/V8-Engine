@@ -86,13 +86,20 @@ class SemiSpace : public Space {
   // Returns one past the end address of the current page of the space.
   Address page_high() const { return current_page_->area_end(); }
 
+  bool CanGrowBeyondLimit();
+
   bool AdvancePage() {
     Page* next_page = current_page_->next_page();
     // We cannot expand if we reached the target capcity. Note
     // that we need to account for the next page already for this check as we
     // could potentially fill the whole page after advancing.
     if (next_page == nullptr || (current_capacity_ == target_capacity_)) {
-      return false;
+      // We are allowed to grow beyond limit if marking is currently ongoing.
+      if (!CanGrowBeyondLimit()) {
+        return false;
+      }
+      next_page = current_page_->next_page();
+      DCHECK(next_page);
     }
     current_page_ = next_page;
     current_capacity_ += Page::kPageSize;
@@ -319,7 +326,9 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
 
   // Grow the capacity of the semispaces.  Assumes that they are not at
   // their maximum capacity.
-  void Grow();
+  bool Grow();
+
+  bool CanGrowBeyondLimit();
 
   // Shrink the capacity of the semispaces.
   void Shrink();
