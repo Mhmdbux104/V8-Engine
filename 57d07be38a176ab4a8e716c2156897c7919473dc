@@ -16,6 +16,23 @@
       "message": "nice!",
       "revId": "57d07be38a176ab4a8e716c2156897c7919473dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc162bd_46871845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-04-27T05:44:22Z",
+      "side": 1,
+      "message": "I have no access to CQ. I have to gain one more +1 from other reviewer?",
+      "revId": "57d07be38a176ab4a8e716c2156897c7919473dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
