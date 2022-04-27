@@ -55,7 +55,7 @@ HeapBase::HeapBase(
     std::shared_ptr<cppgc::Platform> platform,
     const std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces,
     StackSupport stack_support, MarkingType marking_support,
-    SweepingType sweeping_support)
+    SweepingType sweeping_support, GenerationSupport generation_support)
     : raw_heap_(this, custom_spaces),
       platform_(std::move(platform)),
       oom_handler_(std::make_unique<FatalOutOfMemoryHandler>(this)),
@@ -64,7 +64,7 @@ HeapBase::HeapBase(
           platform_->GetPageAllocator())),
 #endif  // LEAK_SANITIZER
 #if defined(CPPGC_CAGED_HEAP)
-      caged_heap_(*this, *page_allocator()),
+      caged_heap_(*this, *page_allocator(), generation_support),
       page_backend_(std::make_unique<PageBackend>(caged_heap_.allocator(),
                                                   *oom_handler_.get())),
 #else   // !CPPGC_CAGED_HEAP
@@ -88,7 +88,12 @@ HeapBase::HeapBase(
 #endif  // defined(CPPGC_YOUNG_GENERATION)
       stack_support_(stack_support),
       marking_support_(marking_support),
-      sweeping_support_(sweeping_support) {
+      sweeping_support_(sweeping_support),
+      generation_support_(generation_support) {
+#if !defined(CPPGC_YOUNG_GENERATION)
+  CHECK_EQ(cppgc::Heap::GenerationSupport::kSingleGeneration,
+           generation_support_);
+#endif  // !defined(CPPGC_YOUNG_GENERATION)
   stats_collector_->RegisterObserver(
       &allocation_observer_for_PROCESS_HEAP_STATISTICS_);
 }
@@ -140,9 +145,25 @@ void HeapBase::ResetRememberedSet() {
     bool some_lab_is_set_ = false;
   };
   DCHECK(AllLABsAreEmpty(raw_heap()).value());
+
+  if (!generational_gc_supported()) {
+    // If only single generation is present, check that the remembered set is
+    // empty and bail out.
+    CHECK(remembered_set_.IsEmpty());
+    return;
+  }
+
   caged_heap().local_data().age_table.Reset(&caged_heap().allocator());
   remembered_set_.Reset();
 }
+
+void HeapBase::EnableGenerationalGCIfNeeded() {
+  if (generational_gc_supported()) return;
+  DCHECK(in_atomic_pause());
+  caged_heap().EnableGenerationalGC();
+  generation_support_ = GenerationSupport::kYoungAndOldGenerations;
+}
+
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
 void HeapBase::Terminate() {
@@ -168,10 +189,12 @@ void HeapBase::Terminate() {
     }
 
 #if defined(CPPGC_YOUNG_GENERATION)
-    // Unmark the heap so that the sweeper destructs all objects.
-    // TODO(chromium:1029379): Merge two heap iterations (unmarking + sweeping)
-    // into forced finalization.
-    SequentialUnmarker unmarker(raw_heap());
+    if (generational_gc_supported()) {
+      // Unmark the heap so that the sweeper destructs all objects.
+      // TODO(chromium:1029379): Merge two heap iterations (unmarking +
+      // sweeping) into forced finalization.
+      SequentialUnmarker unmarker(raw_heap());
+    }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
     in_atomic_pause_ = true;
