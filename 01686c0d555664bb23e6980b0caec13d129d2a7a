@@ -34,6 +34,24 @@
       "parentUuid": "060a1687_d4d7a5b9",
       "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0ecd67_64e6dd81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-27T07:42:31Z",
+      "side": 1,
+      "message": "I\u0027ve update --filter to accept arbitrary regexp expressions which seems a bit a more flexible approach to this.",
+      "parentUuid": "c7c40460_18446338",
+      "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
