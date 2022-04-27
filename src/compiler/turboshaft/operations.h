@@ -312,12 +312,12 @@ struct OperationT : Operation {
   base::Vector<OpIndex> inputs() {
     return {reinterpret_cast<OpIndex*>(reinterpret_cast<char*>(this) +
                                        sizeof(Derived)),
-            input_count};
+            static_cast<Derived*>(this)->input_count};
   }
   base::Vector<const OpIndex> inputs() const {
     return {reinterpret_cast<const OpIndex*>(
                 reinterpret_cast<const char*>(this) + sizeof(Derived)),
-            input_count};
+            static_cast<const Derived*>(this)->input_count};
   }
 
   V8_INLINE OpIndex& input(size_t i) {
@@ -373,8 +373,8 @@ struct OperationT : Operation {
 
   bool operator==(const Derived& other) const {
     const Derived& derived = *static_cast<const Derived*>(this);
-    if (derived.inputs() != other.inputs()) return false;
-    return derived.options() == other.options();
+    return derived.inputs() == other.inputs() &&
+           derived.options() == other.options();
   }
   size_t hash_value() const {
     const Derived& derived = *static_cast<const Derived*>(this);
@@ -411,19 +411,8 @@ struct FixedArityOperationT : OperationT<Derived> {
   // Enable concise base access in derived struct.
   using Base = FixedArityOperationT;
 
-  // Shadow OperationT<Derived>::inputs to exploit static knowledge about input
-  // count.
+  // Shadow Operation::input_count to exploit static knowledge.
   static constexpr uint16_t input_count = InputCount;
-  base::Vector<OpIndex> inputs() {
-    return {reinterpret_cast<OpIndex*>(reinterpret_cast<char*>(this) +
-                                       sizeof(Derived)),
-            InputCount};
-  }
-  base::Vector<const OpIndex> inputs() const {
-    return {reinterpret_cast<const OpIndex*>(
-                reinterpret_cast<const char*>(this) + sizeof(Derived)),
-            InputCount};
-  }
 
   template <class... Args>
   explicit FixedArityOperationT(Args... args)
@@ -432,12 +421,6 @@ struct FixedArityOperationT : OperationT<Derived> {
     size_t i = 0;
     OpIndex* inputs = this->inputs().begin();
     ((inputs[i++] = args), ...);
-  }
-
-  bool operator==(const Derived& other) const {
-    return std::equal(inputs().begin(), inputs().end(),
-                      other.inputs().begin()) &&
-           static_cast<const Derived*>(this)->options() == other.options();
   }
 
   // Redefine the input initialization to tell C++ about the static input size.
@@ -896,6 +879,8 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     }
   }
 
+  auto options() const { return std::tuple{kind, storage}; }
+
   void PrintOptions(std::ostream& os) const;
   size_t hash_value() const {
     switch (kind) {
@@ -985,7 +970,7 @@ struct IndexedLoadOp : FixedArityOperationT<2, IndexedLoadOp> {
         offset(offset) {}
   void PrintOptions(std::ostream& os) const;
   auto options() const {
-    return std::tuple{kind, loaded_rep, element_size_log2, offset};
+    return std::tuple{kind, loaded_rep, offset, element_size_log2};
   }
 };
 
@@ -1047,8 +1032,8 @@ struct IndexedStoreOp : FixedArityOperationT<3, IndexedStoreOp> {
         offset(offset) {}
   void PrintOptions(std::ostream& os) const;
   auto options() const {
-    return std::tuple{kind, stored_rep, write_barrier, element_size_log2,
-                      offset};
+    return std::tuple{kind, stored_rep, write_barrier, offset,
+                      element_size_log2};
   }
 };
 
