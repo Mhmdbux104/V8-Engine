@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4409f771_01b9c2d6",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-04-27T08:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60b46d1_e60b5933",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 15
+      },
+      "revId": "a30c99235d4aa61ef7067d4700fbe0288dd84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973790c7_0f1a2ff9",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "It\u0027s ok to have it. Doesn\u0027t hurt.",
       "parentUuid": "973790c7_0f1a2ff9",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "a30c99235d4aa61ef7067d4700fbe0288dd84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8198955_d7e97483",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-04-27T08:39:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ed6b5b2_ee443d25",
       "range": {
         "startLine": 70,
         "startChar": 4,
