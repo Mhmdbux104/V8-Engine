@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b58f0e_22ebef6f",
+        "filename": "test/unittests/regexp/regexp-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-27T07:36:24Z",
+      "side": 1,
+      "message": "if the file already exists, don\u0027t change the copyright year.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "028eb1218c9d183f1b120dde0720dba0e0620fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74010c0e_dd618f2b",
+        "filename": "test/unittests/regexp/regexp-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-27T07:36:24Z",
+      "side": 1,
+      "message": "is this namespace still useful?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "028eb1218c9d183f1b120dde0720dba0e0620fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
