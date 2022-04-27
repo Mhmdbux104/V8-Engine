@@ -74,6 +74,24 @@
       "message": "Is a CHECK important here (e.g., would it be bad to continue execution even if this invariant doesn\u0027t hold?). If not, then I think this should be:\n\nbool is_valid_date \u003d ...;\nDCHECK(is_valid_date);\nUSE(is_valid_date)\n\nwhich is more the V8 equivalent of an Assert. Same below.",
       "revId": "ae35d4cb6f31694fd76abcab28d2402119f522fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a03bc6_35d46cfa",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5950,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-27T16:44:59Z",
+      "side": 1,
+      "message": "For this particular one, should I just change it to\nDCHECK(IsValidISODate(isolate, result.date));\nso in the non debugging code, we will skip the calling of IsValidISODate since it won\u0027t have any side effect?",
+      "parentUuid": "e4309e80_70aa5f6b",
+      "revId": "ae35d4cb6f31694fd76abcab28d2402119f522fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
