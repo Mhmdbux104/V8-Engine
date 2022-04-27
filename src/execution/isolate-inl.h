@@ -15,6 +15,10 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module-inl.h"
 
+#ifdef DEBUG
+#include "src/runtime/runtime-utils.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -91,6 +95,22 @@ void Isolate::clear_scheduled_exception() {
 void Isolate::set_scheduled_exception(Object exception) {
   thread_local_top()->scheduled_exception_ = exception;
 }
+
+#ifdef DEBUG
+Object Isolate::VerifyBuiltinsResult(Object result) {
+  if (has_pending_exception()) {
+    CHECK_EQ(result, ReadOnlyRoots(this).exception());
+  }
+  return result;
+}
+
+ObjectPair Isolate::VerifyBuiltinsResult(ObjectPair pair) {
+  if (has_pending_exception()) {
+    CHECK_EQ(pair.x, ReadOnlyRoots(this).exception().ptr());
+  }
+  return pair;
+}
+#endif  // DEBUG
 
 bool Isolate::is_catchable_by_javascript(Object exception) {
   return exception != ReadOnlyRoots(heap()).termination_exception();
