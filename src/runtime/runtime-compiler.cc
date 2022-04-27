@@ -212,7 +212,11 @@ bool DeoptExitIsInsideOsrLoop(Isolate* isolate, JSFunction function,
     if (loop_nesting_level == 0) return false;
   }
 
-  UNREACHABLE();
+  // If we escape the loop above, guess conservatively. Intuitively, this
+  // should not happen, but it does.
+  // TODO(jgruber,chromium:1320094): Investigate and if possible turn this back
+  // into UNREACHABLE().
+  return true;
 }
 
 }  // namespace
