@@ -738,11 +738,6 @@
   'test-cpu-profiler/MultipleIsolates': [PASS, ['arch == arm64 and system == macos and simulator_run', SKIP]],
 }], # variant == jitless
 
-##############################################################################
-['no_i18n == True', {
-  'test-regexp/UnicodePropertyEscapeCodeSize': [SKIP],
-}],  # no_i18n == True
-
 ################################################################################
 ['variant == stress_snapshot', {
   '*': [SKIP],  # only relevant for mjsunit tests.

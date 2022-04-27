@@ -141,4 +141,8 @@
   'UnifiedHeapTest.FindingV8ToBlinkReference': [SKIP],
 }], # third_party_heap
 
+##############################################################################
+['no_i18n == True', {
+  'test-regexp/UnicodePropertyEscapeCodeSize': [SKIP],
+}],  # no_i18n == True
 ]
