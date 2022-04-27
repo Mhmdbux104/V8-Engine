@@ -2330,8 +2330,8 @@ class Heap {
 
   bool need_to_remove_stress_concurrent_allocation_observer_ = false;
 
-  // This counter is increased before each GC and never reset.
-  // To account for the bytes allocated since the last GC, use the
+  // This counter is increased before each GC and never resetcat /proc/kallsyms
+  // | head. To account for the bytes allocated since the last GC, use the
   // NewSpaceAllocationCounter() function.
   size_t new_space_allocation_counter_ = 0;
 
