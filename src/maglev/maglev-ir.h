@@ -80,6 +80,8 @@ class CompactInterpreterFrameState;
   V(CheckedSmiUntag)       \
   V(Int32AddWithOverflow)  \
   V(Int32Constant)         \
+  V(Float64Constant)       \
+  V(ChangeInt32ToFloat64)  \
   V(Float64Box)            \
   V(CheckedFloat64Unbox)   \
   V(Float64Add)            \
@@ -1095,6 +1097,25 @@ class Int32Constant : public FixedInputValueNodeT<0, Int32Constant> {
   const int32_t value_;
 };
 
+class Float64Constant : public FixedInputValueNodeT<0, Float64Constant> {
+  using Base = FixedInputValueNodeT<0, Float64Constant>;
+
+ public:
+  explicit Float64Constant(uint32_t bitfield, double value)
+      : Base(bitfield), value_(value) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Float64();
+
+  double value() const { return value_; }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  const double value_;
+};
+
 class Int32AddWithOverflow
     : public FixedInputValueNodeT<2, Int32AddWithOverflow> {
   using Base = FixedInputValueNodeT<2, Int32AddWithOverflow>;
@@ -1122,6 +1143,22 @@ class Float64Box : public FixedInputValueNodeT<1, Float64Box> {
   explicit Float64Box(uint32_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::Call();
+
+  Input& input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class ChangeInt32ToFloat64
+    : public FixedInputValueNodeT<1, ChangeInt32ToFloat64> {
+  using Base = FixedInputValueNodeT<1, ChangeInt32ToFloat64>;
+
+ public:
+  explicit ChangeInt32ToFloat64(uint32_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Float64();
 
   Input& input() { return Node::input(0); }
 
