@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a19190f_de558567",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2022-04-27T08:54:19Z",
+      "side": 1,
+      "message": "s/clazz/cls",
+      "revId": "0f06c07a0298043eef58f8acde0878b973bc5ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38f89fe_eb3d880f",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2022-04-27T08:54:19Z",
+      "side": 1,
+      "message": "output \u003d Output() if self.is_dry_run else cmd.execute()",
+      "revId": "0f06c07a0298043eef58f8acde0878b973bc5ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad1277a_78af4c76",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2022-04-27T08:54:19Z",
+      "side": 1,
+      "message": "Please refrain from naked except clauses.\nTry: except WhateverException instead",
+      "revId": "0f06c07a0298043eef58f8acde0878b973bc5ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
