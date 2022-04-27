@@ -439,7 +439,9 @@ CppHeap::CppHeap(
           FLAG_single_threaded_gc ? MarkingType::kIncremental
                                   : MarkingType::kIncrementalAndConcurrent,
           FLAG_single_threaded_gc ? SweepingType::kIncremental
-                                  : SweepingType::kIncrementalAndConcurrent),
+                                  : SweepingType::kIncrementalAndConcurrent,
+          // Enable young generation later if needed.
+          GenerationSupport::kSingleGeneration),
       wrapper_descriptor_(wrapper_descriptor) {
   CHECK_NE(WrapperDescriptor::kUnknownEmbedderId,
            wrapper_descriptor_.embedder_id_for_garbage_collected);
@@ -553,7 +555,8 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
   collection_type_ = collection_type;
 
 #if defined(CPPGC_YOUNG_GENERATION)
-  if (*collection_type_ == CollectionType::kMajor)
+  if (generational_gc_supported() &&
+      *collection_type_ == CollectionType::kMajor)
     cppgc::internal::SequentialUnmarker unmarker(raw_heap());
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
@@ -679,6 +682,12 @@ void CppHeap::TraceEpilogue() {
                    SweepingType::kAtomic == sweeping_config.sweeping_type);
     sweeper().Start(sweeping_config);
   }
+
+#if defined(CPPGC_YOUNG_GENERATION)
+  // Check if the young generation was enabled via flag.
+  if (FLAG_cppgc_young_generation) EnableGenerationalGCIfNeeded();
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+
   in_atomic_pause_ = false;
   collection_type_.reset();
   sweeper().NotifyDoneIfNeeded();
@@ -687,6 +696,7 @@ void CppHeap::TraceEpilogue() {
 void CppHeap::RunMinorGC(StackState stack_state) {
   DCHECK(!sweeper_.IsSweepingInProgress());
 
+  if (!generational_gc_supported()) return;
   if (in_no_gc_scope()) return;
   // Minor GC does not support nesting in full GCs.
   if (IsMarking()) return;
@@ -697,6 +707,8 @@ void CppHeap::RunMinorGC(StackState stack_state) {
   isolate_->heap()->tracer()->NotifyYoungCppGCRunning();
 
   SetStackEndOfCurrentGC(v8::base::Stack::GetCurrentStackPosition());
+
+  fprintf(stderr, "RUN MINOR GC\n");
 
   // Perform an atomic GC, with starting incremental/concurrent marking and
   // immediately finalizing the garbage collection.
