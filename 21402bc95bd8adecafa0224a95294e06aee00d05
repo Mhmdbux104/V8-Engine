@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "21402bc95bd8adecafa0224a95294e06aee00d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d94c185_63992020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-27T08:52:33Z",
+      "side": 1,
+      "message": "Awesome, thanks! Just for my paranoia: Please check the stdout of a \"Check\" test step on a bot and compare with a previous run without this patch. E.g. search in output for number of appearances of \"cctest\". Might of course differ by a small number in case someone has just added some cctests.",
+      "revId": "21402bc95bd8adecafa0224a95294e06aee00d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
