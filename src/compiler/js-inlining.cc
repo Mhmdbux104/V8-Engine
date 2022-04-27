@@ -722,7 +722,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   if (call.argument_count() != parameter_count) {
     frame_state = CreateArtificialFrameState(
         node, frame_state, call.argument_count(), BytecodeOffset::None(),
-        FrameStateType::kArgumentsAdaptor, *shared_info);
+        FrameStateType::kInlinedArguments, *shared_info);
   }
 
   return InlineCall(node, new_target, context, frame_state, start, end,

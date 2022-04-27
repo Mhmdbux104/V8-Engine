@@ -4149,7 +4149,7 @@ JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
   // some other function (and same for the {arg_array}).
   FrameState outer_state{frame_state.outer_frame_state()};
   FrameStateInfo outer_info = outer_state.frame_state_info();
-  if (outer_info.type() == FrameStateType::kArgumentsAdaptor) {
+  if (outer_info.type() == FrameStateType::kInlinedArguments) {
     // Need to take the parameters from the arguments adaptor.
     frame_state = outer_state;
   }
