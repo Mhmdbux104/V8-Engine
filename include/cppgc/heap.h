@@ -59,7 +59,7 @@ class V8_EXPORT Heap {
   };
 
   /**
-   * Specifies supported marking types
+   * Specifies supported marking types.
    */
   enum class MarkingType : uint8_t {
     /**
@@ -79,7 +79,7 @@ class V8_EXPORT Heap {
   };
 
   /**
-   * Specifies supported sweeping types
+   * Specifies supported sweeping types.
    */
   enum class SweepingType : uint8_t {
     /**
@@ -96,6 +96,20 @@ class V8_EXPORT Heap {
      * with the rest of the application.
      */
     kIncrementalAndConcurrent
+  };
+
+  /**
+   * Specifies whether minor (young generation) collections are supported.
+   */
+  enum class GenerationSupport : uint8_t {
+    /**
+     * Supports only full generation collections.
+     */
+    kSingleGeneration,
+    /**
+     * Supports young generation along with full generation collections.
+     */
+    kYoungAndOldGenerations,
   };
 
   /**
@@ -149,6 +163,11 @@ class V8_EXPORT Heap {
      * Specifies which types of sweeping are supported by the heap.
      */
     SweepingType sweeping_support = SweepingType::kIncrementalAndConcurrent;
+
+    /**
+     * Specifies whether generational GC is supported.
+     */
+    GenerationSupport generation_support = GenerationSupport::kSingleGeneration;
 
     /**
      * Resource constraints specifying various properties that the internal
