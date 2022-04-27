@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b83f3f_32ad2d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-04-27T18:47:07Z",
+      "side": 1,
+      "message": "Lgtm, +tebbi@ as you will also need a compiler owner to sign off. ",
+      "revId": "dcc410cad44a98f906d5f0823cc36676cddfa84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
