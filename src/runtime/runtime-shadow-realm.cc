@@ -28,10 +28,12 @@ RUNTIME_FUNCTION(Runtime_ShadowRealmImportValue) {
 
   MaybeHandle<Object> import_assertions;
   MaybeHandle<Script> referrer;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, inner_capability,
-      isolate->RunHostImportModuleDynamicallyCallback(referrer, specifier,
-                                                      import_assertions));
+  if (!isolate
+           ->RunHostImportModuleDynamicallyCallback(referrer, specifier,
+                                                    import_assertions)
+           .ToHandle(&inner_capability)) {
+    return isolate->exception();
+  }
   // Check that the promise is created in the eval_context.
   DCHECK(
       inner_capability->GetCreationContext().ToHandleChecked().is_identical_to(

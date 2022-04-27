@@ -132,8 +132,9 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
 BUILTIN(FunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result, CreateDynamicFunction(isolate, args, "function"));
+  if (!CreateDynamicFunction(isolate, args, "function").ToHandle(&result)) {
+    return isolate->exception();
+  }
   return *result;
 }
 
@@ -147,9 +148,10 @@ BUILTIN(GeneratorFunctionConstructor) {
 BUILTIN(AsyncFunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> maybe_func;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, maybe_func,
-      CreateDynamicFunction(isolate, args, "async function"));
+  if (!CreateDynamicFunction(isolate, args, "async function")
+           .ToHandle(&maybe_func)) {
+    return isolate->exception();
+  }
   if (!maybe_func->IsJSFunction()) return *maybe_func;
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
@@ -166,9 +168,10 @@ BUILTIN(AsyncFunctionConstructor) {
 BUILTIN(AsyncGeneratorFunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> maybe_func;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, maybe_func,
-      CreateDynamicFunction(isolate, args, "async function*"));
+  if (!CreateDynamicFunction(isolate, args, "async function*")
+           .ToHandle(&maybe_func)) {
+    return isolate->exception();
+  }
   if (!maybe_func->IsJSFunction()) return *maybe_func;
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
@@ -203,16 +206,17 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
     }
   }
   Handle<JSBoundFunction> function;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, function,
-      isolate->factory()->NewJSBoundFunction(target, this_arg, argv));
+  if (!isolate->factory()
+           ->NewJSBoundFunction(target, this_arg, argv)
+           .ToHandle(&function)) {
+    return isolate->exception();
+  }
   Maybe<bool> result =
       JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
           isolate, function, target, isolate->factory()->bound__string(),
           argv.length());
   if (result.IsNothing()) {
-    DCHECK(isolate->has_pending_exception());
-    return ReadOnlyRoots(isolate).exception();
+    return isolate->exception();
   }
   return *function;
 }

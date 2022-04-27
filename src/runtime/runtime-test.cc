@@ -190,11 +190,11 @@ RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
   DCHECK_EQ(1, args.length());
   Handle<String> source = args.at<String>(0);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      DebugEvaluate::Global(isolate, source,
-                            debug::EvaluateGlobalMode::kDefault,
-                            REPLMode::kYes));
+  if (!DebugEvaluate::Global(
+           isolate, source, debug::EvaluateGlobalMode::kDefault, REPLMode::kYes)
+           .ToHandle(&result)) {
+    return isolate->exception();
+  }
 
   return *result;
 }

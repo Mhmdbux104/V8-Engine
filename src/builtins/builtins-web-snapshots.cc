@@ -28,10 +28,11 @@ BUILTIN(WebSnapshotSerialize) {
           isolate, NewTypeError(MessageTemplate::kInvalidArgument));
     }
     block_list_js_array = args.at<JSArray>(2);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, block_list,
-        JSReceiver::GetOwnValues(isolate, block_list_js_array,
-                                 PropertyFilter::ENUMERABLE_STRINGS));
+    if (!JSReceiver::GetOwnValues(isolate, block_list_js_array,
+                                  PropertyFilter::ENUMERABLE_STRINGS)
+             .ToHandle(&block_list)) {
+      return isolate->exception();
+    }
   }
 
   auto snapshot_data = std::make_shared<WebSnapshotData>();
@@ -96,10 +97,11 @@ BUILTIN(WebSnapshotDeserialize) {
           isolate, NewTypeError(MessageTemplate::kInvalidArgument));
     }
     auto js_array = args.at<JSArray>(2);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, injected_references,
-        JSReceiver::GetOwnValues(isolate, js_array,
-                                 PropertyFilter::ENUMERABLE_STRINGS));
+    if (!JSReceiver::GetOwnValues(isolate, js_array,
+                                  PropertyFilter::ENUMERABLE_STRINGS)
+             .ToHandle(&injected_references)) {
+      return isolate->exception();
+    }
   }
 
   WebSnapshotDeserializer deserializer(reinterpret_cast<v8::Isolate*>(isolate),

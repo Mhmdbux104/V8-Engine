@@ -36,16 +36,18 @@ BUILTIN(ShadowRealmConstructor) {
   // The host operation is hoisted for not creating a half-initialized
   // ShadowRealm object, which can fail the heap verification.
   Handle<NativeContext> native_context;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, native_context,
-      isolate->RunHostCreateShadowRealmContextCallback());
+  if (!isolate->RunHostCreateShadowRealmContextCallback().ToHandle(
+          &native_context)) {
+    return isolate->exception();
+  }
 
   // 2. Let O be ? OrdinaryCreateFromConstructor(NewTarget,
   // "%ShadowRealm.prototype%", « [[ShadowRealm]], [[ExecutionContext]] »).
   Handle<JSObject> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      JSObject::New(target, new_target, Handle<AllocationSite>::null()));
+  if (!JSObject::New(target, new_target, Handle<AllocationSite>::null())
+           .ToHandle(&result)) {
+    return isolate->exception();
+  }
   Handle<JSShadowRealm> O = Handle<JSShadowRealm>::cast(result);
 
   // 4. Set O.[[ShadowRealm]] to realmRec.
@@ -210,9 +212,10 @@ BUILTIN(ShadowRealmPrototypeEvaluate) {
   }
   // 22. Return ? GetWrappedValue(callerRealm, result.[[Value]]).
   Handle<Object> wrapped_result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, wrapped_result,
-      GetWrappedValue(isolate, caller_context, result.ToHandleChecked()));
+  if (!GetWrappedValue(isolate, caller_context, result.ToHandleChecked())
+           .ToHandle(&wrapped_result)) {
+    return isolate->exception();
+  }
   return *wrapped_result;
 }
 

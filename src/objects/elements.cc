@@ -3833,20 +3833,23 @@ class TypedElementsAccessor
       // a. Let Pk be ! ToString(𝔽(k)).
       // b. Let value be ? Get(src, Pk).
       LookupIterator it(isolate, source, i);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                         Object::GetProperty(&it));
+      if (!Object::GetProperty(&it).ToHandle(&elem)) {
+        return isolate->exception();
+      }
       // c. Let targetIndex be 𝔽(targetOffset + k).
       // d. Perform ? IntegerIndexedElementSet(target, targetIndex, value).
       //
       // Rest of loop body inlines ES#IntegerIndexedElementSet
       if (IsBigIntTypedArrayElementsKind(Kind)) {
         // 1. If O.[[ContentType]] is BigInt, let numValue be ? ToBigInt(value).
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                           BigInt::FromObject(isolate, elem));
+        if (!BigInt::FromObject(isolate, elem).ToHandle(&elem)) {
+          return isolate->exception();
+        }
       } else {
         // 2. Otherwise, let numValue be ? ToNumber(value).
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                           Object::ToNumber(isolate, elem));
+        if (!Object::ToNumber(isolate, elem).ToHandle(&elem)) {
+          return isolate->exception();
+        }
       }
       // 3. If IsValidIntegerIndex(O, index) is true, then
       //   a. Let offset be O.[[ByteOffset]].

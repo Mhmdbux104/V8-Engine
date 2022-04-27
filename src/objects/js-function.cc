@@ -354,9 +354,9 @@ Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
     Handle<JSWrappedFunction> target(
         JSWrappedFunction::cast(function->bound_target_function()), isolate);
     int target_length = 0;
-    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, target_length, JSWrappedFunction::GetLength(isolate, target),
-        Nothing<int>());
+    if (!JSWrappedFunction::GetLength(isolate, target).To(&target_length)) {
+      return Nothing<int>();
+    }
     int length = std::max(0, target_length - nof_bound_arguments);
     return Just(length);
   }
