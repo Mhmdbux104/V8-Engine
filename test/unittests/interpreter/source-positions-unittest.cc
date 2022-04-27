@@ -1,4 +1,4 @@
-// Copyright 2015 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -11,10 +11,14 @@
 #include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/objects-inl.h"
-#include "test/cctest/cctest.h"
-#include "test/cctest/interpreter/source-position-matcher.h"
+#include "test/unittests/initialized-handle-scope.h"
+#include "test/unittests/interpreter/source-position-matcher.h"
+#include "test/unittests/test-utils.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
+
+using SourcePositionTest = TestWithContext;
 namespace internal {
 namespace interpreter {
 
@@ -161,14 +165,23 @@ std::string OptimizedBytecodeSourcePositionTester::MakeScript(
 Handle<BytecodeArray> OptimizedBytecodeSourcePositionTester::MakeBytecode(
     int optimization_bitmap, const char* function_body,
     const char* function_decl_params, const char* function_args) {
-  std::string script =
+  std::string source =
       MakeScript(function_body, function_decl_params, function_args);
   SetOptimizationFlags(optimization_bitmap);
-  CompileRun(script.c_str());
+  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+  Local<v8::Context> context = isolate->GetCurrentContext();
+  Local<v8::Script> script =
+      v8::Script::Compile(
+          context,
+          v8::String::NewFromUtf8(isolate, source.c_str()).ToLocalChecked())
+          .ToLocalChecked();
+  USE(script->Run(context));
 
   Local<Function> api_function =
-      CcTest::global()
-          ->Get(CcTest::isolate()->GetCurrentContext(), v8_str("test_function"))
+      context->Global()
+          ->Get(context, v8::String::NewFromUtf8(isolate, "test_function")
+                             .ToLocalChecked())
+
           .ToLocalChecked()
           .As<Function>();
   Handle<JSFunction> function =
@@ -219,9 +232,9 @@ void TestSourcePositionsEquivalent(int optimization_bitmap) {
   }
 }
 
-#define MAKE_TEST(Name, Bitmap)               \
-  TEST(TestSourcePositionsEquivalent##Name) { \
-    TestSourcePositionsEquivalent(Bitmap);    \
+#define MAKE_TEST(Name, Bitmap)                                     \
+  TEST_F(SourcePositionTest, TestSourcePositionsEquivalent##Name) { \
+    TestSourcePositionsEquivalent(Bitmap);                          \
   }
 TEST_CASES(MAKE_TEST)
 #undef MAKE_TEST

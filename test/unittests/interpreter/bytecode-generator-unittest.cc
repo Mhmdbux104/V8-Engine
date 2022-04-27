@@ -1,19 +1,24 @@
-// Copyright 2015 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
+#include "src/interpreter/bytecode-generator.h"
 
 #include <fstream>
 
 #include "src/init/v8.h"
 #include "src/interpreter/bytecode-array-iterator.h"
-#include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/objects-inl.h"
-#include "test/cctest/cctest.h"
-#include "test/cctest/interpreter/bytecode-expectations-printer.h"
-#include "test/cctest/test-feedback-vector.h"
+#include "test/unittests/initialized-handle-scope.h"
+#include "test/unittests/interpreter/bytecode-expectations-printer.h"
+#include "test/unittests/test-utils.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
+
+using BytecodeGeneratorTest = TestWithContext;
+
 namespace internal {
 namespace interpreter {
 
@@ -46,7 +51,7 @@ std::string Repeat(std::string s, int n) {
 }
 
 static const char* kGoldenFileDirectory =
-    "test/cctest/interpreter/bytecode_expectations/";
+    "test/unittests/interpreter/bytecode_expectations/";
 
 class V8_NODISCARD InitializedIgnitionHandleScope
     : public InitializedHandleScope {
@@ -153,9 +158,9 @@ bool CompareTexts(const std::string& generated, const std::string& expected) {
   } while (true);
 }
 
-TEST(PrimitiveReturnStatements) {
+TEST_F(BytecodeGeneratorTest, PrimitiveReturnStatements) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "",
 
@@ -184,9 +189,9 @@ TEST(PrimitiveReturnStatements) {
                      LoadGolden("PrimitiveReturnStatements.golden")));
 }
 
-TEST(PrimitiveExpressions) {
+TEST_F(BytecodeGeneratorTest, PrimitiveExpressions) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x = 0; return x;\n",
 
@@ -241,9 +246,9 @@ TEST(PrimitiveExpressions) {
                      LoadGolden("PrimitiveExpressions.golden")));
 }
 
-TEST(LogicalExpressions) {
+TEST_F(BytecodeGeneratorTest, LogicalExpressions) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x = 0; return x || 3;\n",
 
@@ -286,9 +291,9 @@ TEST(LogicalExpressions) {
                      LoadGolden("LogicalExpressions.golden")));
 }
 
-TEST(Parameters) {
+TEST_F(BytecodeGeneratorTest, Parameters) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -312,9 +317,9 @@ TEST(Parameters) {
                      LoadGolden("Parameters.golden")));
 }
 
-TEST(IntegerConstants) {
+TEST_F(BytecodeGeneratorTest, IntegerConstants) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return 12345678;\n",
 
@@ -327,9 +332,9 @@ TEST(IntegerConstants) {
                      LoadGolden("IntegerConstants.golden")));
 }
 
-TEST(HeapNumberConstants) {
+TEST_F(BytecodeGeneratorTest, HeapNumberConstants) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return 1.2;\n",
 
@@ -342,9 +347,9 @@ TEST(HeapNumberConstants) {
                      LoadGolden("HeapNumberConstants.golden")));
 }
 
-TEST(StringConstants) {
+TEST_F(BytecodeGeneratorTest, StringConstants) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return \"This is a string\";\n",
 
@@ -357,9 +362,9 @@ TEST(StringConstants) {
                      LoadGolden("StringConstants.golden")));
 }
 
-TEST(PropertyLoads) {
+TEST_F(BytecodeGeneratorTest, PropertyLoads) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -401,9 +406,9 @@ TEST(PropertyLoads) {
                      LoadGolden("PropertyLoads.golden")));
 }
 
-TEST(PropertyLoadStore) {
+TEST_F(BytecodeGeneratorTest, PropertyLoadStore) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_top_level(true);
 
@@ -435,10 +440,9 @@ TEST(PropertyLoadStore) {
                      LoadGolden("PropertyLoadStore.golden")));
 }
 
-TEST(IIFE) {
+TEST_F(BytecodeGeneratorTest, IIFE) {
   InitializedIgnitionHandleScope scope;
-  v8::Isolate* isolate = CcTest::isolate();
-  BytecodeExpectationsPrinter printer(isolate);
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_top_level(true);
   printer.set_print_callee(true);
@@ -505,9 +509,9 @@ TEST(IIFE) {
       CompareTexts(BuildActual(printer, snippets), LoadGolden("IIFE.golden")));
 }
 
-TEST(PropertyStores) {
+TEST_F(BytecodeGeneratorTest, PropertyStores) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -578,9 +582,9 @@ TEST(PropertyStores) {
 
 #define FUNC_ARG "new (function Obj() { this.func = function() { return; }})()"
 
-TEST(PropertyCall) {
+TEST_F(BytecodeGeneratorTest, PropertyCall) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -615,9 +619,9 @@ TEST(PropertyCall) {
                      LoadGolden("PropertyCall.golden")));
 }
 
-TEST(LoadGlobal) {
+TEST_F(BytecodeGeneratorTest, LoadGlobal) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -653,9 +657,9 @@ TEST(LoadGlobal) {
                      LoadGolden("LoadGlobal.golden")));
 }
 
-TEST(StoreGlobal) {
+TEST_F(BytecodeGeneratorTest, StoreGlobal) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -703,9 +707,9 @@ TEST(StoreGlobal) {
                      LoadGolden("StoreGlobal.golden")));
 }
 
-TEST(CallGlobal) {
+TEST_F(BytecodeGeneratorTest, CallGlobal) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -723,9 +727,9 @@ TEST(CallGlobal) {
                      LoadGolden("CallGlobal.golden")));
 }
 
-TEST(CallRuntime) {
+TEST_F(BytecodeGeneratorTest, CallRuntime) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -744,9 +748,9 @@ TEST(CallRuntime) {
                      LoadGolden("CallRuntime.golden")));
 }
 
-TEST(IfConditions) {
+TEST_F(BytecodeGeneratorTest, IfConditions) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -860,9 +864,9 @@ TEST(IfConditions) {
                      LoadGolden("IfConditions.golden")));
 }
 
-TEST(DeclareGlobals) {
+TEST_F(BytecodeGeneratorTest, DeclareGlobals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
   printer.set_top_level(true);
@@ -883,9 +887,9 @@ TEST(DeclareGlobals) {
                      LoadGolden("DeclareGlobals.golden")));
 }
 
-TEST(BreakableBlocks) {
+TEST_F(BytecodeGeneratorTest, BreakableBlocks) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var x = 0;\n"
@@ -929,9 +933,9 @@ TEST(BreakableBlocks) {
                      LoadGolden("BreakableBlocks.golden")));
 }
 
-TEST(BasicLoops) {
+TEST_F(BytecodeGeneratorTest, BasicLoops) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x = 0;\n"
       "while (false) { x = 99; break; continue; }\n"
@@ -1082,9 +1086,9 @@ TEST(BasicLoops) {
                      LoadGolden("BasicLoops.golden")));
 }
 
-TEST(UnaryOperators) {
+TEST_F(BytecodeGeneratorTest, UnaryOperators) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x = 0;\n"
       "while (x != 10) {\n"
@@ -1119,9 +1123,9 @@ TEST(UnaryOperators) {
                      LoadGolden("UnaryOperators.golden")));
 }
 
-TEST(Typeof) {
+TEST_F(BytecodeGeneratorTest, Typeof) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1141,9 +1145,9 @@ TEST(Typeof) {
                      LoadGolden("Typeof.golden")));
 }
 
-TEST(CompareTypeOf) {
+TEST_F(BytecodeGeneratorTest, CompareTypeOf) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return typeof(1) === 'number';\n",
@@ -1161,9 +1165,9 @@ TEST(CompareTypeOf) {
                      LoadGolden("CompareTypeOf.golden")));
 }
 
-TEST(CompareBoolean) {
+TEST_F(BytecodeGeneratorTest, CompareBoolean) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var a = 1;\n"
@@ -1217,9 +1221,9 @@ TEST(CompareBoolean) {
                      LoadGolden("CompareBoolean.golden")));
 }
 
-TEST(CompareNil) {
+TEST_F(BytecodeGeneratorTest, CompareNil) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var a = 1;\n"
@@ -1272,9 +1276,9 @@ TEST(CompareNil) {
                      LoadGolden("CompareNil.golden")));
 }
 
-TEST(Delete) {
+TEST_F(BytecodeGeneratorTest, Delete) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var a = {x:13, y:14}; return delete a.x;\n",
@@ -1299,9 +1303,9 @@ TEST(Delete) {
                      LoadGolden("Delete.golden")));
 }
 
-TEST(GlobalDelete) {
+TEST_F(BytecodeGeneratorTest, GlobalDelete) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1336,9 +1340,9 @@ TEST(GlobalDelete) {
                      LoadGolden("GlobalDelete.golden")));
 }
 
-TEST(FunctionLiterals) {
+TEST_F(BytecodeGeneratorTest, FunctionLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return function(){ }\n",
@@ -1352,9 +1356,9 @@ TEST(FunctionLiterals) {
                      LoadGolden("FunctionLiterals.golden")));
 }
 
-TEST(RegExpLiterals) {
+TEST_F(BytecodeGeneratorTest, RegExpLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return /ab+d/;\n",
@@ -1368,9 +1372,9 @@ TEST(RegExpLiterals) {
                      LoadGolden("RegExpLiterals.golden")));
 }
 
-TEST(ArrayLiterals) {
+TEST_F(BytecodeGeneratorTest, ArrayLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return [ 1, 2 ];\n",
@@ -1392,9 +1396,9 @@ TEST(ArrayLiterals) {
                      LoadGolden("ArrayLiterals.golden")));
 }
 
-TEST(ObjectLiterals) {
+TEST_F(BytecodeGeneratorTest, ObjectLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return { };\n",
@@ -1432,9 +1436,9 @@ TEST(ObjectLiterals) {
                      LoadGolden("ObjectLiterals.golden")));
 }
 
-TEST(TopLevelObjectLiterals) {
+TEST_F(BytecodeGeneratorTest, TopLevelObjectLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
   printer.set_top_level(true);
@@ -1447,9 +1451,9 @@ TEST(TopLevelObjectLiterals) {
                      LoadGolden("TopLevelObjectLiterals.golden")));
 }
 
-TEST(TryCatch) {
+TEST_F(BytecodeGeneratorTest, TryCatch) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "try { return 1; } catch(e) { return 2; }\n",
@@ -1463,9 +1467,9 @@ TEST(TryCatch) {
                      LoadGolden("TryCatch.golden")));
 }
 
-TEST(TryFinally) {
+TEST_F(BytecodeGeneratorTest, TryFinally) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var a = 1;\n"
       "try { a = 2; } finally { a = 3; }\n",
@@ -1482,9 +1486,9 @@ TEST(TryFinally) {
                      LoadGolden("TryFinally.golden")));
 }
 
-TEST(Throw) {
+TEST_F(BytecodeGeneratorTest, Throw) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "throw 1;\n",
 
@@ -1497,9 +1501,9 @@ TEST(Throw) {
       CompareTexts(BuildActual(printer, snippets), LoadGolden("Throw.golden")));
 }
 
-TEST(CallNew) {
+TEST_F(BytecodeGeneratorTest, CallNew) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1526,7 +1530,7 @@ TEST(CallNew) {
                      LoadGolden("CallNew.golden")));
 }
 
-TEST(ContextVariables) {
+TEST_F(BytecodeGeneratorTest, ContextVariables) {
   // The wide check below relies on MIN_CONTEXT_SLOTS + 3 + 250 == 256, if this
   // ever changes, the REPEAT_XXX should be changed to output the correct number
   // of unique variables to trigger the wide slot load / store.
@@ -1537,7 +1541,7 @@ TEST(ContextVariables) {
   global_counter = 896;
 
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   // clang-format off
   std::string snippets[] = {
     "var a; return function() { a = 1; };\n",
@@ -1564,9 +1568,9 @@ TEST(ContextVariables) {
                      LoadGolden("ContextVariables.golden")));
 }
 
-TEST(ContextParameters) {
+TEST_F(BytecodeGeneratorTest, ContextParameters) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1584,9 +1588,9 @@ TEST(ContextParameters) {
                      LoadGolden("ContextParameters.golden")));
 }
 
-TEST(OuterContextVariables) {
+TEST_F(BytecodeGeneratorTest, OuterContextVariables) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1614,9 +1618,9 @@ TEST(OuterContextVariables) {
                      LoadGolden("OuterContextVariables.golden")));
 }
 
-TEST(CountOperators) {
+TEST_F(BytecodeGeneratorTest, CountOperators) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var a = 1; return ++a;\n",
 
@@ -1645,9 +1649,9 @@ TEST(CountOperators) {
                      LoadGolden("CountOperators.golden")));
 }
 
-TEST(GlobalCountOperators) {
+TEST_F(BytecodeGeneratorTest, GlobalCountOperators) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1673,9 +1677,9 @@ TEST(GlobalCountOperators) {
                      LoadGolden("GlobalCountOperators.golden")));
 }
 
-TEST(CompoundExpressions) {
+TEST_F(BytecodeGeneratorTest, CompoundExpressions) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var a = 1; a += 2;\n",
 
@@ -1692,9 +1696,9 @@ TEST(CompoundExpressions) {
                      LoadGolden("CompoundExpressions.golden")));
 }
 
-TEST(GlobalCompoundExpressions) {
+TEST_F(BytecodeGeneratorTest, GlobalCompoundExpressions) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1712,9 +1716,9 @@ TEST(GlobalCompoundExpressions) {
                      LoadGolden("GlobalCompoundExpressions.golden")));
 }
 
-TEST(CreateArguments) {
+TEST_F(BytecodeGeneratorTest, CreateArguments) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1736,9 +1740,9 @@ TEST(CreateArguments) {
                      LoadGolden("CreateArguments.golden")));
 }
 
-TEST(CreateRestParameter) {
+TEST_F(BytecodeGeneratorTest, CreateRestParameter) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1756,9 +1760,9 @@ TEST(CreateRestParameter) {
                      LoadGolden("CreateRestParameter.golden")));
 }
 
-TEST(ForIn) {
+TEST_F(BytecodeGeneratorTest, ForIn) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "for (var p in null) {}\n",
 
@@ -1786,9 +1790,9 @@ TEST(ForIn) {
       CompareTexts(BuildActual(printer, snippets), LoadGolden("ForIn.golden")));
 }
 
-TEST(ForOf) {
+TEST_F(BytecodeGeneratorTest, ForOf) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "for (var p of [0, 1, 2]) {}\n",
 
@@ -1808,9 +1812,9 @@ TEST(ForOf) {
       CompareTexts(BuildActual(printer, snippets), LoadGolden("ForOf.golden")));
 }
 
-TEST(Conditional) {
+TEST_F(BytecodeGeneratorTest, Conditional) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return 1 ? 2 : 3;\n",
 
@@ -1826,9 +1830,9 @@ TEST(Conditional) {
                      LoadGolden("Conditional.golden")));
 }
 
-TEST(Switch) {
+TEST_F(BytecodeGeneratorTest, Switch) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   // clang-format off
   std::string snippets[] = {
     "var a = 1;\n"
@@ -1895,9 +1899,9 @@ TEST(Switch) {
                      LoadGolden("Switch.golden")));
 }
 
-TEST(BasicBlockToBoolean) {
+TEST_F(BytecodeGeneratorTest, BasicBlockToBoolean) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var a = 1; if (a || a < 0) { return 1; }\n",
 
@@ -1910,9 +1914,9 @@ TEST(BasicBlockToBoolean) {
                      LoadGolden("BasicBlockToBoolean.golden")));
 }
 
-TEST(DeadCodeRemoval) {
+TEST_F(BytecodeGeneratorTest, DeadCodeRemoval) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return; var a = 1; a();\n",
 
@@ -1927,9 +1931,9 @@ TEST(DeadCodeRemoval) {
                      LoadGolden("DeadCodeRemoval.golden")));
 }
 
-TEST(ThisFunction) {
+TEST_F(BytecodeGeneratorTest, ThisFunction) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -1945,9 +1949,9 @@ TEST(ThisFunction) {
                      LoadGolden("ThisFunction.golden")));
 }
 
-TEST(NewTarget) {
+TEST_F(BytecodeGeneratorTest, NewTarget) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "return new.target;\n",
@@ -1959,9 +1963,9 @@ TEST(NewTarget) {
                      LoadGolden("NewTarget.golden")));
 }
 
-TEST(RemoveRedundantLdar) {
+TEST_F(BytecodeGeneratorTest, RemoveRedundantLdar) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var ld_a = 1;\n"          // This test is to check Ldar does not
       "while(true) {\n"          // get removed if the preceding Star is
@@ -1986,9 +1990,9 @@ TEST(RemoveRedundantLdar) {
                      LoadGolden("RemoveRedundantLdar.golden")));
 }
 
-TEST(GenerateTestUndetectable) {
+TEST_F(BytecodeGeneratorTest, GenerateTestUndetectable) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var obj_a = {val:1};\n"
       "var b = 10;\n"
@@ -2034,9 +2038,9 @@ TEST(GenerateTestUndetectable) {
                      LoadGolden("GenerateTestUndetectable.golden")));
 }
 
-TEST(AssignmentsInBinaryExpression) {
+TEST_F(BytecodeGeneratorTest, AssignmentsInBinaryExpression) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x = 0, y = 1;\n"
       "return (x = 2, y = 3, x = 4, y = 5);\n",
@@ -2074,9 +2078,9 @@ TEST(AssignmentsInBinaryExpression) {
                      LoadGolden("AssignmentsInBinaryExpression.golden")));
 }
 
-TEST(DestructuringAssignment) {
+TEST_F(BytecodeGeneratorTest, DestructuringAssignment) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "var x, a = [0,1,2,3];\n"
       "[x] = a;\n",
@@ -2101,9 +2105,9 @@ TEST(DestructuringAssignment) {
                      LoadGolden("DestructuringAssignment.golden")));
 }
 
-TEST(Eval) {
+TEST_F(BytecodeGeneratorTest, Eval) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "return eval('1;');\n",
   };
@@ -2112,9 +2116,9 @@ TEST(Eval) {
       CompareTexts(BuildActual(printer, snippets), LoadGolden("Eval.golden")));
 }
 
-TEST(LookupSlot) {
+TEST_F(BytecodeGeneratorTest, LookupSlot) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_test_function_name("f");
 
   // clang-format off
@@ -2145,9 +2149,9 @@ TEST(LookupSlot) {
                      LoadGolden("LookupSlot.golden")));
 }
 
-TEST(CallLookupSlot) {
+TEST_F(BytecodeGeneratorTest, CallLookupSlot) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "g = function(){}; eval(''); return g();\n",
   };
@@ -2158,9 +2162,9 @@ TEST(CallLookupSlot) {
 
 // TODO(mythria): tests for variable/function declaration in lookup slots.
 
-TEST(LookupSlotInEval) {
+TEST_F(BytecodeGeneratorTest, LookupSlotInEval) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -2187,9 +2191,9 @@ TEST(LookupSlotInEval) {
   CHECK(CompareTexts(actual, LoadGolden("LookupSlotInEval.golden")));
 }
 
-TEST(DeleteLookupSlotInEval) {
+TEST_F(BytecodeGeneratorTest, DeleteLookupSlotInEval) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -2216,7 +2220,7 @@ TEST(DeleteLookupSlotInEval) {
   CHECK(CompareTexts(actual, LoadGolden("DeleteLookupSlotInEval.golden")));
 }
 
-TEST(WideRegisters) {
+TEST_F(BytecodeGeneratorTest, WideRegisters) {
   // Prepare prologue that creates frame for lots of registers.
   std::ostringstream os;
   for (size_t i = 0; i < 157; ++i) {
@@ -2225,7 +2229,7 @@ TEST(WideRegisters) {
   std::string prologue(os.str());
 
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "x0 = x127;\n"
       "return x0;\n",
@@ -2265,9 +2269,9 @@ TEST(WideRegisters) {
                      LoadGolden("WideRegisters.golden")));
 }
 
-TEST(ConstVariable) {
+TEST_F(BytecodeGeneratorTest, ConstVariable) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "const x = 10;\n",
 
@@ -2282,9 +2286,9 @@ TEST(ConstVariable) {
                      LoadGolden("ConstVariable.golden")));
 }
 
-TEST(LetVariable) {
+TEST_F(BytecodeGeneratorTest, LetVariable) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "let x = 10;\n",
 
@@ -2299,11 +2303,11 @@ TEST(LetVariable) {
                      LoadGolden("LetVariable.golden")));
 }
 
-TEST(ConstVariableContextSlot) {
+TEST_F(BytecodeGeneratorTest, ConstVariableContextSlot) {
   // TODO(mythria): Add tests for initialization of this via super calls.
   // TODO(mythria): Add tests that walk the context chain.
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "const x = 10; function f1() {return x;}\n",
 
@@ -2318,9 +2322,9 @@ TEST(ConstVariableContextSlot) {
                      LoadGolden("ConstVariableContextSlot.golden")));
 }
 
-TEST(LetVariableContextSlot) {
+TEST_F(BytecodeGeneratorTest, LetVariableContextSlot) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "let x = 10; function f1() {return x;}\n",
 
@@ -2335,9 +2339,9 @@ TEST(LetVariableContextSlot) {
                      LoadGolden("LetVariableContextSlot.golden")));
 }
 
-TEST(WithStatement) {
+TEST_F(BytecodeGeneratorTest, WithStatement) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "with ({x:42}) { return x; }\n",
   };
@@ -2346,9 +2350,9 @@ TEST(WithStatement) {
                      LoadGolden("WithStatement.golden")));
 }
 
-TEST(DoDebugger) {
+TEST_F(BytecodeGeneratorTest, DoDebugger) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "debugger;\n",
   };
@@ -2357,9 +2361,9 @@ TEST(DoDebugger) {
                      LoadGolden("DoDebugger.golden")));
 }
 
-TEST(ClassDeclarations) {
+TEST_F(BytecodeGeneratorTest, ClassDeclarations) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "class Person {\n"
       "  constructor(name) { this.name = name; }\n"
@@ -2390,9 +2394,9 @@ TEST(ClassDeclarations) {
                      LoadGolden("ClassDeclarations.golden")));
 }
 
-TEST(ClassAndSuperClass) {
+TEST_F(BytecodeGeneratorTest, ClassAndSuperClass) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
   std::string snippets[] = {
@@ -2448,9 +2452,9 @@ TEST(ClassAndSuperClass) {
                      LoadGolden("ClassAndSuperClass.golden")));
 }
 
-TEST(PublicClassFields) {
+TEST_F(BytecodeGeneratorTest, PublicClassFields) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2499,9 +2503,9 @@ TEST(PublicClassFields) {
                      LoadGolden("PublicClassFields.golden")));
 }
 
-TEST(PrivateClassFields) {
+TEST_F(BytecodeGeneratorTest, PrivateClassFields) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2556,9 +2560,9 @@ TEST(PrivateClassFields) {
                      LoadGolden("PrivateClassFields.golden")));
 }
 
-TEST(PrivateClassFieldAccess) {
+TEST_F(BytecodeGeneratorTest, PrivateClassFieldAccess) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
 
@@ -2592,9 +2596,9 @@ TEST(PrivateClassFieldAccess) {
                      LoadGolden("PrivateClassFieldAccess.golden")));
 }
 
-TEST(PrivateMethodDeclaration) {
+TEST_F(BytecodeGeneratorTest, PrivateMethodDeclaration) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2623,9 +2627,9 @@ TEST(PrivateMethodDeclaration) {
                      LoadGolden("PrivateMethodDeclaration.golden")));
 }
 
-TEST(PrivateMethodAccess) {
+TEST_F(BytecodeGeneratorTest, PrivateMethodAccess) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
 
@@ -2697,9 +2701,9 @@ TEST(PrivateMethodAccess) {
                      LoadGolden("PrivateMethodAccess.golden")));
 }
 
-TEST(PrivateAccessorAccess) {
+TEST_F(BytecodeGeneratorTest, PrivateAccessorAccess) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
 
@@ -2749,9 +2753,9 @@ TEST(PrivateAccessorAccess) {
                      LoadGolden("PrivateAccessorAccess.golden")));
 }
 
-TEST(StaticPrivateMethodDeclaration) {
+TEST_F(BytecodeGeneratorTest, StaticPrivateMethodDeclaration) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2790,9 +2794,9 @@ TEST(StaticPrivateMethodDeclaration) {
                      LoadGolden("StaticPrivateMethodDeclaration.golden")));
 }
 
-TEST(StaticPrivateMethodAccess) {
+TEST_F(BytecodeGeneratorTest, StaticPrivateMethodAccess) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
 
@@ -2867,9 +2871,9 @@ TEST(StaticPrivateMethodAccess) {
                      LoadGolden("StaticPrivateMethodAccess.golden")));
 }
 
-TEST(PrivateAccessorDeclaration) {
+TEST_F(BytecodeGeneratorTest, PrivateAccessorDeclaration) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2923,9 +2927,9 @@ TEST(PrivateAccessorDeclaration) {
                      LoadGolden("PrivateAccessorDeclaration.golden")));
 }
 
-TEST(StaticClassFields) {
+TEST_F(BytecodeGeneratorTest, StaticClassFields) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "{\n"
@@ -2984,9 +2988,9 @@ TEST(StaticClassFields) {
                      LoadGolden("StaticClassFields.golden")));
 }
 
-TEST(Generators) {
+TEST_F(BytecodeGeneratorTest, Generators) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -3009,9 +3013,9 @@ TEST(Generators) {
                      LoadGolden("Generators.golden")));
 }
 
-TEST(AsyncGenerators) {
+TEST_F(BytecodeGeneratorTest, AsyncGenerators) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -3034,9 +3038,9 @@ TEST(AsyncGenerators) {
                      LoadGolden("AsyncGenerators.golden")));
 }
 
-TEST(Modules) {
+TEST_F(BytecodeGeneratorTest, Modules) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_module(true);
   printer.set_top_level(true);
@@ -3078,9 +3082,9 @@ TEST(Modules) {
                      LoadGolden("Modules.golden")));
 }
 
-TEST(AsyncModules) {
+TEST_F(BytecodeGeneratorTest, AsyncModules) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_module(true);
   printer.set_top_level(true);
@@ -3104,9 +3108,9 @@ TEST(AsyncModules) {
                      LoadGolden("AsyncModules.golden")));
 }
 
-TEST(SuperCallAndSpread) {
+TEST_F(BytecodeGeneratorTest, SuperCallAndSpread) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("test");
   std::string snippets[] = {
@@ -3146,9 +3150,9 @@ TEST(SuperCallAndSpread) {
                      LoadGolden("SuperCallAndSpread.golden")));
 }
 
-TEST(CallAndSpread) {
+TEST_F(BytecodeGeneratorTest, CallAndSpread) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {"Math.max(...[1, 2, 3]);\n",
                             "Math.max(0, ...[1, 2, 3]);\n",
                             "Math.max(0, ...[1, 2, 3], 4);\n"};
@@ -3157,9 +3161,9 @@ TEST(CallAndSpread) {
                      LoadGolden("CallAndSpread.golden")));
 }
 
-TEST(NewAndSpread) {
+TEST_F(BytecodeGeneratorTest, NewAndSpread) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   std::string snippets[] = {
       "class A { constructor(...args) { this.args = args; } }\n"
       "new A(...[1, 2, 3]);\n",
@@ -3174,9 +3178,9 @@ TEST(NewAndSpread) {
                      LoadGolden("NewAndSpread.golden")));
 }
 
-TEST(ForAwaitOf) {
+TEST_F(BytecodeGeneratorTest, ForAwaitOf) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -3209,9 +3213,9 @@ TEST(ForAwaitOf) {
                      LoadGolden("ForAwaitOf.golden")));
 }
 
-TEST(StandardForLoop) {
+TEST_F(BytecodeGeneratorTest, StandardForLoop) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -3260,9 +3264,9 @@ TEST(StandardForLoop) {
                      LoadGolden("StandardForLoop.golden")));
 }
 
-TEST(ForOfLoop) {
+TEST_F(BytecodeGeneratorTest, ForOfLoop) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
   printer.set_wrap(false);
   printer.set_test_function_name("f");
 
@@ -3311,9 +3315,9 @@ TEST(ForOfLoop) {
                      LoadGolden("ForOfLoop.golden")));
 }
 
-TEST(StringConcat) {
+TEST_F(BytecodeGeneratorTest, StringConcat) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var a = 1;\n"
@@ -3346,9 +3350,9 @@ TEST(StringConcat) {
                      LoadGolden("StringConcat.golden")));
 }
 
-TEST(TemplateLiterals) {
+TEST_F(BytecodeGeneratorTest, TemplateLiterals) {
   InitializedIgnitionHandleScope scope;
-  BytecodeExpectationsPrinter printer(CcTest::isolate());
+  BytecodeExpectationsPrinter printer(isolate());
 
   std::string snippets[] = {
       "var a = 1;\n"
