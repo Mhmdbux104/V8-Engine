@@ -16,6 +16,46 @@
       "message": "random CL that was pending",
       "revId": "f2cbf87d66bf141f03c0b8b9ef34d647275b29e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5ab15b_2fb65c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-27T09:10:18Z",
+      "side": 1,
+      "message": "ooh, valueserializer fuzzing, i like it!\n\nlgtm",
+      "revId": "f2cbf87d66bf141f03c0b8b9ef34d647275b29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8527f26_79098d9a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-27T09:10:18Z",
+      "side": 1,
+      "message": "Don\u0027t you leak this memory now? Release passes ownership. Smart ptr here?",
+      "range": {
+        "startLine": 2296,
+        "startChar": 2,
+        "endLine": 2296,
+        "endChar": 35
+      },
+      "revId": "f2cbf87d66bf141f03c0b8b9ef34d647275b29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
