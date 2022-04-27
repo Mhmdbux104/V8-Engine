@@ -92,6 +92,20 @@ void Isolate::set_scheduled_exception(Object exception) {
   thread_local_top()->scheduled_exception_ = exception;
 }
 
+Object Isolate::VerifyBuiltinsResult(Object result) {
+  if (has_pending_exception()) {
+    CHECK_EQ(result, ReadOnlyRoots(this).exception());
+  }
+  return result;
+}
+
+ObjectPair Isolate::VerifyBuiltinsResult(ObjectPair pair) {
+  if (has_pending_exception()) {
+    CHECK_EQ(pair.x, ReadOnlyRoots(this).exception().ptr());
+  }
+  return pair;
+}
+
 bool Isolate::is_catchable_by_javascript(Object exception) {
   return exception != ReadOnlyRoots(heap()).termination_exception();
 }
