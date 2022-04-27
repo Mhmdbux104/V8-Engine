@@ -1,6 +1,8 @@
-// Copyright 2015 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
+#include "src/interpreter/interpreter.h"
 
 #include <tuple>
 
@@ -15,18 +17,18 @@
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecode-label.h"
-#include "src/interpreter/interpreter.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
-#include "test/cctest/cctest.h"
-#include "test/cctest/interpreter/interpreter-tester.h"
-#include "test/cctest/test-feedback-vector.h"
+#include "test/unittests/initialized-handle-scope.h"
+#include "test/unittests/interpreter/interpreter-tester.h"
 
 namespace v8 {
 namespace internal {
 namespace interpreter {
+
+using InterpreterTest = TestWithContext;
 
 static int GetIndex(FeedbackSlot slot) {
   return FeedbackVector::GetIndex(slot);
@@ -34,7 +36,7 @@ static int GetIndex(FeedbackSlot slot) {
 
 using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
-TEST(InterpreterReturn) {
+TEST_F(InterpreterTest, InterpreterReturn) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -50,7 +52,7 @@ TEST(InterpreterReturn) {
   CHECK(return_val.is_identical_to(undefined_value));
 }
 
-TEST(InterpreterLoadUndefined) {
+TEST_F(InterpreterTest, InterpreterLoadUndefined) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -66,7 +68,7 @@ TEST(InterpreterLoadUndefined) {
   CHECK(return_val.is_identical_to(undefined_value));
 }
 
-TEST(InterpreterLoadNull) {
+TEST_F(InterpreterTest, InterpreterLoadNull) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -82,7 +84,7 @@ TEST(InterpreterLoadNull) {
   CHECK(return_val.is_identical_to(null_value));
 }
 
-TEST(InterpreterLoadTheHole) {
+TEST_F(InterpreterTest, InterpreterLoadTheHole) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -98,7 +100,7 @@ TEST(InterpreterLoadTheHole) {
   CHECK(return_val.is_identical_to(the_hole_value));
 }
 
-TEST(InterpreterLoadTrue) {
+TEST_F(InterpreterTest, InterpreterLoadTrue) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -114,7 +116,7 @@ TEST(InterpreterLoadTrue) {
   CHECK(return_val.is_identical_to(true_value));
 }
 
-TEST(InterpreterLoadFalse) {
+TEST_F(InterpreterTest, InterpreterLoadFalse) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -130,7 +132,7 @@ TEST(InterpreterLoadFalse) {
   CHECK(return_val.is_identical_to(false_value));
 }
 
-TEST(InterpreterLoadLiteral) {
+TEST_F(InterpreterTest, InterpreterLoadLiteral) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -198,7 +200,7 @@ TEST(InterpreterLoadLiteral) {
   }
 }
 
-TEST(InterpreterLoadStoreRegisters) {
+TEST_F(InterpreterTest, InterpreterLoadStoreRegisters) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -271,7 +273,7 @@ static double BinaryOpC(Token::Value op, double lhs, double rhs) {
   }
 }
 
-TEST(InterpreterShiftOpsSmi) {
+TEST_F(InterpreterTest, InterpreterShiftOpsSmi) {
   int lhs_inputs[] = {0, -17, -182, 1073741823, -1};
   int rhs_inputs[] = {5, 2, 1, -1, -2, 0, 31, 32, -32, 64, 37};
   for (size_t l = 0; l < arraysize(lhs_inputs); l++) {
@@ -309,7 +311,7 @@ TEST(InterpreterShiftOpsSmi) {
   }
 }
 
-TEST(InterpreterBinaryOpsSmi) {
+TEST_F(InterpreterTest, InterpreterBinaryOpsSmi) {
   int lhs_inputs[] = {3266, 1024, 0, -17, -18000};
   int rhs_inputs[] = {3266, 5, 4, 3, 2, 1, -1, -2};
   for (size_t l = 0; l < arraysize(lhs_inputs); l++) {
@@ -347,7 +349,7 @@ TEST(InterpreterBinaryOpsSmi) {
   }
 }
 
-TEST(InterpreterBinaryOpsHeapNumber) {
+TEST_F(InterpreterTest, InterpreterBinaryOpsHeapNumber) {
   double lhs_inputs[] = {3266.101, 1024.12, 0.01, -17.99, -18000.833, 9.1e17};
   double rhs_inputs[] = {3266.101, 5.999, 4.778, 3.331,  2.643,
                          1.1,      -1.8,  -2.9,  8.3e-27};
@@ -386,7 +388,7 @@ TEST(InterpreterBinaryOpsHeapNumber) {
   }
 }
 
-TEST(InterpreterBinaryOpsBigInt) {
+TEST_F(InterpreterTest, InterpreterBinaryOpsBigInt) {
   // This test only checks that the recorded type feedback is kBigInt.
   AstBigInt inputs[] = {AstBigInt("1"), AstBigInt("-42"), AstBigInt("0xFFFF")};
   for (size_t l = 0; l < arraysize(inputs); l++) {
@@ -478,7 +480,7 @@ void LoadLiteralForTest(BytecodeArrayBuilder* builder,
 
 }  // anonymous namespace
 
-TEST(InterpreterStringAdd) {
+TEST_F(InterpreterTest, InterpreterStringAdd) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -549,7 +551,7 @@ TEST(InterpreterStringAdd) {
   }
 }
 
-TEST(InterpreterReceiverParameter) {
+TEST_F(InterpreterTest, InterpreterReceiverParameter) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -567,7 +569,7 @@ TEST(InterpreterReceiverParameter) {
   CHECK(return_val.is_identical_to(object));
 }
 
-TEST(InterpreterParameter0) {
+TEST_F(InterpreterTest, InterpreterParameter0) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -590,7 +592,7 @@ TEST(InterpreterParameter0) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(3));
 }
 
-TEST(InterpreterParameter8) {
+TEST_F(InterpreterTest, InterpreterParameter8) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -641,7 +643,7 @@ TEST(InterpreterParameter8) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(36));
 }
 
-TEST(InterpreterBinaryOpTypeFeedback) {
+TEST_F(InterpreterTest, InterpreterBinaryOpTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -773,7 +775,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
   }
 }
 
-TEST(InterpreterBinaryOpSmiTypeFeedback) {
+TEST_F(InterpreterTest, InterpreterBinaryOpSmiTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -879,7 +881,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
   }
 }
 
-TEST(InterpreterUnaryOpFeedback) {
+TEST_F(InterpreterTest, InterpreterUnaryOpFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -965,7 +967,7 @@ TEST(InterpreterUnaryOpFeedback) {
   }
 }
 
-TEST(InterpreterBitwiseTypeFeedback) {
+TEST_F(InterpreterTest, InterpreterBitwiseTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1018,7 +1020,7 @@ TEST(InterpreterBitwiseTypeFeedback) {
   }
 }
 
-TEST(InterpreterParameter1Assign) {
+TEST_F(InterpreterTest, InterpreterParameter1Assign) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1039,7 +1041,7 @@ TEST(InterpreterParameter1Assign) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(5));
 }
 
-TEST(InterpreterLoadGlobal) {
+TEST_F(InterpreterTest, InterpreterLoadGlobal) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -1058,7 +1060,7 @@ TEST(InterpreterLoadGlobal) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(321));
 }
 
-TEST(InterpreterStoreGlobal) {
+TEST_F(InterpreterTest, InterpreterStoreGlobal) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -1082,7 +1084,7 @@ TEST(InterpreterStoreGlobal) {
   CHECK_EQ(Smi::cast(*global_obj), Smi::FromInt(999));
 }
 
-TEST(InterpreterCallGlobal) {
+TEST_F(InterpreterTest, InterpreterCallGlobal) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -1101,7 +1103,7 @@ TEST(InterpreterCallGlobal) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(15));
 }
 
-TEST(InterpreterLoadUnallocated) {
+TEST_F(InterpreterTest, InterpreterLoadUnallocated) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -1120,7 +1122,7 @@ TEST(InterpreterLoadUnallocated) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(123));
 }
 
-TEST(InterpreterStoreUnallocated) {
+TEST_F(InterpreterTest, InterpreterStoreUnallocated) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -1144,7 +1146,7 @@ TEST(InterpreterStoreUnallocated) {
   CHECK_EQ(Smi::cast(*global_obj), Smi::FromInt(999));
 }
 
-TEST(InterpreterLoadNamedProperty) {
+TEST_F(InterpreterTest, InterpreterLoadNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1196,7 +1198,7 @@ TEST(InterpreterLoadNamedProperty) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(789));
 }
 
-TEST(InterpreterLoadKeyedProperty) {
+TEST_F(InterpreterTest, InterpreterLoadKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1238,7 +1240,7 @@ TEST(InterpreterLoadKeyedProperty) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(789));
 }
 
-TEST(InterpreterSetNamedProperty) {
+TEST_F(InterpreterTest, InterpreterSetNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1301,7 +1303,7 @@ TEST(InterpreterSetNamedProperty) {
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
 
-TEST(InterpreterSetKeyedProperty) {
+TEST_F(InterpreterTest, InterpreterSetKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1352,7 +1354,7 @@ TEST(InterpreterSetKeyedProperty) {
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
 
-TEST(InterpreterCall) {
+TEST_F(InterpreterTest, InterpreterCall) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1541,7 +1543,7 @@ static BytecodeArrayBuilder& IncrementRegister(BytecodeArrayBuilder* builder,
       .LoadAccumulatorWithRegister(scratch);
 }
 
-TEST(InterpreterJumps) {
+TEST_F(InterpreterTest, InterpreterJumps) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1578,7 +1580,7 @@ TEST(InterpreterJumps) {
   CHECK_EQ(Smi::ToInt(*return_value), 3);
 }
 
-TEST(InterpreterConditionalJumps) {
+TEST_F(InterpreterTest, InterpreterConditionalJumps) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1627,7 +1629,7 @@ TEST(InterpreterConditionalJumps) {
   CHECK_EQ(Smi::ToInt(*return_value), 7);
 }
 
-TEST(InterpreterConditionalJumps2) {
+TEST_F(InterpreterTest, InterpreterConditionalJumps2) {
   // TODO(oth): Add tests for all conditional jumps near and far.
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
@@ -1677,7 +1679,7 @@ TEST(InterpreterConditionalJumps2) {
   CHECK_EQ(Smi::ToInt(*return_value), 7);
 }
 
-TEST(InterpreterJumpConstantWith16BitOperand) {
+TEST_F(InterpreterTest, InterpreterJumpConstantWith16BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1742,7 +1744,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
            256.0 / 2 * (1.5 + 256.5));
 }
 
-TEST(InterpreterJumpWith32BitOperand) {
+TEST_F(InterpreterTest, InterpreterJumpWith32BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -1815,7 +1817,7 @@ bool CompareC(Token::Value op, T lhs, T rhs, bool types_differed = false) {
   }
 }
 
-TEST(InterpreterSmiComparisons) {
+TEST_F(InterpreterTest, InterpreterSmiComparisons) {
   // NB Constants cover 31-bit space.
   int inputs[] = {v8::internal::kMinInt / 2,
                   v8::internal::kMinInt / 4,
@@ -1871,7 +1873,7 @@ TEST(InterpreterSmiComparisons) {
   }
 }
 
-TEST(InterpreterHeapNumberComparisons) {
+TEST_F(InterpreterTest, InterpreterHeapNumberComparisons) {
   double inputs[] = {std::numeric_limits<double>::min(),
                      std::numeric_limits<double>::max(),
                      -0.001,
@@ -1922,7 +1924,7 @@ TEST(InterpreterHeapNumberComparisons) {
   }
 }
 
-TEST(InterpreterBigIntComparisons) {
+TEST_F(InterpreterTest, InterpreterBigIntComparisons) {
   // This test only checks that the recorded type feedback is kBigInt.
   AstBigInt inputs[] = {AstBigInt("0"), AstBigInt("-42"),
                         AstBigInt("0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF")};
@@ -1967,7 +1969,7 @@ TEST(InterpreterBigIntComparisons) {
   }
 }
 
-TEST(InterpreterStringComparisons) {
+TEST_F(InterpreterTest, InterpreterStringComparisons) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2034,7 +2036,7 @@ static void LoadStringAndAddSpace(BytecodeArrayBuilder* builder,
                        GetIndex(string_add_slot));
 }
 
-TEST(InterpreterMixedComparisons) {
+TEST_F(InterpreterTest, InterpreterMixedComparisons) {
   // This test compares a HeapNumber with a String. The latter is
   // convertible to a HeapNumber so comparison will be between numeric
   // values except for the strict comparisons where no conversion is
@@ -2142,7 +2144,7 @@ TEST(InterpreterMixedComparisons) {
   }
 }
 
-TEST(InterpreterStrictNotEqual) {
+TEST_F(InterpreterTest, InterpreterStrictNotEqual) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2211,7 +2213,7 @@ TEST(InterpreterStrictNotEqual) {
   }
 }
 
-TEST(InterpreterCompareTypeOf) {
+TEST_F(InterpreterTest, InterpreterCompareTypeOf) {
   using LiteralFlag = TestTypeOfFlags::LiteralFlag;
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
@@ -2264,7 +2266,7 @@ TEST(InterpreterCompareTypeOf) {
   }
 }
 
-TEST(InterpreterInstanceOf) {
+TEST_F(InterpreterTest, InterpreterInstanceOf) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2303,7 +2305,7 @@ TEST(InterpreterInstanceOf) {
   }
 }
 
-TEST(InterpreterTestIn) {
+TEST_F(InterpreterTest, InterpreterTestIn) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2345,7 +2347,7 @@ TEST(InterpreterTestIn) {
   }
 }
 
-TEST(InterpreterUnaryNot) {
+TEST_F(InterpreterTest, InterpreterUnaryNot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2367,7 +2369,7 @@ TEST(InterpreterUnaryNot) {
   }
 }
 
-TEST(InterpreterUnaryNotNonBoolean) {
+TEST_F(InterpreterTest, InterpreterUnaryNotNonBoolean) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2401,7 +2403,7 @@ TEST(InterpreterUnaryNotNonBoolean) {
   }
 }
 
-TEST(InterpreterTypeof) {
+TEST_F(InterpreterTest, InterpreterTypeof) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2428,7 +2430,7 @@ TEST(InterpreterTypeof) {
   }
 }
 
-TEST(InterpreterCallRuntime) {
+TEST_F(InterpreterTest, InterpreterCallRuntime) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
@@ -2451,7 +2453,7 @@ TEST(InterpreterCallRuntime) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(55));
 }
 
-TEST(InterpreterFunctionLiteral) {
+TEST_F(InterpreterTest, InterpreterFunctionLiteral) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2469,7 +2471,7 @@ TEST(InterpreterFunctionLiteral) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(5));
 }
 
-TEST(InterpreterRegExpLiterals) {
+TEST_F(InterpreterTest, InterpreterRegExpLiterals) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2496,7 +2498,7 @@ TEST(InterpreterRegExpLiterals) {
   }
 }
 
-TEST(InterpreterArrayLiterals) {
+TEST_F(InterpreterTest, InterpreterArrayLiterals) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2524,7 +2526,7 @@ TEST(InterpreterArrayLiterals) {
   }
 }
 
-TEST(InterpreterObjectLiterals) {
+TEST_F(InterpreterTest, InterpreterObjectLiterals) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2575,7 +2577,7 @@ TEST(InterpreterObjectLiterals) {
   }
 }
 
-TEST(InterpreterConstruct) {
+TEST_F(InterpreterTest, InterpreterConstruct) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2594,7 +2596,7 @@ TEST(InterpreterConstruct) {
   CHECK_EQ(Smi::cast(*return_val), Smi::zero());
 }
 
-TEST(InterpreterConstructWithArgument) {
+TEST_F(InterpreterTest, InterpreterConstructWithArgument) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2613,7 +2615,7 @@ TEST(InterpreterConstructWithArgument) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(3));
 }
 
-TEST(InterpreterConstructWithArguments) {
+TEST_F(InterpreterTest, InterpreterConstructWithArguments) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2634,7 +2636,7 @@ TEST(InterpreterConstructWithArguments) {
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(15));
 }
 
-TEST(InterpreterContextVariables) {
+TEST_F(InterpreterTest, InterpreterContextVariables) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2673,7 +2675,7 @@ TEST(InterpreterContextVariables) {
   }
 }
 
-TEST(InterpreterContextParameters) {
+TEST_F(InterpreterTest, InterpreterContextParameters) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2701,7 +2703,7 @@ TEST(InterpreterContextParameters) {
   }
 }
 
-TEST(InterpreterOuterContextVariables) {
+TEST_F(InterpreterTest, InterpreterOuterContextVariables) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2733,7 +2735,7 @@ TEST(InterpreterOuterContextVariables) {
   }
 }
 
-TEST(InterpreterComma) {
+TEST_F(InterpreterTest, InterpreterComma) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2759,7 +2761,7 @@ TEST(InterpreterComma) {
   }
 }
 
-TEST(InterpreterLogicalOr) {
+TEST_F(InterpreterTest, InterpreterLogicalOr) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2786,7 +2788,7 @@ TEST(InterpreterLogicalOr) {
   }
 }
 
-TEST(InterpreterLogicalAnd) {
+TEST_F(InterpreterTest, InterpreterLogicalAnd) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2818,7 +2820,7 @@ TEST(InterpreterLogicalAnd) {
   }
 }
 
-TEST(InterpreterTryCatch) {
+TEST_F(InterpreterTest, InterpreterTryCatch) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -2844,7 +2846,7 @@ TEST(InterpreterTryCatch) {
   }
 }
 
-TEST(InterpreterTryFinally) {
+TEST_F(InterpreterTest, InterpreterTryFinally) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2900,7 +2902,7 @@ TEST(InterpreterTryFinally) {
   }
 }
 
-TEST(InterpreterThrow) {
+TEST_F(InterpreterTest, InterpreterThrow) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2930,7 +2932,7 @@ TEST(InterpreterThrow) {
   }
 }
 
-TEST(InterpreterCountOperators) {
+TEST_F(InterpreterTest, InterpreterCountOperators) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -2990,7 +2992,7 @@ TEST(InterpreterCountOperators) {
   }
 }
 
-TEST(InterpreterGlobalCountOperators) {
+TEST_F(InterpreterTest, InterpreterGlobalCountOperators) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -3018,7 +3020,7 @@ TEST(InterpreterGlobalCountOperators) {
   }
 }
 
-TEST(InterpreterCompoundExpressions) {
+TEST_F(InterpreterTest, InterpreterCompoundExpressions) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3048,7 +3050,7 @@ TEST(InterpreterCompoundExpressions) {
   }
 }
 
-TEST(InterpreterGlobalCompoundExpressions) {
+TEST_F(InterpreterTest, InterpreterGlobalCompoundExpressions) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -3070,7 +3072,7 @@ TEST(InterpreterGlobalCompoundExpressions) {
   }
 }
 
-TEST(InterpreterCreateArguments) {
+TEST_F(InterpreterTest, InterpreterCreateArguments) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3145,7 +3147,7 @@ TEST(InterpreterCreateArguments) {
   }
 }
 
-TEST(InterpreterConditional) {
+TEST_F(InterpreterTest, InterpreterConditional) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -3176,7 +3178,7 @@ TEST(InterpreterConditional) {
   }
 }
 
-TEST(InterpreterDelete) {
+TEST_F(InterpreterTest, InterpreterDelete) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3231,7 +3233,7 @@ TEST(InterpreterDelete) {
   }
 }
 
-TEST(InterpreterDeleteSloppyUnqualifiedIdentifier) {
+TEST_F(InterpreterTest, InterpreterDeleteSloppyUnqualifiedIdentifier) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3269,7 +3271,7 @@ TEST(InterpreterDeleteSloppyUnqualifiedIdentifier) {
   }
 }
 
-TEST(InterpreterGlobalDelete) {
+TEST_F(InterpreterTest, InterpreterGlobalDelete) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3334,7 +3336,7 @@ TEST(InterpreterGlobalDelete) {
   }
 }
 
-TEST(InterpreterBasicLoops) {
+TEST_F(InterpreterTest, InterpreterBasicLoops) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3429,7 +3431,7 @@ TEST(InterpreterBasicLoops) {
   }
 }
 
-TEST(InterpreterForIn) {
+TEST_F(InterpreterTest, InterpreterForIn) {
   std::pair<const char*, int> for_in_samples[] = {
       {"var r = -1;\n"
        "for (var a in null) { r = a; }\n"
@@ -3619,7 +3621,7 @@ TEST(InterpreterForIn) {
   }
 }
 
-TEST(InterpreterForOf) {
+TEST_F(InterpreterTest, InterpreterForOf) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3728,7 +3730,7 @@ TEST(InterpreterForOf) {
   }
 }
 
-TEST(InterpreterSwitch) {
+TEST_F(InterpreterTest, InterpreterSwitch) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3807,7 +3809,7 @@ TEST(InterpreterSwitch) {
   }
 }
 
-TEST(InterpreterSloppyThis) {
+TEST_F(InterpreterTest, InterpreterSloppyThis) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3840,7 +3842,7 @@ TEST(InterpreterSloppyThis) {
   }
 }
 
-TEST(InterpreterThisFunction) {
+TEST_F(InterpreterTest, InterpreterThisFunction) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3853,7 +3855,7 @@ TEST(InterpreterThisFunction) {
   CHECK(return_value->SameValue(*factory->NewStringFromStaticChars("f")));
 }
 
-TEST(InterpreterNewTarget) {
+TEST_F(InterpreterTest, InterpreterNewTarget) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -3869,7 +3871,7 @@ TEST(InterpreterNewTarget) {
   CHECK(new_target_name->SameValue(*factory->NewStringFromStaticChars("f")));
 }
 
-TEST(InterpreterAssignmentInExpressions) {
+TEST_F(InterpreterTest, InterpreterAssignmentInExpressions) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4010,7 +4012,7 @@ TEST(InterpreterAssignmentInExpressions) {
   }
 }
 
-TEST(InterpreterToName) {
+TEST_F(InterpreterTest, InterpreterToName) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4052,7 +4054,7 @@ TEST(InterpreterToName) {
   }
 }
 
-TEST(TemporaryRegisterAllocation) {
+TEST_F(InterpreterTest, TemporaryRegisterAllocation) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4085,7 +4087,7 @@ TEST(TemporaryRegisterAllocation) {
   }
 }
 
-TEST(InterpreterLookupSlot) {
+TEST_F(InterpreterTest, InterpreterLookupSlot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4122,7 +4124,7 @@ TEST(InterpreterLookupSlot) {
   }
 }
 
-TEST(InterpreterLookupContextSlot) {
+TEST_F(InterpreterTest, InterpreterLookupContextSlot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4164,7 +4166,7 @@ TEST(InterpreterLookupContextSlot) {
   }
 }
 
-TEST(InterpreterLookupGlobalSlot) {
+TEST_F(InterpreterTest, InterpreterLookupGlobalSlot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4205,7 +4207,7 @@ TEST(InterpreterLookupGlobalSlot) {
   }
 }
 
-TEST(InterpreterCallLookupSlot) {
+TEST_F(InterpreterTest, InterpreterCallLookupSlot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4231,7 +4233,7 @@ TEST(InterpreterCallLookupSlot) {
   }
 }
 
-TEST(InterpreterLookupSlotWide) {
+TEST_F(InterpreterTest, InterpreterLookupSlotWide) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4274,7 +4276,7 @@ TEST(InterpreterLookupSlotWide) {
   }
 }
 
-TEST(InterpreterDeleteLookupSlot) {
+TEST_F(InterpreterTest, InterpreterDeleteLookupSlot) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4315,7 +4317,7 @@ TEST(InterpreterDeleteLookupSlot) {
   }
 }
 
-TEST(JumpWithConstantsAndWideConstants) {
+TEST_F(InterpreterTest, JumpWithConstantsAndWideConstants) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4351,7 +4353,7 @@ TEST(JumpWithConstantsAndWideConstants) {
   }
 }
 
-TEST(InterpreterEval) {
+TEST_F(InterpreterTest, InterpreterEval) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4399,7 +4401,7 @@ TEST(InterpreterEval) {
   }
 }
 
-TEST(InterpreterEvalParams) {
+TEST_F(InterpreterTest, InterpreterEvalParams) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4426,7 +4428,7 @@ TEST(InterpreterEvalParams) {
   }
 }
 
-TEST(InterpreterEvalGlobal) {
+TEST_F(InterpreterTest, InterpreterEvalGlobal) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4452,7 +4454,7 @@ TEST(InterpreterEvalGlobal) {
   }
 }
 
-TEST(InterpreterEvalVariableDecl) {
+TEST_F(InterpreterTest, InterpreterEvalVariableDecl) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4501,7 +4503,7 @@ TEST(InterpreterEvalVariableDecl) {
   }
 }
 
-TEST(InterpreterEvalFunctionDecl) {
+TEST_F(InterpreterTest, InterpreterEvalFunctionDecl) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4524,7 +4526,7 @@ TEST(InterpreterEvalFunctionDecl) {
   }
 }
 
-TEST(InterpreterWideRegisterArithmetic) {
+TEST_F(InterpreterTest, InterpreterWideRegisterArithmetic) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4565,7 +4567,7 @@ TEST(InterpreterWideRegisterArithmetic) {
   }
 }
 
-TEST(InterpreterCallWideRegisters) {
+TEST_F(InterpreterTest, InterpreterCallWideRegisters) {
   static const int kPeriod = 25;
   static const int kLength = 512;
   static const int kStartChar = 65;
@@ -4596,7 +4598,7 @@ TEST(InterpreterCallWideRegisters) {
   }
 }
 
-TEST(InterpreterWideParametersPickOne) {
+TEST_F(InterpreterTest, InterpreterWideParametersPickOne) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   static const int kParameterCount = 130;
@@ -4628,7 +4630,7 @@ TEST(InterpreterWideParametersPickOne) {
   }
 }
 
-TEST(InterpreterWideParametersSummation) {
+TEST_F(InterpreterTest, InterpreterWideParametersSummation) {
   static int kParameterCount = 200;
   static int kBaseValue = 17000;
   HandleAndZoneScope handles;
@@ -4669,7 +4671,7 @@ TEST(InterpreterWideParametersSummation) {
   }
 }
 
-TEST(InterpreterWithStatement) {
+TEST_F(InterpreterTest, InterpreterWithStatement) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4702,7 +4704,7 @@ TEST(InterpreterWithStatement) {
   }
 }
 
-TEST(InterpreterClassLiterals) {
+TEST_F(InterpreterTest, InterpreterClassLiterals) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   std::pair<const char*, Handle<Object>> examples[] = {
@@ -4763,7 +4765,7 @@ TEST(InterpreterClassLiterals) {
   }
 }
 
-TEST(InterpreterClassAndSuperClass) {
+TEST_F(InterpreterTest, InterpreterClassAndSuperClass) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   std::pair<const char*, Handle<Object>> examples[] = {
@@ -4822,7 +4824,7 @@ TEST(InterpreterClassAndSuperClass) {
   }
 }
 
-TEST(InterpreterConstDeclaration) {
+TEST_F(InterpreterTest, InterpreterConstDeclaration) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4877,7 +4879,7 @@ TEST(InterpreterConstDeclaration) {
   }
 }
 
-TEST(InterpreterConstDeclarationLookupSlots) {
+TEST_F(InterpreterTest, InterpreterConstDeclarationLookupSlots) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -4916,7 +4918,7 @@ TEST(InterpreterConstDeclarationLookupSlots) {
   }
 }
 
-TEST(InterpreterConstInLookupContextChain) {
+TEST_F(InterpreterTest, InterpreterConstInLookupContextChain) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4961,7 +4963,7 @@ TEST(InterpreterConstInLookupContextChain) {
   }
 }
 
-TEST(InterpreterIllegalConstDeclaration) {
+TEST_F(InterpreterTest, InterpreterIllegalConstDeclaration) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
 
@@ -4985,10 +4987,8 @@ TEST(InterpreterIllegalConstDeclaration) {
     std::string source(InterpreterTester::SourceForBody(const_decl[i].first));
     InterpreterTester tester(isolate, source.c_str());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
-    v8::Local<v8::String> expected_string = v8_str(const_decl[i].second);
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+    v8::Local<v8::String> expected_string = NewString(const_decl[i].second);
+    CHECK(message->Equals(context(), expected_string).FromJust());
   }
 
   // Tests for strict mode.
@@ -4998,14 +4998,12 @@ TEST(InterpreterIllegalConstDeclaration) {
     std::string source(InterpreterTester::SourceForBody(strict_body.c_str()));
     InterpreterTester tester(isolate, source.c_str());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
-    v8::Local<v8::String> expected_string = v8_str(const_decl[i].second);
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+    v8::Local<v8::String> expected_string = NewString(const_decl[i].second);
+    CHECK(message->Equals(context(), expected_string).FromJust());
   }
 }
 
-TEST(InterpreterGenerators) {
+TEST_F(InterpreterTest, InterpreterGenerators) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
@@ -5030,7 +5028,7 @@ TEST(InterpreterGenerators) {
 }
 
 #ifndef V8_TARGET_ARCH_ARM
-TEST(InterpreterWithNativeStack) {
+TEST_F(InterpreterTest, InterpreterWithNativeStack) {
   // "Always sparkplug" messes with this test.
   if (FLAG_always_sparkplug) return;
 
@@ -5038,11 +5036,15 @@ TEST(InterpreterWithNativeStack) {
 
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
-
   const char* source_text =
       "function testInterpreterWithNativeStack(a,b) { return a + b };";
 
-  i::Handle<i::Object> o = v8::Utils::OpenHandle(*v8_compile(source_text));
+  i::Handle<i::Object> o = v8::Utils::OpenHandle(
+      *v8::Script::Compile(context(), v8::String::NewFromUtf8(
+                                          context()->GetIsolate(), source_text)
+                                          .ToLocalChecked())
+           .ToLocalChecked());
+
   i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
 
   CHECK(f->shared().HasBytecodeArray());
@@ -5056,7 +5058,7 @@ TEST(InterpreterWithNativeStack) {
 }
 #endif  // V8_TARGET_ARCH_ARM
 
-TEST(InterpreterGetBytecodeHandler) {
+TEST_F(InterpreterTest, InterpreterGetBytecodeHandler) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Interpreter* interpreter = isolate->interpreter();
@@ -5085,7 +5087,7 @@ TEST(InterpreterGetBytecodeHandler) {
   CHECK_EQ(add_wide_handler.builtin_id(), Builtin::kAddWideHandler);
 }
 
-TEST(InterpreterCollectSourcePositions) {
+TEST_F(InterpreterTest, InterpreterCollectSourcePositions) {
   FLAG_enable_lazy_source_positions = true;
   FLAG_stress_lazy_source_positions = false;
   HandleAndZoneScope handles;
@@ -5111,7 +5113,7 @@ TEST(InterpreterCollectSourcePositions) {
   CHECK_GT(source_position_table.length(), 0);
 }
 
-TEST(InterpreterCollectSourcePositions_StackOverflow) {
+TEST_F(InterpreterTest, InterpreterCollectSourcePositions_StackOverflow) {
   FLAG_enable_lazy_source_positions = true;
   FLAG_stress_lazy_source_positions = false;
   HandleAndZoneScope handles;
@@ -5148,7 +5150,7 @@ TEST(InterpreterCollectSourcePositions_StackOverflow) {
   CHECK_GT(source_position_table.length(), 0);
 }
 
-TEST(InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
+TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
   FLAG_enable_lazy_source_positions = true;
   FLAG_stress_lazy_source_positions = false;
   HandleAndZoneScope handles;
@@ -5171,7 +5173,7 @@ TEST(InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
   CHECK(!bytecode_array->HasSourcePositionTable());
 
   {
-    v8::TryCatch try_catch(CcTest::isolate());
+    v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
     MaybeHandle<Object> result = Execution::Call(
         isolate, function, ReadOnlyRoots(isolate).undefined_value_handle(), 0,
         nullptr);
@@ -5184,7 +5186,7 @@ TEST(InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
   CHECK(!bytecode_array->HasSourcePositionTable());
 }
 
-TEST(InterpreterCollectSourcePositions_ThrowFrom2ndFrame) {
+TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom2ndFrame) {
   FLAG_enable_lazy_source_positions = true;
   FLAG_stress_lazy_source_positions = false;
   HandleAndZoneScope handles;
@@ -5209,7 +5211,7 @@ TEST(InterpreterCollectSourcePositions_ThrowFrom2ndFrame) {
   CHECK(!bytecode_array->HasSourcePositionTable());
 
   {
-    v8::TryCatch try_catch(CcTest::isolate());
+    v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
     MaybeHandle<Object> result = Execution::Call(
         isolate, function, ReadOnlyRoots(isolate).undefined_value_handle(), 0,
         nullptr);
@@ -5241,7 +5243,7 @@ void CheckStringEqual(const char* expected_ptr, Handle<Object> actual_handle) {
 
 }  // namespace
 
-TEST(InterpreterCollectSourcePositions_GenerateStackTrace) {
+TEST_F(InterpreterTest, InterpreterCollectSourcePositions_GenerateStackTrace) {
   FLAG_enable_lazy_source_positions = true;
   FLAG_stress_lazy_source_positions = false;
   HandleAndZoneScope handles;
@@ -5280,8 +5282,8 @@ TEST(InterpreterCollectSourcePositions_GenerateStackTrace) {
   CHECK_GT(source_position_table.length(), 0);
 }
 
-TEST(InterpreterLookupNameOfBytecodeHandler) {
-  Interpreter* interpreter = CcTest::i_isolate()->interpreter();
+TEST_F(InterpreterTest, InterpreterLookupNameOfBytecodeHandler) {
+  Interpreter* interpreter = i_isolate()->interpreter();
   Code ldaLookupSlot = FromCodeT(interpreter->GetBytecodeHandler(
       Bytecode::kLdaLookupSlot, OperandScale::kSingle));
   CheckStringEqual("LdaLookupSlotHandler",
