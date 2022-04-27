@@ -56,6 +56,30 @@
       },
       "revId": "f2cbf87d66bf141f03c0b8b9ef34d647275b29e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44decbbd_90140121",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-27T09:55:24Z",
+      "side": 1,
+      "message": "uh, right.\nUsing `free` since smart pointers are annoying with raw memory it seems.",
+      "parentUuid": "d8527f26_79098d9a",
+      "range": {
+        "startLine": 2296,
+        "startChar": 2,
+        "endLine": 2296,
+        "endChar": 35
+      },
+      "revId": "f2cbf87d66bf141f03c0b8b9ef34d647275b29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
