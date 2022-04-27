@@ -6,6 +6,7 @@
 #include "src/base/strings.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"
+#include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
@@ -698,6 +699,84 @@ UNINITIALIZED_TEST(PromotionScavenge) {
     // sharing.
     CHECK(!heap->Contains(*one_byte_seq));
     CHECK(heap->SharedHeapContains(*one_byte_seq));
+  }
+}
+
+class LockingThread final : public v8::base::Thread {
+ public:
+  LockingThread(MultiClientIsolateTest* test, Handle<JSAtomicsMutex> mutex,
+                base::Semaphore* sema_ready,
+                base::Semaphore* sema_execute_start,
+                base::Semaphore* sema_execute_complete)
+      : Thread(Options("ThreadWithAtomicsMutex")),
+        test_(test),
+        mutex_(mutex),
+        sema_ready_(sema_ready),
+        sema_execute_start_(sema_execute_start),
+        sema_execute_complete_(sema_execute_complete) {}
+
+  void Run() override {
+    isolate = test_->NewClientIsolate();
+    i_isolate = reinterpret_cast<Isolate*>(isolate);
+
+    sema_ready_->Signal();
+    sema_execute_start_->Wait();
+
+    printf(">>SHU execute thread\n");
+
+    HandleScope scope(i_isolate);
+    mutex_->Lock(i_isolate);
+    base::OS::Sleep(base::TimeDelta::FromMilliseconds(1));
+    mutex_->Unlock();
+
+    sema_execute_complete_->Signal();
+  }
+
+ protected:
+  v8::Isolate* isolate;
+  Isolate* i_isolate;
+  MultiClientIsolateTest* test_;
+  Handle<JSAtomicsMutex> mutex_;
+  base::Semaphore* sema_ready_;
+  base::Semaphore* sema_execute_start_;
+  base::Semaphore* sema_execute_complete_;
+};
+
+UNINITIALIZED_TEST(ContendedMutex) {
+  if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;
+  if (!COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) return;
+
+  i::FLAG_harmony_struct = true;
+
+  MultiClientIsolateTest test;
+  v8::Isolate* isolate = test.NewClientIsolate();
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  LocalContext env(isolate);
+
+  HandleScope scope(i_isolate);
+
+  // TODO(syg): Move this to unittests
+  constexpr int kThreads = 32;
+
+  Handle<JSAtomicsMutex> contended_mutex = JSAtomicsMutex::Create(i_isolate);
+  base::Semaphore sema_ready(0);
+  base::Semaphore sema_execute_start(0);
+  base::Semaphore sema_execute_complete(0);
+  std::vector<std::unique_ptr<LockingThread>> threads;
+  for (int i = 0; i < kThreads; i++) {
+    auto thread = std::make_unique<LockingThread>(
+        &test, contended_mutex, &sema_ready, &sema_execute_start,
+        &sema_execute_complete);
+    CHECK(thread->Start());
+    threads.push_back(std::move(thread));
+  }
+
+  for (int i = 0; i < kThreads; i++) sema_ready.Wait();
+  for (int i = 0; i < kThreads; i++) sema_execute_start.Signal();
+  for (int i = 0; i < kThreads; i++) sema_execute_complete.Wait();
+
+  for (auto& thread : threads) {
+    thread->Join();
   }
 }
 
