@@ -22,6 +22,30 @@
       },
       "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287e24da_fba1a19c",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-04-28T09:08:20Z",
+      "side": 1,
+      "message": "Sigh, yeah... fix is here: https://chromium-review.googlesource.com/c/v8/v8/+/3610434",
+      "parentUuid": "e6019e1e_d33fd33d",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
