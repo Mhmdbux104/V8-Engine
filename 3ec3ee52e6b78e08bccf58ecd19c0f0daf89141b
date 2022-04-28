@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3ec3ee52e6b78e08bccf58ecd19c0f0daf89141b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843a2da5_47fd1137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-28T14:12:52Z",
+      "side": 1,
+      "message": "seems like I need another iteration for --always-opt, sorry",
+      "revId": "3ec3ee52e6b78e08bccf58ecd19c0f0daf89141b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
