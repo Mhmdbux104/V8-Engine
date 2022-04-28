@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a1fc2c_03176606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "General +1, some comments",
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a8315a_57450d3e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "want to add a TODO here to allow adding a canonical conversion node immediately after the ValueNode?",
+      "range": {
+        "startLine": 303,
+        "startChar": 13,
+        "endLine": 303,
+        "endChar": 33
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c91b8f_7c66c322",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is true anymore, we have to deref it anyway to check its opcode.",
+      "range": {
+        "startLine": 311,
+        "startChar": 18,
+        "endLine": 311,
+        "endChar": 49
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63e2f64_974e3edf",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "Why not recurse here?",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 52
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c10f2a_a90f16ba",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "other way around?",
+      "range": {
+        "startLine": 348,
+        "startChar": 44,
+        "endLine": 348,
+        "endChar": 72
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73ea071_856f5b88",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T11:02:03Z",
+      "side": 1,
+      "message": "more general question: should we be using this instead of GetTaggedValue in the graph building?",
+      "range": {
+        "startLine": 423,
+        "startChar": 13,
+        "endLine": 423,
+        "endChar": 25
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
