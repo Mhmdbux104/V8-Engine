@@ -82,6 +82,12 @@ luci.cq_group(
             "node-ci:try/node_ci_linux64_rel",
             cancel_stale = False,
         ),
+        luci.cq_tryjob_verifier(
+            "v8:try/fuchsia_compile_rel",
+            location_regexp = [
+                ".+/[+]/src/base/platform/platform-fuchsia\\.cc",
+            ],
+        ),
     ],
 )
 
