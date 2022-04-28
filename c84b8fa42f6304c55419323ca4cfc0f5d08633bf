@@ -142,6 +142,30 @@
       },
       "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4674ee5f_7ca05b26",
+        "filename": "test/unittests/heap/cppgc/weak-container-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-28T13:28:28Z",
+      "side": 0,
+      "message": "My understanding is that IPO can still recognize that `access` has no side effects (volatile should prevent optimizing away loads and stores but not keep it around it if is completely useless), and that it\u0027s return value was never used, and decide to eliminate it entirely (thus still not inlining it).\n\nI think the version with the `CHECK` should work since it now has side effects and can\u0027t be discarded as easily as before.",
+      "parentUuid": "7794d92f_f91e720d",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
