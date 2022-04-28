@@ -94,6 +94,30 @@
       },
       "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206f4a94_d93e8bda",
+        "filename": "test/unittests/heap/cppgc/weak-container-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-28T12:52:30Z",
+      "side": 0,
+      "message": "Looking at the disassembly, `access()` is completely gone from the binary. This is the case even in non-msan builds that I checked locally.\nV8_NOINLINE would prevent the compiler from inlining it, but afaict it doesn\u0027t prevent other optimizations that would allow it to completely get rid of the method.\nWe could use __attribute__((optnone)) instead of V8_NOINLINE to prevent optimizing `access` entirely, but I\u0027m not sure that works on all compilers and I think the approach in this CL is less fragile.",
+      "parentUuid": "72b19a2d_204f601a",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
