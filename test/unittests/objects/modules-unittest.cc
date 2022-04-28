@@ -995,7 +995,9 @@ TEST_F(ModuleTest, TerminateExecutionTopLevelAwaitSync) {
   CHECK(try_catch.HasCaught());
   CHECK(try_catch.HasTerminated());
   CHECK_EQ(module->GetStatus(), Module::kErrored);
-  CHECK_EQ(module->GetException(), v8::Null(isolate()));
+  // Use the internal API to bypass termination DCHECKs for this simple getter.
+  i::Handle<i::Module> i_module = v8::Utils::OpenHandle(*module);
+  CHECK(i_module->GetException().IsNull());
 }
 
 TEST_F(ModuleTest, TerminateExecutionTopLevelAwaitAsync) {
