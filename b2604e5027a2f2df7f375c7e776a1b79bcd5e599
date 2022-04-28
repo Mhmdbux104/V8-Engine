@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d7743d9_f0f4a163",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-28T14:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c04bc1_e7aa857a",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a9f0181_19a1f390",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7638f2be_218f4ecc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-28T14:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df94931d_88f36c68",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bedc16ab_dec89239",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-04-28T13:00:10Z",
       "side": 1,
       "message": "Nit: I suspect it\u0027s possible to just use WhiteToBlack unconditionally.",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fdffa1_5b46a4ea",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-28T14:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bedc16ab_dec89239",
       "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b59300f_5ae606df",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-28T14:11:15Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason why it shouldn\u0027t be safe.\nNote that the method will be simplified in one of the next cleanup CLs (the logic to transition the map under lock is no longer needed and will be replaced by a simple store of the new map).\nSo all that the method does (after the cleanup) is store the new map, update the first word of the content to the pointer to the internalized string, and (potentially) create the filler object/free space map after that pointer (via `heap()-\u003eNotifyObjectSizeChange()`.\nAs discussed offline your concern seems to be around `NotifyObjectSizeChange()`?\nI don\u0027t see how it could be harmful during GC and also think we need it. Although you mentioned some \"smarts\" in the sweeper that it might not be needed?",
+      "parentUuid": "1750609f_8eb28c57",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "718c177b_024e7e41",
         "filename": "src/objects/visitors.h",
         "patchSetId": 1
@@ -116,6 +188,24 @@
       "writtenOn": "2022-04-28T13:00:10Z",
       "side": 1,
       "message": "nit: ) paren",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a934240_3f524df8",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-28T14:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718c177b_024e7e41",
       "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
