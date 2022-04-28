@@ -1035,19 +1035,19 @@ bool Data::IsFunctionTemplate() const {
 bool Data::IsContext() const { return Utils::OpenHandle(this)->IsContext(); }
 
 void Context::Enter() {
-  i::Handle<i::Context> env = Utils::OpenHandle(this);
-  i::Isolate* i_isolate = env->GetIsolate();
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::DisallowGarbageCollection no_gc;
+  i::Context env = *Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env.GetIsolate();
   i::HandleScopeImplementer* impl = i_isolate->handle_scope_implementer();
-  impl->EnterContext(*env);
+  impl->EnterContext(env);
   impl->SaveContext(i_isolate->context());
-  i_isolate->set_context(*env);
+  i_isolate->set_context(env);
 }
 
 void Context::Exit() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* i_isolate = env->GetIsolate();
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::DisallowGarbageCollection no_gc;
   i::HandleScopeImplementer* impl = i_isolate->handle_scope_implementer();
   if (!Utils::ApiCheck(impl->LastEnteredContextWas(*env), "v8::Context::Exit()",
                        "Cannot exit non-entered context")) {

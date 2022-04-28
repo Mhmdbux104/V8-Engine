@@ -90,6 +90,7 @@
 
 // Lightweight version for APIs that don't require an active context.
 #define DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate)                      \
+  DCHECK(!i_isolate->is_execution_terminating());                     \
   i::DisallowJavascriptExecutionDebugOnly __no_script__((i_isolate)); \
   i::DisallowExceptions __no_exceptions__((i_isolate))
 
