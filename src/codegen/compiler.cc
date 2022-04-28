@@ -201,7 +201,7 @@ class CompilerTracer : public AllStatic {
     if (!FLAG_trace_opt) return;
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "optimizing", function, code_kind);
-    PrintF(scope.file(), " because --always-opt");
+    PrintF(scope.file(), " because --always-turbofan");
     PrintTraceSuffix(scope);
   }
 
@@ -211,7 +211,8 @@ class CompilerTracer : public AllStatic {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintF(scope.file(), "[marking ");
     function->ShortPrint(scope.file());
-    PrintF(scope.file(), " for optimized recompilation because --always-opt");
+    PrintF(scope.file(),
+           " for optimized recompilation because --always-turbofan");
     PrintF(scope.file(), "]\n");
   }
 
@@ -1060,7 +1061,7 @@ bool ShouldOptimize(CodeKind code_kind, Handle<SharedFunctionInfo> shared) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   switch (code_kind) {
     case CodeKind::TURBOFAN:
-      return FLAG_opt && shared->PassesFilter(FLAG_turbo_filter);
+      return FLAG_turbofan && shared->PassesFilter(FLAG_turbo_filter);
     case CodeKind::MAGLEV:
       // TODO(v8:7700): FLAG_maglev_filter.
       return FLAG_maglev;
@@ -2068,7 +2069,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   // immediately after a flush would be better.
   JSFunction::InitializeFeedbackCell(function, is_compiled_scope, true);
 
-  // Optimize now if --always-opt is enabled.
+  // Optimize now if --always-turbofan is enabled.
 #if V8_ENABLE_WEBASSEMBLY
   if (FLAG_always_opt && !function->shared().HasAsmWasmData()) {
 #else
