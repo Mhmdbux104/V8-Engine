@@ -22,6 +22,30 @@
       },
       "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff2ac61_69edc3fa",
+        "filename": "test/unittests/heap/cppgc/weak-container-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-28T08:09:10Z",
+      "side": 0,
+      "message": "I don\u0027t think the compiler moves the call around. I think it optimized the variable away somehow. I couldn\u0027t find a reference to the variable on the stack during the GC atomic pause.\nInterestingly, this issue appeared in `WeakContainerTest.ConservativeGCTracesWeakContainer` but not it `WeakContainerTest.ConservativeGCTracesWeakContainerOnce` although they are practically identical.\nAlso, it seems this only happens with msan builds.",
+      "parentUuid": "9ec6b337_dcb4d84c",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
