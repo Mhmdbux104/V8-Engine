@@ -4471,7 +4471,7 @@ void PreProcessUnicodeFilenameArg(char* argv[], int i) {
 
 bool Shell::SetOptions(int argc, char* argv[]) {
   bool logfile_per_isolate = false;
-  bool no_always_opt = false;
+  bool no_always_turbofan = false;
   options.d8_path = argv[0];
   for (int i = 0; i < argc; i++) {
     if (strcmp(argv[i], "--") == 0) {
@@ -4496,7 +4496,7 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       argv[i] = nullptr;
     } else if (strcmp(argv[i], "--noalways-opt") == 0 ||
                strcmp(argv[i], "--no-always-opt") == 0) {
-      no_always_opt = true;
+      no_always_turbofan = true;
     } else if (strcmp(argv[i], "--fuzzing") == 0 ||
                strcmp(argv[i], "--no-abort-on-contradictory-flags") == 0 ||
                strcmp(argv[i], "--noabort-on-contradictory-flags") == 0) {
@@ -4702,7 +4702,8 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     }
   }
 
-  if (options.stress_opt && no_always_opt && check_d8_flag_contradictions) {
+  if (options.stress_opt && no_always_turbofan &&
+      check_d8_flag_contradictions) {
     FATAL("Flag --no-always-opt is incompatible with --stress-opt.");
   }
 
@@ -5259,7 +5260,7 @@ class D8Testing {
     if (run == 0) {
       V8::SetFlagsFromString(kLazyOptimizations);
     } else if (run == GetStressRuns() - 1) {
-      i::FLAG_always_opt = true;
+      i::FLAG_always_turbofan = true;
     }
   }
 
