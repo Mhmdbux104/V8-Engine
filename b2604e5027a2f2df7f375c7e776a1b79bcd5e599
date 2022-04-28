@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c04bc1_e7aa857a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-28T13:00:10Z",
+      "side": 1,
+      "message": "Nit: [heap]",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7a9f0181_19a1f390",
@@ -14,6 +31,74 @@
       "writtenOn": "2022-04-28T10:14:03Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24487b5_3ff0b32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-28T13:00:10Z",
+      "side": 1,
+      "message": "Cool, LGTM",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df94931d_88f36c68",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-28T13:00:10Z",
+      "side": 1,
+      "message": "Nit: Instead of !IsWhite, I think it\u0027s easier to read IsBlack.",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedc16ab_dec89239",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-28T13:00:10Z",
+      "side": 1,
+      "message": "Nit: I suspect it\u0027s possible to just use WhiteToBlack unconditionally.",
+      "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718c177b_024e7e41",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-28T13:00:10Z",
+      "side": 1,
+      "message": "nit: ) paren",
       "revId": "b2604e5027a2f2df7f375c7e776a1b79bcd5e599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
