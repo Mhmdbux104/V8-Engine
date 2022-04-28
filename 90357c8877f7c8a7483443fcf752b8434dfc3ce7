@@ -16,6 +16,40 @@
       "message": "Hi Michael! I\u0027d like for the fuchsia compile bot to automatically run whenever a CL modifies platform-fuchsia.cc (since I\u0027ve been bitten by fuchsia bot failures after changing that file in the past a couple of times :)). I took a stab at implementing that, but not sure this is the right way of doing it. Could you take a look? Thanks!",
       "revId": "90357c8877f7c8a7483443fcf752b8434dfc3ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99af9a8b_81bc5aa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-28T14:14:38Z",
+      "side": 1,
+      "message": "+Al, to follow up what\u0027s the right state of fuchsia block configs.",
+      "revId": "90357c8877f7c8a7483443fcf752b8434dfc3ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77cc08c_95b19535",
+        "filename": "cq.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-28T14:14:38Z",
+      "side": 1,
+      "message": "In https://crrev.com/c/3234719 the builders were made to unblock CQ. But that was a bit much and the bug is already fixed. We have another ongoing bug right now that prevents fuchsia testing: https://crbug.com/v8/12785 - but since compilation is green, could you make the compile_only bot just always blocking again? E.g. add CQ.BLOCK at https://chromium.googlesource.com/v8/v8/+/refs/heads/infra/config/builders/try.star#48",
+      "revId": "90357c8877f7c8a7483443fcf752b8434dfc3ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
