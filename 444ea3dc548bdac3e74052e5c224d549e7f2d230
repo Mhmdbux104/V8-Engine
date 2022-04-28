@@ -16,6 +16,24 @@
       "message": "wdyt? the \u0027boxed int\u0027 is a bit weird but given quick bump ptr alloc it might be fine? Some alternatives are base::Optional or an extra has_associated_bytecode bool.",
       "revId": "444ea3dc548bdac3e74052e5c224d549e7f2d230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5393d8_260ac205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T09:56:26Z",
+      "side": 1,
+      "message": "Hm, the boxing doesn\u0027t seem necessary, we could just add an \"interrupt budget influence\" or whatever field onto all the control nodes and have it be 0 for non-bytecode jumps",
+      "parentUuid": "d20bc7b6_2d72f1b7",
+      "revId": "444ea3dc548bdac3e74052e5c224d549e7f2d230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
