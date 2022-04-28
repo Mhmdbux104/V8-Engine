@@ -22,6 +22,30 @@
       },
       "revId": "449ece383baab7400d6e5f621790f35d4d4e2be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7e1330_8803b615",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-28T15:17:11Z",
+      "side": 0,
+      "message": "Typically the termination exception is scheduled while a Context is active and it\u0027s typically first Exit when returning.",
+      "parentUuid": "f76798cb_4bab8c20",
+      "range": {
+        "startLine": 1050,
+        "startChar": 2,
+        "endLine": 1050,
+        "endChar": 45
+      },
+      "revId": "449ece383baab7400d6e5f621790f35d4d4e2be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
