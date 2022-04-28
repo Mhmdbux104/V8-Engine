@@ -5,12 +5,14 @@
 #include "src/debug/debug-stack-trace-iterator.h"
 
 #include "src/api/api-inl.h"
+#include "src/api/api-macros.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/debug/debug-scope-iterator.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
+#include "src/execution/vm-state-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -224,6 +226,14 @@ v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
     return v8::MaybeLocal<v8::Value>();
   }
   return Utils::ToLocal(value);
+}
+
+void DebugStackTraceIterator::PrepareRestart() {
+  CHECK(!Done());
+  CHECK(CanBeRestarted());
+
+  isolate_->debug()->PrepareRestartFrame(iterator_.javascript_frame(),
+                                         inlined_frame_index_);
 }
 
 }  // namespace internal
