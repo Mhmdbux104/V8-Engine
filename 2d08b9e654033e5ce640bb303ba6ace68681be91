@@ -105,6 +105,24 @@
       "parentUuid": "1c6c2c86_dbe90a15",
       "revId": "2d08b9e654033e5ce640bb303ba6ace68681be91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9006a0_b00e28da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-28T08:20:18Z",
+      "side": 1,
+      "message": "Removing myself to clear up my CL list - if you feel there\u0027s still action needed here, please re-add me.",
+      "parentUuid": "56a93fb2_94fbe073",
+      "revId": "2d08b9e654033e5ce640bb303ba6ace68681be91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
