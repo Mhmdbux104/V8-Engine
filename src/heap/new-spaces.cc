@@ -35,6 +35,10 @@ Page* SemiSpace::InitializePage(MemoryChunk* chunk) {
   return page;
 }
 
+bool SemiSpace::CanGrowBeyondLimit() {
+  return heap_->new_space()->CanGrowBeyondLimit();
+}
+
 bool SemiSpace::EnsureCurrentCapacity() {
   if (IsCommitted()) {
     const int expected_pages =
@@ -527,8 +531,7 @@ NewSpace::~NewSpace() {
 
 void NewSpace::Flip() { SemiSpace::Swap(&from_space_, &to_space_); }
 
-void NewSpace::Grow() {
-  heap()->safepoint()->AssertActive();
+bool NewSpace::Grow() {
   // Double the semispace size but only up to maximum capacity.
   DCHECK(TotalCapacity() < MaximumCapacity());
   size_t new_capacity = std::min(
@@ -540,9 +543,16 @@ void NewSpace::Grow() {
       // If we managed to grow to-space but couldn't grow from-space,
       // attempt to shrink to-space.
       to_space_.ShrinkTo(from_space_.target_capacity());
+      return false;
     }
   }
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
+  return true;
+}
+
+bool NewSpace::CanGrowBeyondLimit() {
+  return FLAG_separate_gc_phases && heap_->incremental_marking()->IsMarking() &&
+         TotalCapacity() < MaximumCapacity() && Grow();
 }
 
 void NewSpace::Shrink() {
@@ -627,7 +637,7 @@ bool NewSpace::AddFreshPage() {
   int remaining_in_page = static_cast<int>(limit - top);
   heap()->CreateFillerObjectAt(top, remaining_in_page);
 
-  if (!to_space_.AdvancePage()) {
+  if (!to_space_.AdvancePage()) {  // TODO: add logic fits better here
     // No more pages left to advance.
     return false;
   }
