@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dda004e_fe0d232f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59363566_5b596909",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3091907_e974ea84",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c06012a_f65e2916",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3566ec_703e46ab",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6609143_f0eaa2fe",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "68659e825bb59438bda3aa981a67e2a45704d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

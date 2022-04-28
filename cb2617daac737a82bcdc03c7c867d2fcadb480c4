@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1f7cb34_fd97c438",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-28T21:30:04Z",
+      "side": 1,
+      "message": "Style: don\u0027t handle a condition that is not supposed to occur according to a DCHECK(), i.e. just\n\n  bool success \u003d date-\u003eToString(context).ToLocal(\u0026description);\n  DCHECK(success);",
+      "parentUuid": "901beb48_c28c9ab3",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61391873_2f069691",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 3
