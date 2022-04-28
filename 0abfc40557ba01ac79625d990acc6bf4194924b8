@@ -51,6 +51,24 @@
       "parentUuid": "0b3760c5_b1c70920",
       "revId": "0abfc40557ba01ac79625d990acc6bf4194924b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151a5c1d_dff03c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-28T08:18:39Z",
+      "side": 1,
+      "message": "I landed a workaround for this issue at crrev.com/c/3607994. Removing myself from reviewers to clear up my CL list.",
+      "parentUuid": "401532ce_449c3219",
+      "revId": "0abfc40557ba01ac79625d990acc6bf4194924b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
