@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d24ef42_8db4f751",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-28T12:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a8315a_57450d3e",
+      "range": {
+        "startLine": 303,
+        "startChar": 13,
+        "endLine": 303,
+        "endChar": 33
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5c91b8f_7c66c322",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-28T11:02:03Z",
       "side": 1,
       "message": "I don\u0027t know if this is true anymore, we have to deref it anyway to check its opcode.",
+      "range": {
+        "startLine": 311,
+        "startChar": 18,
+        "endLine": 311,
+        "endChar": 49
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3230d4_19b0afd1",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-28T12:36:10Z",
+      "side": 1,
+      "message": "Only sometimes though, if the value is tagged and one needs tagged value, it will not need to check anything. But I agree there is a small return now. Will change to \"consider adding\".",
+      "parentUuid": "e5c91b8f_7c66c322",
       "range": {
         "startLine": 311,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1288ed37_38ec9251",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-28T12:36:10Z",
+      "side": 1,
+      "message": "True... it makes sense! Needed to create a helper function for that though.",
+      "parentUuid": "a63e2f64_974e3edf",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 52
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c10f2a_a90f16ba",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d07d0f_46115343",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-28T12:36:10Z",
+      "side": 1,
+      "message": "Oops...",
+      "parentUuid": "88c10f2a_a90f16ba",
+      "range": {
+        "startLine": 348,
+        "startChar": 44,
+        "endLine": 348,
+        "endChar": 72
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73ea071_856f5b88",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-04-28T11:02:03Z",
       "side": 1,
       "message": "more general question: should we be using this instead of GetTaggedValue in the graph building?",
+      "range": {
+        "startLine": 423,
+        "startChar": 13,
+        "endLine": 423,
+        "endChar": 25
+      },
+      "revId": "47692268619ddb6817a77fe6611804c918e77ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c82bf5_049d528c",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-28T12:36:10Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "a73ea071_856f5b88",
       "range": {
         "startLine": 423,
         "startChar": 13,
