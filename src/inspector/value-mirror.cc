@@ -1109,9 +1109,10 @@ class ObjectMirror final : public ValueMirror {
 
     if (embedder_serialized_result) {
       // Embedder-implemented serialization.
-      *result = protocol::Runtime::WebDriverValue::create()
-                    .setType(toString16(embedder_serialized_result->type))
-                    .build();
+      *result =
+          protocol::Runtime::WebDriverValue::create()
+              .setType(toString16(embedder_serialized_result->type->string()))
+              .build();
 
       if (!embedder_serialized_result->value.IsEmpty()) {
         // Embedder-implemented serialization has value.
@@ -1119,6 +1120,7 @@ class ObjectMirror final : public ValueMirror {
         Response response = toProtocolValue(
             context, embedder_serialized_result->value.ToLocalChecked(),
             &protocol_value);
+        DCHECK(response.IsSuccess());
         if (!response.IsSuccess()) return response;
 
         (*result)->setValue(std::move(protocol_value));
