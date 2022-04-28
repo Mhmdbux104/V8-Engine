@@ -16,6 +16,29 @@
       "message": "Thanks Leszek!",
       "revId": "e86f9d5d7c4c78eae27c78806f219f74c8d5c9cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d3e78b_945afddf",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-28T12:40:04Z",
+      "side": 1,
+      "message": "I guess, since you know it\u0027s an Int32, this recursion could actually just be a shared ConvertInt32ToTagged helper. Can be a cleanup.",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 37
+      },
+      "revId": "e86f9d5d7c4c78eae27c78806f219f74c8d5c9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
