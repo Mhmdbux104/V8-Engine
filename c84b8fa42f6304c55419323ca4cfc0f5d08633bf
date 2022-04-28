@@ -118,6 +118,30 @@
       },
       "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7794d92f_f91e720d",
+        "filename": "test/unittests/heap/cppgc/weak-container-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-28T12:58:32Z",
+      "side": 0,
+      "message": "The idea was two-fold:\n1) no inline forces the function to stay around\n2) volatile avoids this getting optimized\n\nI guess a better way would be to have something like\n\n```\ntemplate \u003ctypename T\u003e\nvoid access(T* heap_object) {\n  CHECK_EQ(HeapObjectHeader::FromPayload(heap_object)-\u003eGetGCInfoIndex(), GCInfoTrait\u003cT\u003e::Index());\n}\n```\n\nWe can use this in other tests as these ones are fine with the mutable field.",
+      "parentUuid": "206f4a94_d93e8bda",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "c84b8fa42f6304c55419323ca4cfc0f5d08633bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
