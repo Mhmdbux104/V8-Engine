@@ -157,6 +157,30 @@
       },
       "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9fb518_a0c1d695",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3780,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-28T08:08:28Z",
+      "side": 1,
+      "message": "The checking seems to be disabled for frame types satisfying `StackFrame::IsJavaScript()` anyway, so it\u0027s likely it will work no matter what we pick here.",
+      "parentUuid": "dfe0232c_0f3cde59",
+      "range": {
+        "startLine": 3780,
+        "startChar": 28,
+        "endLine": 3780,
+        "endChar": 36
+      },
+      "revId": "8d6a40eb2a17b1bc35b34ac5a680de4746c146fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
