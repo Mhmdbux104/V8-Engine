@@ -16,6 +16,24 @@
       "message": "Hello Tobias, do you have a design doc that can share externally? This sounds like a major milestone of the year. What\u0027s the goal/purpose of this?",
       "revId": "e4cc6ed44b61d4431d3efcda3a1a298c1155719d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e671a0_914c916e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-29T19:31:25Z",
+      "side": 1,
+      "message": "Hi! Unfortunately, there is no public design doc yet. The goal of the new IR is faster JIT-optimization and having an IR that is easier to understand and to work with. It is just an experiment at this stage and we\u0027ll have to see what comes out of it.",
+      "parentUuid": "1c81cb2b_6d21149f",
+      "revId": "e4cc6ed44b61d4431d3efcda3a1a298c1155719d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
