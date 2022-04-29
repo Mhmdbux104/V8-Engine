@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba1be53_4e3eebe8",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-29T09:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b68c92fc_b6881576",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880fd3bb_def932b6",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fad07cd5_59b9215c",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-29T09:26:12Z",
+      "side": 1,
+      "message": "Do decrease serialization overhead, I tried to use v8 object as an intermediate storage in revision 5 [1]\n\nBut I don\u0027t like the approach, as it doesn\u0027t make any type checks. So I reverted the commit in revision 6 [2]. Please let me know which of solutions you prefer.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/3596173/5\n[2] https://chromium-review.googlesource.com/c/v8/v8/+/3596173/6",
+      "parentUuid": "880fd3bb_def932b6",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37526848_e48d62f8",
         "filename": "src/inspector/v8-webdriver-serializer.cc",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-22T23:50:03Z",
       "side": 1,
       "message": "as above, no underscore and anonymous namespace.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcf1a66_16255a66",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-29T09:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37526848_e48d62f8",
       "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f51555_8863ead3",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-29T09:26:12Z",
+      "side": 1,
+      "message": "Removed `Response`, as embedder-implemented serializer should always return value, and we expect to serialize v8 objects correctly.",
+      "parentUuid": "d1f7cb34_fd97c438",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61391873_2f069691",
@@ -100,6 +172,24 @@
       "writtenOn": "2022-04-22T23:50:03Z",
       "side": 1,
       "message": "If it\u0027s never supposed to indicate an error, let\u0027s make it void and instead DCHECK() where you now return errors -- this will both give you a more meaningful interface and a better indication of where the invariant was violated.",
+      "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a7a01c_b2de74b4",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-29T09:26:12Z",
+      "side": 1,
+      "message": "I\u0027m still not sure if having only DCHECK\u0027s enough. Moved DCHECK\u0027s closer to places where they can happen.",
+      "parentUuid": "61391873_2f069691",
       "revId": "cb2617daac737a82bcdc03c7c867d2fcadb480c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
