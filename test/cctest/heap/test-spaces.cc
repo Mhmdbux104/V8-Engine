@@ -193,7 +193,7 @@ TEST(MemoryChunk) {
         base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
         page_freeing_mode);
 
-    RwxMemoryWriteScope rwx_write_scope(
+    RwxMemoryWriteScopeForTesting rwx_write_scope(
         "Modification of pages in code_range_reservation requires write "
         "access");
 

@@ -91,7 +91,7 @@ class TestingAssemblerBuffer : public AssemblerBuffer {
 class V8_NODISCARD AssemblerBufferWriteScope final {
  public:
   explicit AssemblerBufferWriteScope(TestingAssemblerBuffer& buffer)
-      : buffer_(buffer) {
+      : rwx_write_scope_(""), buffer_(buffer) {
     buffer_.MakeWritable();
   }
 

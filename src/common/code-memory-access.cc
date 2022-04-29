@@ -11,7 +11,8 @@ namespace internal {
 
 thread_local int RwxMemoryWriteScope::code_space_write_nesting_level_ = 0;
 
-RwxMemoryWriteScopeForTesting::RwxMemoryWriteScopeForTesting() {
+RwxMemoryWriteScopeForTesting::RwxMemoryWriteScopeForTesting(
+    const char* comment) {
   RwxMemoryWriteScope::SetWritable();
 }
 

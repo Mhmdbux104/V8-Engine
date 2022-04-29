@@ -77,10 +77,10 @@ class V8_NODISCARD NopRwxMemoryWriteScope final {
 class V8_NODISCARD RwxMemoryWriteScopeForTesting final {
  public:
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
-  V8_EXPORT_PRIVATE RwxMemoryWriteScopeForTesting();
+  V8_EXPORT_PRIVATE RwxMemoryWriteScopeForTesting(const char* comment);
   V8_EXPORT_PRIVATE ~RwxMemoryWriteScopeForTesting();
 #else
-  V8_INLINE RwxMemoryWriteScopeForTesting() {
+  V8_INLINE RwxMemoryWriteScopeForTesting(const char* comment) {
     // Define a constructor to avoid unused variable warnings.
   }
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT
