@@ -16,6 +16,23 @@
       "message": "Leaving as WIP, just cc\u0027ing to get eyes for the design doc.",
       "revId": "faabf0af94c74f1cf210780f635375d9e64548eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2ba9e2_e9687f03",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2022-04-29T21:52:13Z",
+      "side": 1,
+      "message": "s/acquired/released/ ?",
+      "revId": "faabf0af94c74f1cf210780f635375d9e64548eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
