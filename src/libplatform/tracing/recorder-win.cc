@@ -44,10 +44,12 @@ void Recorder::AddEvent(TraceObject* trace_event) {
   MultiByteToWideChar(CP_ACP, 0, trace_event->name(), -1, wName, 4096);
 
   wchar_t* wCategoryGroupName = new wchar_t[4096];
+#if !defined(V8_USE_PERFETTO)
   MultiByteToWideChar(CP_ACP, 0,
                       TracingController::GetCategoryGroupName(
                           trace_event->category_enabled_flag()),
                       -1, wCategoryGroupName, 4096);
+#endif  // !defined(V8_USE_PERFETTO)
 
   TraceLoggingWrite(g_v8LibProvider, "", TraceLoggingValue(wName, "Event Name"),
                     TraceLoggingValue(trace_event->pid(), "pid"),
