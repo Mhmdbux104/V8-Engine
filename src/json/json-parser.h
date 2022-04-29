@@ -137,6 +137,21 @@ enum class JsonToken : uint8_t {
   EOS
 };
 
+enum class ParsingError : uint8_t {
+  UNTERMINATED_STRING,
+  PROPERTY_NAME_OR_R_BRACE,
+  DOUBLE_QUOTED_PROPERTY_NAME,
+  COMMA_OR_RBRACK,
+  COMMA_OR_RBRACE,
+  EXPONENT_PART_MISSING_NUMBER,
+  MISSING_DIGITS_AFTER_EXPONENT_IDC,
+  COLON_AFTER_PROPERTY_NAME,
+  UNTERMINATED_FRACTION_NUMBER,
+  NON_WHITESPACE_CHARACTER,
+  BAD_ESCAPED_CHARACTER,
+  NO_NUMBER_AFTER_MINUS_SIGN
+};
+
 // A simple json parser.
 template <typename Char>
 class JsonParser final {
@@ -211,17 +226,27 @@ class JsonParser final {
     advance();
   }
 
-  void Expect(JsonToken token) {
+  void Expect(JsonToken token,
+              base::Optional<ParsingError> errorMessage = base::nullopt) {
     if (V8_LIKELY(peek() == token)) {
       advance();
     } else {
-      ReportUnexpectedToken(peek());
+      if (errorMessage) {
+        ReportUnexpectedToken(peek(), errorMessage.value());
+      } else {
+        ReportUnexpectedToken(peek());
+      }
     }
   }
 
-  void ExpectNext(JsonToken token) {
+  void ExpectNext(JsonToken token,
+                  base::Optional<ParsingError> errorMessage = base::nullopt) {
     SkipWhitespace();
-    Expect(token);
+    if (errorMessage) {
+      Expect(token, errorMessage.value());
+    } else {
+      Expect(token);
+    }
   }
 
   bool Check(JsonToken token) {
@@ -301,10 +326,20 @@ class JsonParser final {
       const JsonContinuation& cont,
       const SmallVector<Handle<Object>>& element_stack);
 
+  static const int kMaxJsonParseContextCharacters = 10;
+
   // Mark that a parsing error has happened at the current character.
   void ReportUnexpectedCharacter(base::uc32 c);
+  MessageTemplate LookUpErrorMessageForJsonToken(JsonToken token,
+                                                 Handle<Object>& arg1,
+                                                 Handle<Object>& arg2, int pos);
+  MessageTemplate LookUpErrorMessageForParsingError(ParsingError parsingError,
+                                                    Handle<Object>& arg1,
+                                                    Handle<Object>& arg2);
   // Mark that a parsing error has happened at the current token.
-  void ReportUnexpectedToken(JsonToken token);
+  void ReportUnexpectedToken(
+      JsonToken token,
+      base::Optional<ParsingError> parsingError = base::nullopt);
 
   inline Isolate* isolate() { return isolate_; }
   inline Factory* factory() { return isolate_->factory(); }

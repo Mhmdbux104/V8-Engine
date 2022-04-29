@@ -481,6 +481,31 @@ namespace internal {
   T(JsonParseUnexpectedToken, "Unexpected token % in JSON at position %")      \
   T(JsonParseUnexpectedTokenNumber, "Unexpected number in JSON at position %") \
   T(JsonParseUnexpectedTokenString, "Unexpected string in JSON at position %") \
+  T(JsonParseUnterminatedString, "unterminated string")                        \
+  T(JsonParseExpectedPropNameOrRBrace, "expected property name or '}'")        \
+  T(JsonParseExpectedCommaNameOrRBrack,                                        \
+    "expected ',' or ']' after array element")                                 \
+  T(JsonParseExpectedCommaNameOrRBrace,                                        \
+    "expected ',' or '}' after property value in object")                      \
+  T(JsonParseExpectedDoubleQuotedPropertyName,                                 \
+    "expected double-quoted property name")                                    \
+  T(JsonParseExponentPartMissingNumber, "exponent part is missing a number")   \
+  T(JsonParseMissingDigitsAfterExponentIndicator,                              \
+    "missing digits after exponent indicator")                                 \
+  T(JsonParseExpectedColonAfterPropertyName,                                   \
+    "expected ':' after property name in object")                              \
+  T(JsonParseUnterminatedFractionNumber, "unterminated fractional number")     \
+  T(JsonParseUnexpectedNonWhiteSpaceCharacter,                                 \
+    "unexpected non-whitespace character after JSON data")                     \
+  T(JsonParseBadEscapedCharacter, "bad escaped character")                     \
+  T(JsonParseNoNumberAfterMinusSign, "no number after minus sign")             \
+  T(JsonParseUnexpectedTokenStringShortString, "\"%\" is not valid JSON")      \
+  T(JsonParseUnexpectedTokenStringSurroundWithContext,                         \
+    "...\"%\"... is not valid JSON")                                           \
+  T(JsonParseUnexpectedTokenStringEndWithContext,                              \
+    "...\"%\" is not valid JSON")                                              \
+  T(JsonParseUnexpectedTokenStringStartWithContext,                            \
+    "\"%\"... is not valid JSON")                                              \
   T(LabelRedeclaration, "Label '%' has already been declared")                 \
   T(LabelledFunctionDeclaration,                                               \
     "Labelled function declaration not allowed as the body of a control flow " \
