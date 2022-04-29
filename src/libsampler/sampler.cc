@@ -320,9 +320,11 @@ class SignalHandler {
   }
 
   static bool Installed() {
-    base::MutexGuard lock_guard(mutex_.Pointer());
+    // mutext_ will be used in Sampler::DoSample to guard the state below.
     return signal_handler_installed_;
   }
+
+  static v8::base::Mutex* mutex() { return mutex_.Pointer(); }
 
  private:
   static void Install() {
@@ -568,6 +570,7 @@ void Sampler::Stop() {
 #if defined(USE_SIGNALS)
 
 void Sampler::DoSample() {
+  base::MutexGuard lock_guard(SignalHandler::mutex());
   if (!SignalHandler::Installed()) return;
   DCHECK(IsActive());
   SetShouldRecordSample();
