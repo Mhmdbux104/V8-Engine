@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ef24a6_849529b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-30T00:22:11Z",
+      "side": 1,
+      "message": "I ported cctest/test-log to unittests/logging/log-unittest before under https://chromium-review.googlesource.com/c/v8/v8/+/3607389, which causes the\n`LogTest.BuiltinsNotLoggedAsLazyCompile` flaky in https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64/47277/overview. I found there may exist data race in Sampler::DoSample. E.g., the sampling thread is calling `Sampler::DoSample` and the sampler is calling `Sampler::Stop` in the other thread. And the sampling thread first check `SignalHandler::Installed()` is true, and then the sampler calls `SignalHandler::DecreaseSamplerCount();` to restore the SIGPROF handler. Then the sampling thread will emit SIGPROF signal after the sampler has restored the SIGPROF handler, which may cause `profiling timer expired`. Camillo, could you please take a look at src/libsampler/sampler.cc? Thanks!",
+      "revId": "61f5cae7d74ef9b7c6e95e33c65403baa287753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
