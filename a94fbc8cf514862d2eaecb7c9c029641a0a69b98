@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcaa183_4bad26f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-30T01:51:38Z",
+      "side": 1,
+      "message": "ok the root issue is in https://bugs.chromium.org/p/v8/issues/detail?id\u003d12848 Need some help about how to debug CSA ",
+      "revId": "a94fbc8cf514862d2eaecb7c9c029641a0a69b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25696801_5fbeb015",
