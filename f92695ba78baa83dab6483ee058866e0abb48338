@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3275b1_d570d8dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-30T06:54:46Z",
+      "side": 1,
+      "message": "I have double checked the test expectations files. Leszek, could you please take a look at `test/cctest/cctest.status` and `test/unittests/unittests.status`? Thanks!",
+      "revId": "f92695ba78baa83dab6483ee058866e0abb48338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
