@@ -33,6 +33,24 @@
       "message": "This is too broad a disabling, it\u0027s also being disabled for all of arm/arm64, as well as unaffected mips configs. The test is only failing on mips64el.\n\nAlso, given that this doesn\u0027t sound like it\u0027s mips-specific but rather related to pointer compression somehow, please file an issue to track this; I don\u0027t think figuring out what\u0027s going on should be delayed.",
       "revId": "a94fbc8cf514862d2eaecb7c9c029641a0a69b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d223b_dc72e094",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-30T00:12:40Z",
+      "side": 1,
+      "message": "ok, I can reproduce it on my local machine. The root issue seems inside Temporal.Calendar.prototype.fields. I am digging it.",
+      "parentUuid": "25696801_5fbeb015",
+      "revId": "a94fbc8cf514862d2eaecb7c9c029641a0a69b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
