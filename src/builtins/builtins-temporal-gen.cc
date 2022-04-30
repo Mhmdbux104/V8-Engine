@@ -108,12 +108,18 @@ TNode<JSArray> TemporalBuiltinsAssembler::CalendarFieldsArrayFromIterable(
     // 7. If calendar.[[Identifier]] is "iso8601", then
     const TNode<Uint32T> flags =
         LoadObjectField<Uint32T>(calendar, JSTemporalCalendar::kFlagsOffset);
+    TNode<Smi> smi_flags = SmiFromUint32(flags);
+    CodeStubAssembler::Print("flags", smi_flags);
     // calendar is "iso8601" while the index of calendar is 0
     const TNode<IntPtrT> index = Signed(
         DecodeWordFromWord32<JSTemporalCalendar::CalendarIndexBits>(flags));
+    CodeStubAssembler::Print("before Branch");
+    TNode<Smi> smi_index = SmiTag(index);
+    CodeStubAssembler::Print("index", smi_index);
     Branch(IntPtrEqual(index, IntPtrConstant(0)), &done, &add_fields);
     BIND(&add_fields);
     {
+      CodeStubAssembler::Print("add_fields");
       // Step 8.a. Let result be the result of implementation-defined processing
       // of fieldNames and calendar.[[Identifier]]. We just always add "era" and
       // "eraYear" for other calendar.
@@ -126,6 +132,7 @@ TNode<JSArray> TemporalBuiltinsAssembler::CalendarFieldsArrayFromIterable(
     Goto(&done);
   }
   BIND(&done);
+  CodeStubAssembler::Print("done");
   return field_names.ToJSArray(context);
 }
 
@@ -213,6 +220,7 @@ TF_BUILTIN(TemporalCalendarPrototypeFields, TemporalBuiltinsAssembler) {
                          "Temporal.Calendar.prototype.fields");
   TNode<JSTemporalCalendar> calendar = CAST(receiver);
 
+  CodeStubAssembler::Print("calendar", calendar);
   // Step 3 and later is inside CalendarFieldsArrayFromIterable
   TNode<Object> iterable = args.GetOptionalArgumentValue(0);
   Return(CalendarFieldsArrayFromIterable(context, calendar, iterable));

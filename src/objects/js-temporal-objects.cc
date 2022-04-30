@@ -496,6 +496,7 @@ MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
 
   object->set_flags(0);
   // 4. Set object.[[Identifier]] to identifier.
+  printf("set_calendar_index(%d)\n", index);
   object->set_calendar_index(index);
   // 5. Return object.
   return object;
