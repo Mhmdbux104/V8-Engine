@@ -358,7 +358,9 @@ class MaybeLocal {
    */
   template <class S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToLocal(Local<S>* out) const {
-    out->val_ = IsEmpty() ? nullptr : this->val_;
+    if (!IsEmpty()) {
+      out->val_ = this->val_;
+    }
     return !IsEmpty();
   }
 
