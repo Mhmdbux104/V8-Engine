@@ -34,7 +34,6 @@ class DebugStackTraceIterator final : public debug::StackTraceIterator {
 
   v8::MaybeLocal<v8::Value> Evaluate(v8::Local<v8::String> source,
                                      bool throw_on_side_effect) override;
-  void PrepareRestart();
 
  private:
   void UpdateInlineFrameIndexAndResumableFnOnStack();

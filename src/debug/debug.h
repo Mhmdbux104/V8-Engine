@@ -274,7 +274,6 @@ class V8_EXPORT_PRIVATE Debug {
   void PrepareStepInSuspendedGenerator();
   void PrepareStepOnThrow();
   void ClearStepping();
-  void PrepareRestartFrame(JavaScriptFrame* frame, int inlined_frame_index);
 
   void SetBreakOnNextFunctionCall();
   void ClearBreakOnNextFunctionCall();
@@ -392,10 +391,6 @@ class V8_EXPORT_PRIVATE Debug {
   StepAction last_step_action() { return thread_local_.last_step_action_; }
   bool break_on_next_function_call() const {
     return thread_local_.break_on_next_function_call_;
-  }
-
-  bool ShouldRestartFrame() const {
-    return thread_local_.restart_frame_id_ != StackFrameId::NO_ID;
   }
 
   inline bool break_disabled() const { return break_disabled_; }
@@ -576,17 +571,6 @@ class V8_EXPORT_PRIVATE Debug {
     // Throwing an exception may cause a Promise rejection.  For this purpose
     // we keep track of a stack of nested promises.
     Object promise_stack_;
-
-    // Frame ID for the frame that needs to be restarted. StackFrameId::NO_ID
-    // otherwise. The unwinder uses the id to restart execution in this frame
-    // instead of any potential catch handler.
-    StackFrameId restart_frame_id_;
-
-    // If `restart_frame_id_` is an optimized frame, then this index denotes
-    // which of the inlined frames we actually want to restart. The
-    // deoptimizer uses the info to materialize and drop execution into the
-    // right frame.
-    int restart_inline_frame_index_;
   };
 
   static void Iterate(RootVisitor* v, ThreadLocal* thread_local_data);
