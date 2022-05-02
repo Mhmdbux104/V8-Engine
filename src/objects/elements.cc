@@ -4,9 +4,16 @@
 
 #include "src/objects/elements.h"
 
+#include <cstdint>
+
 #include "src/base/atomicops.h"
+#include "src/base/logging.h"
+#include "src/base/numbers/double.h"
 #include "src/base/safe_conversions.h"
+#include "src/codegen/tnode.h"
+#include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
@@ -16,14 +23,20 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/arguments-inl.h"
+#include "src/objects/bigint.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/heap-number.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/keys.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/slots-atomic-inl.h"
 #include "src/objects/slots.h"
+#include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
+#include "v8-internal.h"
 
 // Each concrete ElementsAccessor can handle exactly one ElementsKind,
 // several abstract ElementsAccessor classes are used to allow sharing
@@ -5259,6 +5272,274 @@ void CopyTypedArrayElementsToTypedArray(Address raw_source,
     default:
       UNREACHABLE();
   }
+}
+
+namespace {
+
+bool ObjectIsFiniteNumber(Address addr) {
+  if (Object(addr).IsSmi()) {
+    return true;
+  }
+  HeapObject obj = HeapObject::cast(Object(addr));
+  if (obj.IsHeapNumber()) {
+    return !std::isnan(HeapNumber::cast(obj).value());
+  }
+  return false;
+}
+
+// uint64_t HeapNumberToUint64(Address addr) {
+//   DCHECK(Object(addr).IsHeapNumber());
+//   return HeapNumber::cast(Object(addr)).value_as_bits(kRelaxedLoad);
+// }
+
+}  // namespace
+
+uintptr_t ArrayIndexOfIncludesPacked(Address array_start, uintptr_t array_len,
+                                     uintptr_t from_index,
+                                     Address search_element,
+                                     Address true_constant,
+                                     Address false_constant,
+                                     uintptr_t is_include, uintptr_t kind_int) {
+  // Note: inputs are tagged.
+  array_len = Smi::ToInt(static_cast<Smi>(array_len));
+  from_index = Smi::ToInt(static_cast<Smi>(from_index));
+  is_include = Smi::ToInt(static_cast<Smi>(is_include));
+  kind_int = Smi::ToInt(static_cast<Smi>(kind_int));
+
+#define RETURN_INDEX_OR_INCLUDE(index_val) \
+  is_include ? true_constant : Smi::FromInt(static_cast<int>(index_val)).ptr();
+
+  uintptr_t fail_value = is_include ? false_constant : Smi::FromInt(-1).ptr();
+
+  if (array_len == 0) {
+    return fail_value;
+  }
+
+#define COMPRESS_IF_NEEDED(v) V8_COMPRESS_POINTERS ? CompressTagged(v) : v;
+#define UNCOMPRESS_IF_NEEDED(v) \
+  V8_COMPRESS_POINTERS ? DecompressTaggedPointer(v) : v;
+
+  ElementsKind kind = static_cast<ElementsKind>(kind_int);
+
+  if (kind == PACKED_SMI_ELEMENTS) {
+    DCHECK(Object(array_start).IsFixedArray());
+    FixedArray fixed_array = FixedArray::cast(Object(array_start));
+    Tagged_t* array =
+        static_cast<Tagged_t*>(fixed_array.data_start().ToVoidPtr());
+
+    if (!ObjectIsFiniteNumber(search_element)) {
+      return fail_value;
+    }
+
+    if (Object(search_element).IsSmi()) {
+      unsigned int search_num = static_cast<int>(search_element);
+
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        Tagged_t element = array[i];
+        if (search_num == element) {
+          return RETURN_INDEX_OR_INCLUDE(i);
+        }
+      }
+    } else {
+      DCHECK(Object(search_element).IsHeapNumber());
+      double search_num = HeapNumber::cast(Object(search_element)).value();
+
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        Tagged_t element = array[i];
+        if (search_num == Object(element).ToSmi().value()) {
+          return RETURN_INDEX_OR_INCLUDE(i);
+        }
+      }
+    }
+    return fail_value;
+
+  } else if (kind == PACKED_DOUBLE_ELEMENTS) {
+    DCHECK(Object(array_start).IsFixedDoubleArray());
+    FixedDoubleArray fixed_array = FixedDoubleArray::cast(Object(array_start));
+    double* array = static_cast<double*>(
+        fixed_array.RawField(FixedDoubleArray::OffsetOfElementAt(0))
+            .ToVoidPtr());
+
+    double search_num;
+    if (Object(search_element).IsSmi()) {
+      search_num = Object(search_element).ToSmi().value();
+    } else {
+      DCHECK(Object(search_element).IsHeapNumber());
+      search_num = HeapNumber::cast(Object(search_element)).value();
+    }
+
+    if (std::isnan(search_num)) {
+      if (is_include) {
+        for (uintptr_t i = from_index; i < array_len; i++) {
+          double element = array[i];
+          if (std::isnan(element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+        return fail_value;
+      } else {
+        return fail_value;
+      }
+    } else {
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        double element = array[i];
+        if (search_num == element) {
+          return RETURN_INDEX_OR_INCLUDE(i);
+        }
+      }
+    }
+    return fail_value;
+  } else {
+    DCHECK(kind == PACKED_ELEMENTS);
+
+    FixedArray fixed_array = FixedArray::cast(Object(array_start));
+    Tagged_t* array =
+        static_cast<Tagged_t*>(fixed_array.data_start().ToVoidPtr());
+
+    if (Object(search_element).IsNumber()) {
+      double search_num;
+      if (Object(search_element).IsSmi()) {
+        search_num = Object(search_element).ToSmi().value();
+      } else {
+        DCHECK(Object(search_element).IsHeapNumber());
+        search_num = HeapNumber::cast(Object(search_element)).value();
+      }
+      if (std::isnan(search_num)) {
+        if (is_include) {
+          for (uintptr_t i = from_index; i < array_len; i++) {
+            double element = array[i];
+            if (std::isnan(element)) {
+              return RETURN_INDEX_OR_INCLUDE(i);
+            }
+          }
+          return fail_value;
+        } else {
+          return fail_value;
+        }
+      } else {
+        for (uintptr_t i = from_index; i < array_len; i++) {
+          Tagged_t element = array[i];
+          if (Object(element).IsSmi()) {
+            if (search_num == Object(element).ToSmi().value()) {
+              return RETURN_INDEX_OR_INCLUDE(i);
+            }
+          } else {
+            Address obj = DecompressTaggedPointer(array_start, element);
+            if (Object(obj).IsHeapNumber()) {
+              if (search_num == HeapNumber::cast(Object(obj)).value()) {
+                return RETURN_INDEX_OR_INCLUDE(i);
+              }
+            }
+          }
+        }
+        return fail_value;
+      }
+    } else if (Object(search_element).IsBigInt()) {
+      BigInt search_element_bigint = BigInt::cast(Object(search_element));
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        if (Object(DecompressTaggedPointer(array_start, array[i])).IsBigInt()) {
+          BigInt element = BigInt::cast(
+              Object(DecompressTaggedPointer(array_start, array[i])));
+          if (BigInt::EqualToBigInt(search_element_bigint, element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+      }
+      return fail_value;
+    } else if (Object(search_element).IsString()) {
+      String search_element_string = String::cast(Object(search_element));
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        if (Object(DecompressTaggedPointer(array_start, array[i])).IsString()) {
+          String element = String::cast(
+              Object(DecompressTaggedPointer(array_start, array[i])));
+          if (search_element_string.Equals(element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+      }
+      return fail_value;
+    } else {
+      // search_element is an object
+      Tagged_t search_element_uncompressed = CompressTagged(search_element);
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        Tagged_t element = array[i];
+        if (element == search_element_uncompressed) {
+          return RETURN_INDEX_OR_INCLUDE(i);
+        }
+      }
+      return fail_value;
+    }
+
+    UNREACHABLE();
+  }
+
+  // First vectorization attemps, commented in this patchset
+
+  //   else if (kind == PACKED_ELEMENTS) {
+  //     if (Object(search_element).IsNumber()) {
+
+  //       // for (uintptr_t i = from_index; i < array_len; i++) {
+
+  //       //   if (array[i])
+  //       // }
+
+  //     } else if (Object(search_element).IsString()) {
+  //       PrintF("Got a String\n");
+
+  //     } else if (Object(search_element).IsBigInt()) {
+  //       PrintF("Got a BigInt\n");
+
+  //     } else {
+  //       Tagged_t search_element_uncompressed =
+  //       COMPRESS_IF_NEEDED(search_element);
+  //       // #ifdef V8_COMPRESS_POINTERS
+  //       //       Tagged_t search_element_uncompressed =
+  //       //       CompressTagged(search_element);
+  //       // #else
+  //       //   Tagged_t search_element_uncompressed = search_element_addr;
+  //       // #endif
+
+  // #define VECTORIZED_LOOP(type, set1, cmp, movemask)                   \
+//   {                                                                  \
+//     constexpr int elems_in_vector = sizeof(type) / sizeof(Tagged_t); \
+//     type search_element_vec = set1(search_element_uncompressed);     \
+//                                                                      \
+//     for (; from_index + elems_in_vector <= array_len;                \
+//          from_index += elems_in_vector) {                            \
+//       type vector = *reinterpret_cast<type*>(&array[from_index]);    \
+//       type eq = cmp(vector, search_element_vec);                     \
+//       if (movemask(eq)) {                                           \
+//         if (is_include) {                                            \
+//           /* TODO: find a way to return TrueConstant here */         \
+//           return 1;                                                  \
+//         } else {                                                     \
+//           break;                                                     \
+//         }                                                            \
+//       }                                                              \
+//     }                                                                \
+//   }
+
+  // #ifdef __AVX__
+  // #define avx_cmp(a, b) _mm256_cmp_ps(a, b, _CMP_EQ_OQ)
+  //       VECTORIZED_LOOP(__m256, _mm256_set1_epi32, avx_cmp,
+  //       _mm256_movemask_ps)
+  // #undef avx_cmp
+  // #elif defined(__SSE3__)
+  //       VECTORIZED_LOOP(__m128, _mm_set1_epi32, _mm_cmpeq_ps,
+  //       _mm_movemask_ps)
+  // #endif
+  // #undef VECTORIZED_LOOP
+
+  //       for (uintptr_t i = from_index; i < array_len; i++) {
+  //         if (array[i] == search_element_uncompressed) {
+  //           return Smi::FromInt(static_cast<int>(i)).ptr();
+  //         }
+  //       }
+  //       return fail_value;
+  //     }
+  //   }
+
+  UNREACHABLE();
 }
 
 void CopyTypedArrayElementsSlice(Address raw_source, Address raw_destination,
