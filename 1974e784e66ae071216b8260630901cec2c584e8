@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3377d4b5_87f00629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-02T11:14:12Z",
+      "side": 1,
+      "message": "PTAL, will wait with the reland until there\u0027s a green deterministic build https://ci.chromium.org/p/chromium/builders/ci/Deterministic%20Linux%20(dbg)",
+      "revId": "1974e784e66ae071216b8260630901cec2c584e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
