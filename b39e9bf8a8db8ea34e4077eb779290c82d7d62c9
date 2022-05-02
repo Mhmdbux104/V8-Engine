@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d097bff_734e6cfb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-02T07:41:10Z",
+      "side": 1,
+      "message": "Yes, see https://chromium-review.googlesource.com/c/v8/v8/+/3613383/8/src/debug/debug.cc#2920.\n\nSimilar to stepping, we trigger deopt for the frame we want to restart if its optimized.\n\nI added a comment.",
+      "parentUuid": "095c2411_1883edfe",
+      "range": {
+        "startLine": 1934,
+        "startChar": 8,
+        "endLine": 1934,
+        "endChar": 48
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0025f720_f3ea5098",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-02T07:18:08Z",
       "side": 1,
       "message": "I am a bit confused - would not `safepoints.find_return_pc` actually avoid the deoptimizer? (I thought find_return_pc gives the original address within the deoptimized code object?)\n\nI thought that `int offset \u003d code.GetOffsetFromInstructionStart(this, frame-\u003epc());` would take you to the deoptimizer (since the stack was already patched to go to lazy deopt).",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1941,
+        "endChar": 67
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55d1354_7b560e45",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-02T07:41:10Z",
+      "side": 1,
+      "message": "I adapted the code from [1] without fully understanding how it works. For the test case both variants make the test pass, meaning that in both cases we end up in the deoptimizer. Maybe Tobias knows how this works exactly and why jumping to the unpatched return also seems to work. \n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d1848-1855;drc\u003de5c1ada31f23ab2d9e2ca8ef62a934e982fed47d",
+      "parentUuid": "0025f720_f3ea5098",
       "range": {
         "startLine": 1939,
         "startChar": 0,
