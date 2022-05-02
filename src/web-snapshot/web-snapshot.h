@@ -54,7 +54,8 @@ class WebSnapshotSerializerDeserializer {
     CLASS_ID,
     REGEXP,
     EXTERNAL_ID,
-    IN_PLACE_STRING_ID
+    IN_PLACE_STRING_ID,
+    HOLE_CONSTANT,
   };
 
   static constexpr uint8_t kMagicNumber[4] = {'+', '+', '+', ';'};
