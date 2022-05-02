@@ -50,6 +50,24 @@
       "message": "Nit: I\u0027m not sure the code is easier now to understand. To me personally I would say that the original code is significantly easier to understand. But if you think this new version is better, then I\u0027m okay with that.",
       "revId": "b7805d795a88a1c56a9df1941d3ff8dac5c63f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b8f5c8_7db7f54c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8595,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-02T17:09:42Z",
+      "side": 1,
+      "message": "Full ACK on the concern; I made this change because I valued reduced code duplication higher than the (slight?) decrease of ease of understandability.\n\nThat said, the try bot failures forced me to rethink the approach, so now I\u0027m going for even more unification, and since that eliminates the more complicated version of this loop below (lines 8752-8763 in this patch set), I\u0027m happy to restore the duplicated version of this simpler loop.",
+      "parentUuid": "eeb40349_d6297505",
+      "revId": "b7805d795a88a1c56a9df1941d3ff8dac5c63f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
