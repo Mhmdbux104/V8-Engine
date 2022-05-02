@@ -70,6 +70,30 @@
       },
       "revId": "fe4340b5011010f5992cb736d256d7acc6a63b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5d846b_64ee4def",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-02T09:41:58Z",
+      "side": 1,
+      "message": "\"We have a bigger RegExp.replace on our mid-to-longterm plans\" -\u003e \"We have a bigger RegExp.replace *rewrite* on our mid-to-longterm plans\"",
+      "parentUuid": "7e77223b_250c31b1",
+      "range": {
+        "startLine": 669,
+        "startChar": 25,
+        "endLine": 669,
+        "endChar": 45
+      },
+      "revId": "fe4340b5011010f5992cb736d256d7acc6a63b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
