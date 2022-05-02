@@ -16,6 +16,138 @@
       "message": "ptal",
       "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b5a52b_4b6f3c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318ac0f2_8dc0ebf8",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this just `!key-\u003eIsName()`?",
+      "range": {
+        "startLine": 1690,
+        "startChar": 10,
+        "endLine": 1690,
+        "endChar": 45
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2860a5_4989ec68",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 2068,
+        "startChar": 33,
+        "endLine": 2068,
+        "endChar": 55
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9194a8_031caafa",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "nit: Maybe adding a ReadStringInternalized helper function is more readable (no strong opinion though)",
+      "range": {
+        "startLine": 2225,
+        "startChar": 33,
+        "endLine": 2225,
+        "endChar": 43
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6682f94c_b82b754a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 2415,
+        "startChar": 36,
+        "endLine": 2415,
+        "endChar": 58
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242e7f1f_9c399200",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T14:53:59Z",
+      "side": 1,
+      "message": "nit: kNo and kYes maybe?",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 6
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
