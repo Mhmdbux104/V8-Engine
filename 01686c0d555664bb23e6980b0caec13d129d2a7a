@@ -52,6 +52,24 @@
       "parentUuid": "c7c40460_18446338",
       "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47babe39_e8ae0fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-02T08:07:00Z",
+      "side": 1,
+      "message": "So would we be able to have a regexp that selects the variant as part of the path name? Or rather have a new parameter that allows passing in the variant name?",
+      "parentUuid": "6c0ecd67_64e6dd81",
+      "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

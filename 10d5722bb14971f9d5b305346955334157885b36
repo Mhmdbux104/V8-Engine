@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c669c58a_38090f66",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-02T08:07:00Z",
+      "side": 1,
+      "message": "Probably we should have a picture depicting the possibilities somewhere. Maybe in the code?\n\nIs it currently possible to have a TraceConfig that is not a RunnableConfig which has LeafTraceConfig children? Do you have an example?",
+      "parentUuid": "88a5460e_30851c0e",
+      "range": {
+        "startLine": 571,
+        "startChar": 43,
+        "endLine": 572,
+        "endChar": 26
+      },
+      "revId": "10d5722bb14971f9d5b305346955334157885b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37e98e8_254e9c05",
         "filename": "tools/run_perf.py",
         "patchSetId": 4
