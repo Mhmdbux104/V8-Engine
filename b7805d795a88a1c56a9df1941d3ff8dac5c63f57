@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "b7805d795a88a1c56a9df1941d3ff8dac5c63f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eb00c8_ab509dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-02T15:23:49Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "b7805d795a88a1c56a9df1941d3ff8dac5c63f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb40349_d6297505",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8595,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-02T15:23:49Z",
+      "side": 1,
+      "message": "Nit: I\u0027m not sure the code is easier now to understand. To me personally I would say that the original code is significantly easier to understand. But if you think this new version is better, then I\u0027m okay with that.",
+      "revId": "b7805d795a88a1c56a9df1941d3ff8dac5c63f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
