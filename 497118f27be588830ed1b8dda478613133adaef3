@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a28f0f_a2bd0a91",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-02T09:41:53Z",
+      "side": 1,
+      "message": "taking a bit of a closer look, I think it would make sense to move this check to either ReplacementStringBuilder or FixedArrayBuilder, so that all the append methods can also check it. ReplacementStringBuilder already returns a MaybeHandle, so you can make it return a null maybe handle for the overflow case.\n\nOtherwise you\u0027re just fixing a single instance of the problem, not the general case.",
+      "range": {
+        "startLine": 667,
+        "startChar": 6,
+        "endLine": 667,
+        "endChar": 45
+      },
+      "revId": "497118f27be588830ed1b8dda478613133adaef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
