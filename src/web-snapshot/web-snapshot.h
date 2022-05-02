@@ -45,6 +45,8 @@ class WebSnapshotSerializerDeserializer {
     TRUE_CONSTANT,
     NULL_CONSTANT,
     UNDEFINED_CONSTANT,
+    // It corresponds to the hole value.
+    NO_ELEMENT_CONSTANT,
     INTEGER,
     DOUBLE,
     STRING_ID,
@@ -54,7 +56,7 @@ class WebSnapshotSerializerDeserializer {
     CLASS_ID,
     REGEXP,
     EXTERNAL_ID,
-    IN_PLACE_STRING_ID
+    IN_PLACE_STRING_ID,
   };
 
   static constexpr uint8_t kMagicNumber[4] = {'+', '+', '+', ';'};
