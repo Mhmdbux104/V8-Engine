@@ -22,6 +22,30 @@
       },
       "revId": "497118f27be588830ed1b8dda478613133adaef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73672d16_5f9f2fcf",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T10:16:04Z",
+      "side": 1,
+      "message": "ACK. Thanks!\n\u003e ReplacementStringBuilder already returns a MaybeHandle\nDoes this mean that the ReplacementStringBuilder\u0027s toString returns a MaybeHandle? The panic will happen in the constructor of ReplacementStringBuilder. Maybe we need to add a check before the constructor of ReplacementStringBuilder?. And based on what Jakob said, I am not sure if it\u0027s reasonable to throw the exception here now. I changed it to add a TODO. WDYT?",
+      "parentUuid": "f4a28f0f_a2bd0a91",
+      "range": {
+        "startLine": 667,
+        "startChar": 6,
+        "endLine": 667,
+        "endChar": 45
+      },
+      "revId": "497118f27be588830ed1b8dda478613133adaef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
