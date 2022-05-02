@@ -70,6 +70,24 @@
       "parentUuid": "6c0ecd67_64e6dd81",
       "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046c8738_3396570a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T13:31:15Z",
+      "side": 1,
+      "message": "I prefer the regexp since you could have variants now at any level (which is a bit overkill but was easier to implement in the end)",
+      "parentUuid": "47babe39_e8ae0fab",
+      "revId": "01686c0d555664bb23e6980b0caec13d129d2a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
