@@ -16,6 +16,24 @@
       "message": "I want to add the support for sparse arrays and double arrays in the follow-up CLs. But I am not sure if it\u0027s reasonable to add the elements kind in the snapshot to distinguish sparse arrays and double arrays etc, because it may not be browser independent. Marja, could you give me some guidance about how should I handle this? Thanks!",
       "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf74e27f_ffd0e86c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T14:02:40Z",
+      "side": 1,
+      "message": "\"But I am not sure if it\u0027s reasonable to add the elements kind in the snapshot to distinguish sparse arrays and double array etc\" -\u003e \"But I am not sure if it\u0027s reasonable to add the elements kind *or some value which can distinguish array kind like `ValueType`* in the snapshot to distinguish sparse arrays and double array etc\"",
+      "parentUuid": "1815b387_8528aeac",
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
