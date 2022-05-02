@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62e0d50_24373060",
+        "filename": "test/cctest/libplatform/test-tracing.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-05-02T19:19:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "68ab8865_69f9e59e",
+      "revId": "9eb426cb2e3de64068b7d0b0bfb72b02b3123079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd31aacf_4380ed5a",

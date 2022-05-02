@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56ee150_3bc40a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-05-02T19:19:21Z",
+      "side": 1,
+      "message": "Thanks for the review, Benedikt. @Yang Guo / @Shu-yu Guo - it looks like Benedikt did not have ownership status for src/init/bootstrapper.cc -- can you PTAL? Thanks!",
+      "revId": "0d6bbec0b9137b26c1226594a72c1874c9baf72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
