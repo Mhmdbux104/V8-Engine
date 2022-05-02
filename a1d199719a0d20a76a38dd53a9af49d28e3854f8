@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964c1824_44acab6a",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-02T09:55:15Z",
+      "side": 1,
+      "message": "This is for MSVC?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "a1d199719a0d20a76a38dd53a9af49d28e3854f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ce2c1e_3cf88f66",
+        "filename": "test/unittests/heap/cppgc/explicit-management-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-02T09:55:15Z",
+      "side": 1,
+      "message": "Why do these tests not work anymore?\n\nWe should be able to free to LAB I guess since young generation objects are unmarked.",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "a1d199719a0d20a76a38dd53a9af49d28e3854f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
