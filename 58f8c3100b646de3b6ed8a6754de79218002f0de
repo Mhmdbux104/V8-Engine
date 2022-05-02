@@ -34,6 +34,87 @@
       "parentUuid": "1815b387_8528aeac",
       "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56c7ef7_98d1c53d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-02T15:45:30Z",
+      "side": 1,
+      "message": "Thanks! LGTM w/ comments.\n\nMy Symbol CL got reverted, so this either needs to be rebased, or you can wait until I\u0027ve relanded it.",
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9ba27f_11dd548c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-02T15:45:30Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use the V8-specific ElementsKinds. But I think it\u0027s reasonable to add \"flags\" to an array, to denote sparse vs dense. Sparse arrays would then be encoded with (index, value) pairs.\n\nFirst I thought we don\u0027t need \"the hole\", and all holey arrays would be encoded as sparse arrays. But maybe that\u0027s too wasteful for real world cases, where an array might contain only one hole.",
+      "parentUuid": "bf74e27f_ffd0e86c",
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1846f7_134f831e",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-02T15:45:30Z",
+      "side": 1,
+      "message": "1) This should go above after the other constants.\n2) Let\u0027s call it something else than \"the hole\" since it\u0027s a V8 specific term. NO_ELEMENT_CONSTANT or something? + add a comment.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113f37bb_0bddd4aa",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-02T15:45:30Z",
+      "side": 1,
+      "message": "Nit: inconsistent naming, either TestHoleySmiElementsArray \u0026 TestHoleyElementsArray, or TestHoleySmiArray \u0026 TestHoleyArray.",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
