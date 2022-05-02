@@ -8592,23 +8592,19 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const wasm::FunctionSig* fsig,
   // tagged parameters). This allows for easy iteration of tagged parameters
   // during frame iteration.
   const size_t parameter_count = fsig->parameter_count();
-  for (size_t i = 0; i < parameter_count; i++) {
-    MachineRepresentation param = fsig->GetParam(i).machine_representation();
-    // Skip tagged parameters (e.g. any-ref).
-    if (IsAnyTagged(param)) continue;
-    auto l = params.Next(param);
-    locations.AddParamAt(i + param_offset, l);
-  }
-
-  // End the untagged area, so tagged slots come after.
-  params.EndSlotArea();
-
-  for (size_t i = 0; i < parameter_count; i++) {
-    MachineRepresentation param = fsig->GetParam(i).machine_representation();
-    // Skip untagged parameters.
-    if (!IsAnyTagged(param)) continue;
-    auto l = params.Next(param);
-    locations.AddParamAt(i + param_offset, l);
+  for (bool skip_tagged = true;; skip_tagged = false) {
+    for (size_t i = 0; i < parameter_count; i++) {
+      MachineRepresentation param = fsig->GetParam(i).machine_representation();
+      if (IsAnyTagged(param) == skip_tagged) continue;
+      auto l = params.Next(param);
+      locations.AddParamAt(i + param_offset, l);
+    }
+    if (skip_tagged) {
+      // End the untagged area, so tagged slots come after.
+      params.EndSlotArea();
+    } else {
+      break;  // Quit looping after second iteration.
+    }
   }
 
   // Import call wrappers have an additional (implicit) parameter, the callable.
@@ -8726,6 +8722,13 @@ CallDescriptor* ReplaceTypeInCallDescriptorWith(
 
   LocationSignature::Builder locations(zone, return_count, parameter_count);
 
+  // The first parameter is likely the WasmInstance. In that case we have to
+  // preserve it as the first parameter. This is the "1"st InputLocation
+  // because the "0"th is the call target.
+  bool has_instance =
+      (call_descriptor->GetInputLocation(1) ==
+       LinkageLocation::ForRegister(kWasmInstanceRegister.code(),
+                                    MachineType::TaggedPointer()));
   // The last parameter may be the special callable parameter. In that case we
   // have to preserve it as the last parameter, i.e. we allocate it in the new
   // location signature again in the same register.
@@ -8736,16 +8739,33 @@ CallDescriptor* ReplaceTypeInCallDescriptorWith(
   LinkageLocationAllocator params(
       wasm::kGpParamRegisters, wasm::kFpParamRegisters, 0 /* no slot offset */);
 
-  for (size_t i = 0;
-       i < call_descriptor->ParameterCount() - (has_callable_param ? 1 : 0);
-       i++) {
-    if (call_descriptor->GetParameterType(i) == input_type.machine_type()) {
-      for (size_t j = 0; j < num_replacements; j++) {
-        locations.AddParam(params.Next(output_type.machine_representation()));
+  size_t start_index = 0;
+  if (has_instance) {
+    locations.AddParam(params.Next(MachineRepresentation::kTaggedPointer));
+    start_index++;
+  }
+  // Two loops to maintain the primitive/tagged grouping. See corresponding
+  // code in GetWasmCallDescriptor().
+  size_t limit =
+      call_descriptor->ParameterCount() - (has_callable_param ? 1 : 0);
+  for (bool skip_tagged = true;; skip_tagged = false) {
+    for (size_t i = start_index; i < limit; i++) {
+      MachineType type = call_descriptor->GetParameterType(i);
+      if (type.IsTagged() == skip_tagged) continue;
+      if (type == input_type.machine_type()) {
+        for (size_t j = 0; j < num_replacements; j++) {
+          locations.AddParamAt(
+              i, params.Next(output_type.machine_representation()));
+        }
+      } else {
+        locations.AddParamAt(i, params.Next(type.representation()));
       }
+    }
+    if (skip_tagged) {
+      // End the untagged area, so tagged slots come after.
+      params.EndSlotArea();
     } else {
-      locations.AddParam(
-          params.Next(call_descriptor->GetParameterType(i).representation()));
+      break;  // Quit looping after second iteration.
     }
   }
   if (has_callable_param) {
