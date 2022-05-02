@@ -699,17 +699,15 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
   } else {
     chars = source.GetChars<Char>(isolate, no_gc, access_guard) + start;
   }
+
+  if (!Name::IsHashFieldComputed(raw_hash_field) || !is_source_hash_usable) {
+    raw_hash_field =
+        StringHasher::HashSequentialString<Char>(chars, length, seed);
+  }
   // TODO(verwaest): Internalize to one-byte when possible.
-  SequentialStringKey<Char> key =
-      Name::IsHashFieldComputed(raw_hash_field) && is_source_hash_usable
-          ? SequentialStringKey<Char>(
-                raw_hash_field, base::Vector<const Char>(chars, length), seed)
-          : SequentialStringKey<Char>(base::Vector<const Char>(chars, length),
-                                      seed);
+  SequentialStringKey<Char> key(base::Vector<const Char>(chars, length), seed);
 
   // String could be an array index.
-  raw_hash_field = key.raw_hash_field();
-
   if (Name::ContainsCachedArrayIndex(raw_hash_field)) {
     return Smi::FromInt(String::ArrayIndexValueBits::decode(raw_hash_field))
         .ptr();
