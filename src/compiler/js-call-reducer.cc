@@ -2144,6 +2144,34 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
                      .Value();
   }
 
+  if (kind == PACKED_SMI_ELEMENTS || kind == PACKED_ELEMENTS ||
+      kind == PACKED_DOUBLE_ELEMENTS) {
+    MachineSignature::Builder builder(graph()->zone(), 1, 8);
+    builder.AddReturn(MachineType::TaggedPointer());
+    builder.AddParam(MachineType::TaggedPointer());  // array_start
+    builder.AddParam(MachineType::AnyTagged());      // array_len
+    builder.AddParam(MachineType::AnyTagged());      // from_index
+    builder.AddParam(MachineType::TaggedPointer());  // search_element
+    builder.AddParam(MachineType::TaggedPointer());  // true_constant
+    builder.AddParam(MachineType::TaggedPointer());  // false_constant
+    builder.AddParam(MachineType::AnyTagged());      // is_include
+    builder.AddParam(MachineType::AnyTagged());      // kind
+
+    Node* array_indexof_includes_packed_function =
+        ExternalConstant(ExternalReference::array_indexof_includes_packed());
+    auto call_descriptor =
+        Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+    Node* is_include =
+        jsgraph()->Constant(variant == ArrayIndexOfIncludesVariant::kIncludes);
+    Node* kind_node = jsgraph()->Constant(kind);
+
+    return Call(common()->Call(call_descriptor),
+                array_indexof_includes_packed_function, elements, length,
+                from_index, search_element, TrueConstant(), FalseConstant(),
+                is_include, kind_node);
+  }
+
   return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
                context, elements, search_element, length, from_index);
 }
