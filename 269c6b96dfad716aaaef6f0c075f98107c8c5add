@@ -56,6 +56,30 @@
       },
       "revId": "269c6b96dfad716aaaef6f0c075f98107c8c5add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb528f6_b5b11487",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T08:46:53Z",
+      "side": 1,
+      "message": "yes, line 203 (the inner `def create_cmd` messed with my in-head parser before here as well)",
+      "parentUuid": "534181d4_acd9fa6a",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 33
+      },
+      "revId": "269c6b96dfad716aaaef6f0c075f98107c8c5add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
