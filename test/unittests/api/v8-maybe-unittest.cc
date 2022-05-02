@@ -5,7 +5,6 @@
 #include "include/v8-maybe.h"
 
 #include "src/base/compiler-specific.h"
-#include "src/base/macros.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
