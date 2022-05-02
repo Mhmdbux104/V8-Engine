@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3013b24c_fa3ebe32",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-02T13:23:52Z",
+      "side": 1,
+      "message": "nit: mutext_ \u003d\u003e mutex_",
+      "range": {
+        "startLine": 323,
+        "startChar": 7,
+        "endLine": 323,
+        "endChar": 14
+      },
+      "revId": "8d9b00cdc25a27e1a7148efa348341ada0c7c89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
