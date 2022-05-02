@@ -55,7 +55,8 @@ class WebSnapshotSerializerDeserializer {
     CLASS_ID,
     SYMBOL_ID,
     EXTERNAL_ID,
-    IN_PLACE_STRING_ID
+    IN_PLACE_STRING_ID,
+    HOLE_CONSTANT
   };
 
   enum SymbolType : uint8_t {
