@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513ee6cd_30493b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T16:19:58Z",
+      "side": 1,
+      "message": "ACK. Thanks!",
+      "parentUuid": "3a9ba27f_11dd548c",
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980dec2c_1341444d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T16:19:58Z",
+      "side": 1,
+      "message": "ACK. Thanks! I rebased the CL just now.",
+      "parentUuid": "b56c7ef7_98d1c53d",
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c1846f7_134f831e",
@@ -94,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b774b549_fbcbf2ab",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T16:19:58Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "1c1846f7_134f831e",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "113f37bb_0bddd4aa",
@@ -107,6 +167,30 @@
       "writtenOn": "2022-05-02T15:45:30Z",
       "side": 1,
       "message": "Nit: inconsistent naming, either TestHoleySmiElementsArray \u0026 TestHoleyElementsArray, or TestHoleySmiArray \u0026 TestHoleyArray.",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "58f8c3100b646de3b6ed8a6754de79218002f0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b42012_cfb8aed2",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-02T16:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "113f37bb_0bddd4aa",
       "range": {
         "startLine": 65,
         "startChar": 10,
