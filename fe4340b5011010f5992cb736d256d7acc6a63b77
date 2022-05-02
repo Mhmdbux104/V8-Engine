@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3a49c4_703d7374",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-02T09:21:49Z",
+      "side": 1,
+      "message": "can we throw a better error message here? And can you add a test?",
+      "range": {
+        "startLine": 669,
+        "startChar": 25,
+        "endLine": 669,
+        "endChar": 45
+      },
+      "revId": "fe4340b5011010f5992cb736d256d7acc6a63b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
