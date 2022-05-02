@@ -50,6 +50,24 @@
       "message": "COMMON_OWNERS does not apply to every directory. Change to src/init/bootstrapper.cc lgtm though :)",
       "revId": "0d6bbec0b9137b26c1226594a72c1874c9baf72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67815fb_fb19bc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2022-05-02T20:05:15Z",
+      "side": 1,
+      "message": "I forgot that I relinquished ownership over src/init/ a long time ago :)\n\nShu, looks like another Guo needs to approve this :)",
+      "parentUuid": "9b839684_4e905166",
+      "revId": "0d6bbec0b9137b26c1226594a72c1874c9baf72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
