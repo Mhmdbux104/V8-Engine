@@ -199,6 +199,7 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   bool is_in_v8_marking_step_ = false;
 
+  friend class CppClassNamesAsHeapObjectNameScope;
   friend class MetricRecorderAdapter;
 };
 

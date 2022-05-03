@@ -5,9 +5,11 @@
 #include "src/profiler/heap-profiler.h"
 
 #include "src/api/api-inl.h"
+#include "src/base/optional.h"
 #include "src/debug/debug.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/profiler/allocation-tracker.h"
 #include "src/profiler/heap-snapshot-generator-inl.h"
@@ -80,12 +82,16 @@ v8::EmbedderGraph::Node::Detachedness HeapProfiler::GetDetachedness(
 
 HeapSnapshot* HeapProfiler::TakeSnapshot(
     v8::ActivityControl* control,
-    v8::HeapProfiler::ObjectNameResolver* resolver,
-    bool treat_global_objects_as_roots, bool capture_numeric_value) {
+    v8::HeapProfiler::ObjectNameResolver* resolver, bool hide_internals,
+    bool capture_numeric_value) {
   is_taking_snapshot_ = true;
-  HeapSnapshot* result = new HeapSnapshot(this, treat_global_objects_as_roots,
-                                          capture_numeric_value);
+  HeapSnapshot* result =
+      new HeapSnapshot(this, hide_internals, capture_numeric_value);
   {
+    base::Optional<CppClassNamesAsHeapObjectNameScope> use_cpp_class_name;
+    if (!hide_internals && heap()->cpp_heap())
+      use_cpp_class_name.emplace(heap()->cpp_heap());
+
     HeapSnapshotGenerator generator(result, control, resolver, heap());
     if (!generator.GenerateSnapshot()) {
       delete result;
