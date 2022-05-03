@@ -90,6 +90,13 @@
 
 // Lightweight version for APIs that don't require an active context.
 #define DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate)                      \
+  /* Embedders should never enter V8 after terminating it */          \
+  DCHECK(!i_isolate->is_execution_terminating());                     \
+  i::DisallowJavascriptExecutionDebugOnly __no_script__((i_isolate)); \
+  i::DisallowExceptions __no_exceptions__((i_isolate))
+
+#define ENTER_V8_MAYBE_TEARDOWN(i_isolate)                            \
+  i::VMState<v8::OTHER> __state__((i_isolate));                       \
   i::DisallowJavascriptExecutionDebugOnly __no_script__((i_isolate)); \
   i::DisallowExceptions __no_exceptions__((i_isolate))
 
