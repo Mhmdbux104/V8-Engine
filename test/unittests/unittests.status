@@ -117,6 +117,23 @@
   'LoggingTest.SourceLocation':[SKIP]  # issue-174
 }],
 
+##############################################################################
+['lite_mode', {
+  # TODO(mythria): Code logging tests that currently fail with lazy feedback
+  # allocation. Fix logging to work without feedback vectors and enable these
+  # tests in lite_mode.
+  'LogTest.ExternalLogEventListenerWithInterpretedFramesNativeStack': [SKIP],
+  'LogTest.LogInterpretedFramesNativeStack': [SKIP],
+  'LogTest.LogInterpretedFramesNativeStackWithSerialization': [SKIP],
+}], # lite_mode
+
+['variant == jitless', {
+  # --interpreted-frames-native-stack tests
+  'LogTest.ExternalLogEventListenerWithInterpretedFramesNativeStack': [SKIP],
+  'LogTest.LogInterpretedFramesNativeStack': [SKIP],
+  'LogTest.LogInterpretedFramesNativeStackWithSerialization': [SKIP],
+}], # jitless
+
 ################################################################################
 ['third_party_heap', {
   # Tests on OptimizingCompileDispatcher
@@ -140,6 +157,8 @@
   'SpacesTest.WriteBarrierInYoungGenerationFromSpace': [SKIP],
   # Requires a second isolate
   'ValueSerializerTest.DecodeArrayBufferOOM': [SKIP],
+  'LogTest.ExternalLogEventListenerInnerFunctions': [SKIP],
+  'LogTest.LogInterpretedFramesNativeStackWithSerialization': [SKIP],
   # Performs GC
   'APIExceptionTest.ExceptionMessageDoesNotKeepContextAlive': [SKIP],
   'LocalHeapTest.GCEpilogue': [SKIP],
