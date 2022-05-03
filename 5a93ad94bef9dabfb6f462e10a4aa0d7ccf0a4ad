@@ -16,6 +16,57 @@
       "message": "Adam could you first review these Calendar CLs? Thanks",
       "revId": "5a93ad94bef9dabfb6f462e10a4aa0d7ccf0a4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e038eb_b424bc36",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-03T18:22:13Z",
+      "side": 1,
+      "message": "Will this have any more uses than the two in this CL? If not I think it\u0027s probably better if you duplicate the code. Macros are OK if they prevent a lot of duplication/boilerplate, but they do add some cognitive overhead, and the amount of code involved here is quite small.",
+      "revId": "5a93ad94bef9dabfb6f462e10a4aa0d7ccf0a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ef62c7_77f90eeb",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-03T18:22:13Z",
+      "side": 1,
+      "message": "This can be made simpler with the RETURN_RESULT_OR_FAILURE(...) macro (no need for a local variable). Looking nearby I think there\u0027s actually some further opportunities for that cleanup elsewhere in this file (though those can be done in a separate CL).",
+      "revId": "5a93ad94bef9dabfb6f462e10a4aa0d7ccf0a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cbd8b86_78a80bab",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-03T18:22:13Z",
+      "side": 1,
+      "message": "Nice cleanup, but please mention it in the CL description.",
+      "revId": "5a93ad94bef9dabfb6f462e10a4aa0d7ccf0a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
