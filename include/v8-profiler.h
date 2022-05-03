@@ -979,12 +979,19 @@ class V8_EXPORT HeapProfiler {
 
   /**
    * Takes a heap snapshot and returns it.
+   * \param control the control used to report intermediate progress to.
+   * \param global_object_name_resolver the resolver used by the snapshot
+   *   generator to get names for V8 objects.
+   * \param hide_internals indicator whether the snapshot should hide
+   *   internals of the VM that are otherwise hidden.
+   * \param capture_numeric_value indicator whether numeric values should be
+   *   shown in the snapshot.
+   * \returns the heap snapshot.
    */
   const HeapSnapshot* TakeHeapSnapshot(
       ActivityControl* control = nullptr,
       ObjectNameResolver* global_object_name_resolver = nullptr,
-      bool treat_global_objects_as_roots = true,
-      bool capture_numeric_value = false);
+      bool hide_internals = true, bool capture_numeric_value = false);
 
   /**
    * Starts tracking of heap objects population statistics. After calling
