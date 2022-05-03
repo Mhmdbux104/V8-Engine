@@ -16,6 +16,75 @@
       "message": "Thanks!",
       "revId": "c46557ef7f3ab62eed9cff2e69cab6b18bd95e7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966fd9f2_95d51082",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-03T11:06:05Z",
+      "side": 1,
+      "message": "you don\u0027t need these if they\u0027re empty, this will pass through by itself.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 75
+      },
+      "revId": "c46557ef7f3ab62eed9cff2e69cab6b18bd95e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ad0067_38a66603",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-03T11:06:05Z",
+      "side": 1,
+      "message": "nit: throughout, remove these flag resets (or optionally move them to TearDownTestSuite)",
+      "range": {
+        "startLine": 979,
+        "startChar": 0,
+        "endLine": 980,
+        "endChar": 38
+      },
+      "revId": "c46557ef7f3ab62eed9cff2e69cab6b18bd95e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23a1e89_a5f8455e",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-03T11:06:05Z",
+      "side": 1,
+      "message": "LogTest already sets flags up. In fact, could you get rid of this SETUP_FLAGS macro entirely, move those flag settings to be explicit in LogTest, and make all the tests with extra flags inherit from LogTest?",
+      "range": {
+        "startLine": 1236,
+        "startChar": 2,
+        "endLine": 1236,
+        "endChar": 16
+      },
+      "revId": "c46557ef7f3ab62eed9cff2e69cab6b18bd95e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

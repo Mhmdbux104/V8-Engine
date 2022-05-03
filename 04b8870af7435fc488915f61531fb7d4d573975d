@@ -94,6 +94,30 @@
       },
       "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a02f4b7_388cba5c",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-03T11:06:05Z",
+      "side": 1,
+      "message": "Ah, it\u0027s a simple enough fix that I guess it\u0027s ok to include in this CL. Thanks!",
+      "parentUuid": "cba519de_224fdb3e",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
