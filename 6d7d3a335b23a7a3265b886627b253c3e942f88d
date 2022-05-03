@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0619b08_8e741f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-03T11:50:27Z",
+      "side": 1,
+      "message": "Another round of review, sorry! PTAL\n\nThe CL is mostly unchanged compared to the last version, I had to rebase manually though so the patch set unfortunately doesn\u0027t show the difference to the last CL.",
+      "revId": "6d7d3a335b23a7a3265b886627b253c3e942f88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
