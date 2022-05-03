@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92c17bd_3b9b27d7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-03T18:36:38Z",
+      "side": 0,
+      "message": "Why is this comment deleted in this change?",
+      "revId": "19e733fd267cd649255a6ce4794cc4333c5a783b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
