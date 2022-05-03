@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56877af7_ffbe2aa6",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-03T08:14:45Z",
+      "side": 1,
+      "message": "Can we change this to TestWithIsolate and do SETUP_FLAGS in SetUpTestSuite? Then you don\u0027t have to redefine NewString etc.",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
