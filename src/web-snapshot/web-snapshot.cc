@@ -991,6 +991,7 @@ void WebSnapshotSerializer::SerializeClass(Handle<JSFunction> function) {
 // - Variable count
 // - For each variable:
 //   - String id (name)
+//   - Variable info (variable mode, flags, etc)
 // - For each variable:
 //   - Serialized value
 void WebSnapshotSerializer::SerializeContext(Handle<Context> context) {
@@ -1018,8 +1019,9 @@ void WebSnapshotSerializer::SerializeContext(Handle<Context> context) {
 
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
     // TODO(v8:11525): support parameters
-    // TODO(v8:11525): distinguish variable modes
     WriteStringId(handle(it->name(), isolate_), context_serializer_);
+    context_serializer_.WriteUint32(
+        scope_info->context_local_infos(it->index()));
   }
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
     Handle<Object> value(
@@ -1822,16 +1824,11 @@ void WebSnapshotDeserializer::DeserializeContexts() {
           USE(new_table);
         }
       }
-      // TODO(v8:11525): Support variable modes etc.
-      uint32_t info =
-          ScopeInfo::VariableModeBits::encode(VariableMode::kLet) |
-          ScopeInfo::InitFlagBit::encode(
-              InitializationFlag::kNeedsInitialization) |
-          ScopeInfo::MaybeAssignedFlagBit::encode(
-              MaybeAssignedFlag::kMaybeAssigned) |
-          ScopeInfo::ParameterNumberBits::encode(
-              ScopeInfo::ParameterNumberBits::kMax) |
-          ScopeInfo::IsStaticFlagBit::encode(IsStaticFlag::kNotStatic);
+      uint32_t info;
+      if (!deserializer_.ReadUint32(&info)) {
+        Throw("malformed scope variable info\n");
+        return;
+      };
       scope_info->set(context_local_info_base + variable_index,
                       Smi::FromInt(info));
     }
