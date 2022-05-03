@@ -2640,8 +2640,11 @@ void AccessorAssembler::GenericElementLoad(
   BIND(&rebox_double);
   Return(AllocateHeapNumberWithValue(var_double_value.value()));
 
+  // Label shared_array(this);
   BIND(&if_oob);
   {
+    // GotoIf(IsJSSharedArrayInstanceType(lookup_start_object_instance_type),
+    // &shared_array);
     Comment("out of bounds");
     // On TypedArrays, all OOB loads (positive and negative) return undefined
     // without ever checking the prototype chain.
@@ -2657,6 +2660,13 @@ void AccessorAssembler::GenericElementLoad(
       Branch(IntPtrLessThan(index, IntPtrConstant(0)), slow, &if_element_hole);
     }
   }
+
+  // BIND(&shared_array);
+  // {
+  //   CSA_DCHECK(this,
+  //   IsJSSharedStructInstanceType(lookup_start_object_instance_type));
+  //   Goto(&if_element_hole);
+  // }
 
   BIND(&if_element_hole);
   {

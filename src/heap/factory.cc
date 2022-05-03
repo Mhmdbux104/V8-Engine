@@ -2443,6 +2443,13 @@ Handle<JSObject> Factory::NewJSObjectWithNullProto() {
   return NewJSObjectFromMap(map_with_null_proto);
 }
 
+Handle<JSObject> Factory::NewJSObjectWithNullProto(AllocationType allocation) {
+  Handle<Map> map(isolate()->object_function()->initial_map(), isolate());
+  Handle<Map> map_with_null_proto =
+      Map::TransitionToPrototype(isolate(), map, null_value());
+  return NewJSObjectFromMap(map_with_null_proto, allocation);
+}
+
 Handle<JSGlobalObject> Factory::NewJSGlobalObject(
     Handle<JSFunction> constructor) {
   DCHECK(constructor->has_initial_map());
