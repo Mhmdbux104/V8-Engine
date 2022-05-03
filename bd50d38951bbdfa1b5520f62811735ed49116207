@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de1337d_0c1a75c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-03T23:06:49Z",
+      "side": 1,
+      "message": "lgtm, and TIL about `\u0026\u0026`-qualified methods.",
+      "revId": "bd50d38951bbdfa1b5520f62811735ed49116207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
