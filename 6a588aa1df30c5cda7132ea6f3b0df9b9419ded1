@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cc784c_a228e749",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-03T08:04:14Z",
+      "side": 1,
+      "message": "I am afraid that it\u0027s not browser-independent. Could I add a flag to distinguish between the fast map and dictionary map? Thanks!",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 80
+      },
+      "revId": "6a588aa1df30c5cda7132ea6f3b0df9b9419ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
