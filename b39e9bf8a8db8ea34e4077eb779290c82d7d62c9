@@ -134,6 +134,30 @@
       },
       "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2987c85_474c6e6e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-05-03T16:36:25Z",
+      "side": 1,
+      "message": "I think it is used in CEntryStub: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/x64/builtins-x64.cc;l\u003d4411;drc\u003d16ae6d4837fb37f72d0c03287045da884ace7178\n\nIt is a bit obfuscated by macros: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/globals.h;l\u003d1771;drc\u003d16ae6d4837fb37f72d0c03287045da884ace7178",
+      "parentUuid": "d4389073_898bfe47",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1941,
+        "endChar": 67
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
