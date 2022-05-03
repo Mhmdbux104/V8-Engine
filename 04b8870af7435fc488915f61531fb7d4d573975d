@@ -70,6 +70,30 @@
       },
       "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba519de_224fdb3e",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-03T09:18:17Z",
+      "side": 1,
+      "message": "ACK. Done. Thanks! And using TestWithIsolate will call PumpMessageLoop in LogTest.Issue539892, which may trigger the segment fault error caused by using destructed FakeCodeEventLogger in the stress-incremental-marking mode like https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN%20-%20stress-incremental-marking/7287/overview, so I added the `removing FakeCodeEventLogger in LogTest.Issue539892` back. Should I use TestWithPlatform, not call PumpMessageLoop in LogTest.Issue539892 and update the `removing FakeCodeEventLogger in LogTest.Issue539892` in the follow-up CL to separate the test move from the flaky test fixes? Thanks!",
+      "parentUuid": "110805d8_a1ec32a4",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
