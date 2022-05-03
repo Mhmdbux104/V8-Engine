@@ -284,8 +284,6 @@ TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetOffsetStringFor)
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPlainDateTimeFor)
 /* Temporal #sec-temporal.timezone.prototype.getinstantfor */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetInstantFor)
-/* Temporal #sec-temporal.timezone.prototype.getpossibleinstantsfor */
-TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPossibleInstantsFor)
 /* Temporal #sec-temporal.timezone.prototype.getnexttransition */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetNextTransition)
 /* Temporal #sec-temporal.timezone.prototype.getprevioustransition */
@@ -815,6 +813,8 @@ BUILTIN(TemporalCalendarFrom) {
 TEMPORAL_CONSTRUCTOR1(TimeZone)
 TEMPORAL_ID_BY_TO_STRING(TimeZone)
 TEMPORAL_TO_STRING(TimeZone)
+TEMPORAL_PROTOTYPE_METHOD1(TimeZone, GetPossibleInstantsFor,
+                           getPossibleInstantFor)
 // #sec-temporal.timezone.from
 BUILTIN(TemporalTimeZoneFrom) {
   HandleScope scope(isolate);
