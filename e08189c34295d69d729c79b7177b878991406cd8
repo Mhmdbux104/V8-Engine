@@ -16,6 +16,23 @@
       "message": "Adam could you first review these Calendar CLs? Thanks",
       "revId": "e08189c34295d69d729c79b7177b878991406cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b388858b_9c5a6254",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-03T19:11:08Z",
+      "side": 1,
+      "message": "In the spec, these are preceded by `!`; I thought PrepateTemporalFields guaranteed that these gets would succeed?",
+      "revId": "e08189c34295d69d729c79b7177b878991406cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
