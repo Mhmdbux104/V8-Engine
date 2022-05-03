@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2722ef05_69cd1c34",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-03T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318ac0f2_8dc0ebf8",
+      "range": {
+        "startLine": 1690,
+        "startChar": 10,
+        "endLine": 1690,
+        "endChar": 45
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b2860a5_4989ec68",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-02T14:53:59Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 2068,
+        "startChar": 33,
+        "endLine": 2068,
+        "endChar": 55
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778b2a9c_7eea31dc",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-03T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b2860a5_4989ec68",
       "range": {
         "startLine": 2068,
         "startChar": 33,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2779dd_dbd88335",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-03T12:13:57Z",
+      "side": 1,
+      "message": "I don\u0027t have super strong opinions, but I prefer this version which doesn\u0027t have that indirection, so keeping it.",
+      "parentUuid": "ff9194a8_031caafa",
+      "range": {
+        "startLine": 2225,
+        "startChar": 33,
+        "endLine": 2225,
+        "endChar": 43
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6682f94c_b82b754a",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab9522f_a57271bf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-03T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6682f94c_b82b754a",
+      "range": {
+        "startLine": 2415,
+        "startChar": 36,
+        "endLine": 2415,
+        "endChar": 58
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242e7f1f_9c399200",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-05-02T14:53:59Z",
       "side": 1,
       "message": "nit: kNo and kYes maybe?",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 6
+      },
+      "revId": "4f62a755a4aa04f39dbedc0827b24616bae0093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcead279_ac82fd4a",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-03T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242e7f1f_9c399200",
       "range": {
         "startLine": 323,
         "startChar": 4,
