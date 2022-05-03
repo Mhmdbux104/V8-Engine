@@ -489,14 +489,34 @@ void WebSnapshotSerializer::SerializeSymbol(Handle<Symbol> symbol) {
 }
 
 // Format (serialized shape):
-// - PropertyAttributesType
 // - 0 if the __proto__ is Object.prototype, 1 + object id for the __proto__
 //   otherwise
-// - Property count
+// - Property count if not dictionary map, kMaxNumberOfDescriptors + 1 otherwise
+// If HasFastProperties
+// - PropertyAttributesType
 // - For each property
 //   - Name: STRING_ID + String id or SYMBOL_ID + Symbol id or in-place string
 //   - If the PropertyAttributesType is CUSTOM: attributes
 void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
+  if (map->prototype() ==
+      isolate_->native_context()->initial_object_prototype()) {
+    map_serializer_.WriteUint32(0);
+  } else {
+    // TODO(v8:11525): Support non-JSObject prototypes, at least null. Recognize
+    // well-known objects to that we don't end up encoding them in the snapshot.
+    if (!map->prototype().IsJSObject()) {
+      Throw("Non-JSObject __proto__s not supported");
+      return;
+    }
+    uint32_t prototype_id = GetObjectId(JSObject::cast(map->prototype()));
+    map_serializer_.WriteUint32(prototype_id + 1);
+  }
+
+  if (map->is_dictionary_map()) {
+    map_serializer_.WriteUint32(
+        static_cast<uint32_t>(kMaxNumberOfDescriptors + 1));
+    return;
+  }
   int first_custom_index = -1;
   std::vector<Handle<Name>> keys;
   std::vector<uint32_t> attributes;
@@ -521,25 +541,11 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
     }
   }
 
+  map_serializer_.WriteUint32(static_cast<uint32_t>(keys.size()));
+
   map_serializer_.WriteUint32(first_custom_index == -1
                                   ? PropertyAttributesType::DEFAULT
                                   : PropertyAttributesType::CUSTOM);
-
-  if (map->prototype() ==
-      isolate_->native_context()->initial_object_prototype()) {
-    map_serializer_.WriteUint32(0);
-  } else {
-    // TODO(v8:11525): Support non-JSObject prototypes, at least null. Recognize
-    // well-known objects to that we don't end up encoding them in the snapshot.
-    if (!map->prototype().IsJSObject()) {
-      Throw("Non-JSObject __proto__s not supported");
-      return;
-    }
-    uint32_t prototype_id = GetObjectId(JSObject::cast(map->prototype()));
-    map_serializer_.WriteUint32(prototype_id + 1);
-  }
-
-  map_serializer_.WriteUint32(static_cast<uint32_t>(keys.size()));
 
   uint32_t default_flags = GetDefaultAttributeFlags();
   for (size_t i = 0; i < keys.size(); ++i) {
@@ -736,16 +742,18 @@ void WebSnapshotSerializer::DiscoverMap(Handle<Map> map) {
   }
   DCHECK_EQ(id, maps_->Length());
   maps_ = ArrayList::Add(isolate_, maps_, map);
-  for (InternalIndex i : map->IterateOwnDescriptors()) {
-    Handle<Name> key(map->instance_descriptors(kRelaxedLoad).GetKey(i),
-                     isolate_);
-    if (key->IsString()) {
-      DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
-    } else if (key->IsSymbol()) {
-      DiscoverSymbol(Handle<Symbol>::cast(key));
-    } else {
-      Throw("Map key is not a String / Symbol");
-      return;
+  if (!map->is_dictionary_map()) {
+    for (InternalIndex i : map->IterateOwnDescriptors()) {
+      Handle<Name> key(map->instance_descriptors(kRelaxedLoad).GetKey(i),
+                       isolate_);
+      if (key->IsString()) {
+        DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
+      } else if (key->IsSymbol()) {
+        DiscoverSymbol(Handle<Symbol>::cast(key));
+      } else {
+        Throw("Map key is not a String / Symbol");
+        return;
+      }
     }
   }
 }
@@ -906,9 +914,6 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
   // TODO(v8:11525): Support objects with so many properties that they can't be
   // in fast mode.
   JSObject::MigrateSlowToFast(object, 0, "Web snapshot");
-  if (!object->HasFastProperties()) {
-    Throw("Dictionary mode objects not supported");
-  }
 
   Handle<Map> map(object->map(), isolate_);
   DiscoverMap(map);
@@ -919,15 +924,71 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
     discovery_queue_.push(handle(map->prototype(), isolate_));
   }
 
-  // Discover property values.
-  for (InternalIndex i : map->IterateOwnDescriptors()) {
-    PropertyDetails details =
-        map->instance_descriptors(kRelaxedLoad).GetDetails(i);
-    FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
-    Handle<Object> value = JSObject::FastPropertyAt(
-        isolate_, object, details.representation(), field_index);
-    if (!value->IsHeapObject()) continue;
-    discovery_queue_.push(Handle<HeapObject>::cast(value));
+  if (object->HasFastProperties()) {
+    // Discover property values.
+    for (InternalIndex i : map->IterateOwnDescriptors()) {
+      PropertyDetails details =
+          map->instance_descriptors(kRelaxedLoad).GetDetails(i);
+      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+      Handle<Object> value = JSObject::FastPropertyAt(
+          isolate_, object, details.representation(), field_index);
+      if (!value->IsHeapObject()) continue;
+      discovery_queue_.push(Handle<HeapObject>::cast(value));
+    }
+  } else {
+    ReadOnlyRoots roots(isolate_);
+    if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      Handle<SwissNameDictionary> swiss_dictionary =
+          handle(object->property_dictionary_swiss(), isolate_);
+
+      HandleScope scope(isolate_);
+      for (InternalIndex index : swiss_dictionary->IterateEntries()) {
+        Handle<Object> key = handle(swiss_dictionary->KeyAt(index), isolate_);
+        if (!SwissNameDictionary::IsKey(roots, *key)) {
+          // Ignore deleted entries.
+          continue;
+        }
+        if (key->IsString()) {
+          DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
+        } else if (key->IsSymbol()) {
+          DiscoverSymbol(Handle<Symbol>::cast(key));
+        } else {
+          Throw("Property key is not a String / Symbol");
+          return;
+        }
+        Handle<Object> value =
+            handle(swiss_dictionary->ValueAt(index), isolate_);
+        if (!value->IsHeapObject()) {
+          continue;
+        } else {
+          discovery_queue_.push(Handle<HeapObject>::cast(value));
+        }
+      }
+
+    } else {
+      Handle<NameDictionary> dictionary =
+          handle(object->property_dictionary(), isolate_);
+
+      HandleScope scope(isolate_);
+      for (InternalIndex index : dictionary->IterateEntries()) {
+        Handle<Object> key = handle(dictionary->KeyAt(index), isolate_);
+        DCHECK(dictionary->IsKey(roots, *key));
+        if (key->IsString()) {
+          DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
+        } else if (key->IsSymbol()) {
+          DiscoverSymbol(Handle<Symbol>::cast(key));
+        } else {
+          Throw("Property key is not a String / Symbol");
+          return;
+        }
+        Handle<Object> value = handle(dictionary->ValueAt(index), isolate_);
+        if (!value->IsHeapObject()) {
+          continue;
+        } else {
+          discovery_queue_.push(Handle<HeapObject>::cast(value));
+        }
+      }
+    }
   }
 
   // Discover elements.
@@ -1031,8 +1092,16 @@ void WebSnapshotSerializer::SerializeContext(Handle<Context> context) {
 
 // Format (serialized object):
 // - Shape id
+// If HasFastProperties
 // - For each property:
 //   - Serialized value
+// Else
+// - Property count
+// - For each property
+//   - String id (name)
+//   - Serialized value
+//   - Property attributes
+
 // - Max element index + 1 (or 0 if there are no elements)
 // - For each element:
 //   - Index
@@ -1042,19 +1111,52 @@ void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
   Handle<Map> map(object->map(), isolate_);
   uint32_t map_id = GetMapId(*map);
   object_serializer_.WriteUint32(map_id);
+  ReadOnlyRoots roots(isolate_);
 
-  // Properties.
-  for (InternalIndex i : map->IterateOwnDescriptors()) {
-    PropertyDetails details =
-        map->instance_descriptors(kRelaxedLoad).GetDetails(i);
-    FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
-    Handle<Object> value = JSObject::FastPropertyAt(
-        isolate_, object, details.representation(), field_index);
-    WriteValue(value, object_serializer_);
+  if (object->HasFastProperties()) {
+    // Properties.
+    for (InternalIndex i : map->IterateOwnDescriptors()) {
+      PropertyDetails details =
+          map->instance_descriptors(kRelaxedLoad).GetDetails(i);
+      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+      Handle<Object> value = JSObject::FastPropertyAt(
+          isolate_, object, details.representation(), field_index);
+      WriteValue(value, object_serializer_);
+    }
+  } else {
+    if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      Handle<SwissNameDictionary> swiss_dictionary =
+          handle(object->property_dictionary_swiss(), isolate_);
+      object_serializer_.WriteUint32(swiss_dictionary->NumberOfElements());
+      HandleScope scope(isolate_);
+      for (InternalIndex index : swiss_dictionary->IterateEntries()) {
+        Object key = swiss_dictionary->KeyAt(index);
+        if (!SwissNameDictionary::IsKey(roots, key)) {
+          continue;
+        }
+        PropertyDetails details = swiss_dictionary->DetailsAt(index);
+        WriteValue(handle(key, isolate_), object_serializer_);
+        WriteValue(handle(swiss_dictionary->ValueAt(index), isolate_),
+                   object_serializer_);
+        object_serializer_.WriteUint32(AttributesToFlags(details));
+      }
+    } else {
+      Handle<NameDictionary> dictionary =
+          handle(object->property_dictionary(), isolate_);
+      object_serializer_.WriteUint32(dictionary->NumberOfElements());
+      for (InternalIndex index : dictionary->IterateEntries()) {
+        Object key = dictionary->KeyAt(index);
+        DCHECK(dictionary->IsKey(roots, key));
+        PropertyDetails details = dictionary->DetailsAt(index);
+        WriteValue(handle(key, isolate_), object_serializer_);
+        WriteValue(handle(dictionary->ValueAt(index), isolate_),
+                   object_serializer_);
+        object_serializer_.WriteUint32(AttributesToFlags(details));
+      }
+    }
   }
 
   // Elements.
-  ReadOnlyRoots roots(isolate_);
   Handle<FixedArray> elements =
       handle(FixedArray::cast(object->elements()), isolate_);
   uint32_t max_element_index = 0;
@@ -1650,24 +1752,6 @@ void WebSnapshotDeserializer::DeserializeMaps() {
   maps_handle_ = factory()->NewFixedArray(map_count_);
   maps_ = *maps_handle_;
   for (uint32_t i = 0; i < map_count_; ++i) {
-    uint32_t map_type;
-    if (!deserializer_.ReadUint32(&map_type)) {
-      Throw("Malformed shape");
-      return;
-    }
-    bool has_custom_property_attributes;
-    switch (map_type) {
-      case PropertyAttributesType::DEFAULT:
-        has_custom_property_attributes = false;
-        break;
-      case PropertyAttributesType::CUSTOM:
-        has_custom_property_attributes = true;
-        break;
-      default:
-        Throw("Unsupported map type");
-        return;
-    }
-
     uint32_t prototype_id;
     if (!deserializer_.ReadUint32(&prototype_id) ||
         prototype_id > kMaxItemCount) {
@@ -1680,57 +1764,80 @@ void WebSnapshotDeserializer::DeserializeMaps() {
       Throw("Malformed shape");
       return;
     }
-    // TODO(v8:11525): Consider passing the upper bound as a param and
-    // systematically enforcing it on the ValueSerializer side.
-    if (property_count > kMaxNumberOfDescriptors) {
-      Throw("Malformed shape: too many properties");
-      return;
-    }
 
-    if (property_count == 0) {
-      DisallowGarbageCollection no_gc;
-      Map empty_map =
-          isolate_->native_context()->object_function().initial_map();
-      maps_.set(i, empty_map);
-      continue;
-    }
-
-    Handle<DescriptorArray> descriptors =
-        factory()->NewDescriptorArray(property_count, 0);
-    for (InternalIndex i : InternalIndex::Range(property_count)) {
-      // No deferred references here, since strings and symbols have already
-      // been deserialized.
-      Handle<Object> key =
-          handle(ReadValue(Handle<HeapObject>(), 0, InternalizeStrings::kYes),
-                 isolate_);
-      if (!key->IsName()) {
-        Throw("Invalid map key");
-        return;
-      }
-      PropertyAttributes attributes = PropertyAttributes::NONE;
-      if (has_custom_property_attributes) {
-        uint32_t flags;
-        if (!deserializer_.ReadUint32(&flags)) {
-          Throw("Malformed shape");
-          return;
-        }
-        attributes = FlagsToAttributes(flags);
-      }
-      // Use the "none" representation until we see the first object having this
-      // map. At that point, modify the representation.
-      Descriptor desc =
-          Descriptor::DataField(isolate_, Handle<Name>::cast(key), i.as_int(),
-                                attributes, Representation::None());
-      descriptors->Set(i, &desc);
-    }
-    DCHECK_EQ(descriptors->number_of_descriptors(), property_count);
-    descriptors->Sort();
-
+    const bool has_fast_properties = property_count <= kMaxNumberOfDescriptors;
     Handle<Map> map = factory()->NewMap(JS_OBJECT_TYPE, JSObject::kHeaderSize,
                                         HOLEY_ELEMENTS, 0);
-    map->InitializeDescriptors(isolate_, *descriptors);
-    // TODO(v8:11525): Set 'constructor'.
+    if (has_fast_properties) {
+      uint32_t map_type;
+      if (!deserializer_.ReadUint32(&map_type)) {
+        Throw("Malformed shape");
+        return;
+      }
+      bool has_custom_property_attributes;
+      switch (map_type) {
+        case PropertyAttributesType::DEFAULT:
+          has_custom_property_attributes = false;
+          break;
+        case PropertyAttributesType::CUSTOM:
+          has_custom_property_attributes = true;
+          break;
+        default:
+          Throw("Unsupported map type");
+          return;
+      }
 
+      // TODO(v8:11525): Consider passing the upper bound as a param and
+      // systematically enforcing it on the ValueSerializer side.
+      if (property_count > kMaxNumberOfDescriptors) {
+        Throw("Malformed shape: too many properties");
+        return;
+      }
+
+      if (property_count == 0) {
+        DisallowGarbageCollection no_gc;
+        Map empty_map =
+            isolate_->native_context()->object_function().initial_map();
+        maps_.set(i, empty_map);
+        continue;
+      }
+
+      Handle<DescriptorArray> descriptors =
+          factory()->NewDescriptorArray(property_count, 0);
+      for (InternalIndex i : InternalIndex::Range(property_count)) {
+        // No deferred references here, since strings and symbols have already
+        // been deserialized.
+        Handle<Object> key =
+            handle(ReadValue(Handle<HeapObject>(), 0, InternalizeStrings::kYes),
+                   isolate_);
+        if (!key->IsName()) {
+          Throw("Invalid map key");
+          return;
+        }
+        PropertyAttributes attributes = PropertyAttributes::NONE;
+        if (has_custom_property_attributes) {
+          uint32_t flags;
+          if (!deserializer_.ReadUint32(&flags)) {
+            Throw("Malformed shape");
+            return;
+          }
+          attributes = FlagsToAttributes(flags);
+        }
+        // Use the "none" representation until we see the first object having
+        // this map. At that point, modify the representation.
+        Descriptor desc =
+            Descriptor::DataField(isolate_, Handle<Name>::cast(key), i.as_int(),
+                                  attributes, Representation::None());
+        descriptors->Set(i, &desc);
+      }
+      DCHECK_EQ(descriptors->number_of_descriptors(), property_count);
+      descriptors->Sort();
+
+      map->InitializeDescriptors(isolate_, *descriptors);
+    } else {
+      map->set_is_dictionary_map(true);
+    }
+    // TODO(v8:11525): Set 'constructor'.
     if (prototype_id == 0) {
       // Use Object.prototype as the prototype.
       map->set_prototype(isolate_->native_context()->initial_object_prototype(),
@@ -2130,35 +2237,86 @@ void WebSnapshotDeserializer::DeserializeObjects() {
       return;
     }
     Map raw_map = Map::cast(maps_.get(map_id));
-    Handle<DescriptorArray> descriptors =
-        handle(raw_map.instance_descriptors(kRelaxedLoad), isolate_);
-    int no_properties = raw_map.NumberOfOwnDescriptors();
-    // TODO(v8:11525): In-object properties.
     Handle<Map> map(raw_map, isolate_);
-    Handle<PropertyArray> property_array =
-        factory()->NewPropertyArray(no_properties);
-    for (int i = 0; i < no_properties; ++i) {
-      Object value = ReadValue(property_array, i);
-      DisallowGarbageCollection no_gc;
-      // Read the representation from the map.
-      DescriptorArray raw_descriptors = *descriptors;
-      PropertyDetails details = raw_descriptors.GetDetails(InternalIndex(i));
-      CHECK_EQ(details.location(), PropertyLocation::kField);
-      CHECK_EQ(PropertyKind::kData, details.kind());
-      Representation r = details.representation();
-      if (r.IsNone()) {
-        // Switch over to wanted_representation.
-        details = details.CopyWithRepresentation(Representation::Tagged());
-        raw_descriptors.SetDetails(InternalIndex(i), details);
-      } else if (!r.Equals(Representation::Tagged())) {
-        // TODO(v8:11525): Support this case too.
-        UNREACHABLE();
-      }
-      property_array->set(i, value);
-    }
     Handle<JSObject> object = factory()->NewJSObjectFromMap(map);
-    object->set_raw_properties_or_hash(*property_array, kRelaxedStore);
 
+    if (!map->is_dictionary_map()) {
+      Handle<DescriptorArray> descriptors =
+          handle(map->instance_descriptors(kRelaxedLoad), isolate_);
+      int no_properties = map->NumberOfOwnDescriptors();
+      // TODO(v8:11525): In-object properties.
+      Handle<PropertyArray> property_array =
+          factory()->NewPropertyArray(no_properties);
+      for (int i = 0; i < no_properties; ++i) {
+        Object value = ReadValue(property_array, i);
+        DisallowGarbageCollection no_gc;
+        // Read the representation from the map.
+        DescriptorArray raw_descriptors = *descriptors;
+        PropertyDetails details = raw_descriptors.GetDetails(InternalIndex(i));
+        CHECK_EQ(details.location(), PropertyLocation::kField);
+        CHECK_EQ(PropertyKind::kData, details.kind());
+        Representation r = details.representation();
+        if (r.IsNone()) {
+          // Switch over to wanted_representation.
+          details = details.CopyWithRepresentation(Representation::Tagged());
+          raw_descriptors.SetDetails(InternalIndex(i), details);
+        } else if (!r.Equals(Representation::Tagged())) {
+          // TODO(v8:11525): Support this case too.
+          UNREACHABLE();
+        }
+        property_array->set(i, value);
+      }
+      object->set_raw_properties_or_hash(*property_array, kRelaxedStore);
+
+    } else {
+      uint32_t property_count;
+      if (!deserializer_.ReadUint32(&property_count)) {
+        Throw("Malformed object");
+        return;
+      }
+      DCHECK_GT(property_count, kMaxNumberOfDescriptors);
+      Handle<NameDictionary> dictionary;
+      Handle<SwissNameDictionary> swiss_dictionary;
+      if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        swiss_dictionary =
+            isolate_->factory()->NewSwissNameDictionary(property_count);
+      } else {
+        dictionary = isolate_->factory()->NewNameDictionary(property_count);
+      }
+      for (uint32_t i = 0; i < property_count; i++) {
+        Handle<Object> key =
+            handle(ReadValue(Handle<HeapObject>(), 0, InternalizeStrings::kYes),
+                   isolate_);
+        if (!key->IsName()) {
+          Throw("Invalid map key");
+          return;
+        }
+        Handle<Object> value(ReadValue(), isolate_);
+        PropertyAttributes attributes = PropertyAttributes::NONE;
+        uint32_t flags;
+        if (!deserializer_.ReadUint32(&flags)) {
+          Throw("Malformed object");
+          return;
+        }
+        attributes = FlagsToAttributes(flags);
+
+        PropertyDetails details(PropertyKind::kData, attributes,
+                                PropertyDetails::kConstIfDictConstnessTracking);
+        if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+          swiss_dictionary =
+              SwissNameDictionary::Add(isolate_, swiss_dictionary,
+                                       Handle<Name>::cast(key), value, details);
+        } else {
+          dictionary = NameDictionary::Add(
+              isolate_, dictionary, Handle<Name>::cast(key), value, details);
+        }
+      }
+      if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        object->SetProperties(*swiss_dictionary);
+      } else {
+        object->SetProperties(*dictionary);
+      }
+    }
     uint32_t max_element_index = 0;
     if (!deserializer_.ReadUint32(&max_element_index) ||
         max_element_index > kMaxItemCount + 1) {
