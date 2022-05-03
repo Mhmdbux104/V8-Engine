@@ -16,6 +16,24 @@
       "message": "Can you separate the test move from the flaky test fixes, and have the latter in separate CLs? That way we won\u0027t revert flaky test fixes if there\u0027s some unrelated issue with the test move (and it\u0027s generally easier to review)",
       "revId": "ba374230e98480d5ab95c808eef2f20547e7587d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7503b9_7d96d998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-03T08:12:01Z",
+      "side": 1,
+      "message": "Done. Thanks! And only `removing FakeCodeEventLogger in LogTest.Issue539892` is the flaky test fixes. I just removed it and will update it in another CLs.",
+      "parentUuid": "80005dc7_3cd2dbbb",
+      "revId": "ba374230e98480d5ab95c808eef2f20547e7587d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
