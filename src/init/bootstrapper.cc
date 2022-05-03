@@ -60,6 +60,7 @@
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/codegen/script-details.h"
+#include "src/objects/js-shared-array.h"
 #include "src/objects/js-struct.h"
 #include "src/objects/js-temporal-objects-inl.h"
 #include "src/objects/js-weak-refs.h"
@@ -4559,6 +4560,24 @@ void Genesis::InitializeGlobal_harmony_shadow_realm() {
     native_context()->set_shadow_realm_import_value_rejected(
         *shadow_realm_import_value_rejected);
   }
+}
+
+void Genesis::InitializeGlobal_harmony_shared_array() {
+  if (!FLAG_harmony_shared_array) return;
+
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  Handle<String> name =
+      isolate()->factory()->InternalizeUtf8String("SharedArray");
+  Handle<JSFunction> shared_struct_type_fun = CreateFunctionForBuiltin(
+      isolate(), name, isolate()->strict_function_with_readonly_prototype_map(),
+      Builtin::kSharedArrayConstructor);
+  JSObject::MakePrototypesFast(shared_struct_type_fun, kStartAtReceiver,
+                               isolate());
+  shared_struct_type_fun->shared().set_native(true);
+  shared_struct_type_fun->shared().DontAdaptArguments();
+  shared_struct_type_fun->shared().set_length(1);
+  JSObject::AddProperty(isolate(), global, "SharedArray",
+                        shared_struct_type_fun, DONT_ENUM);
 }
 
 void Genesis::InitializeGlobal_harmony_struct() {

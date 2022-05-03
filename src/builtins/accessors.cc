@@ -17,6 +17,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/field-index-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-shared-array-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/property-details.h"
 #include "src/objects/prototype.h"
@@ -230,6 +231,27 @@ void Accessors::ArrayLengthSetter(
 Handle<AccessorInfo> Accessors::MakeArrayLengthInfo(Isolate* isolate) {
   return MakeAccessor(isolate, isolate->factory()->length_string(),
                       &ArrayLengthGetter, &ArrayLengthSetter);
+}
+
+//
+// Accessors::SharedArrayLength
+//
+
+void Accessors::SharedArrayLengthGetter(
+    v8::Local<v8::Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  // RCS_SCOPE(isolate, RuntimeCallCounterId::kSharedArrayLengthGetter);
+  DisallowGarbageCollection no_gc;
+  HandleScope scope(isolate);
+  JSSharedArray holder =
+      JSSharedArray::cast(*Utils::OpenHandle(*info.Holder()));
+  Object result = holder.length();
+  info.GetReturnValue().Set(Utils::ToLocal(Handle<Object>(result, isolate)));
+}
+
+Handle<AccessorInfo> Accessors::MakeSharedArrayLengthInfo(Isolate* isolate) {
+  return MakeAccessor(isolate, isolate->factory()->length_string(),
+                      &SharedArrayLengthGetter, nullptr);
 }
 
 //

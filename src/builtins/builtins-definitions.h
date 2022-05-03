@@ -997,6 +997,9 @@ namespace internal {
   CPP(SharedStructTypeConstructor)                                             \
   CPP(SharedStructConstructor)                                                 \
                                                                                \
+  /* JS Shared Arrays */                                                       \
+  CPP(SharedArrayConstructor)                                                  \
+                                                                               \
   /* AsyncGenerator */                                                         \
                                                                                \
   TFS(AsyncGeneratorResolve, kGenerator, kValue, kDone)                        \

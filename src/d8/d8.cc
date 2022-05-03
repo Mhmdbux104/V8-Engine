@@ -5351,7 +5351,8 @@ void Shell::WaitForRunningWorkers() {
 namespace {
 
 bool HasFlagThatRequiresSharedIsolate() {
-  return i::FLAG_shared_string_table || i::FLAG_harmony_struct;
+  return i::FLAG_shared_string_table || i::FLAG_harmony_struct ||
+         i::FLAG_harmony_shared_array;
 }
 
 }  // namespace
