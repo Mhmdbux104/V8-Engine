@@ -22,6 +22,30 @@
       },
       "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a907af58_1f466149",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-03T08:22:09Z",
+      "side": 1,
+      "message": "I was thinking that because DefaultPlatform::PumpMessageLoop will not be called \nin the original `cctest/test-log.cc`, using TestWithPlatform rather than TestWithIsolate can avoid calling DefaultPlatform::PumpMessageLoop, which could be consistent with the original `cctest/test-log.cc` and minimize the changes other than the test move. ACK, I\u0027ll change this to TestWithIsolate and do SETUP_FLAGS in SetUpTestSuite.",
+      "parentUuid": "56877af7_ffbe2aa6",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "04b8870af7435fc488915f61531fb7d4d573975d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
