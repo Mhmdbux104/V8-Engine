@@ -44,7 +44,8 @@ SnapshotData SnapshotCompression::Compress(
   CHECK_EQ(zlib_internal::CompressHelper(
                zlib_internal::ZRAW, compressed_data + sizeof(payload_length),
                &compressed_data_size,
-               bit_cast<const Bytef*>(uncompressed_data->RawData().begin()),
+               v8::base::bit_cast<const Bytef*>(
+                   uncompressed_data->RawData().begin()),
                input_size, Z_DEFAULT_COMPRESSION, nullptr, nullptr),
            Z_OK);
 
@@ -67,7 +68,8 @@ SnapshotData SnapshotCompression::Decompress(
   base::ElapsedTimer timer;
   if (FLAG_profile_deserialization) timer.Start();
 
-  const Bytef* input_bytef = bit_cast<const Bytef*>(compressed_data.begin());
+  const Bytef* input_bytef =
+      v8::base::bit_cast<const Bytef*>(compressed_data.begin());
 
   // Since we are doing raw compression (no zlib or gzip headers), we need to
   // manually retrieve the uncompressed size.
@@ -79,7 +81,7 @@ SnapshotData SnapshotCompression::Decompress(
   uLongf uncompressed_size = uncompressed_payload_length;
   CHECK_EQ(zlib_internal::UncompressHelper(
                zlib_internal::ZRAW,
-               bit_cast<Bytef*>(snapshot_data.RawData().begin()),
+               v8::base::bit_cast<Bytef*>(snapshot_data.RawData().begin()),
                &uncompressed_size, input_bytef,
                static_cast<uLong>(compressed_data.size() -
                                   sizeof(uncompressed_payload_length))),

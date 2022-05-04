@@ -607,8 +607,8 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
             filler_address += kMutableDoubleSize;
           }
 
-          uint64_t bits =
-              bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+          uint64_t bits = v8::base::bit_cast<uint64_t>(
+              static_cast<double>(Smi::ToInt(value)));
           // Allocate simple heapnumber with immortal map, with non-pointer
           // payload, so we can skip notifying object layout change.
 

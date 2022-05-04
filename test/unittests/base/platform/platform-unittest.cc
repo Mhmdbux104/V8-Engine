@@ -202,7 +202,7 @@ class ThreadLocalStorageTest : public Thread, public ::testing::Test {
 
  private:
   static void* GetValue(size_t x) {
-    return bit_cast<void*>(static_cast<uintptr_t>(x + 1));
+    return v8::base::bit_cast<void*>(static_cast<uintptr_t>(x + 1));
   }
 
   // Older versions of Android have fewer TLS slots (nominally 64, but the

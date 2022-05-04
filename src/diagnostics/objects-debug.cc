@@ -632,9 +632,9 @@ void FixedDoubleArray::FixedDoubleArrayVerify(Isolate* isolate) {
   for (int i = 0; i < length(); i++) {
     if (!is_the_hole(i)) {
       uint64_t value = get_representation(i);
-      uint64_t unexpected =
-          bit_cast<uint64_t>(std::numeric_limits<double>::quiet_NaN()) &
-          uint64_t{0x7FF8000000000000};
+      uint64_t unexpected = v8::base::bit_cast<uint64_t>(
+                                std::numeric_limits<double>::quiet_NaN()) &
+                            uint64_t{0x7FF8000000000000};
       // Create implementation specific sNaN by inverting relevant bit.
       unexpected ^= uint64_t{0x0008000000000000};
       CHECK((value & uint64_t{0x7FF8000000000000}) != unexpected ||
