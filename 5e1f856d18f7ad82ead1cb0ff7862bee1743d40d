@@ -16,6 +16,23 @@
       "message": "There is a significant memory usage regression due to this change, see crbug.com/1322231 . Is that expected?",
       "revId": "5e1f856d18f7ad82ead1cb0ff7862bee1743d40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e7ffaa_76994761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-04T13:35:05Z",
+      "side": 1,
+      "message": "This seems to have broken the bazel bot: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8815229026222926689/+/u/Bazel_build/stdout?format\u003draw",
+      "revId": "5e1f856d18f7ad82ead1cb0ff7862bee1743d40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
