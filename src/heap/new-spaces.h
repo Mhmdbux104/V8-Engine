@@ -21,6 +21,7 @@ namespace internal {
 
 class Heap;
 class MemoryChunk;
+class SemiSpaceNewSpace;
 
 enum SemiSpaceId { kFromSpace = 0, kToSpace = 1 };
 
@@ -58,7 +59,7 @@ class SemiSpace : public Space {
   void TearDown();
 
   bool Commit();
-  bool Uncommit();
+  void Uncommit();
   bool IsCommitted() const { return !memory_chunk_list_.Empty(); }
 
   // Grow the semispace to the new capacity.  The new capacity requested must
@@ -208,7 +209,7 @@ class SemiSpace : public Space {
 
   Page* current_page_;
 
-  friend class NewSpace;
+  friend class SemiSpaceNewSpace;
   friend class SemiSpaceObjectIterator;
 };
 
@@ -220,7 +221,7 @@ class SemiSpace : public Space {
 class SemiSpaceObjectIterator : public ObjectIterator {
  public:
   // Create an iterator over the allocated objects in the given to-space.
-  explicit SemiSpaceObjectIterator(const NewSpace* space);
+  explicit SemiSpaceObjectIterator(const SemiSpaceNewSpace* space);
 
   inline HeapObject Next() override;
 
@@ -233,15 +234,16 @@ class SemiSpaceObjectIterator : public ObjectIterator {
   Address limit_;
 };
 
-class NewSpaceBase : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
+class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
  public:
   using iterator = PageIterator;
   using const_iterator = ConstPageIterator;
 
-  NewSpaceBase(Heap* heap, LinearAllocationArea* allocation_info);
+  NewSpace(Heap* heap, LinearAllocationArea* allocation_info);
 
   inline bool Contains(Object o) const;
   inline bool Contains(HeapObject o) const;
+  virtual bool ContainsSlow(Address a) const = 0;
 
   void ResetParkedAllocationBuffers();
 
@@ -279,6 +281,50 @@ class NewSpaceBase : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   // Creates a filler object in the linear allocation area and closes it.
   void FreeLinearAllocationArea() override;
 
+  bool IsAtMaximumCapacity() const {
+    return TotalCapacity() == MaximumCapacity();
+  }
+
+  size_t ExternalBackingStoreOverallBytes() const {
+    size_t result = 0;
+    for (int i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
+      result +=
+          ExternalBackingStoreBytes(static_cast<ExternalBackingStoreType>(i));
+    }
+    return result;
+  }
+
+  virtual size_t Capacity() const = 0;
+  virtual size_t TotalCapacity() const = 0;
+  virtual size_t MaximumCapacity() const = 0;
+  virtual size_t AllocatedSinceLastGC() const = 0;
+
+  // Grow the capacity of the semispaces.  Assumes that they are not at
+  // their maximum capacity.
+  virtual void Grow() = 0;
+
+  // Shrink the capacity of the semispaces.
+  virtual void Shrink() = 0;
+
+  virtual bool ShouldBePromoted(Address) const = 0;
+
+#ifdef VERIFY_HEAP
+  // Verify the active semispace.
+  virtual void Verify(Isolate* isolate) const = 0;
+#endif
+
+  virtual iterator begin() = 0;
+  virtual iterator end() = 0;
+
+  virtual const_iterator begin() const = 0;
+  virtual const_iterator end() const = 0;
+
+  virtual Address first_allocatable_address() const = 0;
+
+  virtual void ResetLinearAllocationArea() = 0;
+
+  virtual bool AddFreshPage() = 0;
+
  protected:
   static const int kAllocationBufferParkingThreshold = 4 * KB;
 
@@ -304,25 +350,26 @@ class NewSpaceBase : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 // The new space consists of a contiguous pair of semispaces.  It simply
 // forwards most functions to the appropriate semispace.
 
-class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
+class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
  public:
-  NewSpace(Heap* heap, v8::PageAllocator* page_allocator,
-           size_t initial_semispace_capacity, size_t max_semispace_capacity,
-           LinearAllocationArea* allocation_info);
+  SemiSpaceNewSpace(Heap* heap, v8::PageAllocator* page_allocator,
+                    size_t initial_semispace_capacity,
+                    size_t max_semispace_capacity,
+                    LinearAllocationArea* allocation_info);
 
-  ~NewSpace() override;
+  ~SemiSpaceNewSpace() override;
 
-  inline bool ContainsSlow(Address a) const;
+  bool ContainsSlow(Address a) const final;
 
   // Flip the pair of spaces.
   void Flip();
 
   // Grow the capacity of the semispaces.  Assumes that they are not at
   // their maximum capacity.
-  void Grow();
+  void Grow() final;
 
   // Shrink the capacity of the semispaces.
-  void Shrink();
+  void Shrink() final;
 
   // Return the allocated bytes in the active semispace.
   size_t Size() const final {
@@ -335,7 +382,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   size_t SizeOfObjects() const final { return Size(); }
 
   // Return the allocatable capacity of a semispace.
-  size_t Capacity() const {
+  size_t Capacity() const final {
     SLOW_DCHECK(to_space_.target_capacity() == from_space_.target_capacity());
     return (to_space_.target_capacity() / Page::kPageSize) *
            MemoryChunkLayout::AllocatableMemoryInDataPage();
@@ -343,7 +390,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
 
   // Return the current size of a semispace, allocatable and non-allocatable
   // memory.
-  size_t TotalCapacity() const {
+  size_t TotalCapacity() const final {
     DCHECK(to_space_.target_capacity() == from_space_.target_capacity());
     return to_space_.target_capacity();
   }
@@ -375,16 +422,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
     return to_space_.ExternalBackingStoreBytes(type);
   }
 
-  size_t ExternalBackingStoreBytes() const {
-    size_t result = 0;
-    for (int i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
-      result +=
-          ExternalBackingStoreBytes(static_cast<ExternalBackingStoreType>(i));
-    }
-    return result;
-  }
-
-  size_t AllocatedSinceLastGC() const {
+  size_t AllocatedSinceLastGC() const final {
     const Address age_mark = to_space_.age_mark();
     DCHECK_NE(age_mark, kNullAddress);
     DCHECK_NE(top(), kNullAddress);
@@ -421,13 +459,9 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   bool Rebalance();
 
   // Return the maximum capacity of a semispace.
-  size_t MaximumCapacity() const {
+  size_t MaximumCapacity() const final {
     DCHECK(to_space_.maximum_capacity() == from_space_.maximum_capacity());
     return to_space_.maximum_capacity();
-  }
-
-  bool IsAtMaximumCapacity() const {
-    return TotalCapacity() == MaximumCapacity();
   }
 
   // Returns the initial capacity of a semispace.
@@ -442,7 +476,9 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
 
   // Return the address of the first allocatable address in the active
   // semispace. This may be the address where the first object resides.
-  Address first_allocatable_address() const { return to_space_.space_start(); }
+  Address first_allocatable_address() const final {
+    return to_space_.space_start();
+  }
 
   // Get the age mark of the inactive semispace.
   Address age_mark() const { return from_space_.age_mark(); }
@@ -450,7 +486,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   void set_age_mark(Address mark) { to_space_.set_age_mark(mark); }
 
   // Reset the allocation pointer to the beginning of the active semispace.
-  void ResetLinearAllocationArea();
+  void ResetLinearAllocationArea() final;
 
   // When inline allocation stepping is active, either because of incremental
   // marking, idle scavenge, or allocation statistics gathering, we 'interrupt'
@@ -463,7 +499,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   // Returns false if this isn't possible or reasonable (i.e., there
   // are no pages, or the current page is already empty), or true
   // if successful.
-  bool AddFreshPage();
+  bool AddFreshPage() final;
   bool AddFreshPageSynchronized();
 
   bool AddParkedAllocationBuffer(int size_in_bytes,
@@ -471,7 +507,7 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
 
 #ifdef VERIFY_HEAP
   // Verify the active semispace.
-  virtual void Verify(Isolate* isolate) const;
+  void Verify(Isolate* isolate) const final;
 #endif
 
 #ifdef DEBUG
@@ -485,9 +521,9 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
     return from_space_.Commit();
   }
 
-  bool UncommitFromSpace() {
-    if (!from_space_.IsCommitted()) return true;
-    return from_space_.Uncommit();
+  void UncommitFromSpace() {
+    if (!from_space_.IsCommitted()) return;
+    from_space_.Uncommit();
   }
 
   bool IsFromSpaceCommitted() const { return from_space_.IsCommitted(); }
@@ -500,16 +536,20 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   const Page* first_page() const override { return to_space_.first_page(); }
   const Page* last_page() const override { return to_space_.last_page(); }
 
-  iterator begin() { return to_space_.begin(); }
-  iterator end() { return to_space_.end(); }
+  iterator begin() final { return to_space_.begin(); }
+  iterator end() final { return to_space_.end(); }
 
-  const_iterator begin() const { return to_space_.begin(); }
-  const_iterator end() const { return to_space_.end(); }
+  const_iterator begin() const final { return to_space_.begin(); }
+  const_iterator end() const final { return to_space_.end(); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
   SemiSpace& from_space() { return from_space_; }
+  const SemiSpace& from_space() const { return from_space_; }
   SemiSpace& to_space() { return to_space_; }
+  const SemiSpace& to_space() const { return to_space_; }
+
+  bool ShouldBePromoted(Address address) const final;
 
  private:
   // Update linear allocation area to match the current to-space page.
