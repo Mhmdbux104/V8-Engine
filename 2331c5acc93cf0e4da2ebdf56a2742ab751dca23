@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8b34c8_7c6f59eb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "Why does this return a Maybe at all? I don\u0027t see a case below where it returns Nothing(), am I missing something?",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434086b8_9a3e698a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "The spec thinks that the operation below can\u0027t fail, yet the code as written looks like it can. What\u0027s going on here?\n\nThis is unrelated to your refactor, though, so feel free to leave a TODO here and handle this again in a later CL.",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3adeae1_5bf47acf",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "Spec question: why does ToTemporalDate call ToTemporalOverflow if it\u0027s not used?",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af785f81_2acd6dc0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "Nit: name should be throw_if_not_satisfy",
+      "range": {
+        "startLine": 3105,
+        "startChar": 46,
+        "endLine": 3105,
+        "endChar": 63
+      },
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3be8e9_6346abe6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "This refactor makes it clear that TemporalParser\u0027s use of v8::Maybe is an outlier, in that TemporalParser never creates exceptions. A further cleanup to think about would be to use base::Optional instead of v8::Maybe for TemporalParser, which I think would make it a bit clearer.",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aff69ef_04200b47",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "The spec says this should always succeed, yet the code below looks like it could fail. Another case where it\u0027d be nice to align them better (but also where a TODO for now would be OK).",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d7df53_5132c9fb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6873,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T18:01:07Z",
+      "side": 1,
+      "message": "Another spec question, why does the spec do this ToTemporalOverflow work but throw away the result?",
+      "revId": "2331c5acc93cf0e4da2ebdf56a2742ab751dca23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
