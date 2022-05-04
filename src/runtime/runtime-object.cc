@@ -157,6 +157,8 @@ void GeneralizeAllTransitionsToFieldAsMutable(Isolate* isolate, Handle<Map> map,
 
 bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
                               Handle<Object> raw_key) {
+  DCHECK(FLAG_use_delete_object_property_fast);
+
   // This implements a special case for fast property deletion: when the
   // last property in an object is deleted, then instead of normalizing
   // the properties, we can undo the last map transition, with a few
@@ -260,7 +262,9 @@ Maybe<bool> Runtime::DeleteObjectProperty(Isolate* isolate,
                                           Handle<JSReceiver> receiver,
                                           Handle<Object> key,
                                           LanguageMode language_mode) {
-  if (DeleteObjectPropertyFast(isolate, receiver, key)) return Just(true);
+  if (FLAG_use_delete_object_property_fast &&
+      DeleteObjectPropertyFast(isolate, receiver, key))
+    return Just(true);
 
   bool success = false;
   PropertyKey lookup_key(isolate, key, &success);

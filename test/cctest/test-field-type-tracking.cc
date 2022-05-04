@@ -3035,6 +3035,8 @@ TEST(RepresentationPredicatesAreInSync) {
 }
 
 TEST(DeletePropertyGeneralizesConstness) {
+  if (!FLAG_use_delete_object_property_fast) return;
+
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   Isolate* isolate = CcTest::i_isolate();
