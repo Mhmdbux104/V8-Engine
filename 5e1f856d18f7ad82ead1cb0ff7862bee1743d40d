@@ -69,6 +69,42 @@
       "parentUuid": "9e7b78b3_d7645d3d",
       "revId": "5e1f856d18f7ad82ead1cb0ff7862bee1743d40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6422bf4a_f4bf4e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-05-04T16:48:07Z",
+      "side": 1,
+      "message": "Because this change adds a new field to every Script, I would expect some memory usage regression. It depends on the characteristics of the test.\n\nI will engage on the bug.",
+      "parentUuid": "49606aa1_97e0609c",
+      "revId": "5e1f856d18f7ad82ead1cb0ff7862bee1743d40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a609d724_23550984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-05-04T16:48:07Z",
+      "side": 1,
+      "message": "Thanks -- I staged a CL and added you but I see you\u0027re OOO. Feel free to add an appropriate reviewer. https://chromium-review.googlesource.com/c/v8/v8/+/3625836",
+      "parentUuid": "a2ac38b6_90eff7aa",
+      "revId": "5e1f856d18f7ad82ead1cb0ff7862bee1743d40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
