@@ -10228,13 +10228,13 @@ void HeapProfiler::ClearObjectIds() {
   reinterpret_cast<i::HeapProfiler*>(this)->ClearHeapObjectMap();
 }
 
-const HeapSnapshot* HeapProfiler::TakeHeapSnapshot(
-    ActivityControl* control, ObjectNameResolver* resolver,
-    bool treat_global_objects_as_roots, bool capture_numeric_value) {
+const HeapSnapshot* HeapProfiler::TakeHeapSnapshot(ActivityControl* control,
+                                                   ObjectNameResolver* resolver,
+                                                   bool hide_internals,
+                                                   bool capture_numeric_value) {
   return reinterpret_cast<const HeapSnapshot*>(
       reinterpret_cast<i::HeapProfiler*>(this)->TakeSnapshot(
-          control, resolver, treat_global_objects_as_roots,
-          capture_numeric_value));
+          control, resolver, hide_internals, capture_numeric_value));
 }
 
 void HeapProfiler::StartTrackingHeapObjects(bool track_allocations) {
