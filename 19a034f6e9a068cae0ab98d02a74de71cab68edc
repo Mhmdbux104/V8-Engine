@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7602d3d_d414da06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-04T17:27:32Z",
+      "side": 1,
+      "message": "Few comments, will continue later",
+      "revId": "19a034f6e9a068cae0ab98d02a74de71cab68edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347d942a_f77765d1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-04T17:27:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this TODO is necessary here because we won\u0027t use this page promotion mode for the paged new space. Instead, minor MC will have logic to distinguish new and old space and we make the decisions there to \"promote\" a whole page when necessary.",
+      "revId": "19a034f6e9a068cae0ab98d02a74de71cab68edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "807cb6c25d141caf40f0dca5705123982c46ad42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2d5566_c117a2fb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-04T17:27:32Z",
+      "side": 1,
+      "message": "Here and elsewhere: How about `SemiSpaceNewSpace::From()`?",
+      "revId": "807cb6c25d141caf40f0dca5705123982c46ad42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
