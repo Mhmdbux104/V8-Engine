@@ -1054,6 +1054,8 @@ class LiftoffAssembler : public TurboAssembler {
   inline void emit_i8x16_relaxed_swizzle(LiftoffRegister dst,
                                          LiftoffRegister lhs,
                                          LiftoffRegister rhs);
+  inline void emit_s128_relaxed_laneselect(XMMRegister dst, XMMRegister src1,
+                                           XMMRegister src2, XMMRegister mask);
   inline void emit_i8x16_popcnt(LiftoffRegister dst, LiftoffRegister src);
   inline void emit_i8x16_splat(LiftoffRegister dst, LiftoffRegister src);
   inline void emit_i16x8_splat(LiftoffRegister dst, LiftoffRegister src);

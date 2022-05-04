@@ -4033,6 +4033,18 @@ class LiftoffCompiler {
         return EmitSimdFmaOp(&LiftoffAssembler::emit_f64x2_qfma);
       case wasm::kExprF64x2Qfms:
         return EmitSimdFmaOp(&LiftoffAssembler::emit_f64x2_qfms);
+      case wasm::kExprI16x8RelaxedLaneSelect:
+        return EmitTerOp<kS128, kS128>(
+            &LiftoffAssembler::emit_s128_relaxed_laneselect);
+      case wasm::kExprI8x16RelaxedLaneSelect:
+        return EmitTerOp<kS128, kS128>(
+            &LiftoffAssembler::emit_s128_relaxed_laneselect);
+      case wasm::kExprI32x4RelaxedLaneSelect:
+        return EmitTerOp<kS128, kS128>(
+            &LiftoffAssembler::emit_s128_relaxed_laneselect);
+      case wasm::kExprI64x2RelaxedLaneSelect:
+        return EmitTerOp<kS128, kS128>(
+            &LiftoffAssembler::emit_s128_relaxed_laneselect);
       default:
         unsupported(decoder, kSimd, "simd");
     }
