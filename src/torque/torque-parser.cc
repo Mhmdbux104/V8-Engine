@@ -67,6 +67,11 @@ class BuildFlags : public ContextualClass<BuildFlags> {
 #else
     build_flags_["V8_ENABLE_WEBASSEMBLY"] = false;
 #endif
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+    build_flags_["V8_SANDBOXED_EXTERNAL_POINTERS"] = true;
+#else
+    build_flags_["V8_SANDBOXED_EXTERNAL_POINTERS"] = false;
+#endif
     build_flags_["DEBUG"] = DEBUG_BOOL;
   }
   static bool GetFlag(const std::string& name, const char* production) {
