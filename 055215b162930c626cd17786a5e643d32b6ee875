@@ -16,6 +16,23 @@
       "message": "+recent reviewers in js-perf-test hashtag, and Toon (suggested reviewer by polygerrit, and I thought you might have some idea if the numbers on arm64 / apple m1 make sense)",
       "revId": "055215b162930c626cd17786a5e643d32b6ee875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e00e871_4a6e77c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-05-04T13:29:03Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Code-Review+1\n\u003e \n\u003e By voting Code-Review+1 the following files are now code-owner approved by \u003cGERRIT_ACCOUNT_1184114\u003e:\n\u003e * test/js-perf-test/GetOwnPropertyDescriptor/GetOwnPropertyDescriptor.json\n\u003e * test/js-perf-test/GetOwnPropertyDescriptor/get-own-property-descriptor.js\n\u003e * test/js-perf-test/GetOwnPropertyDescriptor/run.js\n\u003e \n\nThanks! Before landing, I\u0027m wondering if I should add this to one of the larger test suites, which I assume are run with some regularity\n",
+      "revId": "055215b162930c626cd17786a5e643d32b6ee875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
