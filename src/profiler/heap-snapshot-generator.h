@@ -217,7 +217,7 @@ class HeapEntry {
 // HeapSnapshotGenerator fills in a HeapSnapshot.
 class HeapSnapshot {
  public:
-  explicit HeapSnapshot(HeapProfiler* profiler, bool global_objects_as_roots,
+  explicit HeapSnapshot(HeapProfiler* profiler, bool hide_internals,
                         bool capture_numeric_value);
   HeapSnapshot(const HeapSnapshot&) = delete;
   HeapSnapshot& operator=(const HeapSnapshot&) = delete;
@@ -240,9 +240,7 @@ class HeapSnapshot {
     return max_snapshot_js_object_id_;
   }
   bool is_complete() const { return !children_.empty(); }
-  bool treat_global_objects_as_roots() const {
-    return treat_global_objects_as_roots_;
-  }
+  bool treat_global_objects_as_roots() const { return hide_internals_; }
   bool capture_numeric_value() const { return capture_numeric_value_; }
 
   void AddLocation(HeapEntry* entry, int scriptId, int line, int col);
@@ -275,7 +273,7 @@ class HeapSnapshot {
   std::unordered_map<SnapshotObjectId, HeapEntry*> entries_by_id_cache_;
   std::vector<SourceLocation> locations_;
   SnapshotObjectId max_snapshot_js_object_id_ = -1;
-  bool treat_global_objects_as_roots_;
+  bool hide_internals_;
   bool capture_numeric_value_;
 };
 
