@@ -1896,6 +1896,8 @@ DEFINE_BOOL(slow_histograms, false,
             "Enable slow histograms with more overhead.")
 
 DEFINE_BOOL(use_external_strings, false, "Use external strings for source code")
+DEFINE_BOOL(use_delete_object_property_fast, false,
+            "Use DeleteObjectPropertyFast")
 DEFINE_STRING(map_counters, "", "Map counters to a file")
 DEFINE_BOOL(mock_arraybuffer_allocator, false,
             "Use a mock ArrayBuffer allocator for testing.")

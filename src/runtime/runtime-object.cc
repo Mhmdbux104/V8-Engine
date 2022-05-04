@@ -260,7 +260,9 @@ Maybe<bool> Runtime::DeleteObjectProperty(Isolate* isolate,
                                           Handle<JSReceiver> receiver,
                                           Handle<Object> key,
                                           LanguageMode language_mode) {
-  if (DeleteObjectPropertyFast(isolate, receiver, key)) return Just(true);
+  if (FLAG_use_delete_object_property_fast &&
+      DeleteObjectPropertyFast(isolate, receiver, key))
+    return Just(true);
 
   bool success = false;
   PropertyKey lookup_key(isolate, key, &success);
