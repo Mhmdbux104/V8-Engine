@@ -102,3 +102,17 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   assertEquals(1, foo[0].a);
   assertEquals(2, foo[2].b);
 })();
+
+(function TestObjectWithDictionaryMap() {
+  // Create an object with a dictionary map.
+  function createObjectWithDictionaryMap() {
+    return Object.fromEntries(Array(1025).fill(0).map((_, index) => [`a${index}`, 1]));
+  }
+  function createObjects() {
+    const obj = createObjectWithDictionaryMap();
+    globalThis.foo = obj;
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(1025, Object.keys(foo).length);
+  assertEquals(createObjectWithDictionaryMap(), foo);
+})
