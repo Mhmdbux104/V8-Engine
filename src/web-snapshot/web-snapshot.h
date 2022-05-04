@@ -196,6 +196,7 @@ class V8_EXPORT WebSnapshotSerializer
 
   void SerializeString(Handle<String> string, ValueSerializer& serializer);
   void SerializeMap(Handle<Map> map);
+  void SerializeObjectPrototype(Handle<Map> map);
   void SerializeFunction(Handle<JSFunction> function);
   void SerializeClass(Handle<JSFunction> function);
   void SerializeContext(Handle<Context> context);
@@ -326,6 +327,7 @@ class V8_EXPORT WebSnapshotDeserializer
   void DeserializeArrays();
   void DeserializeObjects();
   void DeserializeExports(bool skip_exports);
+  void DeserializeObjectPrototype(Handle<Map> map, uint32_t prototype_id);
 
   Object ReadValue(
       Handle<HeapObject> object_for_deferred_reference = Handle<HeapObject>(),
