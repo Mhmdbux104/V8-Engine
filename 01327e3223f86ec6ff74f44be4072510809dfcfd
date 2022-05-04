@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332223d4_03331a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-04T15:02:12Z",
+      "side": 1,
+      "message": "PTAL.\n\nAlternative design: Walk uses twice -- once to update the next_use (and allow all phases to use registers of dead nodes), and once after to clear dead values out of the used set.",
+      "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
