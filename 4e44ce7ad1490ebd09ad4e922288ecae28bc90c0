@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d709e5_5c6552a4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5157,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-04T21:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9bbb28_040543f8",
+      "revId": "4e44ce7ad1490ebd09ad4e922288ecae28bc90c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7600abe_c02a086a",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6836459_034c278f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5170,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-04T21:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7600abe_c02a086a",
+      "range": {
+        "startLine": 5170,
+        "startChar": 6,
+        "endLine": 5170,
+        "endChar": 7
+      },
+      "revId": "4e44ce7ad1490ebd09ad4e922288ecae28bc90c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564e29c2_e3ebd601",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-05-04T19:11:28Z",
       "side": 1,
       "message": "And here",
+      "range": {
+        "startLine": 5171,
+        "startChar": 6,
+        "endLine": 5171,
+        "endChar": 7
+      },
+      "revId": "4e44ce7ad1490ebd09ad4e922288ecae28bc90c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182820e3_53a5b865",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5171,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-04T21:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "564e29c2_e3ebd601",
       "range": {
         "startLine": 5171,
         "startChar": 6,
