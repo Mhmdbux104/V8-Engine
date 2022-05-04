@@ -2861,18 +2861,17 @@ std::string Intl::TimeZoneIdFromIndex(int32_t index) {
   return id;
 }
 
-Maybe<bool> Intl::GetTimeZoneIndex(Isolate* isolate, Handle<String> identifier,
-                                   int32_t* index) {
+Maybe<int32_t> Intl::GetTimeZoneIndex(Isolate* isolate,
+                                      Handle<String> identifier) {
   if (identifier->Equals(*isolate->factory()->UTC_string())) {
-    *index = 0;
-    return Just(true);
+    return Just(0);
   }
 
   std::string identifier_str(identifier->ToCString().get());
   std::unique_ptr<icu::TimeZone> tz(
       icu::TimeZone::createTimeZone(identifier_str.c_str()));
   if (!IsValidTimeZoneName(*tz)) {
-    return Just(false);
+    return Just(-1);
   }
 
   std::unique_ptr<icu::StringEnumeration> enumeration(
@@ -2884,8 +2883,7 @@ Maybe<bool> Intl::GetTimeZoneIndex(Isolate* isolate, Handle<String> identifier,
   while (U_SUCCESS(status) &&
          (id = enumeration->next(nullptr, status)) != nullptr) {
     if (identifier_str == id) {
-      *index = curr + 1;
-      return Just(true);
+      return Just(curr + 1);
     }
     curr++;
   }
