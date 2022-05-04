@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b5b4e_b82d092f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T23:19:11Z",
+      "side": 1,
+      "message": "For future reference, I\u0027m not dead-set on my \"two usages isn\u0027t enough for a macro\" principle. Happy to revisit the set of macros we have once Temporal is more complete.",
+      "revId": "695ef6c560548b03142107d8cc7cd398912b9e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
