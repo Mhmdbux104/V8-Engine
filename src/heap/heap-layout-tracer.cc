@@ -39,7 +39,7 @@ void HeapLayoutTracer::GCEpiloguePrintHeapLayout(v8::Isolate* isolate,
 
 // static
 void HeapLayoutTracer::PrintBasicMemoryChunk(std::ostream& os,
-                                             BasicMemoryChunk* chunk,
+                                             const BasicMemoryChunk* chunk,
                                              const char* owner_name) {
   os << "{owner:" << owner_name << ","
      << "address:" << chunk << ","
@@ -50,13 +50,15 @@ void HeapLayoutTracer::PrintBasicMemoryChunk(std::ostream& os,
 
 // static
 void HeapLayoutTracer::PrintHeapLayout(std::ostream& os, Heap* heap) {
-  for (PageIterator it = heap->new_space()->to_space().begin();
-       it != heap->new_space()->to_space().end(); ++it) {
+  const SemiSpaceNewSpace* semi_space_new_space =
+      SemiSpaceNewSpace::From(heap->new_space());
+  for (ConstPageIterator it = semi_space_new_space->to_space().begin();
+       it != semi_space_new_space->to_space().end(); ++it) {
     PrintBasicMemoryChunk(os, *it, "to_space");
   }
 
-  for (PageIterator it = heap->new_space()->from_space().begin();
-       it != heap->new_space()->from_space().end(); ++it) {
+  for (ConstPageIterator it = semi_space_new_space->from_space().begin();
+       it != semi_space_new_space->from_space().end(); ++it) {
     PrintBasicMemoryChunk(os, *it, "from_space");
   }
 
