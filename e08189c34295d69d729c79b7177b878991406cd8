@@ -33,6 +33,24 @@
       "message": "In the spec, these are preceded by `!`; I thought PrepateTemporalFields guaranteed that these gets would succeed?",
       "revId": "e08189c34295d69d729c79b7177b878991406cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d84b7b0_09bf5f98",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-04T02:27:04Z",
+      "side": 1,
+      "message": "yes, you are right. The spec was change in March 14, I somehow missed that. \nhttps://github.com/tc39/proposal-temporal/commit/980e168d32bd3e5f10c9f4c34d458517ebf8913b",
+      "parentUuid": "b388858b_9c5a6254",
+      "revId": "e08189c34295d69d729c79b7177b878991406cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
