@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd37a699_72a526bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-04T07:30:07Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "697a08fb10e5dd28fe9041660d5177a0c5ec13f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be97e638_f0a503ac",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-05-04T07:18:46Z",
       "side": 1,
       "message": "Here we could have \"0 if there\u0027s no shape, 1 + shape id otherwise\" so that we can neatly add this one bit of information without bloating the size.",
+      "range": {
+        "startLine": 1094,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 13
+      },
+      "revId": "697a08fb10e5dd28fe9041660d5177a0c5ec13f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1862096_5a128eaf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-04T07:30:07Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "be97e638_f0a503ac",
       "range": {
         "startLine": 1094,
         "startChar": 0,
@@ -83,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c772f4_b37a7934",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-04T07:30:07Z",
+      "side": 1,
+      "message": "I distinguish between these cases by if the map is a dictionary map now, in src/web-snapshot/web-snapshot.cc:2244.",
+      "parentUuid": "3184996b_d006f39b",
+      "range": {
+        "startLine": 1095,
+        "startChar": 0,
+        "endLine": 1099,
+        "endChar": 19
+      },
+      "revId": "697a08fb10e5dd28fe9041660d5177a0c5ec13f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26fbb32a_381f4f07",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 12
@@ -94,6 +159,30 @@
       "writtenOn": "2022-05-04T07:18:46Z",
       "side": 1,
       "message": "And here we\u0027d need to handle the discrepancies (\"fast mode object in snapshot, too big to be a fast mode map in v8\" and \"dictionary mode object in snapshot, small enough to be fast mode instead\")\n\nActually, thinking about the testing... it\u0027s awkward, we\u0027d need to manually modify the binary format (which is not great, since we\u0027re going to change it soon, so the test will get obsolete)... maybe it\u0027s ok for the first version to just CHECK(); with a TODO saying that that case is unsupported.",
+      "range": {
+        "startLine": 1769,
+        "startChar": 37,
+        "endLine": 1769,
+        "endChar": 79
+      },
+      "revId": "697a08fb10e5dd28fe9041660d5177a0c5ec13f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108372c8_160b9aa7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-04T07:30:07Z",
+      "side": 1,
+      "message": "Ack. Thanks!",
+      "parentUuid": "26fbb32a_381f4f07",
       "range": {
         "startLine": 1769,
         "startChar": 37,
