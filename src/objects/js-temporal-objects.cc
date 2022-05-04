@@ -7211,6 +7211,67 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
   return temporal::ToTemporalTime(isolate, item_obj, overflow, method_name);
 }
 
+namespace {
+
+MaybeHandle<JSTemporalPlainTime> AddTemporalPlainTime(
+    Isolate* isolate, double sign, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_duration_like, const char* method_name) {
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Let duration be ? ToTemporalDurationRecord(temporalDurationLike).
+  DurationRecord duration;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, duration,
+      temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
+                                         method_name),
+      Handle<JSTemporalPlainTime>());
+  TimeDurationRecord& time_duration = duration.time_duration;
+
+  // 4. Let result be ! AddTime(temporalTime.[[ISOHour]],
+  // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
+  // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
+  // temporalTime.[[ISONanosecond]], sign x duration.[[Hours]], sign x
+  // duration.[[Minutes]], sign x duration.[[Seconds]], sign x
+  // duration.[[Milliseconds]], sign x duration.[[Microseconds]], sign x
+  // duration.[[Nanoseconds]]).
+  DateTimeRecordCommon result = AddTime(
+      isolate,
+      {temporal_time->iso_hour(), temporal_time->iso_minute(),
+       temporal_time->iso_second(), temporal_time->iso_millisecond(),
+       temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
+      {0, sign * time_duration.hours, sign * time_duration.minutes,
+       sign * time_duration.seconds, sign * time_duration.milliseconds,
+       sign * time_duration.microseconds, sign * time_duration.nanoseconds});
+  // 5. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  DCHECK(IsValidTime(isolate, result.time));
+  // 6. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]).
+  return CreateTemporalTime(isolate, result.time);
+}
+
+}  // namespace
+
+// #sec-temporal.plaintime.prototype.add
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Add(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_duration_like) {
+  return AddTemporalPlainTime(isolate, 1, temporal_time, temporal_duration_like,
+                              "Temporal.PlainTime.prototype.add");
+}
+
+// #sec-temporal.plaintime.prototype.subtract
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Subtract(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_duration_like) {
+  return AddTemporalPlainTime(isolate, -1, temporal_time,
+                              temporal_duration_like,
+                              "Temporal.PlainTime.prototype.subtract");
+}
+
 // #sec-temporal.plaintime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time) {
