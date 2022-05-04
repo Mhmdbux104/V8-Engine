@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ff590e_eda2d14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-04T12:33:28Z",
+      "side": 1,
+      "message": "PTAL.\n\n@Tobias: I\u0027m not fully convinced that MapInference is used here correctly. We should take a quick look at that together.",
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
