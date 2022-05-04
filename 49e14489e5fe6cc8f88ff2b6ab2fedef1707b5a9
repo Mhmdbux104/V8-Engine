@@ -16,6 +16,115 @@
       "message": "PTAL.\n\n@Tobias: I\u0027m not fully convinced that MapInference is used here correctly. We should take a quick look at that together.",
       "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac1028b_db65663b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-04T14:04:05Z",
+      "side": 1,
+      "message": "lgtm from the rab / gsab point of view, but I can\u0027t tell if the TF parts are correct or not :)",
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2de50a6_9a3e6975",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-04T14:04:05Z",
+      "side": 1,
+      "message": "--turbofan now :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 52,
+        "endLine": 5,
+        "endChar": 57
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc83c8ec_06044004",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-04T14:04:05Z",
+      "side": 1,
+      "message": "At the moment these flags are not needed, do you plan to add tests which need them into this file in the future?",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 67
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9fcb9e_508c5932",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-04T14:04:05Z",
+      "side": 1,
+      "message": "This file will probably contain multiple tests, it would be helpful to put them into separate IIFE functions.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518de83a_c33e1e04",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-04T14:04:05Z",
+      "side": 1,
+      "message": "Sadly, the fuzzer mutators won\u0027t mutate the string... I\u0027m wondering, is it possible to write this test in a way that it would get mutated? (Not in this CL, maybe future work?)",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
