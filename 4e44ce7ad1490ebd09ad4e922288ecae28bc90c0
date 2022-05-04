@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc5f0ce7_212134e9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5170,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T21:55:14Z",
+      "side": 1,
+      "message": "Sorry for the nit, but there\u0027s still an unnecessary set of parens around `!month_obj-\u003eIsUndefined(isolate)`.",
+      "parentUuid": "b6836459_034c278f",
+      "range": {
+        "startLine": 5170,
+        "startChar": 6,
+        "endLine": 5170,
+        "endChar": 7
+      },
+      "revId": "4e44ce7ad1490ebd09ad4e922288ecae28bc90c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "564e29c2_e3ebd601",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 11
