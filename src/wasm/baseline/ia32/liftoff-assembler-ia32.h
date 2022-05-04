@@ -2915,6 +2915,28 @@ void LiftoffAssembler::emit_i8x16_relaxed_swizzle(LiftoffRegister dst,
                true);
 }
 
+void LiftoffAssembler::emit_s128_relaxed_laneselect(LiftoffRegister dst,
+                                                    LiftoffRegister src1,
+                                                    LiftoffRegister src2,
+                                                    LiftoffRegister mask) {
+  // pblendvb copies src2 when mask is set, opposite from Wasm semantics.
+  if (CpuFeatures::IsSupported(AVX)) {
+    Pblendvb(dst.fp(), src2.fp(), src1.fp(), mask.fp());
+  } else {
+    // SSE4.1 pblendvb requires xmm0 to hold the mask as an implicit operand.
+    if (mask.fp() != xmm0) {
+      if (cache_state_.is_used(LiftoffRegister(xmm0))) {
+        Movapd(liftoff::kScratchDoubleReg, xmm0);
+      }
+      Movapd(xmm0, mask.fp());
+    }
+    Pblendvb(dst.fp(), src2.fp(), src1.fp(), xmm0);
+    if (mask.fp() != xmm0 && cache_state_.is_used(LiftoffRegister(xmm0))) {
+      Movapd(xmm0, liftoff::kScratchDoubleReg);
+    }
+  }
+}
+
 void LiftoffAssembler::emit_i8x16_popcnt(LiftoffRegister dst,
                                          LiftoffRegister src) {
   Register scratch = GetUnusedRegister(RegClass::kGpReg, {}).gp();
