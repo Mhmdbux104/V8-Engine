@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2d76c3_f4b1163a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T21:17:28Z",
+      "side": 1,
+      "message": "lgtm with one nit",
+      "revId": "897250a81fe347241a24a551d6640103b4287cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9f49bf_476fa9ba",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-04T21:17:28Z",
+      "side": 1,
+      "message": "V8_WARN_UNUSED_RESULT is not needed here, since there\u0027s no hazard of dropping an exception on the floor. But this should now have a comment documenting the special -1 return value.",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 23
+      },
+      "revId": "897250a81fe347241a24a551d6640103b4287cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
