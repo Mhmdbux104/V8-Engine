@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e321fce7_f1a0136d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-05T23:10:05Z",
+      "side": 1,
+      "message": "lgtm, but a few style comments for future thought.",
+      "revId": "3a3e0ca08593532a9c4a174aefed6f69b9616c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2891cbb5_d7cee0b2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6674,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-05T23:10:05Z",
+      "side": 1,
+      "message": "I think the current code is inconsistent, so feel free to take this feedback for a followup, but I think it\u0027d be easier to read these comments if they only included work this function was doing. The first two steps here (and below in GetTransition()) were handled by the builtin.",
+      "revId": "3a3e0ca08593532a9c4a174aefed6f69b9616c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7ea08f_8916beab",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6731,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-05T23:10:05Z",
+      "side": 1,
+      "message": "It\u0027s weird to me that this dead code is included in this CL (since we\u0027ll always return null above). Probably not worth changing now that I understand that, but for future partial Temporal CLs I\u0027d rather have unimplemented code supply the minimum scaffolding until it\u0027s actually active.",
+      "revId": "3a3e0ca08593532a9c4a174aefed6f69b9616c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
