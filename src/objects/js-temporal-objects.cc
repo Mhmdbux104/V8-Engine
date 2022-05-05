@@ -7177,6 +7177,94 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
                         method_name);
 }
 
+namespace {
+
+MaybeHandle<JSTemporalPlainDateTime> AddTemporalPlainDateTime(
+    Isolate* isolate, double sign, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_duration_like, Handle<Object> options_obj,
+    const char* method_name) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let duration be ? ToTemporalDurationRecord(temporalDurationLike).
+  DurationRecord duration;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, duration,
+      temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
+                                         method_name),
+      Handle<JSTemporalPlainDateTime>());
+
+  TimeDurationRecord& time_duration = duration.time_duration;
+
+  // 4. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      JSTemporalPlainDateTime);
+  // 5. Let result be ? AddDateTime(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[ISOHour]], dateTime.[[ISOMinute]],
+  // dateTime.[[ISOSecond]], dateTime.[[ISOMillisecond]],
+  // dateTime.[[ISOMicrosecond]], dateTime.[[ISONanosecond]],
+  // dateTime.[[Calendar]], duration.[[Years]], duration.[[Months]],
+  // duration.[[Weeks]], duration.[[Days]], duration.[[Hours]],
+  // duration.[[Minutes]], duration.[[Seconds]], duration.[[Milliseconds]],
+  // duration.[[Microseconds]], duration.[[Nanoseconds]], options).
+  DateTimeRecordCommon result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result,
+      AddDateTime(isolate,
+                  {{date_time->iso_year(), date_time->iso_month(),
+                    date_time->iso_day()},
+                   {date_time->iso_hour(), date_time->iso_minute(),
+                    date_time->iso_second(), date_time->iso_millisecond(),
+                    date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+                  handle(date_time->calendar(), isolate),
+                  {sign * duration.years,
+                   sign * duration.months,
+                   sign * duration.weeks,
+                   {sign * time_duration.days, sign * time_duration.hours,
+                    sign * time_duration.minutes, sign * time_duration.seconds,
+                    sign * time_duration.milliseconds,
+                    sign * time_duration.microseconds,
+                    sign * time_duration.nanoseconds}},
+                  options),
+      Handle<JSTemporalPlainDateTime>());
+
+  // 6. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
+  // result.[[Day]]) is true.
+  CHECK(IsValidISODate(isolate, result.date));
+  // 7. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  CHECK(IsValidTime(isolate, result.time));
+  // 8. Return ? CreateTemporalDateTime(result.[[Year]], result.[[Month]],
+  // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
+  // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]],
+  // dateTime.[[Calendar]]).
+  return temporal::CreateTemporalDateTime(
+      isolate, result, handle(date_time->calendar(), isolate));
+}
+
+}  // namespace
+
+// #sec-temporal.plaindatetime.prototype.subtract
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Add(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_duration_like, Handle<Object> options) {
+  return AddTemporalPlainDateTime(isolate, 1, date_time, temporal_duration_like,
+                                  options,
+                                  "Temporal.PlainDateTime.prototype.add");
+}
+
+// #sec-temporal.plaindatetime.prototype.subtract
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_duration_like, Handle<Object> options) {
+  return AddTemporalPlainDateTime(isolate, -1, date_time,
+                                  temporal_duration_like, options,
+                                  "Temporal.PlainDateTime.prototype.subtract");
+}
+
 // #sec-temporal.plaindatetime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
