@@ -23,33 +23,62 @@ namespace internal {
 // MemberBase always refers to the object as const object and defers to
 // BasicMember on casting to the right type as needed.
 class MemberBase {
+ public:
+  static thread_local V8_EXPORT uint8_t* g_base_;
+
  protected:
   struct AtomicInitializerTag {};
 
-  MemberBase() : raw_(nullptr) {}
-  explicit MemberBase(const void* value) : raw_(value) {}
+  MemberBase() : raw_(0u) {}
+  explicit MemberBase(const void* value) : raw_(Compress(value)) {}
   MemberBase(const void* value, AtomicInitializerTag) { SetRawAtomic(value); }
 
-  const void** GetRawSlot() const { return &raw_; }
-  const void* GetRaw() const { return raw_; }
-  void SetRaw(void* value) { raw_ = value; }
+  const void** GetRawSlot() const {
+    // Incorrect cast but works since it's only used to get the Cage header.
+    return &reinterpret_cast<const void*&>(raw_);
+  }
+  const void* GetRaw() const { return Decompress(raw_); }
+  void SetRaw(void* value) { raw_ = Compress(value); }
 
   const void* GetRawAtomic() const {
-    return reinterpret_cast<const std::atomic<const void*>*>(&raw_)->load(
-        std::memory_order_relaxed);
+    return Decompress(reinterpret_cast<const std::atomic<uint32_t>&>(raw_).load(
+        std::memory_order_relaxed));
   }
   void SetRawAtomic(const void* value) {
-    reinterpret_cast<std::atomic<const void*>*>(&raw_)->store(
-        value, std::memory_order_relaxed);
+    reinterpret_cast<std::atomic<uint32_t>&>(raw_).store(
+        Compress(value), std::memory_order_relaxed);
   }
 
-  void ClearFromGC() const { raw_ = nullptr; }
+  void ClearFromGC() const { raw_ = 0u; }
 
  private:
+  static uint32_t Compress(const void* ptr) {
+    static constexpr size_t kGigaCageMask =
+        ~(static_cast<size_t>(4) * 1024 * 1024 * 1024 - 1);
+    CPPGC_DCHECK(g_base_);
+    CPPGC_DCHECK(!ptr || ptr == kSentinelPointer ||
+                 g_base_ ==
+                     reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(ptr) &
+                                             kGigaCageMask));
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr));
+  }
+
+  static const void* Decompress(uint32_t ptr) {
+    CPPGC_DCHECK(g_base_);
+    // We have to preserve 'The Billion Dollar Mistake', Members can't point to
+    // GigaCage metadata anyway.
+    if (V8_UNLIKELY(!ptr)) return nullptr;
+    // Also, we have another sentinel for pointers!
+    if (V8_UNLIKELY(ptr == 1u)) return kSentinelPointer;
+    // TODO: The above checks can be folded into
+    // if (V8_UNLIKELY(ptr <= 1)) return reinterpret_cast<void*>(ptr);
+    return g_base_ + ptr;
+  }
+
   // All constructors initialize `raw_`. Do not add a default value here as it
   // results in a non-atomic write on some builds, even when the atomic version
   // of the constructor is used.
-  mutable const void* raw_;
+  mutable uint32_t raw_ = 0u;
 };
 
 // The basic class from which all Member classes are 'generated'.
