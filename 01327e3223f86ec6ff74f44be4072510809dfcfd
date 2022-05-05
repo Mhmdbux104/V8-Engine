@@ -33,6 +33,24 @@
       "message": "FYI this doesn\u0027t seem to fix the clobbered regs in my case (temps in Jump / JumpLoop).",
       "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee7af6b_22c2c962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-05T07:41:51Z",
+      "side": 1,
+      "message": "Repro: https://chromium-review.googlesource.com/c/v8/v8/+/3610423/4",
+      "parentUuid": "faba5157_26ddaa18",
+      "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
