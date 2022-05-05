@@ -69,6 +69,41 @@
       "parentUuid": "066d56e7_02eb63f2",
       "revId": "7b91fad02e37c2fc732eab81ea65ae82779b8f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d992e48d_cc802769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-05T07:34:57Z",
+      "side": 1,
+      "message": "lg % namespace usage, thanks a lot for making this explicit. \n\n# wanted ADL / # accidental ADL breakage converges to almost 0 for myself...",
+      "revId": "7b91fad02e37c2fc732eab81ea65ae82779b8f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3041b0fe_877659ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-05T07:34:57Z",
+      "side": 1,
+      "message": "\u003e I\u0027d still declare it in v8::base, but all of v8/src/ is already, so I was thinking that references to it could leave off v8::. I see some other examples of this, e.g. Optional.\n\u003e \n\u003e But I\u0027d defer to mlippautz for starters.\n\n+1 to this as it follows what we already use and it makes more sense from the v8 repo perspective.\n\nIf Chromium includes a v8 header it still won\u0027t work because it shouldn\u0027t use the v8 namespace.\n\nAs for includes themselves, I think this should be guarded with DEPS and or `gn check` (which I remember doesn\u0027t work for v8 though :/ )",
+      "parentUuid": "6bc5d7e2_8412d700",
+      "revId": "7b91fad02e37c2fc732eab81ea65ae82779b8f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
