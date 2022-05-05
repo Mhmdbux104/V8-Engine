@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "src/api/api-inl.h"
+#include "src/base/cpu.h"
 #include "src/base/small-vector.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-utils.h"
@@ -2108,6 +2109,20 @@ Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
   UNREACHABLE();
 }
 
+ExternalReference GetOptimizedCallableForArrayIndexOfIncludes(
+    ElementsKind kind) {
+  switch (kind) {
+    case PACKED_SMI_ELEMENTS:
+      return ExternalReference::array_indexof_includes_packed_smi();
+    case PACKED_DOUBLE_ELEMENTS:
+      return ExternalReference::array_indexof_includes_packed_double();
+    case PACKED_ELEMENTS:
+      return ExternalReference::array_indexof_includes_packed_element();
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace
 
 TNode<Object>
@@ -2142,6 +2157,44 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
                      .Else(_ { return from_index_smi; })
                      .ExpectFalse()
                      .Value();
+  }
+
+  base::CPU cpu;
+
+#if defined(__APPLE__) && defined(__ARM_NEON) && defined(__aarch64__)
+  // base::CPU doesn't detect M1 features properly, so we rely on the 3 macros
+  // above to be defined only on Apple M1.
+  bool has_neon = true;
+#else
+  bool has_neon = cpu.has_neon() && cpu.architecture() >= 8;
+#endif
+
+  if ((cpu.has_sse3() || has_neon) &&
+      (kind == PACKED_SMI_ELEMENTS || kind == PACKED_ELEMENTS ||
+       kind == PACKED_DOUBLE_ELEMENTS)) {
+    MachineSignature::Builder builder(graph()->zone(), 1, 7);
+    builder.AddReturn(MachineType::TaggedPointer());
+    builder.AddParam(MachineType::TaggedPointer());  // array_start
+    builder.AddParam(MachineType::AnyTagged());      // array_len
+    builder.AddParam(MachineType::AnyTagged());      // from_index
+    builder.AddParam(MachineType::TaggedPointer());  // search_element
+    builder.AddParam(MachineType::TaggedPointer());  // true_constant
+    builder.AddParam(MachineType::TaggedPointer());  // false_constant
+    builder.AddParam(MachineType::AnyTagged());      // is_include
+
+    Node* array_indexof_includes_packed_function =
+        ExternalConstant(GetOptimizedCallableForArrayIndexOfIncludes(kind));
+    auto call_descriptor =
+        Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+    Node* is_include =
+        jsgraph()->Constant(variant == ArrayIndexOfIncludesVariant::kIncludes);
+    Node* kind_node = jsgraph()->Constant(kind);
+
+    return Call(common()->Call(call_descriptor),
+                array_indexof_includes_packed_function, elements, length,
+                from_index, search_element, TrueConstant(), FalseConstant(),
+                is_include, kind_node);
   }
 
   return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
