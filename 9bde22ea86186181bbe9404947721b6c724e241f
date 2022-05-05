@@ -34,6 +34,24 @@
       "parentUuid": "b2fb5e7f_0a6ee6be",
       "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da58e4f2_b445ef4e",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-05T19:35:19Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure if this works (looks like the code is in testrunner/local/statusfile.py), but you could try marking these as SKIP in the ALWAYS section and PASS in the no_i18n section (which already exists in test262.status).",
+      "parentUuid": "25e70306_11698e8f",
+      "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
