@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f96f88_a64f5df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T12:58:16Z",
+      "side": 1,
+      "message": "Oops, this got reverted. Don\u0027t worry, it\u0027s business as usual. A random Gerrit tip: when you create a reland, you can first upload the same CL without the fix, then upload the fix as a separate patch set. Then it\u0027s easy for code reviewers to see what the fix was. Maybe you knew already 😊",
+      "revId": "507fa4d7f58a92b7650349f66b78b5bc4fb3cd1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
