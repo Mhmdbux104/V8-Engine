@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def24bc0_5d8033df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T13:16:01Z",
+      "side": 1,
+      "message": "The same CL is in Patchset 1, and the fix is in Patchset 2. Thanks! 😊",
+      "revId": "ac80bc59efeb7dceff4c50c1319fbac3632b3510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
