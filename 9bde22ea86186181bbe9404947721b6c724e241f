@@ -16,6 +16,24 @@
       "message": "Why did these get skipped?",
       "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e70306_11698e8f",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-05T19:18:49Z",
+      "side": 1,
+      "message": "These are tests which passed in no_i18n build but fail in i18n build because no_i18n build may throw as expected but i18n build will crash via UNIMPLEMENTED while calling into additional getters which not yet implemented. I plan to ignore them for now and come back after we land all the implementation of getters. \nOr is there a better way to mark them as expected to fail in normal config but passed in no_i18n config?",
+      "parentUuid": "b2fb5e7f_0a6ee6be",
+      "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
