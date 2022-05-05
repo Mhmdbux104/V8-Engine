@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nAlternative design: Walk uses twice -- once to update the next_use (and allow all phases to use registers of dead nodes), and once after to clear dead values out of the used set.",
       "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faba5157_26ddaa18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-05T07:38:08Z",
+      "side": 1,
+      "message": "FYI this doesn\u0027t seem to fix the clobbered regs in my case (temps in Jump / JumpLoop).",
+      "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
