@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64abb68f_f88931bf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a641591_3607b4b7",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 735,
+        "endChar": 33
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438b930c_7a070817",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-05T08:29:47Z",
       "side": 1,
       "message": "This seems unnecessary. There should already be a HandleScope on the stack at this point, since we\u0027re using handles all over the place. E.g., below, there\u0027s a Handle even in the non-swiss mode. :)",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 0
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3be3508_19413123",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "438b930c_7a070817",
       "range": {
         "startLine": 909,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cba999_fb129768",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8324fdcf_7db73ed3",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1078,
+        "endChar": 6
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba21603_f13130ec",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-05T08:29:47Z",
       "side": 1,
       "message": "This error message seems wrong",
+      "range": {
+        "startLine": 2239,
+        "startChar": 0,
+        "endLine": 2239,
+        "endChar": 33
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d628a8_87431930",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba21603_f13130ec",
       "range": {
         "startLine": 2239,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e2c43f_408b1974",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done. ACK. Thanks!",
+      "parentUuid": "c433f504_33c50b41",
+      "range": {
+        "startLine": 2249,
+        "startChar": 0,
+        "endLine": 2250,
+        "endChar": 45
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90658f35_57d05185",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c2fbca_8775f09a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "90658f35_57d05185",
+      "range": {
+        "startLine": 2342,
+        "startChar": 6,
+        "endLine": 2342,
+        "endChar": 56
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "016d8b0f_91fd7a37",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-05-05T08:29:47Z",
       "side": 1,
       "message": "You\u0027re not executing this function. While developing, it\u0027s good practice to do at least one run where you make your test fail in some relevant way (e.g., here: change of the property values after creating the object) and ensure your test really does fail. V8 being very complex, it\u0027s easy to write tests which are not testing what they claim to be testing, because of some test error, and code reviews won\u0027t generally catch those.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cdb6dc_51e0fdea",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Done. Thanks! I\u0027ll make sure the tests correctly test what they claim to be testing by running to make the test fail and pass as expected when developing.",
+      "parentUuid": "016d8b0f_91fd7a37",
       "range": {
         "startLine": 118,
         "startChar": 1,

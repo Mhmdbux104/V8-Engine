@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42b93e6_67c8b59e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-05T10:14:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67882d20_5c6279a8",
+      "range": {
+        "startLine": 1095,
+        "startChar": 0,
+        "endLine": 1099,
+        "endChar": 19
+      },
+      "revId": "697a08fb10e5dd28fe9041660d5177a0c5ec13f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26fbb32a_381f4f07",
