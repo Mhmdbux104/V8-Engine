@@ -53,6 +53,20 @@ void CheckTimeZoneNumericUTCOffset(const ParsedISO8601Result& actual,
   CHECK_EQ(tzuo_nanosecond, actual.tzuo_nanosecond);
 }
 
+void CheckTimeZoneString(const ParsedISO8601Result& actual, int32_t tzuo_sign,
+                         int32_t tzuo_hour, int32_t tzuo_minute,
+                         int32_t tzuo_second, int32_t tzuo_nanosecond,
+                         bool utc_designator, int32_t tzi_name_start,
+                         int32_t tzi_name_length) {
+  CheckTimeZoneNumericUTCOffset(actual, tzuo_sign, tzuo_hour, tzuo_minute,
+                                tzuo_second, tzuo_nanosecond);
+  CHECK_EQ(utc_designator, actual.utc_designator);
+  printf("tzi_name_start %d a=%d\n", tzi_name_start, actual.tzi_name_start);
+  printf("tzi_name_length %d a=%d\n", tzi_name_length, actual.tzi_name_length);
+  CHECK_EQ(tzi_name_start, actual.tzi_name_start);
+  CHECK_EQ(tzi_name_length, actual.tzi_name_length);
+}
+
 #define IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(R)                     \
   void VerifyParseTemporal##R##StringSuccess(                                 \
       Isolate* isolate, const char* str, int32_t date_year,                   \
@@ -2492,6 +2506,182 @@ TEST(TimeZoneNumericUTCOffsetIllegal) {
   // fraction too long
   VERIFY_PARSE_FAIL(TimeZoneNumericUTCOffset, "-073401.0000000000");
   VERIFY_PARSE_FAIL(TimeZoneNumericUTCOffset, "+073401,9876543219");
+}
+
+void VerifyParseTimeZoneStringSuccess(
+    Isolate* isolate, const char* str, int32_t tzuo_sign, int32_t tzuo_hour,
+    int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond,
+    bool utc_designator, int32_t tzi_name_start, int32_t tzi_name_length) {
+  Handle<String> input = CcTest::MakeString(str);
+  printf("%s\n", str);
+  CheckTimeZoneString(
+      TemporalParser::ParseTemporalTimeZoneString(isolate, input).ToChecked(),
+      tzuo_sign, tzuo_hour, tzuo_minute, tzuo_second, tzuo_nanosecond,
+      utc_designator, tzi_name_start, tzi_name_length);
+}
+
+TEST(TemporalTimeZoneStringBasic) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope scope(CcTest::isolate());
+
+  // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour
+  VerifyParseTimeZoneStringSuccess(isolate, "+00", 1, 0, kUndefined, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "+23", 1, 23, kUndefined,
+                                   kUndefined, kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-23", -1, 23, kUndefined,
+                                   kUndefined, kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, u8"\u221223", -1, 23, kUndefined,
+                                   kUndefined, kUndefined, false, 0, 0);
+
+  // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour : TimeZoneUTCOffsetMinute
+  VerifyParseTimeZoneStringSuccess(isolate, "+01:00", 1, 1, 0, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "+21:59", 1, 21, 59, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-20:48", -1, 20, 48, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, u8"\u221219:33", -1, 19, 33,
+                                   kUndefined, kUndefined, false, 0, 0);
+
+  // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour TimeZoneUTCOffsetMinute
+  VerifyParseTimeZoneStringSuccess(isolate, "+0100", 1, 1, 0, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "+2159", 1, 21, 59, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-2048", -1, 20, 48, kUndefined,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, u8"\u22121933", -1, 19, 33,
+                                   kUndefined, kUndefined, false, 0, 0);
+
+  // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour : TimeZoneUTCOffsetMinute :
+  // TimeZoneUTCOffsetSecond TimeZoneUTCOffsetFractionopt
+  VerifyParseTimeZoneStringSuccess(isolate, "+01:00:59", 1, 1, 0, 59,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "+15:34:33", 1, 15, 34, 33,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-09:59:00", -1, 9, 59, 00,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, u8"\u221218:53:22", -1, 18, 53, 22,
+                                   kUndefined, false, 0, 0);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "+01:00:59.987654321", 1, 1, 0, 59,
+                                   987654321, false, 0, 0);
+  // ',' as DecimalSeparator
+  VerifyParseTimeZoneStringSuccess(isolate, "+01:00:59,123456789", 1, 1, 0, 59,
+                                   123456789, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-09:59:00.9", -1, 9, 59, 00,
+                                   900000000, false, 0, 0);
+  // ',' as DecimalSeparator
+  VerifyParseTimeZoneStringSuccess(isolate, "-09:59:00,000000001", -1, 9, 59,
+                                   00, 1, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-09:59:00.000000001", -1, 9, 59,
+                                   00, 1, false, 0, 0);
+
+  // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour TimeZoneUTCOffsetMinute
+  // TimeZoneUTCOffsetSecond TimeZoneUTCOffsetFractionopt
+  VerifyParseTimeZoneStringSuccess(isolate, "+010059", 1, 1, 0, 59, kUndefined,
+                                   false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "+153433", 1, 15, 34, 33,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-095900", -1, 9, 59, 00,
+                                   kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, u8"\u2212185322", -1, 18, 53, 22,
+                                   kUndefined, false, 0, 0);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "+010059.987654321", 1, 1, 0, 59,
+                                   987654321, false, 0, 0);
+  // ',' as DecimalSeparator
+  VerifyParseTimeZoneStringSuccess(isolate, "+010059,123456789", 1, 1, 0, 59,
+                                   123456789, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-095900.9", -1, 9, 59, 00,
+                                   900000000, false, 0, 0);
+  // ',' as DecimalSeparator
+  VerifyParseTimeZoneStringSuccess(isolate, "-095900,000000001", -1, 9, 59, 00,
+                                   1, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "-095900.000000001", -1, 9, 59, 00,
+                                   1, false, 0, 0);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30Z", kUndefined,
+                                   kUndefined, kUndefined, kUndefined,
+                                   kUndefined, true, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-12", -1, 12,
+                                   kUndefined, kUndefined, kUndefined, false, 0,
+                                   0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30[UTC]", kUndefined,
+                                   kUndefined, kUndefined, kUndefined,
+                                   kUndefined, false, 17, 3);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30Z[UTC]",
+                                   kUndefined, kUndefined, kUndefined,
+                                   kUndefined, kUndefined, true, 18, 3);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-12[UTC]", -1, 12,
+                                   kUndefined, kUndefined, kUndefined, false,
+                                   20, 3);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30[Etc/GMT+1]",
+                                   kUndefined, kUndefined, kUndefined,
+                                   kUndefined, kUndefined, false, 17, 9);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30Z[Etc/GMT+1]",
+                                   kUndefined, kUndefined, kUndefined,
+                                   kUndefined, kUndefined, true, 18, 9);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-12[Etc/GMT+1]",
+                                   -1, 12, kUndefined, kUndefined, kUndefined,
+                                   false, 20, 9);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00", -1, 7, 0,
+                                   kUndefined, kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00[UTC]", -1,
+                                   7, 0, kUndefined, kUndefined, false, 23, 3);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13", -1, 7,
+                                   0, 13, kUndefined, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13[UTC]",
+                                   -1, 7, 0, 13, kUndefined, false, 26, 3);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13.1", -1,
+                                   7, 0, 13, 100000000, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13.1[UTC]",
+                                   -1, 7, 0, 13, 100000000, false, 28, 3);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13,1", -1,
+                                   7, 0, 13, 100000000, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13,1[UTC]",
+                                   -1, 7, 0, 13, 100000000, false, 28, 3);
+
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13.12345",
+                                   -1, 7, 0, 13, 123450000, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13.12345[UTC]", -1,
+                                   7, 0, 13, 123450000, false, 32, 3);
+  VerifyParseTimeZoneStringSuccess(isolate, "2021-08-19T17:30-07:00:13,12345",
+                                   -1, 7, 0, 13, 123450000, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13,12345[UTC]", -1,
+                                   7, 0, 13, 123450000, false, 32, 3);
+
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13.123456789", -1, 7,
+                                   0, 13, 123456789, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13.123456789[UTC]",
+                                   -1, 7, 0, 13, 123456789, false, 36, 3);
+  VerifyParseTimeZoneStringSuccess(
+      isolate, "2021-08-19T17:30-07:00:13.123456789[Etc/GMT+1]", -1, 7, 0, 13,
+      123456789, false, 36, 9);
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13,123456789", -1, 7,
+                                   0, 13, 123456789, false, 0, 0);
+  VerifyParseTimeZoneStringSuccess(isolate,
+                                   "2021-08-19T17:30-07:00:13,123456789[UTC]",
+                                   -1, 7, 0, 13, 123456789, false, 36, 3);
+  VerifyParseTimeZoneStringSuccess(
+      isolate, "2021-08-19T17:30-07:00:13,123456789[Etc/GMT+1]", -1, 7, 0, 13,
+      123456789, false, 36, 9);
+}
+
+TEST(TemporalTimeZoneStringIllegal) {
+  CcTest::InitializeVM();
+  // Isolate* isolate = CcTest::i_isolate();
 }
 
 }  // namespace internal
