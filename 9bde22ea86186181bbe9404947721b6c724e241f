@@ -52,6 +52,24 @@
       "parentUuid": "25e70306_11698e8f",
       "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc0d688_0b73d69b",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-05T21:41:21Z",
+      "side": 1,
+      "message": "ok, I did that. I don\u0027t want to spend too much time on these on this stage until we land most  function implementation since Temporal internally call each other (the public function, not just AOs). As right now, there are too many unimportant factor why a test is still failing. (and maybe passing in some configuration). I think that kind of debugging / bug fixing activity should wait till most of the functions in Temporal has implementation landed.",
+      "parentUuid": "da58e4f2_b445ef4e",
+      "revId": "9bde22ea86186181bbe9404947721b6c724e241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
