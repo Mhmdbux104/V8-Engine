@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <type_traits>
 
+#include "cppgc/internal/api-constants.h"
 #include "cppgc/internal/pointer-policies.h"
 #include "cppgc/sentinel-pointer.h"
 #include "cppgc/type-traits.h"
@@ -26,30 +27,67 @@ class MemberBase {
  protected:
   struct AtomicInitializerTag {};
 
-  MemberBase() : raw_(nullptr) {}
-  explicit MemberBase(const void* value) : raw_(value) {}
+  MemberBase() : raw_(0u) {}
+  explicit MemberBase(const void* value) : raw_(Compress(value)) {}
   MemberBase(const void* value, AtomicInitializerTag) { SetRawAtomic(value); }
 
-  const void** GetRawSlot() const { return &raw_; }
-  const void* GetRaw() const { return raw_; }
-  void SetRaw(void* value) { raw_ = value; }
+  const void** GetRawSlot() const {
+    return reinterpret_cast<const void**>(const_cast<MemberBase*>(this));
+  }
+  const void* GetRaw() const { return Decompress(raw_); }
+  void SetRaw(void* value) { raw_ = Compress(value); }
 
   const void* GetRawAtomic() const {
-    return reinterpret_cast<const std::atomic<const void*>*>(&raw_)->load(
-        std::memory_order_relaxed);
+    return Decompress(
+        reinterpret_cast<const std::atomic<CompressedStorage>&>(raw_).load(
+            std::memory_order_relaxed));
   }
   void SetRawAtomic(const void* value) {
-    reinterpret_cast<std::atomic<const void*>*>(&raw_)->store(
-        value, std::memory_order_relaxed);
+    reinterpret_cast<std::atomic<CompressedStorage>&>(raw_).store(
+        Compress(value), std::memory_order_relaxed);
   }
 
-  void ClearFromGC() const { raw_ = nullptr; }
+  void ClearFromGC() const { raw_ = 0u; }
 
  private:
+#if defined(CPPGC_POINTER_COMPRESSION)
+  friend class CageBaseGlobal;
+  static thread_local V8_EXPORT uintptr_t g_base;
+#endif  // defined(CPPGC_POINTER_COMPRESSION)
+
+#if defined(CPPGC_POINTER_COMPRESSION)
+  using CompressedStorage = uint32_t;
+#else   // !defined(CPPGC_POINTER_COMPRESSION)
+  using CompressedStorage = uintptr_t;
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+
+  static V8_INLINE CompressedStorage Compress(const void* ptr) {
+#if defined(CPPGC_POINTER_COMPRESSION)
+    static constexpr size_t kGigaCageMask =
+        ~(api_constants::kCagedHeapReservationAlignment - 1);
+    CPPGC_DCHECK(g_base);
+    CPPGC_DCHECK(!ptr || ptr == kSentinelPointer ||
+                 g_base == (reinterpret_cast<uintptr_t>(ptr) & kGigaCageMask));
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+    return static_cast<CompressedStorage>(reinterpret_cast<uintptr_t>(ptr));
+  }
+
+  static V8_INLINE const void* Decompress(CompressedStorage ptr) {
+#if defined(CPPGC_POINTER_COMPRESSION)
+    CPPGC_DCHECK(g_base);
+    // We have to preserve nullptr and kSentinel, Members can't point to
+    // GigaCage metadata.
+    if (V8_UNLIKELY(ptr <= 1)) return reinterpret_cast<void*>(ptr);
+    return reinterpret_cast<void*>(g_base | static_cast<uintptr_t>(ptr));
+#else   // !defined(CPPGC_POINTER_COMPRESSION)
+    return reinterpret_cast<void*>(ptr);
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+  }
+
   // All constructors initialize `raw_`. Do not add a default value here as it
   // results in a non-atomic write on some builds, even when the atomic version
   // of the constructor is used.
-  mutable const void* raw_;
+  mutable CompressedStorage raw_ = 0u;
 };
 
 // The basic class from which all Member classes are 'generated'.
@@ -60,7 +98,7 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
   using PointeeType = T;
 
   constexpr BasicMember() = default;
-  constexpr BasicMember(std::nullptr_t) {}     // NOLINT
+  constexpr BasicMember(std::nullptr_t) {}           // NOLINT
   BasicMember(SentinelPointer s) : MemberBase(s) {}  // NOLINT
   BasicMember(T* raw) : MemberBase(raw) {            // NOLINT
     InitializingWriteBarrier();
