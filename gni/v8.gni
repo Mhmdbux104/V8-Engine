@@ -83,7 +83,7 @@ declare_args() {
   cppgc_is_standalone = false
 
   # Enable object names in cppgc for debug purposes.
-  cppgc_enable_object_names = false
+  cppgc_enable_object_names = !is_official_build
 
   # Enable young generation in cppgc.
   cppgc_enable_young_generation = false
