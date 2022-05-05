@@ -65,9 +65,36 @@ class MaglevCodeGeneratingNodeProcessor {
     __ Push(kJSFunctionRegister);              // Callee's JS function.
     __ Push(kJavaScriptCallArgCountRegister);  // Actual argument count.
 
-    // TODO(v8:7700): Handle TieringState and cached optimized code. See also:
-    // LoadTieringStateAndJumpIfNeedsProcessing and
-    // MaybeOptimizeCodeOrTailCallOptimizedCodeSlot.
+    {
+      // TODO: Verify this all works after we've finished setting up the
+      // tiering state request.
+      Register optimization_state = r8;
+      Register feedback_vector = kJavaScriptCallArgCountRegister;
+      __ LoadTaggedPointerField(
+          feedback_vector,
+          FieldOperand(kJSFunctionRegister, JSFunction::kFeedbackCellOffset));
+      __ LoadTaggedPointerField(
+          feedback_vector, FieldOperand(feedback_vector, Cell::kValueOffset));
+      __ AssertIsFeedbackVector(feedback_vector);
+
+      Label has_optimized_code_or_state, next;
+      __ LoadTieringStateAndJumpIfNeedsProcessing(
+          optimization_state, feedback_vector, &has_optimized_code_or_state);
+      __ jmp(&next);
+
+      __ bind(&has_optimized_code_or_state);
+      {
+        ASM_CODE_COMMENT_STRING(masm(), "Optimized marker check");
+        __ int3();
+        __ LeaveFrame(StackFrame::BASELINE);
+        __ MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
+            optimization_state, feedback_vector, kJSFunctionRegister,
+            JumpMode::kJump);
+        __ Trap();
+      }
+
+      __ bind(&next);
+    }
 
     // Extend rsp by the size of the frame.
     code_gen_state_->set_untagged_slots(graph->untagged_stack_slots());
