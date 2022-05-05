@@ -145,6 +145,30 @@
       },
       "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfd53a1_0a955c4d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-05T07:17:16Z",
+      "side": 1,
+      "message": "Added a call to the kCallFunctionTemplate_CheckCompatibleReceiver builtin in case the signature check is still necessary.",
+      "parentUuid": "34b9a204_9a6ee270",
+      "range": {
+        "startLine": 1083,
+        "startChar": 10,
+        "endLine": 1083,
+        "endChar": 23
+      },
+      "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

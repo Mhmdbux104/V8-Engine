@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56636fa3_ce120367",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-05T07:17:16Z",
+      "side": 1,
+      "message": "Next CL will stage --enable_mega_dom_ic behind --future.",
+      "parentUuid": "b8281ce7_1e6f20f8",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 69
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f35349_fcc7d8ed",
@@ -150,6 +174,30 @@
       "writtenOn": "2022-02-03T09:57:41Z",
       "side": 1,
       "message": "I see we\u0027re doing similar checks in EffectControlLinearizer, so maybe a new operator is a good idea indeed. Should I do it in this CL?",
+      "range": {
+        "startLine": 1068,
+        "startChar": 41,
+        "endLine": 1068,
+        "endChar": 58
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fd6644_0874f7ad",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-05T07:17:16Z",
+      "side": 1,
+      "message": "Left a TODO, will do it as a follow-up.",
+      "parentUuid": "e9f35349_fcc7d8ed",
       "range": {
         "startLine": 1068,
         "startChar": 41,
