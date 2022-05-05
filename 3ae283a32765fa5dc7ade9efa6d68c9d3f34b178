@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97ff456_5a8462af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-05T12:21:22Z",
+      "side": 1,
+      "message": "LGTM, Could you maybe in a separate CL create a section with a combined section for deopt_fuzzer and gc_fuzzer? There are a lot of duplicate listings that\u0027d be nicer if we had them once.",
+      "revId": "3ae283a32765fa5dc7ade9efa6d68c9d3f34b178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
