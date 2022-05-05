@@ -33,6 +33,46 @@
       "message": "Hi Jakob, PTAL at src/ic/ic.cc and other parts you might find interesting, thanks!",
       "revId": "e456966c2a26d990e44853832311c6f174c8fc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34db41cb_4e2b7d2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-05T11:50:58Z",
+      "side": 1,
+      "message": "src/ic/ LGTM, didn\u0027t look at most of the rest.",
+      "revId": "e456966c2a26d990e44853832311c6f174c8fc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5017cd_92d2860a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-05T11:50:58Z",
+      "side": 1,
+      "message": "Textbook example of a useless comment... but we can leave that to a separate, larger cleanup (there are more questionable comments above).",
+      "range": {
+        "startLine": 634,
+        "startChar": 2,
+        "endLine": 634,
+        "endChar": 48
+      },
+      "revId": "e456966c2a26d990e44853832311c6f174c8fc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
