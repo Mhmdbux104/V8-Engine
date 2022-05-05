@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9633b1be_e0d77e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-05T08:38:47Z",
+      "side": 1,
+      "message": "FYI this is the work-in-progress next step. In case I don\u0027t finish it, maybe you guys can pick it up.",
+      "revId": "dd9eb0492e37ac1be0cdd6b6bc260a3a058579ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
