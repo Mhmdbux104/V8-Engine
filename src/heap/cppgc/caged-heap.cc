@@ -8,17 +8,19 @@
 #error "Must be compiled with caged heap enabled"
 #endif
 
-#include "src/heap/cppgc/caged-heap.h"
-
 #include "include/cppgc/internal/caged-heap-local-data.h"
+#include "include/cppgc/member.h"
 #include "include/cppgc/platform.h"
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
+#include "src/heap/cppgc/caged-heap.h"
 #include "src/heap/cppgc/globals.h"
 
 namespace cppgc {
 namespace internal {
+
+thread_local uint8_t* MemberBase::g_base_ = nullptr;
 
 STATIC_ASSERT(api_constants::kCagedHeapReservationSize ==
               kCagedHeapReservationSize);
@@ -52,6 +54,10 @@ CagedHeap::CagedHeap(HeapBase& heap_base, PageAllocator& platform_allocator)
     : reserved_area_(ReserveCagedHeap(platform_allocator)) {
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
+  // Check single heap per thread.
+  CHECK(!MemberBase::g_base_);
+  MemberBase::g_base_ = static_cast<uint8_t*>(reserved_area_.address());
+
   const bool is_not_oom = platform_allocator.SetPermissions(
       reserved_area_.address(),
       RoundUp(sizeof(CagedHeapLocalData), platform_allocator.CommitPageSize()),
@@ -76,6 +82,8 @@ CagedHeap::CagedHeap(HeapBase& heap_base, PageAllocator& platform_allocator)
       v8::base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,
       v8::base::PageFreeingMode::kMakeInaccessible);
 }
+
+CagedHeap::~CagedHeap() { MemberBase::g_base_ = nullptr; }
 
 #if defined(CPPGC_YOUNG_GENERATION)
 void CagedHeap::EnableGenerationalGC() {

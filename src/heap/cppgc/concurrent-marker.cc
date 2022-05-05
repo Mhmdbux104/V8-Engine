@@ -53,6 +53,13 @@ bool HasWorkForConcurrentMarking(MarkingWorklists& marking_worklists) {
               ->IsEmpty();
 }
 
+namespace {
+struct CageBaseResetter final {
+  explicit CageBaseResetter(uint8_t* base) { MemberBase::g_base_ = base; }
+  ~CageBaseResetter() { MemberBase::g_base_ = nullptr; }
+};
+}  // namespace
+
 class ConcurrentMarkingTask final : public v8::JobTask {
  public:
   explicit ConcurrentMarkingTask(ConcurrentMarkerBase&);
@@ -65,16 +72,18 @@ class ConcurrentMarkingTask final : public v8::JobTask {
   void ProcessWorklists(JobDelegate*, ConcurrentMarkingState&, Visitor&);
 
   const ConcurrentMarkerBase& concurrent_marker_;
+  uint8_t* cage_base_ = nullptr;
 };
 
 ConcurrentMarkingTask::ConcurrentMarkingTask(
     ConcurrentMarkerBase& concurrent_marker)
-    : concurrent_marker_(concurrent_marker) {}
+    : concurrent_marker_(concurrent_marker), cage_base_(MemberBase::g_base_) {}
 
 void ConcurrentMarkingTask::Run(JobDelegate* job_delegate) {
   StatsCollector::EnabledConcurrentScope stats_scope(
       concurrent_marker_.heap().stats_collector(),
       StatsCollector::kConcurrentMark);
+  CageBaseResetter cage_resetter_(cage_base_);
 
   if (!HasWorkForConcurrentMarking(concurrent_marker_.marking_worklists()))
     return;
