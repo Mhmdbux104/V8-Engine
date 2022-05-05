@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1764d3d5_4e967347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "thanks, lgtm once these are fixed:",
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a641591_3607b4b7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "Could you add a comment explaining how dictionary map object names get discovered?",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 735,
+        "endChar": 33
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438b930c_7a070817",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "This seems unnecessary. There should already be a HandleScope on the stack at this point, since we\u0027re using handles all over the place. E.g., below, there\u0027s a Handle even in the non-swiss mode. :)",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 0
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8324fdcf_7db73ed3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "Ditto, especially since there\u0027s a HandleScope 4 lines below",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1078,
+        "endChar": 6
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba21603_f13130ec",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "This error message seems wrong",
+      "range": {
+        "startLine": 2239,
+        "startChar": 0,
+        "endLine": 2239,
+        "endChar": 33
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c433f504_33c50b41",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "Style nit (here and elsewhere): these comments look like they\u0027re wrapped to something else than 80 col, is your editor doing something weird here? Does it have a separate wrapping setting for comments?\n\nYou might also want to write it all on one line and let \"git cl format\" wrap it correctly. It won\u0027t do the other direction (wrap these comments back to 80 col since the lines are already short enough for it).",
+      "range": {
+        "startLine": 2249,
+        "startChar": 0,
+        "endLine": 2250,
+        "endChar": 45
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90658f35_57d05185",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "I\u0027m internally conflicted regarding Throw vs UNREACHABLE / CHECK etc.\n\nMaybe we should use Throw() at the deserialization side at least, to get a nicer error message if people are running these on a browser.\n\n-\u003e Let\u0027s change this to Throw?",
+      "range": {
+        "startLine": 2342,
+        "startChar": 6,
+        "endLine": 2342,
+        "endChar": 56
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016d8b0f_91fd7a37",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-05T08:29:47Z",
+      "side": 1,
+      "message": "You\u0027re not executing this function. While developing, it\u0027s good practice to do at least one run where you make your test fail in some relevant way (e.g., here: change of the property values after creating the object) and ensure your test really does fail. V8 being very complex, it\u0027s easy to write tests which are not testing what they claim to be testing, because of some test error, and code reviews won\u0027t generally catch those.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "f523b478cd692501bfd2eb5e20064774e3df6551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
