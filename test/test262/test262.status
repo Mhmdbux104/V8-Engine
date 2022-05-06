@@ -2800,7 +2800,6 @@
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/argument-object-tostring': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/argument-wrong-type': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/calendar-number': [FAIL],
-  'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/calendar-wrong-type': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/instant-string-sub-minute-offset': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/limits': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPossibleInstantsFor/argument-number': [FAIL],
@@ -2983,6 +2982,7 @@
   'built-ins/Temporal/Calendar/prototype/dateAdd/overflow-undefined': [SKIP],
   'built-ins/Temporal/Calendar/prototype/dateAdd/overflow-wrong-type': [SKIP],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/custom-timezone': [SKIP],
+  'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/calendar-wrong-type': [SKIP],
 
   # Flaky Temporal tests
   'built-ins/Temporal/Instant/from/instant-string-sub-minute-offset': [SKIP],
@@ -3202,6 +3202,7 @@
   'built-ins/Temporal/Calendar/prototype/dateAdd/duration-argument-string-negative-fractional-units': [PASS],
   'built-ins/Temporal/Calendar/prototype/dateAdd/overflow-undefined': [PASS],
   'built-ins/Temporal/Calendar/prototype/dateAdd/overflow-wrong-type': [PASS],
+  'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/calendar-wrong-type': [PASS],
 }],  # no_i18n == True
 
 ['arch == arm or arch == mipsel or arch == mips or arch == arm64 or arch == mips64 or arch == mips64el', {
