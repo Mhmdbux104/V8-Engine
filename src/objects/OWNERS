@@ -1,1 +1,8 @@
 file:../../COMMON_OWNERS
+per-file intl*=file:../../INTL_OWNERS
+per-file *display-names*=file:../../INTL_OWNERS
+per-file *collator*=file:../../INTL_OWNERS
+per-file *format*=file:../../INTL_OWNERS
+per-file *locale*=file:../../INTL_OWNERS
+per-file *plural*=file:../../INTL_OWNERS
+per-file *temporal*=ftang@chromium.org
