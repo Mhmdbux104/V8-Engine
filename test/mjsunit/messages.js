@@ -474,25 +474,134 @@ test(function() {
   eval("'\n'");
 }, "Invalid or unexpected token", SyntaxError);
 
-//kJsonParseUnexpectedEOS
+// kJsonParseUnterminatedString
+test(function() {
+  JSON.parse('{"a" : "}')
+}, "unterminated string", SyntaxError);
+
+// kJsonParseExpectedPropNameOrRBrace
 test(function() {
   JSON.parse("{")
-}, "Unexpected end of JSON input", SyntaxError);
+}, "expected property name or '}'", SyntaxError);
 
-// kJsonParseUnexpectedTokenAt
+// kJsonParseExpectedDoubleQuotedPropertyName
+test(function() {
+  JSON.parse('{"foo" : 1, }');
+}, "expected double-quoted property name", SyntaxError);
+
+// kJsonParseExpectedCommaNameOrRBrack
+test(function() {
+  JSON.parse("{'foo': 1}");
+}, "expected property name or '}'", SyntaxError);
+
+// kJsonParseExpectedCommaNameOrRBrace
+test(function() {
+  JSON.parse('[1, 2, 3, 4');
+}, "expected ',' or ']' after array element", SyntaxError);
+
+test(function() {
+  JSON.parse('[1, 2, 3, 4g');
+}, 'expected \',\' or \']\' after array element', SyntaxError);
+
+// kJsonParseExponentPartMissingNumber
+test(function() {
+  JSON.parse('[1e]');
+}, "exponent part is missing a number", SyntaxError);
+
+// kJsonParseMissingDigitsAfterExponentIndicator
+test(function() {
+  JSON.parse('[1e');
+}, "missing digits after exponent indicator", SyntaxError);
+
+// kJsonParseExpectedColonAfterPropertyName
+test(function() {
+  JSON.parse('{"a"}');
+}, "expected ':' after property name in object", SyntaxError);
+
+// kJsonParseUnterminatedFractionNumber
+test(function() {
+  JSON.parse('{"a": 0.bs}');
+}, "unterminated fractional number", SyntaxError);
+
+// kJsonParseUnexpectedNonWhiteSpaceCharacter
+test(function() {
+  JSON.parse('{"a": 3}a');
+}, "unexpected non-whitespace character after JSON data", SyntaxError);
+
+// kJsonParseBadEscapedCharacter
+test(function() {
+  JSON.parse('{"b" : "\\a"}');
+}, "bad escaped character", SyntaxError);
+
+// kJsonParseNoNumberAfterMinusSign
+test(function() {
+  JSON.parse('-');
+}, "no number after minus sign", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(NaN)
+}, "\"NaN\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
 test(function() {
   JSON.parse("/")
-}, "Unexpected token / in JSON at position 0", SyntaxError);
+}, "\"/\" is not valid JSON", SyntaxError);
 
-// kJsonParseUnexpectedTokenNumberAt
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(undefined)
+}, "\"undefined\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(Infinity)
+}, "\"Infinity\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse('Bad string')
+}, "\"Bad string\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse({})
+}, "\"[object Object]\" is not valid JSON", SyntaxError);
+
+// kJsonParseExpectedPropNameOrRBrace
 test(function() {
   JSON.parse("{ 1")
-}, "Unexpected number in JSON at position 2", SyntaxError);
+}, "expected property name or '}'", SyntaxError);
 
-// kJsonParseUnexpectedTokenStringAt
+// kJsonParseUnexpectedNonWhiteSpaceCharacter
 test(function() {
   JSON.parse('"""')
-}, "Unexpected string in JSON at position 2", SyntaxError);
+}, "unexpected non-whitespace character after JSON data", SyntaxError);
+
+// kJsonParseUnexpectedTokenStringShortString
+test(function() {
+  JSON.parse('[1, 2,]');
+}, "\"[1, 2,]\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenStringShortString
+test(function() {
+  JSON.parse('[1, 2, 3, 4, ]');
+}, "\"[1, 2, 3, 4, ]\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenStringSurroundWithContext
+test(function() {
+  JSON.parse('[1, 2, 3, 4, 5, , 7, 8, 9, 10]');
+}, "...\" 3, 4, 5, , 7, 8, 9,\"... is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenStringStartWithContext
+test(function() {
+  JSON.parse('[, 2, 3, 4, 5, 6, 7, 8, 9, 10]');
+}, "\"[, 2, 3, 4,\"... is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenStringEndWithContext
+test(function() {
+  JSON.parse('[1, 2, 3, 4, 5, 6, 7, ]');
+}, "...\" 5, 6, 7, ]\" is not valid JSON", SyntaxError);
 
 // kMalformedRegExp
 test(function() {

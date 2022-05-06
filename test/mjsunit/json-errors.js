@@ -12,19 +12,19 @@ function TryParse(s, message) {
 }
 
 var s = `{"a\\\\b `;
-TryParse(s, "Unexpected end of JSON input");
+TryParse(s, "unterminated string");
 
 var s = `{"a\\\\\u03A9 `;
-TryParse(s, "Unexpected end of JSON input");
+TryParse(s, "unterminated string");
 
 var s = `{"ab `;
-TryParse(s, "Unexpected end of JSON input");
+TryParse(s, "unterminated string");
 
 var s = `{"a\u03A9 `;
-TryParse(s, "Unexpected end of JSON input");
+TryParse(s, "unterminated string");
 
 var s = `{"a\nb":"b"}`;
-TryParse(s, "Unexpected token \n in JSON at position 3");
+TryParse(s, "\"{\"a\nb\":\"b\"}\" is not valid JSON");
 
 var s = `{"a\nb":"b\u03A9"}`;
-TryParse(s, "Unexpected token \n in JSON at position 3");
+TryParse(s, "\"{\"a\nb\":\"b\u03A9\"}\" is not valid JSON");
