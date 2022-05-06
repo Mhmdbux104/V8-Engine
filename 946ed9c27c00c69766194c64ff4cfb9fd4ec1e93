@@ -33,6 +33,23 @@
       "message": "lgtm roots",
       "revId": "946ed9c27c00c69766194c64ff4cfb9fd4ec1e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703828ed_68d12b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-06T22:58:24Z",
+      "side": 1,
+      "message": "Woohoo, good riddance to this complex bit of locking code!",
+      "revId": "946ed9c27c00c69766194c64ff4cfb9fd4ec1e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
