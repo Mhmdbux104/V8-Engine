@@ -6676,6 +6676,103 @@ MaybeHandle<JSTemporalInstant> JSTemporalTimeZone::GetInstantFor(
                                       disambiguation, method_name);
 }
 
+// #sec-temporal.timezone.prototype.getpossibleinstantsfor
+// #sec-temporal-getianatimezoneepochvalue
+MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
+    Isolate* isolate, int32_t time_zone_id,
+    const DateTimeRecordCommon& date_time) {
+  // This version only support UTC
+  DCHECK_EQ(0, time_zone_id);
+  Factory* factory = isolate->factory();
+  // 6. Let possibleInstants be a new empty List.
+  Handle<BigInt> epoch_nanoseconds;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
+                             GetEpochFromISOParts(isolate, date_time), JSArray);
+  Handle<FixedArray> fixed_array = factory->NewFixedArray(1);
+  // 7. For each value epochNanoseconds in possibleEpochNanoseconds, do
+  // a. Let instant be ! CreateTemporalInstant(epochNanoseconds).
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, instant,
+      temporal::CreateTemporalInstant(isolate, epoch_nanoseconds), JSArray);
+  // b. Append instant to possibleInstants.
+  fixed_array->set(0, *(instant));
+
+  // 8. Return ! CreateArrayFromList(possibleInstants).
+  return factory->NewJSArrayWithElements(fixed_array);
+}
+
+namespace {
+MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
+    Isolate* isolate, Handle<Object> item_obj, Handle<JSReceiver> options,
+    const char* method_name);
+}  // namespace
+
+// #sec-temporal.timezone.prototype.getpossibleinstantsfor
+MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
+    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+    Handle<Object> date_time_obj) {
+  Factory* factory = isolate->factory();
+  // 1. Let timeZone be the this value.
+  // 2. Perform ? RequireInternalSlot(timeZone,
+  // [[InitializedTemporalTimezone]]).
+  // 3. Set dateTime to ? ToTemporalDateTime(dateTime).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      ToTemporalDateTime(isolate, date_time_obj,
+                         isolate->factory()->NewJSObjectWithNullProto(),
+                         "Temporal.TimeZone.prototype.getPossibleInstantsFor"),
+      JSArray);
+  DateTimeRecordCommon date_time_record = {
+      {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
+      {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
+       date_time->iso_millisecond(), date_time->iso_microsecond(),
+       date_time->iso_nanosecond()}};
+  // 4. If timeZone.[[OffsetNanoseconds]] is not undefined, then
+  if (time_zone->is_offset()) {
+    Handle<BigInt> epoch_nanseconds;
+    // a. Let epochNanoseconds be ! GetEpochFromISOParts(dateTime.[[ISOYear]],
+    // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
+    // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+    // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+    // dateTime.[[ISONanosecond]]).
+    Handle<BigInt> epoch_nanoseconds;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
+                               GetEpochFromISOParts(isolate, date_time_record),
+                               JSArray);
+    // b. Let instant be ! CreateTemporalInstant(epochNanoseconds −
+    // timeZone.[[OffsetNanoseconds]]).
+    Handle<BigInt> diff;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, diff,
+        BigInt::Subtract(
+            isolate, epoch_nanoseconds,
+            BigInt::FromInt64(isolate, time_zone->offset_nanoseconds())),
+        JSArray);
+    Handle<JSTemporalInstant> instant;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, instant,
+                               temporal::CreateTemporalInstant(isolate, diff),
+                               JSArray);
+    // c. Return ! CreateArrayFromList(« instant »).
+    Handle<FixedArray> fixed_array = factory->NewFixedArray(1);
+    fixed_array->set(0, *(instant));
+    return factory->NewJSArrayWithElements(fixed_array);
+  }
+
+  // 5. Let possibleEpochNanoseconds be ?
+  // GetIANATimeZoneEpochValue(timeZone.[[Identifier]], dateTime.[[ISOYear]],
+  // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]]).
+
+  // ... Step 5-8 put into GetIANATimeZoneEpochValueAsArrayOfInstant
+  // 8. Return ! CreateArrayFromList(possibleInstants).
+  return GetIANATimeZoneEpochValueAsArrayOfInstant(
+      isolate, time_zone->time_zone_index(), date_time_record);
+}
+
 // #sec-temporal.timezone.prototype.tostring
 MaybeHandle<Object> JSTemporalTimeZone::ToString(
     Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
