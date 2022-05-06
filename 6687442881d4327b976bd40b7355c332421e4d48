@@ -16,6 +16,24 @@
       "message": "I\u0027m unsure how to factor this code. We could move the code into a helper method, but then we have to pass in the `FoundHandler` closure + the `visited_frames` counter.\n\nAlso, the only thing shared with the normal optimized frame handling is the stack pointer calculation as we do not actually want to look for a catch handler in the optimized code for frame restarting.\n\nI\u0027m open to suggestions.",
       "revId": "6687442881d4327b976bd40b7355c332421e4d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc598ff_a823431d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-06T16:23:26Z",
+      "side": 1,
+      "message": "I\u0027m fine with putting it here to keep the structure consistent and (relatively) simple.",
+      "parentUuid": "4764dde8_9f6723df",
+      "revId": "6687442881d4327b976bd40b7355c332421e4d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
