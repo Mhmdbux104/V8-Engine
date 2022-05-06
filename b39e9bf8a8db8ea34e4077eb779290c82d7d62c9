@@ -182,6 +182,30 @@
       },
       "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4676a5d_76f483f8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-06T13:17:46Z",
+      "side": 1,
+      "message": "Done. I\u0027ll try debug this on Monday if I got some time. Maybe we can land it for now given that using the offset to the patched return is the correct thing to do?",
+      "parentUuid": "6583ce43_22b3067c",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1941,
+        "endChar": 67
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
