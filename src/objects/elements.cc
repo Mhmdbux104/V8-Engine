@@ -4,9 +4,16 @@
 
 #include "src/objects/elements.h"
 
+#include <cstdint>
+
 #include "src/base/atomicops.h"
+#include "src/base/logging.h"
+#include "src/base/numbers/double.h"
 #include "src/base/safe_conversions.h"
+#include "src/codegen/tnode.h"
+#include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
@@ -16,14 +23,20 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/arguments-inl.h"
+#include "src/objects/bigint.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/heap-number.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/keys.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/slots-atomic-inl.h"
 #include "src/objects/slots.h"
+#include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
+#include "v8-internal.h"
 
 // Each concrete ElementsAccessor can handle exactly one ElementsKind,
 // several abstract ElementsAccessor classes are used to allow sharing
@@ -5259,6 +5272,386 @@ void CopyTypedArrayElementsToTypedArray(Address raw_source,
     default:
       UNREACHABLE();
   }
+}
+
+namespace {
+
+bool ObjectIsFiniteNumber(Address addr) {
+  if (Object(addr).IsSmi()) {
+    return true;
+  }
+  HeapObject obj = HeapObject::cast(Object(addr));
+  if (obj.IsHeapNumber()) {
+    return !std::isnan(HeapNumber::cast(obj).value());
+  }
+  return false;
+}
+
+enum class FastSearchResult { kPresent, kAbsent, kNotSure };
+
+#ifdef _MSC_VER
+// MSVC doesn't define SSE3. However, it does define AVX, and AVX implies SSE3.
+// For now, we don't generate AVX code, so we can just generate SSE3 code
+// whenever AVX is defined.
+#ifdef __AVX__
+#define __SSE3__
+#endif
+#endif
+
+#if defined(__ARM_NEON) && (INTPTR_MAX == INT64_MAX)
+// We use Neon only on 64-bit ARM (because on 32-bit, some instructions and some
+// types are not available).
+#define NEON64
+#include <arm_neon.h>
+#endif
+
+#ifdef __SSE3__
+#include <immintrin.h>
+#endif
+
+template <typename T>
+inline FastSearchResult fast_search(T* array, uintptr_t array_len,
+                                    uintptr_t* index, T search_element) {
+  static_assert(std::is_same<T, uint32_t>::value ||
+                std::is_same<T, uint64_t>::value ||
+                std::is_same<T, double>::value);
+
+  if (array_len < 24) {
+    // Not using SIMD for small(ish) arrays.
+    return FastSearchResult::kNotSure;
+  }
+
+#if !(defined(__SSE3__) || defined(NEON64))
+  // No SIMD available.
+  return FastSearchResult::kNotSure;
+#endif
+
+  // if constexpr (sizeof(T) > 4) {
+  //   // Until we use AVX, 64-bit variables are processed twice at a time,
+  //   // which is probably not going to be worth because of the overhead of
+  //   // SIMD instructions. We should benchmark that though.
+  //   return FastSearchResult::kNotSure;
+  // }
+
+#define VECTORIZED_LOOP(type_load, type_eq, set1, cmp, movemask)               \
+  {                                                                            \
+    constexpr int elems_in_vector = sizeof(type_load) / sizeof(T);             \
+    type_load search_element_vec = set1(search_element);                       \
+                                                                               \
+    for (; *index + elems_in_vector <= array_len; *index += elems_in_vector) { \
+      type_load vector = *reinterpret_cast<type_load*>(&array[*index]);        \
+      type_eq eq = cmp(vector, search_element_vec);                            \
+      if (movemask(eq)) {                                                      \
+        return FastSearchResult::kPresent;                                     \
+      }                                                                        \
+    }                                                                          \
+  }
+
+#ifdef __SSE3__
+  const int target_align = 16;
+#elif defined(NEON64)
+  const int target_align = 16;
+#else
+  const int target_align = 4;
+  UNREACHABLE();
+#endif
+
+  // Scalar loop to reach desired alignment
+  for (;
+       *index < array_len &&
+       (reinterpret_cast<std::uintptr_t>(&(array[*index])) % target_align) != 0;
+       (*index)++) {
+    if (array[*index] == search_element) {
+      return FastSearchResult::kPresent;
+    }
+  }
+
+  // Inserting one of the vectorized loop
+#ifdef __SSE3__
+  if constexpr (std::is_same<T, uint32_t>::value) {
+#define MOVEMASK(x) _mm_movemask_ps(_mm_castsi128_ps(x))
+    VECTORIZED_LOOP(__m128i, __m128i, _mm_set1_epi32, _mm_cmpeq_epi32, MOVEMASK)
+#undef MOVEMASK
+  } else if constexpr (std::is_same<T, uint64_t>::value) {
+#define SET1(x) _mm_castsi128_ps(_mm_set1_epi64x(x))
+#define CMP(a, b) _mm_cmpeq_pd(_mm_castps_pd(a), _mm_castps_pd(b))
+    VECTORIZED_LOOP(__m128, __m128d, SET1, CMP, _mm_movemask_pd)
+#undef SET1
+#undef CMP
+  } else if constexpr (std::is_same<T, double>::value) {
+    VECTORIZED_LOOP(__m128d, __m128d, _mm_set1_pd, _mm_cmpeq_pd,
+                    _mm_movemask_pd)
+  }
+#elif defined(NEON64)
+  if constexpr (std::is_same<T, uint32_t>::value) {
+    VECTORIZED_LOOP(int32x4_t, int32x4_t, vdupq_n_u32, vceqq_u32, vmaxvq_u32)
+  } else if constexpr (std::is_same<T, uint64_t>::value) {
+    VECTORIZED_LOOP(int64x2_t, int64x2_t, vdupq_n_u64, vceqq_u64, vmaxvq_u32)
+  } else if constexpr (std::is_same<T, double>::value) {
+    VECTORIZED_LOOP(float64x2_t, float64x2_t, vdupq_n_f64, vceqq_f64,
+                    vmaxvq_f64)
+  }
+#else
+  UNREACHABLE();
+#endif
+
+  // AVX code, to be used later
+  // #ifdef __AVX__
+  // #define avx_cmp(a, b) _mm256_cmp_ps(a, b, _CMP_EQ_OQ)
+  //       VECTORIZED_LOOP(__m256, _mm256_set1_epi32, avx_cmp,
+  //       _mm256_movemask_ps)
+  // #undef avx_cmp
+
+  // The vectorized loop stops when there are not enough items left in the array
+  // to fill a vector register. If a few items are left, we return kNotSure, and
+  // the slow_search function will take care of iterating through the remaining
+  // items.
+  return *index < array_len ? FastSearchResult::kNotSure
+                            : FastSearchResult::kAbsent;
+}
+
+#undef VECTORIZED_LOOP
+
+#ifdef NEON64
+#undef NEON64
+#endif
+
+template <typename T>
+inline uintptr_t slow_search(T* array, uintptr_t array_len, uintptr_t* index,
+                             T search_element, Address true_constant,
+                             Address false_constant, bool is_include) {
+#define RETURN_INDEX_OR_INCLUDE(index_val) \
+  is_include ? true_constant : Smi::FromInt(static_cast<int>(index_val)).ptr()
+
+  uintptr_t fail_value = is_include ? false_constant : Smi::FromInt(-1).ptr();
+
+  for (; *index < array_len; (*index)++) {
+    if (array[*index] == search_element) {
+      return RETURN_INDEX_OR_INCLUDE(*index);
+    }
+  }
+  return fail_value;
+
+#undef RETURN_INDEX_OR_INCLUDE
+}
+
+template <typename T>
+inline uintptr_t search(T* array, uintptr_t array_len, uintptr_t* index,
+                        T search_element, Address true_constant,
+                        Address false_constant, bool is_include) {
+  switch (fast_search(array, array_len, index, search_element)) {
+    case FastSearchResult::kNotSure:
+      return slow_search(array, array_len, index, search_element, true_constant,
+                         false_constant, is_include);
+    case FastSearchResult::kPresent:
+      if (is_include) {
+        return true_constant;
+      } else {
+        return slow_search(array, array_len, index, search_element,
+                           true_constant, false_constant, is_include);
+      }
+    case FastSearchResult::kAbsent:
+      uintptr_t fail_value =
+          is_include ? false_constant : Smi::FromInt(-1).ptr();
+      return fail_value;
+  }
+  UNREACHABLE();
+}
+
+template <ElementsKind kind>
+uintptr_t ArrayIndexOfIncludesPacked(Address array_start, uintptr_t array_len,
+                                     uintptr_t from_index,
+                                     Address search_element,
+                                     Address true_constant,
+                                     Address false_constant,
+                                     uintptr_t is_include) {
+  static_assert(kind == PACKED_SMI_ELEMENTS || kind == PACKED_DOUBLE_ELEMENTS ||
+                kind == PACKED_ELEMENTS);
+
+  array_len = Smi::ToInt(static_cast<Smi>(array_len));
+  from_index = Smi::ToInt(static_cast<Smi>(from_index));
+  is_include = Smi::ToInt(static_cast<Smi>(is_include));
+
+#define RETURN_INDEX_OR_INCLUDE(index_val) \
+  is_include ? true_constant : Smi::FromInt(static_cast<int>(index_val)).ptr();
+
+  uintptr_t fail_value = is_include ? false_constant : Smi::FromInt(-1).ptr();
+
+  if (array_len == 0) {
+    return fail_value;
+  }
+
+#ifdef V8_COMPRESS_POINTERS
+#define COMPRESS(v) CompressTagged(v)
+#define DECOMPRESS(v) DecompressTaggedPointer(array_start, v)
+#else
+#define COMPRESS(v) (v)
+#define DECOMPRESS(v) (v)
+#endif
+
+  if constexpr (kind == PACKED_SMI_ELEMENTS) {
+    DCHECK(Object(array_start).IsFixedArray());
+    FixedArray fixed_array = FixedArray::cast(Object(array_start));
+    Tagged_t* array =
+        static_cast<Tagged_t*>(fixed_array.data_start().ToVoidPtr());
+
+    if (!ObjectIsFiniteNumber(search_element)) {
+      return fail_value;
+    }
+
+    if (Object(search_element).IsSmi()) {
+      Tagged_t search_num = static_cast<Tagged_t>(search_element);
+
+      return search<Tagged_t>(array, array_len, &from_index, search_num,
+                              true_constant, false_constant, is_include);
+    } else {
+      DCHECK(Object(search_element).IsHeapNumber());
+      double search_num = HeapNumber::cast(Object(search_element)).value();
+
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        Tagged_t element = array[i];
+        if (search_num == Object(element).ToSmi().value()) {
+          return RETURN_INDEX_OR_INCLUDE(i);
+        }
+      }
+    }
+    return fail_value;
+  }
+
+  if constexpr (kind == PACKED_DOUBLE_ELEMENTS) {
+    DCHECK(Object(array_start).IsFixedDoubleArray());
+    FixedDoubleArray fixed_array = FixedDoubleArray::cast(Object(array_start));
+    double* array = static_cast<double*>(
+        fixed_array.RawField(FixedDoubleArray::OffsetOfElementAt(0))
+            .ToVoidPtr());
+
+    double search_num;
+    if (Object(search_element).IsSmi()) {
+      search_num = Object(search_element).ToSmi().value();
+    } else {
+      DCHECK(Object(search_element).IsHeapNumber());
+      search_num = HeapNumber::cast(Object(search_element)).value();
+    }
+
+    if (std::isnan(search_num)) {
+      if (is_include) {
+        for (uintptr_t i = from_index; i < array_len; i++) {
+          double element = array[i];
+          if (std::isnan(element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+        return fail_value;
+      } else {
+        return fail_value;
+      }
+    } else {
+      return search<double>(array, array_len, &from_index, search_num,
+                            true_constant, false_constant, is_include);
+    }
+  }
+
+  if constexpr (kind == PACKED_ELEMENTS) {
+    FixedArray fixed_array = FixedArray::cast(Object(array_start));
+    Tagged_t* array =
+        static_cast<Tagged_t*>(fixed_array.data_start().ToVoidPtr());
+
+    if (Object(search_element).IsNumber()) {
+      double search_num;
+      if (Object(search_element).IsSmi()) {
+        search_num = Object(search_element).ToSmi().value();
+      } else {
+        DCHECK(Object(search_element).IsHeapNumber());
+        search_num = HeapNumber::cast(Object(search_element)).value();
+      }
+      if (std::isnan(search_num)) {
+        if (is_include) {
+          for (uintptr_t i = from_index; i < array_len; i++) {
+            double element = array[i];
+            if (std::isnan(element)) {
+              return RETURN_INDEX_OR_INCLUDE(i);
+            }
+          }
+          return fail_value;
+        } else {
+          return fail_value;
+        }
+      } else {
+        for (uintptr_t i = from_index; i < array_len; i++) {
+          Tagged_t element = array[i];
+          if (Object(element).IsSmi()) {
+            if (search_num == Object(element).ToSmi().value()) {
+              return RETURN_INDEX_OR_INCLUDE(i);
+            }
+          } else {
+            Address obj = DECOMPRESS(element);
+            if (Object(obj).IsHeapNumber()) {
+              if (search_num == HeapNumber::cast(Object(obj)).value()) {
+                return RETURN_INDEX_OR_INCLUDE(i);
+              }
+            }
+          }
+        }
+        return fail_value;
+      }
+    } else if (Object(search_element).IsBigInt()) {
+      BigInt search_element_bigint = BigInt::cast(Object(search_element));
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        if (Object(DECOMPRESS(array[i])).IsBigInt()) {
+          BigInt element = BigInt::cast(Object(DECOMPRESS(array[i])));
+          if (BigInt::EqualToBigInt(search_element_bigint, element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+      }
+      return fail_value;
+    } else if (Object(search_element).IsString()) {
+      String search_element_string = String::cast(Object(search_element));
+      for (uintptr_t i = from_index; i < array_len; i++) {
+        if (Object(DECOMPRESS(array[i])).IsString()) {
+          String element = String::cast(Object(DECOMPRESS(array[i])));
+          if (search_element_string.Equals(element)) {
+            return RETURN_INDEX_OR_INCLUDE(i);
+          }
+        }
+      }
+      return fail_value;
+    } else {
+      // search_element is an object
+      Tagged_t search_element_compressed = COMPRESS(search_element);
+
+      return search<Tagged_t>(array, array_len, &from_index,
+                              search_element_compressed, true_constant,
+                              false_constant, is_include);
+    }
+  }
+}
+
+}  // namespace
+
+uintptr_t ArrayIndexOfIncludesPackedSmi(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include) {
+  return ArrayIndexOfIncludesPacked<PACKED_SMI_ELEMENTS>(
+      array_start, array_len, from_index, search_element, true_constant,
+      false_constant, is_include);
+}
+uintptr_t ArrayIndexOfIncludesPackedDouble(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include) {
+  return ArrayIndexOfIncludesPacked<PACKED_DOUBLE_ELEMENTS>(
+      array_start, array_len, from_index, search_element, true_constant,
+      false_constant, is_include);
+}
+uintptr_t ArrayIndexOfIncludesPackedElement(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include) {
+  return ArrayIndexOfIncludesPacked<PACKED_ELEMENTS>(
+      array_start, array_len, from_index, search_element, true_constant,
+      false_constant, is_include);
 }
 
 void CopyTypedArrayElementsSlice(Address raw_source, Address raw_destination,

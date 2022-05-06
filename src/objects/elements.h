@@ -5,6 +5,8 @@
 #ifndef V8_OBJECTS_ELEMENTS_H_
 #define V8_OBJECTS_ELEMENTS_H_
 
+#include <cstdint>
+
 #include "src/builtins/builtins-utils.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/internal-index.h"
@@ -234,6 +236,19 @@ void CopyTypedArrayElementsToTypedArray(Address raw_source,
 // {raw_source}, {raw_destination}: JSTypedArray pointers.
 void CopyTypedArrayElementsSlice(Address raw_source, Address raw_destination,
                                  uintptr_t start, uintptr_t end);
+
+uintptr_t ArrayIndexOfIncludesPackedSmi(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include);
+uintptr_t ArrayIndexOfIncludesPackedDouble(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include);
+uintptr_t ArrayIndexOfIncludesPackedElement(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, Address true_constant, Address false_constant,
+    uintptr_t is_include);
 
 }  // namespace internal
 }  // namespace v8
