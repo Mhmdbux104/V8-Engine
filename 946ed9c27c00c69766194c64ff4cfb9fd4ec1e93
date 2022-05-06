@@ -16,6 +16,23 @@
       "message": "Shu, PTAL at general changes.\nDominik, PTAL as owner of heap/.\nMarja, PTAL as owner of roots/.",
       "revId": "946ed9c27c00c69766194c64ff4cfb9fd4ec1e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd79a4cb_9a3022bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-06T11:30:24Z",
+      "side": 1,
+      "message": "lgtm roots",
+      "revId": "946ed9c27c00c69766194c64ff4cfb9fd4ec1e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
