@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f608ec_d6ab242e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-05-06T08:34:12Z",
+      "side": 1,
+      "message": "A bunch of these should probably use Flags instead of int{}, but let\u0027s land it like this.",
+      "revId": "37c5abb9489ed9499eaffb8abec08e0b7c9acb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
