@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0629d7f3_cc0cea6b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-06T13:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2434daba_9317061c",
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "806ab662_8188f2ea",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-06T13:11:14Z",
       "side": 1,
       "message": "This comment belongs to the {dst} computation, we should move it two lines down.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 0,
+        "endLine": 3460,
+        "endChar": 80
+      },
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442cd28d_4163d8f4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-06T13:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806ab662_8188f2ea",
       "range": {
         "startLine": 3459,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f69b006_3356326e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-06T13:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09defda_0b6e45e0",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3487,
+        "endChar": 64
+      },
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eee449f_845272af",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-05-06T13:11:14Z",
       "side": 1,
       "message": "Same comment as for ia32.",
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9c0940_a98d4c63",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-06T13:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eee449f_845272af",
       "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
