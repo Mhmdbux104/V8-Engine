@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5160960b_6cc53285",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-06T14:01:43Z",
+      "side": 1,
+      "message": "Actually this whole function is just Pblendvb with the two sources swapped, I simplified it.",
+      "parentUuid": "65bd0bcf_b54ee07c",
+      "revId": "8cced703ab35a0024cff58269029d442ab17d4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69c63968_7890f957",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 6
