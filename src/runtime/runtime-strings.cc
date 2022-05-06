@@ -276,12 +276,11 @@ static int CopyCachedOneByteCharsToArray(Heap* heap, const uint8_t* chars,
                                          FixedArray elements, int length) {
   DisallowGarbageCollection no_gc;
   FixedArray one_byte_cache = heap->single_character_string_cache();
-  Object undefined = ReadOnlyRoots(heap).undefined_value();
   int i;
   WriteBarrierMode mode = elements.GetWriteBarrierMode(no_gc);
   for (i = 0; i < length; ++i) {
     Object value = one_byte_cache.get(chars[i]);
-    if (value == undefined) break;
+    DCHECK_NE(value, ReadOnlyRoots(heap).undefined_value());
     elements.set(i, value, mode);
   }
   if (i < length) {
