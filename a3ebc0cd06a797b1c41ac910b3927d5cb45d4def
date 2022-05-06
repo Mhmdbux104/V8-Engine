@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d503a52_ea58653a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-06T06:14:17Z",
+      "side": 1,
+      "message": "test262/built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/calendar-wrong-type did run on the CQ in all variants, e.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8815018919646497905/+/u/Test262/stdout\n\nAnd didn\u0027t fail there. Is that an interaction with something else that landed in the mean time? Or is the test maybe time zone or time sensitive?",
+      "revId": "a3ebc0cd06a797b1c41ac910b3927d5cb45d4def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
