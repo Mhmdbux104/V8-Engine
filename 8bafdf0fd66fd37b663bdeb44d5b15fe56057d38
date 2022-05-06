@@ -16,6 +16,24 @@
       "message": "Tobias, do you know the answer to the question in https://chromium-review.googlesource.com/c/v8/v8/+/3600533/5/src/builtins/builtins-iterator-gen.cc#487 ? Do we have functionality for deopt continuation builtins to set multiple return values on multiple registers?",
       "revId": "8bafdf0fd66fd37b663bdeb44d5b15fe56057d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3f0105_1113bb97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-06T12:30:25Z",
+      "side": 1,
+      "message": "No, we don\u0027t have this ability. Unless we add such a feature, the only way is to write from the continuation builtin into the interpreter stack-frame (which happens to be the parent stack frame) directly.",
+      "parentUuid": "c8264512_b98ca765",
+      "revId": "8bafdf0fd66fd37b663bdeb44d5b15fe56057d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

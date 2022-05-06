@@ -70,6 +70,30 @@
       },
       "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2084cd71_95dcb5fe",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-06T12:30:25Z",
+      "side": 1,
+      "message": "Before this CL, it worked by returning a value from the continuation builtin because we were just setting the accumulator, which happens to happen automatically when returning a value. But now, I don\u0027t think it can be solved by returning a pair. What needs to happen in the continuation is that we need to write to the correct interpreter registers, as specified in the bytecode operand. This has to happen in the continuation builtin, as it was originally part of the `GetIterator` bytecode handler. This basically means the continuation builtin needs to compute the right offset within the parent stack-frame and write into it.",
+      "parentUuid": "5add0e53_75ccd9ef",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 32
+      },
+      "revId": "fcc0b30296302cd7843a737b3aee16b7b38c1329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
