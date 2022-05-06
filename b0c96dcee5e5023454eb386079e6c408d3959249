@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fb73e3_aeab87d1",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-06T06:07:05Z",
+      "side": 1,
+      "message": "c/p error? Should this be core like in the chromium CL?",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "b0c96dcee5e5023454eb386079e6c408d3959249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
