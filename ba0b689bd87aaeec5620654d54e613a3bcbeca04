@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18bffb1_3dd17aca",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-06T13:04:51Z",
+      "side": 1,
+      "message": "Trying to understand this: This requires that there\u0027s always only at most one mutex being used, right? \n\nSo, we cannot have independent threads use a mutex while the main thread may use it as well, right?",
+      "range": {
+        "startLine": 2401,
+        "startChar": 27,
+        "endLine": 2401,
+        "endChar": 62
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3514d8eb_3ea01e2a",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-06T13:04:51Z",
+      "side": 1,
+      "message": "I haven\u0027t checked the other approaches: Would it make sense to try the spinlock with backoff again after waiting?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 18
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeaa8be_6911bf7e",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-06T13:04:51Z",
+      "side": 1,
+      "message": "... by creating a new state?",
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2233d6e1_c44b1a85",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-06T13:04:51Z",
+      "side": 1,
+      "message": "IIUC, the backing list is actually fair because of `should_wait`, no? So, it\u0027s fair when using the slow path but unfair tin the contended fast spin lock?",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50969354_0ba5e634",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-06T13:04:51Z",
+      "side": 1,
+      "message": "Let\u0027s add that this one also uses Parking/Unparking. I made a comment requesting it only to see that it\u0027s actually implemented on the very lower end :)",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
