@@ -16,6 +16,86 @@
       "message": "PTAL",
       "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2434daba_9317061c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-06T13:11:14Z",
+      "side": 1,
+      "message": "Can we avoid calling this TurboAssembler method, which does another AVX check, and use vpblendvb here, and pblendvb below?",
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806ab662_8188f2ea",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-06T13:11:14Z",
+      "side": 1,
+      "message": "This comment belongs to the {dst} computation, we should move it two lines down.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 0,
+        "endLine": 3460,
+        "endChar": 80
+      },
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09defda_0b6e45e0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-06T13:11:14Z",
+      "side": 1,
+      "message": "This looks like a standard use case where we could just keep adding to a {pinned} set instead of repeatedly creating LiftoffRegLists.",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3487,
+        "endChar": 64
+      },
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eee449f_845272af",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-06T13:11:14Z",
+      "side": 1,
+      "message": "Same comment as for ia32.",
+      "revId": "32e2539dd0abb0e646b86c7d502b973e9c9ad004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
