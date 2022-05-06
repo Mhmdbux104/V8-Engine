@@ -33,40 +33,38 @@ class V8_NODISCARD WaiterQueueNode final {
   {
   }
 
-  template <typename SynchronizationPrimitive>
-  static typename SynchronizationPrimitive::StateT EncodeHead(
-      WaiterQueueNode* head) {
+  template <typename T>
+  static typename T::StateT EncodeHead(WaiterQueueNode* head) {
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
     if (head == nullptr) return 0;
-    auto state = static_cast<typename SynchronizationPrimitive::StateT>(
-        head->external_ptr_to_this);
+    auto state = static_cast<typename T::StateT>(head->external_ptr_to_this);
 #else
-    auto state = bit_cast<typename SynchronizationPrimitive::StateT>(head);
+    auto state = bit_cast<typename T::StateT>(head);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 
-    DCHECK_EQ(0, state & SynchronizationPrimitive::kLockBitsMask);
+    DCHECK_EQ(0, state & T::kLockBitsMask);
     return state;
   }
 
-  template <typename SynchronizationPrimitive>
-  static WaiterQueueNode* DecodeHead(
-      Isolate* requester, typename SynchronizationPrimitive::StateT state) {
+  template <typename T>
+  static WaiterQueueNode* DecodeHead(Isolate* requester,
+                                     typename T::StateT state) {
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
     Isolate* shared_isolate = requester->shared_isolate();
-    ExternalPointer_t ptr = static_cast<ExternalPointer_t>(
-        state & SynchronizationPrimitive::kWaiterQueueHeadMask);
+    ExternalPointer_t ptr =
+        static_cast<ExternalPointer_t>(state & T::kWaiterQueueHeadMask);
     if (ptr == 0) return nullptr;
     return reinterpret_cast<WaiterQueueNode*>(
         DecodeExternalPointer(shared_isolate, ptr, kWaiterQueueNodeTag));
 #else
-    return bit_cast<WaiterQueueNode*>(
-        state & SynchronizationPrimitive::kWaiterQueueHeadMask);
+    return bit_cast<WaiterQueueNode*>(state & T::kWaiterQueueHeadMask);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
   }
 
   // Enqueues {new_tail}, mutating {head} to be the new head.
   static void Enqueue(WaiterQueueNode** head, WaiterQueueNode* new_tail) {
     DCHECK_NOT_NULL(head);
+    new_tail->VerifyNotInList();
     WaiterQueueNode* current_head = *head;
     if (current_head == nullptr) {
       new_tail->next_ = new_tail;
@@ -81,8 +79,7 @@ class V8_NODISCARD WaiterQueueNode final {
     }
   }
 
-  // Dequeues a waiter and returns it; {head} is mutated to be the new
-  // head.
+  // Dequeues a waiter and returns it; mutating {head} to be the new head.
   static WaiterQueueNode* Dequeue(WaiterQueueNode** head) {
     DCHECK_NOT_NULL(head);
     DCHECK_NOT_NULL(*head);
@@ -96,7 +93,40 @@ class V8_NODISCARD WaiterQueueNode final {
       tail->next_ = new_head;
       *head = new_head;
     }
+    current_head->SetNotInListForVerification();
     return current_head;
+  }
+
+  // Split the first {count} nodes of the waiter list of into a its own list and
+  // returns it, mutating {head} to be the head of the back list.
+  static WaiterQueueNode* Split(WaiterQueueNode** head, uint32_t count) {
+    DCHECK_GT(count, 0);
+    DCHECK_NOT_NULL(head);
+    DCHECK_NOT_NULL(*head);
+    WaiterQueueNode* front_head = *head;
+    WaiterQueueNode* back_head = front_head;
+    uint32_t actual_count = 0;
+    while (actual_count < count) {
+      back_head = back_head->next_;
+      // The queue is shorter than the requested count, return the whole queue.
+      if (back_head == front_head) {
+        *head = nullptr;
+        return front_head;
+      }
+      actual_count++;
+    }
+    WaiterQueueNode* front_tail = back_head->prev_;
+
+    // Fix up the remainder of the list.
+    WaiterQueueNode* back_tail = front_head->prev_;
+    back_head->prev_ = back_tail;
+    back_tail->next_ = back_head;
+    *head = back_head;
+
+    // Fix up and return the dequeued list.
+    front_head->prev_ = front_tail;
+    front_tail->next_ = front_head;
+    return front_head;
   }
 
   void Wait(Isolate* requester) {
@@ -111,6 +141,19 @@ class V8_NODISCARD WaiterQueueNode final {
     base::MutexGuard guard(&wait_lock_);
     should_wait = false;
     wait_cond_var_.NotifyOne();
+    SetNotInListForVerification();
+  }
+
+  uint32_t NotifyAllInList() {
+    WaiterQueueNode* cur = this;
+    uint32_t count = 0;
+    do {
+      WaiterQueueNode* next = cur->next_;
+      cur->Notify();
+      cur = next;
+      count++;
+    } while (cur != this);
+    return count;
   }
 
   bool should_wait = false;
@@ -120,6 +163,17 @@ class V8_NODISCARD WaiterQueueNode final {
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 
  private:
+  void VerifyNotInList() {
+    DCHECK_NULL(next_);
+    DCHECK_NULL(prev_);
+  }
+
+  void SetNotInListForVerification() {
+#ifdef DEBUG
+    next_ = prev_ = nullptr;
+#endif
+  }
+
   // The queue wraps around, e.g. the head's prev is the tail, and the tail's
   // next is the head.
   WaiterQueueNode* next_ = nullptr;
@@ -278,6 +332,108 @@ void JSAtomicsMutex::UnlockSlow(Isolate* requester,
   state->store(new_state);
 
   old_head->Notify();
+}
+
+// static
+Handle<JSAtomicsCondition> JSAtomicsCondition::Create(Isolate* isolate) {
+  auto* factory = isolate->factory();
+  Handle<Map> map = isolate->js_atomics_condition_map();
+  Handle<JSAtomicsCondition> cond = Handle<JSAtomicsCondition>::cast(
+      factory->NewJSObjectFromMap(map, AllocationType::kSharedOld));
+  cond->set_state(kEmptyState);
+  return cond;
+}
+
+bool JSAtomicsCondition::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
+                                                    StateT expected) {
+  // Try to acquire the queue lock.
+  if (!(expected & kIsWaiterQueueLockedBit) &&
+      state->compare_exchange_weak(expected, expected | kIsWaiterQueueLockedBit,
+                                   std::memory_order_release,
+                                   std::memory_order_relaxed)) {
+    return true;
+  }
+  return false;
+}
+
+void JSAtomicsCondition::Wait(Isolate* requester,
+                              Handle<JSAtomicsMutex> mutex) {
+  std::atomic<StateT>* state = AtomicStatePtr();
+  StateT current_state = state->load(std::memory_order_acquire);
+
+  // Try to acquire the queue lock. If we can't acquire the queue lock, treat
+  // it like a spurious wakeup and return immediately.
+  if (!TryLockWaiterQueueExplicit(state, current_state)) return;
+
+  // Allocate a waiter queue node on-stack, since this thread is going to sleep
+  // and will be blocked anyaway.
+  WaiterQueueNode this_waiter(requester);
+
+  // With the queue lock held, enqueue the requester onto the waiter queue.
+  this_waiter.should_wait = true;
+  WaiterQueueNode* waiter_head =
+      WaiterQueueNode::DecodeHead<JSAtomicsCondition>(requester, current_state);
+  WaiterQueueNode::Enqueue(&waiter_head, &this_waiter);
+
+  // Release the queue lock and install the new waiter queue head.
+  DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
+  StateT new_state =
+      WaiterQueueNode::EncodeHead<JSAtomicsCondition>(waiter_head);
+  state->store(new_state, std::memory_order_release);
+
+  // Release the mutex and wait for another thread to wake us up, reacquiring
+  // the mutex upon wakeup.
+  mutex->Unlock(requester);
+  this_waiter.Wait(requester);
+  mutex->Lock(requester);
+}
+
+uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
+  std::atomic<StateT>* state = AtomicStatePtr();
+
+  // To wake a sleeping thread, first acquire the queue lock, which is itself a
+  // spinlock.
+  StateT current_state = state->load(std::memory_order_acquire);
+  // There are no waiters.
+  if (current_state == kEmptyState) return 0;
+  while (!TryLockWaiterQueueExplicit(state, current_state)) {
+    YIELD_PROCESSOR;
+    current_state = state->load(std::memory_order_acquire);
+  }
+
+  DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
+
+  // Get the waiter queue head.
+  WaiterQueueNode* waiter_head =
+      WaiterQueueNode::DecodeHead<JSAtomicsCondition>(requester, current_state);
+
+  // There's no waiter to wake up, release the queue lock.
+  if (waiter_head == nullptr) {
+    state->store(kEmptyState, std::memory_order_release);
+    return 0;
+  }
+
+  WaiterQueueNode* old_head;
+  if (count == 1) {
+    old_head = WaiterQueueNode::Dequeue(&waiter_head);
+  } else if (count == kAllWaiters) {
+    old_head = waiter_head;
+    waiter_head = nullptr;
+  } else {
+    old_head = WaiterQueueNode::Split(&waiter_head, count);
+  }
+
+  // Release the queue lock and install the new waiter queue head.
+  StateT new_state =
+      WaiterQueueNode::EncodeHead<JSAtomicsCondition>(waiter_head);
+  state->store(new_state, std::memory_order_release);
+
+  // Notify the waiters.
+  if (count == 1) {
+    old_head->Notify();
+    return 1;
+  }
+  return old_head->NotifyAllInList();
 }
 
 }  // namespace internal
