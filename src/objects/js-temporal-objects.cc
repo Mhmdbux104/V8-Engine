@@ -2615,6 +2615,44 @@ Handle<String> TemporalDateToString(Isolate* isolate,
   return builder.Finish().ToHandleChecked();
 }
 
+// #sec-temporal-temporalyearmonthtostring
+Handle<String> TemporalYearMonthToString(Isolate* isolate,
+                                         const DateRecord& iso,
+                                         ShowCalendar show_calendar) {
+  IncrementalStringBuilder builder(isolate);
+  // 1. Assert: Type(yearMonth) is Object.
+  // 2. Assert: yearMonth has an [[InitializedTemporalYearMonth]] internal slot.
+  // 3. Let year be ! PadISOYear(yearMonth.[[ISOYear]]).
+  PadISOYear(&builder, iso.date.year);
+  // 4. Let month be yearMonth.[[ISOMonth]] formatted as a two-digit
+  // decimal number, padded to the left with a zero if necessary.
+  // 5. Let result be the string-concatenation of year, the code unit
+  // 0x002D (HYPHEN-MINUS), and month.
+  builder.AppendCString((iso.date.month < 10) ? "-0" : "-");
+  builder.AppendInt(iso.date.month);
+  // 6. Let calendarID be ? ToString(yearMonth.[[Calendar]]).
+  // 7. If showCalendar is "always" or if *_calendarID_ is not *"iso8601", then
+  if (show_calendar == ShowCalendar::kAlways ||
+      !String::Equals(isolate, iso.calendar,
+                      isolate->factory()->iso8601_string())) {
+    // a. Let day be ToZeroPaddedDecimalString(yearMonth.[[ISODay]], 2).
+    // b. Set result to the string-concatenation of result, the code unit 0x002D
+    // (HYPHEN-MINUS), and day.
+    builder.AppendCString((iso.date.day < 10) ? "-0" : "-");
+    builder.AppendInt(iso.date.day);
+  }
+  // 8. Let calendarString be ! FormatCalendarAnnotation(calendarID,
+  // showCalendar).
+  Handle<String> calendar_string =
+      FormatCalendarAnnotation(isolate, iso.calendar, show_calendar);
+
+  // 9. Set result to the string-concatenation of result and calendarString.
+  builder.AppendString(calendar_string);
+
+  // 10. Return result.
+  return builder.Finish().ToHandleChecked();
+}
+
 // #sec-temporal-builtintimezonegetoffsetstringfor
 MaybeHandle<String> BuiltinTimeZoneGetOffsetStringFor(
     Isolate* isolate, Handle<JSReceiver> time_zone,
@@ -7847,6 +7885,21 @@ MaybeHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
   DEFINE_INT_FIELD(fields, isoYear, iso_year, year_month)
   // 8. Return fields.
   return fields;
+}
+
+// #sec-temporal.plainyearmonth.prototype.tojson
+MaybeHandle<String> JSTemporalPlainYearMonth::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month) {
+  Handle<String> calendar_id;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_id,
+      Object::ToString(isolate, handle(year_month->calendar(), isolate)),
+      String);
+  return TemporalYearMonthToString(
+      isolate,
+      {{year_month->iso_year(), year_month->iso_month(), year_month->iso_day()},
+       calendar_id},
+      ShowCalendar::kAuto);
 }
 
 // #sec-temporal-plaintime-constructor
