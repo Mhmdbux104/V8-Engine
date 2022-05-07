@@ -50,6 +50,24 @@
       "message": "I\u0027m not sure we should do this yet, since there\u0027s some question in the repo about exposing user-thrown exceptions [1]. *I* think it\u0027s a good idea, but best to discuss it in TC39 first.\n\n[1] https://github.com/tc39/proposal-shadowrealm/issues/353#issuecomment-1111365552",
       "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51179ee_b45a613f",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-05-07T06:28:52Z",
+      "side": 1,
+      "message": "Aside from CallWrappedFunction, HostImportModuleDynamicallyCallback and other call sites can also be rejected with userland exceptions. Do you think at this time we should leave this CallWrappedFunction unchanged, or only change the site of HostImportModuleDynamicallyCallback?",
+      "parentUuid": "f3a47d20_14f60356",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
