@@ -15,6 +15,8 @@
 #include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+#define BRANCHLESS_DECOMPRESS 1
+
 namespace cppgc {
 
 class Visitor;
@@ -75,10 +77,15 @@ class MemberBase {
   static V8_INLINE const void* Decompress(CompressedStorage ptr) {
 #if defined(CPPGC_POINTER_COMPRESSION)
     CPPGC_DCHECK(g_base);
+#if defined(BRANCHLESS_DECOMPRESS)
+    const uint64_t mask = ~(static_cast<uintptr_t>(ptr) - 2);
+    return reinterpret_cast<void*>((mask & g_base) | ptr);
+#else   // !defined(BRANCHLESS_DECOMPRESS)
     // We have to preserve nullptr and kSentinel, Members can't point to
     // GigaCage metadata.
     if (V8_UNLIKELY(ptr <= 1)) return reinterpret_cast<void*>(ptr);
     return reinterpret_cast<void*>(g_base | static_cast<uintptr_t>(ptr));
+#endif  // !defined(BRANCHLESS_DECOMPRESS)
 #else   // !defined(CPPGC_POINTER_COMPRESSION)
     return reinterpret_cast<void*>(ptr);
 #endif  // !defined(CPPGC_POINTER_COMPRESSION)
