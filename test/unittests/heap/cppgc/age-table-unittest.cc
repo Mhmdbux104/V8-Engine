@@ -156,6 +156,7 @@ TEST_F(AgeTableTest, SetAgeForSingleCardWithAlignedBeginButUnalignedEnd) {
   EXPECT_EQ(Age::kMixed, GetAge(object_end));
 }
 
+#if 0
 TEST_F(AgeTableTest, SetAgeForMultipleCardsWithUnalignedAddresses) {
   static constexpr size_t kNumberOfCards = 4;
   auto* page = AllocateNormalPage();
@@ -194,6 +195,16 @@ TEST_F(AgeTableTest, SetAgeForMultipleCardsConsiderAdjacentCards) {
   EXPECT_EQ(Age::kYoung, GetAge(object_begin + kCardSizeInBytes));
   EXPECT_EQ(Age::kYoung, GetAge(object_begin + 2 * kCardSizeInBytes));
   EXPECT_EQ(Age::kYoung, GetAge(object_end));
+}
+#endif
+
+TEST_F(AgeTableTest, MarkAllCardsAsYoung) {
+  void* heap_start = Heap::From(GetHeap())->caged_heap().base();
+  void* heap_end =
+      static_cast<uint8_t*>(heap_start) + kCagedHeapReservationSize;
+  SetAgeForAddressRange(heap_start, heap_end, Age::kYoung,
+                        AdjacentCardsPolicy::kIgnore);
+  AssertAgeForAddressRange(heap_start, heap_end, Age::kYoung);
 }
 
 }  // namespace internal
