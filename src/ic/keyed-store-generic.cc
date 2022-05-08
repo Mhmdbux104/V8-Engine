@@ -121,6 +121,10 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
                           ElementsKind from_kind, ElementsKind to_kind,
                           Label* bailout);
 
+  void StoreSharedArrayElement(TNode<Context> context,
+                               TNode<FixedArrayBase> elements,
+                               TNode<IntPtrT> index, TNode<Object> value);
+
   void StoreElementWithCapacity(TNode<JSObject> receiver,
                                 TNode<Map> receiver_map,
                                 TNode<FixedArrayBase> elements,
@@ -369,6 +373,16 @@ void KeyedStoreGenericAssembler::MaybeUpdateLengthAndReturn(
   Return(value);
 }
 
+void KeyedStoreGenericAssembler::StoreSharedArrayElement(
+    TNode<Context> context, TNode<FixedArrayBase> elements,
+    TNode<IntPtrT> index, TNode<Object> value) {
+  TVARIABLE(Object, shared_value, value);
+  SharedValueBarrier(context, &shared_value);
+  UnsafeStoreFixedArrayElement(CAST(elements), index, value,
+                               UNSAFE_SKIP_WRITE_BARRIER);
+  Return(value);
+}
+
 void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     TNode<JSObject> receiver, TNode<Map> receiver_map,
     TNode<FixedArrayBase> elements, TNode<Word32T> elements_kind,
@@ -575,9 +589,10 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   TNode<Int32T> elements_kind = LoadMapElementsKind(receiver_map);
   Branch(IsFastElementsKind(elements_kind), &if_fast, &if_nonfast);
   BIND(&if_fast);
-
+  Label if_shared_array(this);
   Label if_array(this);
   GotoIf(IsJSArrayInstanceType(instance_type), &if_array);
+  GotoIf(IsJSSharedArrayInstanceType(instance_type), &if_shared_array);
   {
     TNode<IntPtrT> capacity = SmiUntag(LoadFixedArrayBaseLength(elements));
     Branch(UintPtrLessThan(index, capacity), &if_in_bounds, &if_grow);
@@ -590,6 +605,14 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
     GotoIf(UintPtrGreaterThanOrEqual(index, capacity), &if_grow);
     Branch(WordEqual(index, length), &if_increment_length_by_one,
            &if_bump_length_with_gap);
+  }
+
+  BIND(&if_shared_array);
+  {
+    TNode<IntPtrT> length =
+        SmiUntag(CAST(LoadJSSharedArrayLength(CAST(receiver))));
+    GotoIf(UintPtrGreaterThanOrEqual(index, length), slow);
+    StoreSharedArrayElement(context, elements, index, value);
   }
 
   BIND(&if_in_bounds);
