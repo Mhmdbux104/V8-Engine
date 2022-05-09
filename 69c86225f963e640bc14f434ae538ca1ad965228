@@ -16,6 +16,167 @@
       "message": "ping mlippautz@",
       "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f006b78b_49c8ba18",
+        "filename": "src/heap/heap-layout-tracer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "const ref?",
+      "range": {
+        "startLine": 28,
+        "startChar": 58,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f617c23c_fbac107e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "We seem to be only reaching this when `new_space_ !\u003d nullptr`. I couldn\u0027t see where we check this. Let\u0027s add a DCHECK() so that\u0027s it\u0027s somewhat similar to the commit path.",
+      "range": {
+        "startLine": 1018,
+        "startChar": 11,
+        "endLine": 1018,
+        "endChar": 28
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e41b77_ebc1b8c7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "This could move into `CommitFromSpaceIfNeeded()` so Heap doesn\u0027t have to care anymore.",
+      "range": {
+        "startLine": 2168,
+        "startChar": 2,
+        "endLine": 2168,
+        "endChar": 25
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6a5138_f691c474",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "Since we clean this up to some extend: This whole method should probably go into a `PromoteYoungGenrationGC` in a separate file.\n\n(Maybe separate CL)",
+      "range": {
+        "startLine": 2690,
+        "startChar": 11,
+        "endLine": 2690,
+        "endChar": 34
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edc8f67_04dce92c",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "Outdated. Do we really need to Grow() abstractly?",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f217e829_75abce83",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "Where does this make sense without semispaces?",
+      "range": {
+        "startLine": 309,
+        "startChar": 15,
+        "endLine": 309,
+        "endChar": 31
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44563592_bfbefd95",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T08:57:24Z",
+      "side": 1,
+      "message": "Why is this in a header? Do we have a fast path using it?",
+      "range": {
+        "startLine": 429,
+        "startChar": 9,
+        "endLine": 429,
+        "endChar": 29
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
