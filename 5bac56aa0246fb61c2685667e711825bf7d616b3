@@ -16,6 +16,23 @@
       "message": "I try to reland moving `cctest/test-log` to `unittests/logging/log-unittest` in https://chromium-review.googlesource.com/c/v8/v8/+/3616424/29. And in the tsan try job, `LogAllTest.LogAll` becomes flaky in https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_linux64_tsan_rel_ng_triggered/b8815181100853573681/overview. I found the cause may be that tsan cannot figure out that when `head_` and `tail_` equals, `Profiler::Insert` will always execute before `Profiler::Remove`, and thus reports data race between `buffer_[head]` write and `buffer_[base::Relaxed_Load(\u0026tail_)]`. I try to change the `tail_` atomic load and store memory order to gurantee that `buffer_` read and write always after and before `tail_` load and store, which gives tsan more constraint to figure out that there is no data race. And after patching the `src/logging/log.cc` changes, `LogAllTest.LogAll`\npasses in https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_linux64_tsan_rel_ng_triggered/b8815113340552530945/overview. Camillo, could you please take a look at `src/logging/log.cc`? Thanks!",
       "revId": "5bac56aa0246fb61c2685667e711825bf7d616b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271ae873_54b3f0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-09T11:14:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5bac56aa0246fb61c2685667e711825bf7d616b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
