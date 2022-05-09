@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02010197_4c93a59d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "Will do another pass this week but really this already looks good from my side. ",
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f18bffb1_3dd17aca",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "\u003e This requires that there\u0027s always only at most one mutex being used, right? \n\nThis requires there\u0027s only at most one _waiter_ that causes the main thread to block, which could be a mutex or a condition variable. (Which has to be true, since once the thread is blocked it\u0027s not executing anything else.) It\u0027s equivalent to a singleton thing in thread-local storage. Conceptually each thread has a WaiterQueueNode, and that node can be in at most one waiter queue at a time. To be in a waiter queue means that thread is blocked, so it\u0027s not possible for it to try to get on another waiter queue.\n\n\u003e So, we cannot have independent threads use a mutex while the main thread may use it as well, right?\n\nCurrently that\u0027s correct for background threads. Other main threads (like from Workers) can use it, since their Isolates also have their own WaiterQueueNode external pointer storage.\n\nIt should be easy to extend this to LocalIsolates as well, I\u0027m pretty sure, since the external pointer\u0027s storage is in the shared Isolate\u0027s external pointer table. LocalIsolates can allocate a \"cell\" in that table and store the pointer as well.\n\nIndependent threads without any Isolates at all won\u0027t be able to use this with `V8_SANDBOXED_EXTERNAL_POINTERS`, but I don\u0027t think that use case will ever come up.",
       "parentUuid": "f18bffb1_3dd17aca",
+      "range": {
+        "startLine": 2401,
+        "startChar": 27,
+        "endLine": 2401,
+        "endChar": 62
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192c9352_753f8e47",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "\u003e \u003e This requires that there\u0027s always only at most one mutex being used, right? \n\u003e \n\u003e This requires there\u0027s only at most one _waiter_ that causes the main thread to block, which could be a mutex or a condition variable. (Which has to be true, since once the thread is blocked it\u0027s not executing anything else.) It\u0027s equivalent to a singleton thing in thread-local storage. Conceptually each thread has a WaiterQueueNode, and that node can be in at most one waiter queue at a time. To be in a waiter queue means that thread is blocked, so it\u0027s not possible for it to try to get on another waiter queue.\n\u003e \n\u003e \u003e So, we cannot have independent threads use a mutex while the main thread may use it as well, right?\n\u003e \n\u003e Currently that\u0027s correct for background threads. Other main threads (like from Workers) can use it, since their Isolates also have their own WaiterQueueNode external pointer storage.\n\u003e \n\u003e It should be easy to extend this to LocalIsolates as well, I\u0027m pretty sure, since the external pointer\u0027s storage is in the shared Isolate\u0027s external pointer table. LocalIsolates can allocate a \"cell\" in that table and store the pointer as well.\n\u003e \n\u003e Independent threads without any Isolates at all won\u0027t be able to use this with `V8_SANDBOXED_EXTERNAL_POINTERS`, but I don\u0027t think that use case will ever come up.\n\nThis all sounds good. I think the interesting uses anyways have main thread involved somehow.",
+      "parentUuid": "2e9f94ba_88d19381",
       "range": {
         "startLine": 2401,
         "startChar": 27,
@@ -97,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "357a58cb_c5824ed5",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "\u003e Interesting. Retrying with spinning upon wakeup might make the sleeping thread more likely to regain the lock under contention. In general it seems like contention at the point of going to sleep shouldn\u0027t predict contention at the point of waking up at all, so spinning again probably does make sense?\n\u003e \n\nThis is what I was thinking, but really I have no evidence :) \n\n\u003e I took this from PA\u0027s SpinningMutex as well: try to spin first, then go into a sleep loop that doesn\u0027t try to re-spin upon wakeup. Perhaps they had experimental evidence to back up the approach.",
+      "parentUuid": "97706662_e63a16f8",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 18
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aeaa8be_6911bf7e",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 11
@@ -126,6 +191,24 @@
       "side": 1,
       "message": "Right, so the current state is:\n\n```\n0b{$old_head_ptr_bits}11\n```\n\ni.e. both the queue lock bit and locked bit are 1.\n\nThe new state is:\n\n```\n0b{$new_head_ptr_bits}01\n```\n\ni.e. the queue lock is 0 and the locked bit is 1, since another thread still owns the lock.\n\nThe locked bit is never set to 0 while the queue lock bit is 1. If the queue lock bit is 1, then the fast unlock path fails, because `kLockedUncontended \u003d\u003d 1`. The slow unlock path acquires the queue lock before proceeding, so if we\u0027re in the queue lock critical section we know no other thread is.",
       "parentUuid": "7aeaa8be_6911bf7e",
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a918cec6_703c0d0c",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "(My comment was just to extend the comment here so that this is a bit easier to understand)",
+      "parentUuid": "fa773643_bfe1ea58",
       "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458304b3_3337d6d8",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8eddabc3_0e417210",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50969354_0ba5e634",
@@ -214,6 +321,30 @@
       "side": 1,
       "message": "Not sure I understand. You mean a comment or a rename to something like `JSAtomicsParkingMutex`?",
       "parentUuid": "50969354_0ba5e634",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3612e5_d11249b2",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-09T13:15:35Z",
+      "side": 1,
+      "message": "Just adding a comment to the class description.",
+      "parentUuid": "99681a42_0f4e3054",
       "range": {
         "startLine": 39,
         "startChar": 6,
