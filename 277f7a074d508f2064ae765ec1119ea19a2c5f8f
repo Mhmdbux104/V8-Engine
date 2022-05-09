@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03348f7b_d33173f3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:33:09Z",
+      "side": 1,
+      "message": "It would be nice to extend this in the future to also log to v8.log so you can see it in the system-analyzer",
+      "range": {
+        "startLine": 123,
+        "startChar": 14,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "277f7a074d508f2064ae765ec1119ea19a2c5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
