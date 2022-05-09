@@ -1552,31 +1552,40 @@ void RunS128ConstBinOpTest(TestExecutionTier execution_tier,
                            WasmOpcode binop_opcode, WasmOpcode splat_opcode,
                            BinOp<ScalarType> expected_op) {
   for (ScalarType x : compiler::ValueHelper::GetVector<ScalarType>()) {
-    WasmRunner<int32_t, ScalarType> r(execution_tier);
+    // Two WasmRunners are used to ensure that both inputs are always covered
+    // by the binop so as to allow any transformation that might be applied.
+    WasmRunner<int32_t, ScalarType> r1(execution_tier);
+    WasmRunner<int32_t, ScalarType> r2(execution_tier);
     // Global to hold output.
-    ScalarType* g1 = r.builder().template AddGlobal<ScalarType>(kWasmS128);
-    ScalarType* g2 = r.builder().template AddGlobal<ScalarType>(kWasmS128);
+    ScalarType* g1 = r1.builder().template AddGlobal<ScalarType>(kWasmS128);
+    ScalarType* g2 = r2.builder().template AddGlobal<ScalarType>(kWasmS128);
     // Build a function to splat one argument into a local,
     // and execute the op with a const as the second argument
     byte value = 0;
-    byte temp1 = r.AllocateLocal(kWasmS128);
+    byte temp1 = r1.AllocateLocal(kWasmS128);
+    byte temp2 = r2.AllocateLocal(kWasmS128);
     uint8_t const_buffer[16];
     for (size_t i = 0; i < kSimd128Size / sizeof(ScalarType); i++) {
       WriteLittleEndianValue<ScalarType>(
           bit_cast<ScalarType*>(&const_buffer[0]) + i, x);
     }
     BUILD(
-        r,
+        r1,
         WASM_LOCAL_SET(temp1,
                        WASM_SIMD_OPN(splat_opcode, WASM_LOCAL_GET(value))),
         WASM_GLOBAL_SET(0, WASM_SIMD_BINOP(binop_opcode, WASM_LOCAL_GET(temp1),
                                            WASM_SIMD_CONSTANT(const_buffer))),
-        WASM_GLOBAL_SET(
-            1, WASM_SIMD_BINOP(binop_opcode, WASM_SIMD_CONSTANT(const_buffer),
-                               WASM_LOCAL_GET(temp1))),
         WASM_ONE);
+    BUILD(r2,
+          WASM_LOCAL_SET(temp2,
+                         WASM_SIMD_OPN(splat_opcode, WASM_LOCAL_GET(value))),
+          WASM_GLOBAL_SET(
+              0, WASM_SIMD_BINOP(binop_opcode, WASM_SIMD_CONSTANT(const_buffer),
+                                 WASM_LOCAL_GET(temp2))),
+          WASM_ONE);
     for (ScalarType y : compiler::ValueHelper::GetVector<ScalarType>()) {
-      r.Call(y);
+      r1.Call(y);
+      r2.Call(y);
       ScalarType expected1 = expected_op(y, x);
       ScalarType expected2 = expected_op(x, y);
       for (size_t i = 0; i < kSimd128Size / sizeof(ScalarType); i++) {
