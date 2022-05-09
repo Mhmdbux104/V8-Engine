@@ -33,6 +33,24 @@
       "message": "Is it just an address space reservation on 64-bit, or is it an allocation? I\u0027m wondering how we would adjust the reservation with lazy compilation.",
       "revId": "8b961c33137e3971cb1fed2fd25f1ec2abb40676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37c1856_031f8027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-09T12:55:03Z",
+      "side": 1,
+      "message": "It\u0027s only a reservation on all systems. Actual \"committing\" happens later, when installing the actual compiled code.\nFor lazy compilation, we should probably have another rough factor, like the 1/4 for dynamic tiering.\nOn 64-bit, it does not actually matter too much if we over-reserve. Only on 32-bit it\u0027s relevant for OOMs.",
+      "parentUuid": "bc0fe507_49b6fa6a",
+      "revId": "8b961c33137e3971cb1fed2fd25f1ec2abb40676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
