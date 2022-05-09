@@ -50,6 +50,24 @@
       "message": "Do we want to use `match` here instead? \n\nGiven the tests `sky`, `sky2`, `sky3`, and `sky2_extended`, and I run\n\n* `--filter sky`, I\u0027d expect only `sky` to execute\n* `--filter sky.`, I\u0027d expect only `sky3`, `sky2` to execute\n* `--filter sky.*`, I\u0027d expect all four tests to execute.",
       "revId": "6bba2c727d0930d4c9fc5109feba911ffb480a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176521af_90641fc1",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T07:50:56Z",
+      "side": 1,
+      "message": "You\u0027re right, might be better to be on strict side here 👍",
+      "parentUuid": "9200ab3a_38b7ef66",
+      "revId": "6bba2c727d0930d4c9fc5109feba911ffb480a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
