@@ -2126,6 +2126,7 @@ filegroup(
         "src/utils/ostreams.cc",
         "src/utils/ostreams.h",
         "src/utils/scoped-list.h",
+        "src/utils/sparse-bit-vector.h",
         "src/utils/utils-inl.h",
         "src/utils/utils.cc",
         "src/utils/utils.h",
