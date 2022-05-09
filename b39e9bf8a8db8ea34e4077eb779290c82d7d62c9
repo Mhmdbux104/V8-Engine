@@ -254,6 +254,30 @@
       },
       "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290bddf1_b977dbfd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-09T08:34:31Z",
+      "side": 1,
+      "message": "So Jaro and I figured out what is going on.\n\nThe code we used for test had some Smi arithmetic for the return value. When we jumped back to the unpatched return we immediately ran into a Smi check that now failed since the rax register contains garbage. The failed Smi check caused an eager deopt that by accident then did the restart frame logic.\n\nRemoving the Smi arithmetic from the test blows up V8 as expected. I also added an explicit CHECK in the deoptimizer, that when the lazy throw bit is set, we really expect a lazy deopt.",
+      "parentUuid": "2e2d1c96_bb8e849c",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1941,
+        "endChar": 67
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
