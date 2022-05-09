@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ca4cf9_b2626648",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7783,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-09T08:56:28Z",
+      "side": 1,
+      "message": "I agree that we should keep that abbreviated. Changed it to upper case, though.",
+      "parentUuid": "d3c7da83_ff1f2277",
+      "range": {
+        "startLine": 7783,
+        "startChar": 51,
+        "endLine": 7783,
+        "endChar": 59
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2de50a6_9a3e6975",
@@ -95,6 +119,30 @@
       "writtenOn": "2022-05-04T14:04:05Z",
       "side": 1,
       "message": "--turbofan now :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 52,
+        "endLine": 5,
+        "endChar": 57
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307785cb_62a525c5",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-09T08:56:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2de50a6_9a3e6975",
       "range": {
         "startLine": 5,
         "startChar": 52,
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d61c6e_a503fff9",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-09T08:56:28Z",
+      "side": 1,
+      "message": "Removed them for now.",
+      "parentUuid": "cc83c8ec_06044004",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 67
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9fcb9e_508c5932",
@@ -151,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc22caf9_363e01c1",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-09T08:56:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d9fcb9e_508c5932",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518de83a_c33e1e04",
@@ -164,6 +260,30 @@
       "writtenOn": "2022-05-04T14:04:05Z",
       "side": 1,
       "message": "Sadly, the fuzzer mutators won\u0027t mutate the string... I\u0027m wondering, is it possible to write this test in a way that it would get mutated? (Not in this CL, maybe future work?)",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "49e14489e5fe6cc8f88ff2b6ab2fedef1707b5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e5df5d_44a4c38b",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-05-09T08:56:28Z",
+      "side": 1,
+      "message": "Not sure what would be necessary for that. It was pretty hard to get the test crafted such that it works for different ctors without messing with the feedback in the first place.",
+      "parentUuid": "518de83a_c33e1e04",
       "range": {
         "startLine": 13,
         "startChar": 50,
