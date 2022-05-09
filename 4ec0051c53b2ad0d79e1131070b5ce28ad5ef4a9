@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba92b120_915439d3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-09T10:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d50e25_12da45eb",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a4843e_4f2ac44e",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-09T08:07:00Z",
       "side": 1,
       "message": "could you make this a separate method, this will add quite a bit of code. (see comment further down)",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 18
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40251710_12235f1e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-09T10:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a4843e_4f2ac44e",
       "range": {
         "startLine": 715,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c5b9ce_41df35e2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-09T10:04:47Z",
+      "side": 1,
+      "message": "Added a TODO. It\u0027s a trade off, this is faster than looking it up...",
+      "parentUuid": "ef70a043_dc22d901",
+      "range": {
+        "startLine": 1750,
+        "startChar": 59,
+        "endLine": 1750,
+        "endChar": 72
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26cf331_f99ece0d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4765bae_c05dcb1c",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-09T10:04:47Z",
+      "side": 1,
+      "message": "I don\u0027t think we have them all.. E.g., Error.prototype. But I changed this to use the strings on Isolate whenever they exist.",
+      "parentUuid": "f26cf331_f99ece0d",
+      "range": {
+        "startLine": 1753,
+        "startChar": 30,
+        "endLine": 1753,
+        "endChar": 67
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c1a2c4_cc30a411",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-05-09T08:07:00Z",
       "side": 1,
       "message": "Given that you construct this at runtime, I\u0027d vouch for runtime lists to generate this.\n\n  this-\u003eForEachBuiltin(\n     [\u003d](Handle\u003cString\u003e name, Handle\u003cObject\u003e builtin_object){\n       ..\n     });",
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09537cff_43e447db",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-09T10:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c1a2c4_cc30a411",
       "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
