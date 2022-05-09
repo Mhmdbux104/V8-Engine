@@ -22,6 +22,30 @@
       },
       "revId": "277f7a074d508f2064ae765ec1119ea19a2c5f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c172b7da_c5dd0a0f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-05-09T10:24:58Z",
+      "side": 1,
+      "message": "Agreed for the future. For now, let me fix the arm bots.",
+      "parentUuid": "03348f7b_d33173f3",
+      "range": {
+        "startLine": 123,
+        "startChar": 14,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "277f7a074d508f2064ae765ec1119ea19a2c5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
