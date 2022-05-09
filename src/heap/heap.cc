@@ -3642,10 +3642,14 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   // we still do it.
   // We do not create a filler for objects in a large object space.
   if (!IsLargeObject(object)) {
-    NotifyObjectSizeChange(
-        object, old_size, old_size - bytes_to_trim,
-        clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
     HeapObject filler = HeapObject::FromAddress(new_end);
+
+    CreateFillerObjectAtRaw(
+        filler.address(), bytes_to_trim,
+        ClearFreedMemoryMode::kDontClearFreedMemory,
+        clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo,
+        VerifyNoSlotsRecorded::kNo);
+
     // Clear the mark bits of the black area that belongs now to the filler.
     // This is an optimization. The sweeper will release black fillers anyway.
     if (incremental_marking()->black_allocation() &&
