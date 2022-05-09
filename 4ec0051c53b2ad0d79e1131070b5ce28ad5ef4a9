@@ -16,6 +16,115 @@
       "message": "ptal",
       "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d50e25_12da45eb",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:07:00Z",
+      "side": 1,
+      "message": "I find BUILTIN a bit confusing here, maybe something more clunky like BUILTIN_OBJECT is clearer?\n\n\u003d\u003e Also, how about turning this into a runtime thing that iterates over builtins and name string (see comment further down)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a4843e_4f2ac44e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:07:00Z",
+      "side": 1,
+      "message": "could you make this a separate method, this will add quite a bit of code. (see comment further down)",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 18
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef70a043_dc22d901",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:07:00Z",
+      "side": 1,
+      "message": "This will be eventually a copy of what we have in the global object. \n\nFor now this is ok, but I think it makes sense to construct this by doing full lookups on the global object.",
+      "range": {
+        "startLine": 1750,
+        "startChar": 59,
+        "endLine": 1750,
+        "endChar": 72
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26cf331_f99ece0d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:07:00Z",
+      "side": 1,
+      "message": "We should have all these strings as internalized strings as read-only roots, no?",
+      "range": {
+        "startLine": 1753,
+        "startChar": 30,
+        "endLine": 1753,
+        "endChar": 67
+      },
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c1a2c4_cc30a411",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-09T08:07:00Z",
+      "side": 1,
+      "message": "Given that you construct this at runtime, I\u0027d vouch for runtime lists to generate this.\n\n  this-\u003eForEachBuiltin(\n     [\u003d](Handle\u003cString\u003e name, Handle\u003cObject\u003e builtin_object){\n       ..\n     });",
+      "revId": "4ec0051c53b2ad0d79e1131070b5ce28ad5ef4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
