@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "src/api/api-inl.h"
+#include "src/base/cpu.h"
 #include "src/base/small-vector.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-utils.h"
@@ -268,6 +269,8 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   // Common operators.
   TNode<Smi> TypeGuardUnsignedSmall(TNode<Object> value);
+  TNode<Number> TypeGuardNumber(TNode<Object> value);
+  TNode<String> TypeGuardString(TNode<Object> value);
   TNode<Object> TypeGuardNonInternal(TNode<Object> value);
   TNode<Number> TypeGuardFixedArrayLength(TNode<Object> value);
   TNode<Object> Call4(const Callable& callable, TNode<Context> context,
@@ -522,12 +525,15 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   };
 
   ForBuilder0 ForZeroUntil(TNode<Number> excluded_limit) {
-    TNode<Number> initial_value = ZeroConstant();
+    return ForStartUntil(ZeroConstant(), excluded_limit);
+  }
+
+  ForBuilder0 ForStartUntil(TNode<Number> start, TNode<Number> excluded_limit) {
     auto cond = [=](TNode<Number> i) {
       return NumberLessThan(i, excluded_limit);
     };
     auto step = [=](TNode<Number> i) { return NumberAdd(i, OneConstant()); };
-    return {this, initial_value, cond, step};
+    return {this, start, cond, step};
   }
 
   ForBuilder0 Forever(TNode<Number> initial_value, const StepFunction1& step) {
@@ -1048,6 +1054,14 @@ TNode<Number> JSCallReducerAssembler::CheckBounds(TNode<Number> value,
 
 TNode<Smi> JSCallReducerAssembler::TypeGuardUnsignedSmall(TNode<Object> value) {
   return TNode<Smi>::UncheckedCast(TypeGuard(Type::UnsignedSmall(), value));
+}
+
+TNode<Number> JSCallReducerAssembler::TypeGuardNumber(TNode<Object> value) {
+  return TNode<Smi>::UncheckedCast(TypeGuard(Type::Number(), value));
+}
+
+TNode<String> JSCallReducerAssembler::TypeGuardString(TNode<Object> value) {
+  return TNode<String>::UncheckedCast(TypeGuard(Type::String(), value));
 }
 
 TNode<Object> JSCallReducerAssembler::TypeGuardNonInternal(
@@ -2071,41 +2085,60 @@ namespace {
 Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
                                             ElementsKind elements_kind,
                                             Isolate* isolate) {
+  DCHECK(IsHoleyElementsKind(elements_kind));
   if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
     switch (elements_kind) {
-      case PACKED_SMI_ELEMENTS:
       case HOLEY_SMI_ELEMENTS:
-      case PACKED_ELEMENTS:
       case HOLEY_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIndexOfSmiOrObject);
-      case PACKED_DOUBLE_ELEMENTS:
-        return Builtins::CallableFor(isolate,
-                                     Builtin::kArrayIndexOfPackedDoubles);
-      default:
-        DCHECK_EQ(HOLEY_DOUBLE_ELEMENTS, elements_kind);
+      case HOLEY_DOUBLE_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIndexOfHoleyDoubles);
+      default:
+        UNREACHABLE();
     }
   } else {
     DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
     switch (elements_kind) {
-      case PACKED_SMI_ELEMENTS:
       case HOLEY_SMI_ELEMENTS:
-      case PACKED_ELEMENTS:
       case HOLEY_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIncludesSmiOrObject);
-      case PACKED_DOUBLE_ELEMENTS:
-        return Builtins::CallableFor(isolate,
-                                     Builtin::kArrayIncludesPackedDoubles);
-      default:
-        DCHECK_EQ(HOLEY_DOUBLE_ELEMENTS, elements_kind);
+      case HOLEY_DOUBLE_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIncludesHoleyDoubles);
+      default:
+        UNREACHABLE();
     }
   }
   UNREACHABLE();
+}
+
+ExternalReference GetVectorizedCallableForArrayIndexOfIncludes(
+    ElementsKind kind, base::CPU cpu) {
+  switch (kind) {
+    case PACKED_SMI_ELEMENTS:
+      if (cpu.has_avx2()) {
+        return ExternalReference::array_indexof_includes_packed_smi_avx();
+      } else {
+        return ExternalReference::array_indexof_includes_packed_smi();
+      }
+    case PACKED_DOUBLE_ELEMENTS:
+      if (cpu.has_avx2()) {
+        return ExternalReference::array_indexof_includes_packed_double_avx();
+      } else {
+        return ExternalReference::array_indexof_includes_packed_double();
+      }
+    case PACKED_ELEMENTS:
+      if (cpu.has_avx2()) {
+        return ExternalReference::array_indexof_includes_packed_element_avx();
+      } else {
+        return ExternalReference::array_indexof_includes_packed_element();
+      }
+    default:
+      UNREACHABLE();
+  }
 }
 
 }  // namespace
@@ -2113,18 +2146,14 @@ Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
 TNode<Object>
 IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
     ElementsKind kind, ArrayIndexOfIncludesVariant variant) {
+  // Use vectorization for arrays larger than this.
+  const int vectorization_threshold = 48;
   TNode<Context> context = ContextInput();
   TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
   TNode<Object> search_element = ArgumentOrUndefined(0);
   TNode<Object> from_index = ArgumentOrZero(1);
 
-  // TODO(jgruber): This currently only reduces to a stub call. Create a full
-  // reduction (similar to other higher-order array builtins) instead of
-  // lowering to a builtin call. E.g. Array.p.every and Array.p.some have almost
-  // identical functionality.
-
-  TNode<Number> length = LoadJSArrayLength(receiver, kind);
-  TNode<FixedArrayBase> elements = LoadElements(receiver);
+  TNode<Number> original_length = LoadJSArrayLength(receiver, kind);
 
   const bool have_from_index = ArgumentCount() > 1;
   if (have_from_index) {
@@ -2134,18 +2163,466 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
     // therefore needs to be added to the length. If the result is still
     // negative, it needs to be clamped to 0.
     TNode<Boolean> cond = NumberLessThan(from_index_smi, ZeroConstant());
-    from_index = SelectIf<Number>(cond)
-                     .Then(_ {
-                       return NumberMax(NumberAdd(length, from_index_smi),
-                                        ZeroConstant());
-                     })
-                     .Else(_ { return from_index_smi; })
-                     .ExpectFalse()
-                     .Value();
+    from_index =
+        SelectIf<Number>(cond)
+            .Then(_ {
+              return NumberMax(NumberAdd(original_length, from_index_smi),
+                               ZeroConstant());
+            })
+            .Else(_ { return from_index_smi; })
+            .ExpectFalse()
+            .Value();
   }
 
-  return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
-               context, elements, search_element, length, from_index);
+  base::CPU cpu;
+#ifdef V8_TARGET_ARCH_ARM64
+  // ARM64 always has Neon, so there is no need to use a runtime check here.
+  bool has_neon = true;
+#else
+  bool has_neon = cpu.has_neon() && cpu.architecture() >= 8;
+#endif
+
+  // TODO(dmercadier): consider not vectorizing if search_element is 8 bytes and
+  // only 128-bit registers are available (put otherwise, if search_element is 8
+  // bytes, then only vectorize if AVX are used).
+  bool can_vectorize =
+      (has_neon || cpu.has_sse3()) &&
+      (kind == PACKED_SMI_ELEMENTS || kind == PACKED_ELEMENTS ||
+       kind == PACKED_DOUBLE_ELEMENTS);
+
+  if (IsHoleyElementsKind(kind)) {
+    TNode<FixedArrayBase> elements = LoadElements(receiver);
+    return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+                 context, elements, search_element, original_length,
+                 from_index);
+  }
+
+  auto out = MakeLabel(MachineRepresentation::kTagged);
+
+  DCHECK(IsFastPackedElementsKind(kind));
+
+  Node* fail_value;
+  if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+    fail_value = FalseConstant();
+  } else {
+    fail_value = NumberConstant(-1);
+  }
+  TNode<FixedArrayBase> elements = LoadElements(receiver);
+
+  switch (kind) {
+    case PACKED_SMI_ELEMENTS: {
+      auto inline_loop = MakeLabel();
+
+      TNode<Boolean> is_finite_number = AddNode<Boolean>(graph()->NewNode(
+          simplified()->ObjectIsFiniteNumber(), search_element));
+      GotoIfNot(is_finite_number, &out, fail_value);
+
+      if (can_vectorize) {
+        auto is_number = MakeLabel();
+        auto length_check_label = MakeLabel();
+        auto call_vectorized = MakeLabel();
+        Goto(&length_check_label);
+
+        Bind(&length_check_label);
+        Node* length_check =
+            graph()->NewNode(simplified()->NumberLessThan(), original_length,
+                             SmiConstant(vectorization_threshold));
+        GotoIf(length_check, &inline_loop);
+        Goto(&is_number);
+
+        Bind(&is_number);
+        Node* smi_check =
+            graph()->NewNode(simplified()->ObjectIsSmi(), search_element);
+        GotoIfNot(smi_check, &inline_loop);
+        Goto(&call_vectorized);
+
+        Bind(&call_vectorized);
+        MachineSignature::Builder builder(graph()->zone(), 1, 7);
+        builder.AddReturn(MachineType::TaggedPointer());
+        builder.AddParam(MachineType::TaggedPointer());  // array_start
+        builder.AddParam(MachineType::AnyTagged());      // array_len
+        builder.AddParam(MachineType::AnyTagged());      // from_index
+        builder.AddParam(MachineType::TaggedPointer());  // search_element
+        builder.AddParam(MachineType::TaggedPointer());  // true_constant
+        builder.AddParam(MachineType::TaggedPointer());  // false_constant
+        builder.AddParam(MachineType::AnyTagged());      // is_include
+
+        Node* array_indexof_includes_packed_function = ExternalConstant(
+            GetVectorizedCallableForArrayIndexOfIncludes(kind, cpu));
+        auto call_descriptor =
+            Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+        Node* is_include = jsgraph()->Constant(
+            variant == ArrayIndexOfIncludesVariant::kIncludes);
+
+        TNode<Object> result =
+            Call(common()->Call(call_descriptor),
+                 array_indexof_includes_packed_function, elements,
+                 original_length, from_index, search_element, TrueConstant(),
+                 FalseConstant(), is_include);
+        Goto(&out, result);
+      } else {
+        Goto(&inline_loop);
+      }
+
+      Bind(&inline_loop);
+      TNode<Number> search_element_number = TypeGuardNumber(search_element);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            // if from_index is not smi, it will early bailout, so here
+            // we could LoadElement directly.
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            auto cond = NumberEqual(search_element_number,
+                                    TNode<Number>::UncheckedCast(element));
+
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              GotoIf(cond, &out, TrueConstant());
+            } else {
+              GotoIf(cond, &out, k);
+            }
+          });
+      Goto(&out, fail_value);
+      break;
+    }
+    case PACKED_DOUBLE_ELEMENTS: {
+      auto inline_loop = MakeLabel();
+      auto nan_loop = MakeLabel();
+      TNode<Boolean> is_number = AddNode<Boolean>(
+          graph()->NewNode(simplified()->ObjectIsNumber(), search_element));
+      GotoIfNot(is_number, &out, fail_value);
+
+      TNode<Number> search_element_number = TypeGuardNumber(search_element);
+
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        // https://tc39.es/ecma262/#sec-array.prototype.includes use
+        // SameValueZero, NaN == NaN, so we need to check.
+        TNode<Boolean> is_nan = AddNode<Boolean>(graph()->NewNode(
+            simplified()->NumberIsNaN(), search_element_number));
+        GotoIf(is_nan, &nan_loop);
+      } else {
+        DCHECK(variant == ArrayIndexOfIncludesVariant::kIndexOf);
+        // https://tc39.es/ecma262/#sec-array.prototype.indexOf use
+        // IsStrictEqual, NaN != NaN, NaN compare will be handled by
+        // NumberEqual.
+      }
+
+      if (can_vectorize) {
+        auto length_check_label = MakeLabel();
+        auto call_vectorized = MakeLabel();
+        Goto(&length_check_label);
+
+        Bind(&length_check_label);
+        Node* length_check =
+            graph()->NewNode(simplified()->NumberLessThan(), original_length,
+                             SmiConstant(vectorization_threshold));
+        GotoIf(length_check, &inline_loop);
+        Goto(&call_vectorized);
+        // Calling vectorized function
+        Bind(&call_vectorized);
+
+        MachineSignature::Builder builder(graph()->zone(), 1, 7);
+        builder.AddReturn(MachineType::TaggedPointer());
+        builder.AddParam(MachineType::TaggedPointer());  // array_start
+        builder.AddParam(MachineType::AnyTagged());      // array_len
+        builder.AddParam(MachineType::AnyTagged());      // from_index
+        builder.AddParam(MachineType::TaggedPointer());  // search_element
+        builder.AddParam(MachineType::TaggedPointer());  // true_constant
+        builder.AddParam(MachineType::TaggedPointer());  // false_constant
+        builder.AddParam(MachineType::AnyTagged());      // is_include
+
+        Node* array_indexof_includes_packed_function = ExternalConstant(
+            GetVectorizedCallableForArrayIndexOfIncludes(kind, cpu));
+        auto call_descriptor =
+            Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+        Node* is_include = jsgraph()->Constant(
+            variant == ArrayIndexOfIncludesVariant::kIncludes);
+
+        TNode<Object> result =
+            Call(common()->Call(call_descriptor),
+                 array_indexof_includes_packed_function, elements,
+                 original_length, from_index, search_element, TrueConstant(),
+                 FalseConstant(), is_include);
+        Goto(&out, result);
+      } else {
+        Goto(&inline_loop);
+      }
+
+      Bind(&inline_loop);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            auto cond = NumberEqual(search_element_number,
+                                    TNode<Number>::UncheckedCast(element));
+
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              GotoIf(cond, &out, TrueConstant());
+            } else {
+              GotoIf(cond, &out, k);
+            }
+          });
+      Goto(&out, fail_value);
+
+      // https://tc39.es/ecma262/#sec-array.prototype.includes use
+      // SameValueZero, NaN == NaN, we need to bind nan_loop to check.
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Bind(&nan_loop);
+        ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+            .Do([&](TNode<Number> k) {
+              TNode<Object> element = LoadElement<Object>(
+                  AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+              auto cond = AddNode<Boolean>(
+                  graph()->NewNode(simplified()->NumberIsNaN(),
+                                   TNode<Number>::UncheckedCast(element)));
+              GotoIf(cond, &out, TrueConstant());
+            });
+        Goto(&out, fail_value);
+      }
+      break;
+    }
+    case PACKED_ELEMENTS: {
+      auto inline_loop = MakeLabel();
+      auto number_loop = MakeLabel();
+      auto not_number = MakeLabel();
+      auto string_loop = MakeLabel();
+      auto bigint_loop = MakeLabel();
+      auto ident_loop = MakeLabel();
+
+      auto is_number = AddNode(
+          graph()->NewNode(simplified()->ObjectIsNumber(), search_element));
+      GotoIf(is_number, &number_loop);
+      Goto(&not_number);
+
+      Bind(&not_number);
+      auto is_string = AddNode(
+          graph()->NewNode(simplified()->ObjectIsString(), search_element));
+      GotoIf(is_string, &string_loop);
+      auto is_bigint = AddNode(
+          graph()->NewNode(simplified()->ObjectIsBigInt(), search_element));
+      GotoIf(is_bigint, &bigint_loop);
+
+      Goto(&ident_loop);
+      Bind(&ident_loop);
+
+      // This is the only case of PACKED_ELEMENT that we can efficiently
+      // vectorize, because it's the only case where the comparison is a simple
+      // 32-bit or 64-bit == (rather than having to check the types of the
+      // operands, and doing complex String/BigInt/HeapNumber comparison).
+      if (can_vectorize) {
+        auto length_check_label = MakeLabel();
+        auto call_vectorized = MakeLabel();
+        Goto(&length_check_label);
+
+        Bind(&length_check_label);
+        Node* length_check =
+            graph()->NewNode(simplified()->NumberLessThan(), original_length,
+                             SmiConstant(vectorization_threshold));
+        GotoIf(length_check, &inline_loop);
+        Goto(&call_vectorized);
+
+        // Calling vectorized function
+        Bind(&call_vectorized);
+        MachineSignature::Builder builder(graph()->zone(), 1, 7);
+        builder.AddReturn(MachineType::TaggedPointer());
+        builder.AddParam(MachineType::TaggedPointer());  // array_start
+        builder.AddParam(MachineType::AnyTagged());      // array_len
+        builder.AddParam(MachineType::AnyTagged());      // from_index
+        builder.AddParam(MachineType::TaggedPointer());  // search_element
+        builder.AddParam(MachineType::TaggedPointer());  // true_constant
+        builder.AddParam(MachineType::TaggedPointer());  // false_constant
+        builder.AddParam(MachineType::AnyTagged());      // is_include
+
+        Node* array_indexof_includes_packed_function = ExternalConstant(
+            GetVectorizedCallableForArrayIndexOfIncludes(kind, cpu));
+        auto call_descriptor =
+            Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+        Node* is_include = jsgraph()->Constant(
+            variant == ArrayIndexOfIncludesVariant::kIncludes);
+
+        TNode<Object> result =
+            Call(common()->Call(call_descriptor),
+                 array_indexof_includes_packed_function, elements,
+                 original_length, from_index, search_element, TrueConstant(),
+                 FalseConstant(), is_include);
+        Goto(&out, result);
+      } else {
+        Goto(&inline_loop);
+      }
+
+      Bind(&inline_loop);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            // if from_index is not smi, it will early bailout, so here
+            // we could LoadElement directly.
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+            auto cond = AddNode(graph()->NewNode(simplified()->ReferenceEqual(),
+                                                 search_element, element));
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              GotoIf(cond, &out, TrueConstant());
+            } else {
+              GotoIf(cond, &out, k);
+            }
+          });
+
+      Goto(&out, fail_value);
+
+      Bind(&number_loop);
+      TNode<Number> search_element_number = TypeGuardNumber(search_element);
+
+      auto nan_loop = MakeLabel();
+
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        // https://tc39.es/ecma262/#sec-array.prototype.includes use
+        // SameValueZero, NaN == NaN, so we need to check.
+        auto is_nan = AddNode(graph()->NewNode(simplified()->NumberIsNaN(),
+                                               search_element_number));
+        GotoIf(is_nan, &nan_loop);
+      } else {
+        DCHECK(variant == ArrayIndexOfIncludesVariant::kIndexOf);
+        // https://tc39.es/ecma262/#sec-array.prototype.indexOf use
+        // IsStrictEqual, NaN != NaN, NaN compare will be handled by
+        // NumberEqual.
+      }
+
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            auto continue_label = MakeLabel();
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            auto is_number = AddNode(
+                graph()->NewNode(simplified()->ObjectIsNumber(), element));
+
+            GotoIfNot(is_number, &continue_label);
+
+            TNode<Number> element_number = TypeGuardNumber(element);
+            auto cond = NumberEqual(search_element_number, element_number);
+            GotoIfNot(cond, &continue_label);
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              Goto(&out, TrueConstant());
+            } else {
+              Goto(&out, k);
+            }
+
+            Bind(&continue_label);
+          });
+      Goto(&out, fail_value);
+
+      // https://tc39.es/ecma262/#sec-array.prototype.includes use
+      // SameValueZero, NaN == NaN, we need to bind nan_loop to check.
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Bind(&nan_loop);
+        ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+            .Do([&](TNode<Number> k) {
+              TNode<Object> element = LoadElement<Object>(
+                  AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+              auto cond = AddNode<Boolean>(
+                  graph()->NewNode(simplified()->ObjectIsNaN(), element));
+              GotoIf(cond, &out, TrueConstant());
+            });
+        Goto(&out, fail_value);
+      }
+
+      Bind(&string_loop);
+      TNode<String> search_element_string = TypeGuardString(search_element);
+      TNode<Number> search_element_length = StringLength(search_element_string);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            auto continue_label = MakeLabel();
+            auto string_check_label = MakeLabel();
+            auto length_check_label = MakeLabel();
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            // Checking if references are equal.
+            auto ref_equal = AddNode(graph()->NewNode(
+                simplified()->ReferenceEqual(), search_element, element));
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              GotoIf(ref_equal, &out, TrueConstant());
+            } else {
+              GotoIf(ref_equal, &out, k);
+            }
+            Goto(&string_check_label);
+
+            // Checking if |element| is a string.
+            Bind(&string_check_label);
+            auto is_string = AddNode(
+                graph()->NewNode(simplified()->ObjectIsString(), element));
+
+            GotoIfNot(is_string, &continue_label);
+            Goto(&length_check_label);
+
+            // Checking if both strings have the same length.
+            Bind(&length_check_label);
+            TNode<String> element_string = TypeGuardString(element);
+            TNode<Number> element_length = StringLength(element_string);
+            auto length_equal =
+                NumberEqual(search_element_length, element_length);
+            GotoIfNot(length_equal, &continue_label);
+
+            // Falling back to slow string comparison.
+            auto cond = AddNode(graph()->NewNode(simplified()->StringEqual(),
+                                                 element_string,
+                                                 search_element_string));
+            GotoIfNot(cond, &continue_label);
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              Goto(&out, TrueConstant());
+            } else {
+              Goto(&out, k);
+            }
+
+            Bind(&continue_label);
+          });
+      Goto(&out, fail_value);
+
+      Bind(&bigint_loop);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            auto continue_label = MakeLabel();
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+            auto is_bigint = AddNode(
+                graph()->NewNode(simplified()->ObjectIsBigInt(), element));
+
+            GotoIfNot(is_bigint, &continue_label);
+            auto cond = AddNode<Object>(graph()->NewNode(
+                javascript()->CallRuntime(Runtime::kBigIntEqualToBigInt, 2),
+                search_element, element, context, FrameStateInput(), effect(),
+                control()));
+
+            GotoIfNot(ToBoolean(cond), &continue_label);
+            if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+              Goto(&out, TrueConstant());
+            } else {
+              Goto(&out, k);
+            }
+
+            Bind(&continue_label);
+          });
+      Goto(&out, fail_value);
+      break;
+    }
+    default: {
+      UNREACHABLE();
+    }
+  }
+  Bind(&out);
+  if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+    return out.PhiAt<Boolean>(0);
+  } else {
+    return out.PhiAt<Number>(0);
+  }
+
+  // return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+  //              context, elements, search_element, length, from_index);
 }
 
 namespace {
