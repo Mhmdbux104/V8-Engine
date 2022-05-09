@@ -278,6 +278,30 @@
       },
       "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5577277a_4825e871",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-09T09:24:47Z",
+      "side": 1,
+      "message": "Cool, makes sense :) Thanks for investigating!",
+      "parentUuid": "290bddf1_b977dbfd",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1941,
+        "endChar": 67
+      },
+      "revId": "b39e9bf8a8db8ea34e4077eb779290c82d7d62c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
