@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "c0aeee8e3301a54cbe80ed82e24c5c93342189b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fae531e_3e6572ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T11:21:33Z",
+      "side": 1,
+      "message": "looks like gcmole will run as part of the \"v8_linux_rel_ng_triggered\" so you should get it enabled automatically if you run try jobs",
+      "revId": "c0aeee8e3301a54cbe80ed82e24c5c93342189b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
