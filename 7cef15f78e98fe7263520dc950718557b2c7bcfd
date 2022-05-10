@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c8fa31_27bce181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e495280_30a6a89b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "Could you intend it like this:\n\n```\n// If dense array\n//   - For each element\n//     - Serialized value\n```\n\nThat way it\u0027s clear where the \"if\" ends, e.g., if at the bottom there were some data common to both sparse and dense arrays.",
+      "range": {
+        "startLine": 1231,
+        "startChar": 0,
+        "endLine": 1237,
+        "endChar": 23
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8667a6_d541c4f8",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "This function is getting long, would be nice to have ReadDenseArrayElements() and ReadSparseArrayElements.",
+      "range": {
+        "startLine": 2479,
+        "startChar": 25,
+        "endLine": 2479,
+        "endChar": 26
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4922e0f_b16e3138",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "Might we have a case where in the snapshot there\u0027s a dense array, but it\u0027s so big that it has to be made dictionary mode in V8? Or would such an array be unrealistically big? Either way, could you add a comment?",
+      "range": {
+        "startLine": 2480,
+        "startChar": 41,
+        "endLine": 2480,
+        "endChar": 42
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba531870_66b7a97f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "Would it work to revert this change (keep using raw_deferred_references) and reload raw_deferred_references after the part which potentially allocates? Is gcmole clever enough to realize it\u0027s not an error? You have permissions to run the gcmole try jobs, right?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 42,
+        "endLine": 2853,
+        "endChar": 44
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3577de6f_83584fb2",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-10T09:13:24Z",
+      "side": 1,
+      "message": "Style nit: extra new lines",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 0
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
