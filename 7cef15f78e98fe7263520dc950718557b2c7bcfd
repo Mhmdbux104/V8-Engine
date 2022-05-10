@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f9b243_1a57fe10",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-10T11:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e495280_30a6a89b",
+      "range": {
+        "startLine": 1231,
+        "startChar": 0,
+        "endLine": 1237,
+        "endChar": 23
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8667a6_d541c4f8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-10T09:13:24Z",
       "side": 1,
       "message": "This function is getting long, would be nice to have ReadDenseArrayElements() and ReadSparseArrayElements.",
+      "range": {
+        "startLine": 2479,
+        "startChar": 25,
+        "endLine": 2479,
+        "endChar": 26
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164caec7_f5017340",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-10T11:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8667a6_d541c4f8",
       "range": {
         "startLine": 2479,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a463c518_9120a032",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-10T11:19:12Z",
+      "side": 1,
+      "message": "Done. Thanks! Add a comment here first. I\u0027ll fix this in the follow-up CL.",
+      "parentUuid": "c4922e0f_b16e3138",
+      "range": {
+        "startLine": 2480,
+        "startChar": 41,
+        "endLine": 2480,
+        "endChar": 42
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba531870_66b7a97f",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c71b22e_f80fde3f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-10T11:19:12Z",
+      "side": 1,
+      "message": "Done. Thanks! I\u0027ll try the gcmole jobs.",
+      "parentUuid": "ba531870_66b7a97f",
+      "range": {
+        "startLine": 2853,
+        "startChar": 42,
+        "endLine": 2853,
+        "endChar": 44
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3577de6f_83584fb2",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-05-10T09:13:24Z",
       "side": 1,
       "message": "Style nit: extra new lines",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 0
+      },
+      "revId": "7cef15f78e98fe7263520dc950718557b2c7bcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f5d161_e84e9d7b",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-10T11:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3577de6f_83584fb2",
       "range": {
         "startLine": 162,
         "startChar": 0,
