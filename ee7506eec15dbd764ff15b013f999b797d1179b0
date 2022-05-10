@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2859daf5_4e495f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-10T14:03:18Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3340506_db14186a",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-10T14:03:18Z",
+      "side": 1,
+      "message": "I preserved this behavior for now, but we really should just use `exposeInternals` going forward.",
+      "range": {
+        "startLine": 279,
+        "startChar": 17,
+        "endLine": 279,
+        "endChar": 20
+      },
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
