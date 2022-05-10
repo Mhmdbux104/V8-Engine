@@ -55,7 +55,11 @@ void WebSnapshotSerializerDeserializer::IterateBuiltinObjects(
   func(roots.Error_string(), isolate_->context().error_function());
   func(*factory()->NewStringFromAsciiChecked("Error.prototype"),
        isolate_->context().error_function().instance_prototype());
-  STATIC_ASSERT(kBuiltinObjectCount == 2);
+  func(roots.Object_string(), isolate_->context().object_function());
+  func(*factory()->NewStringFromAsciiChecked("Object.prototype"),
+       isolate_->context().initial_object_prototype());
+
+  STATIC_ASSERT(kBuiltinObjectCount == 4);
 }
 
 uint32_t WebSnapshotSerializerDeserializer::FunctionKindToFunctionFlags(
@@ -429,7 +433,7 @@ void WebSnapshotSerializer::WriteSnapshot(uint8_t*& buffer,
       context_serializer_.buffer_size_ + function_serializer_.buffer_size_ +
       class_serializer_.buffer_size_ + array_serializer_.buffer_size_ +
       object_serializer_.buffer_size_ + export_serializer_.buffer_size_ +
-      8 * sizeof(uint32_t);
+      10 * sizeof(uint32_t);
   if (total_serializer.ExpandBuffer(needed_size).IsNothing()) {
     Throw("Out of memory");
     return;
@@ -520,31 +524,14 @@ void WebSnapshotSerializer::SerializeSymbol(Handle<Symbol> symbol) {
                   symbol_serializer_);
   }
 }
-void WebSnapshotSerializer::SerializeObjectPrototype(
-    Handle<Map> map, ValueSerializer& serializer) {
-  if (map->prototype() ==
-      isolate_->native_context()->initial_object_prototype()) {
-    serializer.WriteUint32(0);
-  } else {
-    // TODO(v8:11525): Support non-JSObject prototypes, at least null. Recognize
-    // well-known objects to that we don't end up encoding them in the snapshot.
-    if (!map->prototype().IsJSObject()) {
-      Throw("Non-JSObject __proto__s not supported");
-      return;
-    }
-    uint32_t prototype_id = GetObjectId(JSObject::cast(map->prototype()));
-    serializer.WriteUint32(prototype_id + 1);
-  }
-}
 
 // Format (serialized shape):
 // - PropertyAttributesType
-// - 0 if the __proto__ is Object.prototype, 1 + object id for the __proto__
-//   otherwise
 // - Property count
 // - For each property
 //   - Name: STRING_ID + String id or SYMBOL_ID + Symbol id or in-place string
 //   - If the PropertyAttributesType is CUSTOM: attributes
+// - __proto__: Serialized value
 void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
   DCHECK(!map->is_dictionary_map());
   int first_custom_index = -1;
@@ -574,7 +561,7 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
   map_serializer_.WriteUint32(first_custom_index == -1
                                   ? PropertyAttributesType::DEFAULT
                                   : PropertyAttributesType::CUSTOM);
-  SerializeObjectPrototype(map, map_serializer_);
+
   map_serializer_.WriteUint32(static_cast<uint32_t>(keys.size()));
 
   uint32_t default_flags = GetDefaultAttributeFlags();
@@ -596,6 +583,8 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
       }
     }
   }
+
+  WriteValue(handle(map->prototype(), isolate_), map_serializer_);
 }
 
 void WebSnapshotSerializer::SerializeBuiltinObject(uint32_t name_id) {
@@ -743,6 +732,7 @@ void WebSnapshotSerializer::Discover(Handle<HeapObject> start_object) {
         DiscoverClass(Handle<JSFunction>::cast(object));
         break;
       case JS_OBJECT_TYPE:
+      case JS_OBJECT_PROTOTYPE_TYPE:
         DiscoverObject(Handle<JSObject>::cast(object));
         break;
       case JS_ARRAY_TYPE:
@@ -1016,10 +1006,7 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
   DiscoverMap(map);
 
   // Discover __proto__.
-  if (map->prototype() !=
-      isolate_->native_context()->initial_object_prototype()) {
-    discovery_queue_.push(handle(map->prototype(), isolate_));
-  }
+  discovery_queue_.push(handle(map->prototype(), isolate_));
 
   if (object->HasFastProperties()) {
     // Discover property values.
@@ -1056,6 +1043,9 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
 }
 
 bool WebSnapshotSerializer::DiscoverIfBuiltinObject(Handle<HeapObject> object) {
+  // TODO(v8:11525): Consider speccing a set of fixed builtins (such as
+  // Object.prototype) for objects which are almost always included in the
+  // snapshot.
   uint32_t name_index;
   if (!GetBuiltinObjectNameIndex(*object, name_index)) {
     return false;
@@ -1218,18 +1208,16 @@ void WebSnapshotSerializer::SerializeObjectPropertiesWithDictionaryMap(T dict) {
 // Format (serialized object):
 // - 0 if there's no shape (dictionary map), 1 + shape id otherwise
 // If has shape
-// - For each property:
-//   - Serialized value
+//   - For each property:
+//     - Serialized value
 // Else (dictionary map)
-//  - 0 if the __proto__ is Object.prototype, 1 + object id for the __proto__
-//   otherwise
-// - PropertyAttributesType
-// - Property count
-// - For each property
-//   - Name: STRING_ID + String id or SYMBOL_ID + Symbol id or in-place string
-//   - Serialized value
-//   - If the PropertyAttributesType is CUSTOM: attributes
-
+//   - PropertyAttributesType
+//   - Property count
+//   - For each property
+//     - Name: STRING_ID + String id or SYMBOL_ID + Symbol id or in-place string
+//     - Serialized value
+//     - If the PropertyAttributesType is CUSTOM: attributes
+//   - __proto__: serialized value
 // - Max element index + 1 (or 0 if there are no elements)
 // - For each element:
 //   - Index
@@ -1255,7 +1243,6 @@ void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
       WriteValue(value, object_serializer_);
     }
   } else {
-    SerializeObjectPrototype(map, object_serializer_);
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       Handle<SwissNameDictionary> swiss_dictionary =
           handle(object->property_dictionary_swiss(), isolate_);
@@ -1265,6 +1252,7 @@ void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
           handle(object->property_dictionary(), isolate_);
       SerializeObjectPropertiesWithDictionaryMap(dictionary);
     }
+    WriteValue(handle(map->prototype(), isolate_), object_serializer_);
   }
 
   // Elements.
@@ -1917,13 +1905,6 @@ void WebSnapshotDeserializer::DeserializeMaps() {
   for (uint32_t i = 0; i < map_count_; ++i) {
     bool has_custom_property_attributes = ReadMapType();
 
-    uint32_t prototype_id;
-    if (!deserializer_.ReadUint32(&prototype_id) ||
-        prototype_id > kMaxItemCount) {
-      Throw("Malformed shape");
-      return;
-    }
-
     uint32_t property_count;
     if (!deserializer_.ReadUint32(&property_count)) {
       Throw("Malformed shape");
@@ -1939,17 +1920,8 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     }
 
     if (property_count == 0) {
-      if (prototype_id == 0) {
-        DisallowGarbageCollection no_gc;
-        Map empty_map =
-            isolate_->native_context()->object_function().initial_map();
-        maps_.set(i, empty_map);
-      } else {
-        Handle<Map> map = factory()->NewMap(
-            JS_OBJECT_TYPE, JSObject::kHeaderSize, HOLEY_ELEMENTS, 0);
-        DeserializeObjectPrototype(map, prototype_id);
-        maps_.set(i, *map);
-      }
+      Handle<Map> map = DeserializeObjectPrototypeAndCreateEmptyMap();
+      maps_.set(i, *map);
       continue;
     }
 
@@ -1988,7 +1960,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
                                         HOLEY_ELEMENTS, 0);
     map->InitializeDescriptors(isolate_, *descriptors);
     // TODO(v8:11525): Set 'constructor'.
-    DeserializeObjectPrototype(map, prototype_id);
+    DeserializeObjectPrototype(map);
     maps_.set(i, *map);
   }
 }
@@ -2374,26 +2346,50 @@ void WebSnapshotDeserializer::DeserializeClasses() {
   }
 }
 
-void WebSnapshotDeserializer::DeserializeObjectPrototype(
-    Handle<Map> map, uint32_t prototype_id) {
-  if (prototype_id == 0) {
-    // Use Object.prototype as the prototype.
-    Map::SetPrototype(
-        isolate_, map,
-        handle(isolate_->native_context()->initial_object_prototype(),
-               isolate_));
-  } else {
-    // TODO(v8::11525): Implement stricter checks, e.g., disallow cycles.
-    --prototype_id;
-    if (prototype_id < current_object_count_) {
-      HeapObject prototype = HeapObject::cast(objects_.get(prototype_id));
-      prototype.map().set_is_prototype_map(true);
-      Map::SetPrototype(isolate_, map, handle(prototype, isolate_));
+void WebSnapshotDeserializer::DeserializeObjectPrototype(Handle<Map> map) {
+  bool was_deferred = false;
+  Object prototype = ReadValue(map, 0, InternalizeStrings::kNo, &was_deferred);
+  if (!was_deferred) {
+    if (prototype.IsJSObject()) {
+      HeapObject::cast(prototype).map().set_is_prototype_map(true);
+      Map::SetPrototype(isolate_, map,
+                        handle(JSObject::cast(prototype), isolate_));
+    } else if (prototype.IsNull()) {
+      map->set_prototype(HeapObject::cast(prototype));
     } else {
-      // The object hasn't been deserialized yet.
-      AddDeferredReference(map, 0, OBJECT_ID, prototype_id);
+      Throw("Invalid prototype");
     }
   }
+}
+
+Handle<Map>
+WebSnapshotDeserializer::DeserializeObjectPrototypeAndCreateEmptyMap() {
+  bool was_deferred = false;
+  Handle<Map> map = factory()->NewMap(JS_OBJECT_TYPE, JSObject::kHeaderSize,
+                                      HOLEY_ELEMENTS, 0);
+  Object prototype = ReadValue(map, 0, InternalizeStrings::kNo, &was_deferred);
+  // If we got a deferred reference, the prototype cannot be a builtin; those
+  // references aren't deferred.
+  // TODO(v8:11525): if the object order is relaxed, it's possible to have a
+  // deferred reference to Object.prototype, and we'll need to recognize and
+  // handle that case.
+  if (prototype == isolate_->context().initial_object_prototype()) {
+    // TODO(v8:11525): Avoid map creation (above) in this case.
+    return handle(isolate_->native_context()->object_function().initial_map(),
+                  isolate_);
+  }
+  if (!was_deferred) {
+    if (prototype.IsJSObject()) {
+      HeapObject::cast(prototype).map().set_is_prototype_map(true);
+      Map::SetPrototype(isolate_, map,
+                        handle(JSObject::cast(prototype), isolate_));
+    } else if (prototype.IsNull()) {
+      map->set_prototype(HeapObject::cast(prototype));
+    } else {
+      Throw("Invalid prototype");
+    }
+  }
+  return map;
 }
 
 template <typename T>
@@ -2499,12 +2495,6 @@ void WebSnapshotDeserializer::DeserializeObjects() {
                                           HOLEY_ELEMENTS, 0);
       map->set_may_have_interesting_symbols(true);
       map->set_is_dictionary_map(true);
-      uint32_t prototype_id;
-      if (!deserializer_.ReadUint32(&prototype_id)) {
-        Throw("Malformed prototype id");
-        return;
-      }
-      DeserializeObjectPrototype(map, prototype_id);
 
       bool has_custom_property_attributes = ReadMapType();
 
@@ -2535,6 +2525,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
         object = factory()->NewJSObjectFromMap(map);
         object->SetProperties(*dictionary);
       }
+      DeserializeObjectPrototype(map);
     }
     DCHECK(!object->is_null());
     uint32_t max_element_index = 0;
@@ -2692,7 +2683,7 @@ void WebSnapshotDeserializer::DeserializeExports(bool skip_exports) {
 
 Object WebSnapshotDeserializer::ReadValue(
     Handle<HeapObject> container, uint32_t container_index,
-    InternalizeStrings internalize_strings) {
+    InternalizeStrings internalize_strings, bool* was_deferred) {
   uint32_t value_type;
   // TODO(v8:11525): Consider adding a ReadByte.
   if (!deserializer_.ReadUint32(&value_type)) {
@@ -2719,13 +2710,13 @@ Object WebSnapshotDeserializer::ReadValue(
     case ValueType::STRING_ID:
       return ReadString(internalize_strings);
     case ValueType::ARRAY_ID:
-      return ReadArray(container, container_index);
+      return ReadArray(container, container_index, was_deferred);
     case ValueType::OBJECT_ID:
-      return ReadObject(container, container_index);
+      return ReadObject(container, container_index, was_deferred);
     case ValueType::FUNCTION_ID:
-      return ReadFunction(container, container_index);
+      return ReadFunction(container, container_index, was_deferred);
     case ValueType::CLASS_ID:
-      return ReadClass(container, container_index);
+      return ReadClass(container, container_index, was_deferred);
     case ValueType::REGEXP:
       return ReadRegexp();
     case ValueType::SYMBOL_ID:
@@ -2762,7 +2753,7 @@ Object WebSnapshotDeserializer::ReadNumber() {
 }
 
 Object WebSnapshotDeserializer::ReadArray(Handle<HeapObject> container,
-                                          uint32_t index) {
+                                          uint32_t index, bool* was_deferred) {
   uint32_t array_id;
   if (!deserializer_.ReadUint32(&array_id) || array_id >= kMaxItemCount) {
     Throw("Malformed variable");
@@ -2772,11 +2763,14 @@ Object WebSnapshotDeserializer::ReadArray(Handle<HeapObject> container,
     return arrays_.get(array_id);
   }
   // The array hasn't been deserialized yet.
+  if (was_deferred != nullptr) {
+    *was_deferred = true;
+  }
   return AddDeferredReference(container, index, ARRAY_ID, array_id);
 }
 
 Object WebSnapshotDeserializer::ReadObject(Handle<HeapObject> container,
-                                           uint32_t index) {
+                                           uint32_t index, bool* was_deferred) {
   uint32_t object_id;
   if (!deserializer_.ReadUint32(&object_id) || object_id > kMaxItemCount) {
     Throw("Malformed variable");
@@ -2786,11 +2780,16 @@ Object WebSnapshotDeserializer::ReadObject(Handle<HeapObject> container,
     return objects_.get(object_id);
   }
   // The object hasn't been deserialized yet.
+  if (was_deferred != nullptr) {
+    *was_deferred = true;
+  }
+
   return AddDeferredReference(container, index, OBJECT_ID, object_id);
 }
 
 Object WebSnapshotDeserializer::ReadFunction(Handle<HeapObject> container,
-                                             uint32_t index) {
+                                             uint32_t index,
+                                             bool* was_deferred) {
   uint32_t function_id;
   if (!deserializer_.ReadUint32(&function_id) ||
       function_id >= function_count_) {
@@ -2801,11 +2800,15 @@ Object WebSnapshotDeserializer::ReadFunction(Handle<HeapObject> container,
     return functions_.get(function_id);
   }
   // The function hasn't been deserialized yet.
+  if (was_deferred != nullptr) {
+    *was_deferred = true;
+  }
+
   return AddDeferredReference(container, index, FUNCTION_ID, function_id);
 }
 
 Object WebSnapshotDeserializer::ReadClass(Handle<HeapObject> container,
-                                          uint32_t index) {
+                                          uint32_t index, bool* was_deferred) {
   uint32_t class_id;
   if (!deserializer_.ReadUint32(&class_id) || class_id >= kMaxItemCount) {
     Throw("Malformed object property");
@@ -2815,6 +2818,10 @@ Object WebSnapshotDeserializer::ReadClass(Handle<HeapObject> container,
     return classes_.get(class_id);
   }
   // The class hasn't been deserialized yet.
+  if (was_deferred != nullptr) {
+    *was_deferred = true;
+  }
+
   return AddDeferredReference(container, index, CLASS_ID, class_id);
 }
 
