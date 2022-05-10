@@ -2255,6 +2255,14 @@ std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
 unsigned CodeRef::GetInlinedBytecodeSize() const {
   unsigned value = object()->inlined_bytecode_size();
   if (value > 0) {
+    value = object()->marked_for_deoptimization() ? 0 : value;
+  }
+  return value;
+}
+
+float CodeRef::GetMaxInlinedFrequency() const {
+  float value = object()->max_inlined_frequency();
+  if (value > 0) {
     // Don't report inlined bytecode size if the code object was already
     // deoptimized.
     value = object()->marked_for_deoptimization() ? 0 : value;
