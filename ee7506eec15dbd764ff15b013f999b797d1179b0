@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40521670_44b28d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-10T14:35:48Z",
+      "side": 1,
+      "message": "CL lgtm % nits.\n\nWould it be possible to add an inspector protocol test for this? We have some precedence to modify the `inspector-test` binary to add embedder stuff that tests can then use. See e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/test/inspector/inspector-test.cc;l\u003d513-515;drc\u003df6cb798753f7fe0fa2ff5e67de82c8d047829d56. Which we added for another feature to simulate embedder C++ frames on the stack.",
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a349f7b_d71ba901",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-10T14:35:48Z",
+      "side": 1,
+      "message": "nit: We should mark both new parameters as `experimental` if we are not 100% about semantics yet and the behavior might keep changing.",
+      "range": {
+        "startLine": 733,
+        "startChar": 23,
+        "endLine": 733,
+        "endChar": 38
+      },
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3340506_db14186a",
         "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
         "patchSetId": 3
@@ -31,6 +71,30 @@
       "writtenOn": "2022-05-10T14:03:18Z",
       "side": 1,
       "message": "I preserved this behavior for now, but we really should just use `exposeInternals` going forward.",
+      "range": {
+        "startLine": 279,
+        "startChar": 17,
+        "endLine": 279,
+        "endChar": 20
+      },
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728ce4bb_03af80fc",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-05-10T14:35:48Z",
+      "side": 1,
+      "message": "Ack. We give it a release or two and then we can remove the old parameter alltogether.",
+      "parentUuid": "c3340506_db14186a",
       "range": {
         "startLine": 279,
         "startChar": 17,
