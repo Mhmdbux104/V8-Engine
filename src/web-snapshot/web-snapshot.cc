@@ -1939,10 +1939,17 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     }
 
     if (property_count == 0) {
-      DisallowGarbageCollection no_gc;
-      Map empty_map =
-          isolate_->native_context()->object_function().initial_map();
-      maps_.set(i, empty_map);
+      if (prototype_id == 0) {
+        DisallowGarbageCollection no_gc;
+        Map empty_map =
+            isolate_->native_context()->object_function().initial_map();
+        maps_.set(i, empty_map);
+      } else {
+        Handle<Map> map = factory()->NewMap(
+            JS_OBJECT_TYPE, JSObject::kHeaderSize, HOLEY_ELEMENTS, 0);
+        DeserializeObjectPrototype(map, prototype_id);
+        maps_.set(i, *map);
+      }
       continue;
     }
 
