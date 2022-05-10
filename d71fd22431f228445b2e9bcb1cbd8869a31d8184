@@ -16,6 +16,24 @@
       "message": "LGTM, thanks!\n\n(Nit: use `No-Try: True` for gm.py changes to save CQ resources.)",
       "revId": "d71fd22431f228445b2e9bcb1cbd8869a31d8184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161ccb72_62802b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-10T13:31:02Z",
+      "side": 1,
+      "message": "Ups, true, I was on auto-pilot :D",
+      "parentUuid": "1406cc68_165b2f86",
+      "revId": "d71fd22431f228445b2e9bcb1cbd8869a31d8184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
