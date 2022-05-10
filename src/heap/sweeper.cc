@@ -220,15 +220,13 @@ bool Sweeper::AreSweeperTasksRunning() {
   return job_handle_ && job_handle_->IsValid() && job_handle_->IsActive();
 }
 
-V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
-    Address free_start, Address free_end, Page* page, Space* space,
-    FreeSpaceTreatmentMode free_space_treatment_mode) {
+V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(Address free_start,
+                                                    Address free_end,
+                                                    Page* page, Space* space) {
   CHECK_GT(free_end, free_start);
   size_t freed_bytes = 0;
   size_t size = static_cast<size_t>(free_end - free_start);
-  if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
-    ZapCode(free_start, size);
-  }
+  // Make free memory iterable and zap it.
   page->heap()->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
   freed_bytes =
       reinterpret_cast<PagedSpace*>(space)->UnaccountedFree(free_start, size);
@@ -308,8 +306,7 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(Page* page,
   DCHECK_EQ(live_bytes, page->allocated_bytes());
 }
 
-int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-                      SweepingMode sweeping_mode,
+int Sweeper::RawSweep(Page* p, SweepingMode sweeping_mode,
                       const base::MutexGuard& page_guard) {
   Space* space = p->owner();
   DCHECK_NOT_NULL(space);
@@ -382,8 +379,7 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
     if (free_end != free_start) {
       max_freed_bytes =
           std::max(max_freed_bytes,
-                   FreeAndProcessFreedMemory(free_start, free_end, p, space,
-                                             free_space_treatment_mode));
+                   FreeAndProcessFreedMemory(free_start, free_end, p, space));
       CleanupRememberedSetEntriesForFreedMemory(
           free_start, free_end, p, record_free_ranges, &free_ranges_map,
           sweeping_mode, &invalidated_old_to_new_cleanup,
@@ -411,8 +407,7 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   if (free_end != free_start) {
     max_freed_bytes =
         std::max(max_freed_bytes,
-                 FreeAndProcessFreedMemory(free_start, free_end, p, space,
-                                           free_space_treatment_mode));
+                 FreeAndProcessFreedMemory(free_start, free_end, p, space));
     CleanupRememberedSetEntriesForFreedMemory(
         free_start, free_end, p, record_free_ranges, &free_ranges_map,
         sweeping_mode, &invalidated_old_to_new_cleanup,
@@ -510,10 +505,7 @@ int Sweeper::ParallelSweepPage(Page* page, AllocationSpace identity,
               page->concurrent_sweeping_state());
     page->set_concurrent_sweeping_state(
         Page::ConcurrentSweepingState::kInProgress);
-    const FreeSpaceTreatmentMode free_space_treatment_mode =
-        Heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
-                                 : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-    max_freed = RawSweep(page, free_space_treatment_mode, sweeping_mode, guard);
+    max_freed = RawSweep(page, sweeping_mode, guard);
     DCHECK(page->SweepingDone());
   }
 

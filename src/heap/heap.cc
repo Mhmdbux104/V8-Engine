@@ -3349,8 +3349,8 @@ void Heap::CreateFillerObjectAtBackground(Address addr, int size) {
 void Heap::CreateFillerObjectAtSweeper(Address addr, int size) {
   // Do not verify whether slots are cleared here: the concurrent sweeper is not
   // allowed to access the main thread's remembered set.
-  CreateFillerObjectAtRaw(addr, size,
-                          ClearFreedMemoryMode::kDontClearFreedMemory,
+  // The sweeper always zaps freed memory.
+  CreateFillerObjectAtRaw(addr, size, ClearFreedMemoryMode::kClearFreedMemory,
                           ClearRecordedSlots::kNo, VerifyNoSlotsRecorded::kNo);
 }
 
