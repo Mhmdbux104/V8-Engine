@@ -1939,10 +1939,17 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     }
 
     if (property_count == 0) {
-      DisallowGarbageCollection no_gc;
-      Map empty_map =
-          isolate_->native_context()->object_function().initial_map();
-      maps_.set(i, empty_map);
+      if (prototype_id == 0) {
+        DisallowGarbageCollection no_gc;
+        Map empty_map =
+            isolate_->native_context()->object_function().initial_map();
+        maps_.set(i, empty_map);
+      } else {
+        Handle<Map> map = factory()->NewMap(
+            JS_OBJECT_TYPE, JSObject::kHeaderSize, HOLEY_ELEMENTS, 0);
+        DeserializeObjectPrototype(map, prototype_id);
+        maps_.set(i, *map);
+      }
       continue;
     }
 
@@ -2377,8 +2384,10 @@ void WebSnapshotDeserializer::DeserializeObjectPrototype(
     // TODO(v8::11525): Implement stricter checks, e.g., disallow cycles.
     --prototype_id;
     if (prototype_id < current_object_count_) {
-      map->set_prototype(HeapObject::cast(objects_.get(prototype_id)),
-                         UPDATE_WRITE_BARRIER);
+      DisallowGarbageCollection no_gc;
+      HeapObject prototype = HeapObject::cast(objects_.get(prototype_id));
+      prototype.map().set_is_prototype_map(true);
+      map->set_prototype(prototype, UPDATE_WRITE_BARRIER);
     } else {
       // The object hasn't been deserialized yet.
       AddDeferredReference(map, 0, OBJECT_ID, prototype_id);
@@ -2997,8 +3006,9 @@ void WebSnapshotDeserializer::ProcessDeferredReferences() {
       // The only deferred reference allowed for a Map is the __proto__.
       DCHECK_EQ(index, 0);
       DCHECK(target.IsJSReceiver());
-      Map::cast(container).set_prototype(HeapObject::cast(target),
-                                         UPDATE_WRITE_BARRIER);
+      HeapObject prototype = HeapObject::cast(target);
+      prototype.map().set_is_prototype_map(true);
+      Map::cast(container).set_prototype(prototype, UPDATE_WRITE_BARRIER);
     } else {
       UNREACHABLE();
     }
