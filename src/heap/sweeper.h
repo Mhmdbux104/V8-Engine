@@ -23,8 +23,6 @@ class Page;
 class PagedSpace;
 class Space;
 
-enum class FreeSpaceTreatmentMode { kIgnoreFreeSpace, kZapFreeSpace };
-
 class Sweeper {
  public:
   using SweepingList = std::vector<Page*>;
@@ -91,8 +89,8 @@ class Sweeper {
 
   void ScheduleIncrementalSweepingTask();
 
-  int RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-               SweepingMode sweeping_mode, const base::MutexGuard& page_guard);
+  int RawSweep(Page* p, SweepingMode sweeping_mode,
+               const base::MutexGuard& page_guard);
 
   // After calling this function sweeping is considered to be in progress
   // and the main thread can sweep lazily, but the background sweeper tasks
@@ -123,13 +121,10 @@ class Sweeper {
     callback(MAP_SPACE);
   }
 
-  // Helper function for RawSweep. Depending on the FreeListRebuildingMode and
-  // FreeSpaceTreatmentMode this function may add the free memory to a free
-  // list, make the memory iterable, clear it, and return the free memory to
-  // the operating system.
-  size_t FreeAndProcessFreedMemory(
-      Address free_start, Address free_end, Page* page, Space* space,
-      FreeSpaceTreatmentMode free_space_treatment_mode);
+  // Helper function for RawSweep. Makes the free memory iterable, clears it,
+  // and returns the free memory to the operating system.
+  size_t FreeAndProcessFreedMemory(Address free_start, Address free_end,
+                                   Page* page, Space* space);
 
   // Helper function for RawSweep. Handle remembered set entries in the freed
   // memory which require clearing.

@@ -6165,14 +6165,17 @@ void YoungGenerationEvacuator::RawEvacuatePage(MemoryChunk* chunk,
           marking_state->live_bytes(chunk));
       if (!chunk->IsLargePage()) {
         if (heap()->ShouldZapGarbage()) {
-          collector_->MakeIterable(static_cast<Page*>(chunk),
-                                   FreeSpaceTreatmentMode::kZapFreeSpace);
+          collector_->MakeIterable(
+              static_cast<Page*>(chunk),
+              MinorMarkCompactCollector::FreeSpaceTreatmentMode::kZapFreeSpace);
         } else if (heap()->incremental_marking()->IsMarking()) {
           // When incremental marking is on, we need to clear the mark bits of
           // the full collector. We cannot yet discard the young generation mark
           // bits as they are still relevant for pointers updating.
-          collector_->MakeIterable(static_cast<Page*>(chunk),
-                                   FreeSpaceTreatmentMode::kIgnoreFreeSpace);
+          collector_->MakeIterable(
+              static_cast<Page*>(chunk),
+              MinorMarkCompactCollector::FreeSpaceTreatmentMode::
+                  kIgnoreFreeSpace);
         }
       }
       break;
@@ -6184,14 +6187,16 @@ void YoungGenerationEvacuator::RawEvacuatePage(MemoryChunk* chunk,
           marking_state->live_bytes(chunk));
       DCHECK(!chunk->IsLargePage());
       if (heap()->ShouldZapGarbage()) {
-        collector_->MakeIterable(static_cast<Page*>(chunk),
-                                 FreeSpaceTreatmentMode::kZapFreeSpace);
+        collector_->MakeIterable(
+            static_cast<Page*>(chunk),
+            MinorMarkCompactCollector::FreeSpaceTreatmentMode::kZapFreeSpace);
       } else if (heap()->incremental_marking()->IsMarking()) {
         // When incremental marking is on, we need to clear the mark bits of
         // the full collector. We cannot yet discard the young generation mark
         // bits as they are still relevant for pointers updating.
         collector_->MakeIterable(static_cast<Page*>(chunk),
-                                 FreeSpaceTreatmentMode::kIgnoreFreeSpace);
+                                 MinorMarkCompactCollector::
+                                     FreeSpaceTreatmentMode::kIgnoreFreeSpace);
       }
       break;
     case kObjectsOldToOld:

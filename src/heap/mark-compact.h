@@ -808,6 +808,8 @@ class V8_NODISCARD EvacuationScope {
 // Collector for young-generation only.
 class MinorMarkCompactCollector final {
  public:
+  enum class FreeSpaceTreatmentMode { kIgnoreFreeSpace, kZapFreeSpace };
+
   using MarkingState = MinorMarkingState;
   using NonAtomicMarkingState = MinorNonAtomicMarkingState;
 
