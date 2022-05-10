@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960ab2bf_c8f6a87f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-10T16:40:40Z",
+      "side": 1,
+      "message": "As discussed offline, the internals (C++ object names) are currently gated on a build time flag that\u0027s not enabled everywhere. JS tests are a little brittle in that context.\n\nThe snapshot parts (not API) are tested here though with both build configurations: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+      "parentUuid": "40521670_44b28d3b",
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a349f7b_d71ba901",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-10T14:35:48Z",
       "side": 1,
       "message": "nit: We should mark both new parameters as `experimental` if we are not 100% about semantics yet and the behavior might keep changing.",
+      "range": {
+        "startLine": 733,
+        "startChar": 23,
+        "endLine": 733,
+        "endChar": 38
+      },
+      "revId": "ee7506eec15dbd764ff15b013f999b797d1179b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2551ae4d_04fee794",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-10T16:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a349f7b_d71ba901",
       "range": {
         "startLine": 733,
         "startChar": 23,
