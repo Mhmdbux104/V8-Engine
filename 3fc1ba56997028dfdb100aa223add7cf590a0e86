@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad169523_fd15eea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-11T05:45:44Z",
+      "side": 1,
+      "message": "The Arm instruction lowering falls back to the non-relaxed saturate variant of this instruction, but the intel codegen is different (See linked issue for details). I\u0027m wondering if there\u0027s a nice way to bailout early at the compiler itself for cases where the codegen is shared on specific hardware? I\u0027m conflicted about this because we ideally don\u0027t want to introduce hardware dependent code at the compiler level. Adding this note here to see if either of you have thoughts about this?  ",
+      "revId": "3fc1ba56997028dfdb100aa223add7cf590a0e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
