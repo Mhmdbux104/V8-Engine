@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6d0ccd2e1c5c82991787479d884658999a59ee96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38281cf2_a967db48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:13:54Z",
+      "side": 1,
+      "message": "LGTM, nice refactoring, thanks!",
+      "revId": "6d0ccd2e1c5c82991787479d884658999a59ee96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
