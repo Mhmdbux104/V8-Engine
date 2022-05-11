@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44dc4a1_e6b96cab",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-11T06:41:20Z",
+      "side": 1,
+      "message": "I am not sure if we should convert the array to a double array if we find the elements are all double. Marja, WDYT? Thanks!",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2680,
+        "endChar": 1
+      },
+      "revId": "a4dbd4e02f6489519c1ed8d080db1e120223a7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
