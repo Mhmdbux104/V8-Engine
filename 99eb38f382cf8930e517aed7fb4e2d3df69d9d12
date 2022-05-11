@@ -16,6 +16,161 @@
       "message": "PTAL",
       "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059f9c80_6886a547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "LGTM, mostly nits, thanks for your patience!",
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc118c2_5bb7a3f7",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "nit: a comment about the meaning of this offset would be useful.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5cef18_2349c65a",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "Looks like we need a `CHECK_NOT_NULL(element)` before the do-while.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c5eea3_ca9524f1",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "nit: how about implementing it as `!(*this \u003d\u003d other)`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05547d8_73c2c710",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "nit: how about introducing a helper for this computation, to be used here and on line 99, e.g.\n\n    int BitInElement(int word, int bit)?",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 66
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b5dc3c_18c25d62",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "Question for myself: so last is the last element for which last-\u003eoffset \u003c other_elem-\u003eoffset? But what does it mean in practice? (maybe a comment would help)",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c2deae_8bc2198b",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-11T12:11:04Z",
+      "side": 1,
+      "message": "nit: again we might avoid some repetitiveness by defining a helper, either for extracting the word/bit, or at least for validating the inputs.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
