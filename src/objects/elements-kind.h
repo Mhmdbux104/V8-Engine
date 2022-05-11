@@ -137,6 +137,7 @@ enum ElementsKind : uint8_t {
   LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND = BIGINT64_ELEMENTS,
   FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND = RAB_GSAB_UINT8_ELEMENTS,
   LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND = RAB_GSAB_BIGINT64_ELEMENTS,
+  LAST_SHARED_ARRAY_ELEMENTS_KIND = HOLEY_SEALED_ELEMENTS,
   TERMINAL_FAST_ELEMENTS_KIND = HOLEY_ELEMENTS,
   FIRST_ANY_NONEXTENSIBLE_ELEMENTS_KIND = PACKED_NONEXTENSIBLE_ELEMENTS,
   LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND = HOLEY_FROZEN_ELEMENTS,
@@ -204,6 +205,10 @@ inline bool IsTypedArrayElementsKind(ElementsKind kind) {
                          LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
 }
 
+inline bool IsSharedArrayElementsKind(ElementsKind kind) {
+  return kind == LAST_SHARED_ARRAY_ELEMENTS_KIND;
+}
+
 inline bool IsRabGsabTypedArrayElementsKind(ElementsKind kind) {
   return base::IsInRange(kind, FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND,
                          LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
@@ -232,7 +237,8 @@ inline bool IsWasmArrayElementsKind(ElementsKind kind) {
 inline bool IsTerminalElementsKind(ElementsKind kind) {
   return kind == TERMINAL_FAST_ELEMENTS_KIND ||
          IsTypedArrayElementsKind(kind) ||
-         IsRabGsabTypedArrayElementsKind(kind);
+         IsRabGsabTypedArrayElementsKind(kind) ||
+         IsSharedArrayElementsKind(kind);
 }
 
 inline bool IsFastElementsKind(ElementsKind kind) {
