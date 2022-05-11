@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cf55a9_96731b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-11T15:31:15Z",
+      "side": 1,
+      "message": "thanks again :)",
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa95a60_987c11c4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-11T15:31:15Z",
+      "side": 1,
+      "message": "Slightly unrelated: I just noticed there are probably no tests for deferred references inside sparse arrays. Could you add some (in a separate CL)? That\u0027d be awesome, thanks!\n\nTo force the references to be deferred you can have an array contain an object which has a property whose value is the array. And then see which one (the object or the array) you need to export to make the correct reference deferred... (I\u0027m assuming you\u0027ll need to export the object, but I\u0027m not 100% sure, better try it out!)",
+      "range": {
+        "startLine": 2661,
+        "startChar": 9,
+        "endLine": 2661,
+        "endChar": 26
+      },
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c8de5b_04a23c81",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-11T15:31:15Z",
+      "side": 1,
+      "message": "We shouldn\u0027t probably land this code without tests though. Do you have an idea how to test it elegantly without hardcoding the binary format (which we\u0027re going to change soon anyway)? If not, I\u0027d suggest waiting until we have a better way to test it, possibly when we have a library for writing snapshots.",
+      "range": {
+        "startLine": 2730,
+        "startChar": 24,
+        "endLine": 2730,
+        "endChar": 33
+      },
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
