@@ -244,6 +244,7 @@ export class TimelineTrackBase extends V8CustomElement {
     this.hitPanelNode.style.width = `${width}px`;
 
     const ratio = this._scaleContent(width) || 1;
+    this.timelineChunks.style.width = `${width / Math.min(1, ratio)}px`;
     this._drawMarkers();
     this._selectionHandler.update();
 
@@ -297,8 +298,10 @@ export class TimelineTrackBase extends V8CustomElement {
     let buffer = '';
     const kHeight = chunk.height;
     let lastHeight = kTimelineHeight;
+    let sum = 0;
     for (let i = 0; i < groups.length; i++) {
       const group = groups[i];
+      sum += group.length;
       if (group.length == 0) break;
       const height = (group.length / chunk.size() * kHeight) | 0;
       lastHeight -= height;
