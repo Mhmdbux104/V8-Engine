@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "4a4a42613a59afb8ff68aa5c514adb22cc35c736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbd172b_f7f72b3b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-11T10:55:53Z",
+      "side": 1,
+      "message": "\u003d default?",
+      "range": {
+        "startLine": 116,
+        "startChar": 58,
+        "endLine": 116,
+        "endChar": 61
+      },
+      "revId": "4a4a42613a59afb8ff68aa5c514adb22cc35c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12074052_4e6e64ec",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-11T10:55:53Z",
+      "side": 1,
+      "message": "Do we need the no inline macro here to make it clear that no optimizations across different linkage units should happen?",
+      "range": {
+        "startLine": 2636,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 10
+      },
+      "revId": "4a4a42613a59afb8ff68aa5c514adb22cc35c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
