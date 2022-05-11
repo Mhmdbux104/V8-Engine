@@ -2631,6 +2631,36 @@ WebSnapshotDeserializer::ArrayType WebSnapshotDeserializer::ReadArrayType() {
   return static_cast<ArrayType>(array_type);
 }
 
+Handle<JSArray> WebSnapshotDeserializer::CreateSparseArray(
+    Handle<NumberDictionary> dict, uint32_t length) {
+  Handle<JSArray> array = isolate_->factory()->NewJSArray(0);
+
+  Handle<Object> array_length = isolate_->factory()->NewNumberFromUint(length);
+  Handle<Map> map =
+      JSObject::GetElementsTransitionMap(array, DICTIONARY_ELEMENTS);
+  DisallowGarbageCollection no_gc;
+  array->set_length(*array_length);
+  array->set_elements(*dict);
+  array->set_map(*map, kReleaseStore);
+  return array;
+}
+
+Handle<JSArray> WebSnapshotDeserializer::ReadDenseArrayElementsToSparseArray(
+    uint32_t length) {
+  Handle<NumberDictionary> dict = NumberDictionary::New(isolate_, length);
+  for (uint32_t i = 0; i < length; ++i) {
+    Object value = ReadValue(dict, i);
+    Handle<NumberDictionary> new_dict =
+        dict->Set(isolate_, dict, i, handle(value, isolate_));
+    // The number dictionary didn't grow, since it was preallocated to be
+    // large enough before.
+    DCHECK_EQ(*new_dict, *dict);
+    USE(new_dict);
+  }
+
+  return CreateSparseArray(dict, length);
+}
+
 Handle<JSArray> WebSnapshotDeserializer::ReadDenseArrayElements(
     uint32_t length) {
   Handle<FixedArray> elements = factory()->NewFixedArray(length);
@@ -2675,17 +2705,7 @@ Handle<JSArray> WebSnapshotDeserializer::ReadSparseArrayElements(
       max_element_index = element_index;
     }
   }
-  Handle<JSArray> array = isolate_->factory()->NewJSArray(0);
-
-  Handle<Object> array_length =
-      isolate_->factory()->NewNumberFromUint(max_element_index + 1);
-  Handle<Map> map =
-      JSObject::GetElementsTransitionMap(array, DICTIONARY_ELEMENTS);
-  DisallowGarbageCollection no_gc;
-  array->set_length(*array_length);
-  array->set_elements(*dict);
-  array->set_map(*map, kReleaseStore);
-  return array;
+  return CreateSparseArray(dict, max_element_index + 1);
 }
 
 void WebSnapshotDeserializer::DeserializeArrays() {
@@ -2707,10 +2727,16 @@ void WebSnapshotDeserializer::DeserializeArrays() {
     }
 
     Handle<JSArray> array;
-    // TODO(v8::11525): we need to convert array to dictionary mode if there are
-    // too many elements for a dense array.
+    // TODO(v8::11525): Add tests to check that converting dense array to
+    // dictionary mode when there are too many elements works.
     if (array_type == ArrayType::kDense) {
-      array = ReadDenseArrayElements(length);
+      if (ShouldConvertToSlowElements(length,
+                                      JSObject::NewElementsCapacity(length))) {
+        // we need to read the dense array snapshot to a dictionary mode array.
+        array = ReadDenseArrayElementsToSparseArray(length);
+      } else {
+        array = ReadDenseArrayElements(length);
+      }
     } else {
       array = ReadSparseArrayElements(length);
     }

@@ -426,6 +426,9 @@ class V8_EXPORT WebSnapshotDeserializer
   ArrayType ReadArrayType();
   Handle<JSArray> ReadDenseArrayElements(uint32_t length);
   Handle<JSArray> ReadSparseArrayElements(uint32_t length);
+  Handle<JSArray> ReadDenseArrayElementsToSparseArray(uint32_t length);
+  Handle<JSArray> CreateSparseArray(Handle<NumberDictionary> dict,
+                                    uint32_t length);
 
   void ReadFunctionPrototype(Handle<JSFunction> function);
   bool SetFunctionPrototype(JSFunction function, JSReceiver prototype);
