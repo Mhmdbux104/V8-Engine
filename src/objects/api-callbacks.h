@@ -126,6 +126,18 @@ class CallHandlerInfo
   TQ_OBJECT_CONSTRUCTORS(CallHandlerInfo)
 };
 
+class SideEffectDetectorScope {
+ public:
+  inline explicit SideEffectDetectorScope(Isolate* isolate);
+  inline ~SideEffectDetectorScope();
+
+  inline void AcceptSideEffects() { isolate_ = nullptr; }
+
+ private:
+  Isolate* isolate_;
+  uint32_t javascript_execution_counter_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

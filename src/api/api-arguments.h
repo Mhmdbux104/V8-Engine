@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+class SideEffectDetectorScope;
+
 // Custom arguments replicate a small segment of stack that can be
 // accessed through an Arguments object the same way the actual stack
 // can.
@@ -93,40 +95,53 @@ class PropertyCallbackArguments
 
   // -------------------------------------------------------------------------
   // Named Interceptor Callbacks
-  inline Handle<Object> CallNamedQuery(Handle<InterceptorInfo> interceptor,
-                                       Handle<Name> name);
-  inline Handle<Object> CallNamedGetter(Handle<InterceptorInfo> interceptor,
-                                        Handle<Name> name);
-  inline Handle<Object> CallNamedSetter(Handle<InterceptorInfo> interceptor,
-                                        Handle<Name> name,
-                                        Handle<Object> value);
-  inline Handle<Object> CallNamedDefiner(Handle<InterceptorInfo> interceptor,
-                                         Handle<Name> name,
-                                         const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallNamedDeleter(Handle<InterceptorInfo> interceptor,
-                                         Handle<Name> name);
-  inline Handle<Object> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
-                                            Handle<Name> name);
+  inline Handle<Object> CallNamedQuery(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallNamedGetter(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallNamedSetter(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      Handle<Object> value, SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallNamedDefiner(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      const v8::PropertyDescriptor& desc,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallNamedDeleter(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallNamedDescriptor(
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,
+      SideEffectDetectorScope* side_effect_detector);
   inline Handle<JSObject> CallNamedEnumerator(
-      Handle<InterceptorInfo> interceptor);
+      Handle<InterceptorInfo> interceptor,
+      SideEffectDetectorScope* side_effect_detector);
 
   // -------------------------------------------------------------------------
   // Indexed Interceptor Callbacks
-  inline Handle<Object> CallIndexedQuery(Handle<InterceptorInfo> interceptor,
-                                         uint32_t index);
-  inline Handle<Object> CallIndexedGetter(Handle<InterceptorInfo> interceptor,
-                                          uint32_t index);
-  inline Handle<Object> CallIndexedSetter(Handle<InterceptorInfo> interceptor,
-                                          uint32_t index, Handle<Object> value);
-  inline Handle<Object> CallIndexedDefiner(Handle<InterceptorInfo> interceptor,
-                                           uint32_t index,
-                                           const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallIndexedDeleter(Handle<InterceptorInfo> interceptor,
-                                           uint32_t index);
+  inline Handle<Object> CallIndexedQuery(
+      Handle<InterceptorInfo> interceptor, uint32_t index,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallIndexedGetter(
+      Handle<InterceptorInfo> interceptor, uint32_t index,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallIndexedSetter(
+      Handle<InterceptorInfo> interceptor, uint32_t index, Handle<Object> value,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallIndexedDefiner(
+      Handle<InterceptorInfo> interceptor, uint32_t index,
+      const v8::PropertyDescriptor& desc,
+      SideEffectDetectorScope* side_effect_detector);
+  inline Handle<Object> CallIndexedDeleter(
+      Handle<InterceptorInfo> interceptor, uint32_t index,
+      SideEffectDetectorScope* side_effect_detector);
   inline Handle<Object> CallIndexedDescriptor(
-      Handle<InterceptorInfo> interceptor, uint32_t index);
+      Handle<InterceptorInfo> interceptor, uint32_t index,
+      SideEffectDetectorScope* side_effect_detector);
   inline Handle<JSObject> CallIndexedEnumerator(
-      Handle<InterceptorInfo> interceptor);
+      Handle<InterceptorInfo> interceptor,
+      SideEffectDetectorScope* side_effect_detector);
 
  private:
   /*

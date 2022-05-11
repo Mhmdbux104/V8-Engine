@@ -655,6 +655,9 @@ KeyAccumulator::FilterForEnumerableProperties(
   DCHECK(result->IsJSArray() || result->HasSloppyArgumentsElements());
   ElementsAccessor* accessor = result->GetElementsAccessor();
 
+  // Query callbacks are not expected to have side effects.
+  SideEffectDetectorScope side_effect_detector(isolate_);
+
   size_t length = accessor->GetCapacity(*result, result->elements());
   for (InternalIndex entry : InternalIndex::Range(length)) {
     if (!accessor->HasEntry(*result, entry)) continue;
@@ -668,11 +671,12 @@ KeyAccumulator::FilterForEnumerableProperties(
     if (type == kIndexed) {
       uint32_t number;
       CHECK(element->ToUint32(&number));
-      attributes = args.CallIndexedQuery(interceptor, number);
+      attributes =
+          args.CallIndexedQuery(interceptor, number, &side_effect_detector);
     } else {
       CHECK(element->IsName());
-      attributes =
-          args.CallNamedQuery(interceptor, Handle<Name>::cast(element));
+      attributes = args.CallNamedQuery(interceptor, Handle<Name>::cast(element),
+                                       &side_effect_detector);
     }
 
     if (!attributes.is_null()) {
@@ -694,16 +698,25 @@ Maybe<bool> KeyAccumulator::CollectInterceptorKeysInternal(
                                       *object, Just(kDontThrow));
 
   Handle<JSObject> result;
-  if (!interceptor->enumerator().IsUndefined(isolate_)) {
-    if (type == kIndexed) {
-      result = enum_args.CallIndexedEnumerator(interceptor);
-    } else {
-      DCHECK_EQ(type, kNamed);
-      result = enum_args.CallNamedEnumerator(interceptor);
+  {
+    SideEffectDetectorScope side_effect_detector(isolate_);
+
+    if (!interceptor->enumerator().IsUndefined(isolate_)) {
+      if (type == kIndexed) {
+        result =
+            enum_args.CallIndexedEnumerator(interceptor, &side_effect_detector);
+      } else {
+        DCHECK_EQ(type, kNamed);
+        result =
+            enum_args.CallNamedEnumerator(interceptor, &side_effect_detector);
+      }
     }
+    RETURN_VALUE_IF_SCHEDULED_EXCEPTION_DETECTOR(isolate_, side_effect_detector,
+                                                 Nothing<bool>());
+    if (result.is_null()) return Just(true);
+
+    side_effect_detector.AcceptSideEffects();
   }
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
-  if (result.is_null()) return Just(true);
 
   if ((filter_ & ONLY_ENUMERABLE) &&
       !interceptor->query().IsUndefined(isolate_)) {

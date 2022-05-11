@@ -126,6 +126,18 @@ bool CallHandlerInfo::NextCallHasNoSideEffect() {
   return false;
 }
 
+SideEffectDetectorScope::SideEffectDetectorScope(Isolate* isolate)
+    : isolate_(isolate),
+      javascript_execution_counter_(isolate_->javascript_execution_counter()) {}
+
+SideEffectDetectorScope::~SideEffectDetectorScope() {
+  if (isolate_) {
+    CHECK_WITH_MSG(javascript_execution_counter_ ==
+                       isolate_->javascript_execution_counter(),
+                   "Unexpected side effect detected");
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 
