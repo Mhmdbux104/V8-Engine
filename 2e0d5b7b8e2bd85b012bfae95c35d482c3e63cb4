@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb45ceea_79fd86fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-11T16:14:13Z",
+      "side": 1,
+      "message": "ptal (optimistically sending this out before the tryjobs finish, for time zone reasons...)",
+      "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
