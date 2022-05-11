@@ -68,6 +68,24 @@
       "parentUuid": "f3a47d20_14f60356",
       "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e286b3_1ec72146",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-11T21:48:53Z",
+      "side": 1,
+      "message": "What\u0027s the case where HostImportModuleDynamicallyCallback can be rejected with a userland promise?\n\nFor now I think it\u0027s best to just change HostImportModuleDynamicallyCallback.",
+      "parentUuid": "d51179ee_b45a613f",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
