@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e686c5d_45f6dd05",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-11T21:55:01Z",
+      "side": 1,
+      "message": "Seems like a good idea, so I moved the `for(;;)` loop to encompass the spin.",
+      "parentUuid": "357a58cb_c5824ed5",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 18
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aeaa8be_6911bf7e",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 11
@@ -209,6 +233,24 @@
       "side": 1,
       "message": "(My comment was just to extend the comment here so that this is a bit easier to understand)",
       "parentUuid": "fa773643_bfe1ea58",
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fcb2bb_f2f1a73e",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-11T21:55:01Z",
+      "side": 1,
+      "message": "Ah, good suggestion, done.",
+      "parentUuid": "a918cec6_703c0d0c",
       "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +387,30 @@
       "side": 1,
       "message": "Just adding a comment to the class description.",
       "parentUuid": "99681a42_0f4e3054",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "ba0b689bd87aaeec5620654d54e613a3bcbeca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac9d6a7_d284280f",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-11T21:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3612e5_d11249b2",
       "range": {
         "startLine": 39,
         "startChar": 6,
