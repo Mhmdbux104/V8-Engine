@@ -982,6 +982,10 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
       }
       break;
     }
+    case PACKED_DOUBLE_ELEMENTS:
+    case HOLEY_DOUBLE_ELEMENTS: {
+      break;
+    }
     default: {
       Throw("Unsupported array");
       return;
@@ -1344,6 +1348,27 @@ void WebSnapshotSerializer::SerializeArray(Handle<JSArray> array) {
           handle(FixedArray::cast(array->elements()), isolate_);
       for (uint32_t i = 0; i < length; ++i) {
         WriteValue(handle(elements->get(i), isolate_), array_serializer_);
+      }
+      break;
+    }
+    case PACKED_DOUBLE_ELEMENTS:
+    case HOLEY_DOUBLE_ELEMENTS: {
+      array_serializer_.WriteUint32(ArrayType::kDense);
+      uint32_t length = static_cast<uint32_t>(array->length().ToSmi().value());
+      array_serializer_.WriteUint32(length);
+      Handle<FixedDoubleArray> elements =
+          handle(FixedDoubleArray::cast(array->elements()), isolate_);
+      ReadOnlyRoots roots(isolate_);
+      for (uint32_t i = 0; i < length; ++i) {
+        if (!elements->is_the_hole(i)) {
+          double double_value = elements->get_scalar(i);
+          Handle<Object> element_value =
+              isolate_->factory()->NewNumber(double_value);
+          WriteValue(element_value, array_serializer_);
+        } else {
+          WriteValue(handle(roots.the_hole_value(), isolate_),
+                     array_serializer_);
+        }
       }
       break;
     }
