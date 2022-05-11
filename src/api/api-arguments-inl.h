@@ -90,7 +90,8 @@ inline JSReceiver FunctionCallbackArguments::holder() {
 #define CREATE_NAMED_CALLBACK(FUNCTION, TYPE, RETURN_TYPE, API_RETURN_TYPE, \
                               INFO_FOR_SIDE_EFFECT)                         \
   Handle<RETURN_TYPE> PropertyCallbackArguments::CallNamed##FUNCTION(       \
-      Handle<InterceptorInfo> interceptor, Handle<Name> name) {             \
+      Handle<InterceptorInfo> interceptor, Handle<Name> name,               \
+      SideEffectDetectorScope* side_effect_witness) {                       \
     DCHECK_NAME_COMPATIBLE(interceptor, name);                              \
     Isolate* isolate = this->isolate();                                     \
     RCS_SCOPE(isolate, RuntimeCallCounterId::kNamed##FUNCTION##Callback);   \
@@ -111,7 +112,8 @@ FOR_EACH_CALLBACK(CREATE_NAMED_CALLBACK)
 #define CREATE_INDEXED_CALLBACK(FUNCTION, TYPE, RETURN_TYPE, API_RETURN_TYPE, \
                                 INFO_FOR_SIDE_EFFECT)                         \
   Handle<RETURN_TYPE> PropertyCallbackArguments::CallIndexed##FUNCTION(       \
-      Handle<InterceptorInfo> interceptor, uint32_t index) {                  \
+      Handle<InterceptorInfo> interceptor, uint32_t index,                    \
+      SideEffectDetectorScope* side_effect_witness) {                         \
     DCHECK(!interceptor->is_named());                                         \
     Isolate* isolate = this->isolate();                                       \
     RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexed##FUNCTION##Callback);   \
@@ -149,21 +151,24 @@ Handle<Object> FunctionCallbackArguments::Call(CallHandlerInfo handler) {
 }
 
 Handle<JSObject> PropertyCallbackArguments::CallNamedEnumerator(
-    Handle<InterceptorInfo> interceptor) {
+    Handle<InterceptorInfo> interceptor,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(interceptor->is_named());
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kNamedEnumeratorCallback);
   return CallPropertyEnumerator(interceptor);
 }
 
 Handle<JSObject> PropertyCallbackArguments::CallIndexedEnumerator(
-    Handle<InterceptorInfo> interceptor) {
+    Handle<InterceptorInfo> interceptor,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(!interceptor->is_named());
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kIndexedEnumeratorCallback);
   return CallPropertyEnumerator(interceptor);
 }
 
 Handle<Object> PropertyCallbackArguments::CallNamedGetter(
-    Handle<InterceptorInfo> interceptor, Handle<Name> name) {
+    Handle<InterceptorInfo> interceptor, Handle<Name> name,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kNamedGetterCallback);
   GenericNamedPropertyGetterCallback f =
@@ -172,7 +177,8 @@ Handle<Object> PropertyCallbackArguments::CallNamedGetter(
 }
 
 Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
-    Handle<InterceptorInfo> interceptor, Handle<Name> name) {
+    Handle<InterceptorInfo> interceptor, Handle<Name> name,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kNamedDescriptorCallback);
   GenericNamedPropertyDescriptorCallback f =
@@ -194,7 +200,7 @@ Handle<Object> PropertyCallbackArguments::BasicCallNamedGetterCallback(
 
 Handle<Object> PropertyCallbackArguments::CallNamedSetter(
     Handle<InterceptorInfo> interceptor, Handle<Name> name,
-    Handle<Object> value) {
+    Handle<Object> value, SideEffectDetectorScope* side_effect_witness) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   GenericNamedPropertySetterCallback f =
       ToCData<GenericNamedPropertySetterCallback>(interceptor->setter());
@@ -208,7 +214,8 @@ Handle<Object> PropertyCallbackArguments::CallNamedSetter(
 
 Handle<Object> PropertyCallbackArguments::CallNamedDefiner(
     Handle<InterceptorInfo> interceptor, Handle<Name> name,
-    const v8::PropertyDescriptor& desc) {
+    const v8::PropertyDescriptor& desc,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedDefinerCallback);
@@ -221,7 +228,8 @@ Handle<Object> PropertyCallbackArguments::CallNamedDefiner(
 }
 
 Handle<Object> PropertyCallbackArguments::CallIndexedSetter(
-    Handle<InterceptorInfo> interceptor, uint32_t index, Handle<Object> value) {
+    Handle<InterceptorInfo> interceptor, uint32_t index, Handle<Object> value,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedSetterCallback);
@@ -235,7 +243,8 @@ Handle<Object> PropertyCallbackArguments::CallIndexedSetter(
 
 Handle<Object> PropertyCallbackArguments::CallIndexedDefiner(
     Handle<InterceptorInfo> interceptor, uint32_t index,
-    const v8::PropertyDescriptor& desc) {
+    const v8::PropertyDescriptor& desc,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDefinerCallback);
@@ -248,7 +257,8 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDefiner(
 }
 
 Handle<Object> PropertyCallbackArguments::CallIndexedGetter(
-    Handle<InterceptorInfo> interceptor, uint32_t index) {
+    Handle<InterceptorInfo> interceptor, uint32_t index,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(!interceptor->is_named());
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kNamedGetterCallback);
   IndexedPropertyGetterCallback f =
@@ -257,7 +267,8 @@ Handle<Object> PropertyCallbackArguments::CallIndexedGetter(
 }
 
 Handle<Object> PropertyCallbackArguments::CallIndexedDescriptor(
-    Handle<InterceptorInfo> interceptor, uint32_t index) {
+    Handle<InterceptorInfo> interceptor, uint32_t index,
+    SideEffectDetectorScope* side_effect_witness) {
   DCHECK(!interceptor->is_named());
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kIndexedDescriptorCallback);
   IndexedPropertyDescriptorCallback f =

@@ -1160,16 +1160,21 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
+  SideEffectDetectorScope side_effect_witness(isolate);
 
   if (it->IsElement(*holder)) {
-    result = args.CallIndexedGetter(interceptor, it->array_index());
+    result = args.CallIndexedGetter(interceptor, it->array_index(),
+                                    &side_effect_witness);
   } else {
-    result = args.CallNamedGetter(interceptor, it->name());
+    result =
+        args.CallNamedGetter(interceptor, it->name(), &side_effect_witness);
   }
 
-  RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(isolate, side_effect_witness,
+                                              MaybeHandle<Object>());
   if (result.is_null()) return isolate->factory()->undefined_value();
   *done = true;
+  side_effect_witness.AllowSideEffects();
   // Rebox handle before return
   return handle(*result, isolate);
 }
@@ -1193,32 +1198,46 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
+  SideEffectDetectorScope side_effect_witness(isolate);
+
   if (!interceptor->query().IsUndefined(isolate)) {
     Handle<Object> result;
     if (it->IsElement(*holder)) {
-      result = args.CallIndexedQuery(interceptor, it->array_index());
+      result = args.CallIndexedQuery(interceptor, it->array_index(),
+                                     &side_effect_witness);
     } else {
-      result = args.CallNamedQuery(interceptor, it->name());
+      result =
+          args.CallNamedQuery(interceptor, it->name(), &side_effect_witness);
     }
     if (!result.is_null()) {
       int32_t value;
       CHECK(result->ToInt32(&value));
       DCHECK_IMPLIES((value & ~PropertyAttributes::ALL_ATTRIBUTES_MASK) != 0,
                      value == PropertyAttributes::ABSENT);
+      // In case of absent property side effects are not allowed.
+      if (value != PropertyAttributes::ABSENT) {
+        side_effect_witness.AllowSideEffects();
+      }
       return Just(static_cast<PropertyAttributes>(value));
     }
   } else if (!interceptor->getter().IsUndefined(isolate)) {
     // TODO(verwaest): Use GetPropertyWithInterceptor?
     Handle<Object> result;
     if (it->IsElement(*holder)) {
-      result = args.CallIndexedGetter(interceptor, it->array_index());
+      result = args.CallIndexedGetter(interceptor, it->array_index(),
+                                      &side_effect_witness);
     } else {
-      result = args.CallNamedGetter(interceptor, it->name());
+      result =
+          args.CallNamedGetter(interceptor, it->name(), &side_effect_witness);
     }
-    if (!result.is_null()) return Just(DONT_ENUM);
+    if (!result.is_null()) {
+      side_effect_witness.AllowSideEffects();
+      return Just(DONT_ENUM);
+    }
   }
 
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, Nothing<PropertyAttributes>());
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(isolate, side_effect_witness,
+                                              Nothing<PropertyAttributes>());
   return Just(ABSENT);
 }
 
@@ -1242,17 +1261,23 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, should_throw);
+  SideEffectDetectorScope side_effect_witness(isolate);
 
   if (it->IsElement(*holder)) {
     // TODO(neis): In the future, we may want to actually return the
     // interceptor's result, which then should be a boolean.
-    result = !args.CallIndexedSetter(interceptor, it->array_index(), value)
+    result = !args.CallIndexedSetter(interceptor, it->array_index(), value,
+                                     &side_effect_witness)
                   .is_null();
   } else {
-    result = !args.CallNamedSetter(interceptor, it->name(), value).is_null();
+    result = !args.CallNamedSetter(interceptor, it->name(), value,
+                                   &side_effect_witness)
+                  .is_null();
   }
 
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(it->isolate(), Nothing<bool>());
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(
+      it->isolate(), side_effect_witness, Nothing<bool>());
+  if (result) side_effect_witness.AllowSideEffects();
   return Just(result);
 }
 
@@ -1298,16 +1323,20 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
     descriptor->set_configurable(desc->configurable());
   }
 
+  SideEffectDetectorScope side_effect_witness(isolate);
   if (it->IsElement(*holder)) {
-    result =
-        !args.CallIndexedDefiner(interceptor, it->array_index(), *descriptor)
-             .is_null();
+    result = !args.CallIndexedDefiner(interceptor, it->array_index(),
+                                      *descriptor, &side_effect_witness)
+                  .is_null();
   } else {
-    result =
-        !args.CallNamedDefiner(interceptor, it->name(), *descriptor).is_null();
+    result = !args.CallNamedDefiner(interceptor, it->name(), *descriptor,
+                                    &side_effect_witness)
+                  .is_null();
   }
 
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(it->isolate(), Nothing<bool>());
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(
+      it->isolate(), side_effect_witness, Nothing<bool>());
+  if (result) side_effect_witness.AllowSideEffects();
   return Just(result);
 }
 
@@ -1748,16 +1777,22 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
 
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
+  SideEffectDetectorScope side_effect_witness(isolate);
+
   if (it->IsElement(*holder)) {
-    result = args.CallIndexedDescriptor(interceptor, it->array_index());
+    result = args.CallIndexedDescriptor(interceptor, it->array_index(),
+                                        &side_effect_witness);
   } else {
-    result = args.CallNamedDescriptor(interceptor, it->name());
+    result =
+        args.CallNamedDescriptor(interceptor, it->name(), &side_effect_witness);
   }
   // An exception was thrown in the interceptor. Propagate.
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, Nothing<bool>());
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(isolate, side_effect_witness,
+                                              Nothing<bool>());
   if (!result.is_null()) {
     // Request successfully intercepted, try to set the property
     // descriptor.
+    side_effect_witness.AllowSideEffects();
     Utils::ApiCheck(
         PropertyDescriptor::ToPropertyDescriptor(isolate, result, desc),
         it->IsElement(*holder) ? "v8::IndexedPropertyDescriptorCallback"
@@ -3911,17 +3946,23 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
 
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(should_throw));
+  SideEffectDetectorScope side_effect_witness(isolate);
+
   Handle<Object> result;
   if (it->IsElement(*holder)) {
-    result = args.CallIndexedDeleter(interceptor, it->array_index());
+    result = args.CallIndexedDeleter(interceptor, it->array_index(),
+                                     &side_effect_witness);
   } else {
-    result = args.CallNamedDeleter(interceptor, it->name());
+    result =
+        args.CallNamedDeleter(interceptor, it->name(), &side_effect_witness);
   }
 
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, Nothing<bool>());
+  RETURN_VALUE_IF_SCHEDULED_EXCEPTION_WITNESS(isolate, side_effect_witness,
+                                              Nothing<bool>());
   if (result.is_null()) return Nothing<bool>();
 
   DCHECK(result->IsBoolean());
+  side_effect_witness.AllowSideEffects();
   // Rebox CustomArguments::kReturnValueOffset before returning.
   return Just(result->IsTrue(isolate));
 }
