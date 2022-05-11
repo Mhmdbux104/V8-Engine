@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acea5ab_4d6a0805",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-05-11T14:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4ad20b_9cca7b9a",
+      "revId": "1a5ee48d4af41efc913575adb845e1e625ca2b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9584df_3885be54",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-11T13:13:09Z",
       "side": 1,
       "message": "`AcceptSideEffects()` since we\u0027re also fine with side effects that already happened.",
+      "revId": "1a5ee48d4af41efc913575adb845e1e625ca2b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adb3a70_34ce8d8f",
+        "filename": "src/objects/api-callbacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-05-11T14:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9584df_3885be54",
       "revId": "1a5ee48d4af41efc913575adb845e1e625ca2b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
