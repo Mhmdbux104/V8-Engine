@@ -30,7 +30,7 @@ class Isolate;
 class ObjectVisitor;
 
 // -----------------------------------------------------------------------------
-// Heap object iterator in old/map spaces.
+// Heap object iterator in paged spaces.
 //
 // A PagedSpaceObjectIterator iterates objects from the bottom of the given
 // space to its top or from the bottom of the given page to its top.
@@ -41,8 +41,9 @@ class ObjectVisitor;
 class V8_EXPORT_PRIVATE PagedSpaceObjectIterator : public ObjectIterator {
  public:
   // Creates a new object iterator in a given space.
-  PagedSpaceObjectIterator(Heap* heap, PagedSpace* space);
-  PagedSpaceObjectIterator(Heap* heap, PagedSpace* space, Page* page);
+  PagedSpaceObjectIterator(Heap* heap, const PagedSpace* space);
+  PagedSpaceObjectIterator(Heap* heap, const PagedSpace* space,
+                           const Page* page);
 
   // Advance to the next object, skipping free spaces and other fillers and
   // skipping the special garbage section of which there is one per space.
@@ -70,8 +71,8 @@ class V8_EXPORT_PRIVATE PagedSpaceObjectIterator : public ObjectIterator {
   Address cur_addr_;  // Current iteration point.
   Address cur_end_;   // End iteration point.
   const PagedSpace* const space_;
-  PageRange page_range_;
-  PageRange::iterator current_page_;
+  ConstPageRange page_range_;
+  ConstPageRange::iterator current_page_;
 #if V8_COMPRESS_POINTERS
   const PtrComprCageBase cage_base_;
 #endif  // V8_COMPRESS_POINTERS
@@ -233,7 +234,7 @@ class V8_EXPORT_PRIVATE PagedSpace
 
 #ifdef VERIFY_HEAP
   // Verify integrity of this space.
-  virtual void Verify(Isolate* isolate, ObjectVisitor* visitor);
+  virtual void Verify(Isolate* isolate, ObjectVisitor* visitor) const;
 
   void VerifyLiveBytes();
 
@@ -243,7 +244,7 @@ class V8_EXPORT_PRIVATE PagedSpace
 #endif
 
 #ifdef DEBUG
-  void VerifyCountersAfterSweeping(Heap* heap);
+  void VerifyCountersAfterSweeping(Heap* heap) const;
   void VerifyCountersBeforeConcurrentSweeping();
   // Print meta info and objects in this space.
   void Print() override;
@@ -287,6 +288,13 @@ class V8_EXPORT_PRIVATE PagedSpace
   }
   const Page* first_page() const override {
     return reinterpret_cast<const Page*>(memory_chunk_list_.front());
+  }
+
+  Page* last_page() override {
+    return reinterpret_cast<Page*>(memory_chunk_list_.back());
+  }
+  const Page* last_page() const override {
+    return reinterpret_cast<const Page*>(memory_chunk_list_.back());
   }
 
   iterator begin() { return iterator(first_page()); }
@@ -341,12 +349,13 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Set space linear allocation area.
   void SetTopAndLimit(Address top, Address limit);
   void DecreaseLimit(Address new_limit);
-  void UpdateInlineAllocationLimit(size_t min_size) override;
   bool SupportsAllocationObserver() const override {
     return !is_compaction_space();
   }
 
  protected:
+  void UpdateInlineAllocationLimit(size_t min_size) override;
+
   // PagedSpaces that should be included in snapshots have different, i.e.,
   // smaller, initial pages.
   virtual bool snapshotable() const { return true; }
@@ -374,7 +383,7 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin,
-                        int* out_max_aligned_size) final;
+                        int* out_max_aligned_size) override;
 
   V8_WARN_UNUSED_RESULT bool TryAllocationFromFreeListMain(
       size_t size_in_bytes, AllocationOrigin origin);

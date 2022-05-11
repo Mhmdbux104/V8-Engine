@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_NEW_SPACES_INL_H_
 #define V8_HEAP_NEW_SPACES_INL_H_
 
+#include <atomic>
+
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
 #include "src/heap/heap.h"
@@ -95,6 +97,44 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
   UpdateInlineAllocationLimit(aligned_size_in_bytes);
   DCHECK_EQ(allocation_info_->start(), allocation_info_->top());
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
+  return true;
+}
+
+// -----------------------------------------------------------------------------
+// PagedNewSpace
+
+V8_INLINE bool PagedSpaceForNewSpace::EnsureAllocation(
+    int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin,
+    int* out_max_aligned_size) {
+  if (Capacity() >= max_capacity_) return false;
+  if (!PagedSpace::EnsureAllocation(size_in_bytes, alignment, origin,
+                                    out_max_aligned_size)) {
+    return false;
+  }
+  allocated_linear_areas_ += limit() - top();
+  return true;
+}
+
+V8_INLINE bool PagedNewSpace::EnsureAllocation(int size_in_bytes,
+                                               AllocationAlignment alignment,
+                                               AllocationOrigin origin,
+                                               int* out_max_aligned_size) {
+  Address old_top = top();
+  if (!paged_space_.EnsureAllocation(size_in_bytes, alignment, origin,
+                                     out_max_aligned_size)) {
+    return false;
+  }
+  if (top() != old_top) {
+    // Calling `EnsureAllocation` allocated a new linear area.
+    // Need to update `original_top_` and `original_limit_` accordingly.
+    base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
+    original_limit_.store(limit(), std::memory_order_relaxed);
+    original_top_.store(top(), std::memory_order_release);
+    DCHECK_EQ(paged_space_.original_top(),
+              original_top_.load(std::memory_order_relaxed));
+    DCHECK_EQ(paged_space_.original_limit(),
+              original_limit_.load(std::memory_order_relaxed));
+  }
   return true;
 }
 
