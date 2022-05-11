@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecd16310_812dd5ca",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-11T09:55:51Z",
+      "side": 1,
+      "message": "That might be the case, since that equality should only hold for inputs to the function, and we shouldn\u0027t be dropping inputs. OTOH, `stage \u003d\u003d AllocationStage::kAtEnd` is a fast cheap check which avoids accessing the node iterator, so it\u0027s still probably a good idea. Adding a `DCHECK_NE(node-\u003elive_range().end, node_it_-\u003eid())` after this condition could be a good idea though.",
+      "parentUuid": "aa875a0d_a43880b6",
+      "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "583a3945_d6f641e7",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 1
