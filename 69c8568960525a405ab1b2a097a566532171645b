@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25520f9_29cf61be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2022-05-11T17:42:13Z",
+      "side": 1,
+      "message": "verwaest@ PTAL.\n\nThere were special cases which are handleded differently. The error messages for undefined, NaN, Infinity, and {}. Do you think it is worth it to have these special cases?\n\nExample: JSON.parse({});\nOld output if we use same message template: `Unexpected token \u0027o\u0027, \"[object Object]\" is not valid JSON`\nNew output if we use different message template for special cases:`\"[object Object]\" is not valid JSON`",
+      "revId": "69c8568960525a405ab1b2a097a566532171645b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
