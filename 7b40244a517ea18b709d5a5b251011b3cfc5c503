@@ -16,6 +16,23 @@
       "message": "Nice find! LGTM.\n\n+Michael for DEPS OWNERS approval.",
       "revId": "7b40244a517ea18b709d5a5b251011b3cfc5c503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d9353d_ff78fb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-05-11T11:46:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7b40244a517ea18b709d5a5b251011b3cfc5c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
