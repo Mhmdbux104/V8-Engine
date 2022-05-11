@@ -103,6 +103,24 @@
       "message": "I\u0027m not 100% certain this is what we want, but maybe it\u0027s good enough? Temps could be allowed to reuse inputs as well; but it\u0027s a mess to figure out which input is reused as which temp. We might want a different api to allow the input to be mutable (which then anyway causes issues with deopt).",
       "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ea352f_a37a5210",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-11T09:56:55Z",
+      "side": 1,
+      "message": "Right, the temporaries API could be extended to allow clobbering inputs, but right now it assumes that it can\u0027t.",
+      "parentUuid": "583a3945_d6f641e7",
+      "revId": "01327e3223f86ec6ff74f44be4072510809dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
