@@ -98,8 +98,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDateTimeCompare)
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeWith)
 /* Temporal #sec-temporal.plaindatetime.prototype.withplainTime */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeWithPlainTime)
-/* Temporal #sec-temporal.plaindatetime.prototype.withplainDate */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeWithPlainDate)
 /* Temporal #sec-temporal.plaindatetime.prototype.add */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeAdd)
 /* Temporal #sec-temporal.plaindatetime.prototype.subtract */
@@ -571,6 +569,7 @@ TEMPORAL_GET_SMI(PlainDateTime, Microsecond, iso_microsecond)
 TEMPORAL_GET_SMI(PlainDateTime, Nanosecond, iso_nanosecond)
 TEMPORAL_METHOD2(PlainDateTime, From)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, GetISOFields, getISOFields)
+TEMPORAL_PROTOTYPE_METHOD1(PlainDateTime, WithPlainDate, withPlainDate)
 TEMPORAL_VALUE_OF(PlainDateTime)
 
 // PlainYearMonth
