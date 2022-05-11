@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "995da94d_0d474010",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-11T19:45:05Z",
+      "side": 1,
+      "message": "It\u0027s not using the scavenge algorithm but rather a separte GC type.\n\nI would factor it out completely (in a later CL if you like).",
+      "parentUuid": "15f5b31f_6c71a910",
+      "range": {
+        "startLine": 2690,
+        "startChar": 11,
+        "endLine": 2690,
+        "endChar": 34
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9edc8f67_04dce92c",
         "filename": "src/heap/new-spaces.h",
         "patchSetId": 3
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "I think we do still need it. It is used by Heap from a callsite that wouldn\u0027t know which new space implementation we have (it\u0027s transitively called from `Heap::PerformGarbageCollection`, and it seems it\u0027s called even during full GCs).",
       "parentUuid": "9edc8f67_04dce92c",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39791aa_04719c15",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-11T19:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53cb6b72_e31f7ed2",
       "range": {
         "startLine": 302,
         "startChar": 30,
@@ -290,6 +338,30 @@
       "side": 1,
       "message": "The new implementation would always return false here since we don\u0027t want it to move objects at all.\nHowever, `EvacuateNewSpaceVisitor` that is used by the full GC relies on this method and doesn\u0027t know which new space implementation we use.\nI wanted to avoid refactoring these visitors for now.",
       "parentUuid": "f217e829_75abce83",
+      "range": {
+        "startLine": 309,
+        "startChar": 15,
+        "endLine": 309,
+        "endChar": 31
+      },
+      "revId": "69c86225f963e640bc14f434ae538ca1ad965228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04681442_ebff08a9",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-11T19:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4de7dbef_250f4f48",
       "range": {
         "startLine": 309,
         "startChar": 15,
