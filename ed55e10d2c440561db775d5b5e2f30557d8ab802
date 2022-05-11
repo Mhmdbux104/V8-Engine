@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8035c312_45780f1e",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "Because line 154 requires the inlined `ObjectStartBitmap::SetBit`. This worked until now, only because `object-start-bitmap.h` was indirectly included by some other header file.",
+      "parentUuid": "e8077ef8_16aaebc3",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda52179_0480b7c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-11T15:43:38Z",
       "side": 1,
       "message": "This will be false if `maybe_inner_ptr` is actually an inner pointer. Shouldn\u0027t we check for containment here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5d6dbe_8d809b21",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "This is a quick return, for the case that we had a base pointer to begin with. Containment will be checked in lines 66-67, even for the case that the result from `FindBasePtr` was correct. I think that the overhead of constructing the iterator and setting the bit for this object (which is redundant, in case `FindBasePtr` returned the correct result) is not significant.",
+      "parentUuid": "bda52179_0480b7c8",
       "range": {
         "startLine": 55,
         "startChar": 6,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43520f7f_e7513cba",
+        "filename": "src/heap/object-start-bitmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "Discarding this will invalidate practically all the unit tests and I don\u0027t think we want that. Notice that this method has a simpler interface than the other: it does not need the page.\n\nI\u0027m OK with renaming the two methods, if you prefer, and keeping this one as an auxiliary (possibly private and only exposed to the tests).",
+      "parentUuid": "af94b96f_49bdf490",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfc39af_4b265fd1",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-11T15:43:38Z",
       "side": 1,
       "message": "I believe this is a leftover from the single generation assumption Jake had. I don\u0027t see why you couldn\u0027t have an on-stack (maybe inner) pointer to a young object. Can we remove this DCHECK (also in the other ctors)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 74
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad2db67_d2fb89df",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t know why this was here and I\u0027m OK with removing it. Done.",
+      "parentUuid": "edfc39af_4b265fd1",
       "range": {
         "startLine": 83,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb7a8af_b42c2a6b",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aeacf72_76d2a17f",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea748ca_54e39f0a",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-05-11T15:43:38Z",
       "side": 1,
       "message": "Let\u0027s keep the `heap-\u003eMakeHeapIterable()` that other ctors have to make it work in other settings as well. For CSS `heap-\u003eMakeHeapIterable()` should be essentially a nop so I don\u0027t expect it to affect performance.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 31
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0aba6bb_3376e993",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-11T17:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea748ca_54e39f0a",
       "range": {
         "startLine": 87,
         "startChar": 0,
