@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af5b915_7d55d8f7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-05-11T11:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbd172b_f7f72b3b",
+      "range": {
+        "startLine": 116,
+        "startChar": 58,
+        "endLine": 116,
+        "endChar": 61
+      },
+      "revId": "4a4a42613a59afb8ff68aa5c514adb22cc35c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12074052_4e6e64ec",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-11T10:55:53Z",
       "side": 1,
       "message": "Do we need the no inline macro here to make it clear that no optimizations across different linkage units should happen?",
+      "range": {
+        "startLine": 2636,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 10
+      },
+      "revId": "4a4a42613a59afb8ff68aa5c514adb22cc35c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99f7c73_9e119c56",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-05-11T11:47:37Z",
+      "side": 1,
+      "message": "I don\u0027t think so because the body is defined in .cc file anyway but let\u0027s add them to be explicit.",
+      "parentUuid": "12074052_4e6e64ec",
       "range": {
         "startLine": 2636,
         "startChar": 2,
