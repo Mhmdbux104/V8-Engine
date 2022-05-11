@@ -826,5 +826,15 @@ RUNTIME_FUNCTION(Runtime_WasmCreateResumePromise) {
   return *result;
 }
 
+RUNTIME_FUNCTION(Runtime_WasmDumpCallCounters) {
+  if (!FLAG_experimental_wasm_count_calls) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  HandleScope scope(isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
+  WasmInstanceObject::DumpCallCounters(isolate, instance);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

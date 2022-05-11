@@ -40,6 +40,7 @@
     "skip null checks for call.ref and array and struct operations (unsafe)",  \
     false)                                                                     \
   V(skip_bounds_checks, "skip array bounds checks (unsafe)", false)            \
+  V(count_calls, "collect and dump call counts", false)                        \
                                                                                \
   /* Typed function references proposal. */                                    \
   /* Official proposal: https://github.com/WebAssembly/function-references */  \

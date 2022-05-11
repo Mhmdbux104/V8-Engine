@@ -1196,7 +1196,8 @@ bool CompileLazy(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
   // Allocate feedback vector if needed.
   if (result.feedback_vector_slots > 0) {
-    DCHECK(FLAG_wasm_speculative_inlining);
+    DCHECK(FLAG_wasm_speculative_inlining ||
+           FLAG_experimental_wasm_count_calls);
     Handle<FixedArray> vector = isolate->factory()->NewFixedArrayWithZeroes(
         result.feedback_vector_slots);
     instance->feedback_vectors().set(
@@ -1337,6 +1338,8 @@ std::vector<uint32_t> TransitiveTypeFeedbackProcessor::GetCallDirectTargets(
   return result;
 }
 
+// When updating the format of stored feedback, remember to update
+// WasmInstanceObject::DumpCallCounters accordingly.
 void TransitiveTypeFeedbackProcessor::Process(int func_index) {
   int which_vector = declared_function_index(instance_->module(), func_index);
   Object maybe_feedback = instance_->feedback_vectors().get(which_vector);

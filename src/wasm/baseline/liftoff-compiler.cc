@@ -791,8 +791,13 @@ class LiftoffCompiler {
 
   bool dynamic_tiering() {
     return env_->dynamic_tiering && for_debugging_ == kNoDebugging &&
+           !FLAG_experimental_wasm_count_calls &&
            (FLAG_wasm_tier_up_filter == -1 ||
             FLAG_wasm_tier_up_filter == func_index_);
+  }
+
+  bool collect_call_counts() {
+    return FLAG_wasm_speculative_inlining || FLAG_experimental_wasm_count_calls;
   }
 
   void StartFunctionBody(FullDecoder* decoder, Control* block) {
@@ -827,7 +832,7 @@ class LiftoffCompiler {
     __ cache_state()->SetInstanceCacheRegister(kWasmInstanceRegister);
     // Load the feedback vector and cache it in a stack slot.
     constexpr LiftoffRegList kGpParamRegisters = GetGpParamRegisters();
-    if (FLAG_wasm_speculative_inlining) {
+    if (collect_call_counts()) {
       CODE_COMMENT("load feedback vector");
       int declared_func_index =
           func_index_ - env_->module->num_imported_functions;
@@ -5981,7 +5986,7 @@ class LiftoffCompiler {
     // One slot would be enough for call_direct, but would make index
     // computations much more complicated.
     uintptr_t vector_slot = num_call_instructions_ * 2;
-    if (FLAG_wasm_speculative_inlining) {
+    if (collect_call_counts()) {
       base::MutexGuard mutex_guard(&decoder->module_->type_feedback.mutex);
       decoder->module_->type_feedback.feedback_for_function[func_index_]
           .positions[decoder->position()] =
@@ -6024,9 +6029,7 @@ class LiftoffCompiler {
         FinishCall(decoder, &sig, call_descriptor);
       }
     } else {
-      // Inlining direct calls isn't speculative, but existence of the
-      // feedback vector currently depends on this flag.
-      if (FLAG_wasm_speculative_inlining) {
+      if (collect_call_counts()) {
         LiftoffRegister vector = __ GetUnusedRegister(kGpReg, {});
         __ Fill(vector, liftoff::kFeedbackVectorOffset, kPointerKind);
         __ IncrementSmi(vector,
@@ -6210,7 +6213,7 @@ class LiftoffCompiler {
 
     Register target_reg = no_reg, instance_reg = no_reg;
 
-    if (FLAG_wasm_speculative_inlining) {
+    if (collect_call_counts()) {
       ValueKind kIntPtrKind = kPointerKind;
 
       LiftoffRegList pinned;
@@ -6243,7 +6246,7 @@ class LiftoffCompiler {
       target_reg = LiftoffRegister(kReturnRegister0).gp();
       instance_reg = LiftoffRegister(kReturnRegister1).gp();
 
-    } else {  // FLAG_wasm_speculative_inlining
+    } else {  // collect_call_counts()
       // Non-feedback-collecting version.
       // Executing a write barrier needs temp registers; doing this on a
       // conditional branch confuses the LiftoffAssembler's register management.
@@ -6305,7 +6308,7 @@ class LiftoffCompiler {
       // is in {instance}.
       target_reg = target.gp();
       instance_reg = instance.gp();
-    }  // FLAG_wasm_speculative_inlining
+    }  // collect_call_counts()
 
     __ PrepareCall(&sig, call_descriptor, &target_reg, &instance_reg);
     if (tail_call) {

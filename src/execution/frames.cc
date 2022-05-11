@@ -1052,7 +1052,8 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
         wasm_code->kind() != wasm::WasmCode::kWasmToCapiWrapper;
     first_tagged_parameter_slot = wasm_code->first_tagged_parameter_slot();
     num_tagged_parameter_slots = wasm_code->num_tagged_parameter_slots();
-    if (wasm_code->is_liftoff() && FLAG_wasm_speculative_inlining) {
+    if (wasm_code->is_liftoff() && (FLAG_wasm_speculative_inlining ||
+                                    FLAG_experimental_wasm_count_calls)) {
       has_wasm_feedback_slot = true;
     }
   }

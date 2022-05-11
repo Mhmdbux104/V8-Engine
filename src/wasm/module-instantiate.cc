@@ -681,7 +681,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   // Allocate type feedback vectors for functions.
   //--------------------------------------------------------------------------
-  if (FLAG_wasm_speculative_inlining) {
+  if (FLAG_wasm_speculative_inlining || FLAG_experimental_wasm_count_calls) {
     int num_functions = static_cast<int>(module_->num_declared_functions);
     Handle<FixedArray> vectors =
         isolate_->factory()->NewFixedArray(num_functions, AllocationType::kOld);

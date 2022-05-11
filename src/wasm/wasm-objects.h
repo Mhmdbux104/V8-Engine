@@ -523,6 +523,9 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   static wasm::WasmValue GetGlobalValue(Handle<WasmInstanceObject>,
                                         const wasm::WasmGlobal&);
 
+  static void DumpCallCounters(Isolate* isolate,
+                               Handle<WasmInstanceObject> instance);
+
   OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
 
  private:

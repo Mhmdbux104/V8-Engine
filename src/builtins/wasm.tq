@@ -535,7 +535,12 @@ builtin CallRefIC(
     const entries = UnsafeCast<FixedArray>(value);
     if (entries.length == SmiConstant(8)) {  // 4 entries, 2 slots each.
       vector.objects[index] = ic::kMegamorphicSymbol;
-      vector.objects[index + 1] = ic::kMegamorphicSymbol;
+      // vector.objects[index + 1] = ic::kMegamorphicSymbol;
+      // Keep counting, for --experimental-wasm-count-calls support.
+      vector.objects[index + 1] = UnsafeCast<Smi>(entries.objects[1]) +
+          UnsafeCast<Smi>(entries.objects[3]) +
+          UnsafeCast<Smi>(entries.objects[5]) +
+          UnsafeCast<Smi>(entries.objects[7]);
     } else {
       const newEntries = UnsafeCast<FixedArray>(AllocateFixedArray(
           ElementsKind::PACKED_ELEMENTS, entries.length_intptr + 2,
@@ -560,8 +565,10 @@ builtin CallRefIC(
     // Clear the first entry's counter; the specific value we write doesn't
     // matter.
     vector.objects[index + 1] = Undefined;
+  } else if (ic::IsMegamorphic(value)) {
+    const count = UnsafeCast<Smi>(vector.objects[index + 1]) + SmiConstant(1);
+    vector.objects[index + 1] = count;
   }
-  // The "ic::IsMegamorphic(value)" case doesn't need to do anything.
   return result;
 }
 

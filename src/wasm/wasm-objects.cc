@@ -1556,6 +1556,85 @@ wasm::WasmValue WasmInstanceObject::GetGlobalValue(
   }
 }
 
+namespace {
+
+const char* GetProblem(Object function, WasmInstanceObject instance,
+                       int num_imported_functions) {
+  if (!function.IsWasmInternalFunction()) return "non-wasm";
+  HeapObject external = WasmInternalFunction::cast(function).external();
+  if (!WasmExportedFunction::IsWasmExportedFunction(external)) {
+    return "non-wasm";
+  }
+  WasmExportedFunction target = WasmExportedFunction::cast(external);
+  if (target.instance() != instance ||
+      target.function_index() < num_imported_functions) {
+    return "cross-module";
+  }
+  return nullptr;
+}
+
+void DumpFunctionNames(WasmModuleObject module) {
+  PrintF("Wasm function names:\n");
+  int num_functions = static_cast<int>(module.module()->functions.size());
+  for (int func_index = 0; func_index < num_functions; func_index++) {
+    base::Vector<const uint8_t> name = module.GetRawFunctionName(func_index);
+    if (name.empty()) continue;
+    PrintF("FunctionName #%d: %.*s\n", func_index, name.length(), name.begin());
+  }
+}
+
+}  // namespace
+
+// static
+void WasmInstanceObject::DumpCallCounters(Isolate* isolate,
+                                          Handle<WasmInstanceObject> instance) {
+  DisallowGarbageCollection raw_pointers;
+  PrintF("Wasm call counters:\n");
+  WasmModuleObject module_obj = instance->module_object();
+  DumpFunctionNames(module_obj);
+  const WasmModule* module = module_obj.module();
+  int imported_functions = static_cast<int>(module->num_imported_functions);
+  for (int i = 0; i < instance->feedback_vectors().length(); i++) {
+    int func = i + imported_functions;
+    FixedArray feedback = FixedArray::cast(instance->feedback_vectors().get(i));
+    for (int j = 0; j < feedback.length(); j += 2) {
+      int call = j / 2;
+      Object value = feedback.get(j);
+      if (value.IsWasmInternalFunction()) {
+        // Monomorphic.
+        int32_t count = Smi::cast(feedback.get(j + 1)).value();
+        const char* type = GetProblem(value, *instance, imported_functions);
+        if (type == nullptr) type = "monomorphic";
+        PrintF("Function #%d call %d: %s %d\n", func, call, type, count);
+      } else if (value.IsFixedArray()) {
+        // Polymorphic.
+        FixedArray polymorphic = FixedArray::cast(value);
+        PrintF("Function #%d call %d: polymorphic", func, call);
+        for (int k = 0; k < polymorphic.length(); k += 2) {
+          Object p = polymorphic.get(k);
+          PrintF(" %d", Smi::cast(polymorphic.get(k + 1)).value());
+          const char* problem = GetProblem(p, *instance, imported_functions);
+          if (problem) {
+            PrintF(".%s", problem);
+          }
+        }
+        PrintF("\n");
+      } else if (value.IsSmi()) {
+        // Uninitialized, or a direct call.
+        int count = Smi::cast(value).value();
+        if (count == 0) {
+          PrintF("Function #%d call %d: uninitialized\n", func, call);
+        } else {
+          PrintF("Function #%d call %d: direct %d\n", func, call, count);
+        }
+      } else if (value == ReadOnlyRoots(isolate).megamorphic_symbol()) {
+        int count = Smi::cast(feedback.get(j + 1)).value();
+        PrintF("Function #%d call %d: megamorphic %d\n", func, call, count);
+      }
+    }
+  }
+}
+
 wasm::WasmValue WasmStruct::GetFieldValue(uint32_t index) {
   wasm::ValueType field_type = type()->field(index);
   int field_offset = WasmStruct::kHeaderSize + type()->field_offset(index);
