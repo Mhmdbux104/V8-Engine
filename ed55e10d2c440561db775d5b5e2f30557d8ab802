@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8077ef8_16aaebc3",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda52179_0480b7c8",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "This will be false if `maybe_inner_ptr` is actually an inner pointer. Shouldn\u0027t we check for containment here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af94b96f_49bdf490",
+        "filename": "src/heap/object-start-bitmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "When would we use this method?\nI think it\u0027s sufficient to have a single method that always returns the right object (is one exists).\nPersonally I would expect `FindBasePtr` to be that method and would accept recalculating as a side-effect, but that just my personal opinion.",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfc39af_4b265fd1",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "I believe this is a leftover from the single generation assumption Jake had. I don\u0027t see why you couldn\u0027t have an on-stack (maybe inner) pointer to a young object. Can we remove this DCHECK (also in the other ctors)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 74
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aeacf72_76d2a17f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "nit: Introduce `Page::Contains`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea748ca_54e39f0a",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-11T15:43:38Z",
+      "side": 1,
+      "message": "Let\u0027s keep the `heap-\u003eMakeHeapIterable()` that other ctors have to make it work in other settings as well. For CSS `heap-\u003eMakeHeapIterable()` should be essentially a nop so I don\u0027t expect it to affect performance.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 31
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
