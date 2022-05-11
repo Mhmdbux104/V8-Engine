@@ -240,20 +240,66 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
 }
 
 template <typename Char>
-void JsonParser<Char>::ReportUnexpectedToken(JsonToken token) {
-  // Some exception (for example stack overflow) is already pending.
-  if (isolate_->has_pending_exception()) return;
-
-  // Parse failed. Current character is the unexpected token.
+bool JsonParser<Char>::IsSpecialString() {
+  // The special cases are undefined, NaN, Infinity, and {} being passed to the
+  // parse method
   Factory* factory = this->factory();
-  MessageTemplate message;
-  int offset = original_source_->IsSlicedString()
-                   ? SlicedString::cast(*original_source_).offset()
-                   : 0;
-  int pos = position() - offset;
-  Handle<Object> arg1 = Handle<Smi>(Smi::FromInt(pos), isolate());
-  Handle<Object> arg2;
+  bool in_range = original_source_->length() <= kMaxSpecialStringLength &&
+                  original_source_->length() >= kMinSpecialStringLength;
+  return (
+      in_range &&
+      (original_source_->Equals(*factory->InternalizeUtf8String("undefined")) ||
+       original_source_->Equals(*factory->InternalizeUtf8String("NaN")) ||
+       original_source_->Equals(*factory->InternalizeUtf8String("Infinity")) ||
+       original_source_->Equals(
+           *factory->InternalizeUtf8String("[object Object]"))));
+}
 
+template <typename Char>
+MessageTemplate JsonParser<Char>::GetErrorMessageWithEllipses(
+    Handle<Object>& arg1, Handle<Object>& arg2, int pos) {
+  MessageTemplate message;
+  Factory* factory = this->factory();
+  arg1 = factory->LookupSingleCharacterStringFromCode(*cursor_);
+  int origin_source_length = original_source_->length();
+  // only provide context for strings with at least
+  // kMinOriginalSourceLengthForContext charcacters in length
+  if (origin_source_length >= kMinOriginalSourceLengthForContext) {
+    int substring_start = 0;
+    int substring_end = origin_source_length;
+    if (pos < kMaxContextCharacters) {
+      message =
+          MessageTemplate::kJsonParseUnexpectedTokenStartStringWithContext;
+      // Output the string followed by elipses
+      substring_end = pos + kMaxContextCharacters;
+    } else if (pos >= kMaxContextCharacters &&
+               pos < origin_source_length - kMaxContextCharacters) {
+      message =
+          MessageTemplate::kJsonParseUnexpectedTokenSurroundStringWithContext;
+      // Add context before and after position of bad token surrounded by
+      // elipses
+      substring_start = pos - kMaxContextCharacters;
+      substring_end = pos + kMaxContextCharacters;
+    } else {
+      message = MessageTemplate::kJsonParseUnexpectedTokenEndStringWithContext;
+      // Add ellipses followed by some context before bad token
+      substring_start = pos - kMaxContextCharacters;
+    }
+    arg2 =
+        factory->NewSubString(original_source_, substring_start, substring_end);
+  } else {
+    arg2 = original_source_;
+    // Output the entire string without ellipses but provide the token which
+    // was unexpected
+    message = MessageTemplate::kJsonParseUnexpectedTokenShortString;
+  }
+  return message;
+}
+
+template <typename Char>
+MessageTemplate JsonParser<Char>::LookUpErrorMessageForJsonToken(
+    JsonToken token, Handle<Object>& arg1, Handle<Object>& arg2, int pos) {
+  MessageTemplate message;
   switch (token) {
     case JsonToken::EOS:
       message = MessageTemplate::kJsonParseUnexpectedEOS;
@@ -265,10 +311,79 @@ void JsonParser<Char>::ReportUnexpectedToken(JsonToken token) {
       message = MessageTemplate::kJsonParseUnexpectedTokenString;
       break;
     default:
-      message = MessageTemplate::kJsonParseUnexpectedToken;
-      arg2 = arg1;
-      arg1 = factory->LookupSingleCharacterStringFromCode(*cursor_);
+      // Output entire string without ellipses and don't provide the token
+      // that was unexpected because it makes the error messages more confusing
+      if (IsSpecialString()) {
+        arg1 = original_source_;
+        message = MessageTemplate::kJsonParseShortString;
+      } else {
+        message = GetErrorMessageWithEllipses(arg1, arg2, pos);
+      }
+  }
+  return message;
+}
+
+template <typename Char>
+MessageTemplate JsonParser<Char>::LookUpErrorMessageForParsingError(
+    ParsingError errorMessage) {
+  MessageTemplate message;
+  switch (errorMessage) {
+    case ParsingError::UNTERMINATED_STRING:
+      message = MessageTemplate::kJsonParseUnterminatedString;
       break;
+    case ParsingError::EXPECTED_PROPERTY_NAME_OR_R_BRACE:
+      message = MessageTemplate::kJsonParseExpectedPropNameOrRBrace;
+      break;
+    case ParsingError::EXPECTED_DOUBLE_QUOTED_PROPERTY_NAME:
+      message = MessageTemplate::kJsonParseExpectedDoubleQuotedPropertyName;
+      break;
+    case ParsingError::EXPECTED_COMMA_OR_RBRACK:
+      message = MessageTemplate::kJsonParseExpectedCommaOrRBrack;
+      break;
+    case ParsingError::EXPECTED_COMMA_OR_RBRACE:
+      message = MessageTemplate::kJsonParseExpectedCommaOrRBrace;
+      break;
+    case ParsingError::EXPONENT_PART_MISSING_NUMBER:
+      message = MessageTemplate::kJsonParseExponentPartMissingNumber;
+      break;
+    case ParsingError::EXPECTED_COLON_AFTER_PROPERTY_NAME:
+      message = MessageTemplate::kJsonParseExpectedColonAfterPropertyName;
+      break;
+    case ParsingError::UNTERMINATED_FRACTION_NUMBER:
+      message = MessageTemplate::kJsonParseUnterminatedFractionalNumber;
+      break;
+    case ParsingError::UNEXPECTED_NON_WHITESPACE_CHARACTER:
+      message = MessageTemplate::kJsonParseUnexpectedNonWhiteSpaceCharacter;
+      break;
+    case ParsingError::BAD_ESCAPED_CHARACTER:
+      message = MessageTemplate::kJsonParseBadEscapedCharacter;
+      break;
+    case ParsingError::NO_NUMBER_AFTER_MINUS_SIGN:
+      message = MessageTemplate::kJsonParseNoNumberAfterMinusSign;
+  }
+  return message;
+}
+
+template <typename Char>
+void JsonParser<Char>::ReportUnexpectedToken(
+    JsonToken token, base::Optional<ParsingError> errorMessage) {
+  // Some exception (for example stack overflow) is already pending.
+  if (isolate_->has_pending_exception()) return;
+
+  // Parse failed. Current character is the unexpected token.
+  Factory* factory = this->factory();
+  int offset = original_source_->IsSlicedString()
+                   ? SlicedString::cast(*original_source_).offset()
+                   : 0;
+  int pos = position() - offset;
+  Handle<Object> arg1 = Handle<Smi>(Smi::FromInt(pos), isolate());
+  Handle<Object> arg2;
+
+  MessageTemplate message;
+  if (errorMessage) {
+    message = LookUpErrorMessageForParsingError(errorMessage.value());
+  } else {
+    message = LookUpErrorMessageForJsonToken(token, arg1, arg2, pos);
   }
 
   Handle<Script> script(factory->NewScript(original_source_));
@@ -325,7 +440,9 @@ JsonParser<Char>::~JsonParser() {
 template <typename Char>
 MaybeHandle<Object> JsonParser<Char>::ParseJson() {
   MaybeHandle<Object> result = ParseJsonValue();
-  if (!Check(JsonToken::EOS)) ReportUnexpectedToken(peek());
+  if (!Check(JsonToken::EOS))
+    ReportUnexpectedToken(peek(),
+                          ParsingError::UNEXPECTED_NON_WHITESPACE_CHARACTER);
   if (isolate_->has_pending_exception()) return MaybeHandle<Object>();
   return result;
 }
@@ -751,10 +868,12 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
                                   property_stack.size());
 
           // Parse the property key.
-          ExpectNext(JsonToken::STRING);
+          ExpectNext(JsonToken::STRING,
+                     ParsingError::EXPECTED_PROPERTY_NAME_OR_R_BRACE);
           property_stack.emplace_back(ScanJsonPropertyKey(&cont));
 
-          ExpectNext(JsonToken::COLON);
+          ExpectNext(JsonToken::COLON,
+                     ParsingError::EXPECTED_COLON_AFTER_PROPERTY_NAME);
 
           // Continue to start producing the first property value.
           continue;
@@ -829,7 +948,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
           if (V8_LIKELY(Check(JsonToken::COMMA))) {
             // Parse the property key.
-            ExpectNext(JsonToken::STRING);
+            ExpectNext(JsonToken::STRING,
+                       ParsingError::EXPECTED_DOUBLE_QUOTED_PROPERTY_NAME);
 
             property_stack.emplace_back(ScanJsonPropertyKey(&cont));
             ExpectNext(JsonToken::COLON);
@@ -855,7 +975,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
           }
           value = BuildJsonObject(cont, property_stack, feedback);
           property_stack.resize_no_init(cont.index);
-          Expect(JsonToken::RBRACE);
+          Expect(JsonToken::RBRACE, ParsingError::EXPECTED_COMMA_OR_RBRACE);
 
           // Return the object.
           value = cont.scope.CloseAndEscape(value);
@@ -874,7 +994,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
           value = BuildJsonArray(cont, element_stack);
           element_stack.resize_no_init(cont.index);
-          Expect(JsonToken::RBRACK);
+          Expect(JsonToken::RBRACK, ParsingError::EXPECTED_COMMA_OR_RBRACK);
 
           // Return the array.
           value = cont.scope.CloseAndEscape(value);
@@ -933,7 +1053,8 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       AdvanceToNonDecimal();
       if (V8_UNLIKELY(smi_start == cursor_)) {
         AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedCharacter(CurrentCharacter());
+        ReportUnexpectedToken(JsonToken::ILLEGAL,
+                              ParsingError::NO_NUMBER_AFTER_MINUS_SIGN);
         return handle(Smi::FromInt(0), isolate_);
       }
       c = CurrentCharacter();
@@ -959,7 +1080,8 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       c = NextCharacter();
       if (!IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedCharacter(c);
+        ReportUnexpectedToken(JsonToken::ILLEGAL,
+                              ParsingError::UNTERMINATED_FRACTION_NUMBER);
         return handle(Smi::FromInt(0), isolate_);
       }
       AdvanceToNonDecimal();
@@ -970,7 +1092,8 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       if (c == '-' || c == '+') c = NextCharacter();
       if (!IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedCharacter(c);
+        ReportUnexpectedToken(JsonToken::ILLEGAL,
+                              ParsingError::EXPONENT_PART_MISSING_NUMBER);
         return handle(Smi::FromInt(0), isolate_);
       }
       AdvanceToNonDecimal();
@@ -1137,7 +1260,8 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
     if (V8_UNLIKELY(is_at_end())) {
       AllowGarbageCollection allow_before_exception;
-      ReportUnexpectedCharacter(kEndOfString);
+      ReportUnexpectedToken(JsonToken::ILLEGAL,
+                            ParsingError::UNTERMINATED_STRING);
       break;
     }
 
@@ -1188,7 +1312,8 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
         case EscapeKind::kIllegal:
           AllowGarbageCollection allow_before_exception;
-          ReportUnexpectedCharacter(c);
+          ReportUnexpectedToken(JsonToken::ILLEGAL,
+                                ParsingError::BAD_ESCAPED_CHARACTER);
           return JsonString();
       }
 
