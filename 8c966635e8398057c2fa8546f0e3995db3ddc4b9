@@ -16,6 +16,24 @@
       "message": "What about making it a member of this class instead? It seems like we always use them together anyway.",
       "revId": "8c966635e8398057c2fa8546f0e3995db3ddc4b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f353823_533eee65",
+        "filename": "src/api/api-arguments.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-05-11T17:58:56Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "49149be1_b2b02d69",
+      "revId": "8c966635e8398057c2fa8546f0e3995db3ddc4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
