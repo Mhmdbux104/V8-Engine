@@ -22,6 +22,30 @@
       },
       "revId": "a4dbd4e02f6489519c1ed8d080db1e120223a7fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c25cdf_e960bc2b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-11T15:22:27Z",
+      "side": 1,
+      "message": "I guess that\u0027d make sense. I wonder how much code it is? Double array support is not super high priority at the moment, since we don\u0027t have a use case for it. But if it\u0027s a reasonable amount of code, why not!\n\nWill sparse double arrays work out of the box or will they need special handling?",
+      "parentUuid": "d44dc4a1_e6b96cab",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2680,
+        "endChar": 1
+      },
+      "revId": "a4dbd4e02f6489519c1ed8d080db1e120223a7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
