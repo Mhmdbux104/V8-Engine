@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59d6df39_f0050ed2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-12T08:05:54Z",
+      "side": 1,
+      "message": "Could `TestDictionaryElementsArrayContainingObject` in `test/mjsunit/web-snapshot-2.js` https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/web-snapshot/web-snapshot-2.js;l\u003d109;drc\u003dabe1b97dd23e1d8625f7cb933c4ecee01f63a56b test for deferred references inside sparse arrays? Because objects will always be deserialized after arrays, and the objects in the array are always deferred references? Or I can add other tests for it 😊",
+      "parentUuid": "6aa95a60_987c11c4",
+      "range": {
+        "startLine": 2661,
+        "startChar": 9,
+        "endLine": 2661,
+        "endChar": 26
+      },
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6c8de5b_04a23c81",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-11T15:31:15Z",
       "side": 1,
       "message": "We shouldn\u0027t probably land this code without tests though. Do you have an idea how to test it elegantly without hardcoding the binary format (which we\u0027re going to change soon anyway)? If not, I\u0027d suggest waiting until we have a better way to test it, possibly when we have a library for writing snapshots.",
+      "range": {
+        "startLine": 2730,
+        "startChar": 24,
+        "endLine": 2730,
+        "endChar": 33
+      },
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12758515_f8467340",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-12T08:05:54Z",
+      "side": 1,
+      "message": "Ack. Thanks! I\u0027ll submit this CL after we could test it.",
+      "parentUuid": "a6c8de5b_04a23c81",
       "range": {
         "startLine": 2730,
         "startChar": 24,
