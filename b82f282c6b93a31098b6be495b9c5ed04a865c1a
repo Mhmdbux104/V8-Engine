@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace7f488_d95c1d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-12T19:40:26Z",
+      "side": 1,
+      "message": "I don\u0027t have a good idea right now",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a47d20_14f60356",
@@ -120,6 +137,24 @@
       "side": 1,
       "message": "Ah okay, quite right, thanks for the explanation.\n\n\u003e In this case, we can not distinguish if the error is thrown by the host or user code.\n\nYeah this is a real issue. Okay, for now let\u0027s only do the call sites where it\u0027s possible to get a platform exception.",
       "parentUuid": "82b692b0_3b5e1ab6",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5230141b_e9e3f544",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-12T19:40:26Z",
+      "side": 1,
+      "message": "I\u0027ve put this issue on the next TC39 agenda to get this more authoritatively decided.",
+      "parentUuid": "08faf2e7_2c2a476c",
       "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
