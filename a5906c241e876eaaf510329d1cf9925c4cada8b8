@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71dfca2_1805e532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2022-05-12T18:46:20Z",
+      "side": 1,
+      "message": "I just wanted to say that this CL was critical for me when debugging an early iteration of https://chromium-review.googlesource.com/c/chromium/src/+/3360889 and it enabled me to understand that the issues I was running into are happening because the blink-side code I was modifying was being called (under specific conditions) from inside of a continuation task. I can\u0027t think of another way in which I\u0027d have been able to know that, so it\u0027d be great to keep this around in some form. (or at worst, guide people to apply this CL locally when running into these kind of issues)",
+      "revId": "a5906c241e876eaaf510329d1cf9925c4cada8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
