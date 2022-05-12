@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5c29d8_79d46edb",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-12T07:26:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e5d6dbe_8d809b21",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af94b96f_49bdf490",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Discarding this will invalidate practically all the unit tests and I don\u0027t think we want that. Notice that this method has a simpler interface than the other: it does not need the page.\n\nI\u0027m OK with renaming the two methods, if you prefer, and keeping this one as an auxiliary (possibly private and only exposed to the tests).",
       "parentUuid": "af94b96f_49bdf490",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01fddd5_a893d668",
+        "filename": "src/heap/object-start-bitmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-12T07:26:29Z",
+      "side": 1,
+      "message": "Why does `FindBasePtrAndRecalculate` need to get the page as a parameter? You can get the page from either the `maybe_inner_pointer` (assuming we know it\u0027s not a pointer to a large object, which at this point I think we do), or from the address of the object start bitmap.\n\nRe `FindBasePtr`:\nI don\u0027t mind breaking all current unittests since they don\u0027t test the functionality we actually need. What we need is to get to the object containing `maybe_inner_ptr`. As a user, I shouldn\u0027t care whether you got to it using the bitmap or by iterating the whole page. You can keep it as a private helper imo, but I don\u0027t think we need both methods on the api of the bitmap.",
+      "parentUuid": "43520f7f_e7513cba",
       "range": {
         "startLine": 46,
         "startChar": 17,
