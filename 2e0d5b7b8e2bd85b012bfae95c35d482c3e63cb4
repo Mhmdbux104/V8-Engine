@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1669aef0_c7c77111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-12T07:34:34Z",
+      "side": 1,
+      "message": "since this is now modifying base/macros.h, adding clemensb@ as owner, ptal.",
+      "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24272d40_d39d9577",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-05-11T22:02:37Z",
       "side": 1,
       "message": "Ouch. :( Should there be a check in `RoundUp` on `x + m - 1` overflowing `T`?",
+      "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad546b7_27ca8586",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-12T07:34:34Z",
+      "side": 1,
+      "message": "Sg, wdyt of these checks: https://chromium-review.googlesource.com/c/v8/v8/+/3642297/1..2/src/base/macros.h ?",
+      "parentUuid": "24272d40_d39d9577",
       "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
