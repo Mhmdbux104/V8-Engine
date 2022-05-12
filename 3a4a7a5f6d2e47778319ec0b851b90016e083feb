@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97bff18_ae3ba6c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe8032f_07989747",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 5716,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "Can you add them to Bazel for consistency? (I realize all of the guards disable the current code right now)",
+      "range": {
+        "startLine": 5716,
+        "startChar": 20,
+        "endLine": 5716,
+        "endChar": 26
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9869737_28866857",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "nit: Merge the blocks to reduce some clutter.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1578ae_110e17c2",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "Would this be cleaner if you introduced `Pointer` and `CompressedPointer` with `Load` and `Store`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c407ad22_4d255bbc",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "Spurious \"",
+      "range": {
+        "startLine": 57,
+        "startChar": 68,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7bcfc8_79fe3c15",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "nit: `CHECK_EQ(reserved_area_.address(), CageBase::Global::Get())`",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b3c3c7_7fa7fb9a",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T09:39:53Z",
+      "side": 1,
+      "message": "`PointerCompressionCageScope`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "3a4a7a5f6d2e47778319ec0b851b90016e083feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
