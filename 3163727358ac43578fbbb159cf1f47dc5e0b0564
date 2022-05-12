@@ -33,6 +33,23 @@
       "message": "+Marja for src/init\n+Patrick for src/regexp",
       "revId": "3163727358ac43578fbbb159cf1f47dc5e0b0564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6c3518_d9dcf579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-05-12T15:18:57Z",
+      "side": 1,
+      "message": "regexp LGTM",
+      "revId": "3163727358ac43578fbbb159cf1f47dc5e0b0564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
