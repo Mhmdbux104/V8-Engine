@@ -87,6 +87,30 @@
       },
       "revId": "015ebd767580822277f09ec46d61d46aed7f0eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ab6c7d_e020fc8a",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-12T17:18:51Z",
+      "side": 1,
+      "message": "A followup CL that avoids compression/decompression in operators is based on these functions, so I\u0027d leave them as is.",
+      "parentUuid": "79158380_4fd07523",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "015ebd767580822277f09ec46d61d46aed7f0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
