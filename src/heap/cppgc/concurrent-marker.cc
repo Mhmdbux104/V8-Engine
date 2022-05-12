@@ -63,12 +63,14 @@ namespace {
 class PointerCompressionCageScope final {
  public:
   explicit PointerCompressionCageScope(HeapBase& heap)
-      : prev_cage_base_(CageBaseGlobal::Get()) {
-    CageBaseGlobal::Update(
+      : prev_cage_base_(CageBaseGlobal::GetCageBase()) {
+    CageBaseGlobal::UpdateCageBase(
         reinterpret_cast<uintptr_t>(heap.caged_heap().base()));
   }
 
-  ~PointerCompressionCageScope() { CageBaseGlobal::Update(prev_cage_base_); }
+  ~PointerCompressionCageScope() {
+    CageBaseGlobal::UpdateCageBase(prev_cage_base_);
+  }
 
  private:
   const uintptr_t prev_cage_base_;
