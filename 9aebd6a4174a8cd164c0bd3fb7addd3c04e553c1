@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "386ed1e8_2d9b6036",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-12T08:08:11Z",
+      "side": 1,
+      "message": "Ah great, it already exists :) Then no actions needed.",
+      "parentUuid": "59d6df39_f0050ed2",
+      "range": {
+        "startLine": 2661,
+        "startChar": 9,
+        "endLine": 2661,
+        "endChar": 26
+      },
+      "revId": "9aebd6a4174a8cd164c0bd3fb7addd3c04e553c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c8de5b_04a23c81",
