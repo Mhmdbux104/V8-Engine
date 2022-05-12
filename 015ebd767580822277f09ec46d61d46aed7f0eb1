@@ -16,6 +16,29 @@
       "message": "Adding Tamer for gni/v8.gni",
       "revId": "015ebd767580822277f09ec46d61d46aed7f0eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08e7e49_19a44bd8",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-12T16:38:58Z",
+      "side": 1,
+      "message": "why not keep this as `void*` and avoid all the casts?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "015ebd767580822277f09ec46d61d46aed7f0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
