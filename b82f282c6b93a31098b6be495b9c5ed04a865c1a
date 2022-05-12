@@ -86,6 +86,24 @@
       "parentUuid": "d51179ee_b45a613f",
       "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b692b0_3b5e1ab6",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-05-12T07:25:07Z",
+      "side": 1,
+      "message": "\u003e What\u0027s the case where HostImportModuleDynamicallyCallback can be rejected with a userland promise?\n\nThe corresponding module should have been evaluated when the promise returned by HostImportModuleDynamicallyCallback is resolved with a ModuleNamespace object.  Thus, user code can throw (or reject with TLA) at the module top-level to reject the promise of HostImportModuleDynamicallyCallback.\n\nYou can check out the new cases in test/mjsunit/harmony/shadowrealm-importvalue.js  and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8.cc;l\u003d1384?q\u003dDoHostImportModuleDynamically for details.\n\nIn this case, we can not distinguish if the error is thrown by the host or user code.",
+      "parentUuid": "66e286b3_1ec72146",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
