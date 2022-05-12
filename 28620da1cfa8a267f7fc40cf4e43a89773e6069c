@@ -16,6 +16,23 @@
       "message": "PTALA at the CL again. It is mostly unchanged, PS1..5 contain all the changes since last time.",
       "revId": "28620da1cfa8a267f7fc40cf4e43a89773e6069c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a503336_f9d7e82e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-12T10:11:22Z",
+      "side": 1,
+      "message": "@nico: PTAL since Jakob is already OOO.",
+      "revId": "28620da1cfa8a267f7fc40cf4e43a89773e6069c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
