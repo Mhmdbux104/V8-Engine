@@ -16,6 +16,24 @@
       "message": "I see two problems with the checks:\n1) They add performance overhead (in the form of an additional conditional branch) to a very basic function, where this is unexpected. Note that those functions have lots of callers in various parts of the code. Can we use DCHECKs instead, like e.g. in RoundDown above?\n2) The CHECK is relying on undefined behavior (if the integral type is signed, which is a valid use case). We should instead check against the maximum value of that integer type, like:\n  // x + (m - 1) should not overflow T\u0027s range.\n  DCHECK_GE(std::numeric_limits\u003cT\u003e::max() - x, m - 1);\n\nThat check would only work if {x} is guaranteed to be positive. I guess that\u0027s an implicit assumption already? But it\u0027s probably good to also DCHECK that.",
       "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c46bf1_a9241d09",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-12T15:25:46Z",
+      "side": 1,
+      "message": "`DCHECK` sgtm!",
+      "parentUuid": "f9b5f5d1_fc1effc8",
+      "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
