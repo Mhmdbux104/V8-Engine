@@ -35,6 +35,7 @@ bitfield struct JSTemporalTimeZoneSubMilliseconds extends uint31 {
 }
 
 extern class JSTemporalCalendar extends JSObject {
+  internal: Foreign;  // Managed<CalendarInternal>
   flags: SmiTagged<JSTemporalCalendarFlags>;
 }
 
