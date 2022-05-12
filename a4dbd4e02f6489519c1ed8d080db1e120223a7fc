@@ -46,6 +46,30 @@
       },
       "revId": "a4dbd4e02f6489519c1ed8d080db1e120223a7fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c293a1b9_86e8ea28",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-12T09:11:53Z",
+      "side": 1,
+      "message": "Ack. Thanks! I just updated the CL to convert the array to double array if the elements are all double. And in ReadSparseArrayElements, the elements kind is always\ndictionary now. I guess that we could convert the array to fast elements kind including double elements kind if the elements fit into fast array kind. But the tests for that may depend on modifying the snapshot. I\u0027ll try to convert the sparse array to dense array after we could test that. WDYT? Thanks!",
+      "parentUuid": "d8c25cdf_e960bc2b",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2680,
+        "endChar": 1
+      },
+      "revId": "a4dbd4e02f6489519c1ed8d080db1e120223a7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
