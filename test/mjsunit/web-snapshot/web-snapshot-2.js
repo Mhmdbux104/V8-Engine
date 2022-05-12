@@ -70,6 +70,22 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   assertEquals([1,,"123"], foo);
 })();
 
+(function TestPackedDoubleElementsArray() {
+  function createObjects() {
+    globalThis.foo = [1.2, 2.3];
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals([1.2, 2.3], foo);
+})();
+
+(function TestHoleyDoubleElementsArray() {
+  function createObjects() {
+    globalThis.foo = [1.2, , 2.3];
+  }
+  const {foo} = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals([1.2, , 2.3], foo);
+})();
+
 (function TestDictionaryElementsArray() {
   function createObjects() {
     const array = [];
