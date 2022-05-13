@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7837b2a6_e20a0acd",
+        "filename": "src/heap/object-start-bitmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-13T11:27:26Z",
+      "side": 1,
+      "message": "Done.\n\n1. Renamed `FindBasePtr` to `FindBasePtrImpl` and made private.\n2. Renamed `FindBasePtrAndRecalculate` to `FindBasePtr` and removed the `Page` parameter, which is inferred from the OSB\u0027s offset.\n3. The unit tests cover `FindBasePtrImpl`, as before.\n4. The cctest now covers `FindBasePtr`, i.e. the functionality we need, and I introduced a safepoint to ensure `MakeHeapIterable` doesn\u0027t crash.",
+      "parentUuid": "b01fddd5_a893d668",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "ed55e10d2c440561db775d5b5e2f30557d8ab802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edfc39af_4b265fd1",
