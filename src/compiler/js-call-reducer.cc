@@ -718,6 +718,7 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
       MapInference* inference, const bool has_stability_dependency,
       ElementsKind kind, const SharedFunctionInfoRef& shared,
       const NativeContextRef& native_context, ArrayEverySomeVariant variant);
+  TNode<Object> ReduceArrayPrototypeAt(ElementsKind kind);
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
       ElementsKind kind, ArrayIndexOfIncludesVariant variant);
 
@@ -1324,6 +1325,38 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
       .Else(_ { return EmptyStringConstant(); })
       .ExpectTrue()
       .Value();
+}
+
+TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeAt(
+    ElementsKind kind) {
+  TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
+  TNode<Object> index = ArgumentOrZero(0);
+
+  TNode<Number> length = LoadJSArrayLength(receiver, kind);
+  TNode<FixedArrayBase> elements = LoadElements(receiver);
+
+  TNode<Number> index_num = CheckSmi(index);
+
+  // If index is less than 0, then subtract length.
+  TNode<Boolean> cond = NumberLessThan(index_num, ZeroConstant());
+  index_num = SelectIf<Number>(cond)
+                  .Then(_ { return NumberAdd(length, index_num); })
+                  .Else(_ { return index_num; })
+                  .ExpectTrue()  // Most common usage should be .at(-1)
+                  .Value();
+
+  auto out = MakeLabel(MachineRepresentation::kTagged);
+
+  // Bound checking.
+  GotoIf(NumberLessThan(index_num, ZeroConstant()), &out, UndefinedConstant());
+  GotoIfNot(NumberLessThan(index_num, length), &out, UndefinedConstant());
+
+  // Retrieving element at index.
+  Goto(&out, LoadElement<Object>(AccessBuilder::ForFixedArrayElement(kind),
+                                 elements, index_num));
+
+  Bind(&out);
+  return out.PhiAt<Object>(0);
 }
 
 namespace {
@@ -4608,6 +4641,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceArrayIncludes(node);
     case Builtin::kArraySome:
       return ReduceArraySome(node, shared);
+    case Builtin::kArrayPrototypeAt:
+      return ReduceArrayPrototypeAt(node);
     case Builtin::kArrayPrototypePush:
       return ReduceArrayPrototypePush(node);
     case Builtin::kArrayPrototypePop:
@@ -5537,6 +5572,18 @@ void JSCallReducer::CheckIfElementsKind(Node* receiver_elements_kind,
     *if_true = if_packed;
     *if_false = graph()->NewNode(common()->IfFalse(), packed_branch);
   }
+}
+
+// ES6 section 23.1.3.1 Array.prototype.at ( )
+Reduction JSCallReducer::ReduceArrayPrototypeAt(Node* node) {
+  IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
+  if (!h.can_reduce()) return h.inference()->NoChange();
+
+  IteratingArrayBuiltinReducerAssembler a(this, node);
+  a.InitializeEffectControl(h.effect(), h.control());
+
+  TNode<Object> subgraph = a.ReduceArrayPrototypeAt(h.elements_kind());
+  return ReplaceWithSubgraph(&a, subgraph);
 }
 
 // ES6 section 22.1.3.18 Array.prototype.push ( )
