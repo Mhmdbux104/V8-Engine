@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0c0438_21befd32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-13T13:02:04Z",
+      "side": 1,
+      "message": "LGTM with an optional suggestion. Great work!",
+      "revId": "b9ef0971ab90f34cc8fa49e4c7ba70358cc4f4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0ff239_ee64dd00",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-13T13:02:04Z",
+      "side": 1,
+      "message": "If it helps your workflow, you can put `// TODO(12868): Implement.` comments to all the places you\u0027ll need to eventually revisit, then you can grep for \"12868\" to find them (and use lack of such grep hits as an indicator that the project is complete).",
+      "range": {
+        "startLine": 1478,
+        "startChar": 34,
+        "endLine": 1478,
+        "endChar": 47
+      },
+      "revId": "b9ef0971ab90f34cc8fa49e4c7ba70358cc4f4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
