@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8483ee50_f9dabe8f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-13T12:33:54Z",
+      "side": 1,
+      "message": "I returned it :)",
+      "revId": "aeebc283e17ee5f83582ef1a58f23a7d68f09575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
