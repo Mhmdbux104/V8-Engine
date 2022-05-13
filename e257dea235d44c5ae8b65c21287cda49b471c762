@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afad913_de45c5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-13T08:20:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "e257dea235d44c5ae8b65c21287cda49b471c762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3cf6e10_a80dbe77",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d8a950_a58ae5d8",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-13T08:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3cf6e10_a80dbe77",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "e257dea235d44c5ae8b65c21287cda49b471c762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff409fc7_288a646c",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-05-12T21:51:48Z",
       "side": 1,
       "message": "Can we make this private and friend the types that update it?",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "e257dea235d44c5ae8b65c21287cda49b471c762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513bc398_8eab9f4e",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-13T08:20:20Z",
+      "side": 1,
+      "message": "Done (moved to a separate class outside API).",
+      "parentUuid": "ff409fc7_288a646c",
       "range": {
         "startLine": 30,
         "startChar": 24,
