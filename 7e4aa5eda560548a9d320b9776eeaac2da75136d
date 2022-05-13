@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac64c56_349af8ea",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:11:01Z",
+      "side": 1,
+      "message": "why not do this as the default implementation of DoLoadToRegister?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "7e4aa5eda560548a9d320b9776eeaac2da75136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378b1f5f_76832d26",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:11:01Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 212,
+        "startChar": 28,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "7e4aa5eda560548a9d320b9776eeaac2da75136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1677a984_841a0295",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:11:01Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 229,
+        "startChar": 32,
+        "endLine": 229,
+        "endChar": 42
+      },
+      "revId": "7e4aa5eda560548a9d320b9776eeaac2da75136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e3fe97_1b7310d3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:11:01Z",
+      "side": 1,
+      "message": "maybe \"is_loadable\" or something like that?",
+      "range": {
+        "startLine": 705,
+        "startChar": 7,
+        "endLine": 705,
+        "endChar": 17
+      },
+      "revId": "7e4aa5eda560548a9d320b9776eeaac2da75136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bf560d_dbb422b3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:11:01Z",
+      "side": 1,
+      "message": "...and then this could stay as \"is_spilled\"",
+      "range": {
+        "startLine": 710,
+        "startChar": 7,
+        "endLine": 710,
+        "endChar": 21
+      },
+      "revId": "7e4aa5eda560548a9d320b9776eeaac2da75136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
