@@ -22,6 +22,30 @@
       },
       "revId": "edf16f8825fceb5fdae0aa7724c8c495e6512619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee1ea76_ae773e0b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-05-13T14:06:41Z",
+      "side": 1,
+      "message": "That won\u0027t work since we\u0027ll need to specialize to the subclass again (unless we templatize somehow but that seems unnecessarily messy :))",
+      "parentUuid": "edef3159_e5b5571a",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 983,
+        "endChar": 53
+      },
+      "revId": "edf16f8825fceb5fdae0aa7724c8c495e6512619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
