@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "325dfbd9_bba9e9fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T10:11:41Z",
+      "side": 1,
+      "message": "Leszek, PTAL. The biggest part of this change was created using ag and sed. Two occurences in comments were replaced manually, and I removed the definition in macros.h.\n\n+Hannes for ENG review, to avoid including specific owners for all directories.",
+      "revId": "f95059400f5325bc16c7b8d17a7e8866a7ebf1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
