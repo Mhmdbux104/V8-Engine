@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acd6456_c8ad77af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-13T11:05:24Z",
+      "side": 1,
+      "message": "Adding Almothana for v8.gni",
+      "revId": "7a7bd4f8e5f22db3da884ebbecc83514ba01cf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
