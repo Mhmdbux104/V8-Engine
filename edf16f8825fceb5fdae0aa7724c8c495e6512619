@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edef3159_e5b5571a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-13T12:41:22Z",
+      "side": 1,
+      "message": "maybe this should be the default impl, with the DoubleRegister one being a special case for Float64Constant?",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 983,
+        "endChar": 53
+      },
+      "revId": "edf16f8825fceb5fdae0aa7724c8c495e6512619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
