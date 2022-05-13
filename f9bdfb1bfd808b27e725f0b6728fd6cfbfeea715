@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035fef8f_19b11e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-13T15:32:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2515ee77_fd59db89",
+        "filename": "test/unittests/heap/object-start-bitmap-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-13T15:32:28Z",
+      "side": 1,
+      "message": "Not for this CL: I would prefer to have unittests for the actual method we plan to use, but that\u0027s not crucial for now and we can add it later if we decide to keep the object start bitmap.",
+      "range": {
+        "startLine": 130,
+        "startChar": 38,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
