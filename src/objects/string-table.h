@@ -120,7 +120,7 @@ class StringForwardingTable {
   // Returns the index of the added string pair.
   int Add(Isolate* isolate, String string, String forward_to);
   String GetForwardString(Isolate* isolate, int index) const;
-  static Address GetForwardStringAddress(Isolate* isolate, int index);
+  static Address GetForwardStringAddress(Isolate* isolate, Address string);
   void IterateElements(RootVisitor* visitor);
   void Reset();
   void UpdateAfterScavenge();

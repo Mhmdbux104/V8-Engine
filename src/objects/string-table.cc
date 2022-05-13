@@ -1073,9 +1073,17 @@ String StringForwardingTable::GetForwardString(Isolate* isolate,
 
 // static
 Address StringForwardingTable::GetForwardStringAddress(Isolate* isolate,
-                                                       int index) {
+                                                       Address string) {
+  // Load the forwarding index with acquire semantics, although the caller
+  // already loaded the hash and checked it is a forwarding index.
+  // The reason is that the atomic load is expensive on ARMv7 and we only want
+  // to use an atomic load for the uncommon case where we have a forwarding
+  // index.
+  const uint32_t raw_hash_field =
+      String::cast(Object(string)).raw_hash_field(kAcquireLoad);
+  DCHECK(Name::IsForwardingIndex(raw_hash_field));
   return isolate->string_forwarding_table()
-      ->GetForwardString(isolate, index)
+      ->GetForwardString(isolate, Name::HashBits::decode(raw_hash_field))
       .ptr();
 }
 
