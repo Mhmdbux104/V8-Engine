@@ -33,6 +33,41 @@
       "message": "I have definitely and absolutely reviewed every single line changed in this CL. Yup.",
       "revId": "f95059400f5325bc16c7b8d17a7e8866a7ebf1ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4a9b34_2ff1ec38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-05-13T11:34:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f95059400f5325bc16c7b8d17a7e8866a7ebf1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff9a149_d9d38804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-05-13T11:34:09Z",
+      "side": 1,
+      "message": ":-)",
+      "parentUuid": "2b025ffc_0376d57a",
+      "revId": "f95059400f5325bc16c7b8d17a7e8866a7ebf1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
