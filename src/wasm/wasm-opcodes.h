@@ -806,6 +806,21 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   V(Simd, 0xfd)           \
   V(Atomic, 0xfe)
 
+// Wasm opcodes are internally encoded as follows:
+// 1) non-prefixed opcodes use the opcode itself as {WasmOpcode} enum value;
+// 2) prefixed opcodes in [0, 0xff] use {(prefix << 8) | opcode};
+// 3) prefixed opcodes in [0x100, 0xfff] use {(prefix << 12) | opcode} (this is
+//    only used for relaxed simd so far).
+//
+// This encoding is bijective because all prefixes are in [0xfb,0xfe]. The
+// opcode ranges are:
+// 1) [0, 0xff]
+// 2) [0xfb00, 0xfe00]
+// 3) [0xfd100, 0xfdfff] (only [0xfd100, 0xfd1ff] used so far)
+//
+// This allows to compute back the prefix and the non-prefixed opcode from each
+// WasmOpcode, see {WasmOpcodes::ExtractPrefix} and
+// {ExtractPrefixedOpcodeBytes} (for testing).
 enum WasmOpcode {
 // Declare expression opcodes.
 #define DECLARE_NAMED_ENUM(name, opcode, ...) kExpr##name = opcode,
@@ -842,7 +857,7 @@ class V8_EXPORT_PRIVATE WasmOpcodes {
   static constexpr MessageTemplate TrapReasonToMessageId(TrapReason);
   // Prefixed opcodes are encoded as 1 prefix byte, followed by LEB encoded
   // opcode bytes. With the addition of relaxed SIMD opcodes, the decoded
-  // length of opcode bytes exceeds two bytes. This method, and other mehtods
+  // length of opcode bytes exceeds two bytes. This method, and other methods
   // that operate on prefixed opcodes, handle upto 3 byte opcodes, when
   // opcodes exceed a decoded length of 3 bytes, this code, and elsewhere
   // that assumes 3-bytes to be the maximum opcode length should be updated.
