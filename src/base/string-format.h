@@ -92,8 +92,17 @@ std::array<char, kMaxLen> PrintFormattedStringToArray(Parts... parts) {
   // string_view a valid format string (but "" is fine).
   constexpr const char* kFormatString =
       kFormat.size() == 0 ? "" : kFormat.data();
+// Workaround needed for gcc as it could complain about zero-length gnu_printf
+// format string.
+#if V8_CC_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-zero-length"
+#endif
   int characters = base::OS::SNPrintF(message.data(), kMaxLen, kFormatString,
                                       parts.value...);
+#if V8_CC_GNU
+#pragma GCC diagnostic pop
+#endif
   CHECK(characters >= 0 && characters < kMaxLen);
   DCHECK_EQ('\0', message[characters]);
 
