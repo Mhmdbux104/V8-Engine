@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669dec1b_42b395f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-13T07:57:37Z",
+      "side": 1,
+      "message": "Lgtm with comment. Thanks!",
+      "revId": "9615ba3154ac1e586d7ed40b4dfd8d8f810e893e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f65d169_c16362fc",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-13T07:57:37Z",
+      "side": 1,
+      "message": "Could you also add tests for cases which mix doubles + smis, and doubles + objects? To make sure those cases continue to work. Esp deferred references are tricky. You have the ifs the right way around (a deferred reference will trigger the \"has a non-number\" code path), but we need to make sure those cases continue to work in the future too...",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "9615ba3154ac1e586d7ed40b4dfd8d8f810e893e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
