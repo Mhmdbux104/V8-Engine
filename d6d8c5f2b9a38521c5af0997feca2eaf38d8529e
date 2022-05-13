@@ -34,6 +34,24 @@
       "parentUuid": "f9b5f5d1_fc1effc8",
       "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdc4153_d71176ea",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-13T11:18:46Z",
+      "side": 1,
+      "message": "I made them DCHECKs for now.\n\nThey\u0027re security-critical though, and rounding up / down should be done only once per some memory allocation operation (not repeatedly for individual objects or something like that). That\u0027d warrant having CHECKs IMO. DCHECKS are only useful in a quite limited way and won\u0027t prevent security problems. But we can discuss that as a follow-up...",
+      "parentUuid": "a8c46bf1_a9241d09",
+      "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
