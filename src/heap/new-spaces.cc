@@ -4,6 +4,8 @@
 
 #include "src/heap/new-spaces.h"
 
+#include <atomic>
+
 #include "src/common/globals.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
@@ -744,12 +746,7 @@ bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
 void SemiSpaceNewSpace::VerifyTop() const {
   NewSpace::VerifyTop();
 
-  // Ensure that original_top_ always >= LAB start. The delta between start_
-  // and top_ is still to be processed by allocation observers.
-  DCHECK_GE(original_top_, allocation_info_->start());
-
   // original_limit_ always needs to be end of curent to space page.
-  DCHECK_LE(allocation_info_->limit(), original_limit_);
   DCHECK_EQ(original_limit_, to_space_.page_high());
 }
 #endif  // DEBUG
@@ -819,6 +816,197 @@ size_t SemiSpaceNewSpace::AllocatedSinceLastGC() const {
   DCHECK_LE(allocated, Size());
   return allocated;
 }
+
+// -----------------------------------------------------------------------------
+// PagedSpaceForNewSpace implementation
+
+PagedSpaceForNewSpace::PagedSpaceForNewSpace(
+    Heap* heap, size_t initial_capacity, size_t max_capacity,
+    LinearAllocationArea* allocation_info)
+    : PagedSpace(heap, NEW_SPACE, NOT_EXECUTABLE, FreeList::CreateFreeList(),
+                 allocation_info),
+      initial_capacity_(RoundDown(initial_capacity, Page::kPageSize)),
+      max_capacity_(RoundDown(max_capacity, Page::kPageSize)) {
+  DCHECK(initial_capacity <= max_capacity);
+
+  DCHECK_EQ(0u, CountTotalPages());
+  DCHECK_EQ(0u, CommittedMemory());
+
+  if (!GrowToCapacity(initial_capacity_)) {
+    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
+  }
+  DCHECK_EQ(initial_capacity_, Capacity());
+}
+
+bool PagedSpaceForNewSpace::GrowToCapacity(size_t new_capacity) {
+  while (Capacity() < new_capacity) {
+    if (AddFreshPage()) {
+      return false;
+    }
+  }
+  return true;
+}
+
+void PagedSpaceForNewSpace::Grow() {
+  heap()->safepoint()->AssertActive();
+  // Double the semispace size but only up to maximum capacity.
+  DCHECK(TotalCapacity() < MaximumCapacity());
+  size_t new_capacity = std::min(
+      max_capacity_,
+      static_cast<size_t>(FLAG_semi_space_growth_factor) * TotalCapacity());
+  GrowToCapacity(new_capacity);
+}
+
+void PagedSpaceForNewSpace::Shrink() {
+  size_t new_capacity = std::max(initial_capacity_, 2 * Size());
+  size_t rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
+  if (rounded_new_capacity < TotalCapacity()) {
+    // Try to shrink by freeing empty pages.
+    for (Page* page = first_page();
+         page != last_page() && TotalCapacity() > rounded_new_capacity;) {
+      Page* current_page = page;
+      page = page->next_page();
+      if (current_page->allocated_bytes() == 0) {
+        ReleasePage(current_page);
+      }
+    }
+  }
+}
+
+void PagedSpaceForNewSpace::ResetLinearAllocationArea() {
+  UpdateLinearAllocationArea();
+  // Clear all mark-bits in the to-space.
+  IncrementalMarking::NonAtomicMarkingState* marking_state =
+      heap()->incremental_marking()->non_atomic_marking_state();
+  for (Page* p : *this) {
+    marking_state->ClearLiveness(p);
+    // Concurrent marking may have local live bytes for this page.
+    heap()->concurrent_marking()->ClearMemoryChunkData(p);
+  }
+}
+
+void PagedSpaceForNewSpace::UpdateLinearAllocationArea() {
+  DCHECK_EQ(limit(), top());
+
+  AdvanceAllocationObservers();
+
+  size_t new_node_size = 0;
+  FreeSpace new_node =
+      free_list_->Allocate(0, &new_node_size, AllocationOrigin::kRuntime);
+  DCHECK(!new_node.is_null());
+  DCHECK_GE(new_node_size, 0);
+
+  // The old-space-step might have finished sweeping and restarted marking.
+  // Verify that it did not turn the page of the new node into an evacuation
+  // candidate.
+  DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(new_node));
+
+  // Memory in the linear allocation area is counted as allocated.  We may free
+  // a little of this again immediately - see below.
+  Page* page = Page::FromHeapObject(new_node);
+  IncreaseAllocatedBytes(new_node_size, page);
+
+  Address start = new_node.address();
+  Address end = new_node.address() + new_node_size;
+  Address new_limit = ComputeLimit(start, end, 0);
+  DCHECK_LE(new_limit, end);
+  DCHECK_LE(start, new_limit);
+  if (new_limit != end) {
+    Free(new_limit, end - new_limit, SpaceAccountingMode::kSpaceAccounted);
+  }
+  SetLinearAllocationArea(start, new_limit);
+  allocated_linear_areas_ += new_limit - start;
+  AddRangeToActiveSystemPages(page, start, new_limit);
+}
+
+bool PagedSpaceForNewSpace::AddFreshPage() {
+  if (Capacity() >= max_capacity_) return false;
+  if (!Expand()) return false;
+  if (limit() == top()) UpdateLinearAllocationArea();
+  return true;
+}
+
+void PagedSpaceForNewSpace::NotifyGcEnd() {
+  // Reset `allocated_linear_areas_` to the remaining current linear area.
+  allocated_linear_areas_ = limit() - top();
+}
+
+// -----------------------------------------------------------------------------
+// PagedNewSpace implementation
+
+PagedNewSpace::PagedNewSpace(Heap* heap, v8::PageAllocator* page_allocator,
+                             size_t initial_capacity, size_t max_capacity,
+                             LinearAllocationArea* allocation_info)
+    : NewSpace(heap, allocation_info),
+      paged_space_(heap, initial_capacity, max_capacity, allocation_info_) {
+  UpdateOriginalLinearAreaData();
+}
+
+PagedNewSpace::~PagedNewSpace() {
+  // Tears down the space.  Heap memory was not allocated by the space, so it
+  // is not deallocated here.
+  allocation_info_->Reset(kNullAddress, kNullAddress);
+
+  paged_space_.TearDown();
+}
+
+void PagedNewSpace::MoveOriginalTopForward() {
+  NewSpace::MoveOriginalTopForward();
+  paged_space_.MoveOriginalTopForward();
+  DCHECK_EQ(paged_space_.original_top(),
+            original_top_.load(std::memory_order_relaxed));
+  DCHECK_EQ(paged_space_.original_limit(),
+            original_limit_.load(std::memory_order_relaxed));
+}
+
+void PagedNewSpace::UpdateOriginalLinearAreaData() {
+  base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
+  original_limit_.store(limit(), std::memory_order_relaxed);
+  original_top_.store(top(), std::memory_order_release);
+}
+
+void PagedNewSpace::ResetLinearAllocationArea() {
+  paged_space_.ResetLinearAllocationArea();
+  UpdateOriginalLinearAreaData();
+}
+
+bool PagedNewSpace::AddFreshPage() {
+  Address old_top = top();
+  if (!paged_space_.AddFreshPage()) return false;
+  if (old_top != top()) UpdateOriginalLinearAreaData();
+  return true;
+}
+
+void PagedNewSpace::Grow() {
+  Address old_top = top();
+  paged_space_.Grow();
+  if (old_top != top()) UpdateOriginalLinearAreaData();
+}
+
+#if DEBUG
+void PagedNewSpace::VerifyTop() const {
+  NewSpace::VerifyTop();
+
+  DCHECK_EQ(paged_space_.original_top(),
+            original_top_.load(std::memory_order_relaxed));
+  DCHECK_EQ(paged_space_.original_limit(),
+            original_limit_.load(std::memory_order_relaxed));
+}
+#endif  // DEBUG
+
+#ifdef VERIFY_HEAP
+// We do not use the SemiSpaceObjectIterator because verification doesn't assume
+// that it works (it depends on the invariants we are checking).
+void PagedNewSpace::Verify(Isolate* isolate) const {
+  const Page* first_page = paged_space_.first_page();
+
+  VerifyImpl(isolate, first_page, first_page->area_start());
+
+  // Check paged-spaces.
+  VerifyPointersVisitor visitor(heap());
+  paged_space_.Verify(isolate, &visitor);
+}
+#endif  // VERIFY_HEAP
 
 }  // namespace internal
 }  // namespace v8
