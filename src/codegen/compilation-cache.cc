@@ -102,7 +102,7 @@ void CompilationCacheEval::Age() {
       // Note: The following static assert only establishes an explicit
       // connection between initialization- and use-sites of the smi value
       // field.
-      STATIC_ASSERT(CompilationCacheTable::kHashGenerations);
+      static_assert(CompilationCacheTable::kHashGenerations);
       const int new_count = Smi::ToInt(table.PrimaryValueAt(entry)) - 1;
       if (new_count == 0) {
         table.RemoveEntry(entry);
