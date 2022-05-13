@@ -19,6 +19,7 @@
 #include "src/heap/paged-spaces-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/safepoint.h"
+#include "src/heap/spaces.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/string.h"
 #include "src/utils/utils.h"
@@ -97,7 +98,8 @@ PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable, FreeList* free_list,
                        LinearAllocationArea* allocation_info_,
                        CompactionSpaceKind compaction_space_kind)
-    : SpaceWithLinearArea(heap, space, free_list, allocation_info_),
+    : SpaceWithLinearArea(heap, space, free_list, allocation_info_,
+                          linear_area_original_data_),
       executable_(executable),
       compaction_space_kind_(compaction_space_kind) {
   area_size_ = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space);
@@ -315,10 +317,9 @@ void PagedSpace::SetTopAndLimit(Address top, Address limit) {
   allocation_info_->Reset(top, limit);
 
   base::Optional<base::SharedMutexGuard<base::kExclusive>> optional_guard;
-  if (!is_compaction_space())
-    optional_guard.emplace(&pending_allocation_mutex_);
-  original_limit_ = limit;
-  original_top_ = top;
+  if (!is_compaction_space()) optional_guard.emplace(linear_area_lock());
+  linear_area_original_data_.set_original_limit_relaxed(limit);
+  linear_area_original_data_.set_original_top_release(top);
 }
 
 size_t PagedSpace::ShrinkPageToHighWaterMark(Page* page) {
