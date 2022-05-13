@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "747d77f9_45e40527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-13T16:22:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ecdf55_4ffde80b",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-13T16:22:05Z",
+      "side": 1,
+      "message": "Everything except this snippet in OSB is independent of V8 internals, so we should move this out in a different abstraction.\n\nWe can keep this here for now as I don\u0027t think it will stay but it\u0027s something to keep in mind.\n\n(Thinking more, I am not sure how you want to possibly evaluate this part if it\u0027s nested in the OSB here.)",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2515ee77_fd59db89",
         "filename": "test/unittests/heap/object-start-bitmap-unittest.cc",
         "patchSetId": 5
