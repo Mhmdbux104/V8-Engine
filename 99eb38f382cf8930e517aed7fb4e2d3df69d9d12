@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "186e8b1d_ece8669c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "No problem, this has time. I addressed all comments, and that indeed made the code significantly better. Thanks for the thorough review!\nLet me know if you have more comments, otherwise I\u0027ll land on Monday.",
+      "parentUuid": "059f9c80_6886a547",
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cc118c2_5bb7a3f7",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-11T12:11:04Z",
       "side": 1,
       "message": "nit: a comment about the meaning of this offset would be useful.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88024dc_85c5be68",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "Ack, added a comment. That also made me realize that \"segment\" is a better term and \"element\", so I renamed this across the whole file.",
+      "parentUuid": "0cc118c2_5bb7a3f7",
       "range": {
         "startLine": 28,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bd4b28_1d30edd8",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "Not really, since the Iterator is only ever instantiated on \"\u0026first_element_\", which cannot be null. I added a comment.",
+      "parentUuid": "4f5cef18_2349c65a",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c5eea3_ca9524f1",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-05-11T12:11:04Z",
       "side": 1,
       "message": "nit: how about implementing it as `!(*this \u003d\u003d other)`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9330ea_a679dcb5",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "Yeah, why not. Done.",
+      "parentUuid": "d4c5eea3_ca9524f1",
       "range": {
         "startLine": 73,
         "startChar": 9,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "644ad440_62edad0c",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "For this single line? Seems overkill, no?",
+      "parentUuid": "d05547d8_73c2c710",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 66
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10b5dc3c_18c25d62",
         "filename": "src/utils/sparse-bit-vector.h",
         "patchSetId": 2
@@ -140,6 +254,30 @@
       "writtenOn": "2022-05-11T12:11:04Z",
       "side": 1,
       "message": "Question for myself: so last is the last element for which last-\u003eoffset \u003c other_elem-\u003eoffset? But what does it mean in practice? (maybe a comment would help)",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686fd5be_e36ce22e",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "I added a comment. We sometimes need to insert *before* {segment}, but we have no backlinks, so we just remember the last element before {segment}.\nI also added more comments in this methods, as it\u0027s the most complex one in the file.",
+      "parentUuid": "10b5dc3c_18c25d62",
       "range": {
         "startLine": 164,
         "startChar": 13,
@@ -163,6 +301,30 @@
       "writtenOn": "2022-05-11T12:11:04Z",
       "side": 1,
       "message": "nit: again we might avoid some repetitiveness by defining a helper, either for extracting the word/bit, or at least for validating the inputs.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebba9a09_6e446246",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T14:53:19Z",
+      "side": 1,
+      "message": "Good idea, with structured binding this even reads really nice now.",
+      "parentUuid": "16c2deae_8bc2198b",
       "range": {
         "startLine": 219,
         "startChar": 4,
