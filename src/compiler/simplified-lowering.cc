@@ -728,10 +728,14 @@ class RepresentationSelector {
     }
 
     // Perform the final replacements.
+    count_ = graph()->NodeCount();
+    info_.resize(count_);
     for (NodeVector::iterator i = replacements_.begin();
          i != replacements_.end(); ++i) {
       Node* node = *i;
       Node* replacement = *(++i);
+      // Preserve feedback type.
+      GetInfo(replacement)->set_feedback_type(GetInfo(node)->feedback_type());
       node->ReplaceUses(replacement);
       node->Kill();
       // We also need to replace the node in the rest of the vector.
@@ -767,7 +771,7 @@ class RepresentationSelector {
       TurboJsonFile json_of(info, std::ios_base::app);
       JSONGraphWriter writer(json_of, graph(), source_positions_,
                              node_origins_);
-      writer.PrintPhase("V8.TFSimplifiedLowering [after retype]");
+      writer.PrintPhase("V8.TFSimplifiedLowering [after lower]");
     }
 
     // Verify all nodes.
@@ -797,7 +801,6 @@ class RepresentationSelector {
     RunPropagatePhase();
     RunRetypePhase();
     RunLowerPhase(lowering);
-
     if (verification_enabled()) {
       RunVerifyPhase(lowering->info_);
     }
