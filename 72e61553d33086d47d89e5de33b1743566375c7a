@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db96ce3f_726a6f06",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1362924
+      },
+      "writtenOn": "2022-05-13T14:16:37Z",
+      "side": 1,
+      "message": "I\u0027m like 90% convinced this is okay. The reasoning goes like this:\n\nIn CSA\u0027s `TryToName` there\u0027s a `relaxed` load (let\u0027s call it `R1`) of `raw_hash_field`. Here there\u0027s a program-order-after acquire load (let\u0027s call it `R2`) of the same `raw_hash_field`.\n\nCan it be the case that `R1` observes a forwarding index but `R2` does not?\n\nI think the answer is no because of two things:\n\n1. A forwarding index hash value is a terminal value. After a hash field becomes a forwarding index, it\u0027s not going to become anything else until GC, which is a much bigger synchronization point anyway.\n\n2. C++ guarantees coherence: there\u0027s a single modification total order for each \"atomic object\" (which we\u0027re playing fast and loose with in V8, actually, but I think it\u0027s fine for our archs + compilers).\n\nSo, if `R1` sees a forwarding index via a `relaxed` load, that means we\u0027re already in an execution where the modification order of the `raw_hash_field` has \"seen\" the `release` store of the forwarding index (let\u0027s called this `W`), and no more stores to the modification order are expected. So, the subsequent `R2` `acquire` load *must* observe the forwarding index, *and* must force all stores that happen-before `W` to become visible to our thread as well (i.e. the entry must be visible in the shared forwarding table).\n\nWould appreciate someone else to double check me on this reasoning. :)",
+      "revId": "72e61553d33086d47d89e5de33b1743566375c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
