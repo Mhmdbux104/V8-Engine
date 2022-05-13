@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbee8db_59b46da8",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-13T17:18:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to evaluate this part specifically. I think what we care about is the overall cost of `FindBasePtr` over some set of references (some inner pointers, some not).\nI assume that using browsing stories we can get a consistent set of references to comparisons meaningful.",
+      "parentUuid": "10ecdf55_4ffde80b",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2515ee77_fd59db89",
