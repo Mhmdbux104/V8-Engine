@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b74fe158_5e5c4a48",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-13T19:32:42Z",
+      "side": 1,
+      "message": "If the OSB stays, it will have to be merged with the Oilpan version and there will be many things to abstract and parameterize. I\u0027m adding a TODO comment for this.",
+      "parentUuid": "5cbee8db_59b46da8",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2515ee77_fd59db89",
         "filename": "test/unittests/heap/object-start-bitmap-unittest.cc",
         "patchSetId": 5
@@ -95,6 +119,30 @@
       "writtenOn": "2022-05-13T15:32:28Z",
       "side": 1,
       "message": "Not for this CL: I would prefer to have unittests for the actual method we plan to use, but that\u0027s not crucial for now and we can add it later if we decide to keep the object start bitmap.",
+      "range": {
+        "startLine": 130,
+        "startChar": 38,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "f9bdfb1bfd808b27e725f0b6728fd6cfbfeea715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3936a95c_ebe0a6fb",
+        "filename": "test/unittests/heap/object-start-bitmap-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-13T19:32:42Z",
+      "side": 1,
+      "message": "Ack. I\u0027m adding a TODO comment for the unit tests.",
+      "parentUuid": "2515ee77_fd59db89",
       "range": {
         "startLine": 130,
         "startChar": 38,
