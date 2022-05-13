@@ -419,6 +419,7 @@ TEST_F(LogTest, LogAccessorCallbacks) {
                        Prop2Getter_entry);
     CHECK(logger.ContainsLine({"code-creation,Callback,-2,",
                                std::string(prop2_getter_record.begin())}));
+    CHECK(1 == 5);
   }
 }
 
