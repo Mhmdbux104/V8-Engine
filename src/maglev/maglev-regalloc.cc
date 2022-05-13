@@ -350,7 +350,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
   FreeRegistersUsedBy(node);
 
   // If the stack slot is a local slot, free it so it can be reused.
-  if (node->is_spilled()) {
+  if (node->needs_spilling()) {
     compiler::AllocatedOperand slot = node->spill_slot();
     if (slot.index() > 0) {
       SpillSlots& slots =
@@ -381,7 +381,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
         // Skip over the result location.
         if (reg == deopt_info.result_location) return;
         InputLocation* input = &deopt_info.input_locations[index++];
-        input->InjectAllocated(node->allocation());
+        input->InjectLocation(node->allocation());
         UpdateUse(node, input);
       });
 }
@@ -397,7 +397,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
   checkpoint_state->ForEachValue(
       unit, [&](ValueNode* node, interpreter::Register reg) {
         InputLocation* input = &input_locations[index++];
-        input->InjectAllocated(node->allocation());
+        input->InjectLocation(node->allocation());
         UpdateUse(node, input);
       });
 }
@@ -473,10 +473,15 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
       break;
     }
 
-    case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
     case compiler::UnallocatedOperand::NONE:
+      DCHECK(node->Is<Constant>() || node->Is<RootConstant>() ||
+             node->Is<SmiConstant>() || node->Is<Int32Constant>() ||
+             node->Is<Float64Constant>());
+      break;
+
     case compiler::UnallocatedOperand::MUST_HAVE_SLOT:
     case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
+    case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
       UNREACHABLE();
   }
 
@@ -522,7 +527,7 @@ void StraightForwardRegisterAllocator::DropRegisterValue(
           << "gap move: " << PrintNodeLabel(graph_labeller(), node) << ": "
           << target << " ← " << source << std::endl;
     }
-    AddMoveBeforeCurrentNode(source, target);
+    AddMoveBeforeCurrentNode(node, source, target);
     return;
   }
 
@@ -576,7 +581,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
       Phi::List* phis = target->phis();
       for (Phi* phi : *phis) {
         Input& input = phi->input(block->predecessor_id());
-        input.InjectAllocated(input.node()->allocation());
+        input.InjectLocation(input.node()->allocation());
       }
       for (Phi* phi : *phis) UpdateUse(&phi->input(block->predecessor_id()));
     }
@@ -629,9 +634,10 @@ void StraightForwardRegisterAllocator::TryAllocateToInput(Phi* phi) {
 }
 
 void StraightForwardRegisterAllocator::AddMoveBeforeCurrentNode(
-    compiler::AllocatedOperand source, compiler::AllocatedOperand target) {
+    ValueNode* node, compiler::InstructionOperand source,
+    compiler::AllocatedOperand target) {
   GapMove* gap_move =
-      Node::New<GapMove>(compilation_info_->zone(), {}, source, target);
+      Node::New<GapMove>(compilation_info_->zone(), {}, node, source, target);
   if (compilation_info_->has_graph_labeller()) {
     graph_labeller()->RegisterNode(gap_move);
   }
@@ -659,13 +665,12 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
   compiler::UnallocatedOperand operand =
       compiler::UnallocatedOperand::cast(input.operand());
   ValueNode* node = input.node();
-  compiler::AllocatedOperand location = node->allocation();
+  compiler::InstructionOperand location = node->allocation();
 
   switch (operand.extended_policy()) {
-    case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
     case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
-      input.SetAllocated(location);
-      break;
+      input.InjectLocation(location);
+      return;
 
     case compiler::UnallocatedOperand::FIXED_REGISTER: {
       Register reg = Register::from_code(operand.fixed_register_index());
@@ -675,7 +680,7 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
 
     case compiler::UnallocatedOperand::MUST_HAVE_REGISTER:
       if (location.IsAnyRegister()) {
-        input.SetAllocated(location);
+        input.SetAllocated(compiler::AllocatedOperand::cast(location));
       } else {
         input.SetAllocated(AllocateRegister(node));
       }
@@ -688,6 +693,7 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
       break;
     }
 
+    case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
     case compiler::UnallocatedOperand::SAME_AS_INPUT:
     case compiler::UnallocatedOperand::NONE:
     case compiler::UnallocatedOperand::MUST_HAVE_SLOT:
@@ -701,7 +707,7 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
       printing_visitor_->os()
           << "gap move: " << allocated << " ← " << location << std::endl;
     }
-    AddMoveBeforeCurrentNode(location, allocated);
+    AddMoveBeforeCurrentNode(node, location, allocated);
   }
 }
 
