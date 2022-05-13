@@ -1230,6 +1230,8 @@ TEST(BoundFunctionCall) {
 static void TickLines(bool optimize) {
 #ifndef V8_LITE_MODE
   FLAG_turbofan = optimize;
+  // TODO(v8:7700): Also test maglev here.
+  FLAG_maglev = false;
 #endif  // V8_LITE_MODE
   CcTest::InitializeVM();
   LocalContext env;
