@@ -22,6 +22,7 @@
 #include "src/heap/memory-chunk.h"
 #include "src/heap/memory-measurement-inl.h"
 #include "src/heap/memory-measurement.h"
+#include "src/heap/new-spaces.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/weak-object-worklists.h"
@@ -513,9 +514,9 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
         Address new_large_object = kNullAddress;
 
         if (heap_->new_space()) {
-          // The order of the two loads is important.
-          new_space_top = heap_->new_space()->original_top_acquire();
-          new_space_limit = heap_->new_space()->original_limit_relaxed();
+          LabRegion lab = heap_->new_space()->original_lab();
+          new_space_top = lab.top;
+          new_space_limit = lab.limit;
         }
 
         if (heap_->new_lo_space()) {

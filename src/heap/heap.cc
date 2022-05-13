@@ -1165,7 +1165,7 @@ void Heap::PublishPendingAllocations() {
   PagedSpaceIterator spaces(this);
   for (PagedSpace* space = spaces.Next(); space != nullptr;
        space = spaces.Next()) {
-    space->MoveOriginalTopForward();
+    space->MoveOriginalLabTopForward();
   }
   lo_space_->ResetPendingObject();
   if (new_lo_space_) new_lo_space_->ResetPendingObject();

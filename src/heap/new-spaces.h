@@ -251,29 +251,26 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   void VerifyTop() const override;
 #endif  // DEBUG
 
-  Address original_top_acquire() const {
-    return original_top_.load(std::memory_order_acquire);
-  }
-  Address original_limit_relaxed() const {
-    return original_limit_.load(std::memory_order_relaxed);
+  LabRegion original_lab() const {
+    return original_lab_.load(std::memory_order_seq_cst);
   }
 
   V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawSynchronized(
       int size_in_bytes, AllocationAlignment alignment,
       AllocationOrigin origin = AllocationOrigin::kRuntime);
 
-  void MoveOriginalTopForward() {
-    base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
-    DCHECK_GE(top(), original_top_);
-    DCHECK_LE(top(), original_limit_);
-    original_top_.store(top(), std::memory_order_release);
+  void MoveOriginalLabTopForward() {
+#if DEBUG
+    LabRegion lab = original_lab();
+    DCHECK_GE(top(), lab.top);
+    DCHECK_LE(top(), lab.limit);
+    DCHECK_EQ(limit(), lab.limit);
+#endif  // DEBUG
+    LabRegion new_region{top(), limit()};
+    original_lab_.store(new_region, std::memory_order_seq_cst);
   }
 
   void MaybeFreeUnusedLab(LinearAllocationArea info);
-
-  base::SharedMutex* pending_allocation_mutex() {
-    return &pending_allocation_mutex_;
-  }
 
   // Creates a filler object in the linear allocation area.
   void MakeLinearAllocationAreaIterable();
@@ -336,11 +333,7 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   // The top and the limit at the time of setting the linear allocation area.
   // These values can be accessed by background tasks. Protected by
   // pending_allocation_mutex_.
-  std::atomic<Address> original_top_;
-  std::atomic<Address> original_limit_;
-
-  // Protects original_top_ and original_limit_.
-  base::SharedMutex pending_allocation_mutex_;
+  std::atomic<LabRegion> original_lab_;
 
   ParkedAllocationBuffersVector parked_allocation_buffers_;
 

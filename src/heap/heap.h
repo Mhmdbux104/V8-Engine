@@ -217,6 +217,11 @@ class StrongRootsEntry final {
   friend class Heap;
 };
 
+struct LabRegion {
+  Address top;
+  Address limit;
+};
+
 #ifdef DEBUG
 struct CommentStatistic {
   const char* comment;

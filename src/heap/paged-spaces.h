@@ -306,19 +306,19 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   void SetLinearAllocationArea(Address top, Address limit);
 
-  Address original_top() const { return original_top_; }
-
-  Address original_limit() const { return original_limit_; }
-
-  void MoveOriginalTopForward() {
-    base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
-    DCHECK_GE(top(), original_top_);
-    DCHECK_LE(top(), original_limit_);
-    original_top_ = top();
+  LabRegion original_lab() const {
+    return original_lab_.load(std::memory_order_seq_cst);
   }
 
-  base::SharedMutex* pending_allocation_mutex() {
-    return &pending_allocation_mutex_;
+  void MoveOriginalLabTopForward() {
+#if DEBUG
+    LabRegion lab = original_lab();
+    DCHECK_GE(top(), lab.top);
+    DCHECK_LE(top(), lab.limit);
+    DCHECK_EQ(limit(), lab.limit);
+#endif  // DEBUG
+    LabRegion new_original_lab{top(), limit()};
+    original_lab_.store(new_original_lab, std::memory_order_seq_cst);
   }
 
   void AddRangeToActiveSystemPages(Page* page, Address start, Address end);
@@ -422,12 +422,8 @@ class V8_EXPORT_PRIVATE PagedSpace
   mutable base::Mutex space_mutex_;
 
   // The top and the limit at the time of setting the linear allocation area.
-  // These values are protected by pending_allocation_mutex_.
-  Address original_top_;
-  Address original_limit_;
-
-  // Protects original_top_ and original_limit_.
-  base::SharedMutex pending_allocation_mutex_;
+  // Used for Heap::IsPendingAllocation.
+  std::atomic<LabRegion> original_lab_;
 
   std::atomic<size_t> committed_physical_memory_{0};
 

@@ -4,6 +4,8 @@
 
 #include "src/heap/large-spaces.h"
 
+#include <atomic>
+
 #include "src/base/platform/mutex.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
@@ -454,8 +456,7 @@ void LargeObjectSpace::Print() {
 #endif  // DEBUG
 
 void LargeObjectSpace::UpdatePendingObject(HeapObject object) {
-  base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
-  pending_object_.store(object.address(), std::memory_order_release);
+  pending_object_.store(object.address(), std::memory_order_seq_cst);
 }
 
 OldLargeObjectSpace::OldLargeObjectSpace(Heap* heap)

@@ -1018,7 +1018,7 @@ void MarkCompactCollector::Prepare() {
 
   if (heap()->new_space()) {
     DCHECK_EQ(heap()->new_space()->top(),
-              heap()->new_space()->original_top_acquire());
+              heap()->new_space()->original_lab().top);
   }
 }
 

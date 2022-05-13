@@ -4,6 +4,8 @@
 
 #include "src/heap/new-spaces.h"
 
+#include <atomic>
+
 #include "src/common/globals.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
@@ -456,7 +458,9 @@ void NewSpace::ResetParkedAllocationBuffers() {
 
 void NewSpace::MaybeFreeUnusedLab(LinearAllocationArea info) {
   if (allocation_info_->MergeIfAdjacent(info)) {
-    original_top_.store(allocation_info_->top(), std::memory_order_release);
+    LabRegion new_original_lab{allocation_info_->top(),
+                               allocation_info_->limit()};
+    original_lab_.store(new_original_lab, std::memory_order_relaxed);
   }
 
 #if DEBUG
@@ -484,10 +488,10 @@ void NewSpace::VerifyTop() const {
 
   // Ensure that original_top_ always >= LAB start. The delta between start_
   // and top_ is still to be processed by allocation observers.
-  DCHECK_GE(original_top_, allocation_info_->start());
+  DCHECK_GE(original_lab().top, allocation_info_->start());
 
   // Ensure that limit() is <= original_limit_.
-  DCHECK_LE(allocation_info_->limit(), original_limit_);
+  DCHECK_LE(allocation_info_->limit(), original_lab().limit);
 }
 #endif  // DEBUG
 
@@ -651,12 +655,10 @@ void SemiSpaceNewSpace::UpdateLinearAllocationArea(Address known_top) {
   Address new_top = known_top == 0 ? to_space_.page_low() : known_top;
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_->top());
   allocation_info_->Reset(new_top, to_space_.page_high());
-  // The order of the following two stores is important.
-  // See the corresponding loads in ConcurrentMarking::Run.
   {
-    base::SharedMutexGuard<base::kExclusive> guard(&pending_allocation_mutex_);
-    original_limit_.store(limit(), std::memory_order_relaxed);
-    original_top_.store(top(), std::memory_order_release);
+    // Update original_lab_ which is used in ConcurrentMarking::Run.
+    LabRegion new_original_lab{top(), limit()};
+    original_lab_.store(new_original_lab, std::memory_order_seq_cst);
   }
 
   to_space_.AddRangeToActiveSystemPages(top(), limit());
@@ -744,13 +746,15 @@ bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
 void SemiSpaceNewSpace::VerifyTop() const {
   NewSpace::VerifyTop();
 
+  LabRegion original_lab = this->original_lab();
+
   // Ensure that original_top_ always >= LAB start. The delta between start_
   // and top_ is still to be processed by allocation observers.
-  DCHECK_GE(original_top_, allocation_info_->start());
+  DCHECK_GE(original_lab.top, allocation_info_->start());
 
   // original_limit_ always needs to be end of curent to space page.
-  DCHECK_LE(allocation_info_->limit(), original_limit_);
-  DCHECK_EQ(original_limit_, to_space_.page_high());
+  DCHECK_LE(allocation_info_->limit(), original_lab.limit);
+  DCHECK_EQ(original_lab.limit, to_space_.page_high());
 }
 #endif  // DEBUG
 

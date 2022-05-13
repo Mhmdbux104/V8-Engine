@@ -313,12 +313,7 @@ void PagedSpace::SetTopAndLimit(Address top, Address limit) {
          Page::FromAddress(top) == Page::FromAddress(limit - 1));
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_->top());
   allocation_info_->Reset(top, limit);
-
-  base::Optional<base::SharedMutexGuard<base::kExclusive>> optional_guard;
-  if (!is_compaction_space())
-    optional_guard.emplace(&pending_allocation_mutex_);
-  original_limit_ = limit;
-  original_top_ = top;
+  original_lab_.store({top, limit}, std::memory_order_seq_cst);
 }
 
 size_t PagedSpace::ShrinkPageToHighWaterMark(Page* page) {

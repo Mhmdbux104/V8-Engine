@@ -375,7 +375,7 @@ void SpaceWithLinearArea::AdvanceAllocationObservers() {
 void SpaceWithLinearArea::MarkLabStartInitialized() {
   allocation_info_->ResetStart();
   if (identity() == NEW_SPACE) {
-    heap()->new_space()->MoveOriginalTopForward();
+    heap()->new_space()->MoveOriginalLabTopForward();
 
 #if DEBUG
     heap()->VerifyNewSpaceTop();

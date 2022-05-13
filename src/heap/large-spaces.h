@@ -126,15 +126,11 @@ class V8_EXPORT_PRIVATE LargeObjectSpace : public Space {
   // The last allocated object that is not guaranteed to be initialized when the
   // concurrent marker visits it.
   Address pending_object() const {
-    return pending_object_.load(std::memory_order_acquire);
+    return pending_object_.load(std::memory_order_seq_cst);
   }
 
   void ResetPendingObject() {
-    pending_object_.store(0, std::memory_order_release);
-  }
-
-  base::SharedMutex* pending_allocation_mutex() {
-    return &pending_allocation_mutex_;
+    pending_object_.store(0, std::memory_order_seq_cst);
   }
 
   void set_objects_size(size_t objects_size) { objects_size_ = objects_size; }
@@ -153,12 +149,8 @@ class V8_EXPORT_PRIVATE LargeObjectSpace : public Space {
   std::atomic<size_t> objects_size_;  // size of objects
   base::Mutex allocation_mutex_;
 
-  // Current potentially uninitialized object. Protected by
-  // pending_allocation_mutex_.
+  // Current potentially uninitialized object.
   std::atomic<Address> pending_object_;
-
-  // Used to protect pending_object_.
-  base::SharedMutex pending_allocation_mutex_;
 
  private:
   friend class LargeObjectSpaceObjectIterator;

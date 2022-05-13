@@ -430,24 +430,18 @@ bool Heap::IsPendingAllocationInternal(HeapObject object) {
 
   switch (base_space->identity()) {
     case NEW_SPACE: {
-      base::SharedMutexGuard<base::kShared> guard(
-          new_space_->pending_allocation_mutex());
-      Address top = new_space_->original_top_acquire();
-      Address limit = new_space_->original_limit_relaxed();
-      DCHECK_LE(top, limit);
-      return top && top <= addr && addr < limit;
+      LabRegion lab_region = new_space()->original_lab();
+      DCHECK_LE(lab_region.top, lab_region.limit);
+      return lab_region.top <= addr && addr < lab_region.limit;
     }
 
     case OLD_SPACE:
     case CODE_SPACE:
     case MAP_SPACE: {
       PagedSpace* paged_space = static_cast<PagedSpace*>(base_space);
-      base::SharedMutexGuard<base::kShared> guard(
-          paged_space->pending_allocation_mutex());
-      Address top = paged_space->original_top();
-      Address limit = paged_space->original_limit();
-      DCHECK_LE(top, limit);
-      return top && top <= addr && addr < limit;
+      LabRegion lab_region = paged_space->original_lab();
+      DCHECK_LE(lab_region.top, lab_region.limit);
+      return lab_region.top <= addr && addr < lab_region.limit;
     }
 
     case LO_SPACE:
@@ -455,8 +449,6 @@ bool Heap::IsPendingAllocationInternal(HeapObject object) {
     case NEW_LO_SPACE: {
       LargeObjectSpace* large_space =
           static_cast<LargeObjectSpace*>(base_space);
-      base::SharedMutexGuard<base::kShared> guard(
-          large_space->pending_allocation_mutex());
       return addr == large_space->pending_object();
     }
 
