@@ -108,7 +108,11 @@ bool V8::InitializeSandbox() {
   // Platform must have been initialized already.
   CHECK(platform_);
   v8::VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
-  return GetProcessWideSandbox()->Initialize(vas);
+  bool success = GetProcessWideSandbox()->Initialize(vas);
+  if (success) {
+    CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
+  }
+  return success;
 }
 #endif  // V8_SANDBOX
 
