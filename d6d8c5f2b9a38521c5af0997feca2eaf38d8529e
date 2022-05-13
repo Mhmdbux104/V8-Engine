@@ -52,6 +52,24 @@
       "parentUuid": "a8c46bf1_a9241d09",
       "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e201af9c_f320807a",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T11:28:17Z",
+      "side": 1,
+      "message": "I would be fine with adding CHECKs at the places where it\u0027s actually security relevant, and not performance critical. There are other places (e.g. [1]) where a CHECK is certainly not needed or wanted.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-code-manager.cc;l\u003d2346;drc\u003db772e1991d8d03a455905b6ec524981ce5c7ac66",
+      "parentUuid": "cbdc4153_d71176ea",
+      "revId": "d6d8c5f2b9a38521c5af0997feca2eaf38d8529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "thanks, ptal again",
       "revId": "650c5b44d5c199b3ab0266414e7ce28a32d8f254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b10051c_d35bf2f6",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-13T11:28:17Z",
+      "side": 1,
+      "message": "Note that on the RHS of this comparison you are subtracting a value of type intptr_t from a value of type T. That can again lead to undefined behaviour if it underflows (e.g. for T \u003d\u003d int).\n\nAlso, the \"m - 1\" needs to be in parenthesis (otherwise you are actually subtracting \"m + 1\" instead of \"m - 1\").\n\nI think the version I proposed didn\u0027t have those problems, is there a reason you chose another implementation?",
+      "revId": "650c5b44d5c199b3ab0266414e7ce28a32d8f254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
