@@ -90,8 +90,11 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSTemporalPlainYearMonth)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSTemporalTimeZone)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSTemporalZonedDateTime)
 
-BIT_FIELD_ACCESSORS(JSTemporalCalendar, flags, calendar_index,
-                    JSTemporalCalendar::CalendarIndexBits)
+inline bool JSTemporalCalendar::IsISO8601() const {
+  return internal().IsUndefined();
+}
+
+ACCESSORS(JSTemporalCalendar, internal, Object, kInternalOffset)
 
 BOOL_ACCESSORS(JSTemporalTimeZone, flags, is_offset, IsOffsetBit::kShift)
 
