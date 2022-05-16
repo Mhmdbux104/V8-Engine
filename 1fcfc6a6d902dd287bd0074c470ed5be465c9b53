@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaeb037_acb295b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-16T06:51:06Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t care about the sign extension in this case, but it\u0027s just the fact that we read the whole word (and the C++ FLAG is only 1 byte). Thus ASAN complains about a potential OOB read.",
+      "revId": "1fcfc6a6d902dd287bd0074c470ed5be465c9b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
