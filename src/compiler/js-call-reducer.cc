@@ -270,6 +270,8 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   TNode<Smi> TypeGuardUnsignedSmall(TNode<Object> value);
   TNode<Object> TypeGuardNonInternal(TNode<Object> value);
   TNode<Number> TypeGuardFixedArrayLength(TNode<Object> value);
+  TNode<Object> Call2(const Callable& callable, TNode<Context> context,
+                      TNode<Object> arg0, TNode<Object> arg1);
   TNode<Object> Call4(const Callable& callable, TNode<Context> context,
                       TNode<Object> arg0, TNode<Object> arg1,
                       TNode<Object> arg2, TNode<Object> arg3);
@@ -310,6 +312,55 @@ class JSCallReducerAssembler : public JSGraphAssembler {
       InitializeEffectControl(e, control());
     }
   }
+
+  // Just using a simple placeholder for now.
+  // TNode<Int32T> LoadElementsKind(TNode<Object> node) {
+  //   return TNode<Int32T>::UncheckedCast(Int32Constant(42));
+  // }
+  //  TNode<Number> LoadElementsKind(TNode<Object> node) {
+  //   return TNode<Number>::UncheckedCast(NumberConstant(42));
+  // }
+
+  // Similar as JSCallReducer::LoadReceiverElementsKind, using Number everywhere
+  TNode<Number> LoadElementsKind(TNode<Object> node) {
+    TNode<Map> node_map = LoadMap(node);
+    TNode<Number> node_bit_field2 =
+        LoadField<Number>(AccessBuilder::ForMapBitField2(), node_map);
+    TNode<Number> kind = TNode<Number>::UncheckedCast(graph()->NewNode(
+        simplified()->NumberShiftRightLogical(),
+        graph()->NewNode(simplified()->NumberBitwiseAnd(), node_bit_field2,
+                         NumberConstant(Map::Bits2::ElementsKindBits::kMask)),
+        NumberConstant(Map::Bits2::ElementsKindBits::kShift)));
+    return kind;
+  }
+
+  // Using the formula from CodeStubAssembler::DecodeWord
+  // TNode<Int32T> LoadElementsKind(TNode<Object> node) {
+  //   TNode<Map> node_map = LoadMap(node);
+  //   TNode<Int32T> node_bit_field2 = TNode<Int32T>::UncheckedCast(
+  //       LoadField<Uint8T>(AccessBuilder::ForMapBitField2(), node_map));
+  //   TNode<Int32T> kind = TNode<Int32T>::UncheckedCast(graph()->NewNode(
+  //       machine()->Word32And(),
+  //       graph()->NewNode(machine()->Word32Shr(), node_bit_field2,
+  //                        Int32Constant(Map::Bits2::ElementsKindBits::kShift)),
+  //       Int32Constant(
+  //           static_cast<uintptr_t>(Map::Bits2::ElementsKindBits::kMask) >>
+  //           Map::Bits2::ElementsKindBits::kShift)));
+  //   return kind;
+  // }
+
+  // Similar as JSCallReducer::LoadReceiverElementsKind, using Int32T everywhere
+  // TNode<Int32T> LoadElementsKind(TNode<Object> node) {
+  //   TNode<Map> node_map = LoadMap(node);
+  //   TNode<Int32T> node_bit_field2 =
+  //       LoadField<Int32T>(AccessBuilder::ForMapBitField2(), node_map);
+  //   TNode<Int32T> kind = TNode<Int32T>::UncheckedCast(graph()->NewNode(
+  //       machine()->Word32Shr(),
+  //       graph()->NewNode(machine()->Word32And(), node_bit_field2,
+  //                        Int32Constant(Map::Bits2::ElementsKindBits::kMask)),
+  //       Int32Constant(Map::Bits2::ElementsKindBits::kShift)));
+  //   return kind;
+  // }
 
   // TODO(jgruber): Currently, it's the responsibility of the developer to note
   // which operations may throw and appropriately wrap these in a call to
@@ -718,6 +769,9 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
       MapInference* inference, const bool has_stability_dependency,
       ElementsKind kind, const SharedFunctionInfoRef& shared,
       const NativeContextRef& native_context, ArrayEverySomeVariant variant);
+  TNode<Object> ReduceArrayPrototypeAt(ZoneVector<ElementsKind> kinds,
+                                       bool needs_fallback_builtin_call,
+                                       Node* receiver_kind);
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
       ElementsKind kind, ArrayIndexOfIncludesVariant variant);
 
@@ -1063,11 +1117,24 @@ TNode<Number> JSCallReducerAssembler::TypeGuardFixedArrayLength(
       TypeGuard(TypeCache::Get()->kFixedArrayLengthType, value));
 }
 
+TNode<Object> JSCallReducerAssembler::Call2(const Callable& callable,
+                                            TNode<Context> context,
+                                            TNode<Object> arg0,
+                                            TNode<Object> arg1) {
+  CallDescriptor* desc = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kEliminatable);
+
+  return TNode<Object>::UncheckedCast(
+      Call(desc, HeapConstant(callable.code()), arg0, arg1, context));
+}
+
 TNode<Object> JSCallReducerAssembler::Call4(
     const Callable& callable, TNode<Context> context, TNode<Object> arg0,
     TNode<Object> arg1, TNode<Object> arg2, TNode<Object> arg3) {
-  // TODO(jgruber): Make this more generic. Currently it's fitted to its single
-  // callsite.
+  // TODO(jgruber): Make this (and Call2) more generic. Currently it's fitted to
+  // its single callsite.
   CallDescriptor* desc = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
@@ -1324,6 +1391,72 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
       .Else(_ { return EmptyStringConstant(); })
       .ExpectTrue()
       .Value();
+}
+
+TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeAt(
+    ZoneVector<ElementsKind> kinds, bool needs_fallback_builtin_call,
+    Node* receiver_kind) {
+  TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
+  TNode<Object> index = ArgumentOrZero(0);
+
+  TNode<Number> index_num = CheckSmi(index);
+  TNode<FixedArrayBase> elements = LoadElements(receiver);
+
+  auto out = MakeLabel(MachineRepresentation::kTagged);
+
+  for (ElementsKind kind : kinds) {
+    auto correct_map_label = MakeLabel(), wrong_map_label = MakeLabel();
+    Branch(NumberEqual(TNode<Number>::UncheckedCast(receiver_kind),
+                       NumberConstant(kind)),
+           &correct_map_label, &wrong_map_label);
+    Bind(&correct_map_label);
+
+    TNode<Number> length = LoadJSArrayLength(receiver, kind);
+
+    // If index is less than 0, then subtract length.
+    TNode<Boolean> cond = NumberLessThan(index_num, ZeroConstant());
+    TNode<Number> real_index_num =
+        SelectIf<Number>(cond)
+            .Then(_ { return NumberAdd(length, index_num); })
+            .Else(_ { return index_num; })
+            .ExpectTrue()  // Most common usage should be .at(-1)
+            .Value();
+
+    // Bound checking.
+    GotoIf(NumberLessThan(real_index_num, ZeroConstant()), &out,
+           UndefinedConstant());
+    GotoIfNot(NumberLessThan(real_index_num, length), &out,
+              UndefinedConstant());
+
+    // Retrieving element at index.
+    TNode<Object> element = LoadElement<Object>(
+        AccessBuilder::ForFixedArrayElement(kind), elements, real_index_num);
+    if (IsHoleyElementsKind(kind)) {
+      // This case is needed in particular for HOLEY_DOUBLE_ELEMENTS: raw
+      // doubles are stored in the FixedDoubleArray, and need to be converted to
+      // HeapNumber of to Smi so that this function can return an Object. The
+      // automatic converstion performed by
+      // RepresentationChanger::GetTaggedRepresentationFor does not handle
+      // holes, so we convert manually a potential hole here.
+      element = TryConvertHoleToUndefined(element, kind);
+    }
+    Goto(&out, element);
+
+    Bind(&wrong_map_label);
+  }
+
+  if (needs_fallback_builtin_call) {
+    TNode<Context> context = ContextInput();
+    TNode<Object> res =
+        Call2(Builtins::CallableFor(isolate(), Builtin::kArrayPrototypeAt),
+              context, receiver, index);
+    Goto(&out, res);
+  } else {
+    Goto(&out, UndefinedConstant());
+  }
+
+  Bind(&out);
+  return out.PhiAt<Object>(0);
 }
 
 namespace {
@@ -4608,6 +4741,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceArrayIncludes(node);
     case Builtin::kArraySome:
       return ReduceArraySome(node, shared);
+    case Builtin::kArrayPrototypeAt:
+      return ReduceArrayPrototypeAt(node);
     case Builtin::kArrayPrototypePush:
       return ReduceArrayPrototypePush(node);
     case Builtin::kArrayPrototypePop:
@@ -5537,6 +5672,60 @@ void JSCallReducer::CheckIfElementsKind(Node* receiver_elements_kind,
     *if_true = if_packed;
     *if_false = graph()->NewNode(common()->IfFalse(), packed_branch);
   }
+}
+
+// ES6 section 23.1.3.1 Array.prototype.at ( )
+Reduction JSCallReducer::ReduceArrayPrototypeAt(Node* node) {
+  if (!FLAG_turbo_inline_array_builtins) return NoChange();
+
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  const CallParameters& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  Node* receiver = NodeProperties::GetValueInput(node, 1);
+  Effect effect(NodeProperties::GetEffectInput(node));
+  Control control(NodeProperties::GetControlInput(node));
+
+  MapInference inference(broker(), receiver, effect);
+  if (!inference.HaveMaps()) return NoChange();
+
+  // Collecting kinds
+  ZoneVector<ElementsKind> kinds(broker()->zone());
+  bool needs_fallback_builtin_call = false;
+  for (const MapRef& map : inference.GetMaps()) {
+    if (map.supports_fast_array_iteration()) {
+      ElementsKind kind = map.elements_kind();
+      if (std::find(kinds.begin(), kinds.end(), kind) == kinds.end()) {
+        kinds.push_back(map.elements_kind());
+      }
+    } else {
+      needs_fallback_builtin_call = true;
+    }
+  }
+  inference.RelyOnMapsPreferStability(dependencies(), jsgraph(), &effect,
+                                      control, p.feedback());
+
+  // I copied-past this from IteratingArrayBuiltinHelper, but I have no idea if
+  // this is useful or not.
+  if (!dependencies()->DependOnNoElementsProtector()) {
+    return NoChange();
+  }
+
+  if (kinds.empty()) {
+    // No map in the feedback supports fast iteration. Keeping the builtin call.
+    return NoChange();
+  }
+
+  Node* receiver_kind = LoadReceiverElementsKind(receiver, &effect, control);
+
+  IteratingArrayBuiltinReducerAssembler a(this, node);
+  a.InitializeEffectControl(effect, control);
+
+  TNode<Object> subgraph = a.ReduceArrayPrototypeAt(
+      kinds, needs_fallback_builtin_call, receiver_kind);
+  return ReplaceWithSubgraph(&a, subgraph);
 }
 
 // ES6 section 22.1.3.18 Array.prototype.push ( )
