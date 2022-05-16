@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eff71c6_c355e37c",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-16T06:30:06Z",
+      "side": 1,
+      "message": "in principle this should have worked with CloseAndEscape too, but doing it like this isn\u0027t wrong either and avoids the GetIsolate which is nice.",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 31
+      },
+      "revId": "3f4bd90002adf85f40efcd8ae5a3ef202037ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
