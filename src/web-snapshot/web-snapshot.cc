@@ -58,8 +58,16 @@ void WebSnapshotSerializerDeserializer::IterateBuiltinObjects(
   func(roots.Object_string(), isolate_->context().object_function());
   func(*factory()->NewStringFromAsciiChecked("Object.prototype"),
        isolate_->context().initial_object_prototype());
+  func(*factory()->Function_string(), isolate_->context().function_function());
+  func(*factory()->NewStringFromAsciiChecked("Function.prototype"),
+       *isolate_->function_prototype());
+  func(*factory()->NewStringFromAsciiChecked("GeneratorFunction.prototype"),
+       *isolate_->initial_generator_prototype());
+  func(
+      *factory()->NewStringFromAsciiChecked("AsyncGeneratorFunction.prototype"),
+      *isolate_->initial_async_generator_prototype());
 
-  static_assert(kBuiltinObjectCount == 4);
+  static_assert(kBuiltinObjectCount == 8);
 }
 
 uint32_t WebSnapshotSerializerDeserializer::FunctionKindToFunctionFlags(
@@ -540,17 +548,18 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
   keys.reserve(map->NumberOfOwnDescriptors());
   attributes.reserve(map->NumberOfOwnDescriptors());
   for (InternalIndex i : map->IterateOwnDescriptors()) {
-    Handle<Name> key(map->instance_descriptors(kRelaxedLoad).GetKey(i),
-                     isolate_);
-    keys.push_back(key);
-
     PropertyDetails details =
         map->instance_descriptors(kRelaxedLoad).GetDetails(i);
 
+    // The maps which don't allow proeprties which are not fields have been
+    // throwed in DiscoverMap.
     if (details.location() != PropertyLocation::kField) {
-      Throw("Properties which are not fields not supported");
-      return;
+      continue;
     }
+
+    Handle<Name> key(map->instance_descriptors(kRelaxedLoad).GetKey(i),
+                     isolate_);
+    keys.push_back(key);
     if (first_custom_index >= 0 || details.IsReadOnly() ||
         !details.IsConfigurable() || details.IsDontEnum()) {
       if (first_custom_index == -1) first_custom_index = i.as_int();
@@ -640,6 +649,29 @@ void WebSnapshotSerializer::ConstructSource() {
   bool in_place = false;
   source_id_ = GetStringId(source_string, in_place);
   DCHECK(!in_place);
+}
+
+void WebSnapshotSerializer::SerializeFunctionProperties(
+    Handle<JSFunction> function) {
+  Handle<Map> map(function->map(), isolate_);
+  if (function->map() ==
+      isolate_->context().get(function->shared().function_map_index())) {
+    function_serializer_.WriteUint32(0);
+    return;
+  } else {
+    function_serializer_.WriteUint32(GetMapId(function->map()) + 1);
+  }
+  for (InternalIndex i : map->IterateOwnDescriptors()) {
+    PropertyDetails details =
+        map->instance_descriptors(kRelaxedLoad).GetDetails(i);
+    if (details.location() == PropertyLocation::kDescriptor) {
+      continue;
+    }
+    FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+    Handle<Object> value = JSObject::FastPropertyAt(
+        isolate_, function, details.representation(), field_index);
+    WriteValue(value, function_serializer_);
+  }
 }
 
 void WebSnapshotSerializer::SerializeFunctionInfo(ValueSerializer* serializer,
@@ -780,7 +812,19 @@ void WebSnapshotSerializer::Discover(Handle<HeapObject> start_object) {
   }
 }
 
-void WebSnapshotSerializer::DiscoverMap(Handle<Map> map) {
+void WebSnapshotSerializer::DiscoverPropertyKey(Handle<Name> key) {
+  if (key->IsString()) {
+    DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
+  } else if (key->IsSymbol()) {
+    DiscoverSymbol(Handle<Symbol>::cast(key));
+  } else {
+    Throw("Property key is not a String / Symbol");
+    return;
+  }
+}
+
+void WebSnapshotSerializer::DiscoverMap(Handle<Map> map,
+                                        bool allow_property_in_descriptor) {
   // Dictionary map object names get discovered in DiscoverObject.
   if (map->is_dictionary_map()) {
     return;
@@ -793,16 +837,19 @@ void WebSnapshotSerializer::DiscoverMap(Handle<Map> map) {
   DCHECK_EQ(id, maps_->Length());
   maps_ = ArrayList::Add(isolate_, maps_, map);
   for (InternalIndex i : map->IterateOwnDescriptors()) {
+    PropertyDetails details =
+        map->instance_descriptors(kRelaxedLoad).GetDetails(i);
+    if (details.location() != PropertyLocation::kField) {
+      if (!allow_property_in_descriptor) {
+        Throw("Properties which are not fields not supported");
+        return;
+      } else {
+        continue;
+      }
+    }
     Handle<Name> key(map->instance_descriptors(kRelaxedLoad).GetKey(i),
                      isolate_);
-    if (key->IsString()) {
-      DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
-    } else if (key->IsSymbol()) {
-      DiscoverSymbol(Handle<Symbol>::cast(key));
-    } else {
-      Throw("Map key is not a String / Symbol");
-      return;
-    }
+    DiscoverPropertyKey(key);
   }
 }
 
@@ -844,8 +891,37 @@ void WebSnapshotSerializer::DiscoverFunction(Handle<JSFunction> function) {
 
   DCHECK_EQ(id, functions_->Length());
   functions_ = ArrayList::Add(isolate_, functions_, function);
+
+  JSObject::MigrateSlowToFast(function, 0, "Web snapshot");
+  // TODO(v8:11525): Support functions with so many properties that they can't
+  // be in fast mode.
+  if (!function->HasFastProperties()) {
+    Throw("Unsupported function with dictionary map");
+    return;
+  }
   DiscoverContextAndPrototype(function);
-  // TODO(v8:11525): Support properties in functions.
+  if (function->map() !=
+      isolate_->context().get(function->shared().function_map_index())) {
+    Handle<Map> map(function->map(), isolate_);
+    // We only serialize properties which are fields in function. And properties
+    // which are descriptors will be setup in CreateJSFunction.
+    DiscoverMap(map, true);
+    discovery_queue_.push(handle(map->prototype(), isolate_));
+    // Discover property values.
+    for (InternalIndex i : map->IterateOwnDescriptors()) {
+      PropertyDetails details =
+          map->instance_descriptors(kRelaxedLoad).GetDetails(i);
+      if (details.location() == PropertyLocation::kDescriptor) {
+        continue;
+      }
+      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+      Handle<Object> value = JSObject::FastPropertyAt(
+          isolate_, function, details.representation(), field_index);
+      if (!value->IsHeapObject()) continue;
+      discovery_queue_.push(Handle<HeapObject>::cast(value));
+    }
+  }
+
   DiscoverSource(function);
 }
 
@@ -994,14 +1070,7 @@ void WebSnapshotSerializer::DiscoverObjectPropertiesWithDictionaryMap(T dict) {
       // Ignore deleted entries.
       continue;
     }
-    if (key->IsString()) {
-      DiscoverString(Handle<String>::cast(key), AllowInPlace::Yes);
-    } else if (key->IsSymbol()) {
-      DiscoverSymbol(Handle<Symbol>::cast(key));
-    } else {
-      Throw("Object property is not a String / Symbol");
-      return;
-    }
+    DiscoverPropertyKey(Handle<Name>::cast(key));
     Handle<Object> value = handle(dict->ValueAt(index), isolate_);
     if (!value->IsHeapObject()) {
       continue;
@@ -1025,8 +1094,6 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
   DCHECK_EQ(id, objects_->Length());
   objects_ = ArrayList::Add(isolate_, objects_, object);
 
-  // TODO(v8:11525): Support objects with so many properties that they can't be
-  // in fast mode.
   JSObject::MigrateSlowToFast(object, 0, "Web snapshot");
 
   Handle<Map> map(object->map(), isolate_);
@@ -1124,10 +1191,13 @@ void WebSnapshotSerializer::DiscoverSymbol(Handle<Symbol> symbol) {
 // - Flags (see FunctionFlags)
 // - 0 if there's no function prototype, 1 + object id for the function
 // prototype otherwise
+// - 0 if there's no map, 1 + map id otherwise
+// - For each function property
+//   - Serialized value
 // TODO(v8:11525): Investigate whether the length is really needed.
 void WebSnapshotSerializer::SerializeFunction(Handle<JSFunction> function) {
   SerializeFunctionInfo(&function_serializer_, function);
-  // TODO(v8:11525): Support properties in functions.
+  SerializeFunctionProperties(function);
 }
 
 // Format (serialized class):
@@ -2356,6 +2426,32 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
     functions_.set(current_function_count_, *function);
 
     ReadFunctionPrototype(function);
+    uint32_t map_id;
+    if (!deserializer_.ReadUint32(&map_id) || map_id >= map_count_ + 1) {
+      Throw("Malformed function");
+      return;
+    }
+
+    MaybeHandle<Map> maybe_map;
+    if (map_id > 0) {
+      map_id--;
+      Handle<Map> map(Map::cast(maps_.get(map_id)), isolate_);
+      maybe_map = map;
+      Handle<DescriptorArray> descriptors =
+          handle(map->instance_descriptors(kRelaxedLoad), isolate_);
+      int no_properties = map->NumberOfOwnDescriptors();
+      Handle<PropertyArray> property_array =
+          DeserializePropertyArray(descriptors, no_properties);
+      for (int i = 0; i < no_properties; ++i) {
+        PropertyDetails details =
+            map->instance_descriptors().GetDetails(InternalIndex(i));
+        Handle<Name> key(map->instance_descriptors().GetKey(InternalIndex(i)),
+                         isolate_);
+        function->AddProperty(isolate_, function, key,
+                              handle(property_array->get(i), isolate_),
+                              details.attributes());
+      }
+    }
   }
 }
 
@@ -2513,6 +2609,32 @@ bool WebSnapshotDeserializer::ReadMapType() {
   }
 }
 
+Handle<PropertyArray> WebSnapshotDeserializer::DeserializePropertyArray(
+    Handle<DescriptorArray> descriptors, int no_properties) {
+  Handle<PropertyArray> property_array =
+      factory()->NewPropertyArray(no_properties);
+  for (int i = 0; i < no_properties; ++i) {
+    Object value = std::get<0>(ReadValue(property_array, i));
+    DisallowGarbageCollection no_gc;
+    // Read the representation from the map.
+    DescriptorArray raw_descriptors = *descriptors;
+    PropertyDetails details = raw_descriptors.GetDetails(InternalIndex(i));
+    CHECK_EQ(details.location(), PropertyLocation::kField);
+    CHECK_EQ(PropertyKind::kData, details.kind());
+    Representation r = details.representation();
+    if (r.IsNone()) {
+      // Switch over to wanted_representation.
+      details = details.CopyWithRepresentation(Representation::Tagged());
+      raw_descriptors.SetDetails(InternalIndex(i), details);
+    } else if (!r.Equals(Representation::Tagged())) {
+      // TODO(v8:11525): Support this case too.
+      UNREACHABLE();
+    }
+    property_array->set(i, value);
+  }
+  return property_array;
+}
+
 void WebSnapshotDeserializer::DeserializeObjects() {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Objects);
   if (!deserializer_.ReadUint32(&object_count_) ||
@@ -2539,26 +2661,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
       // TODO(v8:11525): In-object properties.
       Handle<Map> map(raw_map, isolate_);
       Handle<PropertyArray> property_array =
-          factory()->NewPropertyArray(no_properties);
-      for (int i = 0; i < no_properties; ++i) {
-        Object value = std::get<0>(ReadValue(property_array, i));
-        DisallowGarbageCollection no_gc;
-        // Read the representation from the map.
-        DescriptorArray raw_descriptors = *descriptors;
-        PropertyDetails details = raw_descriptors.GetDetails(InternalIndex(i));
-        CHECK_EQ(details.location(), PropertyLocation::kField);
-        CHECK_EQ(PropertyKind::kData, details.kind());
-        Representation r = details.representation();
-        if (r.IsNone()) {
-          // Switch over to wanted_representation.
-          details = details.CopyWithRepresentation(Representation::Tagged());
-          raw_descriptors.SetDetails(InternalIndex(i), details);
-        } else if (!r.Equals(Representation::Tagged())) {
-          // TODO(v8:11525): Support this case too.
-          UNREACHABLE();
-        }
-        property_array->set(i, value);
-      }
+          DeserializePropertyArray(descriptors, no_properties);
       object = factory()->NewJSObjectFromMap(map);
       object->set_raw_properties_or_hash(*property_array, kRelaxedStore);
     } else {
