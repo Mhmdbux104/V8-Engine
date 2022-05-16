@@ -211,6 +211,19 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   assertEquals('bar', foo());
 })();
 
+(function TestFunctionWithProperties() {
+  function createObjects() {
+    function bar() { return 'bar'; };
+    bar.key = "value";
+    globalThis.foo = {
+      bar: bar,
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals('bar', foo.bar());
+  assertEquals('value', foo.bar.key);
+})();
+
 (function TestRegExp() {
   function createObjects() {
     globalThis.foo = {
