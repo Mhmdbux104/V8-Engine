@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "7bda3ab0a13892e38a1176d62de29efe54193914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea4b92e_7ca2bc2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-16T18:48:15Z",
+      "side": 1,
+      "message": "lgtm! I know I shouldn\u0027t be surprised anymore but I am surprised we have fast paths for Array-likes in `F.p.apply`.",
+      "revId": "7bda3ab0a13892e38a1176d62de29efe54193914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
