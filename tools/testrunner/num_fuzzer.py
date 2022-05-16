@@ -124,7 +124,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
   def _runner_flags(self):
     """Extra default flags specific to the test runner implementation."""
     return [
-      '--no-abort-on-contradictory-flags',
+      '--exit-on-contradictory-flags',
       '--testing-d8-test-runner',
       '--no-fail'
     ]
