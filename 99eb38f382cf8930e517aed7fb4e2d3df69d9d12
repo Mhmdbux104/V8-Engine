@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b0d867_e246e0cf",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-16T14:16:45Z",
+      "side": 1,
+      "message": "The comment was mostly to show its purpose, but the semantically named variable is also fine.",
+      "parentUuid": "644ad440_62edad0c",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 66
+      },
+      "revId": "99eb38f382cf8930e517aed7fb4e2d3df69d9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b5dc3c_18c25d62",
