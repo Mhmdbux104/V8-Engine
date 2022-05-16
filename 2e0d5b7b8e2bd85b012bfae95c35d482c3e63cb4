@@ -85,6 +85,24 @@
       "parentUuid": "24272d40_d39d9577",
       "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a24d49a_ba298008",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-16T08:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad546b7_27ca8586",
+      "revId": "2e0d5b7b8e2bd85b012bfae95c35d482c3e63cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
