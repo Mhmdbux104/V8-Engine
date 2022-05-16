@@ -2735,8 +2735,7 @@ void Heap::Scavenge() {
   {
     SemiSpaceNewSpace* semi_space_new_space =
         SemiSpaceNewSpace::From(new_space());
-    semi_space_new_space->Flip();
-    semi_space_new_space->ResetLinearAllocationArea();
+    semi_space_new_space->Prologue();
   }
 
   // We also flip the young generation large object space. All large objects
