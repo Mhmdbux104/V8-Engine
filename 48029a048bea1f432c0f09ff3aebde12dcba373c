@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a38c15_bc1a8ba2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-16T06:10:41Z",
+      "side": 1,
+      "message": "alternative:\n\n    template \u003ctypename T\u003e\n    struct GetRegister;\n    template \u003c\u003e\n    struct GetRegister\u003cRegister\u003e {\n      static Register Get(compiler::AllocatedOperand target) {\n        return target.GetRegister();\n      }\n    }\n    template \u003c\u003e\n    struct GetRegister\u003cDoubleRegister\u003e {\n      static DoubleRegister Get(compiler::AllocatedOperand target) {\n        return target.GetDoubleRegister();\n      }\n    }\n    ...\n    case Opcode::k##Name: \\\n      return node_-\u003eCast\u003cName\u003e()-\u003eDoLoadToRegister(code_gen_state, GetRegister\u003ctypename T::OutputRegister\u003e::Get(target()));",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 1
+      },
+      "revId": "48029a048bea1f432c0f09ff3aebde12dcba373c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869896ec_d4aabf92",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-16T06:10:41Z",
+      "side": 1,
+      "message": "DCHECK that `source.IsConstant() \u003d\u003d IsConstantNode(node)`?",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 25
+      },
+      "revId": "48029a048bea1f432c0f09ff3aebde12dcba373c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
