@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faef6e4_3a911e45",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-05-16T16:03:53Z",
+      "side": 1,
+      "message": "Can we add some infra to detect this earlier? Perhaps a builtin/C++ call should always flag that it happened, after which we either need to define a lazy deopt point, or we need to manually clear the flag (in debug mode) to indicate we don\u0027t need a deopt point. Otherwise I think we\u0027ll miss this later.",
+      "revId": "9ed7bc52357a72edd433454b8c0f8ed95ac0ddae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
