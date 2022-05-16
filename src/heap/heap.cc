@@ -2730,14 +2730,7 @@ void Heap::Scavenge() {
 
   SetGCState(SCAVENGE);
 
-  // Flip the semispaces.  After flipping, to space is empty, from space has
-  // live objects.
-  {
-    SemiSpaceNewSpace* semi_space_new_space =
-        SemiSpaceNewSpace::From(new_space());
-    semi_space_new_space->Flip();
-    semi_space_new_space->ResetLinearAllocationArea();
-  }
+  new_space()->EvacuatePrologue();
 
   // We also flip the young generation large object space. All large objects
   // will be in the from space.
