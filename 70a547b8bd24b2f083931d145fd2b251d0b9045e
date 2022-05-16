@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23ae920_8d364901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-16T14:45:00Z",
+      "side": 1,
+      "message": "ptal.\nSemiSpaceNewSpace is directly referenced in heap.cc only for Heap::Scavenge and space initialization.\nHeap::MinorMarkCompact currently still doesn\u0027t assume a specific implementation.",
+      "revId": "70a547b8bd24b2f083931d145fd2b251d0b9045e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
