@@ -99,7 +99,7 @@ class WebSnapshotSerializerDeserializer {
 
   void IterateBuiltinObjects(std::function<void(String, HeapObject)> func);
 
-  static constexpr int kBuiltinObjectCount = 4;
+  static constexpr int kBuiltinObjectCount = 8;
 
   inline Factory* factory() const { return isolate_->factory(); }
 
@@ -208,6 +208,7 @@ class V8_EXPORT WebSnapshotSerializer
                       AllowInPlace can_be_in_place = AllowInPlace::No);
   void DiscoverSymbol(Handle<Symbol> symbol);
   void DiscoverMap(Handle<Map> map);
+  void DiscoverPropertyKey(Handle<Name> key);
   void DiscoverFunction(Handle<JSFunction> function);
   void DiscoverClass(Handle<JSFunction> function);
   void DiscoverContextAndPrototype(Handle<JSFunction> function);
@@ -222,7 +223,7 @@ class V8_EXPORT WebSnapshotSerializer
 
   void SerializeFunctionInfo(ValueSerializer* serializer,
                              Handle<JSFunction> function);
-
+  void SerializeFunctionProperties(Handle<JSFunction> function);
   void SerializeString(Handle<String> string, ValueSerializer& serializer);
   void SerializeSymbol(Handle<Symbol> symbol);
   void SerializeMap(Handle<Map> map);
@@ -404,6 +405,9 @@ class V8_EXPORT WebSnapshotDeserializer
   template <typename T>
   void DeserializeObjectPropertiesWithDictionaryMap(
       T dict, uint32_t property_count, bool has_custom_property_attributes);
+
+  Handle<PropertyArray> DeserializePropertyArray(
+      Handle<DescriptorArray> descriptors, int no_properties);
 
   // Return value: (object, was_deferred)
   std::tuple<Object, bool> ReadValue(
