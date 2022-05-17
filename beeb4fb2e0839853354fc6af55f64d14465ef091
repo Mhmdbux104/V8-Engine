@@ -43,6 +43,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8377e839_7e3dc75d",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T09:09:33Z",
+      "side": 1,
+      "message": "Can we use `fetch_and` here to clear the \"locked\" bit and just check its result value whether to call into the slow path? While `fetch_and` is implemented as a LL/SC loop on such architectures, that probably doesn\u0027t cost us anything, so I would prefer it if it simplifies our code a bit.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3b8dd9_6aef4372",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T09:09:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we invoke `ClearOwnerThread()` before releasing the lock? Otherwise I suspect that `ClearOwnerThread()` could actually be invoked after another thread re-acquired that lock and set itself as the owner. We also set the new owner after acquiring the lock.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda0e1c_724ca6df",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T09:09:33Z",
+      "side": 1,
+      "message": "Depending on what thread `IsHeld()` is supported on, I guess this should be either relaxed or seqcst. What could happen with `acquire` here:\n\n1. Thread A unlocked mutex\n2. Thread B locked mutex\n3. Thread A invokes IsHeld() but it still returns false since store is still inside store buffer\n\nSo if `IsHeld()` is only valid on the thread that locked the mutex, relaxed should be enough. But if we also need to be able to use this from other threads above we need a total order and all the lock()/unlock() operations should be using seq_cst as well.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf177242_77a549e6",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T09:09:33Z",
+      "side": 1,
+      "message": "I guess this is similar to `IsHeld()`, I suspect it should be either relaxed or seq_cst. I would prefer relaxed though since this is probably only used for DCHECKs.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b843e97b_a13e6cfd",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 23
@@ -131,6 +199,23 @@
         "endLine": 165,
         "endChar": 60
       },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd7bed3_01e23208",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T09:09:33Z",
+      "side": 1,
+      "message": "Can we load the current state with atomic relaxed here? The load acquire operation will be performed by the following CAS operation anyways. We do something similar in a few locations in this CL. I think it would be nice to change that since we can then have our memory ordering in fewer places.",
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
