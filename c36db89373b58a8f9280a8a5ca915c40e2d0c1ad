@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8362f4_256b88cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-17T15:47:58Z",
+      "side": 1,
+      "message": "Jakob, PTAL (wasm and src/init owner).\nMichael FYI.",
+      "revId": "c36db89373b58a8f9280a8a5ca915c40e2d0c1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
