@@ -134,6 +134,8 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   params.jit =
       FLAG_jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable;
 
+  CHECK_IMPLIES(!FLAG_jitless, RwxMemoryWriteScope::IsAllowed());
+
   if (!VirtualMemoryCage::InitReservation(params)) return false;
 
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
