@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275b2044_de28aba3",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-17T14:53:20Z",
+      "side": 1,
+      "message": "I like having that enum, because it forces all callers to wrap the boolean value in \"DynamicTiering{...}\", so it\u0027s clear that this value is used as an indicator whether dynamic tiering is enabled or not.\n\nOr do you mean removing the field from {NativeModule}? That would mean accessing the flag directly whenever we need it, which *could* lead to inconsistent values if an embedder (or attacker) messes with the flags while we compile. As long as it does not cause any problems, I\u0027d prefer to keep the stored value and use it as the single source of truth for this module.",
+      "parentUuid": "8a6c38a0_0f7ecb3f",
+      "range": {
+        "startLine": 2272,
+        "startChar": 28,
+        "endLine": 2272,
+        "endChar": 42
+      },
+      "revId": "74f4be72373a83e0796b0d38b2b3645ab299c42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3360d8e_dad338b4",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-17T14:00:39Z",
       "side": 1,
       "message": "also here, is it necessary to create an alias for the flag?",
+      "range": {
+        "startLine": 873,
+        "startChar": 15,
+        "endLine": 873,
+        "endChar": 31
+      },
+      "revId": "74f4be72373a83e0796b0d38b2b3645ab299c42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4660155_c2744864",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-17T14:53:20Z",
+      "side": 1,
+      "message": "I think the same reasoning as above applies. Passing by bool makes it harder to see what we use the value for, and makes it easier to mess up the argument order. We could actually go the other way around and introduce another boolean enum for \"IncludeLiftoff\".",
+      "parentUuid": "d3360d8e_dad338b4",
       "range": {
         "startLine": 873,
         "startChar": 15,
