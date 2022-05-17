@@ -245,6 +245,11 @@ Handle<Smi> StoreHandler::StoreField(Isolate* isolate, int descriptor,
   return StoreField(isolate, kind, descriptor, field_index, representation);
 }
 
+Handle<Smi> StoreHandler::StoreSharedArrayElement(Isolate* isolate) {
+  int config = KindBits::encode(Kind::kSharedArrayElement);
+  return handle(Smi::FromInt(config), isolate);
+}
+
 Handle<Smi> StoreHandler::StoreSharedStructField(
     Isolate* isolate, int descriptor, FieldIndex field_index,
     Representation representation) {
