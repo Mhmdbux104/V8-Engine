@@ -34,6 +34,64 @@
       "parentUuid": "ce475965_616ab6f9",
       "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3382cf1b_c590a86e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-17T11:18:45Z",
+      "side": 1,
+      "message": "LGTM with one question",
+      "parentUuid": "83a26a4e_556c39c3",
+      "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff1d145_0a744537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-17T11:18:45Z",
+      "side": 1,
+      "message": "LGTM with question",
+      "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d722f0b_31d155e9",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-17T11:18:45Z",
+      "side": 1,
+      "message": "I am not sure what you mean here, do you mean that the prefix range does not clash with any single-byte opcode? In other words that the encoding is prefix-free (https://en.wikipedia.org/wiki/Prefix_code).",
+      "range": {
+        "startLine": 815,
+        "startChar": 3,
+        "endLine": 815,
+        "endChar": 70
+      },
+      "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
