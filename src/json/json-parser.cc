@@ -1294,7 +1294,8 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
     DCHECK_LT(*cursor_, 0x20);
     AllowGarbageCollection allow_before_exception;
-    ReportUnexpectedCharacter(*cursor_);
+    ReportUnexpectedToken(JsonToken::ILLEGAL,
+                          MessageTemplate::kJsonParseBadControlCharacter);
     break;
   }
 
