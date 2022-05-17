@@ -94,6 +94,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "781e7f77_a648df3c",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T10:48:32Z",
+      "side": 1,
+      "message": "+1: `IsHeld()` should only return a predictable value on the same thread when the mutex is lock (by this thread), so relaxed should be enough.",
+      "parentUuid": "0bda0e1c_724ca6df",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf177242_77a549e6",
         "filename": "src/objects/js-atomics-synchronization-inl.h",
         "patchSetId": 23
