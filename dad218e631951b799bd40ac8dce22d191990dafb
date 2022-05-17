@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efb3cd26_b649eaef",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-17T09:08:05Z",
+      "side": 1,
+      "message": "prefer `if (maybe_offset_nanoseconds.IsNothing()) { DCHECK(isolate-\u003ehas_pending_exception()); ... }`",
+      "range": {
+        "startLine": 1020,
+        "startChar": 6,
+        "endLine": 1020,
+        "endChar": 38
+      },
+      "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5516f13c_ff6fc716",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
@@ -54,6 +77,24 @@
       "writtenOn": "2022-05-17T00:24:26Z",
       "side": 1,
       "message": "I\u0027d like confirmation from @leszeks that this is a safe way to swallow an exception.",
+      "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe515fc_f17520b3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-17T09:08:05Z",
+      "side": 1,
+      "message": "yes, this is fine, we use this pattern elsewhere.",
+      "parentUuid": "5516f13c_ff6fc716",
       "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
