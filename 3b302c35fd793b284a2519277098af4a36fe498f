@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13dbcd76_6c51d4b1",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-17T12:54:48Z",
+      "side": 1,
+      "message": "FYI, this function is wrong wrt handles, I\u0027m fixing it here: https://chromium-review.googlesource.com/c/v8/v8/+/3644613\n\nIt might already cause the \"gc stress\" run fail with this CL.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "3b302c35fd793b284a2519277098af4a36fe498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ded7b8b7_f7ddbfe9",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 5
