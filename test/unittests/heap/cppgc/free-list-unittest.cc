@@ -82,7 +82,7 @@ TEST(FreeListTest, Add) {
   FreeList list = CreatePopulatedFreeList(blocks);
   EXPECT_FALSE(list.IsEmpty());
   const size_t allocated_size = std::accumulate(
-      blocks.cbegin(), blocks.cend(), 0u,
+      blocks.cbegin(), blocks.cend(), size_t{0},
       [](size_t acc, const Block& b) { return acc + b.Size(); });
   EXPECT_EQ(allocated_size, list.Size());
 }

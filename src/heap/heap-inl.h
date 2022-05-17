@@ -331,7 +331,8 @@ void Heap::CopyBlock(Address dst, Address src, int byte_size) {
 template <Heap::FindMementoMode mode>
 AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
   Address object_address = object.address();
-  Address memento_address = object_address + object.SizeFromMap(map);
+  Address memento_address =
+      object_address + static_cast<size_t>(object.SizeFromMap(map));
   Address last_memento_word_address = memento_address + kTaggedSize;
   // If the memento would be on another page, bail out immediately.
   if (!Page::OnSamePage(object_address, last_memento_word_address)) {

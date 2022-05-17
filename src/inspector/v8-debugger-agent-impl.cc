@@ -183,7 +183,8 @@ String16 breakpointHint(const V8DebuggerScript& script, int lineNumber,
   int offset;
   if (!script.offset(lineNumber, columnNumber).To(&offset)) return String16();
   String16 hint =
-      script.source(offset, kBreakpointHintMaxLength).stripWhiteSpace();
+      script.source(static_cast<size_t>(offset), kBreakpointHintMaxLength)
+          .stripWhiteSpace();
   for (size_t i = 0; i < hint.length(); ++i) {
     if (hint[i] == '\r' || hint[i] == '\n' || hint[i] == ';') {
       return hint.substring(0, i);
@@ -209,9 +210,9 @@ void adjustBreakpointLocation(const V8DebuggerScript& script,
   int sourceOffset;
   if (!script.offset(*lineNumber, *columnNumber).To(&sourceOffset)) return;
 
-  intptr_t searchRegionOffset = std::max(
-      sourceOffset - kBreakpointHintMaxSearchOffset, static_cast<intptr_t>(0));
-  size_t offset = sourceOffset - searchRegionOffset;
+  size_t searchRegionOffset = static_cast<size_t>(std::max(
+      sourceOffset - kBreakpointHintMaxSearchOffset, intptr_t{0}));
+  size_t offset = static_cast<size_t>(sourceOffset) - searchRegionOffset;
   String16 searchArea = script.source(searchRegionOffset,
                                       offset + kBreakpointHintMaxSearchOffset);
 
@@ -859,9 +860,10 @@ Response V8DebuggerAgentImpl::getStackTrace(
   if (!debuggerId.isValid())
     return Response::ServerError("Invalid stack trace id");
 
-  V8StackTraceId v8StackTraceId(id, debuggerId.pair());
-  if (v8StackTraceId.IsInvalid())
+  V8StackTraceId v8StackTraceId(static_cast<uintptr_t>(id), debuggerId.pair());
+  if (v8StackTraceId.IsInvalid()) {
     return Response::ServerError("Invalid stack trace id");
+  }
   auto stack =
       m_debugger->stackTraceFor(m_session->contextGroupId(), v8StackTraceId);
   if (!stack) {
@@ -1029,7 +1031,7 @@ Response V8DebuggerAgentImpl::setScriptSource(
   if (result.status != v8::debug::LiveEditResult::OK) {
     *optOutCompileError =
         protocol::Runtime::ExceptionDetails::create()
-            .setExceptionId(m_inspector->nextExceptionId())
+            .setExceptionId(static_cast<int>(m_inspector->nextExceptionId()))
             .setText(toProtocolString(m_isolate, result.message))
             .setLineNumber(result.line_number != -1 ? result.line_number - 1
                                                     : 0)

@@ -77,8 +77,9 @@ class PredictablePlatform final : public Platform {
       TaskPriority priority, std::unique_ptr<JobTask> job_task) override {
     // Do not call {platform_->PostJob} here, as this would create a job that
     // posts tasks directly to the underlying default platform.
-    return platform::NewDefaultJobHandle(this, priority, std::move(job_task),
-                                         NumberOfWorkerThreads());
+    return platform::NewDefaultJobHandle(
+        this, priority, std::move(job_task),
+        static_cast<size_t>(NumberOfWorkerThreads()));
   }
 
   double MonotonicallyIncreasingTime() override {

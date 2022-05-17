@@ -9,6 +9,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/logging.h"
+#include "src/base/strings.h"
 #include "src/torque/ast.h"
 #include "src/torque/constants.h"
 #include "src/torque/declarable.h"
@@ -84,13 +85,6 @@ static const char kFileUriPrefix[] = "file://";
 #endif
 static const int kFileUriPrefixLength = sizeof(kFileUriPrefix) - 1;
 
-static int HexCharToInt(unsigned char c) {
-  if (isdigit(c)) return c - '0';
-  if (isupper(c)) return c - 'A' + 10;
-  DCHECK(islower(c));
-  return c - 'a' + 10;
-}
-
 base::Optional<std::string> FileUriDecode(const std::string& uri) {
   // Abort decoding of URIs that don't start with "file://".
   if (uri.rfind(kFileUriPrefix) != 0) return base::nullopt;
@@ -110,13 +104,15 @@ base::Optional<std::string> FileUriDecode(const std::string& uri) {
     // If '%' is not followed by at least two hex digits, we abort.
     if (std::distance(iter, end) <= 2) return base::nullopt;
 
-    unsigned char first = (*++iter);
-    unsigned char second = (*++iter);
-    if (!isxdigit(first) || !isxdigit(second)) return base::nullopt;
+    unsigned char first = static_cast<unsigned char>(*++iter);
+    unsigned char second = static_cast<unsigned char>(*++iter);
+    int first_value = base::HexValue(first);
+    if (first_value < 0) return base::nullopt;
+    int second_value = base::HexValue(second);
+    if (second_value < 0) return base::nullopt;
 
     // An escaped hex value needs converting.
-    unsigned char value = HexCharToInt(first) * 16 + HexCharToInt(second);
-    decoded << value;
+    decoded << static_cast<unsigned char>(first_value * 16 + second_value);
   }
 
   return decoded.str();
@@ -267,7 +263,7 @@ std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
       previousWasLowerOrDigit = false;
       continue;
     }
-    result += toupper(current);
+    result += static_cast<char>(toupper(current));
     previousWasLowerOrDigit = islower(current) || isdigit(current);
   }
   return result;
@@ -282,7 +278,7 @@ std::string CamelifyString(const std::string& underscore_string) {
       continue;
     }
     if (word_beginning) {
-      current = toupper(current);
+      current = static_cast<char>(toupper(current));
     }
     result += current;
     word_beginning = false;
@@ -297,7 +293,7 @@ std::string SnakeifyString(const std::string& camel_string) {
     if (previousWasLower && isupper(current)) {
       result += "_";
     }
-    result += tolower(current);
+    result += static_cast<char>(tolower(current));
     previousWasLower = (islower(current));
   }
   return result;
@@ -380,7 +376,7 @@ IncludeObjectMacrosScope::~IncludeObjectMacrosScope() {
 
 size_t ResidueClass::AlignmentLog2() const {
   if (value_ == 0) return modulus_log_2_;
-  return base::bits::CountTrailingZeros(value_);
+  return static_cast<size_t>(base::bits::CountTrailingZeros(value_));
 }
 
 const size_t ResidueClass::kMaxModulusLog2;

@@ -11,16 +11,18 @@ namespace cpp {
 
 void Function::PrintDeclarationHeader(std::ostream& stream,
                                       int indentation) const {
+  size_t indent = static_cast<size_t>(indentation);
   if (!description_.empty()) {
-    stream << std::string(indentation, ' ') << "// " << description_ << "\n";
+    stream << std::string(indent, ' ') << "// " << description_ << "\n";
   }
-  stream << std::string(indentation, ' ') << "// " << pos_ << "\n";
-  stream << std::string(indentation, ' ');
+  stream << std::string(indent, ' ') << "// " << pos_ << "\n";
+  stream << std::string(indent, ' ');
   if (IsExport()) stream << "V8_EXPORT_PRIVATE ";
-  if (IsV8Inline())
+  if (IsV8Inline()) {
     stream << "V8_INLINE ";
-  else if (IsInline())
+  } else if (IsInline()) {
     stream << "inline ";
+  }
   if (IsStatic()) stream << "static ";
   if (IsConstexpr()) stream << "constexpr ";
   stream << return_type_ << " " << name_ << "(";
@@ -67,14 +69,15 @@ void Function::PrintInlineDefinition(
 
 void Function::PrintBeginDefinition(std::ostream& stream,
                                     int indentation) const {
-  stream << std::string(indentation, ' ') << "// " << pos_ << "\n";
+  size_t indent = static_cast<size_t>(indentation);
+  stream << std::string(indent, ' ') << "// " << pos_ << "\n";
   std::string scope;
   if (owning_class_) {
     scope = owning_class_->GetName();
     const auto class_template_parameters =
         owning_class_->GetTemplateParameters();
     if (!class_template_parameters.empty()) {
-      stream << std::string(indentation, ' ');
+      stream << std::string(indent, ' ');
       stream << "template<";
       scope += "<";
       bool first = true;
@@ -96,7 +99,7 @@ void Function::PrintBeginDefinition(std::ostream& stream,
     }
     scope += "::";
   }
-  stream << std::string(indentation, ' ') << return_type_ << " " << scope
+  stream << std::string(indent, ' ') << return_type_ << " " << scope
          << name_ << "(";
   bool first = true;
   for (const auto& p : parameters_) {
@@ -113,7 +116,7 @@ void Function::PrintBeginDefinition(std::ostream& stream,
 }
 
 void Function::PrintEndDefinition(std::ostream& stream, int indentation) const {
-  stream << std::string(indentation, ' ');
+  stream << std::string(static_cast<size_t>(indentation), ' ');
   stream << "}\n\n";
 }
 

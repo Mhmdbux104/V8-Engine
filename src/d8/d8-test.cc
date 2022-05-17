@@ -434,7 +434,7 @@ class FastCApiObject {
       return 0;
     }
 
-    return arg_i32 + arg_u32;
+    return arg_i32 + static_cast<int>(arg_u32);
   }
   static void Add32BitIntSlowCallback(const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();

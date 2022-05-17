@@ -124,8 +124,8 @@ Local<String> GetFunctionDescription(Local<Function> function) {
 #if V8_ENABLE_WEBASSEMBLY
     if (js_function->shared().HasWasmExportedFunctionData()) {
       auto i_isolate = js_function->GetIsolate();
-      auto func_index =
-          js_function->shared().wasm_exported_function_data().function_index();
+      auto func_index = static_cast<uint32_t>(
+          js_function->shared().wasm_exported_function_data().function_index());
       auto instance = i::handle(
           js_function->shared().wasm_exported_function_data().instance(),
           i_isolate);
@@ -265,9 +265,9 @@ bool GetPrivateMembers(Local<Context> context, Local<Object> object,
   }
 
   DCHECK(names_out->empty());
-  names_out->reserve(private_entries_count);
+  names_out->reserve(static_cast<size_t>(private_entries_count));
   DCHECK(values_out->empty());
-  values_out->reserve(private_entries_count);
+  values_out->reserve(static_cast<size_t>(private_entries_count));
 
   if (has_static_private_methods_or_accessors) {
     i::Handle<i::Context> recevier_context(
@@ -380,7 +380,9 @@ bool CanBreakProgram(Isolate* v8_isolate) {
 
 size_t ScriptSource::Length() const {
   i::Handle<i::HeapObject> source = Utils::OpenHandle(this);
-  if (source->IsString()) return i::Handle<i::String>::cast(source)->length();
+  if (source->IsString()) {
+    return static_cast<size_t>(i::Handle<i::String>::cast(source)->length());
+  }
   return Size();
 }
 
@@ -394,7 +396,8 @@ size_t ScriptSource::Size() const {
   i::Handle<i::HeapObject> source = Utils::OpenHandle(this);
   if (!source->IsString()) return 0;
   i::Handle<i::String> string = i::Handle<i::String>::cast(source);
-  return string->length() * (string->IsTwoByteRepresentation() ? 2 : 1);
+  return static_cast<size_t>(string->length()) *
+         (string->IsTwoByteRepresentation() ? 2 : 1);
 }
 
 MaybeLocal<String> ScriptSource::JavaScriptCode() const {
@@ -802,7 +805,8 @@ std::pair<int, int> WasmScript::GetFunctionRange(int function_index) const {
   const i::wasm::WasmModule* module = native_module->module();
   DCHECK_LE(0, function_index);
   DCHECK_GT(module->functions.size(), function_index);
-  const i::wasm::WasmFunction& func = module->functions[function_index];
+  const i::wasm::WasmFunction& func =
+      module->functions[static_cast<size_t>(function_index)];
   DCHECK_GE(i::kMaxInt, func.code.offset());
   DCHECK_GE(i::kMaxInt, func.code.end_offset());
   return std::make_pair(static_cast<int>(func.code.offset()),
@@ -817,7 +821,8 @@ int WasmScript::GetContainingFunction(int byte_offset) const {
   const i::wasm::WasmModule* module = native_module->module();
   DCHECK_LE(0, byte_offset);
 
-  return i::wasm::GetContainingWasmFunction(module, byte_offset);
+  return i::wasm::GetContainingWasmFunction(module,
+                                            static_cast<uint32_t>(byte_offset));
 }
 
 uint32_t WasmScript::GetFunctionHash(int function_index) {
@@ -828,7 +833,7 @@ uint32_t WasmScript::GetFunctionHash(int function_index) {
   const i::wasm::WasmModule* module = native_module->module();
   DCHECK_LE(0, function_index);
   DCHECK_GT(module->functions.size(), function_index);
-  const i::wasm::WasmFunction& func = module->functions[function_index];
+  const i::wasm::WasmFunction& func = module->functions[static_cast<size_t>(function_index)];
   i::wasm::ModuleWireBytes wire_bytes(native_module->wire_bytes());
   base::Vector<const i::byte> function_bytes =
       wire_bytes.GetFunctionBytes(&func);
@@ -847,7 +852,7 @@ int WasmScript::CodeOffset() const {
   // been initialized, and it cannot be zero.
   DCHECK_IMPLIES(module->num_declared_functions > 0,
                  module->code.offset() != 0);
-  return module->code.offset();
+  return static_cast<int>(module->code.offset());
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 

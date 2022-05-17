@@ -50,8 +50,9 @@ inline int16_t MulWithWraparound(int16_t a, int16_t b) {
 template <typename signed_type>
 inline signed_type NegateWithWraparound(signed_type a) {
   ASSERT_SIGNED_INTEGER_TYPE(signed_type);
-  if (a == std::numeric_limits<signed_type>::min()) return a;
-  return -a;
+  using Unsigned = typename std::make_unsigned<signed_type>::type;
+  Unsigned u = static_cast<Unsigned>(a);
+  return static_cast<signed_type>((~u) + 1);
 }
 
 template <typename signed_type>

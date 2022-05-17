@@ -33,7 +33,7 @@ class UnwindingInfoWriter {
   }
 
   void SetNumberOfInstructionBlocks(int number) {
-    if (enabled()) block_initial_states_.resize(number);
+    if (enabled()) block_initial_states_.resize(static_cast<size_t>(number));
   }
 
   void BeginInstructionBlock(int pc_offset, const InstructionBlock* block);

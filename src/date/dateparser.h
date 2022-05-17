@@ -73,7 +73,7 @@ class DateParser : public AllStatic {
     // kMaxSignificantDigits, but skip remaining digits if the numeral
     // is longer.
     int ReadUnsignedNumeral() {
-      int n = 0;
+      uint32_t n = 0;
       int i = 0;
       // First, skip leading zeros
       while (ch_ == '0') Next();
@@ -83,7 +83,7 @@ class DateParser : public AllStatic {
         i++;
         Next();
       }
-      return n;
+      return static_cast<int>(n);
     }
 
     // Read a word (sequence of chars. >= 'A'), fill the given buffer with a
@@ -92,7 +92,9 @@ class DateParser : public AllStatic {
     int ReadWord(uint32_t* prefix, int prefix_size) {
       int len;
       for (len = 0; IsAsciiAlphaOrAbove(); Next(), len++) {
-        if (len < prefix_size) prefix[len] = AsciiAlphaToLower(ch_);
+        if (len < prefix_size) {
+          prefix[len] = static_cast<uint32_t>(AsciiAlphaToLower(ch_));
+        }
       }
       for (int i = len; i < prefix_size; i++) prefix[i] = 0;
       return len;

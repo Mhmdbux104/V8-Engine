@@ -32,7 +32,7 @@ void TypeCanonicalizer::AddRecursiveGroup(WasmModule* module, uint32_t size) {
     // representatives.
     for (uint32_t i = 0; i < size; i++) {
       module->isorecursive_canonical_type_ids[start_index + i] =
-          canonical_index + i;
+          static_cast<uint32_t>(canonical_index) + i;
     }
   } else {
     // Identical group not found. Add new canonical representatives for the new
@@ -147,7 +147,8 @@ TypeCanonicalizer::CanonicalType TypeCanonicalizer::CanonicalizeTypeDef(
 // group, or -1 if an identical group does not exist.
 int TypeCanonicalizer::FindCanonicalGroup(CanonicalGroup& group) const {
   auto element = canonical_groups_.find(group);
-  return element == canonical_groups_.end() ? -1 : element->second;
+  return element == canonical_groups_.end() ? -1
+                                            : static_cast<int>(element->second);
 }
 
 }  // namespace wasm

@@ -86,7 +86,7 @@ inline Operand GetMemOp(LiftoffAssembler* assm, Register addr, Register offset,
   }
   // Offset immediate does not fit in 31 bits.
   Register scratch = kScratchRegister;
-  assm->TurboAssembler::Move(scratch, offset_imm);
+  assm->TurboAssembler::Move(scratch, static_cast<intptr_t>(offset_imm));
   if (offset != no_reg) assm->addq(scratch, offset);
   return Operand(addr, scratch, times_1, 0);
 }
@@ -227,7 +227,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   if (V8_LIKELY(frame_size < 4 * KB)) {
     // This is the standard case for small frames: just subtract from SP and be
     // done with it.
-    patching_assembler.sub_sp_32(frame_size);
+    patching_assembler.sub_sp_32(static_cast<uint32_t>(frame_size));
     DCHECK_EQ(liftoff::kSubSpSize, patching_assembler.pc_offset());
     return;
   }
@@ -446,7 +446,9 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     AssertZeroExtended(offset_reg);
   }
   Operand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm);
-  if (protected_load_pc) *protected_load_pc = pc_offset();
+  if (protected_load_pc) {
+    *protected_load_pc = static_cast<uint32_t>(pc_offset());
+  }
   switch (type.value()) {
     case LoadType::kI32Load8U:
     case LoadType::kI64Load8U:
@@ -495,7 +497,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
                              StoreType type, LiftoffRegList /* pinned */,
                              uint32_t* protected_store_pc, bool is_store_mem) {
   Operand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);
-  if (protected_store_pc) *protected_store_pc = pc_offset();
+  if (protected_store_pc) {
+    *protected_store_pc = static_cast<uint32_t>(pc_offset());
+  }
   switch (type.value()) {
     case StoreType::kI32Store8:
     case StoreType::kI64Store8:
@@ -848,14 +852,14 @@ void LiftoffAssembler::AtomicCompareExchange(
 void LiftoffAssembler::AtomicFence() { mfence(); }
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
-                                           uint32_t caller_slot_idx,
+                                           int32_t caller_slot_idx,
                                            ValueKind kind) {
   Operand src(rbp, kSystemPointerSize * (caller_slot_idx + 1));
   liftoff::Load(this, dst, src, kind);
 }
 
 void LiftoffAssembler::StoreCallerFrameSlot(LiftoffRegister src,
-                                            uint32_t caller_slot_idx,
+                                            int32_t caller_slot_idx,
                                             ValueKind kind) {
   Operand dst(rbp, kSystemPointerSize * (caller_slot_idx + 1));
   liftoff::Store(this, dst, src, kind);
@@ -867,7 +871,7 @@ void LiftoffAssembler::LoadReturnStackSlot(LiftoffRegister reg, int offset,
   liftoff::Load(this, reg, src, kind);
 }
 
-void LiftoffAssembler::MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
+void LiftoffAssembler::MoveStackValue(int32_t dst_offset, int32_t src_offset,
                                       ValueKind kind) {
   DCHECK_NE(dst_offset, src_offset);
   Operand dst = liftoff::GetStackSlot(dst_offset);
@@ -983,7 +987,7 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
     // Special straight-line code for up to three slots
     // (7-10 bytes per slot: REX C7 <1-4 bytes op> <4 bytes imm>),
     // And a movd (6-9 byte) when size % 8 != 0;
-    uint32_t remainder = size;
+    int remainder = size;
     for (; remainder >= kStackSlotSize; remainder -= kStackSlotSize) {
       movq(liftoff::GetStackSlot(start + remainder), Immediate(0));
     }
@@ -1982,7 +1986,7 @@ inline bool EmitSatTruncateFloatToUInt64(LiftoffAssembler* assm, Register dst,
   __ jmp(&done);
 
   __ bind(&overflow);
-  __ movq(dst, Immediate64(std::numeric_limits<uint64_t>::max()));
+  __ movq(dst, Immediate64(int64_t{-1}));
   __ bind(&done);
   return true;
 }
@@ -2391,7 +2395,7 @@ void LiftoffAssembler::LoadTransform(LiftoffRegister dst, Register src_addr,
                                      LoadTransformationKind transform,
                                      uint32_t* protected_load_pc) {
   Operand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm);
-  *protected_load_pc = pc_offset();
+  *protected_load_pc = static_cast<uint32_t>(pc_offset());
   MachineType memtype = type.mem_type();
   if (transform == LoadTransformationKind::kExtend) {
     if (memtype == MachineType::Int8()) {
@@ -2452,7 +2456,9 @@ void LiftoffAssembler::StoreLane(Register dst, Register offset,
                                  StoreType type, uint8_t lane,
                                  uint32_t* protected_store_pc) {
   Operand dst_op = liftoff::GetMemOp(this, dst, offset, offset_imm);
-  if (protected_store_pc) *protected_store_pc = pc_offset();
+  if (protected_store_pc) {
+    *protected_store_pc = static_cast<uint32_t>(pc_offset());
+  }
   MachineRepresentation rep = type.mem_rep();
   if (rep == MachineRepresentation::kWord8) {
     Pextrb(dst_op, src.fp(), lane);
@@ -2929,7 +2935,8 @@ void LiftoffAssembler::emit_i8x16_shl(LiftoffRegister dst, LiftoffRegister lhs,
 
 void LiftoffAssembler::emit_i8x16_shli(LiftoffRegister dst, LiftoffRegister lhs,
                                        int32_t rhs) {
-  I8x16Shl(dst.fp(), lhs.fp(), rhs, kScratchRegister, kScratchDoubleReg);
+  I8x16Shl(dst.fp(), lhs.fp(), static_cast<uint8_t>(rhs), kScratchRegister,
+           kScratchDoubleReg);
 }
 
 void LiftoffAssembler::emit_i8x16_shr_s(LiftoffRegister dst,
@@ -2941,7 +2948,7 @@ void LiftoffAssembler::emit_i8x16_shr_s(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i8x16_shri_s(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  I8x16ShrS(dst.fp(), lhs.fp(), rhs, kScratchDoubleReg);
+  I8x16ShrS(dst.fp(), lhs.fp(), static_cast<uint8_t>(rhs), kScratchDoubleReg);
 }
 
 void LiftoffAssembler::emit_i8x16_shr_u(LiftoffRegister dst,
@@ -2953,7 +2960,8 @@ void LiftoffAssembler::emit_i8x16_shr_u(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i8x16_shri_u(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  I8x16ShrU(dst.fp(), lhs.fp(), rhs, kScratchRegister, kScratchDoubleReg);
+  I8x16ShrU(dst.fp(), lhs.fp(), static_cast<uint8_t>(rhs), kScratchRegister,
+            kScratchDoubleReg);
 }
 
 void LiftoffAssembler::emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,
@@ -3933,7 +3941,7 @@ void LiftoffAssembler::emit_i32x4_extract_lane(LiftoffRegister dst,
 void LiftoffAssembler::emit_i64x2_extract_lane(LiftoffRegister dst,
                                                LiftoffRegister lhs,
                                                uint8_t imm_lane_idx) {
-  Pextrq(dst.gp(), lhs.fp(), static_cast<int8_t>(imm_lane_idx));
+  Pextrq(dst.gp(), lhs.fp(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_f32x4_extract_lane(LiftoffRegister dst,
@@ -4074,10 +4082,10 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
     gp_regs.clear(reg);
   }
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned num_fp_regs = fp_regs.GetNumRegsSet();
+  int num_fp_regs = static_cast<int>(fp_regs.GetNumRegsSet());
   if (num_fp_regs) {
     AllocateStackSpace(num_fp_regs * kSimd128Size);
-    unsigned offset = 0;
+    int offset = 0;
     while (!fp_regs.is_empty()) {
       LiftoffRegister reg = fp_regs.GetFirstRegSet();
       Movdqu(Operand(rsp, offset), reg.fp());
@@ -4090,7 +4098,7 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
 
 void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned fp_offset = 0;
+  int fp_offset = 0;
   while (!fp_regs.is_empty()) {
     LiftoffRegister reg = fp_regs.GetFirstRegSet();
     Movdqu(reg.fp(), Operand(rsp, fp_offset));
@@ -4172,11 +4180,11 @@ void LiftoffAssembler::CallC(const ValueKindSig* sig,
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {
-  near_call(addr, RelocInfo::WASM_CALL);
+  near_call(static_cast<intptr_t>(addr), RelocInfo::WASM_CALL);
 }
 
 void LiftoffAssembler::TailCallNativeWasmCode(Address addr) {
-  near_jmp(addr, RelocInfo::WASM_CALL);
+  near_jmp(static_cast<intptr_t>(addr), RelocInfo::WASM_CALL);
 }
 
 void LiftoffAssembler::CallIndirect(const ValueKindSig* sig,
@@ -4200,16 +4208,16 @@ void LiftoffAssembler::TailCallIndirect(Register target) {
 void LiftoffAssembler::CallRuntimeStub(WasmCode::RuntimeStubId sid) {
   // A direct call to a wasm runtime stub defined in this module.
   // Just encode the stub index. This will be patched at relocation.
-  near_call(static_cast<Address>(sid), RelocInfo::WASM_STUB_CALL);
+  near_call(static_cast<intptr_t>(sid), RelocInfo::WASM_STUB_CALL);
 }
 
 void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
-  AllocateStackSpace(size);
+  AllocateStackSpace(static_cast<int>(size));
   movq(addr, rsp);
 }
 
 void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
-  addq(rsp, Immediate(size));
+  addq(rsp, Immediate(static_cast<int>(size)));
 }
 
 void LiftoffAssembler::MaybeOSR() {
@@ -4264,21 +4272,25 @@ void LiftoffStackSlots::Construct(int param_slots) {
           asm_->AllocateStackSpace(stack_decrement - kSystemPointerSize);
           // Load i32 values to a register first to ensure they are zero
           // extended.
-          asm_->movl(kScratchRegister, liftoff::GetStackSlot(slot.src_offset_));
+          asm_->movl(kScratchRegister,
+                     liftoff::GetStackSlot(static_cast<int>(slot.src_offset_)));
           asm_->pushq(kScratchRegister);
         } else if (src.kind() == kS128) {
           asm_->AllocateStackSpace(stack_decrement - kSimd128Size);
           // Since offsets are subtracted from sp, we need a smaller offset to
           // push the top of a s128 value.
-          asm_->pushq(liftoff::GetStackSlot(slot.src_offset_ - 8));
-          asm_->pushq(liftoff::GetStackSlot(slot.src_offset_));
+          asm_->pushq(
+              liftoff::GetStackSlot(static_cast<int>(slot.src_offset_ - 8)));
+          asm_->pushq(
+              liftoff::GetStackSlot(static_cast<int>(slot.src_offset_)));
         } else {
           asm_->AllocateStackSpace(stack_decrement - kSystemPointerSize);
           // For all other types, just push the whole (8-byte) stack slot.
           // This is also ok for f32 values (even though we copy 4 uninitialized
           // bytes), because f32 and f64 values are clearly distinguished in
           // Turbofan, so the uninitialized bytes are never accessed.
-          asm_->pushq(liftoff::GetStackSlot(slot.src_offset_));
+          asm_->pushq(
+              liftoff::GetStackSlot(static_cast<int>(slot.src_offset_)));
         }
         break;
       case LiftoffAssembler::VarState::kRegister: {

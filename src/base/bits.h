@@ -25,7 +25,7 @@ namespace bits {
 template <typename T>
 constexpr inline
     typename std::enable_if<std::is_unsigned<T>::value && sizeof(T) <= 8,
-                            unsigned>::type
+                            int>::type
     CountPopulation(T value) {
   static_assert(sizeof(T) <= 8);
 #if V8_HAS_BUILTIN_POPCOUNT
@@ -53,7 +53,7 @@ constexpr inline
   // Having 2 buckets of 32 bits, holding values from [0,32] now.
   if (sizeof(T) > 4) value = (value >> (sizeof(T) > 4 ? 32 : 0)) + value;
   // Having 1 buckets of 64 bits, holding values from [0,64] now.
-  return static_cast<unsigned>(value & 0xff);
+  return static_cast<int>(value & 0xff);
 #endif
 }
 
@@ -73,10 +73,10 @@ T ReverseBits(T value) {
 // CountLeadingZeros(value) returns the number of zero bits following the most
 // significant 1 bit in |value| if |value| is non-zero, otherwise it returns
 // {sizeof(T) * 8}.
-template <typename T, unsigned bits = sizeof(T) * 8>
+template <typename T, int bits = sizeof(T) * 8>
 inline constexpr
     typename std::enable_if<std::is_unsigned<T>::value && sizeof(T) <= 8,
-                            unsigned>::type
+                            int>::type
     CountLeadingZeros(T value) {
   static_assert(bits > 0, "invalid instantiation");
 #if V8_HAS_BUILTIN_CLZ
@@ -88,19 +88,19 @@ inline constexpr
 #else
   // Binary search algorithm taken from "Hacker's Delight" (by Henry S. Warren,
   // Jr.), figures 5-11 and 5-12.
-  if (bits == 1) return static_cast<unsigned>(value) ^ 1;
+  if (bits == 1) return static_cast<int>(value) ^ 1;
   T upper_half = value >> (bits / 2);
   T next_value = upper_half != 0 ? upper_half : value;
-  unsigned add = upper_half != 0 ? 0 : bits / 2;
+  int add = upper_half != 0 ? 0 : bits / 2;
   constexpr unsigned next_bits = bits == 1 ? 1 : bits / 2;
   return CountLeadingZeros<T, next_bits>(next_value) + add;
 #endif
 }
 
-inline constexpr unsigned CountLeadingZeros32(uint32_t value) {
+inline constexpr int CountLeadingZeros32(uint32_t value) {
   return CountLeadingZeros(value);
 }
-inline constexpr unsigned CountLeadingZeros64(uint64_t value) {
+inline constexpr int CountLeadingZeros64(uint64_t value) {
   return CountLeadingZeros(value);
 }
 
@@ -112,7 +112,7 @@ inline constexpr unsigned CountLeadingZeros64(uint64_t value) {
 template <typename T, unsigned bits = sizeof(T) * 8>
 inline constexpr
     typename std::enable_if<std::is_integral<T>::value && sizeof(T) <= 8,
-                            unsigned>::type
+                            int>::type
     CountTrailingZeros(T value) {
 #if V8_HAS_BUILTIN_CTZ
   return value == 0 ? bits
@@ -123,15 +123,15 @@ inline constexpr
   // chapter 5-4. On x64, since is faster than counting in a loop and faster
   // than doing binary search.
   using U = typename std::make_unsigned<T>::type;
-  U u = value;
+  U u = static_cast<U>(value);
   return CountPopulation(static_cast<U>(~u & (u - 1u)));
 #endif
 }
 
-inline constexpr unsigned CountTrailingZeros32(uint32_t value) {
+inline constexpr int CountTrailingZeros32(uint32_t value) {
   return CountTrailingZeros(value);
 }
-inline constexpr unsigned CountTrailingZeros64(uint64_t value) {
+inline constexpr int CountTrailingZeros64(uint64_t value) {
   return CountTrailingZeros(value);
 }
 
@@ -142,7 +142,7 @@ inline constexpr unsigned CountTrailingZeros64(uint64_t value) {
 template <typename T, unsigned bits = sizeof(T) * 8>
 inline constexpr
     typename std::enable_if<std::is_integral<T>::value && sizeof(T) <= 8,
-                            unsigned>::type
+                            int>::type
     CountTrailingZerosNonZero(T value) {
   DCHECK_NE(0, value);
 #if V8_HAS_BUILTIN_CTZ
@@ -267,9 +267,11 @@ V8_BASE_EXPORT bool SignedMulOverflow32(int32_t lhs, int32_t rhs, int32_t* val);
 // |rhs| and stores the result into the variable pointed to by |val| and
 // returns true if the signed summation resulted in an overflow.
 inline bool SignedAddOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
-  uint64_t res = static_cast<uint64_t>(lhs) + static_cast<uint64_t>(rhs);
+  uint64_t ulhs = static_cast<uint64_t>(lhs);
+  uint64_t urhs = static_cast<uint64_t>(rhs);
+  uint64_t res = ulhs + urhs;
   *val = base::bit_cast<int64_t>(res);
-  return ((res ^ lhs) & (res ^ rhs) & (1ULL << 63)) != 0;
+  return ((res ^ ulhs) & (res ^ urhs) & (1ULL << 63)) != 0;
 }
 
 
@@ -277,9 +279,11 @@ inline bool SignedAddOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
 // |rhs| and stores the result into the variable pointed to by |val| and
 // returns true if the signed subtraction resulted in an overflow.
 inline bool SignedSubOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
-  uint64_t res = static_cast<uint64_t>(lhs) - static_cast<uint64_t>(rhs);
+  uint64_t ulhs = static_cast<uint64_t>(lhs);
+  uint64_t urhs = static_cast<uint64_t>(rhs);
+  uint64_t res = ulhs - urhs;
   *val = base::bit_cast<int64_t>(res);
-  return ((res ^ lhs) & (res ^ ~rhs) & (1ULL << 63)) != 0;
+  return ((res ^ ulhs) & (res ^ ~urhs) & (1ULL << 63)) != 0;
 }
 
 // SignedMulHigh32(lhs, rhs) multiplies two signed 32-bit values |lhs| and
@@ -327,17 +331,6 @@ inline uint32_t UnsignedDiv32(uint32_t lhs, uint32_t rhs) {
 // truncated to uint32. If |rhs| is zero, then zero is returned.
 inline uint32_t UnsignedMod32(uint32_t lhs, uint32_t rhs) {
   return rhs ? lhs % rhs : 0u;
-}
-
-// Wraparound integer arithmetic without undefined behavior.
-
-inline int32_t WraparoundAdd32(int32_t lhs, int32_t rhs) {
-  return static_cast<int32_t>(static_cast<uint32_t>(lhs) +
-                              static_cast<uint32_t>(rhs));
-}
-
-inline int32_t WraparoundNeg32(int32_t x) {
-  return static_cast<int32_t>(-static_cast<uint32_t>(x));
 }
 
 // SignedSaturatedAdd64(lhs, rhs) adds |lhs| and |rhs|,

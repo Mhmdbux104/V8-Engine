@@ -139,7 +139,8 @@ WasmInterpretationResult InterpretWasmModule(
 
   Zone zone(isolate->allocator(), ZONE_NAME);
   v8::internal::HandleScope scope(isolate);
-  const WasmFunction* func = &instance->module()->functions[function_index];
+  const WasmFunction* func =
+      &instance->module()->functions[static_cast<size_t>(function_index)];
 
   CHECK(func->exported);
   // This would normally be handled by export wrappers.

@@ -52,7 +52,7 @@ class SnapshotByteSource final {
   void Advance(int by) { position_ += by; }
 
   void CopyRaw(void* to, int number_of_bytes) {
-    memcpy(to, data_ + position_, number_of_bytes);
+    memcpy(to, data_ + position_, static_cast<size_t>(number_of_bytes));
     position_ += number_of_bytes;
   }
 
@@ -85,16 +85,16 @@ class SnapshotByteSource final {
     // suffer from branch mispredictions.
     DCHECK(position_ + 3 < length_);
     uint32_t answer = data_[position_];
-    answer |= data_[position_ + 1] << 8;
-    answer |= data_[position_ + 2] << 16;
-    answer |= data_[position_ + 3] << 24;
+    answer |= static_cast<uint32_t>(data_[position_ + 1]) << 8;
+    answer |= static_cast<uint32_t>(data_[position_ + 2]) << 16;
+    answer |= static_cast<uint32_t>(data_[position_ + 3]) << 24;
     int bytes = (answer & 3) + 1;
     Advance(bytes);
     uint32_t mask = 0xffffffffu;
     mask >>= 32 - (bytes << 3);
     answer &= mask;
     answer >>= 2;
-    return answer;
+    return static_cast<int>(answer);
   }
 
   // Returns length.
@@ -117,7 +117,8 @@ class SnapshotByteSource final {
 class SnapshotByteSink {
  public:
   SnapshotByteSink() = default;
-  explicit SnapshotByteSink(int initial_size) : data_(initial_size) {}
+  explicit SnapshotByteSink(int initial_size)
+      : data_(static_cast<size_t>(initial_size)) {}
 
   ~SnapshotByteSink() = default;
 

@@ -19,8 +19,8 @@ KythePosition MakeKythePosition(const SourcePosition& pos) {
   } else {
     p.file_path = "UNKNOWN";
   }
-  p.start_offset = pos.start.offset;
-  p.end_offset = pos.end.offset;
+  p.start_offset = static_cast<uint64_t>(pos.start.offset);
+  p.end_offset = static_cast<uint64_t>(pos.end.offset);
   return p;
 }
 

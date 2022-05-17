@@ -52,7 +52,7 @@ class ShiftedDigits : public Digits {
     }
     inplace_ = allow_inplace;
     if (!inplace_) {
-      digit_t* digits = new digit_t[len_];
+      digit_t* digits = new digit_t[static_cast<size_t>(len_)];
       storage_.reset(digits);
       digits_ = digits;
     }

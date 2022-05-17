@@ -139,7 +139,7 @@ Handle<FixedArray> FactoryBase<Impl>::NewFixedArrayWithFiller(
   result.set_map_after_allocation(*map, SKIP_WRITE_BARRIER);
   FixedArray array = FixedArray::cast(result);
   array.set_length(length);
-  MemsetTagged(array.data_start(), *filler, length);
+  MemsetTagged(array.data_start(), *filler, static_cast<size_t>(length));
   return handle(array, isolate());
 }
 
@@ -157,7 +157,7 @@ Handle<FixedArray> FactoryBase<Impl>::NewFixedArrayWithZeroes(
                                   SKIP_WRITE_BARRIER);
   FixedArray array = FixedArray::cast(result);
   array.set_length(length);
-  MemsetTagged(array.data_start(), Smi::zero(), length);
+  MemsetTagged(array.data_start(), Smi::zero(), static_cast<size_t>(length));
   return handle(array, isolate());
 }
 
@@ -193,7 +193,8 @@ Handle<WeakFixedArray> FactoryBase<Impl>::NewWeakFixedArrayWithMap(
   WeakFixedArray array = WeakFixedArray::cast(result);
   array.set_length(length);
   MemsetTagged(ObjectSlot(array.data_start()),
-               read_only_roots().undefined_value(), length);
+               read_only_roots().undefined_value(),
+               static_cast<size_t>(length));
 
   return handle(array, isolate());
 }
@@ -254,7 +255,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   instance.set_source_position_table(read_only_roots().undefined_value(),
                                      kReleaseStore, SKIP_WRITE_BARRIER);
   CopyBytes(reinterpret_cast<byte*>(instance.GetFirstBytecodeAddress()),
-            raw_bytecodes, length);
+            raw_bytecodes, static_cast<size_t>(length));
   instance.clear_padding();
   return handle(instance, isolate());
 }
@@ -360,7 +361,7 @@ Handle<PreparseData> FactoryBase<Impl>::NewPreparseData(int data_length,
   result.set_data_length(data_length);
   result.set_children_length(children_length);
   MemsetTagged(result.inner_data_start(), read_only_roots().null_value(),
-               children_length);
+               static_cast<size_t>(children_length));
   result.clear_padding();
   return handle(result, isolate());
 }
@@ -542,7 +543,8 @@ Handle<FeedbackMetadata> FactoryBase<Impl>::NewFeedbackMetadata(
   // Initialize the data section to 0.
   int data_size = size - FeedbackMetadata::kHeaderSize;
   Address data_start = result.address() + FeedbackMetadata::kHeaderSize;
-  memset(reinterpret_cast<byte*>(data_start), 0, data_size);
+  memset(reinterpret_cast<byte*>(data_start), 0,
+         static_cast<size_t>(data_size));
   // Fields have been zeroed out but not initialized, so this object will not
   // pass object verification at this point.
   return handle(result, isolate());
@@ -559,7 +561,7 @@ Handle<CoverageInfo> FactoryBase<Impl>::NewCoverageInfo(
       AllocateRawWithImmortalMap(size, AllocationType::kOld, map));
   info.set_slot_count(slot_count);
   for (int i = 0; i < slot_count; i++) {
-    SourceRange range = slots[i];
+    SourceRange range = slots[static_cast<size_t>(i)];
     info.InitializeSlot(i, range.start, range.end);
   }
   return handle(info, isolate());
@@ -628,7 +630,7 @@ Handle<SeqOneByteString> FactoryBase<Impl>::NewOneByteInternalizedString(
   // script.
   DisallowGarbageCollection no_gc;
   MemCopy(result->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
-          str.begin(), str.length());
+          str.begin(), str.size());
   return result;
 }
 
@@ -641,7 +643,7 @@ Handle<SeqTwoByteString> FactoryBase<Impl>::NewTwoByteInternalizedString(
   // script.
   DisallowGarbageCollection no_gc;
   MemCopy(result->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
-          str.begin(), str.length() * base::kUC16Size);
+          str.begin(), str.size() * base::kUC16Size);
   return result;
 }
 
@@ -753,13 +755,13 @@ MaybeHandle<String> FactoryBase<Impl>::NewConsString(
       {
         const uint8_t* src =
             left->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
-        CopyChars(dest, src, left_length);
+        CopyChars(dest, src, static_cast<size_t>(left_length));
       }
       // Copy right part.
       {
         const uint8_t* src =
             right->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
-        CopyChars(dest + left_length, src, right_length);
+        CopyChars(dest + left_length, src, static_cast<size_t>(right_length));
       }
       return result;
     }
@@ -829,7 +831,7 @@ Handle<ScopeInfo> FactoryBase<Impl>::NewScopeInfo(int length,
       size, type, read_only_roots().scope_info_map());
   ScopeInfo scope_info = ScopeInfo::cast(obj);
   MemsetTagged(scope_info.data_start(), read_only_roots().undefined_value(),
-               length);
+               static_cast<size_t>(length));
   return handle(scope_info, isolate());
 }
 

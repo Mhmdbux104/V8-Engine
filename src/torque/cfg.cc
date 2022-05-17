@@ -39,8 +39,9 @@ void Block::SetInputTypes(const Stack<const Type*>& input_types) {
 
   std::stringstream error;
   error << "incompatible types at branch:\n";
-  for (intptr_t i = std::max(input_types_->Size(), input_types.Size()) - 1;
-       i >= 0; --i) {
+  intptr_t start = static_cast<intptr_t>(
+      std::max(input_types_->Size(), input_types.Size()) - 1);
+  for (intptr_t i = start; i >= 0; --i) {
     base::Optional<const Type*> left;
     base::Optional<const Type*> right;
     if (static_cast<size_t>(i) < input_types.Size()) {
@@ -136,10 +137,10 @@ void CfgAssembler::Poke(StackRange destination, StackRange origin,
     lowered_types = LowerType(*type);
     DCHECK_EQ(lowered_types.size(), origin.Size());
   }
-  for (intptr_t i = origin.Size() - 1; i >= 0; --i) {
-    Emit(PokeInstruction{
-        destination.begin() + i,
-        type ? lowered_types[i] : base::Optional<const Type*>{}});
+  for (intptr_t i = static_cast<intptr_t>(origin.Size()) - 1; i >= 0; --i) {
+    Emit(PokeInstruction{destination.begin() + static_cast<size_t>(i),
+                         type ? lowered_types[static_cast<size_t>(i)]
+                              : base::Optional<const Type*>{}});
   }
 }
 

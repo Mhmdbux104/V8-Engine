@@ -29,6 +29,7 @@ class BitField final {
   static_assert(size > 0);
 
   using FieldType = T;
+  using StorageType = U;
 
   // A type U mask of bit field.  To use all bits of a type U of x bits
   // in a bitfield without compiler warnings we have to compute 2^x
@@ -53,7 +54,7 @@ class BitField final {
   // Returns a type U with the bit field value encoded.
   static constexpr U encode(T value) {
     DCHECK(is_valid(value));
-    return static_cast<U>(value) << kShift;
+    return static_cast<U>(static_cast<U>(value) << kShift);
   }
 
   // Returns a type U with the bit field value updated.
@@ -64,6 +65,15 @@ class BitField final {
   // Extracts the bit field from the value.
   static constexpr T decode(U value) {
     return static_cast<T>((value & kMask) >> kShift);
+  }
+
+  // We tend to use signed types for Smi-tagged object fields, so allow that.
+  using _Signed = std::make_signed_t<U>;
+  static constexpr _Signed update(_Signed previous, T value) {
+    return static_cast<_Signed>(update(static_cast<U>(previous), value));
+  }
+  static constexpr T decode(_Signed value) {
+    return decode(static_cast<U>(value));
   }
 };
 

@@ -46,13 +46,13 @@ TEST(SlotSet, BucketsForSize) {
 
 TEST(SlotSet, InsertAndLookup1) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     EXPECT_FALSE(set->Lookup(i));
   }
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     set->Insert<AccessMode::ATOMIC>(i);
   }
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     EXPECT_TRUE(set->Lookup(i));
   }
   SlotSet::Delete(set, SlotSet::kBucketsRegularPage);
@@ -60,12 +60,12 @@ TEST(SlotSet, InsertAndLookup1) {
 
 TEST(SlotSet, InsertAndLookup2) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
       set->Insert<AccessMode::ATOMIC>(i);
     }
   }
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
       EXPECT_TRUE(set->Lookup(i));
     } else {
@@ -78,7 +78,7 @@ TEST(SlotSet, InsertAndLookup2) {
 TEST(SlotSet, Iterate) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
       set->Insert<AccessMode::ATOMIC>(i);
     }
@@ -95,7 +95,7 @@ TEST(SlotSet, Iterate) {
       },
       SlotSet::KEEP_EMPTY_BUCKETS);
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 21 == 0) {
       EXPECT_TRUE(set->Lookup(i));
     } else {
@@ -109,7 +109,7 @@ TEST(SlotSet, Iterate) {
 TEST(SlotSet, IterateFromHalfway) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
       set->Insert<AccessMode::ATOMIC>(i);
     }
@@ -127,7 +127,7 @@ TEST(SlotSet, IterateFromHalfway) {
       },
       SlotSet::KEEP_EMPTY_BUCKETS);
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i < Page::kPageSize / 2 && i % 7 == 0) {
       EXPECT_TRUE(set->Lookup(i));
     } else if (i >= Page::kPageSize / 2 && i % 21 == 0) {
@@ -143,19 +143,19 @@ TEST(SlotSet, IterateFromHalfway) {
 TEST(SlotSet, Remove) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
       set->Insert<AccessMode::ATOMIC>(i);
     }
   }
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 3 != 0) {
       set->Remove(i);
     }
   }
 
-  for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
+  for (size_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 21 == 0) {
       EXPECT_TRUE(set->Lookup(i));
     } else {
@@ -167,10 +167,10 @@ TEST(SlotSet, Remove) {
 }
 
 TEST(PossiblyEmptyBuckets, ContainsAndInsert) {
-  static const int kBuckets = 100;
+  static const size_t kBuckets = 100;
   PossiblyEmptyBuckets possibly_empty_buckets;
   possibly_empty_buckets.Insert(0, kBuckets);
-  int last = sizeof(uintptr_t) * kBitsPerByte - 2;
+  size_t last = sizeof(uintptr_t) * kBitsPerByte - 2;
   possibly_empty_buckets.Insert(last, kBuckets);
   EXPECT_TRUE(possibly_empty_buckets.Contains(0));
   EXPECT_TRUE(possibly_empty_buckets.Contains(last));
@@ -212,7 +212,7 @@ TEST(SlotSet, RemoveRange) {
     const uint32_t kEnds[] = {32, 64, 100, 128, 1024, 1500, 2048};
     for (size_t i = 0; i < sizeof(kEnds) / sizeof(uint32_t); i++) {
       for (int k = -3; k <= 3; k++) {
-        uint32_t end = (kEnds[i] + k);
+        uint32_t end = kEnds[i] + static_cast<uint32_t>(k);
         if (start < end) {
           CheckRemoveRangeOn(start * kTaggedSize, end * kTaggedSize);
         }

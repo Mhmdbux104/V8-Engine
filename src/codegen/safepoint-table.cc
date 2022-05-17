@@ -26,9 +26,9 @@ SafepointTable::SafepointTable(Isolate* isolate, Address pc, Code code)
 
 #if V8_ENABLE_WEBASSEMBLY
 SafepointTable::SafepointTable(const wasm::WasmCode* code)
-    : SafepointTable(
-          code->instruction_start(),
-          code->instruction_start() + code->safepoint_table_offset()) {}
+    : SafepointTable(code->instruction_start(),
+                     code->instruction_start() +
+                         static_cast<size_t>(code->safepoint_table_offset())) {}
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 SafepointTable::SafepointTable(Address instruction_start,
@@ -79,8 +79,9 @@ void SafepointTable::Print(std::ostream& os) const {
 
   for (int index = 0; index < length_; index++) {
     SafepointEntry entry = GetEntry(index);
-    os << reinterpret_cast<const void*>(instruction_start_ + entry.pc()) << " "
-       << std::setw(6) << std::hex << entry.pc() << std::dec;
+    os << reinterpret_cast<const void*>(instruction_start_ +
+                                        static_cast<size_t>(entry.pc()))
+       << " " << std::setw(6) << std::hex << entry.pc() << std::dec;
 
     if (!entry.tagged_slots().empty()) {
       os << "  slots (sp->fp): ";
@@ -120,7 +121,7 @@ int SafepointTableBuilder::UpdateDeoptimizationInfo(int pc, int trampoline,
                                                     int deopt_index) {
   DCHECK_NE(SafepointEntry::kNoTrampolinePC, trampoline);
   DCHECK_NE(SafepointEntry::kNoDeoptIndex, deopt_index);
-  auto it = entries_.Find(start);
+  auto it = entries_.Find(static_cast<size_t>(start));
   DCHECK(std::any_of(it, entries_.end(),
                      [pc](auto& entry) { return entry.pc == pc; }));
   int index = start;
@@ -219,13 +220,15 @@ void SafepointTableBuilder::Emit(Assembler* assembler, int tagged_slots_size) {
   static_assert(SafepointTable::kLengthOffset == 0 * kIntSize);
   static_assert(SafepointTable::kEntryConfigurationOffset == 1 * kIntSize);
   static_assert(SafepointTable::kHeaderSize == 2 * kIntSize);
-  int length = static_cast<int>(entries_.size());
+  uint32_t length = static_cast<uint32_t>(entries_.size());
   assembler->dd(length);
   assembler->dd(entry_configuration);
 
   auto emit_bytes = [assembler](int value, int bytes) {
     DCHECK_LE(0, value);
-    for (; bytes > 0; --bytes, value >>= 8) assembler->db(value);
+    for (; bytes > 0; --bytes, value >>= 8) {
+      assembler->db(static_cast<uint8_t>(value));
+    }
     DCHECK_EQ(0, value);
   };
   // Emit entries, sorted by pc offsets.
@@ -239,13 +242,13 @@ void SafepointTableBuilder::Emit(Assembler* assembler, int tagged_slots_size) {
       emit_bytes(entry.deopt_index + 1, deopt_index_size);
       emit_bytes(entry.trampoline + 1, pc_size);
     }
-    emit_bytes(entry.register_indexes, register_indexes_size);
+    emit_bytes(static_cast<int>(entry.register_indexes), register_indexes_size);
   }
 
   // Emit bitmaps of tagged stack slots. Note the slot list is reversed in the
   // encoding.
   // TODO(jgruber): Avoid building a reversed copy of the bit vector.
-  ZoneVector<uint8_t> bits(tagged_slots_bytes, 0, zone_);
+  ZoneVector<uint8_t> bits(static_cast<size_t>(tagged_slots_bytes), 0, zone_);
   for (const EntryBuilder& entry : entries_) {
     std::fill(bits.begin(), bits.end(), 0);
 
@@ -258,7 +261,7 @@ void SafepointTableBuilder::Emit(Assembler* assembler, int tagged_slots_size) {
       int index = tagged_slots_size - 1 - adjusted_idx;
       int byte_index = index >> kBitsPerByteLog2;
       int bit_index = index & (kBitsPerByte - 1);
-      bits[byte_index] |= (1u << bit_index);
+      bits[static_cast<size_t>(byte_index)] |= (1u << bit_index);
     }
 
     // Emit the bitmap for the current entry.

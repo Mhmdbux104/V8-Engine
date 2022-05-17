@@ -204,7 +204,7 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(Isolate* isolate,
   if (frame_argc <= kBufferSize) {
     argv = small_argv;
   } else {
-    argv = new Address[frame_argc];
+    argv = new Address[static_cast<size_t>(frame_argc)];
   }
   argv[BuiltinArguments::kNewTargetOffset] = new_target->ptr();
   argv[BuiltinArguments::kTargetOffset] = function->ptr();

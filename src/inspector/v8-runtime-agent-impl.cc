@@ -122,13 +122,13 @@ void innerCallFunctionOn(
   V8InspectorImpl* inspector = session->inspector();
 
   std::unique_ptr<v8::Local<v8::Value>[]> argv = nullptr;
-  int argc = 0;
+  size_t argc = 0;
   if (optionalArguments.isJust()) {
     protocol::Array<protocol::Runtime::CallArgument>* arguments =
         optionalArguments.fromJust();
-    argc = static_cast<int>(arguments->size());
+    argc = arguments->size();
     argv.reset(new v8::Local<v8::Value>[argc]);
-    for (int i = 0; i < argc; ++i) {
+    for (size_t i = 0; i < argc; ++i) {
       v8::Local<v8::Value> argumentValue;
       Response response = scope.injectedScript()->resolveCallArgument(
           (*arguments)[i].get(), &argumentValue);
@@ -799,7 +799,7 @@ void V8RuntimeAgentImpl::addBinding(InspectedContext* context,
     USE(success);
     if (it == m_activeBindings.end()) {
       m_activeBindings.emplace(name,
-                               std::unordered_set<int>(context->contextId()));
+                               std::unordered_set<int>({context->contextId()}));
     } else {
       m_activeBindings.at(name).insert(context->contextId());
     }

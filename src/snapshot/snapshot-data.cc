@@ -35,11 +35,10 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
 
   // Set header values.
   SetMagicNumber();
-  SetHeaderValue(kPayloadLengthOffset, static_cast<int>(payload->size()));
+  SetHeaderValue(kPayloadLengthOffset, static_cast<uint32_t>(payload->size()));
 
   // Copy serialized data.
-  CopyBytes(data_ + kHeaderSize, payload->data(),
-            static_cast<size_t>(payload->size()));
+  CopyBytes(data_ + kHeaderSize, payload->data(), payload->size());
 }
 
 base::Vector<const byte> SnapshotData::Payload() const {

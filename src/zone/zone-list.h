@@ -32,9 +32,11 @@ class ZoneList final : public ZoneObject {
  public:
   // Construct a new ZoneList with the given capacity; the length is
   // always zero. The capacity must be non-negative.
-  ZoneList(int capacity, Zone* zone) : capacity_(capacity) {
+  ZoneList(int capacity, Zone* zone)
+      : capacity_(capacity) {
     DCHECK_GE(capacity, 0);
-    data_ = (capacity_ > 0) ? zone->NewArray<T>(capacity_) : nullptr;
+    data_ = (capacity_ > 0) ? zone->NewArray<T>(static_cast<size_t>(capacity_))
+                            : nullptr;
   }
 
   // Construct a new ZoneList by copying the elements of the given ZoneList.
@@ -96,14 +98,16 @@ class ZoneList final : public ZoneObject {
   V8_INLINE int length() const { return length_; }
   V8_INLINE int capacity() const { return capacity_; }
 
-  base::Vector<T> ToVector() const { return base::Vector<T>(data_, length_); }
+  base::Vector<T> ToVector() const {
+    return base::Vector<T>(data_, static_cast<size_t>(length_));
+  }
   base::Vector<T> ToVector(int start, int length) const {
     DCHECK_LE(start, length_);
     return base::Vector<T>(&data_[start], std::min(length_ - start, length));
   }
 
   base::Vector<const T> ToConstVector() const {
-    return base::Vector<const T>(data_, length_);
+    return base::Vector<const T>(data_, static_cast<size_t>(length_));
   }
 
   // Adds a copy of the given 'element' to the end of the list,

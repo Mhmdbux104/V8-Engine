@@ -42,9 +42,11 @@ ObjectSlot PreparseData::inner_data_start() const {
 }
 
 void PreparseData::clear_padding() {
-  int data_end_offset = kDataStartOffset + data_length();
-  int padding_size = inner_start_offset() - data_end_offset;
-  DCHECK_LE(0, padding_size);
+  size_t data_end_offset =
+      static_cast<size_t>(kDataStartOffset + data_length());
+  size_t inner_start = static_cast<size_t>(inner_start_offset());
+  DCHECK_GE(inner_start, data_end_offset);
+  size_t padding_size = inner_start - data_end_offset;
   if (padding_size == 0) return;
   memset(reinterpret_cast<void*>(address() + data_end_offset), 0, padding_size);
 }
@@ -67,7 +69,8 @@ void PreparseData::copy_in(int index, const byte* buffer, int length) {
   DCHECK(index >= 0 && length >= 0 && length <= kMaxInt - index &&
          index + length <= this->data_length());
   Address dst_addr = field_address(kDataStartOffset + index * kByteSize);
-  memcpy(reinterpret_cast<void*>(dst_addr), buffer, length);
+  memcpy(reinterpret_cast<void*>(dst_addr), buffer,
+         static_cast<size_t>(length));
 }
 
 PreparseData PreparseData::get_child(int index) const {
@@ -135,7 +138,8 @@ uint16_t SharedFunctionInfo::internal_formal_parameter_count_without_receiver()
 void SharedFunctionInfo::set_internal_formal_parameter_count(int value) {
   DCHECK_EQ(value, static_cast<uint16_t>(value));
   DCHECK_GE(value, kJSArgcReceiverSlots);
-  TorqueGeneratedClass::set_formal_parameter_count(value);
+  TorqueGeneratedClass::set_formal_parameter_count(
+      static_cast<uint16_t>(value));
 }
 
 RENAME_PRIMITIVE_TORQUE_ACCESSORS(SharedFunctionInfo, raw_function_token_offset,
@@ -371,8 +375,9 @@ void SharedFunctionInfo::CalculateConstructAsBuiltin() {
 
 int SharedFunctionInfo::function_map_index() const {
   // Note: Must be kept in sync with the FastNewClosure builtin.
-  int index = Context::FIRST_FUNCTION_MAP_INDEX +
-              FunctionMapIndexBits::decode(flags(kRelaxedLoad));
+  int index =
+      Context::FIRST_FUNCTION_MAP_INDEX +
+      FunctionMapIndexBits::decode(flags(kRelaxedLoad));
   DCHECK_LE(index, Context::LAST_FUNCTION_MAP_INDEX);
   return index;
 }
@@ -747,7 +752,8 @@ const wasm::FunctionSig* SharedFunctionInfo::wasm_function_signature() const {
   if (!module) return nullptr;
   const WasmExportedFunctionData& function_data = wasm_exported_function_data();
   DCHECK_LT(function_data.function_index(), module->functions.size());
-  return module->functions[function_data.function_index()].sig;
+  return module->functions[static_cast<size_t>(function_data.function_index())]
+      .sig;
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 

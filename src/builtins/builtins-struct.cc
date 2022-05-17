@@ -49,7 +49,8 @@ BUILTIN(SharedStructTypeConstructor) {
     Handle<Object> raw_field_name;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, raw_field_name,
-        JSReceiver::GetElement(isolate, field_names_arg, i));
+        JSReceiver::GetElement(isolate, field_names_arg,
+                               static_cast<uint32_t>(i)));
     Handle<Name> field_name;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, field_name,
                                        Object::ToName(isolate, raw_field_name));

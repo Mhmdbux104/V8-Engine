@@ -1264,7 +1264,7 @@ class ObjectLiteralBoilerplateBuilder final : public LiteralBoilerplateBuilder {
   using Property = ObjectLiteralProperty;
 
   ObjectLiteralBoilerplateBuilder(ZoneList<Property*>* properties,
-                                  uint32_t boilerplate_properties,
+                                  int boilerplate_properties,
                                   bool has_rest_property)
       : properties_(properties),
         boilerplate_properties_(boilerplate_properties) {
@@ -1335,7 +1335,7 @@ class ObjectLiteralBoilerplateBuilder final : public LiteralBoilerplateBuilder {
     bit_field_ = HasNullPrototypeField::update(bit_field_, has_null_prototype);
   }
   ZoneList<Property*>* properties_;
-  uint32_t boilerplate_properties_;
+  int boilerplate_properties_;
   Handle<ObjectBoilerplateDescription> boilerplate_description_;
 
   using HasElementsField = LiteralBoilerplateBuilder::NextBitField<bool, 1>;
@@ -1376,7 +1376,7 @@ class ObjectLiteral final : public AggregateLiteral {
   friend Zone;
 
   ObjectLiteral(Zone* zone, const ScopedPtrList<Property>& properties,
-                uint32_t boilerplate_properties, int pos,
+                int boilerplate_properties, int pos,
                 bool has_rest_property, Variable* home_object)
       : AggregateLiteral(pos, kObjectLiteral),
         properties_(properties.ToConstVector(), zone),
@@ -3035,7 +3035,7 @@ class AstNodeFactory final {
 
   ObjectLiteral* NewObjectLiteral(
       const ScopedPtrList<ObjectLiteral::Property>& properties,
-      uint32_t boilerplate_properties, int pos, bool has_rest_property,
+      int boilerplate_properties, int pos, bool has_rest_property,
       Variable* home_object = nullptr) {
     return zone_->New<ObjectLiteral>(zone_, properties, boilerplate_properties,
                                      pos, has_rest_property, home_object);

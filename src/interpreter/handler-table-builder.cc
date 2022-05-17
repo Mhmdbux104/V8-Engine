@@ -22,7 +22,7 @@ Handle<ByteArray> HandlerTableBuilder::ToHandlerTable(IsolateT* isolate) {
       HandlerTable::LengthForRange(handler_table_size), AllocationType::kOld);
   HandlerTable table(*table_byte_array);
   for (int i = 0; i < handler_table_size; ++i) {
-    Entry& entry = entries_[i];
+    Entry& entry = entries_[static_cast<size_t>(i)];
     HandlerTable::CatchPrediction pred = entry.catch_prediction_;
     table.SetRangeStart(i, static_cast<int>(entry.offset_start));
     table.SetRangeEnd(i, static_cast<int>(entry.offset_end));
@@ -46,30 +46,30 @@ int HandlerTableBuilder::NewHandlerEntry() {
 
 
 void HandlerTableBuilder::SetTryRegionStart(int handler_id, size_t offset) {
-  DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
-  entries_[handler_id].offset_start = offset;
+  DCHECK(offset <= Smi::kMaxValue);  // Encoding of handler table requires this.
+  entries_[static_cast<size_t>(handler_id)].offset_start = offset;
 }
 
 
 void HandlerTableBuilder::SetTryRegionEnd(int handler_id, size_t offset) {
-  DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
-  entries_[handler_id].offset_end = offset;
+  DCHECK(offset <= Smi::kMaxValue);  // Encoding of handler table requires this.
+  entries_[static_cast<size_t>(handler_id)].offset_end = offset;
 }
 
 
 void HandlerTableBuilder::SetHandlerTarget(int handler_id, size_t offset) {
-  DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
-  entries_[handler_id].offset_target = offset;
+  DCHECK(offset <= Smi::kMaxValue);  // Encoding of handler table requires this.
+  entries_[static_cast<size_t>(handler_id)].offset_target = offset;
 }
 
 void HandlerTableBuilder::SetPrediction(
     int handler_id, HandlerTable::CatchPrediction prediction) {
-  entries_[handler_id].catch_prediction_ = prediction;
+  entries_[static_cast<size_t>(handler_id)].catch_prediction_ = prediction;
 }
 
 
 void HandlerTableBuilder::SetContextRegister(int handler_id, Register reg) {
-  entries_[handler_id].context = reg;
+  entries_[static_cast<size_t>(handler_id)].context = reg;
 }
 
 }  // namespace interpreter

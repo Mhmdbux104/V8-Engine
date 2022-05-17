@@ -69,8 +69,7 @@ class Signature : public ZoneObject {
           zone_(zone),
           rcursor_(0),
           pcursor_(0),
-          buffer_(zone->NewArray<T>(
-              static_cast<int>(return_count + parameter_count))) {}
+          buffer_(zone->NewArray<T>(return_count + parameter_count)) {}
 
     const size_t return_count_;
     const size_t parameter_count_;

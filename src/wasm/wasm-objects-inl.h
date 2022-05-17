@@ -125,7 +125,8 @@ int WasmGlobalObject::type_size() const { return type().value_kind_size(); }
 Address WasmGlobalObject::address() const {
   DCHECK_NE(type(), wasm::kWasmAnyRef);
   DCHECK_LE(offset() + type_size(), untagged_buffer().byte_length());
-  return Address(untagged_buffer().backing_store()) + offset();
+  return reinterpret_cast<Address>(untagged_buffer().backing_store()) +
+         static_cast<size_t>(offset());
 }
 
 int32_t WasmGlobalObject::GetI32() {
@@ -323,7 +324,7 @@ OPTIONAL_ACCESSORS(WasmIndirectFunctionTable, managed_native_allocations,
 #undef PRIMITIVE_ACCESSORS
 
 wasm::ValueType WasmTableObject::type() {
-  return wasm::ValueType::FromRawBitField(raw_type());
+  return wasm::ValueType::FromRawBitField(static_cast<uint32_t>(raw_type()));
 }
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
@@ -331,7 +332,7 @@ bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
 // static
 Handle<Object> WasmObject::ReadValueAt(Isolate* isolate, Handle<HeapObject> obj,
                                        wasm::ValueType type, uint32_t offset) {
-  Address field_address = obj->GetFieldAddress(offset);
+  Address field_address = obj->GetFieldAddress(static_cast<int>(offset));
   switch (type.kind()) {
     case wasm::kI8: {
       int8_t value = base::Memory<int8_t>(field_address);
@@ -438,7 +439,7 @@ ElementType WasmObject::FromNumber(Object value) {
 void WasmObject::WriteValueAt(Isolate* isolate, Handle<HeapObject> obj,
                               wasm::ValueType type, uint32_t offset,
                               Handle<Object> value) {
-  Address field_address = obj->GetFieldAddress(offset);
+  Address field_address = obj->GetFieldAddress(static_cast<int>(offset));
   switch (type.kind()) {
     case wasm::kI8: {
       auto scalar_value = FromNumber<int8_t>(*value);
@@ -523,7 +524,7 @@ void WasmStruct::EncodeInstanceSizeInMap(int instance_size, Map map) {
   static_assert(0xFFFF - kHeaderSize >
                 wasm::kMaxValueTypeSize * wasm::kV8MaxWasmStructFields);
   map.SetWasmByte1(instance_size & 0xFF);
-  map.SetWasmByte2(instance_size >> 8);
+  map.SetWasmByte2(static_cast<uint8_t>(instance_size >> 8));
 }
 
 // static
@@ -536,7 +537,7 @@ int WasmStruct::GcSafeSize(Map map) { return DecodeInstanceSizeFromMap(map); }
 wasm::StructType* WasmStruct::type() const { return type(map()); }
 
 Address WasmStruct::RawFieldAddress(int raw_offset) {
-  int offset = WasmStruct::kHeaderSize + raw_offset;
+  size_t offset = static_cast<size_t>(WasmStruct::kHeaderSize + raw_offset);
   return FIELD_ADDR(*this, offset);
 }
 
@@ -550,7 +551,8 @@ Handle<Object> WasmStruct::GetField(Isolate* isolate, Handle<WasmStruct> obj,
   wasm::StructType* type = obj->type();
   CHECK_LT(field_index, type->field_count());
   wasm::ValueType field_type = type->field(field_index);
-  int offset = WasmStruct::kHeaderSize + type->field_offset(field_index);
+  uint32_t offset =
+      uint32_t{WasmStruct::kHeaderSize} + type->field_offset(field_index);
   return ReadValueAt(isolate, obj, field_type, offset);
 }
 
@@ -560,7 +562,8 @@ void WasmStruct::SetField(Isolate* isolate, Handle<WasmStruct> obj,
   wasm::StructType* type = obj->type();
   CHECK_LT(field_index, type->field_count());
   wasm::ValueType field_type = type->field(field_index);
-  int offset = WasmStruct::kHeaderSize + type->field_offset(field_index);
+  uint32_t offset =
+      uint32_t{WasmStruct::kHeaderSize} + type->field_offset(field_index);
   WriteValueAt(isolate, obj, field_type, offset, value);
 }
 
@@ -582,15 +585,17 @@ wasm::ArrayType* WasmArray::GcSafeType(Map map) {
 
 wasm::ArrayType* WasmArray::type() const { return type(map()); }
 
-int WasmArray::SizeFor(Map map, int length) {
+int WasmArray::SizeFor(Map map, uint32_t length) {
   int element_size = DecodeElementSizeFromMap(map);
-  return kHeaderSize + RoundUp(element_size * length, kTaggedSize);
+  return kHeaderSize +
+         RoundUp(element_size * static_cast<int>(length), kTaggedSize);
 }
 
 uint32_t WasmArray::element_offset(uint32_t index) {
   DCHECK_LE(index, length());
-  return WasmArray::kHeaderSize +
-         index * type()->element_type().value_kind_size();
+  return uint32_t{WasmArray::kHeaderSize} +
+         index *
+             static_cast<uint32_t>(type()->element_type().value_kind_size());
 }
 
 Address WasmArray::ElementAddress(uint32_t index) {
@@ -600,7 +605,7 @@ Address WasmArray::ElementAddress(uint32_t index) {
 ObjectSlot WasmArray::ElementSlot(uint32_t index) {
   DCHECK_LE(index, length());
   DCHECK(type()->element_type().is_reference());
-  return RawField(kHeaderSize + kTaggedSize * index);
+  return RawField(kHeaderSize + kTaggedSize * static_cast<int>(index));
 }
 
 // static
@@ -616,7 +621,7 @@ Handle<Object> WasmArray::GetElement(Isolate* isolate, Handle<WasmArray> array,
 
 // static
 void WasmArray::EncodeElementSizeInMap(int element_size, Map map) {
-  map.SetWasmByte1(element_size);
+  map.SetWasmByte1(static_cast<uint8_t>(element_size));
 }
 
 // static

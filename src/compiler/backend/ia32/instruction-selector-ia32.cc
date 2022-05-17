@@ -14,6 +14,7 @@
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/overflowing-math.h"
 #include "src/base/platform/wrappers.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/ia32/assembler-ia32.h"
@@ -133,12 +134,11 @@ class IA32OperandGenerator final : public OperandGenerator {
       size_t* input_count, RegisterMode register_mode = kRegister) {
     AddressingMode mode = kMode_MRI;
     if (displacement_mode == kNegativeDisplacement) {
-      displacement = base::bits::WraparoundNeg32(displacement);
+      displacement = base::NegateWithWraparound(displacement);
     }
     if (base != nullptr) {
       if (base->opcode() == IrOpcode::kInt32Constant) {
-        displacement = base::bits::WraparoundAdd32(
-            displacement, OpParameter<int32_t>(base->op()));
+        displacement = base::AddWithWraparound(displacement, OpParameter<int32_t>(base->op()));
         base = nullptr;
       }
     }

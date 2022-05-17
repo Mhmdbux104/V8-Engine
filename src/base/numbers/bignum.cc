@@ -68,7 +68,7 @@ static uint64_t ReadUInt64(Vector<const char> buffer, int from,
   for (int i = from; i < to; ++i) {
     int digit = buffer[i] - '0';
     DCHECK(0 <= digit && digit <= 9);
-    result = result * 10 + digit;
+    result = result * 10 + static_cast<uint64_t>(digit);
   }
   return result;
 }
@@ -93,11 +93,10 @@ void Bignum::AssignDecimalString(Vector<const char> value) {
   Clamp();
 }
 
-static int HexCharValue(char c) {
-  if ('0' <= c && c <= '9') return c - '0';
-  if ('a' <= c && c <= 'f') return 10 + c - 'a';
-  if ('A' <= c && c <= 'F') return 10 + c - 'A';
-  UNREACHABLE();
+static uint32_t HexCharValue(char c) {
+  int val = base::HexValue(static_cast<base::uc32>(c));
+  DCHECK(val >= 0);
+  return static_cast<uint32_t>(val);
 }
 
 void Bignum::AssignHexString(Vector<const char> value) {
@@ -483,14 +482,14 @@ uint16_t Bignum::DivideModuloIntBignum(const Bignum& other) {
 
   if (other.used_digits_ == 1) {
     // Shortcut for easy (and common) case.
-    int quotient = this_bigit / other_bigit;
+    Chunk quotient = this_bigit / other_bigit;
     bigits_[used_digits_ - 1] = this_bigit - other_bigit * quotient;
     result += quotient;
     Clamp();
     return result;
   }
 
-  int division_estimate = this_bigit / (other_bigit + 1);
+  Chunk division_estimate = this_bigit / (other_bigit + 1);
   result += division_estimate;
   SubtractTimes(other, division_estimate);
 
@@ -677,7 +676,7 @@ void Bignum::BigitsShiftLeft(int shift_amount) {
   }
 }
 
-void Bignum::SubtractTimes(const Bignum& other, int factor) {
+void Bignum::SubtractTimes(const Bignum& other, Chunk factor) {
 #ifdef DEBUG
   Bignum a, b;
   a.AssignBignum(*this);
@@ -687,7 +686,7 @@ void Bignum::SubtractTimes(const Bignum& other, int factor) {
 #endif
   DCHECK(exponent_ <= other.exponent_);
   if (factor < 3) {
-    for (int i = 0; i < factor; ++i) {
+    for (Chunk i = 0; i < factor; ++i) {
       SubtractBignum(other);
     }
     return;

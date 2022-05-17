@@ -124,12 +124,12 @@ std::vector<char> ReadCharsFromFile(FILE* file, bool* exists, bool verbose,
   }
 
   // Get the size of the file and rewind it.
-  ptrdiff_t size = ftell(file);
+  size_t size = static_cast<size_t>(ftell(file));
   rewind(file);
 
   std::vector<char> result(size);
-  for (ptrdiff_t i = 0; i < size && feof(file) == 0;) {
-    ptrdiff_t read = fread(result.data() + i, 1, size - i, file);
+  for (size_t i = 0; i < size && feof(file) == 0;) {
+    size_t read = fread(result.data() + i, 1, size - i, file);
     if (read != (size - i) && ferror(file) != 0) {
       base::Fclose(file);
       *exists = false;
@@ -159,7 +159,8 @@ std::string VectorToString(const std::vector<char>& chars) {
 int WriteCharsToFile(const char* str, int size, FILE* f) {
   int total = 0;
   while (total < size) {
-    int write = static_cast<int>(fwrite(str, 1, size - total, f));
+    int write =
+        static_cast<int>(fwrite(str, 1, static_cast<size_t>(size - total), f));
     if (write == 0) {
       return total;
     }

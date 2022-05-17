@@ -280,7 +280,7 @@ void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(Page* page) {
   // The live_byte on the page was accounted in the space allocated
   // bytes counter. After sweeping allocated_bytes() contains the
   // accurate live byte count on the page.
-  size_t old_counter = marking_state->live_bytes(page);
+  size_t old_counter = static_cast<size_t>(marking_state->live_bytes(page));
   size_t new_counter = page->allocated_bytes();
   DCHECK_GE(old_counter, new_counter);
   if (old_counter > new_counter) {
@@ -291,7 +291,7 @@ void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(Page* page) {
 
 Page* PagedSpaceBase::RemovePageSafe(int size_in_bytes) {
   base::MutexGuard guard(mutex());
-  Page* page = free_list()->GetPageForSize(size_in_bytes);
+  Page* page = free_list()->GetPageForSize(static_cast<size_t>(size_in_bytes));
   if (!page) return nullptr;
   RemovePage(page);
   return page;
@@ -340,7 +340,7 @@ void PagedSpaceBase::SetTopAndLimit(Address top, Address limit) {
 
 size_t PagedSpaceBase::ShrinkPageToHighWaterMark(Page* page) {
   size_t unused = page->ShrinkToHighWaterMark();
-  accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));
+  accounting_stats_.DecreaseCapacity(unused);
   AccountUncommitted(unused);
   return unused;
 }
@@ -671,7 +671,8 @@ PagedSpaceBase::RawRefillLabBackground(LocalHeap* local_heap,
   }
 
   if (heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap) &&
-      heap()->CanExpandOldGenerationBackground(local_heap, AreaSize())) {
+      heap()->CanExpandOldGenerationBackground(
+          local_heap, static_cast<size_t>(AreaSize()))) {
     result = ExpandBackground(max_size_in_bytes);
     if (result) {
       DCHECK_EQ(Heap::GetFillToAlign(result->first, alignment), 0);
@@ -801,8 +802,8 @@ void PagedSpaceBase::Verify(Isolate* isolate, ObjectVisitor* visitor) const {
       // All the interior pointers should be contained in the heap.
       int size = object.Size(cage_base);
       object.IterateBody(map, size, visitor);
-      CHECK(object.address() + size <= top);
-      end_of_previous_object = object.address() + size;
+      CHECK(object.address() + static_cast<size_t>(size) <= top);
+      end_of_previous_object = object.address() + static_cast<size_t>(size);
 
       if (object.IsExternalString(cage_base)) {
         ExternalString external_string = ExternalString::cast(object);
@@ -869,7 +870,7 @@ void PagedSpaceBase::VerifyCountersAfterSweeping(Heap* heap) const {
     size_t real_allocated = 0;
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
       if (!object.IsFreeSpaceOrFiller()) {
-        real_allocated += object.Size(cage_base);
+        real_allocated += static_cast<size_t>(object.Size(cage_base));
       }
     }
     total_allocated += page->allocated_bytes();
@@ -955,7 +956,10 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   DCHECK_GE(size_in_bytes, 0);
   const int kMaxPagesToSweep = 1;
 
-  if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
+  if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
+                                    origin)) {
+    return true;
+  }
 
   MarkCompactCollector* collector = heap()->mark_compact_collector();
   // Sweeping is still in progress.
@@ -988,7 +992,7 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   }
 
   if (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
-      heap()->CanExpandOldGeneration(AreaSize())) {
+      heap()->CanExpandOldGeneration(static_cast<size_t>(AreaSize()))) {
     if (TryExpand(size_in_bytes, origin)) {
       return true;
     }
@@ -1021,7 +1025,8 @@ bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
     collector->sweeper()->ParallelSweepSpace(identity(), sweeping_mode,
                                              required_freed_bytes, max_pages);
     RefillFreeList();
-    return TryAllocationFromFreeListMain(size_in_bytes, origin);
+    return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
+                                         origin);
   }
   return false;
 }
@@ -1061,7 +1066,7 @@ void PagedSpaceBase::ReduceActiveSystemPages(
 void MapSpace::SortFreeList() {
   using LiveBytesPagePair = std::pair<size_t, Page*>;
   std::vector<LiveBytesPagePair> pages;
-  pages.reserve(CountTotalPages());
+  pages.reserve(static_cast<size_t>(CountTotalPages()));
 
   for (Page* p : *this) {
     free_list()->RemoveCategory(p->free_list_category(kFirstCategory));

@@ -251,7 +251,7 @@ NodeType* GlobalHandles::NodeSpace<NodeType>::Allocate() {
 
 template <class NodeType>
 void GlobalHandles::NodeSpace<NodeType>::PutNodesOnFreeList(BlockType* block) {
-  for (int32_t i = kBlockSize - 1; i >= 0; --i) {
+  for (size_t i = kBlockSize; i-- > 0;) {
     NodeType* node = block->at(i);
     const uint8_t index = static_cast<uint8_t>(i);
     DCHECK_EQ(i, index);
@@ -1557,7 +1557,7 @@ void GlobalHandles::RecordStats(HeapStats* stats) {
 #ifdef DEBUG
 
 void GlobalHandles::PrintStats() {
-  int total = 0;
+  size_t total = 0;
   int weak = 0;
   int near_death = 0;
   int destroyed = 0;
@@ -1574,7 +1574,7 @@ void GlobalHandles::PrintStats() {
   PrintF("  # weak       = %d\n", weak);
   PrintF("  # near_death = %d\n", near_death);
   PrintF("  # free       = %d\n", destroyed);
-  PrintF("  # total      = %d\n", total);
+  PrintF("  # total      = %zu\n", total);
 }
 
 void GlobalHandles::Print() {
@@ -1626,7 +1626,7 @@ void EternalHandles::Create(Isolate* isolate, Object object, int* index) {
   if (object == Object()) return;
   Object the_hole = ReadOnlyRoots(isolate).the_hole_value();
   DCHECK_NE(the_hole, object);
-  int block = size_ >> kShift;
+  size_t block = static_cast<size_t>(size_ >> kShift);
   int offset = size_ & kMask;
   // Need to resize.
   if (offset == 0) {

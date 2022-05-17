@@ -505,7 +505,7 @@ class OldSpace final : public PagedSpace {
                    allocation_info) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return (addr & Address{kPageAlignmentMask}) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 

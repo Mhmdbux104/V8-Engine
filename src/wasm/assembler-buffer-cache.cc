@@ -43,7 +43,8 @@ AssemblerBufferCache::~AssemblerBufferCache() {
 std::unique_ptr<AssemblerBuffer> AssemblerBufferCache::GetAssemblerBuffer(
     int size) {
   DCHECK_LT(0, size);
-  base::AddressRegion region = available_memory_.Allocate(size);
+  base::AddressRegion region =
+      available_memory_.Allocate(static_cast<size_t>(size));
   if (region.is_empty()) {
     static constexpr int kMinimumReservation = 64 * KB;
     int minimum_allocation =
@@ -54,7 +55,7 @@ std::unique_ptr<AssemblerBuffer> AssemblerBufferCache::GetAssemblerBuffer(
     CHECK_GE(kMaxInt - total_allocated_, new_space.size());
     total_allocated_ += new_space.size();
 
-    region = available_memory_.Allocate(size);
+    region = available_memory_.Allocate(static_cast<size_t>(size));
     DCHECK(!region.is_empty());
   }
   return std::make_unique<CachedAssemblerBuffer>(this, region);

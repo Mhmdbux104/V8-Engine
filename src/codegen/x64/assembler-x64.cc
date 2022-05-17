@@ -4163,7 +4163,7 @@ void Assembler::ssse3_instr(XMMRegister dst, Operand src, byte prefix,
 
 void Assembler::sse4_instr(XMMRegister dst, Register src, byte prefix,
                            byte escape1, byte escape2, byte opcode,
-                           int8_t imm8) {
+                           byte imm8) {
   DCHECK(is_uint8(imm8));
   DCHECK(IsEnabled(SSE4_1));
   EnsureSpace ensure_space(this);
@@ -4202,7 +4202,7 @@ void Assembler::sse4_instr(XMMRegister dst, Operand src, byte prefix,
 
 void Assembler::sse4_instr(Register dst, XMMRegister src, byte prefix,
                            byte escape1, byte escape2, byte opcode,
-                           int8_t imm8) {
+                           byte imm8) {
   DCHECK(is_uint8(imm8));
   DCHECK(IsEnabled(SSE4_1));
   EnsureSpace ensure_space(this);
@@ -4217,7 +4217,7 @@ void Assembler::sse4_instr(Register dst, XMMRegister src, byte prefix,
 
 void Assembler::sse4_instr(Operand dst, XMMRegister src, byte prefix,
                            byte escape1, byte escape2, byte opcode,
-                           int8_t imm8) {
+                           byte imm8) {
   DCHECK(is_uint8(imm8));
   DCHECK(IsEnabled(SSE4_1));
   EnsureSpace ensure_space(this);

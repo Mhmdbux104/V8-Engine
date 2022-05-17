@@ -71,9 +71,9 @@ class StructType : public ZoneObject {
 
   void InitializeOffsets() {
     if (field_count() == 0) return;
-    uint32_t offset = field(0).value_kind_size();
+    uint32_t offset = static_cast<uint32_t>(field(0).value_kind_size());
     for (uint32_t i = 1; i < field_count(); i++) {
-      uint32_t field_size = field(i).value_kind_size();
+      uint32_t field_size = static_cast<uint32_t>(field(i).value_kind_size());
       // TODO(jkummerow): Don't round up to more than kTaggedSize-alignment.
       offset = RoundUp(offset, field_size);
       field_offsets_[i - 1] = offset;
@@ -90,8 +90,8 @@ class StructType : public ZoneObject {
         : field_count_(field_count),
           zone_(zone),
           cursor_(0),
-          buffer_(zone->NewArray<ValueType>(static_cast<int>(field_count))),
-          mutabilities_(zone->NewArray<bool>(static_cast<int>(field_count))) {}
+          buffer_(zone->NewArray<ValueType>(field_count)),
+          mutabilities_(zone->NewArray<bool>(field_count)) {}
 
     void AddField(ValueType type, bool mutability) {
       DCHECK_LT(cursor_, field_count_);

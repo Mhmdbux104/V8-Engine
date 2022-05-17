@@ -325,13 +325,13 @@ bool Trace::GetStoredPosition(int reg, int* cp_offset) {
   return false;
 }
 
-// A (dynamically-sized) set of unsigned integers that behaves especially well
+// A (dynamically-sized) set of integers that behaves especially well
 // on small integers (< kFirstLimit). May do zone-allocation.
 class DynamicBitSet : public ZoneObject {
  public:
-  V8_EXPORT_PRIVATE bool Get(unsigned value) const {
+  V8_EXPORT_PRIVATE bool Get(int value) const {
     if (value < kFirstLimit) {
-      return (first_ & (1 << value)) != 0;
+      return (first_ & (1u << value)) != 0;
     } else if (remaining_ == nullptr) {
       return false;
     } else {
@@ -340,22 +340,24 @@ class DynamicBitSet : public ZoneObject {
   }
 
   // Destructively set a value in this set.
-  void Set(unsigned value, Zone* zone) {
+  void Set(int value, Zone* zone) {
     if (value < kFirstLimit) {
-      first_ |= (1 << value);
+      first_ |= (1u << value);
     } else {
-      if (remaining_ == nullptr)
-        remaining_ = zone->New<ZoneList<unsigned>>(1, zone);
-      if (remaining_->is_empty() || !remaining_->Contains(value))
+      if (remaining_ == nullptr) {
+        remaining_ = zone->New<ZoneList<int>>(1, zone);
+      }
+      if (remaining_->is_empty() || !remaining_->Contains(value)) {
         remaining_->Add(value, zone);
+      }
     }
   }
 
  private:
-  static constexpr unsigned kFirstLimit = 32;
+  static constexpr int kFirstLimit = 32;
 
   uint32_t first_ = 0;
-  ZoneList<unsigned>* remaining_ = nullptr;
+  ZoneList<int>* remaining_ = nullptr;
 };
 
 int Trace::FindAffectedRegisters(DynamicBitSet* affected_registers,
@@ -866,7 +868,7 @@ bool ShortCutEmitCharacterPair(RegExpMacroAssembler* macro_assembler,
     // If c1 and c2 differ only by one bit.
     // Ecma262UnCanonicalize always gives the highest number last.
     DCHECK(c2 > c1);
-    base::uc16 mask = char_mask ^ exor;
+    base::uc16 mask = static_cast<base::uc16>(char_mask ^ exor);
     macro_assembler->CheckNotCharacterAfterAnd(c1, mask, on_failure);
     return true;
   }
@@ -877,7 +879,7 @@ bool ShortCutEmitCharacterPair(RegExpMacroAssembler* macro_assembler,
     // subtract the difference from the found character, then do the or
     // trick.  We avoid the theoretical case where negative numbers are
     // involved in order to simplify code generation.
-    base::uc16 mask = char_mask ^ diff;
+    base::uc16 mask = static_cast<base::uc16>(char_mask ^ diff);
     macro_assembler->CheckNotCharacterAfterMinusAnd(c1 - diff, diff, mask,
                                                     on_failure);
     return true;
@@ -903,8 +905,9 @@ inline bool EmitAtomLetter(Isolate* isolate, RegExpCompiler* compiler,
   Label ok;
   switch (length) {
     case 2: {
-      if (ShortCutEmitCharacterPair(macro_assembler, one_byte, chars[0],
-                                    chars[1], on_failure)) {
+      if (ShortCutEmitCharacterPair(
+              macro_assembler, one_byte, static_cast<base::uc16>(chars[0]),
+              static_cast<base::uc16>(chars[1]), on_failure)) {
       } else {
         macro_assembler->CheckCharacter(chars[0], &ok);
         macro_assembler->CheckNotCharacter(chars[1], on_failure);
@@ -927,31 +930,34 @@ inline bool EmitAtomLetter(Isolate* isolate, RegExpCompiler* compiler,
   return true;
 }
 
-void EmitBoundaryTest(RegExpMacroAssembler* masm, int border,
+void EmitBoundaryTest(RegExpMacroAssembler* masm, base::uc32 border,
                       Label* fall_through, Label* above_or_equal,
                       Label* below) {
   if (below != fall_through) {
-    masm->CheckCharacterLT(border, below);
+    masm->CheckCharacterLT(static_cast<base::uc16>(border), below);
     if (above_or_equal != fall_through) masm->GoTo(above_or_equal);
   } else {
-    masm->CheckCharacterGT(border - 1, above_or_equal);
+    masm->CheckCharacterGT(static_cast<base::uc16>(border - 1), above_or_equal);
   }
 }
 
-void EmitDoubleBoundaryTest(RegExpMacroAssembler* masm, int first, int last,
-                            Label* fall_through, Label* in_range,
+void EmitDoubleBoundaryTest(RegExpMacroAssembler* masm, uint32_t first,
+                            uint32_t last, Label* fall_through, Label* in_range,
                             Label* out_of_range) {
   if (in_range == fall_through) {
     if (first == last) {
       masm->CheckNotCharacter(first, out_of_range);
     } else {
-      masm->CheckCharacterNotInRange(first, last, out_of_range);
+      masm->CheckCharacterNotInRange(static_cast<base::uc16>(first),
+                                     static_cast<base::uc16>(last),
+                                     out_of_range);
     }
   } else {
     if (first == last) {
       masm->CheckCharacter(first, in_range);
     } else {
-      masm->CheckCharacterInRange(first, last, in_range);
+      masm->CheckCharacterInRange(static_cast<base::uc16>(first),
+                                  static_cast<base::uc16>(last), in_range);
     }
     if (out_of_range != fall_through) masm->GoTo(out_of_range);
   }

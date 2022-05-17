@@ -162,7 +162,7 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
         default_(builder->zone()),
         fall_through_(builder->zone()),
         jump_table_(jump_table) {
-    case_sites_.resize(number_of_cases);
+    case_sites_.resize(static_cast<size_t>(number_of_cases));
   }
 
   ~SwitchBuilder() override;

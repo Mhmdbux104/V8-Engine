@@ -1550,9 +1550,9 @@ void TurboAssembler::Move(XMMRegister dst, uint32_t src) {
   if (src == 0) {
     pxor(dst, dst);
   } else {
-    unsigned cnt = base::bits::CountPopulation(src);
-    unsigned nlz = base::bits::CountLeadingZeros32(src);
-    unsigned ntz = base::bits::CountTrailingZeros32(src);
+    int cnt = base::bits::CountPopulation(src);
+    int nlz = base::bits::CountLeadingZeros32(src);
+    int ntz = base::bits::CountTrailingZeros32(src);
     if (nlz + cnt + ntz == 32) {
       pcmpeqd(dst, dst);
       if (ntz == 0) {
@@ -1576,9 +1576,9 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
   } else {
     uint32_t lower = static_cast<uint32_t>(src);
     uint32_t upper = static_cast<uint32_t>(src >> 32);
-    unsigned cnt = base::bits::CountPopulation(src);
-    unsigned nlz = base::bits::CountLeadingZeros64(src);
-    unsigned ntz = base::bits::CountTrailingZeros64(src);
+    int cnt = base::bits::CountPopulation(src);
+    int nlz = base::bits::CountLeadingZeros64(src);
+    int ntz = base::bits::CountTrailingZeros64(src);
     if (nlz + cnt + ntz == 64) {
       pcmpeqd(dst, dst);
       if (ntz == 0) {

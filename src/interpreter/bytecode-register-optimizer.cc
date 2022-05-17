@@ -239,8 +239,8 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
 
   // Initialize register map for parameters, locals, and the
   // accumulator.
-  register_info_table_.resize(register_info_table_offset_ +
-                              static_cast<size_t>(temporary_base_.index()));
+  register_info_table_.resize(static_cast<size_t>(register_info_table_offset_ +
+                                                  temporary_base_.index()));
   for (size_t i = 0; i < register_info_table_.size(); ++i) {
     register_info_table_[i] = zone->New<RegisterInfo>(
         RegisterFromRegisterInfoTableIndex(i), NextEquivalenceId(), true, true);

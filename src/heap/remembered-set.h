@@ -58,9 +58,7 @@ class RememberedSetOperations {
       uintptr_t start_offset = start - chunk->address();
       uintptr_t end_offset = end - chunk->address();
       DCHECK_LT(start_offset, end_offset);
-      slot_set->RemoveRange(static_cast<int>(start_offset),
-                            static_cast<int>(end_offset), chunk->buckets(),
-                            mode);
+      slot_set->RemoveRange(start_offset, end_offset, chunk->buckets(), mode);
     }
   }
 

@@ -16,7 +16,7 @@ namespace internal {
 template <typename Type>
 class PointerToIndexHashMap
     : public base::TemplateHashMapImpl<uintptr_t, uint32_t,
-                                       base::KeyEqualityMatcher<intptr_t>,
+                                       base::KeyEqualityMatcher<uintptr_t>,
                                        base::DefaultAllocationPolicy> {
  public:
   using Entry = base::TemplateHashMapEntry<uintptr_t, uint32_t>;

@@ -38,8 +38,8 @@ class DataViewBuiltinsAssembler : public CodeStubAssembler {
   }
 
   TNode<Uint32T> DataViewEncodeBigIntBits(bool sign, int32_t digits) {
-    return Unsigned(Int32Constant(BigInt::SignBits::encode(sign) |
-                                  BigInt::LengthBits::encode(digits)));
+    return Uint32Constant(BigInt::SignBits::encode(sign) |
+                          BigInt::LengthBits::encode(digits));
   }
 
   TNode<Uint32T> DataViewDecodeBigIntLength(TNode<BigInt> value) {

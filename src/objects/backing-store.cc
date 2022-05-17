@@ -635,7 +635,8 @@ base::Optional<size_t> BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
   if (!is_shared_ && free_on_destruct_) {
     // Only do per-isolate accounting for non-shared backing stores.
     reinterpret_cast<v8::Isolate*>(isolate)
-        ->AdjustAmountOfExternalAllocatedMemory(new_length - old_length);
+        ->AdjustAmountOfExternalAllocatedMemory(
+            static_cast<int64_t>(new_length - old_length));
   }
   return {old_length / wasm::kWasmPageSize};
 }
@@ -700,7 +701,8 @@ BackingStore::ResizeOrGrowResult BackingStore::ResizeInPlace(
   // Do per-isolate accounting for non-shared backing stores.
   DCHECK(free_on_destruct_);
   reinterpret_cast<v8::Isolate*>(isolate)
-      ->AdjustAmountOfExternalAllocatedMemory(new_byte_length - byte_length_);
+      ->AdjustAmountOfExternalAllocatedMemory(
+          static_cast<int64_t>(new_byte_length - byte_length_));
   byte_length_ = new_byte_length;
   return kSuccess;
 }
@@ -923,15 +925,16 @@ void GlobalBackingStoreRegistry::AddSharedWasmMemoryObject(
   SharedWasmMemoryData* shared_data =
       backing_store->get_shared_wasm_memory_data();
   auto& isolates = shared_data->isolates_;
-  int free_entry = -1;
+  size_t free_entry = ~size_t{0};
   for (size_t i = 0; i < isolates.size(); i++) {
     if (isolates[i] == isolate) return;
-    if (isolates[i] == nullptr) free_entry = static_cast<int>(i);
+    if (isolates[i] == nullptr) free_entry = i;
   }
-  if (free_entry >= 0)
+  if (free_entry != ~size_t{0}) {
     isolates[free_entry] = isolate;
-  else
+  } else {
     isolates.push_back(isolate);
+  }
 }
 
 void GlobalBackingStoreRegistry::BroadcastSharedWasmMemoryGrow(

@@ -89,7 +89,7 @@ class V8_EXPORT_PRIVATE TurboAssembler
   void Push(Immediate value);
   void Push(Smi smi);
   void Push(TaggedIndex index) {
-    Push(Immediate(static_cast<uint32_t>(index.ptr())));
+    Push(Immediate(static_cast<int32_t>(static_cast<uint32_t>(index.ptr()))));
   }
   void Push(Handle<HeapObject> source);
 
@@ -172,17 +172,17 @@ class V8_EXPORT_PRIVATE TurboAssembler
   void Cmpeqss(XMMRegister dst, XMMRegister src);
   void Cmpeqsd(XMMRegister dst, XMMRegister src);
 
-  void PextrdPreSse41(Register dst, XMMRegister src, uint8_t imm8);
-  void Pextrq(Register dst, XMMRegister src, int8_t imm8);
+  void PextrdPreSse41(Register dst, XMMRegister src, byte imm8);
+  void Pextrq(Register dst, XMMRegister src, byte imm8);
 
-  void PinsrdPreSse41(XMMRegister dst, Register src2, uint8_t imm8,
+  void PinsrdPreSse41(XMMRegister dst, Register src2, byte imm8,
                       uint32_t* load_pc_offset = nullptr);
-  void PinsrdPreSse41(XMMRegister dst, Operand src2, uint8_t imm8,
+  void PinsrdPreSse41(XMMRegister dst, Operand src2, byte imm8,
                       uint32_t* load_pc_offset = nullptr);
 
-  void Pinsrq(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8,
+  void Pinsrq(XMMRegister dst, XMMRegister src1, Register src2, byte imm8,
               uint32_t* load_pc_offset = nullptr);
-  void Pinsrq(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8,
+  void Pinsrq(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8,
               uint32_t* load_pc_offset = nullptr);
 
   void Lzcntq(Register dst, Register src);
@@ -290,7 +290,7 @@ class V8_EXPORT_PRIVATE TurboAssembler
       // xorl(dst, dst); movb(dst,
       // Immediate(static_cast<uint32_t>(x)));
     } else if (is_uint32(x)) {
-      movl(dst, Immediate(static_cast<uint32_t>(x)));
+      movl(dst, Immediate(static_cast<int32_t>(static_cast<uint32_t>(x))));
     } else if (is_int32(x)) {
       // "movq reg64, imm32" is sign extending.
       movq(dst, Immediate(static_cast<int32_t>(x)));
@@ -306,9 +306,13 @@ class V8_EXPORT_PRIVATE TurboAssembler
     movq(dst, constant);
   }
 
-  void Move(Register dst, TaggedIndex source) { Move(dst, source.ptr()); }
+  void Move(Register dst, TaggedIndex source) {
+    Move(dst, static_cast<intptr_t>(source.ptr()));
+  }
 
-  void Move(Operand dst, TaggedIndex source) { Move(dst, source.ptr()); }
+  void Move(Operand dst, TaggedIndex source) {
+    Move(dst, static_cast<intptr_t>(source.ptr()));
+  }
 
   void Move(Register dst, ExternalReference ext);
 

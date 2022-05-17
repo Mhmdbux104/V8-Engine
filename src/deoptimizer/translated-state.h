@@ -310,7 +310,9 @@ class TranslatedFrame {
         return_value_count_(return_value_count) {}
 
   void Add(const TranslatedValue& value) { values_.push_back(value); }
-  TranslatedValue* ValueAt(int index) { return &(values_[index]); }
+  TranslatedValue* ValueAt(int index) {
+    return &(values_[static_cast<size_t>(index)]);
+  }
   void Handlify();
 
   Kind kind_;

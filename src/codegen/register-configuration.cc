@@ -163,8 +163,8 @@ class RestrictedRegisterConfiguration : public RegisterConfiguration {
         allocatable_general_register_names_(
             std::move(allocatable_general_register_names)) {
     for (int i = 0; i < num_allocatable_general_registers; ++i) {
-      DCHECK(
-          IsAllocatableGeneralRegister(allocatable_general_register_codes_[i]));
+      DCHECK(IsAllocatableGeneralRegister(
+          allocatable_general_register_codes_[static_cast<size_t>(i)]));
     }
   }
 
@@ -190,22 +190,24 @@ const RegisterConfiguration* RegisterConfiguration::Default() {
 
 const RegisterConfiguration* RegisterConfiguration::RestrictGeneralRegisters(
     RegList registers) {
-  int num = registers.Count();
+  size_t num = static_cast<size_t>(registers.Count());
   std::unique_ptr<int[]> codes{new int[num]};
-  std::unique_ptr<char const* []> names { new char const*[num] };
-  int counter = 0;
+  std::unique_ptr<char const* []> names{new char const*[num]};
+  size_t counter = 0;
   for (int i = 0; i < Default()->num_allocatable_general_registers(); ++i) {
-    auto reg = Register::from_code(Default()->GetAllocatableGeneralCode(i));
+    Register reg = Register::from_code(
+        static_cast<int8_t>(Default()->GetAllocatableGeneralCode(i)));
     if (registers.has(reg)) {
       DCHECK(counter < num);
       codes[counter] = reg.code();
-      names[counter] = RegisterName(Register::from_code(i));
+      names[counter] =
+          RegisterName(Register::from_code(static_cast<int8_t>(i)));
       counter++;
     }
   }
 
-  return new RestrictedRegisterConfiguration(num, std::move(codes),
-                                             std::move(names));
+  return new RestrictedRegisterConfiguration(
+      static_cast<int>(num), std::move(codes), std::move(names));
 }
 
 RegisterConfiguration::RegisterConfiguration(

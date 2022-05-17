@@ -77,6 +77,10 @@ class Vector {
     DCHECK_LT(index, length_);
     return start_[index];
   }
+  // For legacy code. Prefer the {size_t} version for new code.
+  T& operator[](int index) const {
+    return operator[](static_cast<size_t>(index));
+  }
 
   const T& at(size_t index) const { return operator[](index); }
 
@@ -267,8 +271,8 @@ class OwnedVector {
     Iterator begin = std::begin(collection);
     Iterator end = std::end(collection);
     using non_const_t = typename std::remove_const<T>::type;
-    auto vec =
-        OwnedVector<non_const_t>::NewForOverwrite(std::distance(begin, end));
+    auto vec = OwnedVector<non_const_t>::NewForOverwrite(
+        static_cast<size_t>(std::distance(begin, end)));
     std::copy(begin, end, vec.start());
     return vec;
   }

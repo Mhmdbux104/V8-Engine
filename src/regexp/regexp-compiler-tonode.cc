@@ -434,7 +434,8 @@ void AddUnicodeCaseEquivalents(ZoneList<CharacterRange>* ranges, Zone* zone) {
   // Use ICU to compute the case fold closure over the ranges.
   icu::UnicodeSet set;
   for (int i = 0; i < ranges->length(); i++) {
-    set.add(ranges->at(i).from(), ranges->at(i).to());
+    set.add(static_cast<UChar32>(ranges->at(i).from()),
+            static_cast<UChar32>(ranges->at(i).to()));
   }
   // Clear the ranges list without freeing the backing store.
   ranges->Rewind(0);
@@ -444,8 +445,10 @@ void AddUnicodeCaseEquivalents(ZoneList<CharacterRange>* ranges, Zone* zone) {
   // we end up with only simple and common case mappings.
   set.removeAllStrings();
   for (int i = 0; i < set.getRangeCount(); i++) {
-    ranges->Add(CharacterRange::Range(set.getRangeStart(i), set.getRangeEnd(i)),
-                zone);
+    ranges->Add(
+        CharacterRange::Range(static_cast<base::uc32>(set.getRangeStart(i)),
+                              static_cast<base::uc32>(set.getRangeEnd(i))),
+        zone);
   }
   // No errors and everything we collected have been ranges.
   CharacterRange::Canonicalize(ranges);
@@ -541,7 +544,8 @@ bool Equals(bool ignore_case, const icu::UnicodeString& a,
 
 bool CharAtEquals(bool ignore_case, int index, const RegExpAtom* a,
                   const RegExpAtom* b) {
-  return Equals(ignore_case, a->data().at(index), b->data().at(index));
+  return Equals(ignore_case, a->data().at(static_cast<size_t>(index)),
+                b->data().at(static_cast<size_t>(index)));
 }
 
 #else
@@ -603,20 +607,20 @@ bool CharAtEquals(bool ignore_case,
 // Returns true if any consecutive atoms were found.
 bool RegExpDisjunction::SortConsecutiveAtoms(RegExpCompiler* compiler) {
   ZoneList<RegExpTree*>* alternatives = this->alternatives();
-  int length = alternatives->length();
+  size_t length = static_cast<size_t>(alternatives->length());
   bool found_consecutive_atoms = false;
-  for (int i = 0; i < length; i++) {
+  for (size_t i = 0; i < length; i++) {
     while (i < length) {
-      RegExpTree* alternative = alternatives->at(i);
+      RegExpTree* alternative = alternatives->at(static_cast<int>(i));
       if (alternative->IsAtom()) break;
       i++;
     }
     // i is length or it is the index of an atom.
     if (i == length) break;
-    int first_atom = i;
+    size_t first_atom = i;
     i++;
     while (i < length) {
-      RegExpTree* alternative = alternatives->at(i);
+      RegExpTree* alternative = alternatives->at(static_cast<int>(i));
       if (!alternative->IsAtom()) break;
       i++;
     }
@@ -626,8 +630,8 @@ bool RegExpDisjunction::SortConsecutiveAtoms(RegExpCompiler* compiler) {
     // the regexp parts don't match only disjoint starting points. To fix
     // this we have a version of CompareFirstChar that uses case-
     // independent character classes for comparison.
-    DCHECK_LT(first_atom, alternatives->length());
-    DCHECK_LE(i, alternatives->length());
+    DCHECK_LT(first_atom, length);
+    DCHECK_LE(i, length);
     DCHECK_LE(first_atom, i);
     if (IsIgnoreCase(compiler->flags())) {
 #ifdef V8_INTL_SUPPORT
@@ -717,8 +721,8 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
           }
         }
       }
-      RegExpAtom* prefix =
-          zone->New<RegExpAtom>(alt_atom->data().SubVector(0, prefix_length));
+      RegExpAtom* prefix = zone->New<RegExpAtom>(
+          alt_atom->data().SubVector(0, static_cast<size_t>(prefix_length)));
       ZoneList<RegExpTree*>* pair = zone->New<ZoneList<RegExpTree*>>(2, zone);
       pair->Add(prefix, zone);
       ZoneList<RegExpTree*>* suffixes =
@@ -730,8 +734,9 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
         if (len == prefix_length) {
           suffixes->Add(zone->New<RegExpEmpty>(), zone);
         } else {
-          RegExpTree* suffix = zone->New<RegExpAtom>(
-              old_atom->data().SubVector(prefix_length, old_atom->length()));
+          RegExpTree* suffix = zone->New<RegExpAtom>(old_atom->data().SubVector(
+              static_cast<size_t>(prefix_length),
+              static_cast<size_t>(old_atom->length())));
           suffixes->Add(suffix, zone);
         }
       }
@@ -1157,7 +1162,9 @@ void AddClass(const int* elmv, int elmc, ZoneList<CharacterRange>* ranges,
   DCHECK_EQ(kRangeEndMarker, elmv[elmc]);
   for (int i = 0; i < elmc; i += 2) {
     DCHECK(elmv[i] < elmv[i + 1]);
-    ranges->Add(CharacterRange::Range(elmv[i], elmv[i + 1] - 1), zone);
+    ranges->Add(CharacterRange::Range(static_cast<base::uc32>(elmv[i]),
+                                      static_cast<base::uc32>(elmv[i + 1] - 1)),
+                zone);
   }
 }
 
@@ -1171,8 +1178,10 @@ void AddClassNegated(const int* elmv, int elmc,
   for (int i = 0; i < elmc; i += 2) {
     DCHECK(last <= elmv[i] - 1);
     DCHECK(elmv[i] < elmv[i + 1]);
-    ranges->Add(CharacterRange::Range(last, elmv[i] - 1), zone);
-    last = elmv[i + 1];
+    ranges->Add(
+        CharacterRange::Range(last, static_cast<base::uc32>(elmv[i] - 1)),
+        zone);
+    last = static_cast<base::uc16>(elmv[i + 1]);
   }
   ranges->Add(CharacterRange::Range(last, kMaxCodePoint), zone);
 }
@@ -1259,7 +1268,7 @@ void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
       if (from > kMaxOneByteCharCode) continue;
       if (to > kMaxOneByteCharCode) to = kMaxOneByteCharCode;
     }
-    others.add(from, to);
+    others.add(static_cast<UChar32>(from), static_cast<UChar32>(to));
   }
 
   // Compute the set of additional characters that should be added,
@@ -1282,8 +1291,8 @@ void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
 
   // Add others to the ranges
   for (int32_t i = 0; i < others.getRangeCount(); i++) {
-    UChar32 from = others.getRangeStart(i);
-    UChar32 to = others.getRangeEnd(i);
+    base::uc32 from = static_cast<base::uc32>(others.getRangeStart(i));
+    base::uc32 to = static_cast<base::uc32>(others.getRangeEnd(i));
     if (from == to) {
       ranges->Add(CharacterRange::Singleton(from), zone);
     } else {
@@ -1437,16 +1446,16 @@ int InsertRangeInCanonicalList(ZoneList<CharacterRange>* list, int count,
   if (start_pos + 1 == end_pos) {
     // Replace single existing range at position start_pos.
     CharacterRange to_replace = list->at(start_pos);
-    int new_from = std::min(to_replace.from(), from);
-    int new_to = std::max(to_replace.to(), to);
+    base::uc32 new_from = std::min(to_replace.from(), from);
+    base::uc32 new_to = std::max(to_replace.to(), to);
     list->at(start_pos) = CharacterRange::Range(new_from, new_to);
     return count;
   }
   // Replace a number of existing ranges from start_pos to end_pos - 1.
   // Move the remaining ranges down.
 
-  int new_from = std::min(list->at(start_pos).from(), from);
-  int new_to = std::max(list->at(end_pos - 1).to(), to);
+  base::uc32 new_from = std::min(list->at(start_pos).from(), from);
+  base::uc32 new_to = std::max(list->at(end_pos - 1).to(), to);
   if (end_pos < count) {
     MoveRanges(list, end_pos, start_pos + 1, count - end_pos);
   }

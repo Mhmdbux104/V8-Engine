@@ -104,13 +104,13 @@ class V8_EXPORT_PRIVATE StatsCollector final {
     v8::base::Atomic32 concurrent_scope_data[kNumHistogramConcurrentScopeIds]{
         0};
 
-    size_t epoch = -1;
+    size_t epoch = ~size_t{0};
     CollectionType collection_type = CollectionType::kMajor;
     IsForcedGC is_forced_gc = IsForcedGC::kNotForced;
     // Marked bytes collected during marking.
     size_t marked_bytes = 0;
-    size_t object_size_before_sweep_bytes = -1;
-    size_t memory_size_before_sweep_bytes = -1;
+    size_t object_size_before_sweep_bytes = ~size_t{0};
+    size_t memory_size_before_sweep_bytes = ~size_t{0};
   };
 
  private:

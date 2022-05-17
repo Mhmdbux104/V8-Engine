@@ -28,7 +28,8 @@ inline int inlineUTF8SequenceLengthNonASCII(char b0) {
 }
 
 inline int inlineUTF8SequenceLength(char b0) {
-  return isASCII(b0) ? 1 : inlineUTF8SequenceLengthNonASCII(b0);
+  return isASCII(static_cast<UChar>(b0)) ? 1
+                                         : inlineUTF8SequenceLengthNonASCII(b0);
 }
 
 // Once the bits are split out into bytes of UTF-8, this is a mask OR-ed
@@ -228,7 +229,7 @@ static const UChar32 offsetsFromUTF8[6] = {0x00000000UL,
                                            static_cast<UChar32>(0xFA082080UL),
                                            static_cast<UChar32>(0x82082080UL)};
 
-static inline UChar32 readUTF8Sequence(const char*& sequence, size_t length) {
+static inline UChar32 readUTF8Sequence(const char*& sequence, int length) {
   UChar32 character = 0;
 
   // The cases all fall through.
@@ -380,7 +381,7 @@ std::string UTF16ToUTF8(const UChar* stringStart, size_t length) {
     }
   }
 
-  output.resize(buffer - output.data());
+  output.resize(static_cast<size_t>(buffer - output.data()));
   return output;
 }
 
@@ -396,7 +397,7 @@ std::basic_string<UChar> UTF8ToUTF16(const char* stringStart, size_t length) {
                          &bufferCurrent, bufferCurrent + buffer.size(), nullptr,
                          true) != conversionOK)
     return std::basic_string<uint16_t>();
-  size_t utf16Length = bufferCurrent - bufferStart;
+  ptrdiff_t utf16Length = bufferCurrent - bufferStart;
   return std::basic_string<UChar>(bufferStart, bufferStart + utf16Length);
 }
 

@@ -42,10 +42,10 @@ class RuntimeCallStatEntries {
   // instructions, and this function is invoked repeatedly by macros.
   V8_NOINLINE void Add(RuntimeCallCounter* counter) {
     if (counter->count() == 0) return;
-    entries_.push_back(
-        Entry(counter->name(), counter->time(), counter->count()));
+    uint64_t count = static_cast<uint64_t>(counter->count());
+    entries_.push_back(Entry(counter->name(), counter->time(), count));
     total_time_ += counter->time();
-    total_call_count_ += counter->count();
+    total_call_count_ += count;
   }
 
  private:

@@ -130,7 +130,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 #error "Unsupported architecture."
 #endif
 
-    uintptr_t fault_addr = *context_ip;
+    uintptr_t fault_addr = static_cast<uintptr_t>(*context_ip);
     uintptr_t landing_pad = 0;
 
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
@@ -147,12 +147,12 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     auto* return_reg = CONTEXT_REG(rax, RAX);
     *return_reg = landing_pad;
     // Continue at the memory probing continuation.
-    *context_ip = reinterpret_cast<uintptr_t>(&v8_probe_memory_continuation);
+    *context_ip = reinterpret_cast<greg_t>(&v8_probe_memory_continuation);
 #else
     if (!TryFindLandingPad(fault_addr, &landing_pad)) return false;
 
     // Tell the caller to return to the landing pad.
-    *context_ip = landing_pad;
+    *context_ip = static_cast<greg_t>(landing_pad);
 #endif
   }
   // We will return to wasm code, so restore the g_thread_in_wasm_code flag.

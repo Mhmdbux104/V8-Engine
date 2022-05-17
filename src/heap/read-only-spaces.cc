@@ -463,7 +463,7 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
       }
       HeapObject obj = HeapObject::FromAddress(cur_addr_);
       const int obj_size = obj.Size();
-      cur_addr_ += obj_size;
+      cur_addr_ += static_cast<size_t>(obj_size);
       DCHECK_LE(cur_addr_, cur_end_);
       if (!obj.IsFreeSpaceOrFiller()) {
         if (obj.IsCode()) {
@@ -539,8 +539,8 @@ void ReadOnlySpace::Verify(Isolate* isolate) const {
       // All the interior pointers should be contained in the heap.
       int size = object.Size();
       object.IterateBody(map, size, &visitor);
-      CHECK(object.address() + size <= top);
-      end_of_previous_object = object.address() + size;
+      CHECK(object.address() + static_cast<size_t>(size) <= top);
+      end_of_previous_object = object.address() + static_cast<size_t>(size);
 
       CHECK(!object.IsExternalString());
       CHECK(!object.IsJSArrayBuffer());
@@ -566,7 +566,7 @@ void ReadOnlySpace::VerifyCounters(Heap* heap) const {
     size_t real_allocated = 0;
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
       if (!object.IsFreeSpaceOrFiller()) {
-        real_allocated += object.Size();
+        real_allocated += static_cast<size_t>(object.Size());
       }
     }
     total_allocated += page->allocated_bytes();
@@ -614,7 +614,7 @@ void ReadOnlySpace::FreeLinearAllocationArea() {
 }
 
 void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
-  if (top_ + size_in_bytes <= limit_) {
+  if (top_ + static_cast<size_t>(size_in_bytes) <= limit_) {
     return;
   }
 
@@ -624,7 +624,7 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   BasicMemoryChunk* chunk =
       heap()->memory_allocator()->AllocateReadOnlyPage(this);
-  capacity_ += AreaSize();
+  capacity_ += static_cast<size_t>(AreaSize());
 
   accounting_stats_.IncreaseCapacity(chunk->area_size());
   AccountCommitted(chunk->size());
@@ -644,12 +644,12 @@ HeapObject ReadOnlySpace::TryAllocateLinearlyAligned(
   Address current_top = top_;
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
 
-  Address new_top = current_top + filler_size + size_in_bytes;
+  size_t allocated_size = static_cast<size_t>(filler_size + size_in_bytes);
+  Address new_top = current_top + allocated_size;
   if (new_top > limit_) return HeapObject();
 
   // Allocation always occurs in the last chunk for RO_SPACE.
   BasicMemoryChunk* chunk = pages_.back();
-  int allocated_size = filler_size + size_in_bytes;
   accounting_stats_.IncreaseAllocatedBytes(allocated_size, chunk);
   chunk->IncreaseAllocatedBytes(allocated_size);
 
@@ -687,18 +687,19 @@ AllocationResult ReadOnlySpace::AllocateRawUnaligned(int size_in_bytes) {
   DCHECK(!IsDetached());
   EnsureSpaceForAllocation(size_in_bytes);
   Address current_top = top_;
-  Address new_top = current_top + size_in_bytes;
+  size_t allocated_size = static_cast<size_t>(size_in_bytes);
+  Address new_top = current_top + allocated_size;
   DCHECK_LE(new_top, limit_);
   top_ = new_top;
   HeapObject object = HeapObject::FromAddress(current_top);
 
   DCHECK(!object.is_null());
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object.address(), allocated_size);
 
   // Allocation always occurs in the last chunk for RO_SPACE.
   BasicMemoryChunk* chunk = pages_.back();
-  accounting_stats_.IncreaseAllocatedBytes(size_in_bytes, chunk);
-  chunk->IncreaseAllocatedBytes(size_in_bytes);
+  accounting_stats_.IncreaseAllocatedBytes(allocated_size, chunk);
+  chunk->IncreaseAllocatedBytes(allocated_size);
 
   return AllocationResult::FromObject(object);
 }
@@ -722,7 +723,7 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
   HeapObject filler = HeapObject::FromAddress(HighWaterMark());
   if (filler.address() == area_end()) return 0;
   CHECK(filler.IsFreeSpaceOrFiller());
-  DCHECK_EQ(filler.address() + filler.Size(), area_end());
+  DCHECK_EQ(filler.address() + static_cast<size_t>(filler.Size()), area_end());
 
   size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
                             MemoryAllocator::GetCommitPageSize());
@@ -741,7 +742,8 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
         this, address() + size() - unused, unused, area_end() - unused);
     if (filler.address() != area_end()) {
       CHECK(filler.IsFreeSpaceOrFiller());
-      CHECK_EQ(filler.address() + filler.Size(), area_end());
+      CHECK_EQ(filler.address() + static_cast<size_t>(filler.Size()),
+               area_end());
     }
   }
   return unused;
@@ -756,7 +758,7 @@ void ReadOnlySpace::ShrinkPages() {
     DCHECK(chunk->IsFlagSet(Page::NEVER_EVACUATE));
     size_t unused = chunk->ShrinkToHighWaterMark();
     capacity_ -= unused;
-    accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));
+    accounting_stats_.DecreaseCapacity(unused);
     AccountUncommitted(unused);
   }
   limit_ = pages_.back()->area_end();

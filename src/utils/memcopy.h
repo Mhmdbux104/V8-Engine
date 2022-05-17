@@ -150,7 +150,7 @@ const size_t kMinComplexMemCopy = 8;
 // |src| and |dst| must be TWord-size aligned.
 template <size_t kBlockCopyLimit, typename T>
 inline void CopyImpl(T* dst_ptr, const T* src_ptr, size_t count) {
-  constexpr int kTWordSize = sizeof(T);
+  constexpr size_t kTWordSize = sizeof(T);
 #ifdef DEBUG
   Address dst = reinterpret_cast<Address>(dst_ptr);
   Address src = reinterpret_cast<Address>(src_ptr);

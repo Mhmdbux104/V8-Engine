@@ -41,16 +41,8 @@ std::ostream& operator<<(std::ostream& os, const Callable& m) {
   os << "callable " << m.ReadableName() << "(";
   if (m.signature().implicit_count != 0) {
     os << "implicit ";
-    TypeVector implicit_parameter_types(
-        m.signature().parameter_types.types.begin(),
-        m.signature().parameter_types.types.begin() +
-            m.signature().implicit_count);
-    os << implicit_parameter_types << ")(";
-    TypeVector explicit_parameter_types(
-        m.signature().parameter_types.types.begin() +
-            m.signature().implicit_count,
-        m.signature().parameter_types.types.end());
-    os << explicit_parameter_types;
+    os << m.signature().GetImplicitTypes() << ")(";
+    os << m.signature().GetExplicitTypes();
   } else {
     os << m.signature().parameter_types;
   }

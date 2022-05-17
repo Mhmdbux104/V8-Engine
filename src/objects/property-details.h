@@ -407,15 +407,15 @@ class PropertyDetails {
 
   // Bit fields for normalized/dictionary mode objects.
   using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 3>;
-  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 23>;
+  using DictionaryStorageField = PropertyCellTypeField::Next<int32_t, 23>;
 
   // Bit fields for fast objects.
   using LocationField = AttributesField::Next<PropertyLocation, 1>;
   using RepresentationField = LocationField::Next<uint32_t, 3>;
   using DescriptorPointer =
-      RepresentationField::Next<uint32_t, kDescriptorIndexBitCount>;
+      RepresentationField::Next<int32_t, kDescriptorIndexBitCount>;
   using FieldIndexField =
-      DescriptorPointer::Next<uint32_t, kDescriptorIndexBitCount>;
+      DescriptorPointer::Next<int32_t, kDescriptorIndexBitCount>;
 
   // All bits for both fast and slow objects must fit in a smi.
   static_assert(DictionaryStorageField::kLastUsedBit < 31);
@@ -472,7 +472,7 @@ class PropertyDetails {
     // by the PropertyDetails:
     DCHECK_EQ(0, dictionary_index());
 
-    return value_;
+    return static_cast<uint8_t>(value_);
   }
 
   // Only to be used for bytes obtained by ToByte. In particular, only used for
@@ -489,17 +489,17 @@ class PropertyDetails {
   }
 
  private:
-  PropertyDetails(int value, int pointer) {
+  PropertyDetails(uint32_t value, int pointer) {
     value_ = DescriptorPointer::update(value, pointer);
   }
-  PropertyDetails(int value, Representation representation) {
+  PropertyDetails(uint32_t value, Representation representation) {
     value_ = RepresentationField::update(value,
                                          EncodeRepresentation(representation));
   }
-  PropertyDetails(int value, PropertyConstness constness) {
+  PropertyDetails(uint32_t value, PropertyConstness constness) {
     value_ = ConstnessField::update(value, constness);
   }
-  PropertyDetails(int value, PropertyAttributes attributes) {
+  PropertyDetails(uint32_t value, PropertyAttributes attributes) {
     value_ = AttributesField::update(value, attributes);
   }
 

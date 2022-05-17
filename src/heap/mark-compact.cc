@@ -156,7 +156,7 @@ void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
   for (auto object_and_size :
        LiveObjectRange<kAllLiveObjects>(page, bitmap(page))) {
     HeapObject object = object_and_size.first;
-    size_t size = object_and_size.second;
+    size_t size = static_cast<size_t>(object_and_size.second);
     Address current = object.address();
     if (current < start) continue;
     if (current >= end) break;
@@ -366,7 +366,7 @@ void EvacuationVerifier::VerifyEvacuationOnPage(Address start, Address end) {
     if (!object.IsFreeSpaceOrFiller(cage_base())) {
       object.Iterate(cage_base(), this);
     }
-    current += object.Size(cage_base());
+    current += static_cast<size_t>(object.Size(cage_base()));
   }
 }
 
@@ -547,7 +547,7 @@ void MarkCompactCollector::AddEvacuationCandidate(Page* p) {
 static void TraceFragmentation(PagedSpace* space) {
   int number_of_pages = space->CountTotalPages();
   intptr_t reserved = (number_of_pages * space->AreaSize());
-  intptr_t free = reserved - space->SizeOfObjects();
+  intptr_t free = reserved - static_cast<intptr_t>(space->SizeOfObjects());
   PrintF("[%s]: %d pages, %d (%.1f%%) free\n", space->name(), number_of_pages,
          static_cast<int>(free), static_cast<double>(free) * 100 / reserved);
 }
@@ -804,7 +804,7 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
          space->identity() == MAP_SPACE);
 
   int number_of_pages = space->CountTotalPages();
-  size_t area_size = space->AreaSize();
+  size_t area_size = static_cast<size_t>(space->AreaSize());
 
   const bool in_standard_path =
       !(FLAG_manual_evacuation_candidates_selection ||
@@ -824,13 +824,14 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
     //   compacted.
     ComputeEvacuationHeuristics(area_size, &target_fragmentation_percent,
                                 &max_evacuated_bytes);
-    free_bytes_threshold = target_fragmentation_percent * (area_size / 100);
+    free_bytes_threshold =
+        static_cast<size_t>(target_fragmentation_percent) * (area_size / 100);
   }
 
   // Pairs of (live_bytes_in_page, page).
   using LiveBytesPagePair = std::pair<size_t, Page*>;
   std::vector<LiveBytesPagePair> pages;
-  pages.reserve(number_of_pages);
+  pages.reserve(static_cast<size_t>(number_of_pages));
 
   CodePageHeaderModificationScope rwx_write_scope(
       "Modification of Code page header flags requires write access");
@@ -871,7 +872,7 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
     }
   }
 
-  int candidate_count = 0;
+  size_t candidate_count = 0;
   size_t total_live_bytes = 0;
 
   const bool reduce_memory = heap()->ShouldReduceMemory();
@@ -937,22 +938,21 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
     }
     // How many pages we will allocated for the evacuated objects
     // in the worst case: ceil(total_live_bytes / area_size)
-    int estimated_new_pages =
-        static_cast<int>((total_live_bytes + area_size - 1) / area_size);
+    size_t estimated_new_pages = (total_live_bytes + area_size - 1) / area_size;
     DCHECK_LE(estimated_new_pages, candidate_count);
-    int estimated_released_pages = candidate_count - estimated_new_pages;
+    size_t estimated_released_pages = candidate_count - estimated_new_pages;
     // Avoid (compact -> expand) cycles.
     if ((estimated_released_pages == 0) && !FLAG_compact_on_every_full_gc) {
       candidate_count = 0;
     }
-    for (int i = 0; i < candidate_count; i++) {
-      AddEvacuationCandidate(pages[i].second);
+    for (size_t i = 0; i < candidate_count; i++) {
+      AddEvacuationCandidate(pages[static_cast<size_t>(i)].second);
     }
   }
 
   if (FLAG_trace_fragmentation) {
     PrintIsolate(isolate(),
-                 "compaction-selection: space=%s reduce_memory=%d pages=%d "
+                 "compaction-selection: space=%s reduce_memory=%d pages=%zu "
                  "total_live_bytes=%zu\n",
                  space->name(), reduce_memory, candidate_count,
                  total_live_bytes / KB);
@@ -1722,7 +1722,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       base->heap_->CopyBlock(dst_addr, src_addr, size);
       Code code = Code::cast(dst);
-      code.Relocate(dst_addr - src_addr);
+      code.Relocate(static_cast<intptr_t>(dst_addr - src_addr));
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
       // In case the object's map gets relocated during GC we load the old map
@@ -1803,7 +1803,8 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
   bool AbortCompactionForTesting(HeapObject object) {
     if (FLAG_stress_compaction) {
       const uintptr_t mask = static_cast<uintptr_t>(FLAG_random_seed) &
-                             kPageAlignmentMask & ~kObjectAlignmentMask;
+                             uintptr_t{kPageAlignmentMask} &
+                             ~uintptr_t{kObjectAlignmentMask};
       if ((object.ptr() & kPageAlignmentMask) == mask) {
         Page* page = Page::FromHeapObject(object);
         if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED_FOR_TESTING)) {
@@ -2340,7 +2341,8 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
         local_marking_worklists()->SwitchToContext(context);
       }
     }
-    size_t visited_size = marking_visitor_->Visit(map, object);
+    size_t visited_size =
+        static_cast<size_t>(marking_visitor_->Visit(map, object));
     if (is_per_context_mode) {
       native_context_stats_.IncrementSize(local_marking_worklists()->Context(),
                                           map, object, visited_size);
@@ -2762,10 +2764,12 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
 
   // Clear any recorded slots for the compiled data as being invalid.
   RememberedSet<OLD_TO_NEW>::RemoveRange(
-      chunk, compiled_data_start, compiled_data_start + compiled_data_size,
+      chunk, compiled_data_start,
+      compiled_data_start + static_cast<size_t>(compiled_data_size),
       SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_OLD>::RemoveRange(
-      chunk, compiled_data_start, compiled_data_start + compiled_data_size,
+      chunk, compiled_data_start,
+      compiled_data_start + static_cast<size_t>(compiled_data_size),
       SlotSet::FREE_EMPTY_BUCKETS);
 
   // Swap the map, using set_map_after_allocation to avoid verify heap checks
@@ -3017,7 +3021,8 @@ void MarkCompactCollector::RightTrimDescriptorArray(DescriptorArray array,
   RememberedSet<OLD_TO_OLD>::RemoveRange(chunk, start, end,
                                          SlotSet::FREE_EMPTY_BUCKETS);
   heap()->CreateFillerObjectAt(start, static_cast<int>(end - start));
-  array.set_number_of_all_descriptors(new_nof_all_descriptors);
+  array.set_number_of_all_descriptors(
+      static_cast<int16_t>(new_nof_all_descriptors));
 }
 
 void MarkCompactCollector::TrimDescriptorArray(Map map,
@@ -3030,7 +3035,8 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
   int to_trim =
       descriptors.number_of_all_descriptors() - number_of_own_descriptors;
   if (to_trim > 0) {
-    descriptors.set_number_of_descriptors(number_of_own_descriptors);
+    descriptors.set_number_of_descriptors(
+        static_cast<int16_t>(number_of_own_descriptors));
     RightTrimDescriptorArray(descriptors, to_trim);
 
     TrimEnumCache(map, descriptors);
@@ -3688,10 +3694,12 @@ class Evacuator : public Malloced {
   // NewSpacePages with more live bytes than this threshold qualify for fast
   // evacuation.
   static intptr_t NewSpacePageEvacuationThreshold() {
-    if (FLAG_page_promotion)
-      return FLAG_page_promotion_threshold *
-             MemoryChunkLayout::AllocatableMemoryInDataPage() / 100;
-    return MemoryChunkLayout::AllocatableMemoryInDataPage() + kTaggedSize;
+    intptr_t allocatable_per_page =
+        static_cast<intptr_t>(MemoryChunkLayout::AllocatableMemoryInDataPage());
+    if (FLAG_page_promotion) {
+      return FLAG_page_promotion_threshold * allocatable_per_page / 100;
+    }
+    return allocatable_per_page + kTaggedSize;
   }
 
   Evacuator(Heap* heap, RecordMigratedSlotVisitor* record_visitor,
@@ -3741,7 +3749,7 @@ class Evacuator : public Malloced {
 
   void ReportCompactionProgress(double duration, intptr_t bytes_compacted) {
     duration_ += duration;
-    bytes_compacted_ += bytes_compacted;
+    bytes_compacted_ += static_cast<size_t>(bytes_compacted);
   }
 
   Heap* heap_;
@@ -3764,7 +3772,7 @@ class Evacuator : public Malloced {
 
   // Book keeping info.
   double duration_;
-  intptr_t bytes_compacted_;
+  size_t bytes_compacted_;
 };
 
 void Evacuator::EvacuatePage(MemoryChunk* chunk) {
@@ -3799,16 +3807,17 @@ void Evacuator::Finalize() {
   local_allocator_->Finalize();
   if (shared_old_allocator_) shared_old_allocator_->FreeLinearAllocationArea();
   heap()->tracer()->AddCompactionEvent(duration_, bytes_compacted_);
-  heap()->IncrementPromotedObjectsSize(new_space_visitor_.promoted_size() +
-                                       new_to_old_page_visitor_.moved_bytes());
+  heap()->IncrementPromotedObjectsSize(
+      static_cast<size_t>(new_space_visitor_.promoted_size() +
+                          new_to_old_page_visitor_.moved_bytes()));
   heap()->IncrementSemiSpaceCopiedObjectSize(
-      new_space_visitor_.semispace_copied_size() +
-      new_to_new_page_visitor_.moved_bytes());
+      static_cast<size_t>(new_space_visitor_.semispace_copied_size() +
+                          new_to_new_page_visitor_.moved_bytes()));
   heap()->IncrementYoungSurvivorsCounter(
-      new_space_visitor_.promoted_size() +
-      new_space_visitor_.semispace_copied_size() +
-      new_to_old_page_visitor_.moved_bytes() +
-      new_to_new_page_visitor_.moved_bytes());
+      static_cast<size_t>(new_space_visitor_.promoted_size() +
+                          new_space_visitor_.semispace_copied_size() +
+                          new_to_old_page_visitor_.moved_bytes() +
+                          new_to_new_page_visitor_.moved_bytes()));
   heap()->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
 }
 
@@ -3998,7 +4007,7 @@ size_t CreateAndExecuteEvacuationTasks(
   for (auto& evacuator : evacuators) {
     evacuator->Finalize();
   }
-  return wanted_num_tasks;
+  return static_cast<size_t>(wanted_num_tasks);
 }
 
 bool ShouldMovePage(Page* p, intptr_t live_bytes,
@@ -4011,7 +4020,7 @@ bool ShouldMovePage(Page* p, intptr_t live_bytes,
          (live_bytes > Evacuator::NewSpacePageEvacuationThreshold()) &&
          (always_promote_young == AlwaysPromoteYoung::kYes ||
           !p->Contains(age_mark)) &&
-         heap->CanExpandOldGeneration(live_bytes);
+         heap->CanExpandOldGeneration(static_cast<size_t>(live_bytes));
 }
 
 void TraceEvacuation(Isolate* isolate, size_t pages_count,
@@ -4105,8 +4114,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   const size_t aborted_pages = PostProcessEvacuationCandidates();
 
   if (FLAG_trace_evacuation) {
-    TraceEvacuation(isolate(), pages_count, wanted_num_tasks, live_bytes,
-                    aborted_pages);
+    TraceEvacuation(isolate(), pages_count, wanted_num_tasks,
+                    static_cast<size_t>(live_bytes), aborted_pages);
   }
 }
 
@@ -4398,7 +4407,7 @@ class ToSpaceUpdatingItem : public UpdatingItem {
       Map map = object.map(visitor.cage_base());
       int size = object.SizeFromMap(map);
       object.IterateBodyFast(map, size, &visitor);
-      cur += size;
+      cur += static_cast<size_t>(size);
     }
   }
 
@@ -5572,8 +5581,8 @@ void MinorMarkCompactCollector::MakeIterable(
     }
     PtrComprCageBase cage_base(p->heap()->isolate());
     Map map = object.map(cage_base, kAcquireLoad);
-    int size = object.SizeFromMap(map);
-    free_start = free_end + size;
+    size_t size = static_cast<size_t>(object.SizeFromMap(map));
+    free_start = free_end + static_cast<size_t>(size);
   }
 
   if (free_start != p->area_end()) {
@@ -6029,7 +6038,7 @@ void MinorMarkCompactCollector::TraceFragmentation() {
         }
       }
       Map map = object.map(cage_base, kAcquireLoad);
-      int size = object.SizeFromMap(map);
+      size_t size = static_cast<size_t>(object.SizeFromMap(map));
       live_bytes += size;
       free_start = free_end + size;
     }
@@ -6226,7 +6235,8 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
           this, std::move(evacuation_items), &observer);
 
   if (FLAG_trace_evacuation) {
-    TraceEvacuation(isolate(), pages_count, wanted_num_tasks, live_bytes, 0);
+    TraceEvacuation(isolate(), pages_count, wanted_num_tasks,
+                    static_cast<size_t>(live_bytes), 0);
   }
 }
 

@@ -22,7 +22,7 @@ v8::Maybe<bool> createDataProperty(v8::Local<v8::Context> context,
 }
 
 v8::Maybe<bool> createDataProperty(v8::Local<v8::Context> context,
-                                   v8::Local<v8::Array> array, int index,
+                                   v8::Local<v8::Array> array, uint32_t index,
                                    v8::Local<v8::Value> value) {
   v8::TryCatch tryCatch(context->GetIsolate());
   v8::Isolate::DisallowJavascriptExecutionScope throwJs(

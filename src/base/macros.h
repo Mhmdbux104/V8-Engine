@@ -27,7 +27,7 @@
 // have to make sure that only standard-layout types and simple field
 // designators are used.
 #define OFFSET_OF(type, field) \
-  (reinterpret_cast<intptr_t>(&(reinterpret_cast<type*>(16)->field)) - 16)
+  (reinterpret_cast<size_t>(&(reinterpret_cast<type*>(16)->field)) - 16)
 
 
 // The arraysize(arr) macro returns the # of elements in an array arr.
@@ -319,9 +319,10 @@ inline uint64_t make_uint64(uint32_t high, uint32_t low) {
 }
 
 // Return the largest multiple of m which is <= x.
-template <typename T>
-inline T RoundDown(T x, intptr_t m) {
+template <typename T, typename U>
+inline T RoundDown(T x, U m) {
   static_assert(std::is_integral<T>::value);
+  static_assert(std::is_integral<U>::value);
   // m must be a power of two.
   DCHECK(m != 0 && ((m & (m - 1)) == 0));
   return x & static_cast<T>(-m);
@@ -335,12 +336,14 @@ constexpr inline T RoundDown(T x) {
 }
 
 // Return the smallest multiple of m which is >= x.
-template <typename T>
-inline T RoundUp(T x, intptr_t m) {
+template <typename T, typename U>
+inline T RoundUp(T x, U m) {
   static_assert(std::is_integral<T>::value);
+  static_assert(std::is_integral<U>::value);
   DCHECK_GE(x, 0);
-  DCHECK_GE(std::numeric_limits<T>::max() - x, m - 1);  // Overflow check.
-  return RoundDown<T>(static_cast<T>(x + (m - 1)), m);
+  // Overflow check.
+  DCHECK_GE(std::numeric_limits<T>::max() - x, static_cast<T>(m - 1));
+  return RoundDown<T>(static_cast<T>(x + static_cast<T>(m - 1)), m);
 }
 
 template <intptr_t m, typename T>
@@ -353,7 +356,7 @@ constexpr inline T RoundUp(T x) {
 
 template <typename T, typename U>
 constexpr inline bool IsAligned(T value, U alignment) {
-  return (value & (alignment - 1)) == 0;
+  return (value & static_cast<T>(alignment - 1)) == 0;
 }
 
 inline void* AlignedAddress(void* address, size_t alignment) {

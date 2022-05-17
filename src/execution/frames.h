@@ -1183,7 +1183,7 @@ class JavaScriptBuiltinContinuationFrame : public TypedFrameWithJSLinkage {
 
   JSFunction function() const override;
   int ComputeParametersCount() const override;
-  intptr_t GetSPToFPDelta() const;
+  uintptr_t GetSPToFPDelta() const;
 
   Object context() const override;
 

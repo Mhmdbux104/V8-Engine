@@ -177,9 +177,10 @@ class Decoder {
       *length = 0;
     }
 
-    if (index > 0xff) return static_cast<WasmOpcode>((*pc) << 12 | index);
-
-    return static_cast<WasmOpcode>((*pc) << 8 | index);
+    if (index > 0xff) {
+      return static_cast<WasmOpcode>(static_cast<uint32_t>(*pc) << 12 | index);
+    }
+    return static_cast<WasmOpcode>(static_cast<uint32_t>(*pc) << 8 | index);
   }
 
   // Reads a 8-bit unsigned integer (byte) and advances {pc_}.
@@ -464,8 +465,8 @@ class Decoder {
       b = *pc;
       TRACE_IF(trace, "%02x ", b);
       using Unsigned = typename std::make_unsigned<IntType>::type;
-      result = result |
-               (static_cast<Unsigned>(static_cast<IntType>(b) & 0x7f) << shift);
+      result = static_cast<IntType>(static_cast<Unsigned>(result) |
+                                    (static_cast<Unsigned>(b & 0x7f) << shift));
     }
     if (!is_last_byte && (b & 0x80)) {
       // Make sure that we only instantiate the template for valid byte indexes.

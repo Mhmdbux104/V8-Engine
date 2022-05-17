@@ -128,7 +128,8 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Callable callable = Builtins::CallableFor(isolate(), builtin_with_feedback);
-    Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
+    Node* slot = jsgraph()->UintPtrConstant(
+        static_cast<uintptr_t>(p.feedback().slot.ToInt()));
     const CallInterfaceDescriptor& descriptor = callable.descriptor();
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -165,7 +166,8 @@ void JSGenericLowering::ReplaceBinaryOpWithBuiltinCall(
   Builtin builtin;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
-    Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
+    Node* slot = jsgraph()->UintPtrConstant(
+        static_cast<uintptr_t>(p.feedback().slot.ToInt()));
     static_assert(JSBinaryOpNode::LeftIndex() == 0);
     static_assert(JSBinaryOpNode::RightIndex() == 1);
     static_assert(JSBinaryOpNode::FeedbackVectorIndex() == 2);
@@ -216,7 +218,8 @@ void JSGenericLowering::LowerJSStrictEqual(Node* node) {
   Builtin builtin;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
-    Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
+    Node* slot = jsgraph()->UintPtrConstant(
+        static_cast<uintptr_t>(p.feedback().slot.ToInt()));
     static_assert(JSStrictEqualNode::LeftIndex() == 0);
     static_assert(JSStrictEqualNode::RightIndex() == 1);
     static_assert(JSStrictEqualNode::FeedbackVectorIndex() == 2);

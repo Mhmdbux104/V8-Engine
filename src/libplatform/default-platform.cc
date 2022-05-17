@@ -229,7 +229,7 @@ bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
 
 std::unique_ptr<JobHandle> DefaultPlatform::PostJob(
     TaskPriority priority, std::unique_ptr<JobTask> job_task) {
-  size_t num_worker_threads = NumberOfWorkerThreads();
+  size_t num_worker_threads = static_cast<size_t>(NumberOfWorkerThreads());
   if (priority == TaskPriority::kBestEffort && num_worker_threads > 2) {
     num_worker_threads = 2;
   }

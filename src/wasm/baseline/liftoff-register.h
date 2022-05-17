@@ -148,12 +148,13 @@ class LiftoffRegister {
 
  public:
   constexpr explicit LiftoffRegister(Register reg)
-      : LiftoffRegister(reg.code()) {
+      : LiftoffRegister(static_cast<storage_t>(reg.code())) {
     DCHECK(kLiftoffAssemblerGpCacheRegs.has(reg));
     DCHECK_EQ(reg, gp());
   }
   constexpr explicit LiftoffRegister(DoubleRegister reg)
-      : LiftoffRegister(kAfterMaxLiftoffGpRegCode + reg.code()) {
+      : LiftoffRegister(
+            static_cast<storage_t>(kAfterMaxLiftoffGpRegCode + reg.code())) {
     DCHECK(kLiftoffAssemblerFpCacheRegs.has(reg));
     DCHECK_EQ(reg, fp());
   }
@@ -174,9 +175,10 @@ class LiftoffRegister {
   static LiftoffRegister from_code(RegClass rc, int code) {
     switch (rc) {
       case kGpReg:
-        return LiftoffRegister(Register::from_code(code));
+        return LiftoffRegister(Register::from_code(static_cast<int8_t>(code)));
       case kFpReg:
-        return LiftoffRegister(DoubleRegister::from_code(code));
+        return LiftoffRegister(
+            DoubleRegister::from_code(static_cast<int8_t>(code)));
       default:
         UNREACHABLE();
     }
@@ -197,7 +199,8 @@ class LiftoffRegister {
     if (kNeedS128RegPair && kind == kS128) {
       // Similarly for double registers and SIMD registers, the SIMD code
       // needs to be doubled to pass the f64 code to Liftoff.
-      return LiftoffRegister::ForFpPair(DoubleRegister::from_code(code << 1));
+      return LiftoffRegister::ForFpPair(
+          DoubleRegister::from_code(static_cast<int8_t>(code << 1)));
     }
     return LiftoffRegister::from_code(rc, code);
   }
@@ -205,15 +208,17 @@ class LiftoffRegister {
   static LiftoffRegister ForPair(Register low, Register high) {
     DCHECK(kNeedI64RegPair);
     DCHECK_NE(low, high);
-    storage_t combined_code = low.code() | high.code() << kBitsPerGpRegCode |
-                              1 << (2 * kBitsPerGpRegCode);
+    storage_t combined_code =
+        static_cast<storage_t>(low.code() | high.code() << kBitsPerGpRegCode |
+                               1 << (2 * kBitsPerGpRegCode));
     return LiftoffRegister(combined_code);
   }
 
   static LiftoffRegister ForFpPair(DoubleRegister low) {
     DCHECK(kNeedS128RegPair);
     DCHECK_EQ(0, low.code() % 2);
-    storage_t combined_code = low.code() | 2 << (2 * kBitsPerGpRegCode);
+    storage_t combined_code =
+        static_cast<storage_t>(low.code() | 2 << (2 * kBitsPerGpRegCode));
     return LiftoffRegister(combined_code);
   }
 
@@ -273,12 +278,13 @@ class LiftoffRegister {
 
   constexpr Register gp() const {
     DCHECK(is_gp());
-    return Register::from_code(code_);
+    return Register::from_code(static_cast<int8_t>(code_));
   }
 
   constexpr DoubleRegister fp() const {
     DCHECK(is_fp());
-    return DoubleRegister::from_code(code_ - kAfterMaxLiftoffGpRegCode);
+    return DoubleRegister::from_code(
+        static_cast<int8_t>(code_ - kAfterMaxLiftoffGpRegCode));
   }
 
   constexpr int liftoff_code() const {
@@ -404,7 +410,7 @@ class LiftoffRegList {
   constexpr bool is_empty() const { return regs_ == 0; }
 
   constexpr unsigned GetNumRegsSet() const {
-    return base::bits::CountPopulation(regs_);
+    return static_cast<unsigned>(base::bits::CountPopulation(regs_));
   }
 
   constexpr LiftoffRegList operator&(const LiftoffRegList other) const {
@@ -441,8 +447,8 @@ class LiftoffRegList {
 
   LiftoffRegister GetLastRegSet() const {
     DCHECK(!is_empty());
-    int last_code =
-        8 * sizeof(regs_) - 1 - base::bits::CountLeadingZeros(regs_);
+    int last_code = 8 * static_cast<int>(sizeof(regs_)) - 1 -
+                    base::bits::CountLeadingZeros(regs_);
     return LiftoffRegister::from_liftoff_code(last_code);
   }
 

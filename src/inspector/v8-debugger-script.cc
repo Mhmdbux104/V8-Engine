@@ -19,12 +19,13 @@ namespace {
 const char kGlobalDebuggerScriptHandleLabel[] = "DevTools debugger";
 
 String16 calculateHash(v8::Isolate* isolate, v8::Local<v8::String> source) {
-  std::unique_ptr<UChar[]> buffer(new UChar[source->Length()]);
+  std::unique_ptr<UChar[]> buffer(
+      new UChar[static_cast<size_t>(source->Length())]);
   int written = source->Write(
       isolate, reinterpret_cast<uint16_t*>(buffer.get()), 0, source->Length());
 
   const uint8_t* data = nullptr;
-  size_t sizeInBytes = sizeof(UChar) * written;
+  size_t sizeInBytes = sizeof(UChar) * static_cast<size_t>(written);
   data = reinterpret_cast<const uint8_t*>(buffer.get());
 
   uint8_t hash[kSizeOfSha256Digest];

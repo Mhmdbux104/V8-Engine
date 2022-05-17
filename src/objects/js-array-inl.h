@@ -45,7 +45,8 @@ bool JSArray::SetLengthWouldNormalize(Heap* heap, uint32_t new_length) {
 
 void JSArray::SetContent(Handle<JSArray> array,
                          Handle<FixedArrayBase> storage) {
-  EnsureCanContainElements(array, storage, storage->length(),
+  EnsureCanContainElements(array, storage,
+                           static_cast<uint32_t>(storage->length()),
                            ALLOW_COPIED_DOUBLE_ELEMENTS);
 
   DCHECK(

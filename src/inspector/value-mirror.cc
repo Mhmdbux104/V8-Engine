@@ -1618,8 +1618,9 @@ std::unique_ptr<ValueMirror> clientMirror(v8::Local<v8::Context> context,
       if (lengthValue->IsInt32()) {
         return std::make_unique<ObjectMirror>(
             value, RemoteObject::SubtypeEnum::Array,
-            descriptionForCollection(isolate, object,
-                                     lengthValue.As<v8::Int32>()->Value()));
+            descriptionForCollection(
+                isolate, object,
+                static_cast<size_t>(lengthValue.As<v8::Int32>()->Value())));
       }
     }
   }

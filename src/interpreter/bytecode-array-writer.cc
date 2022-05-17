@@ -212,7 +212,8 @@ void BytecodeArrayWriter::BindTryRegionEnd(
 void BytecodeArrayWriter::SetFunctionEntrySourcePosition(int position) {
   bool is_statement = false;
   source_position_table_builder_.AddPosition(
-      kFunctionEntryBytecodeOffset, SourcePosition(position), is_statement);
+      static_cast<size_t>(kFunctionEntryBytecodeOffset),
+      SourcePosition(position), is_statement);
 }
 
 void BytecodeArrayWriter::StartBasicBlock() {
@@ -222,7 +223,7 @@ void BytecodeArrayWriter::StartBasicBlock() {
 
 void BytecodeArrayWriter::UpdateSourcePositionTable(
     const BytecodeNode* const node) {
-  int bytecode_offset = static_cast<int>(bytecodes()->size());
+  size_t bytecode_offset = bytecodes()->size();
   const BytecodeSourceInfo& source_info = node->source_info();
   if (source_info.is_valid()) {
     source_position_table_builder()->AddPosition(
@@ -356,7 +357,8 @@ void BytecodeArrayWriter::PatchJumpWith8BitOperand(size_t jump_location,
   DCHECK_GT(delta, 0);
   size_t operand_location = jump_location + 1;
   DCHECK_EQ(bytecodes()->at(operand_location), k8BitJumpPlaceholder);
-  if (Bytecodes::ScaleForUnsignedOperand(delta) == OperandScale::kSingle) {
+  if (Bytecodes::ScaleForUnsignedOperand(static_cast<uint32_t>(delta)) ==
+      OperandScale::kSingle) {
     // The jump fits within the range of an UImm8 operand, so cancel
     // the reservation and jump directly.
     constant_array_builder()->DiscardReservedEntry(OperandSize::kByte);
@@ -384,7 +386,8 @@ void BytecodeArrayWriter::PatchJumpWith16BitOperand(size_t jump_location,
   DCHECK_GT(delta, 0);
   size_t operand_location = jump_location + 1;
   uint8_t operand_bytes[2];
-  if (Bytecodes::ScaleForUnsignedOperand(delta) <= OperandScale::kDouble) {
+  if (Bytecodes::ScaleForUnsignedOperand(static_cast<uint32_t>(delta)) <=
+      OperandScale::kDouble) {
     // The jump fits within the range of an Imm16 operand, so cancel
     // the reservation and jump directly.
     constant_array_builder()->DiscardReservedEntry(OperandSize::kShort);
@@ -429,7 +432,7 @@ void BytecodeArrayWriter::PatchJumpWith32BitOperand(size_t jump_location,
 void BytecodeArrayWriter::PatchJump(size_t jump_target, size_t jump_location) {
   Bytecode jump_bytecode = Bytecodes::FromByte(bytecodes()->at(jump_location));
   int delta = static_cast<int>(jump_target - jump_location);
-  int prefix_offset = 0;
+  size_t prefix_offset = 0;
   OperandScale operand_scale = OperandScale::kSingle;
   if (Bytecodes::IsPrefixScalingBytecode(jump_bytecode)) {
     // If a prefix scaling bytecode is emitted the target offset is one

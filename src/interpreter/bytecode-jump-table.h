@@ -48,7 +48,8 @@ class V8_EXPORT_PRIVATE BytecodeJumpTable final : public ZoneObject {
 
   size_t ConstantPoolEntryFor(int case_value) {
     DCHECK_GE(case_value, case_value_base_);
-    return constant_pool_index_ + case_value - case_value_base_;
+    return constant_pool_index_ +
+           static_cast<size_t>(case_value - case_value_base_);
   }
 
  private:

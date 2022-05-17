@@ -627,7 +627,9 @@ class FrameFunctionIterator {
 
       --inlined_frame_index_;
       Handle<JSFunction> next_function =
-          frames_[inlined_frame_index_].AsJavaScript().function();
+          frames_[static_cast<size_t>(inlined_frame_index_)]
+              .AsJavaScript()
+              .function();
       // Skip functions from other origins.
       if (!AllowAccessToFunction(isolate_->context(), *next_function)) continue;
       return next_function;

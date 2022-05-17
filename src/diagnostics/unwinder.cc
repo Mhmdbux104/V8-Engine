@@ -84,8 +84,8 @@ void* GetReturnAddressFromFP(void* fp, void* pc,
     caller_pc_offset = i::EntryFrameConstants::kDirectCallerPCOffset;
   }
 #endif
-  i::Address ret_addr =
-      Load(reinterpret_cast<i::Address>(fp) + caller_pc_offset);
+  i::Address ret_addr = Load(reinterpret_cast<i::Address>(fp) +
+                             static_cast<i::Address>(caller_pc_offset));
   return reinterpret_cast<void*>(i::PointerAuthentication::StripPAC(ret_addr));
 }
 
@@ -97,7 +97,8 @@ void* GetCallerFPFromFP(void* fp, void* pc, const JSEntryStubs& entry_stubs) {
   }
 #endif
   return reinterpret_cast<void*>(
-      Load(reinterpret_cast<i::Address>(fp) + caller_fp_offset));
+      Load(reinterpret_cast<i::Address>(fp) +
+           static_cast<i::Address>(caller_fp_offset)));
 }
 
 void* GetCallerSPFromFP(void* fp, void* pc, const JSEntryStubs& entry_stubs) {
@@ -108,7 +109,7 @@ void* GetCallerSPFromFP(void* fp, void* pc, const JSEntryStubs& entry_stubs) {
   }
 #endif
   return reinterpret_cast<void*>(reinterpret_cast<i::Address>(fp) +
-                                 caller_sp_offset);
+                                 static_cast<i::Address>(caller_sp_offset));
 }
 
 }  // namespace

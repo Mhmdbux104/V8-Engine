@@ -29,8 +29,8 @@ class RegisterFrameArray {
     interpreter::Register last_param =
         interpreter::Register::FromParameterIndex(info.parameter_count() - 1);
     DCHECK_LT(last_param.index(), 0);
-    T* frame =
-        info.zone()->NewArray<T>(last_local.index() - last_param.index() + 1);
+    T* frame = info.zone()->NewArray<T>(
+        static_cast<size_t>(last_local.index() - last_param.index() + 1));
 
     // Set frame_start_ to a "butterfly" pointer into the middle of the above
     // Zone-allocated array. Parameters are at a negative index, so we have to

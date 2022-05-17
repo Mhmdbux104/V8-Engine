@@ -405,14 +405,14 @@ class TraceConfigParser {
   }
 
  private:
-  static int UpdateIncludedCategoriesList(
+  static void UpdateIncludedCategoriesList(
       v8::Isolate* isolate, Local<Context> context, Local<v8::Object> object,
       platform::tracing::TraceConfig* trace_config) {
     Local<Value> value =
         GetValue(isolate, context, object, kIncludedCategoriesParam);
     if (value->IsArray()) {
       Local<Array> v8_array = value.As<Array>();
-      for (int i = 0, length = v8_array->Length(); i < length; ++i) {
+      for (uint32_t i = 0, length = v8_array->Length(); i < length; ++i) {
         Local<Value> v = v8_array->Get(context, i)
                              .ToLocalChecked()
                              ->ToString(context)
@@ -420,9 +420,7 @@ class TraceConfigParser {
         String::Utf8Value str(isolate, v->ToString(context).ToLocalChecked());
         trace_config->AddIncludedCategory(*str);
       }
-      return v8_array->Length();
     }
-    return 0;
   }
 };
 
@@ -492,8 +490,8 @@ ScriptCompiler::CachedData* Shell::LookupCodeCache(Isolate* isolate,
   auto entry = cached_code_map_.find(*key);
   if (entry != cached_code_map_.end() && entry->second) {
     int length = entry->second->length;
-    uint8_t* cache = new uint8_t[length];
-    memcpy(cache, entry->second->data, length);
+    uint8_t* cache = new uint8_t[static_cast<size_t>(length)];
+    memcpy(cache, entry->second->data, static_cast<size_t>(length));
     ScriptCompiler::CachedData* cached_data = new ScriptCompiler::CachedData(
         cache, length, ScriptCompiler::CachedData::BufferOwned);
     return cached_data;
@@ -509,8 +507,8 @@ void Shell::StoreInCodeCache(Isolate* isolate, Local<Value> source,
   v8::String::Utf8Value key(isolate, source);
   DCHECK(*key);
   int length = cache_data->length;
-  uint8_t* cache = new uint8_t[length];
-  memcpy(cache, cache_data->data, length);
+  uint8_t* cache = new uint8_t[static_cast<size_t>(length)];
+  memcpy(cache, cache_data->data, static_cast<size_t>(length));
   cached_code_map_[*key] = std::unique_ptr<ScriptCompiler::CachedData>(
       new ScriptCompiler::CachedData(cache, length,
                                      ScriptCompiler::CachedData::BufferOwned));
@@ -532,7 +530,7 @@ class DummySourceStream : public v8::ScriptCompiler::ExternalSourceStream {
     *src = reinterpret_cast<uint8_t*>(source_buffer_.release());
     done_ = true;
 
-    return source_length_;
+    return static_cast<size_t>(source_length_);
   }
 
  private:
@@ -666,7 +664,7 @@ class ModuleEmbedderData {
    public:
     explicit ModuleGlobalHash(Isolate* isolate) : isolate_(isolate) {}
     size_t operator()(const Global<Module>& module) const {
-      return module.Get(isolate_)->GetIdentityHash();
+      return static_cast<size_t>(module.Get(isolate_)->GetIdentityHash());
     }
 
    private:
@@ -750,7 +748,8 @@ ScriptOrigin CreateScriptOrigin(Isolate* isolate, Local<String> resource_name,
   Local<PrimitiveArray> options =
       PrimitiveArray::New(isolate, kHostDefinedOptionsLength);
   options->Set(isolate, 0,
-               v8::Uint32::New(isolate, kHostDefinedOptionsMagicConstant));
+               v8::Uint32::New(isolate, static_cast<int32_t>(
+                                            kHostDefinedOptionsMagicConstant)));
   options->Set(isolate, 1, resource_name);
   return ScriptOrigin(isolate, resource_name, 0, 0, false, -1, Local<Value>(),
                       false, false, type == v8::ScriptType::kModule, options);
@@ -894,12 +893,12 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
         // If all went well and the result wasn't undefined then print
         // the returned value.
         v8::String::Utf8Value str(isolate, result);
-        fwrite(*str, sizeof(**str), str.length(), stdout);
+        fwrite(*str, sizeof(**str), static_cast<size_t>(str.length()), stdout);
         printf("\n");
       }
     } else {
       v8::String::Utf8Value str(isolate, Stringify(isolate, result));
-      fwrite(*str, sizeof(**str), str.length(), stdout);
+      fwrite(*str, sizeof(**str), static_cast<size_t>(str.length()), stdout);
       printf("\n");
     }
   }
@@ -1820,7 +1819,8 @@ MaybeLocal<Context> Shell::CreateRealm(
   if (index < 0) {
     Global<Context>* old_realms = data->realms_;
     index = data->realm_count_;
-    data->realms_ = new Global<Context>[++data->realm_count_];
+    data->realms_ =
+        new Global<Context>[static_cast<size_t>(++data->realm_count_)];
     for (int i = 0; i < index; ++i) {
       Global<Context>& realm = data->realms_[i];
       realm.Reset(isolate, old_realms[i]);
@@ -2011,12 +2011,13 @@ void Shell::RealmTakeWebSnapshot(
   // Create a Local<PrimitiveArray> from the exports array.
   Local<Context> current_context = isolate->GetCurrentContext();
   Local<Array> exports_array = args[1].As<Array>();
-  int length = exports_array->Length();
+  int length = static_cast<int>(exports_array->Length());
   Local<PrimitiveArray> exports = PrimitiveArray::New(isolate, length);
   for (int i = 0; i < length; ++i) {
     Local<Value> value;
     Local<String> str;
-    if (!exports_array->Get(current_context, i).ToLocal(&value) ||
+    if (!exports_array->Get(current_context, static_cast<uint32_t>(i))
+             .ToLocal(&value) ||
         !value->ToString(current_context).ToLocal(&str) || str.IsEmpty()) {
       isolate->ThrowError("Invalid argument");
       return;
@@ -2356,7 +2357,8 @@ void WriteToFile(FILE* file, const v8::FunctionCallbackInfo<v8::Value>& args) {
     }
 
     v8::String::Utf8Value str(args.GetIsolate(), str_obj);
-    int n = static_cast<int>(fwrite(*str, sizeof(**str), str.length(), file));
+    int n = static_cast<int>(
+        fwrite(*str, sizeof(**str), static_cast<size_t>(str.length()), file));
     if (n != str.length()) {
       printf("Error in fwrite\n");
       base::OS::ExitProcess(1);
@@ -3400,12 +3402,12 @@ Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
   Context::Scope scope(context);
   if (options.include_arguments) {
     const std::vector<const char*>& args = options.arguments;
-    int size = static_cast<int>(args.size());
-    Local<Array> array = Array::New(isolate, size);
-    for (int i = 0; i < size; i++) {
+    size_t size = args.size();
+    Local<Array> array = Array::New(isolate, static_cast<int>(size));
+    for (size_t i = 0; i < size; i++) {
       Local<String> arg =
           v8::String::NewFromUtf8(isolate, args[i]).ToLocalChecked();
-      Local<Number> index = v8::Number::New(isolate, i);
+      Local<Number> index = v8::Number::New(isolate, static_cast<int>(i));
       array->Set(context, index, arg).FromJust();
     }
     Local<String> name = String::NewFromUtf8Literal(
@@ -3448,14 +3450,16 @@ int LineFromOffset(Local<debug::Script> script, int offset) {
 
 void WriteLcovDataForRange(std::vector<uint32_t>* lines, int start_line,
                            int end_line, uint32_t count) {
+  size_t start = static_cast<size_t>(start_line);
+  size_t end = static_cast<size_t>(end_line);
   // Ensure space in the array.
-  lines->resize(std::max(static_cast<size_t>(end_line + 1), lines->size()), 0);
+  lines->resize(std::max(end + 1, lines->size()), 0);
   // Boundary lines could be shared between two functions with different
   // invocation counts. Take the maximum.
-  (*lines)[start_line] = std::max((*lines)[start_line], count);
-  (*lines)[end_line] = std::max((*lines)[end_line], count);
+  (*lines)[start] = std::max((*lines)[start], count);
+  (*lines)[end] = std::max((*lines)[end], count);
   // Invocation counts for non-boundary lines are overwritten.
-  for (int k = start_line + 1; k < end_line; k++) (*lines)[k] = count;
+  for (size_t k = start + 1; k < end; k++) (*lines)[k] = count;
 }
 
 void WriteLcovDataForNamedRange(std::ostream& sink,
@@ -3689,7 +3693,7 @@ char* Shell::ReadChars(const char* name, int* size_out) {
   if (file == nullptr) return nullptr;
 
   fseek(file, 0, SEEK_END);
-  size_t size = ftell(file);
+  size_t size = static_cast<size_t>(ftell(file));
   rewind(file);
 
   char* chars = new char[size + 1];
@@ -3722,9 +3726,10 @@ MaybeLocal<PrimitiveArray> Shell::ReadLines(Isolate* isolate,
     lines.emplace_back(line);
   }
   // Create a Local<PrimitiveArray> off the read lines.
-  int size = static_cast<int>(lines.size());
-  Local<PrimitiveArray> exports = PrimitiveArray::New(isolate, size);
-  for (int i = 0; i < size; ++i) {
+  size_t size = lines.size();
+  Local<PrimitiveArray> exports =
+      PrimitiveArray::New(isolate, static_cast<int>(size));
+  for (size_t i = 0; i < size; ++i) {
     MaybeLocal<String> maybe_str = v8::String::NewFromUtf8(
         isolate, lines[i].c_str(), NewStringType::kNormal,
         static_cast<int>(lines[i].length()));
@@ -3732,7 +3737,7 @@ MaybeLocal<PrimitiveArray> Shell::ReadLines(Isolate* isolate,
     if (!maybe_str.ToLocal(&str)) {
       return MaybeLocal<PrimitiveArray>();
     }
-    exports->Set(isolate, i, str);
+    exports->Set(isolate, static_cast<int>(i), str);
   }
   return exports;
 }
@@ -3753,8 +3758,9 @@ void Shell::ReadBuffer(const v8::FunctionCallbackInfo<v8::Value>& args) {
     isolate->ThrowError("Error reading file");
     return;
   }
-  Local<v8::ArrayBuffer> buffer = ArrayBuffer::New(isolate, length);
-  memcpy(buffer->GetBackingStore()->Data(), data, length);
+  size_t size = static_cast<size_t>(length);
+  Local<v8::ArrayBuffer> buffer = ArrayBuffer::New(isolate, size);
+  memcpy(buffer->GetBackingStore()->Data(), data, size);
   delete[] data;
 
   args.GetReturnValue().Set(buffer);
@@ -3949,9 +3955,11 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     v8_inspector::V8InspectorSession* session =
         InspectorClient::GetSession(context);
     int length = message->Length();
-    std::unique_ptr<uint16_t[]> buffer(new uint16_t[length]);
+    std::unique_ptr<uint16_t[]> buffer(
+        new uint16_t[static_cast<size_t>(length)]);
     message->Write(isolate, buffer.get(), 0, length);
-    v8_inspector::StringView message_view(buffer.get(), length);
+    v8_inspector::StringView message_view(buffer.get(),
+                                          static_cast<size_t>(length));
     {
       v8::SealHandleScope seal_handle_scope(isolate);
       session->dispatchProtocolMessage(message_view);
@@ -4750,7 +4758,8 @@ bool Shell::SetOptions(int argc, char* argv[]) {
   }
 
   // Set up isolated source groups.
-  options.isolate_sources = new SourceGroup[options.num_isolates];
+  options.isolate_sources =
+      new SourceGroup[static_cast<size_t>(options.num_isolates)];
   SourceGroup* current = options.isolate_sources;
   current->Begin(argv, 1);
   for (int i = 1; i < argc; i++) {
@@ -5454,8 +5463,8 @@ int Shell::Main(int argc, char* argv[]) {
   Isolate::CreateParams create_params;
   ShellArrayBufferAllocator shell_array_buffer_allocator;
   MockArrayBufferAllocator mock_arraybuffer_allocator;
-  const size_t memory_limit =
-      options.mock_arraybuffer_allocator_limit * options.num_isolates;
+  const size_t memory_limit = options.mock_arraybuffer_allocator_limit *
+                              static_cast<size_t>(options.num_isolates);
   MockArrayBufferAllocatiorWithLimit mock_arraybuffer_allocator_with_limit(
       memory_limit >= options.mock_arraybuffer_allocator_limit
           ? memory_limit
@@ -5481,8 +5490,8 @@ int Shell::Main(int argc, char* argv[]) {
   create_params.code_event_handler = vTune::GetVtuneCodeEventHandler();
 #endif
   create_params.constraints.ConfigureDefaults(
-      base::SysInfo::AmountOfPhysicalMemory(),
-      base::SysInfo::AmountOfVirtualMemory());
+      static_cast<uint64_t>(base::SysInfo::AmountOfPhysicalMemory()),
+      static_cast<uint64_t>(base::SysInfo::AmountOfVirtualMemory()));
 
   Shell::counter_map_ = new CounterMap();
   if (options.dump_counters || options.dump_counters_nvp ||
@@ -5504,8 +5513,8 @@ int Shell::Main(int argc, char* argv[]) {
   if (HasFlagThatRequiresSharedIsolate()) {
     Isolate::CreateParams shared_create_params;
     shared_create_params.constraints.ConfigureDefaults(
-        base::SysInfo::AmountOfPhysicalMemory(),
-        base::SysInfo::AmountOfVirtualMemory());
+        static_cast<uint64_t>(base::SysInfo::AmountOfPhysicalMemory()),
+        static_cast<uint64_t>(base::SysInfo::AmountOfVirtualMemory()));
     shared_create_params.array_buffer_allocator = Shell::array_buffer_allocator;
     shared_isolate =
         reinterpret_cast<Isolate*>(i::Isolate::NewShared(shared_create_params));

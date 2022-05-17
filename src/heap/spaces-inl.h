@@ -149,7 +149,7 @@ AllocationResult LocalAllocationBuffer::AllocateRawAligned(
     int size_in_bytes, AllocationAlignment alignment) {
   Address current_top = allocation_info_.top();
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
-  int aligned_size = filler_size + size_in_bytes;
+  size_t aligned_size = static_cast<size_t>(filler_size + size_in_bytes);
   if (!allocation_info_.CanIncrementTop(aligned_size)) {
     return AllocationResult::Failure();
   }
@@ -162,7 +162,7 @@ AllocationResult LocalAllocationBuffer::AllocateRawAligned(
 
 LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
                                                         AllocationResult result,
-                                                        intptr_t size) {
+                                                        size_t size) {
   if (result.IsFailure()) return InvalidBuffer();
   HeapObject obj;
   bool ok = result.To(&obj);
@@ -179,7 +179,8 @@ bool LocalAllocationBuffer::TryMerge(LocalAllocationBuffer* other) {
 bool LocalAllocationBuffer::TryFreeLast(HeapObject object, int object_size) {
   if (IsValid()) {
     const Address object_address = object.address();
-    return allocation_info_.DecrementTopIfAdjacent(object_address, object_size);
+    return allocation_info_.DecrementTopIfAdjacent(
+        object_address, static_cast<size_t>(object_size));
   }
   return false;
 }
@@ -204,13 +205,14 @@ MemoryChunk* MemoryChunkIterator::Next() {
 
 AllocationResult SpaceWithLinearArea::AllocateFastUnaligned(
     int size_in_bytes, AllocationOrigin origin) {
-  if (!allocation_info_->CanIncrementTop(size_in_bytes)) {
+  size_t size = static_cast<size_t>(size_in_bytes);
+  if (!allocation_info_->CanIncrementTop(size)) {
     return AllocationResult::Failure();
   }
   HeapObject obj =
-      HeapObject::FromAddress(allocation_info_->IncrementTop(size_in_bytes));
+      HeapObject::FromAddress(allocation_info_->IncrementTop(size));
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size);
 
   return AllocationResult::FromObject(obj);
 }
@@ -221,20 +223,23 @@ AllocationResult SpaceWithLinearArea::AllocateFastAligned(
   Address top = allocation_info_->top();
   int filler_size = Heap::GetFillToAlign(top, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
+  size_t aligned_size = static_cast<size_t>(aligned_size_in_bytes);
 
-  if (!allocation_info_->CanIncrementTop(aligned_size_in_bytes)) {
+  if (!allocation_info_->CanIncrementTop(aligned_size)) {
     return AllocationResult::Failure();
   }
   HeapObject obj = HeapObject::FromAddress(
-      allocation_info_->IncrementTop(aligned_size_in_bytes));
-  if (result_aligned_size_in_bytes)
+      allocation_info_->IncrementTop(aligned_size));
+  if (result_aligned_size_in_bytes) {
     *result_aligned_size_in_bytes = aligned_size_in_bytes;
+  }
 
   if (filler_size > 0) {
     obj = heap()->PrecedeWithFiller(obj, filler_size);
   }
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(),
+                                      static_cast<size_t>(size_in_bytes));
 
   return AllocationResult::FromObject(obj);
 }
@@ -275,8 +280,8 @@ AllocationResult SpaceWithLinearArea::AllocateRawUnaligned(
     UpdateAllocationOrigins(origin);
   }
 
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes, size_in_bytes,
-                            size_in_bytes);
+  size_t size = static_cast<size_t>(size_in_bytes);
+  InvokeAllocationObservers(result.ToAddress(), size, size, size);
 
   return result;
 }
@@ -303,8 +308,10 @@ AllocationResult SpaceWithLinearArea::AllocateRawAligned(
     UpdateAllocationOrigins(origin);
   }
 
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes,
-                            aligned_size_in_bytes, max_aligned_size);
+  InvokeAllocationObservers(result.ToAddress(),
+                            static_cast<size_t>(size_in_bytes),
+                            static_cast<size_t>(aligned_size_in_bytes),
+                            static_cast<size_t>(max_aligned_size));
 
   return result;
 }

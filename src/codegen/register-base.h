@@ -58,7 +58,8 @@ class RegisterBase {
   static const char* GetSpecialRegisterName(int code) { return "UNKNOWN"; }
 
  protected:
-  explicit constexpr RegisterBase(int code) : reg_code_(code) {}
+  explicit constexpr RegisterBase(int code)
+      : reg_code_(static_cast<int8_t>(code)) {}
 
  private:
   int8_t reg_code_;

@@ -166,7 +166,7 @@ class ExecArgs {
       return false;
     }
     {
-      int len = prog.length() + 3;
+      size_t len = static_cast<size_t>(prog.length() + 3);
       char* c_arg = new char[len];
       snprintf(c_arg, len, "%s", *prog);
       exec_args_[0] = c_arg;
@@ -174,9 +174,7 @@ class ExecArgs {
     int i = 1;
     for (unsigned j = 0; j < command_args->Length(); i++, j++) {
       Local<Value> arg(
-          command_args
-              ->Get(isolate->GetCurrentContext(), Integer::New(isolate, j))
-              .ToLocalChecked());
+          command_args->Get(isolate->GetCurrentContext(), j).ToLocalChecked());
       String::Utf8Value utf8_arg(isolate, arg);
       if (*utf8_arg == nullptr) {
         exec_args_[i] = nullptr;  // Consistent state for destructor.
@@ -184,7 +182,7 @@ class ExecArgs {
             "os.system(): String conversion of argument failed.");
         return false;
       }
-      int len = utf8_arg.length() + 1;
+      size_t len = static_cast<size_t>(utf8_arg.length() + 1);
       char* c_arg = new char[len];
       snprintf(c_arg, len, "%s", *utf8_arg);
       exec_args_[i] = c_arg;
@@ -299,7 +297,8 @@ static Local<Value> GetStdout(Isolate* isolate, int child_fd,
   int bytes_read;
   do {
     bytes_read = static_cast<int>(
-        read(child_fd, buffer + fullness, kStdoutReadBufferSize - fullness));
+        read(child_fd, buffer + fullness,
+             static_cast<size_t>(kStdoutReadBufferSize - fullness)));
     if (bytes_read == -1) {
       if (errno == EAGAIN) {
         if (!WaitOnFD(child_fd, read_timeout, total_timeout, start_time) ||
@@ -322,7 +321,7 @@ static Local<Value> GetStdout(Isolate* isolate, int child_fd,
               .ToLocalChecked();
       accumulator = String::Concat(isolate, accumulator, addition);
       fullness = bytes_read + fullness - length;
-      memcpy(buffer, buffer + length, fullness);
+      memcpy(buffer, buffer + length, static_cast<size_t>(fullness));
     }
   } while (bytes_read != 0);
   return accumulator;
@@ -346,7 +345,7 @@ static Local<Value> GetStdout(Isolate* isolate, int child_fd,
 #endif
 
 // Get exit status of child.
-static bool WaitForChild(Isolate* isolate, int pid,
+static bool WaitForChild(Isolate* isolate, pid_t pid,
                          ZombieProtector& child_waiter,
                          const struct timeval& start_time, int read_timeout,
                          int total_timeout) {
@@ -357,8 +356,9 @@ static bool WaitForChild(Isolate* isolate, int pid,
   int useconds = 1;
   // Wait for child to exit.
   while (child_info.si_pid == 0) {
-    waitid(P_PID, pid, &child_info, WEXITED | WNOHANG | WNOWAIT);
-    usleep(useconds);
+    waitid(P_PID, static_cast<id_t>(pid), &child_info,
+           WEXITED | WNOHANG | WNOWAIT);
+    usleep(static_cast<useconds_t>(useconds));
     if (useconds < 1000000) useconds <<= 1;
     if ((read_timeout != -1 && useconds / 1000 > read_timeout) ||
         (TimeIsOut(start_time, total_timeout))) {
@@ -509,8 +509,10 @@ void Shell::SetUMask(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
   if (args[0]->IsNumber()) {
-    int previous = umask(
-        args[0]->Int32Value(args.GetIsolate()->GetCurrentContext()).FromJust());
+    mode_t previous =
+        umask(args[0]
+                  ->Uint32Value(args.GetIsolate()->GetCurrentContext())
+                  .FromJust());
     args.GetReturnValue().Set(previous);
     return;
   } else {
@@ -565,7 +567,7 @@ void Shell::MakeDirectory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (args.Length() == 2) {
     if (args[1]->IsNumber()) {
       mask = args[1]
-                 ->Int32Value(args.GetIsolate()->GetCurrentContext())
+                 ->Uint32Value(args.GetIsolate()->GetCurrentContext())
                  .FromJust();
     } else {
       args.GetIsolate()->ThrowError("mkdirp() second argument must be numeric");
@@ -647,7 +649,8 @@ char* Shell::ReadCharsFromTcpPort(const char* name, int* size_out) {
   memset(&serv_addr, 0, sizeof(sockaddr_in));
   serv_addr.sin_family = AF_INET;
   serv_addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-  serv_addr.sin_port = htons(Shell::options.read_from_tcp_port);
+  serv_addr.sin_port =
+      htons(static_cast<uint16_t>(Shell::options.read_from_tcp_port));
 
   if (connect(sockfd, reinterpret_cast<sockaddr*>(&serv_addr),
               sizeof(serv_addr)) < 0) {
@@ -684,7 +687,7 @@ char* Shell::ReadCharsFromTcpPort(const char* name, int* size_out) {
       close(sockfd);
       return nullptr;
     }
-    sent_len += sent_now;
+    sent_len += static_cast<size_t>(sent_now);
   }
 
   // RESPONSE
@@ -712,13 +715,13 @@ char* Shell::ReadCharsFromTcpPort(const char* name, int* size_out) {
   }
 
   // Allocate the output array.
-  char* chars = new char[file_length];
+  char* chars = new char[static_cast<size_t>(file_length)];
 
   // Now keep receiving and copying until the whole file is received.
   ssize_t total_received = 0;
   while (total_received < file_length) {
-    received =
-        recv(sockfd, chars + total_received, file_length - total_received, 0);
+    received = recv(sockfd, chars + total_received,
+                    static_cast<size_t>(file_length - total_received), 0);
     if (received < 0) {
       fprintf(stderr, "Failed to receive %s from localhost:%d\n", name,
               Shell::options.read_from_tcp_port.get());

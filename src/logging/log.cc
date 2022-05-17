@@ -154,11 +154,11 @@ class CodeEventLogger::NameBuffer {
     int length = 0;
     std::unique_ptr<char[]> c_str =
         str.ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL, &length);
-    AppendBytes(c_str.get(), length);
+    AppendBytes(c_str.get(), static_cast<size_t>(length));
   }
 
-  void AppendBytes(const char* bytes, int size) {
-    size = std::min(size, kUtf8BufferSize - utf8_pos_);
+  void AppendBytes(const char* bytes, size_t size) {
+    size = std::min(size, static_cast<size_t>(kUtf8BufferSize - utf8_pos_));
     MemCopy(utf8_buffer_ + utf8_pos_, bytes, size);
     utf8_pos_ += size;
   }
@@ -166,7 +166,7 @@ class CodeEventLogger::NameBuffer {
   void AppendBytes(const char* bytes) {
     size_t len = strlen(bytes);
     DCHECK_GE(kMaxInt, len);
-    AppendBytes(bytes, static_cast<int>(len));
+    AppendBytes(bytes, len);
   }
 
   void AppendByte(char c) {
@@ -177,7 +177,8 @@ class CodeEventLogger::NameBuffer {
   void AppendInt(int n) {
     int space = kUtf8BufferSize - utf8_pos_;
     if (space <= 0) return;
-    base::Vector<char> buffer(utf8_buffer_ + utf8_pos_, space);
+    base::Vector<char> buffer(utf8_buffer_ + utf8_pos_,
+                              static_cast<size_t>(space));
     int size = SNPrintF(buffer, "%d", n);
     if (size > 0 && utf8_pos_ + size <= kUtf8BufferSize) {
       utf8_pos_ += size;
@@ -187,7 +188,8 @@ class CodeEventLogger::NameBuffer {
   void AppendHex(uint32_t n) {
     int space = kUtf8BufferSize - utf8_pos_;
     if (space <= 0) return;
-    base::Vector<char> buffer(utf8_buffer_ + utf8_pos_, space);
+    base::Vector<char> buffer(utf8_buffer_ + utf8_pos_,
+                              static_cast<size_t>(space));
     int size = SNPrintF(buffer, "%x", n);
     if (size > 0 && utf8_pos_ + size <= kUtf8BufferSize) {
       utf8_pos_ += size;
@@ -275,7 +277,7 @@ void CodeEventLogger::CodeCreateEvent(LogEventsAndTags tag,
   DCHECK(is_listening_to_code_events());
   name_buffer_->Init(tag);
   DCHECK(!name.empty());
-  name_buffer_->AppendBytes(name.begin(), name.length());
+  name_buffer_->AppendBytes(name.begin(), name.size());
   name_buffer_->AppendByte('-');
   if (code->IsAnonymous()) {
     name_buffer_->AppendBytes("<anonymous>");
@@ -349,7 +351,7 @@ LinuxPerfBasicLogger::LinuxPerfBasicLogger(Isolate* isolate)
   if (reference_count_ == 1) {
     CHECK_NULL(perf_output_handle_);
     // Open the perf JIT dump file.
-    int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
+    size_t bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
     base::ScopedVector<char> perf_dump_name(bufferSize);
     int size = SNPrintF(perf_dump_name, kFilenameFormatString, process_id_);
     CHECK_NE(size, -1);
@@ -629,7 +631,7 @@ LowLevelLogger::LowLevelLogger(Isolate* isolate, const char* name)
     : CodeEventLogger(isolate), ll_output_handle_(nullptr) {
   // Open the low-level log file.
   size_t len = strlen(name);
-  base::ScopedVector<char> ll_name(static_cast<int>(len + sizeof(kLogExt)));
+  base::ScopedVector<char> ll_name(len + sizeof(kLogExt));
   MemCopy(ll_name.begin(), name, len);
   MemCopy(ll_name.begin() + len, kLogExt, sizeof(kLogExt));
   ll_output_handle_ =
@@ -706,7 +708,7 @@ void LowLevelLogger::CodeMoveEvent(AbstractCode from, AbstractCode to) {
 }
 
 void LowLevelLogger::LogWriteBytes(const char* bytes, int size) {
-  size_t rv = fwrite(bytes, 1, size, ll_output_handle_);
+  size_t rv = fwrite(bytes, 1, static_cast<size_t>(size), ll_output_handle_);
   DCHECK(static_cast<size_t>(size) == rv);
   USE(rv);
 }
@@ -759,7 +761,7 @@ void JitLogger::LogRecordedBuffer(Handle<AbstractCode> code,
   event.code_start = reinterpret_cast<void*>(code->InstructionStart());
   event.code_type =
       code->IsCode() ? JitCodeEvent::JIT_CODE : JitCodeEvent::BYTE_CODE;
-  event.code_len = code->InstructionSize();
+  event.code_len = static_cast<size_t>(code->InstructionSize());
   Handle<SharedFunctionInfo> shared;
   if (maybe_shared.ToHandle(&shared) && shared->script().IsScript()) {
     event.script = ToApiHandle<v8::UnboundScript>(shared);
@@ -767,7 +769,7 @@ void JitLogger::LogRecordedBuffer(Handle<AbstractCode> code,
     event.script = Local<v8::UnboundScript>();
   }
   event.name.str = name;
-  event.name.len = length;
+  event.name.len = static_cast<size_t>(length);
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   code_event_handler_(&event);
 }
@@ -779,15 +781,18 @@ void JitLogger::LogRecordedBuffer(const wasm::WasmCode* code, const char* name,
   event.type = JitCodeEvent::CODE_ADDED;
   event.code_type = JitCodeEvent::WASM_CODE;
   event.code_start = code->instructions().begin();
-  event.code_len = code->instructions().length();
+  event.code_len = code->instructions().size();
   event.name.str = name;
-  event.name.len = length;
+  event.name.len = static_cast<size_t>(length);
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
 
   wasm::WasmModuleSourceMap* source_map =
       code->native_module()->GetWasmSourceMap();
   wasm::WireBytesRef code_ref =
-      code->native_module()->module()->functions[code->index()].code;
+      code->native_module()
+          ->module()
+          ->functions[static_cast<size_t>(code->index())]
+          .code;
   uint32_t code_offset = code_ref.offset();
   uint32_t code_end_offset = code_ref.end_offset();
 
@@ -801,7 +806,9 @@ void JitLogger::LogRecordedBuffer(const wasm::WasmCode* code, const char* name,
 
     for (SourcePositionTableIterator iterator(code->source_positions());
          !iterator.done(); iterator.Advance()) {
-      uint32_t offset = iterator.source_position().ScriptOffset() + code_offset;
+      uint32_t offset =
+          static_cast<uint32_t>(iterator.source_position().ScriptOffset()) +
+          code_offset;
       if (!source_map->HasValidEntry(code_offset, offset)) continue;
       if (filename.empty()) {
         filename = source_map->GetFilename(offset);
@@ -831,7 +838,7 @@ void JitLogger::CodeMoveEvent(AbstractCode from, AbstractCode to) {
   event.code_type =
       from.IsCode() ? JitCodeEvent::JIT_CODE : JitCodeEvent::BYTE_CODE;
   event.code_start = reinterpret_cast<void*>(from.InstructionStart());
-  event.code_len = from.InstructionSize();
+  event.code_len = static_cast<size_t>(from.InstructionSize());
   event.new_code_start = reinterpret_cast<void*>(to.InstructionStart());
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
 
@@ -846,8 +853,8 @@ void JitLogger::AddCodeLinePosInfoEvent(
   event.type = JitCodeEvent::CODE_ADD_LINE_POS_INFO;
   event.code_type = code_type;
   event.user_data = jit_handler_data;
-  event.line_info.offset = pc_offset;
-  event.line_info.pos = position;
+  event.line_info.offset = static_cast<size_t>(pc_offset);
+  event.line_info.pos = static_cast<size_t>(position);
   event.line_info.position_type = position_type;
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
 
@@ -1220,7 +1227,7 @@ namespace {
 void AppendCodeCreateHeader(LogFile::MessageBuilder& msg,
                             LogEventListener::LogEventsAndTags tag,
                             CodeKind kind, uint8_t* address, int size,
-                            uint64_t time) {
+                            int64_t time) {
   msg << kLogEventsNames[LogEventListener::CODE_CREATION_EVENT]
       << V8FileLogger::kNext << kLogEventsNames[tag] << V8FileLogger::kNext
       << static_cast<int>(kind) << V8FileLogger::kNext << time
@@ -1230,7 +1237,7 @@ void AppendCodeCreateHeader(LogFile::MessageBuilder& msg,
 
 void AppendCodeCreateHeader(LogFile::MessageBuilder& msg,
                             LogEventListener::LogEventsAndTags tag,
-                            AbstractCode code, uint64_t time) {
+                            AbstractCode code, int64_t time) {
   AppendCodeCreateHeader(msg, tag, code.kind(),
                          reinterpret_cast<uint8_t*>(code.InstructionStart()),
                          code.InstructionSize(), time);
@@ -1632,7 +1639,7 @@ void V8FileLogger::MoveEventInternal(LogEventsAndTags event, Address from,
 namespace {
 void AppendFunctionMessage(LogFile::MessageBuilder& msg, const char* reason,
                            int script_id, double time_delta, int start_position,
-                           int end_position, uint64_t time) {
+                           int end_position, int64_t time) {
   msg << "function" << V8FileLogger::kNext << reason << V8FileLogger::kNext
       << script_id << V8FileLogger::kNext << start_position
       << V8FileLogger::kNext << end_position << V8FileLogger::kNext;

@@ -130,8 +130,8 @@ class SerializerReferenceMap {
   }
 
   SerializerReference AddAttachedReference(HeapObject object) {
-    SerializerReference reference =
-        SerializerReference::AttachedReference(attached_reference_index_++);
+    SerializerReference reference = SerializerReference::AttachedReference(
+        static_cast<uint32_t>(attached_reference_index_++));
     map_.Insert(object, reference);
     return reference;
   }

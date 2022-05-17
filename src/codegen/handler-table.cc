@@ -39,18 +39,18 @@ HandlerTable::HandlerTable(ByteArray byte_array)
 HandlerTable::HandlerTable(Address handler_table, int handler_table_size,
                            EncodingMode encoding_mode)
     : number_of_entries_(handler_table_size / EntrySizeFromMode(encoding_mode) /
-                         sizeof(int32_t)),
+                         kInt32Size),
 #ifdef DEBUG
       mode_(encoding_mode),
 #endif
       raw_encoded_data_(handler_table) {
   // Check padding.
-  static_assert(4 < kReturnEntrySize * sizeof(int32_t), "allowed padding");
+  static_assert(4 < kReturnEntrySize * kInt32Size, "allowed padding");
   // For return address encoding, maximum padding is 4; otherwise, there should
   // be no padding.
   DCHECK_GE(kReturnAddressBasedEncoding == encoding_mode ? 4 : 0,
             handler_table_size %
-                (EntrySizeFromMode(encoding_mode) * sizeof(int32_t)));
+                (EntrySizeFromMode(encoding_mode) * kInt32Size));
 }
 
 // static
@@ -67,21 +67,24 @@ int HandlerTable::EntrySizeFromMode(EncodingMode mode) {
 int HandlerTable::GetRangeStart(int index) const {
   DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
-  int offset = index * kRangeEntrySize + kRangeStartIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeStartIndex);
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetRangeEnd(int index) const {
   DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
-  int offset = index * kRangeEntrySize + kRangeEndIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeEndIndex);
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetRangeHandler(int index) const {
   DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
-  int offset = index * kRangeEntrySize + kRangeHandlerIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeHandlerIndex);
   return HandlerOffsetField::decode(
       Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)));
 }
@@ -89,7 +92,8 @@ int HandlerTable::GetRangeHandler(int index) const {
 int HandlerTable::GetRangeData(int index) const {
   DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
-  int offset = index * kRangeEntrySize + kRangeDataIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeDataIndex);
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
@@ -97,7 +101,8 @@ HandlerTable::CatchPrediction HandlerTable::GetRangePrediction(
     int index) const {
   DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
-  int offset = index * kRangeEntrySize + kRangeHandlerIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeHandlerIndex);
   return HandlerPredictionField::decode(
       Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)));
 }
@@ -105,44 +110,50 @@ HandlerTable::CatchPrediction HandlerTable::GetRangePrediction(
 int HandlerTable::GetReturnOffset(int index) const {
   DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfReturnEntries());
-  int offset = index * kReturnEntrySize + kReturnOffsetIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kReturnEntrySize + kReturnOffsetIndex);
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetReturnHandler(int index) const {
   DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfReturnEntries());
-  int offset = index * kReturnEntrySize + kReturnHandlerIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kReturnEntrySize + kReturnHandlerIndex);
   return HandlerOffsetField::decode(
       Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)));
 }
 
 void HandlerTable::SetRangeStart(int index, int value) {
-  int offset = index * kRangeEntrySize + kRangeStartIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeStartIndex);
   Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
 }
 
 void HandlerTable::SetRangeEnd(int index, int value) {
-  int offset = index * kRangeEntrySize + kRangeEndIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeEndIndex);
   Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
 }
 
 void HandlerTable::SetRangeHandler(int index, int handler_offset,
                                    CatchPrediction prediction) {
-  int value = HandlerOffsetField::encode(handler_offset) |
-              HandlerPredictionField::encode(prediction);
-  int offset = index * kRangeEntrySize + kRangeHandlerIndex;
-  Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
+  uint32_t value = HandlerOffsetField::encode(handler_offset) |
+                   HandlerPredictionField::encode(prediction);
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeHandlerIndex);
+  Memory<uint32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
 }
 
 void HandlerTable::SetRangeData(int index, int value) {
-  int offset = index * kRangeEntrySize + kRangeDataIndex;
+  uint32_t offset =
+      static_cast<uint32_t>(index * kRangeEntrySize + kRangeDataIndex);
   Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
 }
 
 // static
 int HandlerTable::LengthForRange(int entries) {
-  return entries * kRangeEntrySize * sizeof(int32_t);
+  return entries * kRangeEntrySize * kInt32Size;
 }
 
 // static
@@ -155,7 +166,7 @@ int HandlerTable::EmitReturnTableStart(Assembler* masm) {
 
 // static
 void HandlerTable::EmitReturnEntry(Assembler* masm, int offset, int handler) {
-  masm->dd(offset);
+  masm->dd(static_cast<uint32_t>(offset));
   masm->dd(HandlerOffsetField::encode(handler));
 }
 

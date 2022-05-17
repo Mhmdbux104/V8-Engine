@@ -130,7 +130,9 @@ constexpr int InvertScratchSpace(int n) {
 // RAII memory for a Digits array.
 class Storage {
  public:
-  explicit Storage(int count) : ptr_(new digit_t[count]) {}
+  explicit Storage(int count) : ptr_(new digit_t[static_cast<size_t>(count)]) {
+    DCHECK(count >= 0);
+  }
 
   digit_t* get() { return ptr_.get(); }
 

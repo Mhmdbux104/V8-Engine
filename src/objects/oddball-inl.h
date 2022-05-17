@@ -35,7 +35,8 @@ ACCESSORS(Oddball, to_number, Object, kToNumberOffset)
 ACCESSORS(Oddball, type_of, String, kTypeOfOffset)
 
 byte Oddball::kind() const {
-  return Smi::ToInt(TaggedField<Smi>::load(*this, kKindOffset));
+  return static_cast<byte>(
+      Smi::ToInt(TaggedField<Smi>::load(*this, kKindOffset)));
 }
 
 void Oddball::set_kind(byte value) {

@@ -289,7 +289,7 @@ class Heap {
       return amount;
     }
 
-    int64_t AllocatedSinceMarkCompact() {
+    uint64_t AllocatedSinceMarkCompact() {
       int64_t total_bytes = total();
       int64_t low_since_mark_compact_bytes = low_since_mark_compact();
 
@@ -2258,10 +2258,10 @@ class Heap {
   double max_marking_limit_reached_ = 0.0;
 
   // How many mark-sweep collections happened.
-  unsigned int ms_count_ = 0;
+  int ms_count_ = 0;
 
   // How many gc happened.
-  unsigned int gc_count_ = 0;
+  int gc_count_ = 0;
 
   // The number of Mark-Compact garbage collections that are considered as
   // ineffective. See IsIneffectiveMarkCompact() predicate.
@@ -2518,8 +2518,8 @@ class Heap {
 
 class HeapStats {
  public:
-  static const int kStartMarker = 0xDECADE00;
-  static const int kEndMarker = 0xDECADE01;
+  static const int kStartMarker = static_cast<int>(0xDECADE00);
+  static const int kEndMarker = static_cast<int>(0xDECADE01);
 
   intptr_t* start_marker;                  //  0
   size_t* ro_space_size;                   //  1

@@ -37,14 +37,14 @@ void BytecodeLoopAssignments::Add(interpreter::Register r) {
   }
 }
 
-void BytecodeLoopAssignments::AddList(interpreter::Register r, uint32_t count) {
+void BytecodeLoopAssignments::AddList(interpreter::Register r, int count) {
   if (r.is_parameter()) {
-    for (uint32_t i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
       DCHECK(interpreter::Register(r.index() + i).is_parameter());
       bit_vector_->Add(r.ToParameterIndex() + i);
     }
   } else {
-    for (uint32_t i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
       DCHECK(!interpreter::Register(r.index() + i).is_parameter());
       bit_vector_->Add(parameter_count_ + r.index() + i);
     }
@@ -116,9 +116,9 @@ void UpdateInLivenessForOutOperand(
     }
     case OperandType::kRegOutList: {
       Register r = iterator.GetRegisterOperand(i);
-      uint32_t reg_count = iterator.GetRegisterCountOperand(i + 1);
+      int reg_count = static_cast<int>(iterator.GetRegisterCountOperand(i + 1));
       if (!r.is_parameter()) {
-        for (uint32_t j = 0; j < reg_count; ++j) {
+        for (int j = 0; j < reg_count; ++j) {
           DCHECK(!Register(r.index() + j).is_parameter());
           in_liveness->MarkRegisterDead(r.index() + j);
         }
@@ -174,9 +174,9 @@ void UpdateInLivenessForInOperand(
     }
     case OperandType::kRegList: {
       Register r = iterator.GetRegisterOperand(i);
-      uint32_t reg_count = iterator.GetRegisterCountOperand(i + 1);
+      int reg_count = static_cast<int>(iterator.GetRegisterCountOperand(i + 1));
       if (!r.is_parameter()) {
-        for (uint32_t j = 0; j < reg_count; ++j) {
+        for (int j = 0; j < reg_count; ++j) {
           DCHECK(!interpreter::Register(r.index() + j).is_parameter());
           in_liveness->MarkRegisterLive(r.index() + j);
         }
@@ -436,7 +436,7 @@ void UpdateAssignments(Bytecode bytecode, BytecodeLoopAssignments* assignments,
       case OperandType::kRegOutList: {
         interpreter::Register r = iterator.GetRegisterOperand(i++);
         uint32_t reg_count = iterator.GetRegisterCountOperand(i);
-        assignments->AddList(r, reg_count);
+        assignments->AddList(r, static_cast<int>(reg_count));
         break;
       }
       case OperandType::kRegOutPair: {
@@ -472,7 +472,8 @@ void BytecodeAnalysis::Analyze() {
 
   bytecode_count_ = iterator.size();
   if (analyze_liveness_) {
-    liveness_map_.emplace(bytecode_array()->length(), zone());
+    liveness_map_.emplace(static_cast<size_t>(bytecode_array()->length()),
+                          zone());
   }
 
   for (iterator.GoToEnd(); iterator.IsValid(); --iterator) {
@@ -523,7 +524,8 @@ void BytecodeAnalysis::Analyze() {
 
       // Update suspend counts for this loop.
       if (bytecode == Bytecode::kSuspendGenerator) {
-        int suspend_id = iterator.GetUnsignedImmediateOperand(3);
+        int suspend_id =
+            static_cast<int>(iterator.GetUnsignedImmediateOperand(3));
         int resume_offset = current_offset + iterator.current_bytecode_size();
         current_loop_info->AddResumeTarget(
             ResumeJumpTarget::Leaf(suspend_id, resume_offset));
@@ -580,7 +582,8 @@ void BytecodeAnalysis::Analyze() {
       // If we're not in a loop, we still need to look for suspends.
       // TODO(leszeks): It would be nice to de-duplicate this with the in-loop
       // case
-      int suspend_id = iterator.GetUnsignedImmediateOperand(3);
+      int suspend_id =
+          static_cast<int>(iterator.GetUnsignedImmediateOperand(3));
       int resume_offset = current_offset + iterator.current_bytecode_size();
       resume_jump_targets_.push_back(
           ResumeJumpTarget::Leaf(suspend_id, resume_offset));

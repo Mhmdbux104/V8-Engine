@@ -114,8 +114,8 @@ HeapObjectHeader* ObjectStartBitmap::FindHeader(
     ConstAddress address_maybe_pointing_to_the_middle_of_object) const {
   DCHECK(fully_populated_);
   DCHECK_LE(offset_, address_maybe_pointing_to_the_middle_of_object);
-  size_t object_offset =
-      address_maybe_pointing_to_the_middle_of_object - offset_;
+  size_t object_offset = static_cast<size_t>(
+      address_maybe_pointing_to_the_middle_of_object - offset_);
   size_t object_start_number = object_offset / kAllocationGranularity;
   size_t cell_index = object_start_number / kBitsPerCell;
   DCHECK_GT(object_start_bit_map_.size(), cell_index);
@@ -125,7 +125,8 @@ HeapObjectHeader* ObjectStartBitmap::FindHeader(
     DCHECK_LT(0u, cell_index);
     byte = load<mode>(--cell_index);
   }
-  const int leading_zeroes = v8::base::bits::CountLeadingZeros(byte);
+  const size_t leading_zeroes =
+      static_cast<size_t>(v8::base::bits::CountLeadingZeros(byte));
   object_start_number =
       (cell_index * kBitsPerCell) + (kBitsPerCell - 1) - leading_zeroes;
   object_offset = object_start_number * kAllocationGranularity;
@@ -178,7 +179,7 @@ uint8_t ObjectStartBitmap::load(size_t cell_index) const {
 void ObjectStartBitmap::ObjectStartIndexAndBit(ConstAddress header_address,
                                                size_t* cell_index,
                                                size_t* bit) const {
-  const size_t object_offset = header_address - offset_;
+  const size_t object_offset = static_cast<size_t>(header_address - offset_);
   DCHECK(!(object_offset & kAllocationMask));
   const size_t object_start_number = object_offset / kAllocationGranularity;
   *cell_index = object_start_number / kBitsPerCell;
@@ -193,7 +194,8 @@ inline void ObjectStartBitmap::Iterate(Callback callback) const {
 
     uint8_t value = object_start_bit_map_[cell_index];
     while (value) {
-      const int trailing_zeroes = v8::base::bits::CountTrailingZeros(value);
+      const size_t trailing_zeroes =
+          static_cast<size_t>(v8::base::bits::CountTrailingZeros(value));
       const size_t object_start_number =
           (cell_index * kBitsPerCell) + trailing_zeroes;
       const Address object_address =

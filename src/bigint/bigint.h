@@ -180,7 +180,9 @@ class RWDigits : public Digits {
   digit_t* digits() { return digits_; }
   void set_len(int len) { len_ = len; }
 
-  void Clear() { memset(digits_, 0, len_ * sizeof(digit_t)); }
+  void Clear() {
+    memset(digits_, 0, static_cast<size_t>(len_) * sizeof(digit_t));
+  }
 };
 
 class Platform {
@@ -506,7 +508,7 @@ CharIt FromStringAccumulator::ParsePowerTwo(CharIt current, CharIt end,
     bits_left = kDigitBits;
     while (true) {
       digit_t d;  // Numeric value of the current character {c}.
-      uint32_t c = *current;
+      uint32_t c = static_cast<uint32_t>(*current);
       if (c > 127 || (d = bigint::kCharValue[c]) >= radix) {
         done = true;
         break;
@@ -526,7 +528,7 @@ CharIt FromStringAccumulator::ParsePowerTwo(CharIt current, CharIt end,
   } while (!done);
   // We use the unused {last_multiplier_} field to
   // communicate how many bits are unused in the last part.
-  last_multiplier_ = bits_left;
+  last_multiplier_ = static_cast<digit_t>(bits_left);
   return current;
 }
 
@@ -552,7 +554,7 @@ CharIt FromStringAccumulator::Parse(CharIt start, CharIt end, digit_t radix) {
     digit_t part = 0;
     while (true) {
       digit_t d;  // Numeric value of the current character {c}.
-      uint32_t c = *current;
+      uint32_t c = static_cast<uint32_t>(*current);
       if (c > 127 || (d = bigint::kCharValue[c]) >= radix) {
         done = true;
         break;

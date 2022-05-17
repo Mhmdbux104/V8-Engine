@@ -128,13 +128,15 @@ class String : public TorqueGeneratedString<String, Name> {
     // returns true.
     base::Vector<const uint8_t> ToOneByteVector() const {
       DCHECK_EQ(ONE_BYTE, state_);
-      return base::Vector<const uint8_t>(onebyte_start, length_);
+      return base::Vector<const uint8_t>(onebyte_start,
+                                         static_cast<size_t>(length_));
     }
     // Return the two-byte content of the string. Only use if IsTwoByte()
     // returns true.
     base::Vector<const base::uc16> ToUC16Vector() const {
       DCHECK_EQ(TWO_BYTE, state_);
-      return base::Vector<const base::uc16>(twobyte_start, length_);
+      return base::Vector<const base::uc16>(twobyte_start,
+                                            static_cast<size_t>(length_));
     }
 
     base::uc16 Get(int i) const {
@@ -533,7 +535,8 @@ class String : public TorqueGeneratedString<String, Name> {
 
     if (static_cast<size_t>(length) >= kUIntptrSize) {
       // Check unaligned chars.
-      while (!IsAligned(reinterpret_cast<Address>(chars), kUIntptrSize)) {
+      while (!IsAligned(reinterpret_cast<Address>(chars),
+                        static_cast<Address>(kUIntptrSize))) {
         if (*chars > unibrow::Latin1::kMaxChar) {
           return static_cast<int>(chars - start);
         }
@@ -911,7 +914,7 @@ class ExternalString
   // Return whether the external string data pointer is not cached.
   inline bool is_uncached() const;
   // Size in bytes of the external payload.
-  int ExternalPayloadSize() const;
+  size_t ExternalPayloadSize() const;
 
   // Used in the serializer/deserializer.
   DECL_GETTER(resource_as_address, Address)

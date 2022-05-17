@@ -112,7 +112,7 @@ Struct FactoryBase<Impl>::NewStructInternal(ReadOnlyRoots roots, Map map,
   HeapObject result = AllocateRawWithImmortalMap(size, allocation, map);
   Struct str = Struct::cast(result);
   Object value = roots.undefined_value();
-  int length = (size >> kTaggedSizeLog2) - 1;
+  size_t length = static_cast<size_t>(size >> kTaggedSizeLog2) - 1;
   MemsetTagged(str.RawField(Struct::kHeaderSize), value, length);
   return str;
 }

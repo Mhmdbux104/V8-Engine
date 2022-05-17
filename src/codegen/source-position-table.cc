@@ -58,7 +58,8 @@ void EncodeInt(ZoneVector<byte>* bytes, T value) {
   using unsigned_type = typename std::make_unsigned<T>::type;
   // Zig-zag encoding.
   static constexpr int kShift = sizeof(T) * kBitsPerByte - 1;
-  value = ((static_cast<unsigned_type>(value) << 1) ^ (value >> kShift));
+  value = static_cast<T>((static_cast<unsigned_type>(value) << 1)) ^
+          (value >> kShift);
   DCHECK_GE(value, 0);
   unsigned_type encoded = static_cast<unsigned_type>(value);
   bool more;
@@ -120,7 +121,7 @@ void DecodeEntry(base::Vector<const byte> bytes, int* index,
 
 base::Vector<const byte> VectorFromByteArray(ByteArray byte_array) {
   return base::Vector<const byte>(byte_array.GetDataStartAddress(),
-                                  byte_array.length());
+                                  static_cast<size_t>(byte_array.length()));
 }
 
 #ifdef ENABLE_SLOW_DCHECKS

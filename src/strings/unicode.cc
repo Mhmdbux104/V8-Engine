@@ -206,7 +206,7 @@ uchar Utf8::CalculateValue(const byte* str, size_t max_length, size_t* cursor) {
     t = ValueOfIncremental(&str, &state, &buffer);
   } while (str < end && t == kIncomplete);
 
-  *cursor += str - start;
+  *cursor += static_cast<size_t>(str - start);
   return (state == State::kAccept) ? t : kBadChar;
 }
 
@@ -234,7 +234,9 @@ bool Utf8::ValidateEncoding(const byte* bytes, size_t length) {
 // Uppercase:            point.category == 'Lu'
 // TODO(jshin): Check if it's ok to exclude Other_Uppercase characters.
 #ifdef V8_INTL_SUPPORT
-bool Uppercase::Is(uchar c) { return static_cast<bool>(u_isupper(c)); }
+bool Uppercase::Is(uchar c) {
+  return static_cast<bool>(u_isupper(static_cast<UChar32>(c)));
+}
 #else
 static const uint16_t kUppercaseTable0Size = 455;
 static const int32_t kUppercaseTable0[455] = {
@@ -363,7 +365,9 @@ bool Uppercase::Is(uchar c) {
 
 // Letter:               point.category in ['Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl']
 #ifdef V8_INTL_SUPPORT
-bool Letter::Is(uchar c) { return static_cast<bool>(u_isalpha(c)); }
+bool Letter::Is(uchar c) {
+  return static_cast<bool>(u_isalpha(static_cast<UChar32>(c)));
+}
 #else
 static const uint16_t kLetterTable0Size = 431;
 static const int32_t kLetterTable0[431] = {

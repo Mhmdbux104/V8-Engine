@@ -15,7 +15,9 @@ namespace internal {
 // If c is in 'A'-'Z' or 'a'-'z', return its lower-case.
 // Else, return something outside of 'A'-'Z' and 'a'-'z'.
 // Note: it ignores LOCALE.
-inline constexpr int AsciiAlphaToLower(base::uc32 c) { return c | 0x20; }
+inline constexpr int AsciiAlphaToLower(base::uc32 c) {
+  return static_cast<int>(c | 0x20);
+}
 
 inline constexpr bool IsCarriageReturn(base::uc32 c) { return c == 0x000D; }
 
@@ -62,11 +64,11 @@ inline constexpr bool IsAsciiUpper(base::uc32 c) {
 }
 
 inline constexpr base::uc32 ToAsciiUpper(base::uc32 c) {
-  return c & ~(IsAsciiLower(c) << 5);
+  return c & ~static_cast<base::uc32>(IsAsciiLower(c) << 5);
 }
 
 inline constexpr base::uc32 ToAsciiLower(base::uc32 c) {
-  return c | (IsAsciiUpper(c) << 5);
+  return c | static_cast<base::uc32>(IsAsciiUpper(c) << 5);
 }
 
 inline constexpr bool IsRegExpWord(base::uc32 c) {

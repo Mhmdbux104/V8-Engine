@@ -612,7 +612,8 @@ constexpr byte WasmOpcodes::ExtractPrefix(WasmOpcode opcode) {
   // If the decoded opcode exceeds two bytes, shift an additional
   // byte. For decoded opcodes that exceed 3 bytes, this would
   // need to be fixed.
-  return (opcode > 0xffff) ? opcode >> 12 : opcode >> 8;
+  return (opcode > 0xffff) ? static_cast<byte>(opcode >> 12)
+                           : static_cast<byte>(opcode >> 8);
 }
 
 namespace impl {

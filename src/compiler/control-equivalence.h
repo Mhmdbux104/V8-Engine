@@ -139,7 +139,7 @@ class V8_EXPORT_PRIVATE ControlEquivalence final
     node_data_[index] = zone_->New<NodeData>(zone_);
   }
 
-  int NewClassNumber() { return class_number_++; }
+  size_t NewClassNumber() { return class_number_++; }
   int NewDFSNumber() { return dfs_number_++; }
 
   bool Participates(Node* node) { return GetData(node) != nullptr; }
@@ -172,9 +172,9 @@ class V8_EXPORT_PRIVATE ControlEquivalence final
 
   Zone* const zone_;
   Graph* const graph_;
-  int dfs_number_;    // Generates new DFS pre-order numbers on demand.
-  int class_number_;  // Generates new equivalence class numbers on demand.
-  Data node_data_;    // Per-node data stored as a side-table.
+  int dfs_number_;       // Generates new DFS pre-order numbers on demand.
+  size_t class_number_;  // Generates new equivalence class numbers on demand.
+  Data node_data_;       // Per-node data stored as a side-table.
 };
 
 }  // namespace compiler

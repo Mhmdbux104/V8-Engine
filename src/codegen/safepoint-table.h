@@ -110,7 +110,8 @@ class SafepointTable {
   SafepointEntry GetEntry(int index) const {
     DCHECK_GT(length_, index);
     Address entry_ptr =
-        safepoint_table_address_ + kHeaderSize + index * entry_size();
+        safepoint_table_address_ +
+        static_cast<Address>(kHeaderSize + index * entry_size());
 
     int pc = read_bytes(&entry_ptr, pc_size());
     int deopt_index = SafepointEntry::kNoDeoptIndex;
@@ -126,16 +127,17 @@ class SafepointTable {
       DCHECK(trampoline_pc >= 0 ||
              trampoline_pc == SafepointEntry::kNoTrampolinePC);
     }
-    int tagged_register_indexes =
-        read_bytes(&entry_ptr, register_indexes_size());
+    uint32_t tagged_register_indexes = static_cast<uint32_t>(
+        read_bytes(&entry_ptr, register_indexes_size()));
 
     // Entry bits start after the the vector of entries (thus the pc offset of
     // the non-existing entry after the last one).
     uint8_t* tagged_slots_start = reinterpret_cast<uint8_t*>(
-        safepoint_table_address_ + kHeaderSize + length_ * entry_size());
+        safepoint_table_address_ +
+        static_cast<Address>(kHeaderSize + length_ * entry_size()));
     base::Vector<uint8_t> tagged_slots(
         tagged_slots_start + index * tagged_slots_bytes(),
-        tagged_slots_bytes());
+        static_cast<size_t>(tagged_slots_bytes()));
 
     return SafepointEntry(pc, deopt_index, tagged_register_indexes,
                           tagged_slots, trampoline_pc);

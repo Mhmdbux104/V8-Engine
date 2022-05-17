@@ -139,7 +139,7 @@ struct SaturationDefaultLimits : public std::numeric_limits<T> {
   using std::numeric_limits<T>::lowest;
   static constexpr T Underflow() {
     return std::numeric_limits<T>::has_infinity
-               ? std::numeric_limits<T>::infinity() * -1
+               ? std::numeric_limits<T>::infinity() * static_cast<T>(-1)
                : std::numeric_limits<T>::lowest();
   }
 };

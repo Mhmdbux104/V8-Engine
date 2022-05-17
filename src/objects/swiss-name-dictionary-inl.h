@@ -128,7 +128,8 @@ int SwissNameDictionary::CapacityFor(int at_least_space_for) {
   }
 
   int non_normalized = at_least_space_for + at_least_space_for / 7;
-  return base::bits::RoundUpToPowerOfTwo32(non_normalized);
+  return static_cast<int>(
+      base::bits::RoundUpToPowerOfTwo32(static_cast<uint32_t>(non_normalized)));
 }
 
 int SwissNameDictionary::EntryForEnumerationIndex(int enumeration_index) {
@@ -178,8 +179,9 @@ InternalIndex SwissNameDictionary::FindEntry(IsolateT* isolate, Object key) {
   // (exclusive).
   while (true) {
     Group g{ctrl + seq.offset()};
-    for (int i : g.Match(swiss_table::H2(hash))) {
-      int candidate_entry = seq.offset(i);
+    for (int i :
+         g.Match(static_cast<swiss_table::h2_t>(swiss_table::H2(hash)))) {
+      int candidate_entry = static_cast<int>(seq.offset(i));
       Object candidate_key = KeyAt(candidate_entry);
       // This key matching is SwissNameDictionary specific!
       if (candidate_key == key) return InternalIndex(candidate_entry);
@@ -375,11 +377,10 @@ void SwissNameDictionary::SetCtrl(int entry, ctrl_t h) {
   // Capacity() + entry}.
 
   int mask = capacity - 1;
-  int copy_entry =
-      ((entry - Group::kWidth) & mask) + 1 + ((Group::kWidth - 1) & mask);
-  DCHECK_IMPLIES(entry < static_cast<int>(Group::kWidth),
-                 copy_entry == capacity + entry);
-  DCHECK_IMPLIES(entry >= static_cast<int>(Group::kWidth), copy_entry == entry);
+  constexpr int kWidth = Group::kWidth;
+  int copy_entry = ((entry - kWidth) & mask) + 1 + ((kWidth - 1) & mask);
+  DCHECK_IMPLIES(entry < kWidth, copy_entry == capacity + entry);
+  DCHECK_IMPLIES(entry >= kWidth, copy_entry == entry);
   ctrl[copy_entry] = h;
 }
 
@@ -395,7 +396,7 @@ inline int SwissNameDictionary::FindFirstEmpty(uint32_t hash) {
       // Note that picking the lowest bit set here means using the leftmost
       // empty bucket in the group. Here, "left" means smaller entry/bucket
       // index.
-      return seq.offset(mask.LowestBitSet());
+      return static_cast<int>(seq.offset(mask.LowestBitSet()));
     }
     seq.next();
     DCHECK_LT(seq.index(), Capacity());
@@ -440,10 +441,11 @@ void SwissNameDictionary::SetMetaTableField(ByteArray meta_table,
                 (std::is_same<T, uint16_t>::value) ||
                 (std::is_same<T, uint32_t>::value));
   DCHECK_LE(value, std::numeric_limits<T>::max());
-  DCHECK_LT(meta_table.GetDataStartAddress() + field_index * sizeof(T),
+  DCHECK_LT(meta_table.GetDataStartAddress() +
+                static_cast<size_t>(field_index) * sizeof(T),
             meta_table.GetDataEndAddress());
   T* raw_data = reinterpret_cast<T*>(meta_table.GetDataStartAddress());
-  raw_data[field_index] = value;
+  raw_data[field_index] = static_cast<T>(value);
 }
 
 // static
@@ -453,10 +455,11 @@ int SwissNameDictionary::GetMetaTableField(ByteArray meta_table,
   static_assert((std::is_same<T, uint8_t>::value) ||
                 (std::is_same<T, uint16_t>::value) ||
                 (std::is_same<T, uint32_t>::value));
-  DCHECK_LT(meta_table.GetDataStartAddress() + field_index * sizeof(T),
+  DCHECK_LT(meta_table.GetDataStartAddress() +
+                static_cast<size_t>(field_index) * sizeof(T),
             meta_table.GetDataEndAddress());
   T* raw_data = reinterpret_cast<T*>(meta_table.GetDataStartAddress());
-  return raw_data[field_index];
+  return static_cast<int>(raw_data[field_index]);
 }
 
 constexpr int SwissNameDictionary::MetaTableSizePerEntryFor(int capacity) {
@@ -564,10 +567,11 @@ void SwissNameDictionary::Initialize(IsolateT* isolate, ByteArray meta_table,
   SetCapacity(capacity);
   SetHash(PropertyArray::kNoHashSentinel);
 
-  memset(CtrlTable(), Ctrl::kEmpty, CtrlTableSize(capacity));
+  memset(CtrlTable(), Ctrl::kEmpty,
+         static_cast<size_t>(CtrlTableSize(capacity)));
 
   MemsetTagged(RawField(DataTableStartOffset()), roots.the_hole_value(),
-               capacity * kDataTableEntryCount);
+               static_cast<size_t>(capacity * kDataTableEntryCount));
 
   set_meta_table(meta_table);
 
@@ -665,7 +669,7 @@ constexpr int SwissNameDictionary::MaxCapacity() {
   int const_size =
       DataTableStartOffset() + ByteArray::kHeaderSize +
       // Size for present and deleted element count at max capacity:
-      2 * sizeof(uint32_t);
+      2 * static_cast<int>(sizeof(uint32_t));
   int per_entry_size =
       // size of data table entries:
       kDataTableEntryCount * kTaggedSize +

@@ -26,7 +26,7 @@ inline typename std::enable_if<
     std::is_same<decltype(std::declval<Function>()(0)), byte*>::value,
     void>::type
 VLQEncodeUnsigned(Function&& process_byte, uint32_t value) {
-  byte* written_byte = process_byte(value);
+  byte* written_byte = process_byte(static_cast<byte>(value));
   if (value <= kDataMask) {
     // Value fits in first byte, early return.
     return;
@@ -35,7 +35,7 @@ VLQEncodeUnsigned(Function&& process_byte, uint32_t value) {
     // Turn on continuation bit in the byte we just wrote.
     *written_byte |= kContinueBit;
     value >>= kContinueShift;
-    written_byte = process_byte(value);
+    written_byte = process_byte(static_cast<byte>(value));
   } while (value > kDataMask);
 }
 

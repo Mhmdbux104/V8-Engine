@@ -51,18 +51,24 @@ class SlotBase {
     DCHECK_GE(ptr_, other.ptr_);
     return static_cast<size_t>((ptr_ - other.ptr_) / kSlotDataSize);
   }
-  Subclass operator-(int i) const { return Subclass(ptr_ - i * kSlotDataSize); }
-  Subclass operator+(int i) const { return Subclass(ptr_ + i * kSlotDataSize); }
+  Subclass operator-(int i) const {
+    return Subclass(ptr_ - static_cast<size_t>(i) * kSlotDataSize);
+  }
+  Subclass operator+(int i) const {
+    return Subclass(ptr_ + static_cast<size_t>(i) * kSlotDataSize);
+  }
   friend Subclass operator+(int i, const Subclass& slot) {
-    return Subclass(slot.ptr_ + i * kSlotDataSize);
+    return Subclass(slot.ptr_ + static_cast<size_t>(i) * kSlotDataSize);
   }
   Subclass& operator+=(int i) {
-    ptr_ += i * kSlotDataSize;
+    ptr_ += static_cast<size_t>(i) * kSlotDataSize;
     return *static_cast<Subclass*>(this);
   }
-  Subclass operator-(int i) { return Subclass(ptr_ - i * kSlotDataSize); }
+  Subclass operator-(int i) {
+    return Subclass(ptr_ - static_cast<size_t>(i) * kSlotDataSize);
+  }
   Subclass& operator-=(int i) {
-    ptr_ -= i * kSlotDataSize;
+    ptr_ -= static_cast<size_t>(i) * kSlotDataSize;
     return *static_cast<Subclass*>(this);
   }
 
@@ -254,13 +260,13 @@ class UnalignedSlot : public SlotBase<UnalignedSlot<T>, T, 1> {
   }
   Reference operator[](difference_type i) const {
     return Reference(SlotBase<UnalignedSlot<T>, T, 1>::address() +
-                     i * sizeof(T));
+                     static_cast<size_t>(i) * sizeof(T));
   }
 
   friend void swap(Reference lhs, Reference rhs) { lhs.swap(rhs); }
 
   friend difference_type operator-(UnalignedSlot a, UnalignedSlot b) {
-    return static_cast<int>(a.address() - b.address()) / sizeof(T);
+    return static_cast<int>(a.address() - b.address()) / int{sizeof(T)};
   }
 };
 

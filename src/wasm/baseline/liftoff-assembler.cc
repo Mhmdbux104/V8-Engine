@@ -122,7 +122,7 @@ class StackTransferRecipe {
 
   V8_INLINE void LoadIntoRegister(LiftoffRegister dst,
                                   const LiftoffAssembler::VarState& src,
-                                  uint32_t src_offset) {
+                                  int32_t src_offset) {
     switch (src.loc()) {
       case VarState::kStack:
         LoadStackSlot(dst, src_offset, src.kind());
@@ -211,7 +211,7 @@ class StackTransferRecipe {
     }
   }
 
-  void LoadStackSlot(LiftoffRegister dst, uint32_t stack_offset,
+  void LoadStackSlot(LiftoffRegister dst, int32_t stack_offset,
                      ValueKind kind) {
     if (load_dst_regs_.has(dst)) {
       // It can happen that we spilled the same register to different stack
@@ -955,7 +955,7 @@ void PrepareStackTransfers(const ValueKindSig* sig,
     const bool is_gp_pair = kNeedI64RegPair && kind == kI64;
     const int num_lowered_params = is_gp_pair ? 2 : 1;
     const VarState& slot = slots[param];
-    const uint32_t stack_offset = slot.offset();
+    const int stack_offset = slot.offset();
     // Process both halfs of a register pair separately, because they are passed
     // as separate parameters. One or both of them could end up on the stack.
     for (int lowered_idx = 0; lowered_idx < num_lowered_params; ++lowered_idx) {
@@ -980,7 +980,8 @@ void PrepareStackTransfers(const ValueKindSig* sig,
       } else {
         DCHECK(loc.IsCallerFrameSlot());
         int param_offset = -loc.GetLocation() - 1;
-        stack_slots->Add(slot, stack_offset, half, param_offset);
+        stack_slots->Add(slot, static_cast<uint32_t>(stack_offset), half,
+                         param_offset);
       }
     }
   }
@@ -1036,7 +1037,8 @@ void LiftoffAssembler::PrepareCall(const ValueKindSig* sig,
   compiler::LinkageLocation instance_loc =
       call_descriptor->GetInputLocation(kInputShift);
   DCHECK(instance_loc.IsRegister() && !instance_loc.IsAnyRegister());
-  Register instance_reg = Register::from_code(instance_loc.AsRegister());
+  Register instance_reg =
+      Register::from_code(static_cast<int8_t>(instance_loc.AsRegister()));
   param_regs.set(instance_reg);
   if (target_instance && *target_instance != instance_reg) {
     stack_transfers.MoveRegister(LiftoffRegister(instance_reg),
@@ -1089,7 +1091,7 @@ void LiftoffAssembler::PrepareCall(const ValueKindSig* sig,
 
 void LiftoffAssembler::FinishCall(const ValueKindSig* sig,
                                   compiler::CallDescriptor* call_descriptor) {
-  int call_desc_return_idx = 0;
+  size_t call_desc_return_idx = 0;
   for (ValueKind return_kind : sig->returns()) {
     DCHECK_LT(call_desc_return_idx, call_descriptor->ReturnCount());
     const bool needs_gp_pair = needs_gp_reg_pair(return_kind);
@@ -1190,7 +1192,7 @@ void LiftoffAssembler::MoveToReturnLocations(
   // (conditional branch).
   CacheState saved_state;
   saved_state.Split(*cache_state());
-  int call_desc_return_idx = 0;
+  size_t call_desc_return_idx = 0;
   DCHECK_LE(sig->return_count(), cache_state_.stack_height());
   VarState* slots = cache_state_.stack_state.end() - sig->return_count();
   // Fill return frame slots first to ensure that all potential spills happen
@@ -1337,7 +1339,7 @@ LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(
 }
 
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
-  int remaining_uses = cache_state_.get_use_count(reg);
+  uint32_t remaining_uses = cache_state_.get_use_count(reg);
   DCHECK_LT(0, remaining_uses);
   for (uint32_t idx = cache_state_.stack_height() - 1;; --idx) {
     DCHECK_GT(cache_state_.stack_height(), idx);

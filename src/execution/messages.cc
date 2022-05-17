@@ -475,7 +475,7 @@ MaybeHandle<String> MessageFormatter::Format(Isolate* isolate,
         builder.AppendString(arg);
       }
     } else {
-      builder.AppendCharacter(*c);
+      builder.AppendCharacter(static_cast<uint8_t>(*c));
     }
   }
 

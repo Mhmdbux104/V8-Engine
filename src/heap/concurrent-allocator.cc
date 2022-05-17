@@ -27,8 +27,8 @@ void StressConcurrentAllocatorTask::RunInternal() {
   const int kSmallObjectSize = 10 * kTaggedSize;
   const int kMediumObjectSize = 8 * KB;
   const int kLargeObjectSize =
-      static_cast<int>(MemoryChunk::kPageSize -
-                       MemoryChunkLayout::ObjectStartOffsetInDataPage());
+      MemoryChunk::kPageSize -
+      static_cast<int>(MemoryChunkLayout::ObjectStartOffsetInDataPage());
 
   for (int i = 0; i < kNumIterations; i++) {
     // Isolate tear down started, stop allocation...
@@ -152,8 +152,9 @@ bool ConcurrentAllocator::EnsureLab(AllocationOrigin origin) {
 
 AllocationResult ConcurrentAllocator::AllocateOutsideLab(
     int object_size, AllocationAlignment alignment, AllocationOrigin origin) {
-  auto result = space_->RawRefillLabBackground(local_heap_, object_size,
-                                               object_size, alignment, origin);
+  auto result = space_->RawRefillLabBackground(
+      local_heap_, static_cast<size_t>(object_size),
+      static_cast<size_t>(object_size), alignment, origin);
   if (!result) return AllocationResult::Failure();
 
   HeapObject object = HeapObject::FromAddress(result->first);

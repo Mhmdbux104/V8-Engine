@@ -27,8 +27,10 @@ class Graph final : public ZoneObject {
   // Shouldn't be used directly; public so that Zone::New can access it.
   explicit Graph(Zone* zone) : blocks_(zone) {}
 
-  BasicBlock* operator[](int i) { return blocks_[i]; }
-  const BasicBlock* operator[](int i) const { return blocks_[i]; }
+  BasicBlock* operator[](int i) { return blocks_[static_cast<size_t>(i)]; }
+  const BasicBlock* operator[](int i) const {
+    return blocks_[static_cast<size_t>(i)];
+  }
 
   int num_blocks() const { return static_cast<int>(blocks_.size()); }
 

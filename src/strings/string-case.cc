@@ -52,9 +52,9 @@ static inline word_t AsciiRangeMask(word_t w, char m, char n) {
   // further simplified.
   DCHECK(0 < m && m < n);
   // Has high bit set in every w byte less than n.
-  word_t tmp1 = kOneInEveryByte * (0x7F + n) - w;
+  word_t tmp1 = kOneInEveryByte * static_cast<word_t>(0x7F + n) - w;
   // Has high bit set in every w byte greater than m.
-  word_t tmp2 = w + kOneInEveryByte * (0x7F - m);
+  word_t tmp2 = w + kOneInEveryByte * static_cast<word_t>(0x7F - m);
   return (tmp1 & tmp2 & (kOneInEveryByte * 0x80));
 }
 
@@ -110,7 +110,7 @@ int FastAsciiConvert(char* dst, const char* src, int length,
   // unaligned access is not supported).
   while (src < limit) {
     char c = *src;
-    if ((c & kAsciiMask) != 0) return static_cast<int>(src - saved_src);
+    if ((c & 0x80) != 0) return static_cast<int>(src - saved_src);
     if (lo < c && c < hi) {
       c ^= (1 << 5);
       changed = true;

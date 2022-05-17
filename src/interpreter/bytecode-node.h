@@ -239,7 +239,7 @@ class V8_EXPORT_PRIVATE BytecodeNode final {
     if (BytecodeOperands::IsScalableUnsignedByte(operand_type)) {
       return Bytecodes::ScaleForUnsignedOperand(operand);
     } else if (BytecodeOperands::IsScalableSignedByte(operand_type)) {
-      return Bytecodes::ScaleForSignedOperand(operand);
+      return Bytecodes::ScaleForSignedOperand(static_cast<int32_t>(operand));
     } else {
       return OperandScale::kSingle;
     }
@@ -247,8 +247,9 @@ class V8_EXPORT_PRIVATE BytecodeNode final {
 
   V8_INLINE void UpdateScaleForOperand(int operand_index, uint32_t operand) {
     if (Bytecodes::OperandIsScalableSignedByte(bytecode(), operand_index)) {
-      operand_scale_ =
-          std::max(operand_scale_, Bytecodes::ScaleForSignedOperand(operand));
+      operand_scale_ = std::max(
+          operand_scale_,
+          Bytecodes::ScaleForSignedOperand(static_cast<int32_t>(operand)));
     } else if (Bytecodes::OperandIsScalableUnsignedByte(bytecode(),
                                                         operand_index)) {
       operand_scale_ =

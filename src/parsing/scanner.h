@@ -107,12 +107,13 @@ class Utf16CharacterStream {
   }
 
   inline size_t pos() const {
-    return buffer_pos_ + (buffer_cursor_ - buffer_start_);
+    return buffer_pos_ + static_cast<size_t>(buffer_cursor_ - buffer_start_);
   }
 
   inline void Seek(size_t pos) {
     if (V8_LIKELY(pos >= buffer_pos_ &&
-                  pos < (buffer_pos_ + (buffer_end_ - buffer_start_)))) {
+                  pos < (buffer_pos_ +
+                         static_cast<size_t>(buffer_end_ - buffer_start_)))) {
       buffer_cursor_ = buffer_start_ + (pos - buffer_pos_);
     } else {
       ReadBlockChecked(pos);
@@ -156,7 +157,8 @@ class Utf16CharacterStream {
     // if we actually require new data.
     // (This is really an efficiency check, not a correctness invariant.)
     DCHECK(position < buffer_pos_ ||
-           position >= buffer_pos_ + (buffer_end_ - buffer_start_));
+           position >=
+               buffer_pos_ + static_cast<size_t>(buffer_end_ - buffer_start_));
 
     bool success = !has_parser_error() && ReadBlock(position);
 

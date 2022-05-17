@@ -26,7 +26,7 @@ class SharedToCounterMap
  public:
   using Entry = base::TemplateHashMapEntry<SharedFunctionInfo, uint32_t>;
   inline void Add(SharedFunctionInfo key, uint32_t count) {
-    Entry* entry = LookupOrInsert(key, Hash(key), []() { return 0; });
+    Entry* entry = LookupOrInsert(key, Hash(key), []() { return 0u; });
     uint32_t old_count = entry->value;
     if (UINT32_MAX - count < old_count) {
       entry->value = UINT32_MAX;
@@ -154,19 +154,19 @@ class CoverageBlockIterator final {
 
   CoverageBlock& GetBlock() {
     DCHECK(IsActive());
-    return function_->blocks[read_index_];
+    return function_->blocks[static_cast<size_t>(read_index_)];
   }
 
   CoverageBlock& GetNextBlock() {
     DCHECK(IsActive());
     DCHECK(HasNext());
-    return function_->blocks[read_index_ + 1];
+    return function_->blocks[static_cast<size_t>(read_index_ + 1)];
   }
 
   CoverageBlock& GetPreviousBlock() {
     DCHECK(IsActive());
     DCHECK_GT(read_index_, 0);
-    return function_->blocks[read_index_ - 1];
+    return function_->blocks[static_cast<size_t>(read_index_ - 1)];
   }
 
   CoverageBlock& GetParent() {
@@ -199,7 +199,8 @@ class CoverageBlockIterator final {
   void MaybeWriteCurrent() {
     if (delete_current_) return;
     if (read_index_ >= 0 && write_index_ != read_index_) {
-      function_->blocks[write_index_] = function_->blocks[read_index_];
+      function_->blocks[static_cast<size_t>(write_index_)] =
+          function_->blocks[static_cast<size_t>(read_index_)];
     }
     write_index_++;
   }
@@ -208,7 +209,7 @@ class CoverageBlockIterator final {
     while (Next()) {
       // Just iterate to the end.
     }
-    function_->blocks.resize(write_index_);
+    function_->blocks.resize(static_cast<size_t>(write_index_));
   }
 
   bool IsActive() const { return read_index_ >= 0 && !ended_; }

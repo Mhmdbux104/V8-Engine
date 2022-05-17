@@ -285,12 +285,12 @@ class EmbeddedData final {
   }
   const uint8_t* RawMetadata() const { return data_ + RawMetadataOffset(); }
 
-  static constexpr int PadAndAlignCode(int size) {
+  static constexpr uint32_t PadAndAlignCode(uint32_t size) {
     // Ensure we have at least one byte trailing the actual builtin
     // instructions which we can later fill with int3.
     return RoundUp<kCodeAlignment>(size + 1);
   }
-  static constexpr int PadAndAlignData(int size) {
+  static constexpr uint32_t PadAndAlignData(uint32_t size) {
     // Ensure we have at least one byte trailing the actual builtin
     // instructions which we can later fill with int3.
     return RoundUp<Code::kMetadataAlignment>(size);

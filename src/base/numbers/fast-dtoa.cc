@@ -175,7 +175,7 @@ static bool RoundWeedCounted(Vector<char> buffer, int length, uint64_t rest,
   if ((rest > unit) && (ten_kappa - (rest - unit) <= (rest - unit))) {
     // Increment the last digit recursively until we find a non '9' digit.
     buffer[length - 1]++;
-    for (int i = length - 1; i > 0; --i) {
+    for (size_t i = static_cast<size_t>(length - 1); i > 0; --i) {
       if (buffer[i] != '0' + 10) break;
       buffer[i] = '0';
       buffer[i - 1]++;
@@ -399,8 +399,8 @@ static bool DigitGen(DiyFp low, DiyFp w, DiyFp high, Vector<char> buffer,
   // with the divisor exponent + 1. And the divisor is the biggest power of ten
   // that is smaller than integrals.
   while (*kappa > 0) {
-    int digit = integrals / divisor;
-    buffer[*length] = '0' + digit;
+    uint32_t digit = integrals / divisor;
+    buffer[*length] = static_cast<char>('0' + digit);
     (*length)++;
     integrals %= divisor;
     (*kappa)--;
@@ -435,7 +435,7 @@ static bool DigitGen(DiyFp low, DiyFp w, DiyFp high, Vector<char> buffer,
     unsafe_interval.set_f(unsafe_interval.f() * 10);
     // Integer division by one.
     int digit = static_cast<int>(fractionals >> -one.e());
-    buffer[*length] = '0' + digit;
+    buffer[*length] = static_cast<char>('0' + digit);
     (*length)++;
     fractionals &= one.f() - 1;  // Modulo by one.
     (*kappa)--;
@@ -503,8 +503,8 @@ static bool DigitGenCounted(DiyFp w, int requested_digits, Vector<char> buffer,
   // with the divisor exponent + 1. And the divisor is the biggest power of ten
   // that is smaller than 'integrals'.
   while (*kappa > 0) {
-    int digit = integrals / divisor;
-    buffer[*length] = '0' + digit;
+    uint32_t digit = integrals / divisor;
+    buffer[*length] = static_cast<char>('0' + digit);
     (*length)++;
     requested_digits--;
     integrals %= divisor;
@@ -537,7 +537,7 @@ static bool DigitGenCounted(DiyFp w, int requested_digits, Vector<char> buffer,
     w_error *= 10;
     // Integer division by one.
     int digit = static_cast<int>(fractionals >> -one.e());
-    buffer[*length] = '0' + digit;
+    buffer[*length] = static_cast<char>('0' + digit);
     (*length)++;
     requested_digits--;
     fractionals &= one.f() - 1;  // Modulo by one.

@@ -29,7 +29,7 @@ constexpr uint8_t kMaxBitsPerChar[] = {
 };
 
 static const int kBitsPerCharTableShift = 5;
-static const size_t kBitsPerCharTableMultiplier = 1u << kBitsPerCharTableShift;
+static const int kBitsPerCharTableMultiplier = 1 << kBitsPerCharTableShift;
 
 static const char kConversionChars[] = "0123456789abcdefghijklmnopqrstuvwxyz";
 
@@ -182,10 +182,11 @@ class ToStringFormatter {
   // zeros.
   char* BasecaseLast(digit_t digit, char* out) {
     if (radix_ == 10) return BasecaseFixedLast<10>(digit, out);
+    digit_t radix = static_cast<digit_t>(radix_);
     do {
       DCHECK(*(out - 1) == kStringZapValue);
-      *(--out) = kConversionChars[digit % radix_];
-      digit /= radix_;
+      *(--out) = kConversionChars[digit % radix];
+      digit /= radix;
     } while (digit > 0);
     return out;
   }
@@ -193,10 +194,11 @@ class ToStringFormatter {
   // When processing a middle (non-most significant) digit, always write the
   // same number of characters (as many '0' as necessary).
   char* BasecaseMiddle(digit_t digit, char* out) {
+    digit_t radix = static_cast<digit_t>(radix_);
     for (int i = 0; i < chunk_chars_; i++) {
       DCHECK(*(out - 1) == kStringZapValue);
-      *(--out) = kConversionChars[digit % radix_];
-      digit /= radix_;
+      *(--out) = kConversionChars[digit % radix];
+      digit /= radix;
     }
     DCHECK(digit == 0);
     return out;
@@ -220,7 +222,8 @@ class ToStringFormatter {
 void ToStringFormatter::Start() {
   max_bits_per_char_ = kMaxBitsPerChar[radix_];
   chunk_chars_ = kDigitBits * kBitsPerCharTableMultiplier / max_bits_per_char_;
-  chunk_divisor_ = digit_pow(radix_, chunk_chars_);
+  chunk_divisor_ = digit_pow(static_cast<digit_t>(radix_),
+                             static_cast<digit_t>(chunk_chars_));
   // By construction of chunk_chars_, there can't have been overflow.
   DCHECK(chunk_divisor_ != 0);
 }
@@ -232,7 +235,7 @@ int ToStringFormatter::Finish() {
   if (sign_) *(--out_) = '-';
   int excess = 0;
   if (out_ > out_start_) {
-    size_t actual_length = out_end_ - out_;
+    size_t actual_length = static_cast<size_t>(out_end_ - out_);
     excess = static_cast<int>(out_ - out_start_);
     std::memmove(out_start_, out_, actual_length);
   }
@@ -240,15 +243,16 @@ int ToStringFormatter::Finish() {
 }
 
 void ToStringFormatter::BasePowerOfTwo() {
-  const int bits_per_char = CountTrailingZeros(radix_);
-  const int char_mask = radix_ - 1;
+  const int bits_per_char = CountTrailingZeros(static_cast<uint32_t>(radix_));
+  const digit_t char_mask = static_cast<digit_t>(radix_ - 1);
   digit_t digit = 0;
   // Keeps track of how many unprocessed bits there are in {digit}.
   int available_bits = 0;
   for (int i = 0; i < digits_.len() - 1; i++) {
     digit_t new_digit = digits_[i];
     // Take any leftover bits from the last iteration into account.
-    int current = (digit | (new_digit << available_bits)) & char_mask;
+    int current =
+        static_cast<int>((digit | (new_digit << available_bits)) & char_mask);
     *(--out_) = kConversionChars[current];
     int consumed_bits = bits_per_char - available_bits;
     digit = new_digit >> consumed_bits;
@@ -261,7 +265,7 @@ void ToStringFormatter::BasePowerOfTwo() {
   }
   // Take any leftover bits from the last iteration into account.
   digit_t msd = digits_.msd();
-  int current = (digit | (msd << available_bits)) & char_mask;
+  int current = static_cast<int>((digit | (msd << available_bits)) & char_mask);
   *(--out_) = kConversionChars[current];
   digit = msd >> (bits_per_char - available_bits);
   while (digit != 0) {
@@ -588,7 +592,7 @@ int ToStringResultLength(Digits X, int radix, bool sign) {
   const int bit_length = BitLength(X);
   int result;
   if (IsPowerOfTwo(radix)) {
-    const int bits_per_char = CountTrailingZeros(radix);
+    const int bits_per_char = CountTrailingZeros(static_cast<uint32_t>(radix));
     result = DIV_CEIL(bit_length, bits_per_char) + sign;
   } else {
     // Maximum number of bits we can represent with one character.
@@ -597,7 +601,7 @@ int ToStringResultLength(Digits X, int radix, bool sign) {
     // the minimum number of bits one character can represent.
     const uint8_t min_bits_per_char = max_bits_per_char - 1;
     // Perform the following computation with uint64_t to avoid overflows.
-    uint64_t chars_required = bit_length;
+    uint64_t chars_required = static_cast<uint64_t>(bit_length);
     chars_required *= kBitsPerCharTableMultiplier;
     chars_required = DIV_CEIL(chars_required, min_bits_per_char);
     DCHECK(chars_required < std::numeric_limits<int>::max());

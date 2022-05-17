@@ -58,7 +58,9 @@ String16::String16(const char* characters)
 
 String16::String16(const char* characters, size_t size) {
   m_impl.resize(size);
-  for (size_t i = 0; i < size; ++i) m_impl[i] = characters[i];
+  for (size_t i = 0; i < size; ++i) {
+    m_impl[i] = static_cast<UChar>(characters[i]);
+  }
 }
 
 String16::String16(const std::basic_string<UChar>& impl) : m_impl(impl) {}
@@ -147,7 +149,7 @@ void String16Builder::append(const String16& s) {
 void String16Builder::append(UChar c) { m_buffer.push_back(c); }
 
 void String16Builder::append(char c) {
-  UChar u = c;
+  UChar u = static_cast<UChar>(c);
   m_buffer.push_back(u);
 }
 

@@ -1486,7 +1486,7 @@ const Operator* MachineOperatorBuilder::LoadLane(MemoryAccessKind kind,
         MemoryAccessKind::k##KIND == MemoryAccessKind::kProtected        \
             ? Operator::kNoDeopt | Operator::kNoThrow                    \
             : Operator::kEliminatable,                                   \
-        "LoadLane", 3, 1, 1, 1, 1, 0,                                    \
+        "LoadLane", 3u, 1u, 1u, 1u, 1u, 0u,                              \
         LoadLaneParameters{MemoryAccessKind::k##KIND,                    \
                            LoadRepresentation::TYPE(), LANEIDX});        \
   }
@@ -1523,7 +1523,7 @@ const Operator* MachineOperatorBuilder::StoreLane(MemoryAccessKind kind,
     return zone_->New<Operator1<StoreLaneParameters>>(               \
         IrOpcode::kStoreLane,                                        \
         Operator::kNoDeopt | Operator::kNoRead | Operator::kNoThrow, \
-        "StoreLane", 3, 1, 1, 0, 1, 0,                               \
+        "StoreLane", 3u, 1u, 1u, 0u, 1u, 0u,                         \
         StoreLaneParameters{MemoryAccessKind::k##KIND,               \
                             MachineRepresentation::REP, LANEIDX});   \
   }
@@ -1672,7 +1672,7 @@ const Operator* MachineOperatorBuilder::Word32AtomicLoad(
   if (params.representation() == MachineType::Type()) {       \
     return zone_->New<Operator1<AtomicLoadParameters>>(       \
         IrOpcode::kWord32AtomicLoad, Operator::kEliminatable, \
-        "Word32AtomicLoad", 2, 1, 1, 1, 1, 0, params);        \
+        "Word32AtomicLoad", 2u, 1u, 1u, 1u, 1u, 0u, params);  \
   }
   ATOMIC_TYPE_LIST(LOAD)
   ATOMIC_TAGGED_TYPE_LIST(LOAD)
@@ -1696,7 +1696,7 @@ const Operator* MachineOperatorBuilder::Word32AtomicStore(
     return zone_->New<Operator1<AtomicStoreParameters>>(             \
         IrOpcode::kWord32AtomicStore,                                \
         Operator::kNoDeopt | Operator::kNoRead | Operator::kNoThrow, \
-        "Word32AtomicStore", 3, 1, 1, 0, 1, 0, params);              \
+        "Word32AtomicStore", 3u, 1u, 1u, 0u, 1u, 0u, params);        \
   }
   ATOMIC_REPRESENTATION_LIST(STORE)
   ATOMIC_TAGGED_REPRESENTATION_LIST(STORE)
@@ -1789,7 +1789,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicLoad(
   if (params.representation() == MachineType::Type()) {       \
     return zone_->New<Operator1<AtomicLoadParameters>>(       \
         IrOpcode::kWord64AtomicLoad, Operator::kEliminatable, \
-        "Word64AtomicLoad", 2, 1, 1, 1, 1, 0, params);        \
+        "Word64AtomicLoad", 2u, 1u, 1u, 1u, 1u, 0u, params);  \
   }
   ATOMIC_U64_TYPE_LIST(LOAD)
   ATOMIC64_TAGGED_TYPE_LIST(LOAD)
@@ -1813,7 +1813,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicStore(
     return zone_->New<Operator1<AtomicStoreParameters>>(             \
         IrOpcode::kWord64AtomicStore,                                \
         Operator::kNoDeopt | Operator::kNoRead | Operator::kNoThrow, \
-        "Word64AtomicStore", 3, 1, 1, 0, 1, 0, params);              \
+        "Word64AtomicStore", 3u, 1u, 1u, 0u, 1u, 0u, params);        \
   }
   ATOMIC64_REPRESENTATION_LIST(STORE)
   ATOMIC64_TAGGED_REPRESENTATION_LIST(STORE)
@@ -1900,7 +1900,7 @@ const Operator* MachineOperatorBuilder::Word32AtomicPairLoad(
   }
   return zone_->New<Operator1<AtomicMemoryOrder>>(
       IrOpcode::kWord32AtomicPairLoad, Operator::kNoDeopt | Operator::kNoThrow,
-      "Word32AtomicPairLoad", 2, 1, 1, 2, 1, 0, order);
+      "Word32AtomicPairLoad", 2u, 1u, 1u, 2u, 1u, 0u, order);
 }
 
 const Operator* MachineOperatorBuilder::Word32AtomicPairStore(
@@ -1910,7 +1910,7 @@ const Operator* MachineOperatorBuilder::Word32AtomicPairStore(
   }
   return zone_->New<Operator1<AtomicMemoryOrder>>(
       IrOpcode::kWord32AtomicPairStore, Operator::kNoDeopt | Operator::kNoThrow,
-      "Word32AtomicPairStore", 4, 1, 1, 0, 1, 0, order);
+      "Word32AtomicPairStore", 4u, 1u, 1u, 0u, 1u, 0u, order);
 }
 
 const Operator* MachineOperatorBuilder::Word32AtomicPairAdd() {
@@ -1941,13 +1941,13 @@ const Operator* MachineOperatorBuilder::Word32AtomicPairCompareExchange() {
   return &cache_.kWord32AtomicPairCompareExchange;
 }
 
-#define EXTRACT_LANE_OP(Type, Sign, lane_count)                      \
-  const Operator* MachineOperatorBuilder::Type##ExtractLane##Sign(   \
-      int32_t lane_index) {                                          \
-    DCHECK(0 <= lane_index && lane_index < lane_count);              \
-    return zone_->New<Operator1<int32_t>>(                           \
-        IrOpcode::k##Type##ExtractLane##Sign, Operator::kPure,       \
-        "" #Type "ExtractLane" #Sign, 1, 0, 0, 1, 0, 0, lane_index); \
+#define EXTRACT_LANE_OP(Type, Sign, lane_count)                            \
+  const Operator* MachineOperatorBuilder::Type##ExtractLane##Sign(         \
+      int32_t lane_index) {                                                \
+    DCHECK(0 <= lane_index && lane_index < lane_count);                    \
+    return zone_->New<Operator1<int32_t>>(                                 \
+        IrOpcode::k##Type##ExtractLane##Sign, Operator::kPure,             \
+        "" #Type "ExtractLane" #Sign, 1u, 0u, 0u, 1u, 0u, 0u, lane_index); \
   }
 EXTRACT_LANE_OP(F64x2, , 2)
 EXTRACT_LANE_OP(F32x4, , 4)
@@ -1959,13 +1959,13 @@ EXTRACT_LANE_OP(I8x16, U, 16)
 EXTRACT_LANE_OP(I8x16, S, 16)
 #undef EXTRACT_LANE_OP
 
-#define REPLACE_LANE_OP(Type, lane_count)                                     \
-  const Operator* MachineOperatorBuilder::Type##ReplaceLane(                  \
-      int32_t lane_index) {                                                   \
-    DCHECK(0 <= lane_index && lane_index < lane_count);                       \
-    return zone_->New<Operator1<int32_t>>(IrOpcode::k##Type##ReplaceLane,     \
-                                          Operator::kPure, "Replace lane", 2, \
-                                          0, 0, 1, 0, 0, lane_index);         \
+#define REPLACE_LANE_OP(Type, lane_count)                                      \
+  const Operator* MachineOperatorBuilder::Type##ReplaceLane(                   \
+      int32_t lane_index) {                                                    \
+    DCHECK(0 <= lane_index && lane_index < lane_count);                        \
+    return zone_->New<Operator1<int32_t>>(IrOpcode::k##Type##ReplaceLane,      \
+                                          Operator::kPure, "Replace lane", 2u, \
+                                          0u, 0u, 1u, 0u, 0u, lane_index);     \
   }
 SIMD_LANE_OP_LIST(REPLACE_LANE_OP)
 #undef REPLACE_LANE_OP
@@ -1974,8 +1974,8 @@ const Operator* MachineOperatorBuilder::I64x2ReplaceLaneI32Pair(
     int32_t lane_index) {
   DCHECK(0 <= lane_index && lane_index < 2);
   return zone_->New<Operator1<int32_t>>(IrOpcode::kI64x2ReplaceLaneI32Pair,
-                                        Operator::kPure, "Replace lane", 3, 0,
-                                        0, 1, 0, 0, lane_index);
+                                        Operator::kPure, "Replace lane", 3u, 0u,
+                                        0u, 1u, 0u, 0u, lane_index);
 }
 
 bool operator==(S128ImmediateParameter const& lhs,
@@ -2008,15 +2008,15 @@ S128ImmediateParameter const& S128ImmediateParameterOf(Operator const* op) {
 
 const Operator* MachineOperatorBuilder::S128Const(const uint8_t value[16]) {
   return zone_->New<Operator1<S128ImmediateParameter>>(
-      IrOpcode::kS128Const, Operator::kPure, "Immediate", 0, 0, 0, 1, 0, 0,
-      S128ImmediateParameter(value));
+      IrOpcode::kS128Const, Operator::kPure, "Immediate", 0u, 0u, 0u, 1u, 0u,
+      0u, S128ImmediateParameter(value));
 }
 
 const Operator* MachineOperatorBuilder::I8x16Shuffle(
     const uint8_t shuffle[16]) {
   return zone_->New<Operator1<S128ImmediateParameter>>(
-      IrOpcode::kI8x16Shuffle, Operator::kPure, "Shuffle", 2, 0, 0, 1, 0, 0,
-      S128ImmediateParameter(shuffle));
+      IrOpcode::kI8x16Shuffle, Operator::kPure, "Shuffle", 2u, 0u, 0u, 1u, 0u,
+      0u, S128ImmediateParameter(shuffle));
 }
 
 const Operator* MachineOperatorBuilder::I8x16Swizzle(bool relaxed) {

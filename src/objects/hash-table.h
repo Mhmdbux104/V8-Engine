@@ -110,12 +110,13 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
 
   // Returns probe entry.
   inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size) {
-    return InternalIndex(hash & (size - 1));
+    return InternalIndex(static_cast<size_t>(hash & (size - 1)));
   }
 
   inline static InternalIndex NextProbe(InternalIndex last, uint32_t number,
                                         uint32_t size) {
-    return InternalIndex((last.as_uint32() + number) & (size - 1));
+    return InternalIndex(
+        static_cast<size_t>((last.as_uint32() + number) & (size - 1)));
   }
 
   OBJECT_CONSTRUCTORS(HashTableBase, FixedArray);
@@ -143,7 +144,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
 
   // Find entry for key otherwise return kNotFound.
   inline InternalIndex FindEntry(PtrComprCageBase cage_base,
-                                 ReadOnlyRoots roots, Key key, int32_t hash);
+                                 ReadOnlyRoots roots, Key key, uint32_t hash);
   template <typename IsolateT>
   inline InternalIndex FindEntry(IsolateT* isolate, Key key);
 
@@ -333,8 +334,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ObjectHashTableBase
   // Looks up the value associated with the given key. The hole value is
   // returned in case the key is not present.
   Object Lookup(Handle<Object> key);
-  Object Lookup(Handle<Object> key, int32_t hash);
-  Object Lookup(PtrComprCageBase cage_base, Handle<Object> key, int32_t hash);
+  Object Lookup(Handle<Object> key, uint32_t hash);
+  Object Lookup(PtrComprCageBase cage_base, Handle<Object> key, uint32_t hash);
 
   // Returns the value at entry.
   Object ValueAt(InternalIndex entry);
@@ -347,14 +348,14 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ObjectHashTableBase
                              Handle<Object> value);
   static Handle<Derived> Put(Isolate* isolate, Handle<Derived> table,
                              Handle<Object> key, Handle<Object> value,
-                             int32_t hash);
+                             uint32_t hash);
 
   // Returns an ObjectHashTable (possibly |table|) where |key| has been removed.
   static Handle<Derived> Remove(Isolate* isolate, Handle<Derived> table,
                                 Handle<Object> key, bool* was_present);
   static Handle<Derived> Remove(Isolate* isolate, Handle<Derived> table,
                                 Handle<Object> key, bool* was_present,
-                                int32_t hash);
+                                uint32_t hash);
 
   // Returns the index to the value of an entry.
   static inline int EntryToValueIndex(InternalIndex entry) {
@@ -432,7 +433,7 @@ class V8_EXPORT_PRIVATE ObjectHashSet
   static Handle<ObjectHashSet> Add(Isolate* isolate, Handle<ObjectHashSet> set,
                                    Handle<Object> key);
 
-  inline bool Has(Isolate* isolate, Handle<Object> key, int32_t hash);
+  inline bool Has(Isolate* isolate, Handle<Object> key, uint32_t hash);
   inline bool Has(Isolate* isolate, Handle<Object> key);
 
   DECL_CAST(ObjectHashSet)

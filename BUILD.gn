@@ -1293,6 +1293,12 @@ config("toolchain") {
 
       # TODO(v8:12245): Fix shadowing instances and remove.
       "-Wno-shadow",
+
+      # https://crbug.com/1292951, "prevent_unsafe_narrowing"
+      "-Wimplicit-int-conversion",
+      "-Wsign-compare",
+      "-Wsign-conversion",
+      "-Wtautological-unsigned-zero-compare",
     ]
 
     if (v8_current_cpu != "mips" && v8_current_cpu != "mipsel") {

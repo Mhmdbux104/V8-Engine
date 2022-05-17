@@ -89,7 +89,7 @@ class ScriptCacheKey : public HashTableKey {
 };
 
 uint32_t CompilationCacheShape::RegExpHash(String string, Smi flags) {
-  return string.EnsureHash() + flags.value();
+  return string.EnsureHash() + static_cast<uint32_t>(flags.value());
 }
 
 uint32_t CompilationCacheShape::EvalHash(String source,
@@ -108,7 +108,7 @@ uint32_t CompilationCacheShape::EvalHash(String source,
   }
   static_assert(LanguageModeSize == 2);
   if (is_strict(language_mode)) hash ^= 0x8000;
-  hash += position;
+  hash += static_cast<uint32_t>(position);
   return hash;
 }
 

@@ -305,7 +305,8 @@ MaybeHandle<JSObject> ProbeInstantiationsCache(
       (serial_number < TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
     SimpleNumberDictionary slow_cache =
         native_context->slow_template_instantiations_cache();
-    InternalIndex entry = slow_cache.FindEntry(isolate, serial_number);
+    InternalIndex entry =
+        slow_cache.FindEntry(isolate, static_cast<uint32_t>(serial_number));
     if (entry.is_found()) {
       return handle(JSObject::cast(slow_cache.ValueAt(entry)), isolate);
     }
@@ -339,8 +340,8 @@ void CacheTemplateInstantiation(Isolate* isolate,
               TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
     Handle<SimpleNumberDictionary> cache =
         handle(native_context->slow_template_instantiations_cache(), isolate);
-    auto new_cache =
-        SimpleNumberDictionary::Set(isolate, cache, serial_number, object);
+    auto new_cache = SimpleNumberDictionary::Set(
+        isolate, cache, static_cast<uint32_t>(serial_number), object);
     if (*new_cache != *cache) {
       native_context->set_slow_template_instantiations_cache(*new_cache);
     }
@@ -369,7 +370,8 @@ void UncacheTemplateInstantiation(Isolate* isolate,
               TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
     Handle<SimpleNumberDictionary> cache =
         handle(native_context->slow_template_instantiations_cache(), isolate);
-    InternalIndex entry = cache->FindEntry(isolate, serial_number);
+    InternalIndex entry =
+        cache->FindEntry(isolate, static_cast<uint32_t>(serial_number));
     DCHECK(entry.is_found());
     cache = SimpleNumberDictionary::DeleteEntry(isolate, cache, entry);
     native_context->set_slow_template_instantiations_cache(*cache);

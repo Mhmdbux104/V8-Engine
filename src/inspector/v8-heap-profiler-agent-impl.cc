@@ -36,10 +36,12 @@ class HeapSnapshotProgress final : public v8::ActivityControl {
   explicit HeapSnapshotProgress(protocol::HeapProfiler::Frontend* frontend)
       : m_frontend(frontend) {}
   ControlOption ReportProgressValue(uint32_t done, uint32_t total) override {
-    m_frontend->reportHeapSnapshotProgress(done, total,
+    m_frontend->reportHeapSnapshotProgress(static_cast<int>(done),
+                                           static_cast<int>(total),
                                            protocol::Maybe<bool>());
     if (done >= total) {
-      m_frontend->reportHeapSnapshotProgress(total, total, true);
+      m_frontend->reportHeapSnapshotProgress(static_cast<int>(total),
+                                             static_cast<int>(total), true);
     }
     m_frontend->flush();
     return kContinue;
@@ -90,7 +92,7 @@ class HeapSnapshotOutputStream final : public v8::OutputStream {
   void EndOfStream() override {}
   int GetChunkSize() override { return 102400; }
   WriteResult WriteAsciiChunk(char* data, int size) override {
-    m_frontend->addHeapSnapshotChunk(String16(data, size));
+    m_frontend->addHeapSnapshotChunk(String16(data, static_cast<size_t>(size)));
     m_frontend->flush();
     return kContinue;
   }
@@ -101,7 +103,8 @@ class HeapSnapshotOutputStream final : public v8::OutputStream {
 
 v8::Local<v8::Object> objectByHeapObjectId(v8::Isolate* isolate, int id) {
   v8::HeapProfiler* profiler = isolate->GetHeapProfiler();
-  v8::Local<v8::Value> value = profiler->FindObjectById(id);
+  v8::Local<v8::Value> value =
+      profiler->FindObjectById(static_cast<v8::SnapshotObjectId>(id));
   if (value.IsEmpty() || !value->IsObject()) return v8::Local<v8::Object>();
   return value.As<v8::Object>();
 }
@@ -356,7 +359,8 @@ void V8HeapProfilerAgentImpl::requestHeapStatsUpdate() {
   v8::SnapshotObjectId lastSeenObjectId =
       m_isolate->GetHeapProfiler()->GetHeapStats(&stream);
   m_frontend.lastSeenObjectId(
-      lastSeenObjectId, m_session->inspector()->client()->currentTimeMS());
+      static_cast<int>(lastSeenObjectId),
+      m_session->inspector()->client()->currentTimeMS());
 }
 
 // static
@@ -430,7 +434,7 @@ buildSampingHeapProfileNode(v8::Isolate* isolate,
           .setCallFrame(std::move(callFrame))
           .setSelfSize(selfSize)
           .setChildren(std::move(children))
-          .setId(node->node_id)
+          .setId(static_cast<int>(node->node_id))
           .build();
   return result;
 }
@@ -463,7 +467,7 @@ Response V8HeapProfilerAgentImpl::getSamplingProfile(
     samples->emplace_back(
         protocol::HeapProfiler::SamplingHeapProfileSample::create()
             .setSize(sample.size * sample.count)
-            .setNodeId(sample.node_id)
+            .setNodeId(static_cast<int>(sample.node_id))
             .setOrdinal(static_cast<double>(sample.sample_id))
             .build());
   }

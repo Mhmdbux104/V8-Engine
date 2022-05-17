@@ -496,7 +496,7 @@ Handle<Object> CallSiteInfo::GetTypeName(Handle<CallSiteInfo> info) {
 #if V8_ENABLE_WEBASSEMBLY
 uint32_t CallSiteInfo::GetWasmFunctionIndex() const {
   DCHECK(IsWasm());
-  return Smi::ToInt(Smi::cast(function()));
+  return static_cast<uint32_t>(Smi::ToInt(Smi::cast(function())));
 }
 
 WasmInstanceObject CallSiteInfo::GetWasmInstance() const {
@@ -522,7 +522,7 @@ Handle<Object> CallSiteInfo::GetWasmModuleName(Handle<CallSiteInfo> info) {
 
 // static
 int CallSiteInfo::GetSourcePosition(Handle<CallSiteInfo> info) {
-  if (info->flags() & kIsSourcePositionComputed) {
+  if (info->flags() & static_cast<int>(kIsSourcePositionComputed)) {
     return info->code_offset_or_source_position();
   }
   DCHECK(!info->IsPromiseAll());
@@ -531,7 +531,7 @@ int CallSiteInfo::GetSourcePosition(Handle<CallSiteInfo> info) {
   int source_position =
       ComputeSourcePosition(info, info->code_offset_or_source_position());
   info->set_code_offset_or_source_position(source_position);
-  info->set_flags(info->flags() | kIsSourcePositionComputed);
+  info->set_flags(info->flags() | static_cast<int>(kIsSourcePositionComputed));
   return source_position;
 }
 
@@ -553,7 +553,7 @@ bool CallSiteInfo::ComputeLocation(Handle<CallSiteInfo> info,
   if (!shared->IsSubjectToDebugging()) return false;
   Handle<Script> script(Script::cast(shared->script()), isolate);
   if (script->source().IsUndefined()) return false;
-  if (info->flags() & kIsSourcePositionComputed ||
+  if (info->flags() & static_cast<int>(kIsSourcePositionComputed) ||
       (shared->HasBytecodeArray() &&
        shared->GetBytecodeArray(isolate).HasSourcePositionTable())) {
     int pos = GetSourcePosition(info);
@@ -574,7 +574,8 @@ int CallSiteInfo::ComputeSourcePosition(Handle<CallSiteInfo> info, int offset) {
     int byte_offset = code_ref.get()->code()->GetSourcePositionBefore(offset);
     auto module = info->GetWasmInstance().module();
     uint32_t func_index = info->GetWasmFunctionIndex();
-    return wasm::GetSourcePosition(module, func_index, byte_offset,
+    return wasm::GetSourcePosition(module, func_index,
+                                   static_cast<uint32_t>(byte_offset),
                                    info->IsAsmJsAtNumberConversion());
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -789,7 +790,7 @@ void SerializeWasmStackFrame(Isolate* isolate, Handle<CallSiteInfo> frame,
   }
   builder->AppendCharacter(':');
 
-  const int wasm_func_index = frame->GetWasmFunctionIndex();
+  const int wasm_func_index = static_cast<int>(frame->GetWasmFunctionIndex());
   builder->AppendCStringLiteral("wasm-function[");
   builder->AppendInt(wasm_func_index);
   builder->AppendCStringLiteral("]:");

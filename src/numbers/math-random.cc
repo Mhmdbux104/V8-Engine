@@ -45,7 +45,7 @@ Address MathRandom::RefillCache(Isolate* isolate, Address raw_native_context) {
   if (state.s0 == 0 && state.s1 == 0) {
     uint64_t seed;
     if (FLAG_random_seed != 0) {
-      seed = FLAG_random_seed;
+      seed = static_cast<uint64_t>(FLAG_random_seed);
     } else {
       isolate->random_number_generator()->NextBytes(&seed, sizeof(seed));
     }

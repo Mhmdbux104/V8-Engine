@@ -176,7 +176,8 @@ class CompactInterpreterFrameState {
  private:
   static size_t SizeFor(const MaglevCompilationUnit& info,
                         const compiler::BytecodeLivenessState* liveness) {
-    return info.parameter_count() + liveness->live_value_count();
+    return static_cast<size_t>(info.parameter_count() +
+                               liveness->live_value_count());
   }
 
   ValueNode** const live_registers_and_accumulator_;
@@ -238,7 +239,8 @@ class MergePointInterpreterFrameState {
       const compiler::BytecodeLivenessState* liveness)
       : predecessor_count_(predecessor_count),
         predecessors_so_far_(1),
-        predecessors_(info.zone()->NewArray<BasicBlock*>(predecessor_count)),
+        predecessors_(info.zone()->NewArray<BasicBlock*>(
+            static_cast<size_t>(predecessor_count))),
         frame_state_(info, liveness, state) {
     predecessors_[0] = predecessor;
   }
@@ -249,7 +251,8 @@ class MergePointInterpreterFrameState {
       const compiler::LoopInfo* loop_info)
       : predecessor_count_(predecessor_count),
         predecessors_so_far_(1),
-        predecessors_(info.zone()->NewArray<BasicBlock*>(predecessor_count)),
+        predecessors_(info.zone()->NewArray<BasicBlock*>(
+            static_cast<size_t>(predecessor_count))),
         frame_state_(info, liveness) {
     auto& assignments = loop_info->assignments();
     frame_state_.ForEachParameter(
@@ -480,7 +483,8 @@ class MergePointInterpreterFrameState {
     // the frame slot. In that case we only need the inputs for representation
     // selection, and hence could remove duplicate inputs. We'd likely need to
     // attach the interpreter register to the phi in that case?
-    result = Node::New<Phi>(compilation_unit.zone(), predecessor_count_, owner,
+    result = Node::New<Phi>(compilation_unit.zone(),
+                            static_cast<size_t>(predecessor_count_), owner,
                             merge_offset);
 
     for (int i = 0; i < predecessors_so_far_; i++) result->set_input(i, merged);
@@ -530,7 +534,8 @@ class MergePointInterpreterFrameState {
                         int merge_offset) {
     DCHECK_EQ(predecessors_so_far_, 1);
     // Create a new loop phi, which for now is empty.
-    Phi* result = Node::New<Phi>(zone, predecessor_count_, reg, merge_offset);
+    Phi* result = Node::New<Phi>(zone, static_cast<size_t>(predecessor_count_),
+                                 reg, merge_offset);
 #ifdef DEBUG
     result->set_input(0, nullptr);
 #endif

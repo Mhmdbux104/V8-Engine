@@ -26,8 +26,9 @@ void IdentityMapBase::Clear() {
     DCHECK(!is_iterable());
     DCHECK_NOT_NULL(strong_roots_entry_);
     heap_->UnregisterStrongRoots(strong_roots_entry_);
-    DeletePointerArray(reinterpret_cast<uintptr_t*>(keys_), capacity_);
-    DeletePointerArray(values_, capacity_);
+    DeletePointerArray(reinterpret_cast<uintptr_t*>(keys_),
+                       static_cast<size_t>(capacity_));
+    DeletePointerArray(values_, static_cast<size_t>(capacity_));
     keys_ = nullptr;
     strong_roots_entry_ = nullptr;
     values_ = nullptr;
@@ -48,7 +49,7 @@ void IdentityMapBase::DisableIteration() {
 }
 
 int IdentityMapBase::ScanKeysFor(Address address, uint32_t hash) const {
-  int start = hash & mask_;
+  int start = static_cast<int>(hash) & mask_;
   Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (int index = start; index < capacity_; index++) {
     if (keys_[index] == address) return index;  // Found.
@@ -72,7 +73,7 @@ std::pair<int, bool> IdentityMapBase::InsertKey(Address address,
 
   Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
 
-  int start = hash & mask_;
+  int start = static_cast<int>(hash) & mask_;
   // Guaranteed to terminate since size_ < capacity_, there must be at least
   // one empty slot.
   int index = start;
@@ -112,7 +113,7 @@ bool IdentityMapBase::DeleteIndex(int index, uintptr_t* deleted_value) {
     Address key = keys_[next_index];
     if (key == not_mapped) break;
 
-    int expected_index = Hash(key) & mask_;
+    int expected_index = static_cast<int>(Hash(key)) & mask_;
     if (index < next_index) {
       if (index < expected_index && expected_index <= next_index) continue;
     } else {
@@ -199,11 +200,12 @@ IdentityMapBase::RawEntry IdentityMapBase::InsertEntry(Address key) {
     mask_ = kInitialIdentityMapSize - 1;
     gc_counter_ = heap_->gc_count();
 
-    keys_ = reinterpret_cast<Address*>(NewPointerArray(capacity_));
+    keys_ = reinterpret_cast<Address*>(
+        NewPointerArray(static_cast<size_t>(capacity_)));
     Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
     for (int i = 0; i < capacity_; i++) keys_[i] = not_mapped;
-    values_ = NewPointerArray(capacity_);
-    memset(values_, 0, sizeof(uintptr_t) * capacity_);
+    values_ = NewPointerArray(static_cast<size_t>(capacity_));
+    memset(values_, 0, sizeof(uintptr_t) * static_cast<size_t>(capacity_));
 
     strong_roots_entry_ =
         heap_->RegisterStrongRoots("IdentityMapBase", FullObjectSlot(keys_),
@@ -274,7 +276,7 @@ void IdentityMapBase::Rehash() {
     if (keys_[i] == not_mapped) {
       last_empty = i;
     } else {
-      int pos = Hash(keys_[i]) & mask_;
+      int pos = static_cast<int>(Hash(keys_[i])) & mask_;
       if (pos <= last_empty || pos > i) {
         // Evacuate an entry that is in the wrong place.
         reinsert.push_back(std::pair<Address, uintptr_t>(keys_[i], values_[i]));
@@ -306,11 +308,12 @@ void IdentityMapBase::Resize(int new_capacity) {
   gc_counter_ = heap_->gc_count();
   size_ = 0;
 
-  keys_ = reinterpret_cast<Address*>(NewPointerArray(capacity_));
+  keys_ = reinterpret_cast<Address*>(
+      NewPointerArray(static_cast<size_t>(capacity_)));
   Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (int i = 0; i < capacity_; i++) keys_[i] = not_mapped;
-  values_ = NewPointerArray(capacity_);
-  memset(values_, 0, sizeof(uintptr_t) * capacity_);
+  values_ = NewPointerArray(static_cast<size_t>(capacity_));
+  memset(values_, 0, sizeof(uintptr_t) * static_cast<size_t>(capacity_));
 
   for (int i = 0; i < old_capacity; i++) {
     if (old_keys[i] == not_mapped) continue;
@@ -325,8 +328,9 @@ void IdentityMapBase::Resize(int new_capacity) {
                            FullObjectSlot(keys_ + capacity_));
 
   // Delete old storage;
-  DeletePointerArray(reinterpret_cast<uintptr_t*>(old_keys), old_capacity);
-  DeletePointerArray(old_values, old_capacity);
+  DeletePointerArray(reinterpret_cast<uintptr_t*>(old_keys),
+                     static_cast<size_t>(old_capacity));
+  DeletePointerArray(old_values, static_cast<size_t>(old_capacity));
 }
 
 }  // namespace internal

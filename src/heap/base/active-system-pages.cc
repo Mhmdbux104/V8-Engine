@@ -41,7 +41,7 @@ size_t ActiveSystemPages::Add(uintptr_t start, uintptr_t end,
   const uintptr_t bits = end_page_bit - start_page_bit;
   DCHECK_LE(bits, kMaxPages);
   const bitset_t mask = bits == kMaxPages
-                            ? int64_t{-1}
+                            ? ~uint64_t{0}
                             : ((uint64_t{1} << bits) - 1) << start_page_bit;
   const bitset_t added_pages = ~value_ & mask;
   value_ |= mask;
@@ -49,7 +49,7 @@ size_t ActiveSystemPages::Add(uintptr_t start, uintptr_t end,
 }
 
 size_t ActiveSystemPages::Reduce(ActiveSystemPages updated_value) {
-  DCHECK_EQ(~value_ & updated_value.value_, 0);
+  DCHECK_EQ(~value_ & updated_value.value_, 0ull);
   const bitset_t removed_pages(value_ & ~updated_value.value_);
   value_ = updated_value.value_;
   return removed_pages.count();

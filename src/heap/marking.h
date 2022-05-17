@@ -107,7 +107,8 @@ class V8_EXPORT_PRIVATE Bitmap {
   static const size_t kSize;
 
   static constexpr size_t CellsForLength(int length) {
-    return (length + kBitsPerCell - 1) >> kBitsPerCellLog2;
+    return (static_cast<uint32_t>(length) + kBitsPerCell - 1) >>
+           kBitsPerCellLog2;
   }
 
   static constexpr size_t CellsCount() { return CellsForLength(kLength); }
@@ -211,7 +212,7 @@ inline void ConcurrentBitmap<AccessMode::ATOMIC>::SetCellRangeRelaxed(
     uint32_t start_cell_index, uint32_t end_cell_index) {
   base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
   for (uint32_t i = start_cell_index; i < end_cell_index; i++) {
-    base::Relaxed_Store(cell_base + i, 0xffffffff);
+    base::Relaxed_Store(cell_base + i, static_cast<base::Atomic32>(0xffffffff));
   }
 }
 

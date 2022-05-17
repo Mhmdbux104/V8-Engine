@@ -194,8 +194,8 @@ class HeapEntry {
   union {
     // The count is used during the snapshot build phase,
     // then it gets converted into the index by the |FillChildren| function.
-    unsigned children_count_;
-    unsigned children_end_index_;
+    int children_count_;
+    int children_end_index_;
   };
 #ifdef V8_TARGET_ARCH_64_BIT
   size_t self_size_ : 48;
@@ -279,7 +279,7 @@ class HeapSnapshot {
   std::vector<HeapGraphEdge*> children_;
   std::unordered_map<SnapshotObjectId, HeapEntry*> entries_by_id_cache_;
   std::vector<SourceLocation> locations_;
-  SnapshotObjectId max_snapshot_js_object_id_ = -1;
+  SnapshotObjectId max_snapshot_js_object_id_ = ~0u;
   v8::HeapProfiler::HeapSnapshotMode snapshot_mode_;
   v8::HeapProfiler::NumericsMode numerics_mode_;
 };

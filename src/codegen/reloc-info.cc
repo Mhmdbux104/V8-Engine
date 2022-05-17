@@ -96,7 +96,8 @@ uint32_t RelocInfoWriter::WriteLongPCJump(uint32_t pc_delta) {
 void RelocInfoWriter::WriteShortTaggedPC(uint32_t pc_delta, int tag) {
   // Write a byte of tagged pc-delta, possibly preceded by an explicit pc-jump.
   pc_delta = WriteLongPCJump(pc_delta);
-  *--pos_ = pc_delta << kTagBits | tag;
+  *--pos_ =
+      static_cast<byte>(pc_delta << kTagBits | static_cast<uint32_t>(tag));
 }
 
 void RelocInfoWriter::WriteShortData(intptr_t data_delta) {
@@ -105,14 +106,14 @@ void RelocInfoWriter::WriteShortData(intptr_t data_delta) {
 
 void RelocInfoWriter::WriteMode(RelocInfo::Mode rmode) {
   static_assert(RelocInfo::NUMBER_OF_MODES <= (1 << kLongTagBits));
-  *--pos_ = static_cast<int>((rmode << kTagBits) | kDefaultTag);
+  *--pos_ = static_cast<byte>((rmode << kTagBits) | kDefaultTag);
 }
 
 void RelocInfoWriter::WriteModeAndPC(uint32_t pc_delta, RelocInfo::Mode rmode) {
   // Write two-byte tagged pc-delta, possibly preceded by var. length pc-jump.
   pc_delta = WriteLongPCJump(pc_delta);
   WriteMode(rmode);
-  *--pos_ = pc_delta;
+  *--pos_ = static_cast<byte>(pc_delta);
 }
 
 void RelocInfoWriter::WriteIntData(int number) {

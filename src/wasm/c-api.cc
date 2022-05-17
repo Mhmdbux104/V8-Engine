@@ -457,7 +457,8 @@ void StoreImpl::SetHostInfo(i::Handle<i::Object> object, void* info,
   size_t estimated_size = sizeof(ManagedData);
   i::Handle<i::Object> wrapper = i::Managed<ManagedData>::FromRawPtr(
       i_isolate(), estimated_size, new ManagedData(info, finalizer));
-  int32_t hash = object->GetOrCreateHash(i_isolate()).value();
+  uint32_t hash =
+      static_cast<uint32_t>(object->GetOrCreateHash(i_isolate()).value());
   i::JSWeakCollection::Set(host_info_map_, object, wrapper, hash);
 }
 

@@ -175,8 +175,8 @@ inline Address CommonFrame::ComputeConstantPoolAddress(Address fp) {
 }
 
 inline bool CommonFrameWithJSLinkage::IsConstructFrame(Address fp) {
-  intptr_t frame_type =
-      base::Memory<intptr_t>(fp + TypedFrameConstants::kFrameTypeOffset);
+  intptr_t frame_type = base::Memory<intptr_t>(
+      fp + static_cast<Address>(TypedFrameConstants::kFrameTypeOffset));
   return frame_type == StackFrame::TypeToMarker(StackFrame::CONSTRUCT);
 }
 
@@ -188,7 +188,7 @@ Address CommonFrameWithJSLinkage::GetParameterSlot(int index) const {
   DCHECK_LT(index,
             std::max(GetActualArgumentCount(), ComputeParametersCount()));
   int parameter_offset = (index + 1) * kSystemPointerSize;
-  return caller_sp() + parameter_offset;
+  return caller_sp() + static_cast<Address>(parameter_offset);
 }
 
 inline int CommonFrameWithJSLinkage::GetActualArgumentCount() const {
@@ -201,7 +201,7 @@ inline void JavaScriptFrame::set_receiver(Object value) {
 
 inline Object JavaScriptFrame::function_slot_object() const {
   const int offset = StandardFrameConstants::kFunctionOffset;
-  return Object(base::Memory<Address>(fp() + offset));
+  return Object(base::Memory<Address>(fp() + static_cast<Address>(offset)));
 }
 
 inline StubFrame::StubFrame(StackFrameIteratorBase* iterator)

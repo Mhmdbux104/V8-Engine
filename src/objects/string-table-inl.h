@@ -33,10 +33,11 @@ uint32_t StringForwardingTable::BlockForIndex(int index,
   DCHECK_NOT_NULL(index_in_block);
   // The block is the leftmost set bit of the index, corrected by the size
   // of the first block.
-  const uint32_t block = kBitsPerInt -
-                         base::bits::CountLeadingZeros(
-                             static_cast<uint32_t>(index + kInitialBlockSize)) -
-                         kInitialBlockSizeHighestBit - 1;
+  const uint32_t block =
+      static_cast<uint32_t>(kBitsPerInt -
+                            base::bits::CountLeadingZeros(static_cast<uint32_t>(
+                                index + kInitialBlockSize)) -
+                            kInitialBlockSizeHighestBit - 1);
   *index_in_block = IndexInBlock(index, block);
   return block;
 }

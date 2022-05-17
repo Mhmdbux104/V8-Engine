@@ -111,12 +111,14 @@ void DeclareMethods(AggregateType* container_type,
         TorqueMacroDeclaration::DynamicCast(declaration);
     Signature signature = TypeVisitor::MakeSignature(method);
     signature.parameter_names.insert(
-        signature.parameter_names.begin() + signature.implicit_count,
+        signature.parameter_names.begin() +
+            static_cast<intptr_t>(signature.implicit_count),
         MakeNode<Identifier>(kThisParameterName));
     Statement* body = *(method->body);
     const std::string& method_name(method->name->value);
     signature.parameter_types.types.insert(
-        signature.parameter_types.types.begin() + signature.implicit_count,
+        signature.parameter_types.types.begin() +
+            static_cast<intptr_t>(signature.implicit_count),
         container_type);
     Method* m = Declarations::CreateMethod(container_type, method_name,
                                            signature, body);

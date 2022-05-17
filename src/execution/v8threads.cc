@@ -158,13 +158,14 @@ void ThreadManager::Unlock() {
   mutex_.Unlock();
 }
 
-static int ArchiveSpacePerThread() {
-  return HandleScopeImplementer::ArchiveSpacePerThread() +
-         Isolate::ArchiveSpacePerThread() + Debug::ArchiveSpacePerThread() +
-         StackGuard::ArchiveSpacePerThread() +
-         RegExpStack::ArchiveSpacePerThread() +
-         Bootstrapper::ArchiveSpacePerThread() +
-         Relocatable::ArchiveSpacePerThread();
+static size_t ArchiveSpacePerThread() {
+  return static_cast<size_t>(HandleScopeImplementer::ArchiveSpacePerThread() +
+                             Isolate::ArchiveSpacePerThread() +
+                             Debug::ArchiveSpacePerThread() +
+                             StackGuard::ArchiveSpacePerThread() +
+                             RegExpStack::ArchiveSpacePerThread() +
+                             Bootstrapper::ArchiveSpacePerThread() +
+                             Relocatable::ArchiveSpacePerThread());
 }
 
 ThreadState::ThreadState(ThreadManager* thread_manager)

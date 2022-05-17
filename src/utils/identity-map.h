@@ -85,6 +85,7 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
   base::hash<uintptr_t> hasher_;
   Heap* heap_;
   int gc_counter_;
+  // TODO(jkummerow): The next three should probably be uint32_t (or size_t).
   int size_;
   int capacity_;
   int mask_;

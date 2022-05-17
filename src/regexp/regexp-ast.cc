@@ -176,9 +176,9 @@ void* RegExpUnparser::VisitAlternative(RegExpAlternative* that, void* data) {
 
 
 void RegExpUnparser::VisitCharacterRange(CharacterRange that) {
-  os_ << AsUC32(that.from());
+  os_ << AsUC32(static_cast<int32_t>(that.from()));
   if (!that.IsSingleton()) {
-    os_ << "-" << AsUC32(that.to());
+    os_ << "-" << AsUC32(static_cast<int32_t>(that.to()));
   }
 }
 

@@ -467,7 +467,7 @@ CPU::CPU()
   // CPUInfo[3] | CPUInfo[2]. CPUInfo[2] and CPUInfo[3] are swapped
   // before using memcpy to copy these three array elements to cpu_string.
   __cpuid(cpu_info, 0);
-  unsigned num_ids = cpu_info[0];
+  int num_ids = cpu_info[0];
   std::swap(cpu_info[2], cpu_info[3]);
   memcpy(vendor_, cpu_info + 1, 12);
   vendor_[12] = '\0';
@@ -509,7 +509,7 @@ CPU::CPU()
     // This is checking for any hypervisor. Hypervisors may choose not to
     // announce themselves. Hypervisors trap CPUID and sometimes return
     // different results to underlying hardware.
-    is_running_in_vm_ = (cpu_info[2] & 0x80000000) != 0;
+    is_running_in_vm_ = (static_cast<uint32_t>(cpu_info[2]) & 0x80000000) != 0;
 
     if (family_ == 0x6) {
       switch (model_) {
@@ -536,12 +536,12 @@ CPU::CPU()
   }
 
   // Query extended IDs.
-  __cpuid(cpu_info, 0x80000000);
-  unsigned num_ext_ids = cpu_info[0];
+  __cpuid(cpu_info, static_cast<int>(0x80000000));
+  unsigned num_ext_ids = static_cast<unsigned>(cpu_info[0]);
 
   // Interpret extended CPU feature information.
   if (num_ext_ids > 0x80000000) {
-    __cpuid(cpu_info, 0x80000001);
+    __cpuid(cpu_info, static_cast<int>(0x80000001));
     has_lzcnt_ = (cpu_info[2] & 0x00000020) != 0;
     // SAHF must be probed in long mode.
     has_sahf_ = (cpu_info[2] & 0x00000001) != 0;
@@ -550,13 +550,14 @@ CPU::CPU()
   // Check if CPU has non stoppable time stamp counter.
   const unsigned parameter_containing_non_stop_time_stamp_counter = 0x80000007;
   if (num_ext_ids >= parameter_containing_non_stop_time_stamp_counter) {
-    __cpuid(cpu_info, parameter_containing_non_stop_time_stamp_counter);
+    __cpuid(cpu_info,
+            static_cast<int>(parameter_containing_non_stop_time_stamp_counter));
     has_non_stop_time_stamp_counter_ = (cpu_info[3] & (1 << 8)) != 0;
   }
 
   const unsigned virtual_physical_address_bits = 0x80000008;
   if (num_ext_ids >= virtual_physical_address_bits) {
-    __cpuid(cpu_info, virtual_physical_address_bits);
+    __cpuid(cpu_info, static_cast<int>(virtual_physical_address_bits));
     num_virtual_address_bits_ = (cpu_info[0] >> 8) & 0xff;
   }
 

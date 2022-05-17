@@ -104,7 +104,7 @@ class V8_BASE_EXPORT Bignum {
   // BigitLength includes the "hidden" digits encoded in the exponent.
   int BigitLength() const { return used_digits_ + exponent_; }
   Chunk BigitAt(int index) const;
-  void SubtractTimes(const Bignum& other, int factor);
+  void SubtractTimes(const Bignum& other, Chunk factor);
 
   Chunk bigits_buffer_[kBigitCapacity];
   // A vector backed by bigits_buffer_. This way accesses to the array are

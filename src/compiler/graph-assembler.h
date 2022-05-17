@@ -247,7 +247,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* Uint64Constant(uint64_t value);
   Node* UniqueIntPtrConstant(intptr_t value);
   Node* Float64Constant(double value);
-  Node* Projection(int index, Node* value);
+  Node* Projection(size_t index, Node* value);
   Node* ExternalConstant(ExternalReference ref);
 
   Node* Parameter(int index);

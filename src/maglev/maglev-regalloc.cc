@@ -469,7 +469,8 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
 
   switch (operand.extended_policy()) {
     case compiler::UnallocatedOperand::FIXED_REGISTER: {
-      Register r = Register::from_code(operand.fixed_register_index());
+      Register r = Register::from_code(
+          static_cast<int8_t>(operand.fixed_register_index()));
       node->result().SetAllocated(
           ForceAllocate(r, node, AllocationStage::kAtEnd));
       break;
@@ -488,8 +489,8 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
     }
 
     case compiler::UnallocatedOperand::FIXED_FP_REGISTER: {
-      DoubleRegister r =
-          DoubleRegister::from_code(operand.fixed_register_index());
+      DoubleRegister r = DoubleRegister::from_code(
+          static_cast<int8_t>(operand.fixed_register_index()));
       node->result().SetAllocated(
           ForceAllocate(r, node, AllocationStage::kAtEnd));
       break;
@@ -712,7 +713,8 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
       return;
 
     case compiler::UnallocatedOperand::FIXED_REGISTER: {
-      Register reg = Register::from_code(operand.fixed_register_index());
+      Register reg = Register::from_code(
+          static_cast<int8_t>(operand.fixed_register_index()));
       input.SetAllocated(ForceAllocate(reg, node, AllocationStage::kAtStart));
       break;
     }
@@ -726,8 +728,8 @@ void StraightForwardRegisterAllocator::AssignInput(Input& input) {
       break;
 
     case compiler::UnallocatedOperand::FIXED_FP_REGISTER: {
-      DoubleRegister reg =
-          DoubleRegister::from_code(operand.fixed_register_index());
+      DoubleRegister reg = DoubleRegister::from_code(
+          static_cast<int8_t>(operand.fixed_register_index()));
       input.SetAllocated(ForceAllocate(reg, node, AllocationStage::kAtStart));
       break;
     }
@@ -799,7 +801,8 @@ void StraightForwardRegisterAllocator::AllocateSpillSlot(ValueNode* node) {
     }
   }
   node->Spill(compiler::AllocatedOperand(compiler::AllocatedOperand::STACK_SLOT,
-                                         representation, free_slot));
+                                         representation,
+                                         static_cast<int>(free_slot)));
 }
 
 template <typename RegisterT>
@@ -808,7 +811,7 @@ void StraightForwardRegisterAllocator::FreeSomeRegister(
   if (FLAG_trace_maglev_regalloc) {
     printing_visitor_->os() << "need to free a register... ";
   }
-  int furthest_use = 0;
+  NodeIdT furthest_use = 0;
   RegisterT best = RegisterT::no_reg();
   for (RegisterT reg : registers.used()) {
     ValueNode* value = registers.GetValue(reg);
@@ -826,7 +829,7 @@ void StraightForwardRegisterAllocator::FreeSomeRegister(
       best = reg;
       break;
     }
-    int use = value->next_use();
+    NodeIdT use = value->next_use();
     if (use > furthest_use) {
       furthest_use = use;
       best = reg;
@@ -1041,7 +1044,8 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     return InitializeBranchTargetRegisterValues(control, target);
   }
 
-  int predecessor_count = target->state()->predecessor_count();
+  size_t predecessor_count =
+      static_cast<size_t>(target->state()->predecessor_count());
   auto merge = [&](auto& registers, auto reg, RegisterState& state) {
     ValueNode* node;
     RegisterMerge* merge;
@@ -1064,14 +1068,16 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     if (incoming == node) {
       // We're using the same register as the target already has. If registers
       // are merged, add input information.
-      if (merge) merge->operand(predecessor_id) = register_info;
+      if (merge) {
+        merge->operand(static_cast<size_t>(predecessor_id)) = register_info;
+      }
       return;
     }
 
     if (merge) {
       // The register is already occupied with a different node. Figure out
       // where that node is allocated on the incoming branch.
-      merge->operand(predecessor_id) = node->allocation();
+      merge->operand(static_cast<size_t>(predecessor_id)) = node->allocation();
 
       // If there's a value in the incoming state, that value is either
       // already spilled or in another place in the merge state.
@@ -1107,16 +1113,16 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     // Initialize the entire array with info_so_far since we don't know in
     // which order we've seen the predecessors so far. Predecessors we
     // haven't seen yet will simply overwrite their entry later.
-    for (int i = 0; i < predecessor_count; i++) {
+    for (size_t i = 0; i < predecessor_count; i++) {
       merge->operand(i) = info_so_far;
     }
     // If the register is unallocated at the merge point, fill in the
     // incoming value. Otherwise find the merge-point node in the incoming
     // state.
     if (node == nullptr) {
-      merge->operand(predecessor_id) = register_info;
+      merge->operand(static_cast<size_t>(predecessor_id)) = register_info;
     } else {
-      merge->operand(predecessor_id) = node->allocation();
+      merge->operand(static_cast<size_t>(predecessor_id)) = node->allocation();
     }
     state = {merge, initialized_merge};
   };

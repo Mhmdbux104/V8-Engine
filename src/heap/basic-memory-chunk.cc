@@ -59,7 +59,8 @@ BasicMemoryChunk::BasicMemoryChunk(Heap* heap, BaseSpace* space,
       area_end_(area_end),
       allocated_bytes_(area_end - area_start),
       wasted_memory_(0),
-      high_water_mark_(area_start - reinterpret_cast<Address>(this)),
+      high_water_mark_(
+          static_cast<intptr_t>(area_start - reinterpret_cast<Address>(this))),
       owner_(space),
       reservation_(std::move(reservation)) {
   marking_bitmap<AccessMode::NON_ATOMIC>()->Clear();

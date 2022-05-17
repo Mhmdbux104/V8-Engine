@@ -358,7 +358,8 @@ BreakLocation BreakIterator::GetBreakLocation() {
 
     // Also memorize the suspend ID, to be able to decide whether
     // we are paused on the implicit initial yield later.
-    generator_suspend_id = iterator.GetUnsignedImmediateOperand(3);
+    generator_suspend_id =
+        static_cast<int>(iterator.GetUnsignedImmediateOperand(3));
   }
   return BreakLocation(code, type, code_offset(), position_,
                        generator_object_reg_index, generator_suspend_id);
@@ -396,13 +397,13 @@ void Debug::ThreadInit() {
 
 char* Debug::ArchiveDebug(char* storage) {
   MemCopy(storage, reinterpret_cast<char*>(&thread_local_),
-          ArchiveSpacePerThread());
+          static_cast<size_t>(ArchiveSpacePerThread()));
   return storage + ArchiveSpacePerThread();
 }
 
 char* Debug::RestoreDebug(char* storage) {
   MemCopy(reinterpret_cast<char*>(&thread_local_), storage,
-          ArchiveSpacePerThread());
+          static_cast<size_t>(ArchiveSpacePerThread()));
 
   // Enter the debugger.
   DebugScope debug_scope(this);
@@ -1531,7 +1532,8 @@ void Debug::PrepareFunctionForDebugExecution(
   DCHECK(shared->is_compiled());
   DCHECK(shared->HasDebugInfo());
   Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
-  if (debug_info->flags(kRelaxedLoad) & DebugInfo::kPreparedForDebugExecution) {
+  if (debug_info->flags(kRelaxedLoad) &
+      static_cast<int>(DebugInfo::kPreparedForDebugExecution)) {
     return;
   }
 
@@ -1561,7 +1563,8 @@ void Debug::PrepareFunctionForDebugExecution(
   }
 
   debug_info->set_flags(
-      debug_info->flags(kRelaxedLoad) | DebugInfo::kPreparedForDebugExecution,
+      debug_info->flags(kRelaxedLoad) |
+          static_cast<int>(DebugInfo::kPreparedForDebugExecution),
       kRelaxedStore);
 }
 
@@ -1990,9 +1993,9 @@ void Debug::InstallCoverageInfo(Handle<SharedFunctionInfo> shared,
 
   DCHECK(!debug_info->HasCoverageInfo());
 
-  debug_info->set_flags(
-      debug_info->flags(kRelaxedLoad) | DebugInfo::kHasCoverageInfo,
-      kRelaxedStore);
+  debug_info->set_flags(debug_info->flags(kRelaxedLoad) |
+                            static_cast<int>(DebugInfo::kHasCoverageInfo),
+                        kRelaxedStore);
   debug_info->set_coverage_info(*coverage_info);
 }
 

@@ -52,7 +52,7 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
       isolate, array,
       JSTypedArray::Validate(isolate, args.receiver(), method_name));
 
-  int64_t len = array->GetLength();
+  int64_t len = static_cast<int64_t>(array->GetLength());
   int64_t to = 0;
   int64_t from = 0;
   int64_t final = len;
@@ -91,7 +91,8 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
 
   if (V8_UNLIKELY(array->is_backed_by_rab())) {
     bool out_of_bounds = false;
-    int64_t new_len = array->GetLengthOrOutOfBounds(out_of_bounds);
+    int64_t new_len =
+        static_cast<int64_t>(array->GetLengthOrOutOfBounds(out_of_bounds));
     if (out_of_bounds) {
       const MessageTemplate message = MessageTemplate::kDetachedOperation;
       Handle<String> operation =
@@ -120,7 +121,7 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
   DCHECK_LT(to, len);
   DCHECK_GE(len - count, 0);
 
-  size_t element_size = array->element_size();
+  int64_t element_size = static_cast<int64_t>(array->element_size());
   to = to * element_size;
   from = from * element_size;
   count = count * element_size;
@@ -128,9 +129,10 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
   uint8_t* data = static_cast<uint8_t*>(array->DataPtr());
   if (array->buffer().is_shared()) {
     base::Relaxed_Memmove(reinterpret_cast<base::Atomic8*>(data + to),
-                          reinterpret_cast<base::Atomic8*>(data + from), count);
+                          reinterpret_cast<base::Atomic8*>(data + from),
+                          static_cast<size_t>(count));
   } else {
-    std::memmove(data + to, data + from, count);
+    std::memmove(data + to, data + from, static_cast<size_t>(count));
   }
 
   return *array;
@@ -155,7 +157,7 @@ BUILTIN(TypedArrayPrototypeFill) {
                                        Object::ToNumber(isolate, obj_value));
   }
 
-  int64_t len = array->GetLength();
+  int64_t len = static_cast<int64_t>(array->GetLength());
   int64_t start = 0;
   int64_t end = len;
 
@@ -201,8 +203,10 @@ BUILTIN(TypedArrayPrototypeFill) {
   DCHECK_LE(end, len);
   DCHECK_LE(count, len);
 
-  RETURN_RESULT_OR_FAILURE(isolate, ElementsAccessor::ForKind(kind)->Fill(
-                                        array, obj_value, start, end));
+  RETURN_RESULT_OR_FAILURE(
+      isolate, ElementsAccessor::ForKind(kind)->Fill(array, obj_value,
+                                                     static_cast<size_t>(start),
+                                                     static_cast<size_t>(end)));
 }
 
 BUILTIN(TypedArrayPrototypeIncludes) {
@@ -216,7 +220,7 @@ BUILTIN(TypedArrayPrototypeIncludes) {
 
   if (args.length() < 2) return ReadOnlyRoots(isolate).false_value();
 
-  int64_t len = array->GetLength();
+  int64_t len = static_cast<int64_t>(array->GetLength());
   if (len == 0) return ReadOnlyRoots(isolate).false_value();
 
   int64_t index = 0;
@@ -229,8 +233,9 @@ BUILTIN(TypedArrayPrototypeIncludes) {
 
   Handle<Object> search_element = args.atOrUndefined(isolate, 1);
   ElementsAccessor* elements = array->GetElementsAccessor();
-  Maybe<bool> result =
-      elements->IncludesValue(isolate, array, search_element, index, len);
+  Maybe<bool> result = elements->IncludesValue(isolate, array, search_element,
+                                               static_cast<size_t>(index),
+                                               static_cast<size_t>(len));
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
@@ -244,7 +249,7 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
       isolate, array,
       JSTypedArray::Validate(isolate, args.receiver(), method_name));
 
-  int64_t len = array->GetLength();
+  int64_t len = static_cast<int64_t>(array->GetLength());
   if (len == 0) return Smi::FromInt(-1);
 
   int64_t index = 0;
@@ -263,8 +268,9 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
 
   Handle<Object> search_element = args.atOrUndefined(isolate, 1);
   ElementsAccessor* elements = array->GetElementsAccessor();
-  Maybe<int64_t> result =
-      elements->IndexOfValue(isolate, array, search_element, index, len);
+  Maybe<int64_t> result = elements->IndexOfValue(isolate, array, search_element,
+                                                 static_cast<size_t>(index),
+                                                 static_cast<size_t>(len));
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }
@@ -278,7 +284,7 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
       isolate, array,
       JSTypedArray::Validate(isolate, args.receiver(), method_name));
 
-  int64_t len = array->GetLength();
+  int64_t len = static_cast<int64_t>(array->GetLength());
   if (len == 0) return Smi::FromInt(-1);
 
   int64_t index = len - 1;
@@ -300,8 +306,8 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
 
   Handle<Object> search_element = args.atOrUndefined(isolate, 1);
   ElementsAccessor* elements = array->GetElementsAccessor();
-  Maybe<int64_t> result =
-      elements->LastIndexOfValue(array, search_element, index);
+  Maybe<int64_t> result = elements->LastIndexOfValue(
+      array, search_element, static_cast<size_t>(index));
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }

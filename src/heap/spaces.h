@@ -233,11 +233,13 @@ class Page : public MemoryChunk {
   // is in fact in a page.
   static Page* FromAddress(Address addr) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(addr & ~kPageAlignmentMask);
+    return reinterpret_cast<Page*>(addr &
+                                   static_cast<Address>(~kPageAlignmentMask));
   }
   static Page* FromHeapObject(HeapObject o) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(o.ptr() & ~kAlignmentMask);
+    return reinterpret_cast<Page*>(o.ptr() &
+                                   static_cast<Address>(~kAlignmentMask));
   }
 
   static Page* cast(MemoryChunk* chunk) {
@@ -439,7 +441,7 @@ class LocalAllocationBuffer {
   // InvalidBuffer if the result indicates a retry.
   static inline LocalAllocationBuffer FromResult(Heap* heap,
                                                  AllocationResult result,
-                                                 intptr_t size);
+                                                 size_t size);
 
   ~LocalAllocationBuffer() { CloseAndMakeIterable(); }
 

@@ -251,7 +251,7 @@ class S128ImmediateParameter {
   S128ImmediateParameter() = default;
   const std::array<uint8_t, 16>& immediate() const { return immediate_; }
   const uint8_t* data() const { return immediate_.data(); }
-  uint8_t operator[](int x) const { return immediate_[x]; }
+  uint8_t operator[](int x) const { return immediate_[static_cast<size_t>(x)]; }
 
  private:
   std::array<uint8_t, 16> immediate_;

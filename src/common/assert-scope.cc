@@ -19,7 +19,7 @@ template <PerThreadAssertType kType>
 using PerThreadDataBit = base::BitField<bool, kType, 1>;
 
 // Thread-local storage for assert data. Default all asserts to "allow".
-thread_local uint32_t current_per_thread_assert_data(~0);
+thread_local uint32_t current_per_thread_assert_data(~0u);
 
 }  // namespace
 

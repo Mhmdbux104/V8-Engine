@@ -292,9 +292,9 @@ class CTypeInfo {
                   static_cast<SequenceType>((identifier >> 8) & 255),
                   static_cast<Flags>(identifier & 255)) {}
   constexpr Identifier GetId() const {
-    return static_cast<uint8_t>(type_) << 16 |
-           static_cast<uint8_t>(sequence_type_) << 8 |
-           static_cast<uint8_t>(flags_);
+    return static_cast<Identifier>(static_cast<uint8_t>(type_) << 16 |
+                                   static_cast<uint8_t>(sequence_type_) << 8 |
+                                   static_cast<uint8_t>(flags_));
   }
 
   constexpr Type GetType() const { return type_; }
@@ -480,7 +480,7 @@ class V8_EXPORT CFunction {
         if (diff_index >= 0) {
           return OverloadResolution::kImpossible;
         }
-        diff_index = i;
+        diff_index = static_cast<int>(i);
 
         // We only support overload resolution between sequence types.
         if (ArgumentInfo(i).GetSequenceType() ==

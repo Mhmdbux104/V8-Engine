@@ -32,17 +32,18 @@ V8_BASE_EXPORT void StrNCpy(base::Vector<char> dest, const char* src, size_t n);
 // Returns the value (0 .. 15) of a hexadecimal character c.
 // If c is not a legal hexadecimal character, returns a value < 0.
 inline int HexValue(uc32 c) {
+  static_assert(std::is_unsigned_v<decltype(c)>, "relying on wraparound below");
   c -= '0';
-  if (static_cast<unsigned>(c) <= 9) return c;
+  if (c <= 9) return static_cast<int>(c);
   c = (c | 0x20) - ('a' - '0');  // detect 0x11..0x16 and 0x31..0x36.
-  if (static_cast<unsigned>(c) <= 5) return c + 10;
+  if (c <= 5) return static_cast<int>(c) + 10;
   return -1;
 }
 
 inline char HexCharOfValue(int value) {
   DCHECK(0 <= value && value <= 16);
-  if (value < 10) return value + '0';
-  return value - 10 + 'A';
+  if (value < 10) return static_cast<char>(value + '0');
+  return static_cast<char>(value - 10 + 'A');
 }
 
 }  // namespace base

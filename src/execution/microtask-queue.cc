@@ -261,7 +261,7 @@ Microtask MicrotaskQueue::get(intptr_t index) const {
 
 void MicrotaskQueue::ResizeBuffer(intptr_t new_capacity) {
   DCHECK_LE(size_, new_capacity);
-  Address* new_ring_buffer = new Address[new_capacity];
+  Address* new_ring_buffer = new Address[static_cast<size_t>(new_capacity)];
   for (intptr_t i = 0; i < size_; ++i) {
     new_ring_buffer[i] = ring_buffer_[(start_ + i) % capacity_];
   }

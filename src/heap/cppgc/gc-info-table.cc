@@ -105,7 +105,8 @@ void GCInfoTable::Resize() {
   // Recommit old area as read-only.
   if (read_only_table_end_ != current_table_end) {
     DCHECK_GT(current_table_end, read_only_table_end_);
-    const size_t read_only_delta = current_table_end - read_only_table_end_;
+    const size_t read_only_delta =
+        static_cast<size_t>(current_table_end - read_only_table_end_);
     CHECK(page_allocator_->SetPermissions(read_only_table_end_, read_only_delta,
                                           PageAllocator::kRead));
     read_only_table_end_ += read_only_delta;

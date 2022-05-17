@@ -57,14 +57,14 @@ class V8_NODISCARD ScopedList final {
   int length() const { return static_cast<int>(end_ - start_); }
 
   const T& at(int i) const {
-    size_t index = start_ + i;
+    size_t index = start_ + static_cast<size_t>(i);
     DCHECK_LE(start_, index);
     DCHECK_LT(index, buffer_.size());
     return *reinterpret_cast<T*>(&buffer_[index]);
   }
 
   T& at(int i) {
-    size_t index = start_ + i;
+    size_t index = start_ + static_cast<size_t>(i);
     DCHECK_LE(start_, index);
     DCHECK_LT(index, buffer_.size());
     return *reinterpret_cast<T*>(&buffer_[index]);
@@ -72,7 +72,7 @@ class V8_NODISCARD ScopedList final {
 
   base::Vector<const T> ToConstVector() const {
     T* data = reinterpret_cast<T*>(buffer_.data() + start_);
-    return base::Vector<const T>(data, length());
+    return base::Vector<const T>(data, static_cast<size_t>(length()));
   }
 
   void Add(const T& value) {

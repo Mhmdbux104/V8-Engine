@@ -37,7 +37,7 @@ FreeSpace FreeListCategory::PickNodeFromList(size_t minimum_size,
     return FreeSpace();
   }
   set_top(node.next());
-  *node_size = node.Size();
+  *node_size = static_cast<size_t>(node.Size());
   UpdateCountersAfterAllocation(*node_size);
   return node;
 }
@@ -48,7 +48,7 @@ FreeSpace FreeListCategory::SearchForNodeInList(size_t minimum_size,
   for (FreeSpace cur_node = top(); !cur_node.is_null();
        cur_node = cur_node.next()) {
     DCHECK(Page::FromHeapObject(cur_node)->CanAllocate());
-    size_t size = cur_node.size(kRelaxedLoad);
+    size_t size = static_cast<size_t>(cur_node.size(kRelaxedLoad));
     if (size >= minimum_size) {
       DCHECK_GE(available_, size);
       UpdateCountersAfterAllocation(size);
@@ -176,7 +176,8 @@ FreeListMany::FreeListMany() {
   number_of_categories_ = kNumberOfCategories;
   last_category_ = number_of_categories_ - 1;
   min_block_size_ = kMinBlockSize;
-  categories_ = new FreeListCategory*[number_of_categories_]();
+  categories_ =
+      new FreeListCategory*[static_cast<size_t>(number_of_categories_)]();
 
   Reset();
 }
@@ -511,7 +512,7 @@ size_t FreeListCategory::SumFreeList() {
                                               ->isolate()
                                               ->root(RootIndex::kFreeSpaceMap)
                                               .ptr()));
-    sum += cur.size(kRelaxedLoad);
+    sum += static_cast<size_t>(cur.size(kRelaxedLoad));
     cur = cur.next();
   }
   return sum;

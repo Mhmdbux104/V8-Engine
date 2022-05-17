@@ -255,8 +255,9 @@ void Worklist<EntryType, SegmentSize>::Segment::Pop(EntryType* entry) {
 template <typename EntryType, uint16_t SegmentSize>
 template <typename Callback>
 void Worklist<EntryType, SegmentSize>::Segment::Update(Callback callback) {
-  size_t new_index = 0;
-  for (size_t i = 0; i < index_; i++) {
+  using IndexType = decltype(index_);
+  IndexType new_index = 0;
+  for (IndexType i = 0; i < index_; i++) {
     if (callback(entries_[i], &entries_[new_index])) {
       new_index++;
     }

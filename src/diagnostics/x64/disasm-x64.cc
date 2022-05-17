@@ -320,7 +320,7 @@ class DisassemblerX64 {
 
   const NameConverter& converter_;
   v8::base::EmbeddedVector<char, 128> tmp_buffer_;
-  unsigned int tmp_buffer_pos_;
+  size_t tmp_buffer_pos_;
   bool abort_on_unimplemented_;
   // Prefixes parsed
   byte rex_;
@@ -502,7 +502,7 @@ void DisassemblerX64::AppendToBuffer(const char* format, ...) {
   va_start(args, format);
   int result = v8::base::VSNPrintF(buf, format, args);
   va_end(args);
-  tmp_buffer_pos_ += result;
+  tmp_buffer_pos_ += static_cast<size_t>(result);
 }
 
 void DisassemblerX64::TryAppendRootRelativeName(int offset) {
@@ -2769,15 +2769,17 @@ int DisassemblerX64::InstructionDecode(v8::base::Vector<char> out_buffer,
   int outp = 0;
   // Instruction bytes.
   for (byte* bp = instr; bp < data; bp++) {
-    outp += v8::base::SNPrintF(out_buffer + outp, "%02x", *bp);
+    outp +=
+        v8::base::SNPrintF(out_buffer + static_cast<size_t>(outp), "%02x", *bp);
   }
   // Indent instruction, leaving space for 10 bytes, i.e. 20 characters in hex.
   // 10-byte mov is (probably) the largest we emit.
   while (outp < 20) {
-    outp += v8::base::SNPrintF(out_buffer + outp, "  ");
+    outp += v8::base::SNPrintF(out_buffer + static_cast<size_t>(outp), "  ");
   }
 
-  outp += v8::base::SNPrintF(out_buffer + outp, " %s", tmp_buffer_.begin());
+  outp += v8::base::SNPrintF(out_buffer + static_cast<size_t>(outp), " %s",
+                             tmp_buffer_.begin());
   return instr_len;
 }
 

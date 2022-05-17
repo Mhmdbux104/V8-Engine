@@ -32,7 +32,7 @@ const bool kStackTypeArray = true;
 void EscapeAndAppendString(const char* value, std::string* result) {
   *result += '"';
   while (*value) {
-    unsigned char c = *value++;
+    char c = *value++;
     switch (c) {
       case '\b':
         *result += "\\b";
@@ -56,7 +56,7 @@ void EscapeAndAppendString(const char* value, std::string* result) {
         *result += "\\\\";
         break;
       default:
-        if (c < '\x20' || c == '\x7F') {
+        if (static_cast<unsigned char>(c) < '\x20' || c == '\x7F') {
           char number_buffer[8];
           base::OS::SNPrintF(number_buffer, arraysize(number_buffer), "\\u%04X",
                              static_cast<unsigned>(c));

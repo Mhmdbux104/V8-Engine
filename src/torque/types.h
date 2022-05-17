@@ -910,12 +910,14 @@ struct Signature {
       const Signature& other,
       ParameterMode mode = ParameterMode::kProcessImplicit) const;
   TypeVector GetImplicitTypes() const {
-    return TypeVector(parameter_types.types.begin(),
-                      parameter_types.types.begin() + implicit_count);
+    return TypeVector(
+        parameter_types.types.begin(),
+        parameter_types.types.begin() + static_cast<int>(implicit_count));
   }
   TypeVector GetExplicitTypes() const {
-    return TypeVector(parameter_types.types.begin() + implicit_count,
-                      parameter_types.types.end());
+    return TypeVector(
+        parameter_types.types.begin() + static_cast<int>(implicit_count),
+        parameter_types.types.end());
   }
   bool HasContextParameter() const;
 };
@@ -933,6 +935,7 @@ TypeVector LowerParameterTypes(const ParameterTypes& parameter_types,
 
 base::Optional<std::tuple<size_t, std::string>> SizeOf(const Type* type);
 bool IsAnyUnsignedInteger(const Type* type);
+bool IsAnySignedInteger(const Type* type);
 bool IsAllowedAsBitField(const Type* type);
 bool IsPointerSizeIntegralType(const Type* type);
 bool Is32BitIntegralType(const Type* type);

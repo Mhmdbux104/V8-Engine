@@ -79,7 +79,8 @@ TracingController::~TracingController() {
   {
     // Free memory for category group names allocated via strdup.
     base::MutexGuard lock(mutex_.get());
-    for (size_t i = g_category_index - 1; i >= g_num_builtin_categories; --i) {
+    for (intptr_t i = g_category_index - 1; i >= g_num_builtin_categories;
+         --i) {
       const char* group = g_category_groups[i];
       g_category_groups[i] = nullptr;
       free(const_cast<char*>(group));
@@ -283,11 +284,12 @@ void TracingController::UpdateCategoryGroupEnabledFlag(size_t category_index) {
 
   base::Relaxed_Store(reinterpret_cast<base::Atomic8*>(
                           g_category_group_enabled + category_index),
-                      enabled_flag);
+                      static_cast<base::Atomic8>(enabled_flag));
 }
 
 void TracingController::UpdateCategoryGroupEnabledFlags() {
-  size_t category_index = base::Acquire_Load(&g_category_index);
+  size_t category_index =
+      static_cast<size_t>(base::Acquire_Load(&g_category_index));
   for (size_t i = 0; i < category_index; i++) UpdateCategoryGroupEnabledFlag(i);
 }
 
@@ -297,7 +299,8 @@ const uint8_t* TracingController::GetCategoryGroupEnabled(
   DCHECK(!strchr(category_group, '"'));
 
   // The g_category_groups is append only, avoid using a lock for the fast path.
-  size_t category_index = base::Acquire_Load(&g_category_index);
+  size_t category_index =
+      static_cast<size_t>(base::Acquire_Load(&g_category_index));
 
   // Search for pre-existing category group.
   for (size_t i = 0; i < category_index; ++i) {
@@ -311,7 +314,7 @@ const uint8_t* TracingController::GetCategoryGroupEnabled(
 
   // Check the list again with lock in hand.
   unsigned char* category_group_enabled = nullptr;
-  category_index = base::Acquire_Load(&g_category_index);
+  category_index = static_cast<size_t>(base::Acquire_Load(&g_category_index));
   for (size_t i = 0; i < category_index; ++i) {
     if (strcmp(g_category_groups[i], category_group) == 0) {
       return &g_category_group_enabled[i];
@@ -334,7 +337,8 @@ const uint8_t* TracingController::GetCategoryGroupEnabled(
     UpdateCategoryGroupEnabledFlag(category_index);
     category_group_enabled = &g_category_group_enabled[category_index];
     // Update the max index now.
-    base::Release_Store(&g_category_index, category_index + 1);
+    base::Release_Store(&g_category_index,
+                        static_cast<base::AtomicWord>(category_index + 1));
   } else {
     category_group_enabled =
         &g_category_group_enabled[g_category_categories_exhausted];

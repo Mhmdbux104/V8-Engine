@@ -96,8 +96,8 @@ std::string FormatHex(Digits X) {
   if (X.len() == 0) return "0";
   digit_t msd = X.msd();
   const int msd_leading_zeros = CountLeadingZeros(msd);
-  const size_t bit_length = X.len() * kDigitBits - msd_leading_zeros;
-  const size_t chars = DIV_CEIL(bit_length, 4);
+  const int bit_length = X.len() * kDigitBits - msd_leading_zeros;
+  const size_t chars = static_cast<size_t>(DIV_CEIL(bit_length, 4));
 
   if (chars > 100000) {
     return std::string("<BigInt with ") + std::to_string(bit_length) +
@@ -107,19 +107,19 @@ std::string FormatHex(Digits X) {
   std::unique_ptr<char[]> result(new char[chars]);
   for (size_t i = 0; i < chars; i++) result[i] = '?';
   // Print the number into the string, starting from the last position.
-  int pos = static_cast<int>(chars - 1);
+  size_t pos = chars;
   for (int i = 0; i < X.len() - 1; i++) {
     digit_t d = X[i];
     for (int j = 0; j < kCharsPerDigit; j++) {
-      result[pos--] = kConversionChars[d & 15];
+      result[--pos] = kConversionChars[d & 15];
       d = static_cast<digit_t>(d >> 4u);
     }
   }
   while (msd != 0) {
-    result[pos--] = kConversionChars[msd & 15];
+    result[--pos] = kConversionChars[msd & 15];
     msd = static_cast<digit_t>(msd >> 4u);
   }
-  CHECK(pos == -1);
+  CHECK(pos == 0);
   return std::string(result.get(), chars);
 }
 
@@ -163,8 +163,8 @@ class Runner {
     error_ = true;
   }
 
-  void AssertEquals(Digits X, int radix, char* expected, int expected_length,
-                    char* actual, int actual_length) {
+  void AssertEquals(Digits X, int radix, char* expected, size_t expected_length,
+                    char* actual, size_t actual_length) {
     if (expected_length == actual_length &&
         std::memcmp(expected, actual, actual_length) == 0) {
       return;
@@ -176,7 +176,7 @@ class Runner {
     error_ = true;
   }
 
-  void AssertEquals(const char* input, int input_length, int radix,
+  void AssertEquals(const char* input, size_t input_length, int radix,
                     Digits expected, Digits actual) {
     if (Compare(expected, actual) == 0) return;
     std::cerr << "Input:    " << std::string(input, input_length) << "\n";
@@ -398,14 +398,17 @@ class Runner {
         int chars_required = ToStringResultLength(X, radix, false);
         int result_len = chars_required;
         int reference_len = chars_required;
-        std::unique_ptr<char[]> result(new char[result_len]);
-        std::unique_ptr<char[]> reference(new char[reference_len]);
+        std::unique_ptr<char[]> result(
+            new char[static_cast<size_t>(result_len)]);
+        std::unique_ptr<char[]> reference(
+            new char[static_cast<size_t>(reference_len)]);
         processor()->ToStringImpl(result.get(), &result_len, X, radix, false,
                                   true);
         processor()->ToStringImpl(reference.get(), &reference_len, X, radix,
                                   false, false);
-        AssertEquals(X, radix, reference.get(), reference_len, result.get(),
-                     result_len);
+        AssertEquals(X, radix, reference.get(),
+                     static_cast<size_t>(reference_len), result.get(),
+                     static_cast<size_t>(result_len));
         if (error_) return;
         (*count)++;
       }
@@ -431,19 +434,20 @@ class Runner {
       int radix_index = (rng_.NextUint64() & 31);
       int radix = radixes[radix_index];
       int num_chars = std::round(size * kDigitBits / std::log2(radix));
-      std::unique_ptr<char[]> chars(new char[num_chars]);
+      std::unique_ptr<char[]> chars(new char[static_cast<size_t>(num_chars)]);
       GenerateRandomString(chars.get(), num_chars, radix);
       FromStringAccumulator accumulator(kMaxDigits);
       FromStringAccumulator ref_accumulator(kMaxDigits);
       const char* start = chars.get();
       const char* end = chars.get() + num_chars;
-      accumulator.Parse(start, end, radix);
-      ref_accumulator.Parse(start, end, radix);
+      accumulator.Parse(start, end, static_cast<digit_t>(radix));
+      ref_accumulator.Parse(start, end, static_cast<digit_t>(radix));
       ScratchDigits result(accumulator.ResultLength());
       ScratchDigits reference(ref_accumulator.ResultLength());
       processor()->FromStringLarge(result, &accumulator);
       processor()->FromStringClassic(reference, &ref_accumulator);
-      AssertEquals(start, num_chars, radix, result, reference);
+      AssertEquals(start, static_cast<size_t>(num_chars), radix, result,
+                   reference);
       if (error_) return;
       (*count)++;
     }
@@ -460,21 +464,23 @@ class Runner {
         int radix = 1 << bits;
         int chars_required = ToStringResultLength(X, radix, false);
         int string_len = chars_required;
-        std::unique_ptr<char[]> chars(new char[string_len]);
+        std::unique_ptr<char[]> chars(
+            new char[static_cast<size_t>(string_len)]);
         processor()->ToStringImpl(chars.get(), &string_len, X, radix, false,
                                   true);
         // Fill any remaining allocated characters with garbage to test that
         // too.
         for (int i = string_len; i < chars_required; i++) {
-          chars[i] = '?';
+          chars[static_cast<size_t>(i)] = '?';
         }
         const char* start = chars.get();
         const char* end = start + chars_required;
         FromStringAccumulator accumulator(kMaxDigits);
-        accumulator.Parse(start, end, radix);
+        accumulator.Parse(start, end, static_cast<digit_t>(radix));
         ScratchDigits result(accumulator.ResultLength());
         processor()->FromString(result, &accumulator);
-        AssertEquals(start, chars_required, radix, X, result);
+        AssertEquals(start, static_cast<size_t>(chars_required), radix, X,
+                     result);
         if (error_) return;
         (*count)++;
       }

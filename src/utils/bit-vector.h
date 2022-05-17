@@ -37,7 +37,7 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
       }
 
       // Skip zeroed bits.
-      uintptr_t trailing_zeros = base::bits::CountTrailingZeros(current_value_);
+      int trailing_zeros = base::bits::CountTrailingZeros(current_value_);
       current_ += trailing_zeros;
       current_value_ >>= trailing_zeros;
 
@@ -101,7 +101,7 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
       : length_(length), data_length_(SizeFor(length)), data_(0) {
     DCHECK_LE(0, length);
     if (!is_inline()) {
-      data_.ptr_ = zone->NewArray<uintptr_t>(data_length_);
+      data_.ptr_ = zone->NewArray<uintptr_t>(static_cast<size_t>(data_length_));
       Clear();
     }
     // Otherwise, clearing is implicit
@@ -112,7 +112,7 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
         data_length_(other.data_length_),
         data_(other.data_.inline_) {
     if (!is_inline()) {
-      data_.ptr_ = zone->NewArray<uintptr_t>(data_length_);
+      data_.ptr_ = zone->NewArray<uintptr_t>(static_cast<size_t>(data_length_));
       for (int i = 0; i < other.data_length_; i++) {
         data_.ptr_[i] = other.data_.ptr_[i];
       }
@@ -150,7 +150,8 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
 
       // Make sure the new data length is large enough to need allocation.
       DCHECK_GT(new_data_length, kDataLengthForInline);
-      data_.ptr_ = zone->NewArray<uintptr_t>(new_data_length);
+      data_.ptr_ =
+          zone->NewArray<uintptr_t>(static_cast<size_t>(new_data_length));
       data_length_ = new_data_length;
 
       // Copy over the data.
@@ -189,9 +190,10 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
     // which is observable if we resize it or copy from it. If this is a
     // problem, we should clear the high bits either on add, or on resize/copy.
     if (is_inline()) {
-      data_.inline_ = -1;
+      data_.inline_ = ~uintptr_t{0};
     } else {
-      memset(data_.ptr_, -1, sizeof(uintptr_t) * data_length_);
+      memset(data_.ptr_, -1,
+             sizeof(uintptr_t) * static_cast<size_t>(data_length_));
     }
   }
 
@@ -366,8 +368,8 @@ class GrowableBitVector {
 
   void EnsureCapacity(int value, Zone* zone) {
     if (InBitsRange(value)) return;
-    int new_length =
-        base::bits::RoundUpToPowerOfTwo32(static_cast<uint32_t>(value));
+    int new_length = static_cast<int>(
+        base::bits::RoundUpToPowerOfTwo32(static_cast<uint32_t>(value)));
     new_length = std::min(new_length, kInitialLength);
     while (new_length <= value) new_length *= 2;
     bits_.Resize(new_length, zone);

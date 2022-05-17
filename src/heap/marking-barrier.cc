@@ -105,7 +105,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
               descriptor_array.GetDescriptorSlot(0));
   }
   const int16_t old_marked = descriptor_array.UpdateNumberOfMarkedDescriptors(
-      collector_->epoch(), number_of_own_descriptors);
+      collector_->epoch(), static_cast<int16_t>(number_of_own_descriptors));
   if (old_marked < number_of_own_descriptors) {
     // This marks the range from [old_marked, number_of_own_descriptors) instead
     // of registering weak slots which may temporarily hold alive more objects

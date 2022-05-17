@@ -29,7 +29,7 @@ int PlatformEmbeddedFileWriterBase::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-int DataDirectiveSize(DataDirective directive) {
+uint32_t DataDirectiveSize(DataDirective directive) {
   switch (directive) {
     case kByte:
       return 1;

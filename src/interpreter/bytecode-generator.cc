@@ -217,10 +217,10 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
   void RecordCommand(Command command, Statement* statement) {
     int token = GetTokenForCommand(command, statement);
 
-    DCHECK_LT(token, deferred_.size());
-    DCHECK_EQ(deferred_[token].command, command);
-    DCHECK_EQ(deferred_[token].statement, statement);
-    DCHECK_EQ(deferred_[token].token, token);
+    DCHECK_LT(static_cast<size_t>(token), deferred_.size());
+    DCHECK_EQ(deferred_[static_cast<size_t>(token)].command, command);
+    DCHECK_EQ(deferred_[static_cast<size_t>(token)].statement, statement);
+    DCHECK_EQ(deferred_[static_cast<size_t>(token)].token, token);
 
     if (CommandUsesAccumulator(command)) {
       builder()->StoreAccumulatorInRegister(result_register_);
@@ -4399,7 +4399,7 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
       }
       if (pattern->builder()->has_rest_property() || !value_name) {
         if (pattern->builder()->has_rest_property()) {
-          value_key = rest_runtime_callargs[i + 1];
+          value_key = rest_runtime_callargs[static_cast<size_t>(i + 1)];
         } else {
           value_key = register_allocator()->NewRegister();
         }
@@ -5548,7 +5548,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     } else {
       // FIXME(v8:5690): Support final spreads for eval.
       DCHECK_GE(receiver_arg_count, 0);
-      builder()->MoveRegister(args[receiver_arg_count], runtime_call_args[1]);
+      builder()->MoveRegister(args[static_cast<size_t>(receiver_arg_count)],
+                              runtime_call_args[1]);
     }
     builder()
         ->MoveRegister(callee, runtime_call_args[0])

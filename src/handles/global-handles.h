@@ -282,7 +282,7 @@ class EternalHandles final {
   // Rebuilds new space list.
   void PostGarbageCollectionProcessing();
 
-  size_t handles_count() const { return size_; }
+  size_t handles_count() const { return static_cast<size_t>(size_); }
 
  private:
   static const int kInvalidIndex = -1;
@@ -294,7 +294,7 @@ class EternalHandles final {
   // ObjectSlot in order to avoid #including slots.h in this header file.
   inline Address* GetLocation(int index) {
     DCHECK(index >= 0 && index < size_);
-    return &blocks_[index >> kShift][index & kMask];
+    return &blocks_[static_cast<size_t>(index >> kShift)][index & kMask];
   }
 
   int size_ = 0;

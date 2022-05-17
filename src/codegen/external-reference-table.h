@@ -72,7 +72,7 @@ class ExternalReferenceTable {
   const char* NameFromOffset(uint32_t offset) {
     DCHECK_EQ(offset % kEntrySize, 0);
     DCHECK_LT(offset, kSizeInBytes);
-    int index = offset / kEntrySize;
+    uint32_t index = offset / kEntrySize;
     return name(index);
   }
 

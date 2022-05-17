@@ -116,7 +116,8 @@ class WasmValue {
 
   WasmValue(byte* raw_bytes, ValueType type) : type_(type), bit_pattern_{} {
     DCHECK(type_.is_numeric());
-    memcpy(bit_pattern_, raw_bytes, type.value_kind_size());
+    memcpy(bit_pattern_, raw_bytes,
+           static_cast<size_t>(type.value_kind_size()));
   }
 
   WasmValue(Handle<Object> ref, ValueType type) : type_(type), bit_pattern_{} {
@@ -139,15 +140,16 @@ class WasmValue {
   bool operator==(const WasmValue& other) const {
     return type_ == other.type_ &&
            !memcmp(bit_pattern_, other.bit_pattern_,
-                   type_.is_reference() ? sizeof(Handle<Object>)
-                                        : type_.value_kind_size());
+                   type_.is_reference()
+                       ? sizeof(Handle<Object>)
+                       : static_cast<size_t>(type_.value_kind_size()));
   }
 
   void CopyTo(byte* to) const {
     static_assert(sizeof(float) == sizeof(Float32));
     static_assert(sizeof(double) == sizeof(Float64));
     DCHECK(type_.is_numeric());
-    memcpy(to, bit_pattern_, type_.value_kind_size());
+    memcpy(to, bit_pattern_, static_cast<size_t>(type_.value_kind_size()));
   }
 
   // If {packed_type.is_packed()}, create a new value of {packed_type()}.
@@ -193,7 +195,7 @@ class WasmValue {
       case kS128: {
         std::stringstream stream;
         stream << "0x" << std::hex;
-        for (int8_t byte : bit_pattern_) {
+        for (uint8_t byte : bit_pattern_) {
           if (!(byte & 0xf0)) stream << '0';
           stream << byte;
         }

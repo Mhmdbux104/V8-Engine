@@ -626,12 +626,12 @@ struct ParameterList {
 
   static ParameterList Empty() { return {}; }
   std::vector<TypeExpression*> GetImplicitTypes() {
-    return std::vector<TypeExpression*>(types.begin(),
-                                        types.begin() + implicit_count);
+    return std::vector<TypeExpression*>(
+        types.begin(), types.begin() + static_cast<ptrdiff_t>(implicit_count));
   }
   std::vector<TypeExpression*> GetExplicitTypes() {
-    return std::vector<TypeExpression*>(types.begin() + implicit_count,
-                                        types.end());
+    return std::vector<TypeExpression*>(
+        types.begin() + static_cast<ptrdiff_t>(implicit_count), types.end());
   }
 };
 

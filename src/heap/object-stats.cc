@@ -53,7 +53,8 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
     size_t tagged_fields_count_in_object =
         *tagged_fields_count_ - old_pointer_fields_count;
 
-    int object_size_in_words = host.Size(cage_base()) / kTaggedSize;
+    size_t object_size_in_words =
+        static_cast<size_t>(host.Size(cage_base()) / kTaggedSize);
     DCHECK_LE(tagged_fields_count_in_object, object_size_in_words);
     size_t raw_fields_count_in_object =
         object_size_in_words - tagged_fields_count_in_object;
@@ -76,9 +77,9 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
       raw_fields_count_in_object -= kDoubleSize / kTaggedSize;
       *boxed_double_fields_count_ += 1;
     } else if (host.IsSeqString(cage_base())) {
-      int string_data = SeqString::cast(host).length(kAcquireLoad) *
-                        (String::cast(host).IsOneByteRepresentation() ? 1 : 2) /
-                        kTaggedSize;
+      size_t string_data = static_cast<size_t>(
+          SeqString::cast(host).length(kAcquireLoad) *
+          (String::cast(host).IsOneByteRepresentation() ? 1 : 2) / kTaggedSize);
       DCHECK_LE(string_data, raw_fields_count_in_object);
       raw_fields_count_in_object -= string_data;
       *string_data_count_ += string_data;
@@ -142,7 +143,8 @@ FieldStatsCollector::GetInobjectFieldStats(Map map) {
   }
   // Iterate descriptor array and calculate stats.
   JSObjectFieldStats stats;
-  stats.embedded_fields_count_ = JSObject::GetEmbedderFieldCount(map);
+  stats.embedded_fields_count_ =
+      static_cast<uint32_t>(JSObject::GetEmbedderFieldCount(map));
   if (!map.is_dictionary_map()) {
     DescriptorArray descriptors = map.instance_descriptors();
     for (InternalIndex descriptor : map.IterateOwnDescriptors()) {
@@ -193,7 +195,8 @@ V8_NOINLINE static void PrintJSONArray(size_t* array, const int len) {
 
 V8_NOINLINE static void DumpJSONArray(std::stringstream& stream, size_t* array,
                                       const int len) {
-  stream << PrintCollection(base::Vector<size_t>(array, len));
+  stream << PrintCollection(
+      base::Vector<size_t>(array, static_cast<size_t>(len)));
 }
 
 void ObjectStats::PrintKeyAndId(const char* key, int gc_count) {
@@ -483,17 +486,19 @@ template <typename Derived, typename Shape>
 void ObjectStatsCollectorImpl::RecordHashTableVirtualObjectStats(
     HeapObject parent, HashTable<Derived, Shape> hash_table,
     ObjectStats::VirtualInstanceType type) {
-  size_t over_allocated =
+  size_t over_allocated = static_cast<size_t>(
       (hash_table.Capacity() -
        (hash_table.NumberOfElements() + hash_table.NumberOfDeletedElements())) *
-      HashTable<Derived, Shape>::kEntrySize * kTaggedSize;
-  RecordVirtualObjectStats(parent, hash_table, type, hash_table.Size(),
+      HashTable<Derived, Shape>::kEntrySize * kTaggedSize);
+  RecordVirtualObjectStats(parent, hash_table, type,
+                           static_cast<size_t>(hash_table.Size()),
                            over_allocated);
 }
 
 bool ObjectStatsCollectorImpl::RecordSimpleVirtualObjectStats(
     HeapObject parent, HeapObject obj, ObjectStats::VirtualInstanceType type) {
-  return RecordVirtualObjectStats(parent, obj, type, obj.Size(cage_base()),
+  return RecordVirtualObjectStats(parent, obj, type,
+                                  static_cast<size_t>(obj.Size(cage_base())),
                                   ObjectStats::kNoOverAllocation, kCheckCow);
 }
 
@@ -530,9 +535,10 @@ void ObjectStatsCollectorImpl::RecordVirtualAllocationSiteDetails(
                                    ObjectStats::JS_ARRAY_BOILERPLATE_TYPE);
     // Array boilerplates cannot have properties.
   } else {
-    RecordVirtualObjectStats(
-        site, boilerplate, ObjectStats::JS_OBJECT_BOILERPLATE_TYPE,
-        boilerplate.Size(), ObjectStats::kNoOverAllocation);
+    RecordVirtualObjectStats(site, boilerplate,
+                             ObjectStats::JS_OBJECT_BOILERPLATE_TYPE,
+                             static_cast<size_t>(boilerplate.Size()),
+                             ObjectStats::kNoOverAllocation);
     if (boilerplate.HasFastProperties()) {
       // We'll mis-classify the empty_property_array here. Given that there is a
       // single instance, this is negligible.
@@ -593,12 +599,13 @@ void ObjectStatsCollectorImpl::RecordVirtualJSObjectDetails(JSObject object) {
   if (object.HasFastProperties()) {
     PropertyArray properties = object.property_array();
     if (properties != ReadOnlyRoots(heap_).empty_property_array()) {
-      size_t over_allocated = object.map().UnusedPropertyFields() * kTaggedSize;
+      int over_allocated = object.map().UnusedPropertyFields() * kTaggedSize;
       RecordVirtualObjectStats(object, properties,
                                object.map().is_prototype_map()
                                    ? ObjectStats::PROTOTYPE_PROPERTY_ARRAY_TYPE
                                    : ObjectStats::OBJECT_PROPERTY_ARRAY_TYPE,
-                               properties.Size(), over_allocated);
+                               static_cast<size_t>(properties.Size()),
+                               static_cast<size_t>(over_allocated));
     }
   } else {
     NameDictionary properties = object.property_dictionary();
@@ -618,13 +625,14 @@ void ObjectStatsCollectorImpl::RecordVirtualJSObjectDetails(JSObject object) {
                            : ObjectStats::OBJECT_DICTIONARY_ELEMENTS_TYPE);
   } else if (object.IsJSArray()) {
     if (elements != ReadOnlyRoots(heap_).empty_fixed_array()) {
-      size_t element_size =
-          (elements.Size() - FixedArrayBase::kHeaderSize) / elements.length();
+      size_t element_size = static_cast<size_t>(
+          (elements.Size() - FixedArrayBase::kHeaderSize) / elements.length());
       uint32_t length = JSArray::cast(object).length().Number();
-      size_t over_allocated = (elements.length() - length) * element_size;
-      RecordVirtualObjectStats(object, elements,
-                               ObjectStats::ARRAY_ELEMENTS_TYPE,
-                               elements.Size(), over_allocated);
+      size_t over_allocated =
+          (static_cast<size_t>(elements.length()) - length) * element_size;
+      RecordVirtualObjectStats(
+          object, elements, ObjectStats::ARRAY_ELEMENTS_TYPE,
+          static_cast<size_t>(elements.Size()), over_allocated);
     }
   } else {
     RecordSimpleVirtualObjectStats(object, elements,
@@ -705,7 +713,7 @@ void ObjectStatsCollectorImpl::RecordVirtualFeedbackVectorDetails(
   while (it.HasNext()) {
     FeedbackSlot slot = it.Next();
     // Log the entry (or entries) taken up by this slot.
-    size_t slot_size = it.entry_size() * kTaggedSize;
+    size_t slot_size = static_cast<size_t>(it.entry_size() * kTaggedSize);
     stats_->RecordVirtualObjectStats(
         GetFeedbackSlotType(vector.Get(slot), it.kind(), heap_->isolate()),
         slot_size, ObjectStats::kNoOverAllocation);
@@ -732,8 +740,8 @@ void ObjectStatsCollectorImpl::RecordVirtualFixedArrayDetails(
     FixedArray array) {
   if (IsCowArray(array)) {
     RecordVirtualObjectStats(HeapObject(), array, ObjectStats::COW_ARRAY_TYPE,
-                             array.Size(), ObjectStats::kNoOverAllocation,
-                             kIgnoreCow);
+                             static_cast<size_t>(array.Size()),
+                             ObjectStats::kNoOverAllocation, kIgnoreCow);
   }
 }
 
@@ -784,9 +792,11 @@ void ObjectStatsCollectorImpl::CollectStatistics(
       }
       size_t over_allocated = ObjectStats::kNoOverAllocation;
       if (InstanceTypeChecker::IsJSObject(instance_type)) {
-        over_allocated = map.instance_size() - map.UsedInstanceSize();
+        over_allocated =
+            static_cast<size_t>(map.instance_size() - map.UsedInstanceSize());
       }
-      RecordObjectStats(obj, instance_type, obj.Size(cage_base()),
+      RecordObjectStats(obj, instance_type,
+                        static_cast<size_t>(obj.Size(cage_base())),
                         over_allocated);
       if (collect_field_stats == CollectFieldStats::kYes) {
         field_stats_collector_.RecordStats(obj);
@@ -1063,7 +1073,8 @@ void ObjectStatsCollectorImpl::RecordVirtualCodeDetails(Code code) {
 
 void ObjectStatsCollectorImpl::RecordVirtualContext(Context context) {
   if (context.IsNativeContext()) {
-    RecordObjectStats(context, NATIVE_CONTEXT_TYPE, context.Size());
+    RecordObjectStats(context, NATIVE_CONTEXT_TYPE,
+                      static_cast<size_t>(context.Size()));
     if (context.retained_maps().IsWeakArrayList(cage_base())) {
       RecordSimpleVirtualObjectStats(
           context, WeakArrayList::cast(context.retained_maps()),
@@ -1071,7 +1082,8 @@ void ObjectStatsCollectorImpl::RecordVirtualContext(Context context) {
     }
 
   } else if (context.IsFunctionContext()) {
-    RecordObjectStats(context, FUNCTION_CONTEXT_TYPE, context.Size());
+    RecordObjectStats(context, FUNCTION_CONTEXT_TYPE,
+                      static_cast<size_t>(context.Size()));
   } else {
     RecordSimpleVirtualObjectStats(HeapObject(), context,
                                    ObjectStats::OTHER_CONTEXT_TYPE);

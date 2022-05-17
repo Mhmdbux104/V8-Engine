@@ -193,9 +193,9 @@ WriteBarrierMode GetWriteBarrierMode(FixedArrayBase elements, ElementsKind kind,
 constexpr int kCopyToEndAndInitializeToHole = -1;
 
 void CopyObjectToObjectElements(Isolate* isolate, FixedArrayBase from_base,
-                                ElementsKind from_kind, uint32_t from_start,
+                                ElementsKind from_kind, int from_start,
                                 FixedArrayBase to_base, ElementsKind to_kind,
-                                uint32_t to_start, int raw_copy_size) {
+                                int to_start, int raw_copy_size) {
   ReadOnlyRoots roots(isolate);
   DCHECK(to_base.map() != roots.fixed_cow_array_map());
   DisallowGarbageCollection no_gc;
@@ -208,11 +208,11 @@ void CopyObjectToObjectElements(Isolate* isolate, FixedArrayBase from_base,
     int length = to_base.length() - start;
     if (length > 0) {
       MemsetTagged(FixedArray::cast(to_base).RawFieldOfElementAt(start),
-                   roots.the_hole_value(), length);
+                   roots.the_hole_value(), static_cast<size_t>(length));
     }
   }
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
   FixedArray from = FixedArray::cast(from_base);
   FixedArray to = FixedArray::cast(to_base);
@@ -229,32 +229,34 @@ void CopyObjectToObjectElements(Isolate* isolate, FixedArrayBase from_base,
 
 void CopyDictionaryToObjectElements(Isolate* isolate, FixedArrayBase from_base,
                                     uint32_t from_start, FixedArrayBase to_base,
-                                    ElementsKind to_kind, uint32_t to_start,
+                                    ElementsKind to_kind, int to_start,
                                     int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   NumberDictionary from = NumberDictionary::cast(from_base);
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
     DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
-    copy_size = from.max_number_key() + 1 - from_start;
+    copy_size = static_cast<int>(from.max_number_key() + 1 - from_start);
     int start = to_start + copy_size;
     int length = to_base.length() - start;
     if (length > 0) {
       MemsetTagged(FixedArray::cast(to_base).RawFieldOfElementAt(start),
-                   ReadOnlyRoots(isolate).the_hole_value(), length);
+                   ReadOnlyRoots(isolate).the_hole_value(),
+                   static_cast<size_t>(length));
     }
   }
   DCHECK(to_base != from_base);
   DCHECK(IsSmiOrObjectElementsKind(to_kind));
   if (copy_size == 0) return;
   FixedArray to = FixedArray::cast(to_base);
-  uint32_t to_length = to.length();
+  int to_length = to.length();
   if (to_start + copy_size > to_length) {
     copy_size = to_length - to_start;
   }
   WriteBarrierMode write_barrier_mode = GetWriteBarrierMode(to, to_kind, no_gc);
   for (int i = 0; i < copy_size; i++) {
-    InternalIndex entry = from.FindEntry(isolate, i + from_start);
+    InternalIndex entry =
+        from.FindEntry(isolate, static_cast<uint32_t>(i) + from_start);
     if (entry.is_found()) {
       Object value = from.ValueAt(entry);
       DCHECK(!value.IsTheHole(isolate));
@@ -269,8 +271,8 @@ void CopyDictionaryToObjectElements(Isolate* isolate, FixedArrayBase from_base,
 // raw pointer parameters in the function that allocates.
 // See ElementsAccessorBase::CopyElements() for details.
 void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
-                                uint32_t from_start, FixedArrayBase to_base,
-                                uint32_t to_start, int raw_copy_size) {
+                                int from_start, FixedArrayBase to_base,
+                                int to_start, int raw_copy_size) {
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
     DisallowGarbageCollection no_gc;
@@ -284,12 +286,13 @@ void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
     int length = to_base.length() - start;
     if (length > 0) {
       MemsetTagged(FixedArray::cast(to_base).RawFieldOfElementAt(start),
-                   ReadOnlyRoots(isolate).the_hole_value(), length);
+                   ReadOnlyRoots(isolate).the_hole_value(),
+                   static_cast<size_t>(length));
     }
   }
 
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
 
   // From here on, the code below could actually allocate. Therefore the raw
@@ -312,8 +315,8 @@ void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
   }
 }
 
-void CopyDoubleToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
-                                FixedArrayBase to_base, uint32_t to_start,
+void CopyDoubleToDoubleElements(FixedArrayBase from_base, int from_start,
+                                FixedArrayBase to_base, int to_start,
                                 int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
@@ -325,15 +328,15 @@ void CopyDoubleToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
       FixedDoubleArray::cast(to_base).set_the_hole(i);
     }
   }
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
   FixedDoubleArray from = FixedDoubleArray::cast(from_base);
   FixedDoubleArray to = FixedDoubleArray::cast(to_base);
   Address to_address = to.address() + FixedDoubleArray::kHeaderSize;
   Address from_address = from.address() + FixedDoubleArray::kHeaderSize;
-  to_address += kDoubleSize * to_start;
-  from_address += kDoubleSize * from_start;
+  to_address += static_cast<size_t>(kDoubleSize * to_start);
+  from_address += static_cast<size_t>(kDoubleSize * from_start);
 #ifdef V8_COMPRESS_POINTERS
   // TODO(ishell, v8:8875): we use CopyTagged() in order to avoid unaligned
   // access to double values in the arrays. This will no longed be necessary
@@ -348,8 +351,8 @@ void CopyDoubleToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
 #endif
 }
 
-void CopySmiToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
-                             FixedArrayBase to_base, uint32_t to_start,
+void CopySmiToDoubleElements(FixedArrayBase from_base, int from_start,
+                             FixedArrayBase to_base, int to_start,
                              int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
@@ -360,14 +363,14 @@ void CopySmiToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
       FixedDoubleArray::cast(to_base).set_the_hole(i);
     }
   }
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
   FixedArray from = FixedArray::cast(from_base);
   FixedDoubleArray to = FixedDoubleArray::cast(to_base);
   Object the_hole = from.GetReadOnlyRoots().the_hole_value();
-  for (uint32_t from_end = from_start + static_cast<uint32_t>(copy_size);
-       from_start < from_end; from_start++, to_start++) {
+  for (int from_end = from_start + copy_size; from_start < from_end;
+       from_start++, to_start++) {
     Object hole_or_smi = from.get(from_start);
     if (hole_or_smi == the_hole) {
       to.set_the_hole(to_start);
@@ -378,39 +381,39 @@ void CopySmiToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
 }
 
 void CopyPackedSmiToDoubleElements(FixedArrayBase from_base,
-                                   uint32_t from_start, FixedArrayBase to_base,
-                                   uint32_t to_start, int packed_size,
+                                   int from_start, FixedArrayBase to_base,
+                                   int to_start, int packed_size,
                                    int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
-  uint32_t to_end;
+  int to_end;
   if (raw_copy_size < 0) {
     DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size = packed_size - from_start;
     to_end = to_base.length();
-    for (uint32_t i = to_start + copy_size; i < to_end; ++i) {
+    for (int i = to_start + copy_size; i < to_end; ++i) {
       FixedDoubleArray::cast(to_base).set_the_hole(i);
     }
   } else {
-    to_end = to_start + static_cast<uint32_t>(copy_size);
+    to_end = to_start + copy_size;
   }
-  DCHECK(static_cast<int>(to_end) <= to_base.length());
+  DCHECK(to_end <= to_base.length());
   DCHECK(packed_size >= 0 && packed_size <= copy_size);
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
   FixedArray from = FixedArray::cast(from_base);
   FixedDoubleArray to = FixedDoubleArray::cast(to_base);
-  for (uint32_t from_end = from_start + static_cast<uint32_t>(packed_size);
-       from_start < from_end; from_start++, to_start++) {
+  for (int from_end = from_start + packed_size; from_start < from_end;
+       from_start++, to_start++) {
     Object smi = from.get(from_start);
     DCHECK(!smi.IsTheHole());
     to.set(to_start, Smi::ToInt(smi));
   }
 }
 
-void CopyObjectToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
-                                FixedArrayBase to_base, uint32_t to_start,
+void CopyObjectToDoubleElements(FixedArrayBase from_base, int from_start,
+                                FixedArrayBase to_base, int to_start,
                                 int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
@@ -421,13 +424,13 @@ void CopyObjectToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
       FixedDoubleArray::cast(to_base).set_the_hole(i);
     }
   }
-  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
-         (copy_size + static_cast<int>(from_start)) <= from_base.length());
+  DCHECK((copy_size + to_start) <= to_base.length() &&
+         (copy_size + from_start) <= from_base.length());
   if (copy_size == 0) return;
   FixedArray from = FixedArray::cast(from_base);
   FixedDoubleArray to = FixedDoubleArray::cast(to_base);
   Object the_hole = from.GetReadOnlyRoots().the_hole_value();
-  for (uint32_t from_end = from_start + copy_size; from_start < from_end;
+  for (int from_end = from_start + copy_size; from_start < from_end;
        from_start++, to_start++) {
     Object hole_or_object = from.get(from_start);
     if (hole_or_object == the_hole) {
@@ -440,25 +443,26 @@ void CopyObjectToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
 
 void CopyDictionaryToDoubleElements(Isolate* isolate, FixedArrayBase from_base,
                                     uint32_t from_start, FixedArrayBase to_base,
-                                    uint32_t to_start, int raw_copy_size) {
+                                    int to_start, int raw_copy_size) {
   DisallowGarbageCollection no_gc;
   NumberDictionary from = NumberDictionary::cast(from_base);
   int copy_size = raw_copy_size;
   if (copy_size < 0) {
     DCHECK_EQ(kCopyToEndAndInitializeToHole, copy_size);
-    copy_size = from.max_number_key() + 1 - from_start;
+    copy_size = static_cast<int>(from.max_number_key() + 1 - from_start);
     for (int i = to_start + copy_size; i < to_base.length(); ++i) {
       FixedDoubleArray::cast(to_base).set_the_hole(i);
     }
   }
   if (copy_size == 0) return;
   FixedDoubleArray to = FixedDoubleArray::cast(to_base);
-  uint32_t to_length = to.length();
+  int to_length = to.length();
   if (to_start + copy_size > to_length) {
     copy_size = to_length - to_start;
   }
   for (int i = 0; i < copy_size; i++) {
-    InternalIndex entry = from.FindEntry(isolate, i + from_start);
+    InternalIndex entry =
+        from.FindEntry(isolate, static_cast<uint32_t>(i) + from_start);
     if (entry.is_found()) {
       to.set(i + to_start, from.ValueAt(entry).Number());
     } else {
@@ -467,8 +471,7 @@ void CopyDictionaryToDoubleElements(Isolate* isolate, FixedArrayBase from_base,
   }
 }
 
-void SortIndices(Isolate* isolate, Handle<FixedArray> indices,
-                 uint32_t sort_size) {
+void SortIndices(Isolate* isolate, Handle<FixedArray> indices, int sort_size) {
   if (sort_size == 0) return;
 
   // Use AtomicSlot wrapper to ensure that std::sort uses atomic load and
@@ -527,7 +530,9 @@ Maybe<int64_t> IndexOfValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, element_k, Object::GetProperty(&it), Nothing<int64_t>());
 
-    if (value->StrictEquals(*element_k)) return Just<int64_t>(k);
+    if (value->StrictEquals(*element_k)) {
+      return Just<int64_t>(static_cast<int64_t>(k));
+    }
   }
 
   return Just<int64_t>(-1);
@@ -585,12 +590,12 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     if (holder.IsJSArray()) {
       Object length_obj = JSArray::cast(holder).length();
       if (length_obj.IsSmi()) {
-        length = Smi::ToInt(length_obj);
+        length = static_cast<size_t>(Smi::ToInt(length_obj));
       }
     } else if (holder.IsJSTypedArray()) {
       length = JSTypedArray::cast(holder).length();
     } else {
-      length = fixed_array_base.length();
+      length = static_cast<size_t>(fixed_array_base.length());
     }
     Subclass::ValidateContents(holder, length);
   }
@@ -736,7 +741,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     }
 
     // Check whether the backing store should be shrunk.
-    uint32_t capacity = backing_store->length();
+    uint32_t capacity = static_cast<uint32_t>(backing_store->length());
     old_length = std::min(old_length, capacity);
     if (length == 0) {
       array->initialize_elements();
@@ -752,17 +757,21 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         // Do not trim from short arrays to prevent frequent trimming on
         // repeated pop operations.
         // Leave some space to allow for subsequent push operations.
-        int elements_to_trim = length + 1 == old_length
-                                   ? (capacity - length) / 2
-                                   : capacity - length;
-        isolate->heap()->RightTrimFixedArray(*backing_store, elements_to_trim);
+        uint32_t elements_to_trim = length + 1 == old_length
+                                        ? (capacity - length) / 2
+                                        : capacity - length;
+        isolate->heap()->RightTrimFixedArray(
+            *backing_store, static_cast<int>(elements_to_trim));
         // Fill the non-trimmed elements with holes.
         BackingStore::cast(*backing_store)
-            .FillWithHoles(length,
-                           std::min(old_length, capacity - elements_to_trim));
+            .FillWithHoles(static_cast<int>(length),
+                           static_cast<int>(std::min(
+                               old_length, capacity - elements_to_trim)));
       } else {
         // Otherwise, fill the unused tail with holes.
-        BackingStore::cast(*backing_store).FillWithHoles(length, old_length);
+        BackingStore::cast(*backing_store)
+            .FillWithHoles(static_cast<int>(length),
+                           static_cast<int>(old_length));
       }
     } else {
       // Check whether the backing store should be expanded.
@@ -771,7 +780,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                    Nothing<bool>());
     }
 
-    array->set_length(Smi::FromInt(length));
+    array->set_length(Smi::FromInt(static_cast<int>(length)));
     JSObject::ValidateElements(*array);
     return Just(true);
   }
@@ -820,14 +829,16 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         return isolate->Throw<FixedArrayBase>(isolate->factory()->NewRangeError(
             MessageTemplate::kInvalidArrayLength));
       }
-      new_elements = isolate->factory()->NewFixedDoubleArray(capacity);
+      new_elements =
+          isolate->factory()->NewFixedDoubleArray(static_cast<int>(capacity));
     } else {
       if (!isolate->context().is_null() &&
           !base::IsInRange(capacity, 0, FixedArray::kMaxLength)) {
         return isolate->Throw<FixedArrayBase>(isolate->factory()->NewRangeError(
             MessageTemplate::kInvalidArrayLength));
       }
-      new_elements = isolate->factory()->NewFixedArray(capacity);
+      new_elements =
+          isolate->factory()->NewFixedArray(static_cast<int>(capacity));
     }
 
     int packed_size = kPackedSizeNotKnown;
@@ -1153,11 +1164,11 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   static Handle<FixedArray> DirectCollectElementIndicesImpl(
       Isolate* isolate, Handle<JSObject> object,
       Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
-      uint32_t insertion_index = 0) {
+      PropertyFilter filter, Handle<FixedArray> list, int* nof_indices,
+      int insertion_index = 0) {
     size_t length = Subclass::GetMaxIndex(*object, *backing_store);
     uint32_t const kMaxStringTableEntries =
-        isolate->heap()->MaxNumberToStringCacheSize();
+        static_cast<uint32_t>(isolate->heap()->MaxNumberToStringCacheSize());
     for (size_t i = 0; i < length; i++) {
       if (Subclass::HasElementImpl(isolate, *object, i, *backing_store,
                                    filter)) {
@@ -1190,11 +1201,12 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       Handle<FixedArray> keys, GetKeysConversion convert,
       PropertyFilter filter) {
     Isolate* isolate = object->GetIsolate();
-    uint32_t nof_property_keys = keys->length();
+    size_t nof_property_keys = static_cast<size_t>(keys->length());
     size_t initial_list_length =
         Subclass::GetMaxNumberOfEntries(*object, *backing_store);
 
-    if (initial_list_length > FixedArray::kMaxLength - nof_property_keys) {
+    if (initial_list_length >
+        static_cast<size_t>(FixedArray::kMaxLength) - nof_property_keys) {
       return isolate->Throw<FixedArray>(isolate->factory()->NewRangeError(
           MessageTemplate::kInvalidArrayLength));
     }
@@ -1224,7 +1236,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
           static_cast<int>(initial_list_length));
     }
 
-    uint32_t nof_indices = 0;
+    int nof_indices = 0;
     bool needs_sorting = IsDictionaryElementsKind(kind()) ||
                          IsSloppyArgumentsElementsKind(kind());
     combined_keys = Subclass::DirectCollectElementIndicesImpl(
@@ -1237,7 +1249,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       // Indices from dictionary elements should only be converted after
       // sorting.
       if (convert == GetKeysConversion::kConvertToString) {
-        for (uint32_t i = 0; i < nof_indices; i++) {
+        for (int i = 0; i < nof_indices; i++) {
           Handle<Object> index_string = isolate->factory()->Uint32ToString(
               combined_keys->get(i).Number());
           combined_keys->set(i, *index_string);
@@ -1248,14 +1260,14 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     // Copy over the passed-in property keys.
     CopyObjectToObjectElements(isolate, *keys, PACKED_ELEMENTS, 0,
                                *combined_keys, PACKED_ELEMENTS, nof_indices,
-                               nof_property_keys);
+                               static_cast<int>(nof_property_keys));
 
     // For holey elements and arguments we might have to shrink the collected
     // keys since the estimates might be off.
     if (IsHoleyOrDictionaryElementsKind(kind()) ||
         IsSloppyArgumentsElementsKind(kind())) {
       // Shrink combined_keys to the final size.
-      int final_size = nof_indices + nof_property_keys;
+      int final_size = nof_indices + static_cast<int>(nof_property_keys);
       DCHECK_LE(final_size, combined_keys->length());
       return FixedArray::ShrinkOrEmpty(isolate, combined_keys, final_size);
     }
@@ -1272,7 +1284,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
   static uint32_t GetCapacityImpl(JSObject holder,
                                   FixedArrayBase backing_store) {
-    return backing_store.length();
+    return static_cast<uint32_t>(backing_store.length());
   }
 
   size_t GetCapacity(JSObject holder, FixedArrayBase backing_store) final {
@@ -1380,12 +1392,13 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   Handle<FixedArray> CreateListFromArrayLike(Isolate* isolate,
                                              Handle<JSObject> object,
                                              uint32_t length) final {
-    return Subclass::CreateListFromArrayLikeImpl(isolate, object, length);
+    return Subclass::CreateListFromArrayLikeImpl(isolate, object,
+                                                 static_cast<int>(length));
   }
 
   static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
                                                         Handle<JSObject> object,
-                                                        uint32_t length) {
+                                                        int length) {
     UNREACHABLE();
   }
 };
@@ -1407,7 +1420,7 @@ class DictionaryElementsAccessor
   static uint32_t NumberOfElementsImpl(JSObject receiver,
                                        FixedArrayBase backing_store) {
     NumberDictionary dict = NumberDictionary::cast(backing_store);
-    return dict.NumberOfElements();
+    return static_cast<uint32_t>(dict.NumberOfElements());
   }
 
   static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
@@ -1614,7 +1627,7 @@ class DictionaryElementsAccessor
     Handle<NumberDictionary> dictionary =
         Handle<NumberDictionary>::cast(backing_store);
     Handle<FixedArray> elements = isolate->factory()->NewFixedArray(
-        GetMaxNumberOfEntries(*object, *backing_store));
+        static_cast<int>(GetMaxNumberOfEntries(*object, *backing_store)));
     int insertion_index = 0;
     PropertyFilter filter = keys->filter();
     ReadOnlyRoots roots(isolate);
@@ -1641,8 +1654,8 @@ class DictionaryElementsAccessor
   static Handle<FixedArray> DirectCollectElementIndicesImpl(
       Isolate* isolate, Handle<JSObject> object,
       Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
-      uint32_t insertion_index = 0) {
+      PropertyFilter filter, Handle<FixedArray> list, int* nof_indices,
+      int insertion_index = 0) {
     if (filter & SKIP_STRINGS) return list;
     if (filter & ONLY_ALL_CAN_READ) return list;
 
@@ -1819,7 +1832,7 @@ class DictionaryElementsAccessor
         case PropertyKind::kData: {
           Object element_k = dictionary->ValueAt(entry);
           if (value->StrictEquals(element_k)) {
-            return Just<int64_t>(k);
+            return Just<int64_t>(static_cast<int64_t>(k));
           }
           break;
         }
@@ -1834,7 +1847,9 @@ class DictionaryElementsAccessor
                                            Object::GetPropertyWithAccessor(&it),
                                            Nothing<int64_t>());
 
-          if (value->StrictEquals(*element_k)) return Just<int64_t>(k);
+          if (value->StrictEquals(*element_k)) {
+            return Just<int64_t>(static_cast<int64_t>(k));
+          }
 
           // Bailout to slow path if elements on prototype changed.
           if (!JSObject::PrototypeHasNoElements(isolate, *receiver)) {
@@ -1921,8 +1936,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       max_number_key = i;
       Handle<Object> value =
           Subclass::GetImpl(isolate, *store, InternalIndex(i));
-      dictionary =
-          NumberDictionary::Add(isolate, dictionary, i, value, details);
+      dictionary = NumberDictionary::Add(
+          isolate, dictionary, static_cast<uint32_t>(i), value, details);
       j++;
     }
 
@@ -1938,7 +1953,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     uint32_t length = static_cast<uint32_t>(backing_store->length());
     Isolate* isolate = obj->GetIsolate();
     for (; entry > 0; entry--) {
-      if (!backing_store->is_the_hole(isolate, entry - 1)) break;
+      if (!backing_store->is_the_hole(isolate, static_cast<int>(entry - 1))) {
+        break;
+      }
     }
     if (entry == 0) {
       FixedArray empty = ReadOnlyRoots(isolate).empty_fixed_array();
@@ -1952,7 +1969,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       return;
     }
 
-    isolate->heap()->RightTrimFixedArray(*backing_store, length - entry);
+    isolate->heap()->RightTrimFixedArray(*backing_store,
+                                         static_cast<int>(length - entry));
   }
 
   static void DeleteCommon(Handle<JSObject> obj, uint32_t entry,
@@ -1968,7 +1986,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
 
     Isolate* isolate = obj->GetIsolate();
-    backing_store->set_the_hole(isolate, entry);
+    backing_store->set_the_hole(isolate, static_cast<int>(entry));
 
     // TODO(verwaest): Move this out of elements.cc.
     // If the backing store is larger than a certain size and
@@ -2002,7 +2020,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (!obj->IsJSArray()) {
       uint32_t i;
       for (i = entry + 1; i < length; i++) {
-        if (!backing_store->is_the_hole(isolate, i)) break;
+        if (!backing_store->is_the_hole(isolate, static_cast<int>(i))) break;
       }
       if (i == length) {
         DeleteAtEnd(obj, backing_store, entry);
@@ -2015,7 +2033,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         ++num_used;
         // Bail out if a number dictionary wouldn't be able to save much space.
         if (NumberDictionary::kPreferFastElementsSizeFactor *
-                NumberDictionary::ComputeCapacity(num_used) *
+                static_cast<uint32_t>(
+                    NumberDictionary::ComputeCapacity(num_used)) *
                 NumberDictionary::kEntrySize >
             static_cast<uint32_t>(backing_store->length())) {
           return;
@@ -2030,8 +2049,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                               Handle<Object> value,
                               PropertyAttributes attributes) {
     Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
-    entry = InternalIndex(
-        dictionary->FindEntry(object->GetIsolate(), entry.as_uint32()));
+    entry = dictionary->FindEntry(object->GetIsolate(), entry.as_uint32());
     DictionaryElementsAccessor::ReconfigureImpl(object, dictionary, entry,
                                                 value, attributes);
   }
@@ -2058,7 +2076,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         JSObject::EnsureWritableFastElements(object);
       }
     }
-    Subclass::SetImpl(object, InternalIndex(index), *value);
+    Subclass::SetImpl(object, InternalIndex(static_cast<size_t>(index)),
+                      *value);
     return Just(true);
   }
 
@@ -2376,10 +2395,11 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 
   static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
                                                         Handle<JSObject> object,
-                                                        uint32_t length) {
-    Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
+                                                        int length) {
+    Handle<FixedArray> result =
+        isolate->factory()->NewFixedArray(static_cast<int>(length));
     Handle<FixedArrayBase> elements(object->elements(), isolate);
-    for (uint32_t i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) {
       InternalIndex entry(i);
       if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
       Handle<Object> value;
@@ -2403,7 +2423,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     Handle<FixedArrayBase> backing_store(receiver->elements(), isolate);
     uint32_t length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
     DCHECK_GT(length, 0);
-    int new_length = length - 1;
+    int new_length = static_cast<int>(length - 1);
     int remove_index = remove_position == AT_START ? 0 : new_length;
     Handle<Object> result =
         Subclass::GetImpl(isolate, *backing_store, InternalIndex(remove_index));
@@ -2411,8 +2431,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       Subclass::MoveElements(isolate, receiver, backing_store, 0, 1, new_length,
                              0, 0);
     }
-    MAYBE_RETURN_NULL(
-        Subclass::SetLengthImpl(isolate, receiver, new_length, backing_store));
+    MAYBE_RETURN_NULL(Subclass::SetLengthImpl(
+        isolate, receiver, static_cast<uint32_t>(new_length), backing_store));
 
     if (IsHoleyElementsKind(kind) && result->IsTheHole(isolate)) {
       return isolate->factory()->undefined_value();
@@ -2424,11 +2444,11 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                                       Handle<FixedArrayBase> backing_store,
                                       BuiltinArguments* args, uint32_t add_size,
                                       Where add_position) {
-    uint32_t length = Smi::ToInt(receiver->length());
+    uint32_t length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
     DCHECK_LT(0, add_size);
-    uint32_t elms_len = backing_store->length();
+    uint32_t elms_len = static_cast<uint32_t>(backing_store->length());
     // Check we do not overflow the new_length.
-    DCHECK(add_size <= static_cast<uint32_t>(Smi::kMaxValue - length));
+    DCHECK(add_size <= static_cast<uint32_t>(Smi::kMaxValue) - length);
     uint32_t new_length = length + add_size;
     Isolate* isolate = receiver->GetIsolate();
 
@@ -2436,7 +2456,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       // New backing storage is needed.
       uint32_t capacity = JSObject::NewElementsCapacity(new_length);
       // If we add arguments to the start we have to shift the existing objects.
-      int copy_dst_index = add_position == AT_START ? add_size : 0;
+      uint32_t copy_dst_index = add_position == AT_START ? add_size : 0;
       // Copy over all objects to a new backing_store.
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, backing_store,
@@ -2448,27 +2468,30 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     } else if (add_position == AT_START) {
       // If the backing store has enough capacity and we add elements to the
       // start we have to shift the existing objects.
-      Subclass::MoveElements(isolate, receiver, backing_store, add_size, 0,
-                             length, 0, 0);
+      Subclass::MoveElements(isolate, receiver, backing_store,
+                             static_cast<int>(add_size), 0,
+                             static_cast<int>(length), 0, 0);
     }
 
-    int insertion_index = add_position == AT_START ? 0 : length;
+    int insertion_index =
+        add_position == AT_START ? 0 : static_cast<int>(length);
     // Copy the arguments to the start.
-    Subclass::CopyArguments(args, backing_store, add_size, 1, insertion_index);
+    Subclass::CopyArguments(args, backing_store, static_cast<int>(add_size), 1,
+                            insertion_index);
     // Set the length.
-    receiver->set_length(Smi::FromInt(new_length));
+    receiver->set_length(Smi::FromInt(static_cast<int>(new_length)));
     return Just(new_length);
   }
 
   static void CopyArguments(BuiltinArguments* args,
                             Handle<FixedArrayBase> dst_store,
-                            uint32_t copy_size, uint32_t src_index,
-                            uint32_t dst_index) {
+                            int copy_size, int src_index,
+                            int dst_index) {
     // Add the provided values.
     DisallowGarbageCollection no_gc;
     FixedArrayBase raw_backing_store = *dst_store;
     WriteBarrierMode mode = raw_backing_store.GetWriteBarrierMode(no_gc);
-    for (uint32_t i = 0; i < copy_size; i++) {
+    for (int i = 0; i < copy_size; i++) {
       Object argument = (*args)[src_index + i];
       DCHECK(!argument.IsTheHole());
       Subclass::SetImpl(raw_backing_store, InternalIndex(dst_index + i),
@@ -2522,20 +2545,21 @@ class FastSmiOrObjectElementsAccessor
       case HOLEY_FROZEN_ELEMENTS:
       case HOLEY_SEALED_ELEMENTS:
       case HOLEY_NONEXTENSIBLE_ELEMENTS:
-        CopyObjectToObjectElements(isolate, from, from_kind, from_start, to,
-                                   to_kind, to_start, copy_size);
+        CopyObjectToObjectElements(isolate, from, from_kind,
+                                   static_cast<int>(from_start), to, to_kind,
+                                   static_cast<int>(to_start), copy_size);
         break;
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS: {
         AllowGarbageCollection allow_allocation;
         DCHECK(IsObjectElementsKind(to_kind));
-        CopyDoubleToObjectElements(isolate, from, from_start, to, to_start,
-                                   copy_size);
+        CopyDoubleToObjectElements(isolate, from, static_cast<int>(from_start),
+                                   to, static_cast<int>(to_start), copy_size);
         break;
       }
       case DICTIONARY_ELEMENTS:
         CopyDictionaryToObjectElements(isolate, from, from_start, to, to_kind,
-                                       to_start, copy_size);
+                                       static_cast<int>(to_start), copy_size);
         break;
       case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
       case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
@@ -2563,20 +2587,20 @@ class FastSmiOrObjectElementsAccessor
       // Collecting entries needs to allocate, so this code must be handlified.
       Handle<FixedArray> elements(FixedArray::cast(object->elements()),
                                   isolate);
-      uint32_t length = elements->length();
-      for (uint32_t index = 0; index < length; ++index) {
+      int length = elements->length();
+      for (int index = 0; index < length; ++index) {
         InternalIndex entry(index);
         if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
         Handle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
-        value = MakeEntryPair(isolate, index, value);
+        value = MakeEntryPair(isolate, static_cast<size_t>(index), value);
         values_or_entries->set(count++, *value);
       }
     } else {
       // No allocations here, so we can avoid handlification overhead.
       DisallowGarbageCollection no_gc;
       FixedArray elements = FixedArray::cast(object->elements());
-      uint32_t length = elements.length();
-      for (uint32_t index = 0; index < length; ++index) {
+      int length = elements.length();
+      for (int index = 0; index < length; ++index) {
         InternalIndex entry(index);
         if (!Subclass::HasEntryImpl(isolate, elements, entry)) continue;
         Object value = GetRaw(elements, entry);
@@ -2613,11 +2637,10 @@ class FastSmiOrObjectElementsAccessor
     // elements->get(k) can return the hole, for which the StrictEquals will
     // always fail.
     FixedArray elements = FixedArray::cast(receiver->elements());
-    static_assert(FixedArray::kMaxLength <=
-                  std::numeric_limits<uint32_t>::max());
+    static_assert(FixedArray::kMaxLength <= std::numeric_limits<int>::max());
     for (size_t k = start_from; k < length; ++k) {
-      if (value.StrictEquals(elements.get(static_cast<uint32_t>(k)))) {
-        return Just<int64_t>(k);
+      if (value.StrictEquals(elements.get(static_cast<int>(k)))) {
+        return Just<int64_t>(static_cast<int64_t>(k));
       }
     }
     return Just<int64_t>(-1);
@@ -2929,15 +2952,18 @@ class FastDoubleElementsAccessor
     DisallowGarbageCollection no_gc;
     switch (from_kind) {
       case PACKED_SMI_ELEMENTS:
-        CopyPackedSmiToDoubleElements(from, from_start, to, to_start,
-                                      packed_size, copy_size);
+        CopyPackedSmiToDoubleElements(from, static_cast<int>(from_start), to,
+                                      static_cast<int>(to_start), packed_size,
+                                      copy_size);
         break;
       case HOLEY_SMI_ELEMENTS:
-        CopySmiToDoubleElements(from, from_start, to, to_start, copy_size);
+        CopySmiToDoubleElements(from, static_cast<int>(from_start), to,
+                                static_cast<int>(to_start), copy_size);
         break;
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS:
-        CopyDoubleToDoubleElements(from, from_start, to, to_start, copy_size);
+        CopyDoubleToDoubleElements(from, static_cast<int>(from_start), to,
+                                   static_cast<int>(to_start), copy_size);
         break;
       case PACKED_ELEMENTS:
       case PACKED_FROZEN_ELEMENTS:
@@ -2947,11 +2973,12 @@ class FastDoubleElementsAccessor
       case HOLEY_FROZEN_ELEMENTS:
       case HOLEY_SEALED_ELEMENTS:
       case HOLEY_NONEXTENSIBLE_ELEMENTS:
-        CopyObjectToDoubleElements(from, from_start, to, to_start, copy_size);
+        CopyObjectToDoubleElements(from, static_cast<int>(from_start), to,
+                                   static_cast<int>(to_start), copy_size);
         break;
       case DICTIONARY_ELEMENTS:
-        CopyDictionaryToDoubleElements(isolate, from, from_start, to, to_start,
-                                       copy_size);
+        CopyDictionaryToDoubleElements(isolate, from, from_start, to,
+                                       static_cast<int>(to_start), copy_size);
         break;
       case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
       case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
@@ -2976,13 +3003,13 @@ class FastDoubleElementsAccessor
     Handle<FixedDoubleArray> elements(
         FixedDoubleArray::cast(object->elements()), isolate);
     int count = 0;
-    uint32_t length = elements->length();
-    for (uint32_t index = 0; index < length; ++index) {
+    int length = elements->length();
+    for (int index = 0; index < length; ++index) {
       InternalIndex entry(index);
       if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
       Handle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
       if (get_entries) {
-        value = MakeEntryPair(isolate, index, value);
+        value = MakeEntryPair(isolate, static_cast<size_t>(index), value);
       }
       values_or_entries->set(count++, *value);
     }
@@ -3020,7 +3047,7 @@ class FastDoubleElementsAccessor
         continue;
       }
       if (elements.get_scalar(k_int) == numeric_search_value) {
-        return Just<int64_t>(k);
+        return Just<int64_t>(k_int);
       }
     }
     return Just<int64_t>(-1);
@@ -3459,7 +3486,9 @@ class TypedElementsAccessor
     auto is_shared = typed_array.buffer().is_shared() ? kShared : kUnshared;
     for (size_t k = start_from; k < length; ++k) {
       ElementType elem_k = AccessorClass::GetImpl(data_ptr + k, is_shared);
-      if (elem_k == typed_search_value) return Just<int64_t>(k);
+      if (elem_k == typed_search_value) {
+        return Just<int64_t>(static_cast<int64_t>(k));
+      }
     }
     return Just<int64_t>(-1);
   }
@@ -3515,7 +3544,9 @@ class TypedElementsAccessor
     auto is_shared = typed_array.buffer().is_shared() ? kShared : kUnshared;
     do {
       ElementType elem_k = AccessorClass::GetImpl(data_ptr + k, is_shared);
-      if (elem_k == typed_search_value) return Just<int64_t>(k);
+      if (elem_k == typed_search_value) {
+        return Just<int64_t>(static_cast<int64_t>(k));
+      }
     } while (k-- != 0);
     return Just<int64_t>(-1);
   }
@@ -3553,10 +3584,10 @@ class TypedElementsAccessor
 
   static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
                                                         Handle<JSObject> object,
-                                                        uint32_t length) {
+                                                        int length) {
     Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(object);
     Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
-    for (uint32_t i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) {
       Handle<Object> value =
           AccessorClass::GetInternalImpl(typed_array, InternalIndex(i));
       result->set(i, *value);
@@ -4365,11 +4396,11 @@ class SloppyArgumentsElementsAccessor
                                 InternalIndex entry) {
     Handle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(parameters), isolate);
-    uint32_t length = elements->length();
-    if (entry.as_uint32() < length) {
+    int length = elements->length();
+    if (entry.as_int() < length) {
       // Read context mapped entry.
       DisallowGarbageCollection no_gc;
-      Object probe = elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
+      Object probe = elements->mapped_entries(entry.as_int(), kRelaxedLoad);
       DCHECK(!probe.IsTheHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
@@ -4378,7 +4409,8 @@ class SloppyArgumentsElementsAccessor
     } else {
       // Entry is not context mapped, defer to the arguments.
       Handle<Object> result = ArgumentsAccessor::GetImpl(
-          isolate, elements->arguments(), entry.adjust_down(length));
+          isolate, elements->arguments(),
+          entry.adjust_down(static_cast<size_t>(length)));
       return Subclass::ConvertArgumentsStoreResult(isolate, elements, result);
     }
   }
@@ -4401,11 +4433,11 @@ class SloppyArgumentsElementsAccessor
   static inline void SetImpl(FixedArrayBase store, InternalIndex entry,
                              Object value) {
     SloppyArgumentsElements elements = SloppyArgumentsElements::cast(store);
-    uint32_t length = elements.length();
-    if (entry.as_uint32() < length) {
+    int length = elements.length();
+    if (entry.as_int() < length) {
       // Store context mapped entry.
       DisallowGarbageCollection no_gc;
-      Object probe = elements.mapped_entries(entry.as_uint32(), kRelaxedLoad);
+      Object probe = elements.mapped_entries(entry.as_int(), kRelaxedLoad);
       DCHECK(!probe.IsTheHole());
       Context context = Context::cast(elements.context());
       int context_entry = Smi::ToInt(probe);
@@ -4414,8 +4446,8 @@ class SloppyArgumentsElementsAccessor
     } else {
       //  Entry is not context mapped defer to arguments.
       FixedArray arguments = elements.arguments();
-      Object current =
-          ArgumentsAccessor::GetRaw(arguments, entry.adjust_down(length));
+      Object current = ArgumentsAccessor::GetRaw(
+          arguments, entry.adjust_down(static_cast<size_t>(length)));
       if (current.IsAliasedArgumentsEntry()) {
         AliasedArgumentsEntry alias = AliasedArgumentsEntry::cast(current);
         Context context = Context::cast(elements.context());
@@ -4423,7 +4455,8 @@ class SloppyArgumentsElementsAccessor
         DCHECK(!context.get(context_entry).IsTheHole());
         context.set(context_entry, value);
       } else {
-        ArgumentsAccessor::SetImpl(arguments, entry.adjust_down(length), value);
+        ArgumentsAccessor::SetImpl(
+            arguments, entry.adjust_down(static_cast<size_t>(length)), value);
       }
     }
   }
@@ -4438,7 +4471,7 @@ class SloppyArgumentsElementsAccessor
   static uint32_t GetCapacityImpl(JSObject holder, FixedArrayBase store) {
     SloppyArgumentsElements elements = SloppyArgumentsElements::cast(store);
     FixedArray arguments = elements.arguments();
-    return elements.length() +
+    return static_cast<uint32_t>(elements.length()) +
            ArgumentsAccessor::GetCapacityImpl(holder, arguments);
   }
 
@@ -4450,7 +4483,8 @@ class SloppyArgumentsElementsAccessor
     size_t max_entries =
         ArgumentsAccessor::GetMaxNumberOfEntries(holder, arguments);
     DCHECK_LE(max_entries, std::numeric_limits<uint32_t>::max());
-    return elements.length() + static_cast<uint32_t>(max_entries);
+    return static_cast<uint32_t>(elements.length()) +
+           static_cast<uint32_t>(max_entries);
   }
 
   static uint32_t NumberOfElementsImpl(JSObject receiver,
@@ -4460,7 +4494,7 @@ class SloppyArgumentsElementsAccessor
         SloppyArgumentsElements::cast(backing_store);
     FixedArrayBase arguments = elements.arguments();
     uint32_t nof_elements = 0;
-    uint32_t length = elements.length();
+    uint32_t length = static_cast<uint32_t>(elements.length());
     for (uint32_t index = 0; index < length; index++) {
       if (HasParameterMapArg(isolate, elements, index)) nof_elements++;
     }
@@ -4475,7 +4509,7 @@ class SloppyArgumentsElementsAccessor
     Handle<FixedArrayBase> elements(receiver->elements(), isolate);
     uint32_t length = GetCapacityImpl(*receiver, *elements);
     for (uint32_t index = 0; index < length; index++) {
-      InternalIndex entry(index);
+      InternalIndex entry(static_cast<size_t>(index));
       if (!HasEntryImpl(isolate, *elements, entry)) continue;
       Handle<Object> value = GetImpl(isolate, *elements, entry);
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(accumulator->AddKey(value, convert));
@@ -4487,7 +4521,7 @@ class SloppyArgumentsElementsAccessor
                            InternalIndex entry) {
     SloppyArgumentsElements elements =
         SloppyArgumentsElements::cast(parameters);
-    uint32_t length = elements.length();
+    uint32_t length = static_cast<uint32_t>(elements.length());
     if (entry.raw_value() < length) {
       return HasParameterMapArg(isolate, elements, entry.raw_value());
     }
@@ -4518,13 +4552,13 @@ class SloppyArgumentsElementsAccessor
     if (entry.is_not_found()) return entry;
     // Arguments entries could overlap with the dictionary entries, hence offset
     // them by the number of context mapped entries.
-    return entry.adjust_up(elements.length());
+    return entry.adjust_up(static_cast<size_t>(elements.length()));
   }
 
   static PropertyDetails GetDetailsImpl(JSObject holder, InternalIndex entry) {
     SloppyArgumentsElements elements =
         SloppyArgumentsElements::cast(holder.elements());
-    uint32_t length = elements.length();
+    uint32_t length = static_cast<uint32_t>(elements.length());
     if (entry.as_uint32() < length) {
       return PropertyDetails(PropertyKind::kData, NONE,
                              PropertyCellType::kNoCell);
@@ -4537,25 +4571,25 @@ class SloppyArgumentsElementsAccessor
   static bool HasParameterMapArg(Isolate* isolate,
                                  SloppyArgumentsElements elements,
                                  size_t index) {
-    uint32_t length = elements.length();
+    size_t length = static_cast<size_t>(elements.length());
     if (index >= length) return false;
-    return !elements.mapped_entries(static_cast<uint32_t>(index), kRelaxedLoad)
+    return !elements.mapped_entries(static_cast<int>(index), kRelaxedLoad)
                 .IsTheHole(isolate);
   }
 
   static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
     Handle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(obj->elements()), obj->GetIsolate());
-    uint32_t length = elements->length();
+    int length = elements->length();
     InternalIndex delete_or_entry = entry;
-    if (entry.as_uint32() < length) {
+    if (entry.as_int() < length) {
       delete_or_entry = InternalIndex::NotFound();
     }
     Subclass::SloppyDeleteImpl(obj, elements, delete_or_entry);
     // SloppyDeleteImpl allocates a new dictionary elements store. For making
     // heap verification happy we postpone clearing out the mapped entry.
-    if (entry.as_uint32() < length) {
-      elements->set_mapped_entries(entry.as_uint32(),
+    if (entry.as_int() < length) {
+      elements->set_mapped_entries(entry.as_int(),
                                    obj->GetReadOnlyRoots().the_hole_value());
     }
   }
@@ -4571,14 +4605,14 @@ class SloppyArgumentsElementsAccessor
       Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
     Isolate* isolate = keys->isolate();
-    uint32_t nof_indices = 0;
+    int nof_indices = 0;
     Handle<FixedArray> indices = isolate->factory()->NewFixedArray(
-        GetCapacityImpl(*object, *backing_store));
+        static_cast<int>(GetCapacityImpl(*object, *backing_store)));
     DirectCollectElementIndicesImpl(isolate, object, backing_store,
                                     GetKeysConversion::kKeepNumbers,
                                     ENUMERABLE_STRINGS, indices, &nof_indices);
     SortIndices(isolate, indices, nof_indices);
-    for (uint32_t i = 0; i < nof_indices; i++) {
+    for (int i = 0; i < nof_indices; i++) {
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(keys->AddKey(indices->get(i)));
     }
     return ExceptionStatus::kSuccess;
@@ -4587,17 +4621,18 @@ class SloppyArgumentsElementsAccessor
   static Handle<FixedArray> DirectCollectElementIndicesImpl(
       Isolate* isolate, Handle<JSObject> object,
       Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
-      uint32_t insertion_index = 0) {
+      PropertyFilter filter, Handle<FixedArray> list, int* nof_indices,
+      int insertion_index = 0) {
     Handle<SloppyArgumentsElements> elements =
         Handle<SloppyArgumentsElements>::cast(backing_store);
-    uint32_t length = elements->length();
+    int length = elements->length();
 
-    for (uint32_t i = 0; i < length; ++i) {
+    for (int i = 0; i < length; ++i) {
       if (elements->mapped_entries(i, kRelaxedLoad).IsTheHole(isolate))
         continue;
       if (convert == GetKeysConversion::kConvertToString) {
-        Handle<String> index_string = isolate->factory()->Uint32ToString(i);
+        Handle<String> index_string =
+            isolate->factory()->Uint32ToString(static_cast<uint32_t>(i));
         list->set(insertion_index, *index_string);
       } else {
         list->set(insertion_index, Smi::FromInt(i));
@@ -4681,7 +4716,7 @@ class SloppyArgumentsElementsAccessor
                                          Nothing<int64_t>());
 
         if (value->StrictEquals(*element_k)) {
-          return Just<int64_t>(k);
+          return Just<int64_t>(static_cast<int64_t>(k));
         }
 
         if (object->map() != *original_map) {
@@ -4689,7 +4724,7 @@ class SloppyArgumentsElementsAccessor
           return IndexOfValueSlowPath(isolate, object, value, k + 1, length);
         }
       } else if (value->StrictEquals(*element_k)) {
-        return Just<int64_t>(k);
+        return Just<int64_t>(static_cast<int64_t>(k));
       }
     }
     return Just<int64_t>(-1);
@@ -4723,7 +4758,7 @@ class SlowSloppyArgumentsElementsAccessor
     Isolate* isolate = obj->GetIsolate();
     Handle<NumberDictionary> dict(NumberDictionary::cast(elements->arguments()),
                                   isolate);
-    uint32_t length = elements->length();
+    uint32_t length = static_cast<uint32_t>(elements->length());
     dict =
         NumberDictionary::DeleteEntry(isolate, dict, entry.adjust_down(length));
     elements->set_arguments(*dict);
@@ -4759,9 +4794,9 @@ class SlowSloppyArgumentsElementsAccessor
     Isolate* isolate = object->GetIsolate();
     Handle<SloppyArgumentsElements> elements =
         Handle<SloppyArgumentsElements>::cast(store);
-    uint32_t length = elements->length();
+    uint32_t length = static_cast<uint32_t>(elements->length());
     if (entry.as_uint32() < length) {
-      Object probe = elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
+      Object probe = elements->mapped_entries(entry.as_int(), kRelaxedLoad);
       DCHECK(!probe.IsTheHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
@@ -4769,7 +4804,7 @@ class SlowSloppyArgumentsElementsAccessor
       context.set(context_entry, *value);
 
       // Redefining attributes of an aliased element destroys fast aliasing.
-      elements->set_mapped_entries(entry.as_uint32(),
+      elements->set_mapped_entries(entry.as_int(),
                                    ReadOnlyRoots(isolate).the_hole_value());
       // For elements that are still writable we re-establish slow aliasing.
       if ((attributes & READ_ONLY) == 0) {
@@ -4828,7 +4863,7 @@ class FastSloppyArgumentsElementsAccessor
     // kMaxUInt32 indicates that a context mapped element got deleted. In this
     // case we only normalize the elements (aka. migrate to SLOW_SLOPPY).
     if (entry->is_not_found()) return dictionary;
-    uint32_t length = elements->length();
+    uint32_t length = static_cast<uint32_t>(elements->length());
     if (entry->as_uint32() >= length) {
       *entry =
           dictionary
@@ -4866,8 +4901,8 @@ class FastSloppyArgumentsElementsAccessor
     // index to entry explicitly since the slot still contains the hole, so the
     // current EntryForIndex would indicate that it is "absent" by returning
     // kMaxUInt32.
-    FastHoleyObjectElementsAccessor::SetImpl(arguments, InternalIndex(index),
-                                             *value);
+    FastHoleyObjectElementsAccessor::SetImpl(
+        arguments, InternalIndex(static_cast<size_t>(index)), *value);
     return Just(true);
   }
 
@@ -4890,11 +4925,13 @@ class FastSloppyArgumentsElementsAccessor
     DCHECK(!to.IsNumberDictionary());
     if (from_kind == SLOW_SLOPPY_ARGUMENTS_ELEMENTS) {
       CopyDictionaryToObjectElements(isolate, from, from_start, to,
-                                     HOLEY_ELEMENTS, to_start, copy_size);
+                                     HOLEY_ELEMENTS, static_cast<int>(to_start),
+                                     copy_size);
     } else {
       DCHECK_EQ(FAST_SLOPPY_ARGUMENTS_ELEMENTS, from_kind);
-      CopyObjectToObjectElements(isolate, from, HOLEY_ELEMENTS, from_start, to,
-                                 HOLEY_ELEMENTS, to_start, copy_size);
+      CopyObjectToObjectElements(
+          isolate, from, HOLEY_ELEMENTS, static_cast<int>(from_start), to,
+          HOLEY_ELEMENTS, static_cast<int>(to_start), copy_size);
     }
   }
 
@@ -5030,8 +5067,8 @@ class StringWrapperElementsAccessor
     Isolate* isolate = receiver->GetIsolate();
     Handle<String> string(GetString(*receiver), isolate);
     string = String::Flatten(isolate, string);
-    uint32_t length = static_cast<uint32_t>(string->length());
-    for (uint32_t i = 0; i < length; i++) {
+    int length = string->length();
+    for (int i = 0; i < length; i++) {
       Handle<String> key =
           isolate->factory()->LookupSingleCharacterStringFromCode(
               string->Get(i));
@@ -5044,11 +5081,11 @@ class StringWrapperElementsAccessor
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
       Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
-    uint32_t length = GetString(*object).length();
+    int length = GetString(*object).length();
     Factory* factory = keys->isolate()->factory();
-    for (uint32_t i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) {
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(
-          keys->AddKey(factory->NewNumberFromUint(i)));
+          keys->AddKey(factory->NewNumberFromInt(i)));
     }
     return BackingStoreAccessor::CollectElementIndicesImpl(object,
                                                            backing_store, keys);
@@ -5082,17 +5119,19 @@ class StringWrapperElementsAccessor
     DCHECK(!to.IsNumberDictionary());
     if (from_kind == SLOW_STRING_WRAPPER_ELEMENTS) {
       CopyDictionaryToObjectElements(isolate, from, from_start, to,
-                                     HOLEY_ELEMENTS, to_start, copy_size);
+                                     HOLEY_ELEMENTS, static_cast<int>(to_start),
+                                     copy_size);
     } else {
       DCHECK_EQ(FAST_STRING_WRAPPER_ELEMENTS, from_kind);
-      CopyObjectToObjectElements(isolate, from, HOLEY_ELEMENTS, from_start, to,
-                                 HOLEY_ELEMENTS, to_start, copy_size);
+      CopyObjectToObjectElements(
+          isolate, from, HOLEY_ELEMENTS, static_cast<int>(from_start), to,
+          HOLEY_ELEMENTS, static_cast<int>(to_start), copy_size);
     }
   }
 
   static uint32_t NumberOfElementsImpl(JSObject object,
                                        FixedArrayBase backing_store) {
-    uint32_t length = GetString(object).length();
+    uint32_t length = static_cast<uint32_t>(GetString(object).length());
     return length +
            BackingStoreAccessor::NumberOfElementsImpl(object, backing_store);
   }
@@ -5146,7 +5185,8 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
     // smi.
     if (length > 0 && length < JSArray::kInitialMaxFastElementArray) {
       ElementsKind elements_kind = array->GetElementsKind();
-      JSArray::Initialize(array, length, length);
+      JSArray::Initialize(array, static_cast<int>(length),
+                          static_cast<int>(length));
 
       if (!IsHoleyElementsKind(elements_kind)) {
         elements_kind = GetHoleyElementsKind(elements_kind);
@@ -5166,7 +5206,8 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
 
   // Set length and elements on the array.
   int number_of_elements = args->length();
-  JSObject::EnsureCanContainElements(array, args, number_of_elements,
+  JSObject::EnsureCanContainElements(array, args,
+                                     static_cast<uint32_t>(number_of_elements),
                                      ALLOW_CONVERTED_DOUBLE_ELEMENTS);
 
   // Allocate an appropriately typed elements array.
@@ -5293,14 +5334,14 @@ void ElementsAccessor::TearDown() {
 
 Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
                                          BuiltinArguments* args,
-                                         uint32_t concat_size,
-                                         uint32_t result_len) {
+                                         int concat_size,
+                                         int result_len) {
   ElementsKind result_elements_kind = GetInitialFastElementsKind();
   bool has_raw_doubles = false;
   {
     DisallowGarbageCollection no_gc;
     bool is_holey = false;
-    for (uint32_t i = 0; i < concat_size; i++) {
+    for (int i = 0; i < concat_size; i++) {
       Object arg = (*args)[i];
       ElementsKind arg_kind = JSArray::cast(arg).GetElementsKind();
       has_raw_doubles = has_raw_doubles || IsDoubleElementsKind(arg_kind);
@@ -5328,7 +5369,7 @@ Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
   uint32_t insertion_index = 0;
   Handle<FixedArrayBase> storage(result_array->elements(), isolate);
   ElementsAccessor* accessor = ElementsAccessor::ForKind(result_elements_kind);
-  for (uint32_t i = 0; i < concat_size; i++) {
+  for (int i = 0; i < concat_size; i++) {
     // It is crucial to keep |array| in a raw pointer form to avoid
     // performance degradation.
     JSArray array = JSArray::cast((*args)[i]);
@@ -5336,11 +5377,12 @@ Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
     array.length().ToArrayLength(&len);
     if (len == 0) continue;
     ElementsKind from_kind = array.GetElementsKind();
-    accessor->CopyElements(array, 0, from_kind, storage, insertion_index, len);
+    accessor->CopyElements(array, 0, from_kind, storage, insertion_index,
+                           static_cast<int>(len));
     insertion_index += len;
   }
 
-  DCHECK_EQ(insertion_index, result_len);
+  DCHECK_EQ(insertion_index, static_cast<uint32_t>(result_len));
   return result_array;
 }
 

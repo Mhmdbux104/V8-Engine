@@ -24,7 +24,7 @@ enum DataDirective {
 };
 
 DataDirective PointerSizeDirective();
-int DataDirectiveSize(DataDirective directive);
+uint32_t DataDirectiveSize(DataDirective directive);
 
 enum class EmbeddedTargetOs {
   kAIX,

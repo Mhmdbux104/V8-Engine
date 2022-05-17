@@ -44,7 +44,7 @@ void ICStats::Reset() {
 void ICStats::Dump() {
   auto value = v8::tracing::TracedValue::Create();
   value->BeginArray("data");
-  for (int i = 0; i < pos_; ++i) {
+  for (size_t i = 0; i < pos_; ++i) {
     ic_infos_[i].AppendToTracedValue(value.get());
   }
   value->EndArray();

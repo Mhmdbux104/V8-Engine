@@ -194,7 +194,8 @@ void MovableReferences::RelocateInteriorReferences(Address from, Address to,
   if (interior_it == interior_movable_references_.end()) return;
   DCHECK_GE(reinterpret_cast<Address>(interior_it->first), from);
 
-  size_t offset = reinterpret_cast<Address>(interior_it->first) - from;
+  size_t offset =
+      static_cast<size_t>(reinterpret_cast<Address>(interior_it->first) - from);
   while (offset < size) {
     if (!interior_it->second) {
       // Update the interior reference value, so that when the object the slot
@@ -214,7 +215,8 @@ void MovableReferences::RelocateInteriorReferences(Address from, Address to,
 
     interior_it++;
     if (interior_it == interior_movable_references_.end()) return;
-    offset = reinterpret_cast<Address>(interior_it->first) - from;
+    offset = static_cast<size_t>(reinterpret_cast<Address>(interior_it->first) -
+                                 from);
   }
 }
 
@@ -434,7 +436,7 @@ void CompactSpace(NormalPageSpace* space, MovableReferences& movable_references,
 }
 
 size_t UpdateHeapResidency(const std::vector<NormalPageSpace*>& spaces) {
-  return std::accumulate(spaces.cbegin(), spaces.cend(), 0u,
+  return std::accumulate(spaces.cbegin(), spaces.cend(), size_t{0},
                          [](size_t acc, const NormalPageSpace* space) {
                            DCHECK(space->is_compactable());
                            if (!space->size()) return acc;

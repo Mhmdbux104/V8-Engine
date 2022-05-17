@@ -405,7 +405,7 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
   int AddCreateClosureSlot() { return create_closure_slot_count_++; }
 
   FeedbackSlotKind GetKind(FeedbackSlot slot) const {
-    return slot_kinds_.at(slot.ToInt());
+    return slot_kinds_.at(static_cast<size_t>(slot.ToInt()));
   }
 
   bool HasTypeProfileSlot() const;

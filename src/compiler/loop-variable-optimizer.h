@@ -74,7 +74,7 @@ class LoopVariableOptimizer {
   LoopVariableOptimizer(Graph* graph, CommonOperatorBuilder* common,
                         Zone* zone);
 
-  const ZoneMap<int, InductionVariable*>& induction_variables() {
+  const ZoneMap<NodeId, InductionVariable*>& induction_variables() {
     return induction_vars_;
   }
 
@@ -124,7 +124,7 @@ class LoopVariableOptimizer {
   NodeAuxData<VariableLimits> limits_;
   NodeAuxData<bool> reduced_;
 
-  ZoneMap<int, InductionVariable*> induction_vars_;
+  ZoneMap<NodeId, InductionVariable*> induction_vars_;
 };
 
 }  // namespace compiler

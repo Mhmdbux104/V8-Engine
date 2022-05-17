@@ -19,9 +19,10 @@ int EncodedCSignature::FPParameterCount() const {
 EncodedCSignature::EncodedCSignature(const CFunctionInfo* signature) {
   parameter_count_ = static_cast<int>(signature->ArgumentCount());
   for (int i = 0; i < parameter_count_; ++i) {
-    if (signature->ArgumentInfo(i).GetSequenceType() ==
+    if (signature->ArgumentInfo(static_cast<uint32_t>(i)).GetSequenceType() ==
             CTypeInfo::SequenceType::kScalar &&
-        CTypeInfo::IsFloatingPointType(signature->ArgumentInfo(i).GetType())) {
+        CTypeInfo::IsFloatingPointType(
+            signature->ArgumentInfo(static_cast<uint32_t>(i)).GetType())) {
       SetFloat(i);
     }
   }

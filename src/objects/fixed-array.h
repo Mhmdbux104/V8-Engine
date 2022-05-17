@@ -582,13 +582,15 @@ class PodArray : public ByteArray {
       Isolate* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
   void copy_out(int index, T* result, int length) {
-    ByteArray::copy_out(index * sizeof(T), reinterpret_cast<byte*>(result),
-                        length * sizeof(T));
+    ByteArray::copy_out(index * static_cast<int>(sizeof(T)),
+                        reinterpret_cast<byte*>(result),
+                        length * static_cast<int>(sizeof(T)));
   }
 
   void copy_in(int index, const T* buffer, int length) {
-    ByteArray::copy_in(index * sizeof(T), reinterpret_cast<const byte*>(buffer),
-                       length * sizeof(T));
+    ByteArray::copy_in(index * static_cast<int>(sizeof(T)),
+                       reinterpret_cast<const byte*>(buffer),
+                       length * static_cast<int>(sizeof(T)));
   }
 
   bool matches(const T* buffer, int length) {

@@ -155,8 +155,8 @@ TEST_F(GCHeapTest, ObjectPayloadSize) {
                      return RoundUp(size, kAllocationGranularity);
                    });
     const size_t expected_size = std::accumulate(
-        std::cbegin(aligned_object_sizes), std::cend(aligned_object_sizes), 0u,
-        [](size_t acc, size_t size) {
+        std::cbegin(aligned_object_sizes), std::cend(aligned_object_sizes),
+        size_t{0}, [](size_t acc, size_t size) {
           return acc + kNumberOfObjectsPerArena * size;
         });
     // TODO(chromium:1056170): Change to EXPECT_EQ when proper sweeping is

@@ -343,7 +343,8 @@ class SequentialStringKey final : public StringTableKey {
                                 chars.begin(), chars.length(), seed),
                             chars, convert) {}
 
-  SequentialStringKey(int raw_hash_field, const base::Vector<const Char>& chars,
+  SequentialStringKey(uint32_t raw_hash_field,
+                      const base::Vector<const Char>& chars,
                       bool convert = false)
       : StringTableKey(raw_hash_field, chars.length()),
         chars_(chars),
@@ -516,7 +517,8 @@ bool String::IsEqualToImpl(
   String string = *this;
   const Char* data = str.data();
   while (true) {
-    int32_t type = string.map(cage_base).instance_type();
+    uint32_t type =
+        static_cast<uint32_t>(string.map(cage_base).instance_type());
     switch (type & kStringRepresentationAndEncodingMask) {
       case kSeqOneByteStringTag:
         return CompareCharsEqual(
@@ -583,7 +585,8 @@ bool String::IsConsStringEqualToImpl(
        segment = iter.Next(&slice_offset)) {
     // Compare the individual segment against the appropriate subvector of the
     // remaining string.
-    size_t len = std::min<size_t>(segment.length(), remaining_str.size());
+    size_t len = std::min<size_t>(static_cast<size_t>(segment.length()),
+                                  remaining_str.size());
     base::Vector<const Char> sub_str = remaining_str.SubVector(0, len);
     if (!segment.IsEqualToImpl<EqualityType::kNoLengthCheck>(sub_str, cage_base,
                                                              access_guard)) {
@@ -884,7 +887,7 @@ ConsString String::VisitFlat(
   DCHECK(offset <= length);
   PtrComprCageBase cage_base = GetPtrComprCageBase(string);
   while (true) {
-    int32_t tag =
+    uint32_t tag =
         StringShape(string, cage_base).representation_and_encoding_tag();
     switch (tag) {
       case kSeqOneByteStringTag:
@@ -982,7 +985,7 @@ void SeqOneByteString::SeqOneByteStringSetChars(int index,
   DCHECK_LT(index + string_length, length());
   void* address =
       reinterpret_cast<void*>(field_address(kHeaderSize + index * kCharSize));
-  memcpy(address, string, string_length);
+  memcpy(address, string, static_cast<size_t>(string_length));
 }
 
 Address SeqOneByteString::GetCharsAddress() const {

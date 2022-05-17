@@ -79,8 +79,9 @@ constexpr typename std::make_signed<T>::type ConditionalNegate(
   static_assert(std::is_integral<T>::value, "Type must be integral");
   using SignedT = typename std::make_signed<T>::type;
   using UnsignedT = typename std::make_unsigned<T>::type;
-  return static_cast<SignedT>(
-      (static_cast<UnsignedT>(x) ^ -SignedT(is_negative)) + is_negative);
+  return static_cast<SignedT>((static_cast<UnsignedT>(x) ^
+                               static_cast<UnsignedT>(-SignedT(is_negative))) +
+                              is_negative);
 }
 
 // This performs a safe, absolute value via unsigned overflow.
@@ -258,9 +259,11 @@ struct NarrowingRange {
   static constexpr T Adjust(T value) {
     static_assert(std::is_same<T, Dst>::value, "");
     static_assert(kShift < DstLimits::digits, "");
-    return static_cast<T>(
-        ConditionalNegate(SafeUnsignedAbs(value) & ~((T(1) << kShift) - T(1)),
-                          IsValueNegative(value)));
+    return static_cast<T>(ConditionalNegate(
+        SafeUnsignedAbs(value) &
+            ~static_cast<typename std::make_unsigned<T>::type>(
+                (T(1) << kShift) - T(1)),
+        IsValueNegative(value)));
   }
 
   template <typename T, typename std::enable_if<

@@ -166,8 +166,8 @@ FrameState CreateStubBuiltinContinuationFrameState(
   DCHECK_GE(stack_parameter_count, 0);
 
   // Reserving space in the vector.
-  actual_parameters.reserve(stack_parameter_count +
-                            descriptor.GetRegisterParameterCount());
+  actual_parameters.reserve(static_cast<size_t>(
+      stack_parameter_count + descriptor.GetRegisterParameterCount()));
   for (int i = 0; i < stack_parameter_count; ++i) {
     actual_parameters.push_back(
         parameters[descriptor.GetRegisterParameterCount() + i]);
@@ -223,7 +223,7 @@ FrameState CreateJavaScriptBuiltinContinuationFrameState(
   // to be the second value in the translation when creating stack crawls
   // (e.g. Error.stack) of optimized JavaScript frames.
   std::vector<Node*> actual_parameters;
-  actual_parameters.reserve(stack_parameter_count);
+  actual_parameters.reserve(static_cast<size_t>(stack_parameter_count));
   for (int i = 0; i < stack_parameter_count; ++i) {
     actual_parameters.push_back(stack_parameters[i]);
   }

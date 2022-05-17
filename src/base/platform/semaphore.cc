@@ -45,7 +45,7 @@ bool Semaphore::WaitFor(const TimeDelta& rel_time) {
 
 Semaphore::Semaphore(int count) {
   DCHECK_GE(count, 0);
-  int result = sem_init(&native_handle_, 0, count);
+  int result = sem_init(&native_handle_, 0, static_cast<uint32_t>(count));
   DCHECK_EQ(0, result);
   USE(result);
 }

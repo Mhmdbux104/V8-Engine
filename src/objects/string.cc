@@ -1682,9 +1682,9 @@ uint16_t SlicedString::Get(
   return parent(cage_base).Get(offset() + index, cage_base, access_guard);
 }
 
-int ExternalString::ExternalPayloadSize() const {
-  int length_multiplier = IsTwoByteRepresentation() ? i::kShortSize : kCharSize;
-  return length() * length_multiplier;
+size_t ExternalString::ExternalPayloadSize() const {
+  size_t length_multiplier = IsTwoByteRepresentation() ? 2 : 1;
+  return static_cast<size_t>(length()) * length_multiplier;
 }
 
 FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)

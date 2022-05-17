@@ -100,9 +100,11 @@ class SmallVector {
   T* end() { return end_; }
   const T* end() const { return end_; }
 
-  size_t size() const { return end_ - begin_; }
+  size_t size() const { return static_cast<size_t>(end_ - begin_); }
   bool empty() const { return end_ == begin_; }
-  size_t capacity() const { return end_of_storage_ - begin_; }
+  size_t capacity() const {
+    return static_cast<size_t>(end_of_storage_ - begin_);
+  }
 
   T& back() {
     DCHECK_NE(0, size());
@@ -165,7 +167,7 @@ class SmallVector {
 
   // Grows the backing store by a factor of two, and at least to {min_capacity}.
   V8_NOINLINE T* Grow(size_t min_capacity) {
-    size_t in_use = end_ - begin_;
+    size_t in_use = size();
     size_t new_capacity =
         base::bits::RoundUpToPowerOfTwo(std::max(min_capacity, 2 * capacity()));
     T* new_storage = AllocateDynamicStorage(new_capacity);
@@ -190,7 +192,7 @@ class SmallVector {
 
   void FreeDynamicStorage() {
     DCHECK(is_big());
-    allocator_.deallocate(begin_, end_of_storage_ - begin_);
+    allocator_.deallocate(begin_, capacity());
   }
 
   // Clear and go back to inline storage. Dynamic storage is *not* freed. For

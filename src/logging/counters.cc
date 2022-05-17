@@ -53,7 +53,8 @@ void Histogram::AddSample(int sample) {
 }
 
 V8_EXPORT_PRIVATE void* Histogram::CreateHistogram() const {
-  return counters_->CreateHistogram(name_, min_, max_, num_buckets_);
+  return counters_->CreateHistogram(name_, min_, max_,
+                                    static_cast<size_t>(num_buckets_));
 }
 
 void TimedHistogram::Stop(base::ElapsedTimer* timer) {

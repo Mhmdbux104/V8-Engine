@@ -26,7 +26,11 @@
 #include "unicode/timezone.h"
 #include "unicode/tznames.h"
 #include "unicode/uloc.h"
+#pragma clang diagnostic push
+  // TODO(jkummerow): Fix conversions in ICU.
+#pragma clang diagnostic ignored "-Wsign-conversion"
 #include "unicode/unistr.h"
+#pragma clang diagnostic pop
 #include "unicode/uscript.h"
 
 namespace v8 {

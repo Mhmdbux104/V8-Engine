@@ -139,7 +139,7 @@ inline ContainedInLattice Combine(ContainedInLattice a, ContainedInLattice b) {
 
 class BoyerMoorePositionInfo : public ZoneObject {
  public:
-  bool at(int i) const { return map_[i]; }
+  bool at(int i) const { return map_[static_cast<size_t>(i)]; }
 
   static constexpr int kMapSize = 128;
   static constexpr int kMask = kMapSize - 1;

@@ -101,7 +101,9 @@ class BytecodeLivenessState : public ZoneObject {
     bit_vector_.CopyFrom(other.bit_vector_);
   }
 
-  int register_count() const { return bit_vector_.length() - 1; }
+  size_t register_count() const {
+    return static_cast<size_t>(bit_vector_.length() - 1);
+  }
 
   // Number of live values, including the accumulator.
   int live_value_count() const { return bit_vector_.Count(); }
@@ -121,7 +123,7 @@ struct BytecodeLiveness {
 
 class V8_EXPORT_PRIVATE BytecodeLivenessMap {
  public:
-  BytecodeLivenessMap(int bytecode_size, Zone* zone)
+  BytecodeLivenessMap(size_t bytecode_size, Zone* zone)
       : liveness_(zone->NewArray<BytecodeLiveness>(bytecode_size))
 #ifdef DEBUG
         ,

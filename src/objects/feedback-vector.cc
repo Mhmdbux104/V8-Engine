@@ -67,13 +67,14 @@ std::ostream& operator<<(std::ostream& os, FeedbackSlotKind kind) {
 FeedbackSlotKind FeedbackMetadata::GetKind(FeedbackSlot slot) const {
   int index = VectorICComputer::index(0, slot.ToInt());
   int data = get(index);
-  return VectorICComputer::decode(data, slot.ToInt());
+  return VectorICComputer::decode(static_cast<uint32_t>(data), slot.ToInt());
 }
 
 void FeedbackMetadata::SetKind(FeedbackSlot slot, FeedbackSlotKind kind) {
   int index = VectorICComputer::index(0, slot.ToInt());
   int data = get(index);
-  int new_data = VectorICComputer::encode(data, slot.ToInt(), kind);
+  int new_data = static_cast<int>(VectorICComputer::encode(
+      static_cast<uint32_t>(data), slot.ToInt(), kind));
   set(index, new_data);
 }
 
@@ -399,7 +400,7 @@ void FeedbackVector::SetOptimizedCode(CodeT code) {
   // should avoid these cases and also check that marker isn't
   // TieringState::kRequestTurbofan*.
   set_maybe_optimized_code(HeapObjectReference::Weak(code), kReleaseStore);
-  int32_t state = flags();
+  uint16_t state = flags();
   // TODO(leszeks): Reconsider whether this could clear the tiering state vs.
   // the callers doing so.
   state = TieringStateBits::update(state, TieringState::kNone);
@@ -427,7 +428,7 @@ void FeedbackVector::reset_tiering_state() {
 }
 
 void FeedbackVector::set_tiering_state(TieringState state) {
-  int32_t new_flags = flags();
+  uint16_t new_flags = flags();
   new_flags = TieringStateBits::update(new_flags, state);
   set_flags(new_flags);
 }
@@ -447,7 +448,7 @@ void FeedbackVector::set_osr_tiering_state(TieringState marker) {
   DCHECK(marker == TieringState::kNone || marker == TieringState::kInProgress);
   static_assert(TieringState::kNone <= OsrTieringStateBit::kMax);
   static_assert(TieringState::kInProgress <= OsrTieringStateBit::kMax);
-  int32_t state = flags();
+  uint16_t state = flags();
   state = OsrTieringStateBit::update(state, marker);
   set_flags(state);
 }
@@ -863,14 +864,16 @@ bool FeedbackNexus::ConfigureLexicalVarMode(int script_context_index,
   DCHECK(IsGlobalICKind(kind()));
   DCHECK_LE(0, script_context_index);
   DCHECK_LE(0, context_slot_index);
-  if (!ContextIndexBits::is_valid(script_context_index) ||
-      !SlotIndexBits::is_valid(context_slot_index) ||
+  if (!ContextIndexBits::is_valid(
+          static_cast<uint32_t>(script_context_index)) ||
+      !SlotIndexBits::is_valid(static_cast<uint32_t>(context_slot_index)) ||
       !ImmutabilityBit::is_valid(immutable)) {
     return false;
   }
-  int config = ContextIndexBits::encode(script_context_index) |
-               SlotIndexBits::encode(context_slot_index) |
-               ImmutabilityBit::encode(immutable);
+  int config =
+      ContextIndexBits::encode(static_cast<uint32_t>(script_context_index)) |
+      SlotIndexBits::encode(static_cast<uint32_t>(context_slot_index)) |
+      ImmutabilityBit::encode(immutable);
 
   SetFeedback(Smi::From31BitPattern(config), SKIP_WRITE_BARRIER,
               UninitializedSentinel(), SKIP_WRITE_BARRIER);
@@ -970,7 +973,7 @@ int FeedbackNexus::GetCallCount() {
   Object call_count = GetFeedbackExtra()->cast<Object>();
   CHECK(call_count.IsSmi());
   uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
-  return CallCountField::decode(value);
+  return static_cast<int>(CallCountField::decode(value));
 }
 
 void FeedbackNexus::SetSpeculationMode(SpeculationMode mode) {
@@ -983,8 +986,8 @@ void FeedbackNexus::SetSpeculationMode(SpeculationMode mode) {
   MaybeObject feedback = GetFeedback();
   // We could've skipped WB here (since we set the slot to the same value again)
   // but we don't to make WB verification happy.
-  SetFeedback(feedback, UPDATE_WRITE_BARRIER, Smi::FromInt(count),
-              SKIP_WRITE_BARRIER);
+  SetFeedback(feedback, UPDATE_WRITE_BARRIER,
+              Smi::FromInt(static_cast<int>(count)), SKIP_WRITE_BARRIER);
 }
 
 SpeculationMode FeedbackNexus::GetSpeculationMode() {
@@ -1043,9 +1046,10 @@ void FeedbackNexus::ConfigurePolymorphic(
   Handle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
 
   for (int current = 0; current < receiver_count; ++current) {
-    Handle<Map> map = maps_and_handlers[current].first;
+    Handle<Map> map = maps_and_handlers[static_cast<size_t>(current)].first;
     array->Set(current * 2, HeapObjectReference::Weak(*map));
-    MaybeObjectHandle handler = maps_and_handlers[current].second;
+    MaybeObjectHandle handler =
+        maps_and_handlers[static_cast<size_t>(current)].second;
     DCHECK(IC::IsHandler(*handler));
     array->Set(current * 2 + 1, *handler);
   }

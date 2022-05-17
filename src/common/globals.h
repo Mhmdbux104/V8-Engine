@@ -1034,7 +1034,7 @@ enum class InlineCacheState {
 };
 
 inline size_t hash_value(InlineCacheState mode) {
-  return base::bit_cast<int>(mode);
+  return static_cast<size_t>(mode);
 }
 
 // Printing support.
@@ -1915,10 +1915,12 @@ class int31_t {
  public:
   constexpr int31_t() : value_(0) {}
   constexpr int31_t(int value) : value_(value) {  // NOLINT(runtime/explicit)
-    DCHECK_EQ((value & 0x80000000) != 0, (value & 0x40000000) != 0);
+    DCHECK_EQ((static_cast<uint32_t>(value) & 0x80000000) != 0,
+              (value & 0x40000000) != 0);
   }
   int31_t& operator=(int value) {
-    DCHECK_EQ((value & 0x80000000) != 0, (value & 0x40000000) != 0);
+    DCHECK_EQ((static_cast<uint32_t>(value) & 0x80000000) != 0,
+              (value & 0x40000000) != 0);
     value_ = value;
     return *this;
   }

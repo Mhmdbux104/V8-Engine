@@ -133,7 +133,9 @@ class BasicMemoryChunk {
                    Address area_start, Address area_end,
                    VirtualMemory reservation);
 
-  static Address BaseAddress(Address a) { return a & ~kAlignmentMask; }
+  static Address BaseAddress(Address a) {
+    return a & static_cast<Address>(~kAlignmentMask);
+  }
 
   Address address() const { return reinterpret_cast<Address>(this); }
 
@@ -290,7 +292,9 @@ class BasicMemoryChunk {
         Bitmap::FromAddress(address() + kMarkingBitmapOffset));
   }
 
-  Address HighWaterMark() const { return address() + high_water_mark_; }
+  Address HighWaterMark() const {
+    return address() + static_cast<Address>(high_water_mark_);
+  }
 
   static inline void UpdateHighWaterMark(Address mark) {
     if (mark == kNullAddress) return;

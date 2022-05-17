@@ -70,7 +70,8 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
   Address old_top = allocation_info_->top();
   Address high = to_space_.page_high();
   int filler_size = Heap::GetFillToAlign(old_top, alignment);
-  int aligned_size_in_bytes = size_in_bytes + filler_size;
+  size_t aligned_size_in_bytes =
+      static_cast<size_t>(size_in_bytes + filler_size);
 
   if (old_top + aligned_size_in_bytes > high) {
     // Not enough room in the page, try to allocate a new one.
@@ -84,11 +85,11 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
     old_top = allocation_info_->top();
     high = to_space_.page_high();
     filler_size = Heap::GetFillToAlign(old_top, alignment);
-    aligned_size_in_bytes = size_in_bytes + filler_size;
+    aligned_size_in_bytes = static_cast<size_t>(size_in_bytes + filler_size);
   }
 
   if (out_max_aligned_size) {
-    *out_max_aligned_size = aligned_size_in_bytes;
+    *out_max_aligned_size = static_cast<int>(aligned_size_in_bytes);
   }
 
   DCHECK(old_top + aligned_size_in_bytes <= high);
@@ -111,7 +112,7 @@ HeapObject SemiSpaceObjectIterator::Next() {
       if (current_ == limit_) return HeapObject();
     }
     HeapObject object = HeapObject::FromAddress(current_);
-    current_ += object.Size();
+    current_ += static_cast<size_t>(object.Size());
     if (!object.IsFreeSpaceOrFiller()) {
       return object;
     }

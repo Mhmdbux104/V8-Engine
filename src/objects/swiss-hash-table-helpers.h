@@ -84,7 +84,9 @@ class ProbeSequence {
     offset_ = hash & mask_;
   }
   uint32_t offset() const { return offset_; }
-  uint32_t offset(int i) const { return (offset_ + i) & mask_; }
+  uint32_t offset(int i) const {
+    return (offset_ + static_cast<uint32_t>(i)) & mask_;
+  }
 
   void next() {
     index_ += GroupSize;
@@ -244,9 +246,9 @@ struct GroupSse2Impl {
 
   // Returns a bitmask representing the positions of slots that match |hash|.
   BitMask<uint32_t, kWidth> Match(h2_t hash) const {
-    auto match = _mm_set1_epi8(hash);
+    auto match = _mm_set1_epi8(static_cast<char>(hash));
     return BitMask<uint32_t, kWidth>(
-        _mm_movemask_epi8(_mm_cmpeq_epi8(match, ctrl)));
+        static_cast<uint32_t>(_mm_movemask_epi8(_mm_cmpeq_epi8(match, ctrl))));
   }
 
   // Returns a bitmask representing the positions of empty slots.
@@ -263,15 +265,15 @@ struct GroupSse2Impl {
   // Returns a bitmask representing the positions of empty or deleted slots.
   BitMask<uint32_t, kWidth> MatchEmptyOrDeleted() const {
     auto special = _mm_set1_epi8(kSentinel);
-    return BitMask<uint32_t, kWidth>(
-        _mm_movemask_epi8(_mm_cmpgt_epi8_fixed(special, ctrl)));
+    return BitMask<uint32_t, kWidth>(static_cast<uint32_t>(
+        _mm_movemask_epi8(_mm_cmpgt_epi8_fixed(special, ctrl))));
   }
 
   // Returns the number of trailing empty or deleted elements in the group.
   uint32_t CountLeadingEmptyOrDeleted() const {
     auto special = _mm_set1_epi8(kSentinel);
-    return base::bits::CountTrailingZerosNonZero(
-        _mm_movemask_epi8(_mm_cmpgt_epi8_fixed(special, ctrl)) + 1);
+    return static_cast<uint32_t>(base::bits::CountTrailingZerosNonZero(
+        _mm_movemask_epi8(_mm_cmpgt_epi8_fixed(special, ctrl)) + 1));
   }
 
   void ConvertSpecialToEmptyAndFullToDeleted(ctrl_t* dst) const {
@@ -321,7 +323,8 @@ struct GroupSse2Polyfill {
 
   // Returns the number of trailing empty or deleted elements in the group.
   uint32_t CountLeadingEmptyOrDeleted() const {
-    return base::bits::CountTrailingZerosNonZero(MatchEmptyOrDeletedMask() + 1);
+    return static_cast<uint32_t>(
+        base::bits::CountTrailingZerosNonZero(MatchEmptyOrDeletedMask() + 1));
   }
 
   void ConvertSpecialToEmptyAndFullToDeleted(ctrl_t* dst) const {
@@ -390,10 +393,10 @@ struct GroupPortableImpl {
   // Returns the number of trailing empty or deleted elements in the group.
   uint32_t CountLeadingEmptyOrDeleted() const {
     constexpr uint64_t gaps = 0x00FEFEFEFEFEFEFEULL;
-    return (base::bits::CountTrailingZerosNonZero(
-                ((~ctrl & (ctrl >> 7)) | gaps) + 1) +
-            7) >>
-           3;
+    return static_cast<uint32_t>((base::bits::CountTrailingZerosNonZero(
+                                      ((~ctrl & (ctrl >> 7)) | gaps) + 1) +
+                                  7) >>
+                                 3);
   }
 
   void ConvertSpecialToEmptyAndFullToDeleted(ctrl_t* dst) const {

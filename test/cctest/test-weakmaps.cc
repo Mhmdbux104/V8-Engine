@@ -81,7 +81,8 @@ TEST(Weakness) {
     Handle<Map> map = factory->NewMap(JS_OBJECT_TYPE, JSObject::kHeaderSize);
     Handle<JSObject> object = factory->NewJSObjectFromMap(map);
     Handle<Smi> smi(Smi::FromInt(23), isolate);
-    int32_t hash = key->GetOrCreateHash(isolate).value();
+    uint32_t hash =
+        static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
     JSWeakCollection::Set(weakmap, key, object, hash);
     int32_t object_hash = object->GetOrCreateHash(isolate).value();
     JSWeakCollection::Set(weakmap, object, smi, object_hash);
@@ -253,7 +254,8 @@ TEST(Regress2060a) {
       CHECK(!Heap::InYoungGeneration(*object));
       CHECK_IMPLIES(!FLAG_enable_third_party_heap,
                     !first_page->Contains(object->address()));
-      int32_t hash = key->GetOrCreateHash(isolate).value();
+      uint32_t hash =
+          static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
       JSWeakCollection::Set(weakmap, key, object, hash);
     }
   }
@@ -297,7 +299,8 @@ TEST(Regress2060b) {
   Handle<JSWeakMap> weakmap = isolate->factory()->NewJSWeakMap();
   for (int i = 0; i < 32; i++) {
     Handle<Smi> smi(Smi::FromInt(i), isolate);
-    int32_t hash = keys[i]->GetOrCreateHash(isolate).value();
+    uint32_t hash =
+        static_cast<uint32_t>(keys[i]->GetOrCreateHash(isolate).value());
     JSWeakCollection::Set(weakmap, keys[i], smi, hash);
   }
 
@@ -349,8 +352,10 @@ TEST(WeakMapsWithChainedEntries) {
     g2.SetWeak();
     Handle<Object> i_o1 = v8::Utils::OpenHandle(*o1);
     Handle<Object> i_o2 = v8::Utils::OpenHandle(*o2);
-    int32_t hash1 = i_o1->GetOrCreateHash(i_isolate).value();
-    int32_t hash2 = i_o2->GetOrCreateHash(i_isolate).value();
+    uint32_t hash1 =
+        static_cast<uint32_t>(i_o1->GetOrCreateHash(i_isolate).value());
+    uint32_t hash2 =
+        static_cast<uint32_t>(i_o2->GetOrCreateHash(i_isolate).value());
     JSWeakCollection::Set(weakmap1, i_o1, i_o2, hash1);
     JSWeakCollection::Set(weakmap2, i_o2, i_o1, hash2);
   }

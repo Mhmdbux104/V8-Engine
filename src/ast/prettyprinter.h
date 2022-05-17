@@ -146,8 +146,8 @@ class AstPrinter final : public AstVisitor<AstPrinter> {
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
   char* output_;  // output string buffer
-  int size_;      // output_ size
-  int pos_;       // current printing position
+  size_t size_;   // output_ size
+  size_t pos_;    // current printing position
   int indent_;
 };
 

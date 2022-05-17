@@ -135,7 +135,8 @@ size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
                                           OperandScale operand_scale) {
   static const size_t kEntriesPerOperandScale = 1u << kBitsPerByte;
   size_t index = static_cast<size_t>(bytecode);
-  return index + BytecodeOperands::OperandScaleAsIndex(operand_scale) *
+  return index + static_cast<size_t>(
+                     BytecodeOperands::OperandScaleAsIndex(operand_scale)) *
                      kEntriesPerOperandScale;
 }
 
@@ -334,7 +335,7 @@ void Interpreter::ForEachBytecode(
   };
 
   for (OperandScale operand_scale : kOperandScales) {
-    for (int i = 0; i < Bytecodes::kBytecodeCount; i++) {
+    for (uint8_t i = 0; i < Bytecodes::kBytecodeCount; i++) {
       f(Bytecodes::FromByte(i), operand_scale);
     }
   }
@@ -389,8 +390,8 @@ uintptr_t Interpreter::GetDispatchCounter(Bytecode from, Bytecode to) const {
   CHECK_WITH_MSG(bytecode_dispatch_counters_table_ != nullptr,
                  "Dispatch counters require building with "
                  "v8_enable_ignition_dispatch_counting");
-  return bytecode_dispatch_counters_table_[from_index * kNumberOfBytecodes +
-                                           to_index];
+  return bytecode_dispatch_counters_table_[static_cast<size_t>(
+      from_index * kNumberOfBytecodes + to_index)];
 }
 
 Handle<JSObject> Interpreter::GetDispatchCountersObject() {
@@ -408,12 +409,12 @@ Handle<JSObject> Interpreter::GetDispatchCountersObject() {
   // object is always present, even if the value is empty because all counters
   // for that source are zero.
 
-  for (int from_index = 0; from_index < kNumberOfBytecodes; ++from_index) {
+  for (uint8_t from_index = 0; from_index < kNumberOfBytecodes; ++from_index) {
     Bytecode from_bytecode = Bytecodes::FromByte(from_index);
     Handle<JSObject> counters_row =
         isolate_->factory()->NewJSObjectWithNullProto();
 
-    for (int to_index = 0; to_index < kNumberOfBytecodes; ++to_index) {
+    for (uint8_t to_index = 0; to_index < kNumberOfBytecodes; ++to_index) {
       Bytecode to_bytecode = Bytecodes::FromByte(to_index);
       uintptr_t counter = GetDispatchCounter(from_bytecode, to_bytecode);
 

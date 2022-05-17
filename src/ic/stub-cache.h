@@ -132,7 +132,7 @@ class V8_EXPORT_PRIVATE StubCache {
                   sizeof(*table));
     const int multiplier = sizeof(*table) >> kCacheIndexShift;
     return reinterpret_cast<Entry*>(reinterpret_cast<Address>(table) +
-                                    offset * multiplier);
+                                    static_cast<Address>(offset * multiplier));
   }
 
  private:

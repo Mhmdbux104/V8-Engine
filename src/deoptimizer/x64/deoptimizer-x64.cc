@@ -23,7 +23,7 @@ ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Lazy);
 const int Deoptimizer::kEagerDeoptExitSize = 4;
 const int Deoptimizer::kLazyDeoptExitSize = 4;
 
-Float32 RegisterValues::GetFloatRegister(unsigned n) const {
+Float32 RegisterValues::GetFloatRegister(int n) const {
   return Float32::FromBits(
       static_cast<uint32_t>(double_registers_[n].get_bits()));
 }

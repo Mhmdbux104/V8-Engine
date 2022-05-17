@@ -687,18 +687,34 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
     bool operator()(const Object a, const Object b) const { return a < b; }
   };
 
-  template <class T, typename std::enable_if<std::is_arithmetic<T>::value ||
-                                                 std::is_enum<T>::value,
-                                             int>::type = 0>
-  inline T ReadField(size_t offset) const {
+  template <class T, class I,
+            typename std::enable_if<
+                (std::is_arithmetic_v<T> || std::is_enum_v<T>) &&
+                    (std::is_same_v<I, int> || std::is_same_v<I, size_t> ||
+                     std::is_same_v<I, intptr_t>),
+                int>::type = 0>
+  inline T ReadField(I offset) const {
     return ReadMaybeUnalignedValue<T>(field_address(offset));
   }
+  template <class T, class I,
+            typename std::enable_if<std::is_enum_v<I>, int>::type = 0>
+  inline T ReadField(I offset) const {
+    return ReadField<T>(static_cast<int>(offset));
+  }
 
-  template <class T, typename std::enable_if<std::is_arithmetic<T>::value ||
-                                                 std::is_enum<T>::value,
-                                             int>::type = 0>
-  inline void WriteField(size_t offset, T value) const {
+  template <class T, class I,
+            typename std::enable_if<
+                (std::is_arithmetic_v<T> || std::is_enum_v<T>) &&
+                    (std::is_same_v<I, int> || std::is_same_v<I, size_t> ||
+                     std::is_same_v<I, intptr_t>),
+                int>::type = 0>
+  inline void WriteField(I offset, T value) const {
     return WriteMaybeUnalignedValue<T>(field_address(offset), value);
+  }
+  template <class T, class I,
+            typename std::enable_if<std::is_enum_v<I>, int>::type = 0>
+  inline void WriteField(I offset, T value) const {
+    return WriteField(static_cast<int>(offset), value);
   }
 
   // Atomically reads a field using relaxed memory ordering. Can only be used
@@ -773,6 +789,12 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
  protected:
   inline Address field_address(size_t offset) const {
     return ptr() + offset - kHeapObjectTag;
+  }
+  inline Address field_address(int offset) const {
+    return ptr() + static_cast<size_t>(offset) - kHeapObjectTag;
+  }
+  inline Address field_address(intptr_t offset) const {
+    return ptr() + static_cast<size_t>(offset) - kHeapObjectTag;
   }
 
  private:

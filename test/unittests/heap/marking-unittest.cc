@@ -20,7 +20,7 @@ TYPED_TEST_SUITE(MarkingTest, BitmapTypes);
 TYPED_TEST(MarkingTest, TransitionWhiteBlackWhite) {
   auto bitmap = this->bitmap();
   const int kLocationsSize = 3;
-  int position[kLocationsSize] = {
+  uint32_t position[kLocationsSize] = {
       Bitmap::kBitsPerCell - 2, Bitmap::kBitsPerCell - 1, Bitmap::kBitsPerCell};
   for (int i = 0; i < kLocationsSize; i++) {
     MarkBit mark_bit = bitmap->MarkBitFromIndex(position[i]);
@@ -38,7 +38,7 @@ TYPED_TEST(MarkingTest, TransitionWhiteBlackWhite) {
 TYPED_TEST(MarkingTest, TransitionWhiteGreyBlack) {
   auto bitmap = this->bitmap();
   const int kLocationsSize = 3;
-  int position[kLocationsSize] = {
+  uint32_t position[kLocationsSize] = {
       Bitmap::kBitsPerCell - 2, Bitmap::kBitsPerCell - 1, Bitmap::kBitsPerCell};
   for (int i = 0; i < kLocationsSize; i++) {
     MarkBit mark_bit = bitmap->MarkBitFromIndex(position[i]);

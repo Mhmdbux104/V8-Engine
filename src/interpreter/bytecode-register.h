@@ -147,7 +147,9 @@ class RegisterList {
   }
 
   const Register last_register() const {
-    return (register_count() == 0) ? Register(0) : (*this)[register_count_ - 1];
+    return (register_count() == 0)
+               ? Register(0)
+               : (*this)[static_cast<size_t>(register_count_ - 1)];
   }
 
   int register_count() const { return register_count_; }

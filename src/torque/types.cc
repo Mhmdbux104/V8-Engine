@@ -1180,7 +1180,7 @@ size_t AbstractType::AlignmentLog2() const {
     return Type::AlignmentLog2();
   }
   alignment = std::min(alignment, TargetArchitecture::TaggedSize());
-  return base::bits::WhichPowerOfTwo(alignment);
+  return static_cast<size_t>(base::bits::WhichPowerOfTwo(alignment));
 }
 
 size_t StructType::AlignmentLog2() const {
@@ -1276,6 +1276,13 @@ bool IsAnyUnsignedInteger(const Type* type) {
          type == TypeOracle::GetUint16Type() ||
          type == TypeOracle::GetUint8Type() ||
          type == TypeOracle::GetUIntPtrType();
+}
+
+bool IsAnySignedInteger(const Type* type) {
+  return type == TypeOracle::GetInt32Type() ||
+         type == TypeOracle::GetInt16Type() ||
+         type == TypeOracle::GetInt8Type() ||
+         type == TypeOracle::GetIntPtrType();
 }
 
 bool IsAllowedAsBitField(const Type* type) {

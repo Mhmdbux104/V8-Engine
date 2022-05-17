@@ -68,15 +68,17 @@ void TracingCategoryObserver::OnTraceEnabled() {
 
 void TracingCategoryObserver::OnTraceDisabled() {
   i::TracingFlags::runtime_stats.fetch_and(
-      ~(ENABLED_BY_TRACING | ENABLED_BY_SAMPLING), std::memory_order_relaxed);
+      static_cast<uint32_t>(~(ENABLED_BY_TRACING | ENABLED_BY_SAMPLING)),
+      std::memory_order_relaxed);
 
-  i::TracingFlags::gc.fetch_and(~ENABLED_BY_TRACING, std::memory_order_relaxed);
+  i::TracingFlags::gc.fetch_and(static_cast<uint32_t>(~ENABLED_BY_TRACING),
+                                std::memory_order_relaxed);
 
-  i::TracingFlags::gc_stats.fetch_and(~ENABLED_BY_TRACING,
-                                      std::memory_order_relaxed);
+  i::TracingFlags::gc_stats.fetch_and(
+      static_cast<uint32_t>(~ENABLED_BY_TRACING), std::memory_order_relaxed);
 
-  i::TracingFlags::ic_stats.fetch_and(~ENABLED_BY_TRACING,
-                                      std::memory_order_relaxed);
+  i::TracingFlags::ic_stats.fetch_and(
+      static_cast<uint32_t>(~ENABLED_BY_TRACING), std::memory_order_relaxed);
 }
 
 }  // namespace tracing

@@ -298,7 +298,7 @@ HeapObject ReadOnlyHeapObjectIterator::Next() {
     }
     HeapObject object = HeapObject::FromAddress(current_addr_);
     const int object_size = object.Size();
-    current_addr_ += object_size;
+    current_addr_ += static_cast<size_t>(object_size);
 
     if (object.IsFreeSpaceOrFiller()) {
       continue;

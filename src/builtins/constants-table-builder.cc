@@ -49,7 +49,7 @@ uint32_t BuiltinsConstantsTableBuilder::AddObject(Handle<Object> object) {
   auto find_result = map_.FindOrInsert(object);
   if (!find_result.already_exists) {
     DCHECK(object->IsHeapObject());
-    *find_result.entry = map_.size() - 1;
+    *find_result.entry = static_cast<uint32_t>(map_.size() - 1);
   }
   return *find_result.entry;
 }
@@ -123,7 +123,7 @@ void BuiltinsConstantsTableBuilder::Finalize() {
       value = builtins->code(Code::cast(value).builtin_id());
     }
     DCHECK(value.IsHeapObject());
-    table->set(index, value);
+    table->set(static_cast<int>(index), value);
   }
 
 #ifdef DEBUG

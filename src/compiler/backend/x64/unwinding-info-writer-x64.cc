@@ -18,7 +18,7 @@ void UnwindingInfoWriter::BeginInstructionBlock(int pc_offset,
   DCHECK_LT(block->rpo_number().ToInt(),
             static_cast<int>(block_initial_states_.size()));
   const BlockInitialState* initial_state =
-      block_initial_states_[block->rpo_number().ToInt()];
+      block_initial_states_[static_cast<size_t>(block->rpo_number().ToInt())];
   if (!initial_state) return;
   if (initial_state->register_ != eh_frame_writer_.base_register() &&
       initial_state->offset_ != eh_frame_writer_.base_offset()) {
@@ -40,8 +40,8 @@ void UnwindingInfoWriter::EndInstructionBlock(const InstructionBlock* block) {
   if (!enabled() || block_will_exit_) return;
 
   for (const RpoNumber& successor : block->successors()) {
-    int successor_index = successor.ToInt();
-    DCHECK_LT(successor_index, static_cast<int>(block_initial_states_.size()));
+    size_t successor_index = static_cast<size_t>(successor.ToInt());
+    DCHECK_LT(successor_index, block_initial_states_.size());
     const BlockInitialState* existing_state =
         block_initial_states_[successor_index];
     // If we already had an entry for this BB, check that the values are the

@@ -95,7 +95,7 @@ class ConstantExpression {
   ConstantExpression() : bit_field_(KindField::encode(kEmpty)) {}
 
   static ConstantExpression I32Const(int32_t value) {
-    return ConstantExpression(ValueField::encode(value) |
+    return ConstantExpression(ValueField::encode(static_cast<uint32_t>(value)) |
                               KindField::encode(kI32Const));
   }
   static ConstantExpression RefFunc(uint32_t index) {
@@ -129,7 +129,7 @@ class ConstantExpression {
 
   int32_t i32_value() const {
     DCHECK_EQ(kind(), kI32Const);
-    return ValueField::decode(bit_field_);
+    return static_cast<int32_t>(ValueField::decode(bit_field_));
   }
 
   WireBytesRef wire_bytes_ref() const {
@@ -608,7 +608,7 @@ struct V8_EXPORT_PRIVATE ModuleWireBytes {
   explicit ModuleWireBytes(base::Vector<const byte> module_bytes)
       : module_bytes_(module_bytes) {}
   ModuleWireBytes(const byte* start, const byte* end)
-      : module_bytes_(start, static_cast<int>(end - start)) {
+      : module_bytes_(start, static_cast<size_t>(end - start)) {
     DCHECK_GE(kMaxInt, end - start);
   }
 
@@ -634,7 +634,7 @@ struct V8_EXPORT_PRIVATE ModuleWireBytes {
   base::Vector<const byte> module_bytes() const { return module_bytes_; }
   const byte* start() const { return module_bytes_.begin(); }
   const byte* end() const { return module_bytes_.end(); }
-  size_t length() const { return module_bytes_.length(); }
+  size_t length() const { return module_bytes_.size(); }
 
  private:
   base::Vector<const byte> module_bytes_;
@@ -679,8 +679,10 @@ int GetSourcePosition(const WasmModule*, uint32_t func_index,
 // non-imported) function.
 inline int declared_function_index(const WasmModule* module, int func_index) {
   DCHECK_LE(module->num_imported_functions, func_index);
-  int declared_idx = func_index - module->num_imported_functions;
-  DCHECK_GT(module->num_declared_functions, declared_idx);
+  int declared_idx =
+      func_index - static_cast<int>(module->num_imported_functions);
+  DCHECK_GT(module->num_declared_functions,
+            static_cast<uint32_t>(declared_idx));
   return declared_idx;
 }
 

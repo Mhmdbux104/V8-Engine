@@ -79,7 +79,7 @@ bool Heap::CreateHeapObjects() {
   // Create initial objects
   CreateInitialObjects();
   CreateInternalAccessorInfoObjects();
-  CHECK_EQ(0u, gc_count_);
+  CHECK_EQ(0, gc_count_);
 
   set_native_contexts_list(ReadOnlyRoots(this).undefined_value());
   set_allocation_sites_list(ReadOnlyRoots(this).undefined_value());

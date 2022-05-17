@@ -86,7 +86,7 @@ Address* PersistentHandles::GetHandle(Address value) {
 }
 
 void PersistentHandles::Iterate(RootVisitor* visitor) {
-  for (int i = 0; i < static_cast<int>(blocks_.size()) - 1; i++) {
+  for (size_t i = 0; i < blocks_.size() - 1; i++) {
     Address* block_start = blocks_[i];
     Address* block_end = block_start + kHandleBlockSize;
     visitor->VisitRootPointers(Root::kHandleScope, nullptr,

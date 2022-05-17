@@ -36,22 +36,23 @@ int8_t charToDigitDecodeForTesting(uint8_t c) { return charToDigitDecode(c); }
 
 int32_t VLQBase64Decode(const char* start, size_t sz, size_t* pos) {
   uint32_t res = 0;
-  uint64_t shift = 0;
+  uint32_t shift = 0;
   int32_t digit;
 
   do {
     if (*pos >= sz) {
       return std::numeric_limits<int32_t>::min();
     }
-    digit = static_cast<int>(charToDigitDecode(start[*pos]));
+    digit =
+        static_cast<int>(charToDigitDecode(static_cast<uint8_t>(start[*pos])));
     bool is_last_byte = (shift + kContinueShift >= 32);
     if (digit == -1 || (is_last_byte && (digit >> 2) != 0)) {
       return std::numeric_limits<int32_t>::min();
     }
-    res += (digit & kDataMask) << shift;
+    res += (static_cast<uint32_t>(digit) & kDataMask) << shift;
     shift += kContinueShift;
     (*pos)++;
-  } while (digit & kContinueMask);
+  } while (static_cast<uint32_t>(digit) & kContinueMask);
   return (res & 1) ? -static_cast<int32_t>(res >> 1) : (res >> 1);
 }
 }  // namespace base

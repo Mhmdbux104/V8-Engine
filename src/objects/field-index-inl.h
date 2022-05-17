@@ -57,7 +57,8 @@ int FieldIndex::GetLoadByFieldIndex() const {
     result -= FixedArray::kHeaderSize / kTaggedSize;
     result = -result - 1;
   }
-  result = static_cast<uint32_t>(result) << 1;
+  // The unsigned shift is necessary because it might affect the sign bit.
+  result = static_cast<int>(static_cast<uint32_t>(result) << 1);
   return is_double() ? (result | 1) : result;
 }
 

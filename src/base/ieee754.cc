@@ -51,20 +51,20 @@ namespace {
 
 /* Get two 32 bit ints from a double.  */
 
-#define EXTRACT_WORDS(ix0, ix1, d)               \
-  do {                                           \
-    uint64_t bits = base::bit_cast<uint64_t>(d); \
-    (ix0) = bits >> 32;                          \
-    (ix1) = bits & 0xFFFFFFFFu;                  \
+#define EXTRACT_WORDS(ix0, ix1, d)            \
+  do {                                        \
+    uint64_t bits = base::bit_cast<uint64_t>(d);    \
+    (ix0) = static_cast<int32_t>(bits >> 32); \
+    (ix1) = bits & 0xFFFFFFFFu;               \
   } while (false)
 
 /* Get the more significant 32 bit int from a double.  */
 
-#define GET_HIGH_WORD(i, d)                      \
-  do {                                           \
-    uint64_t bits = base::bit_cast<uint64_t>(d); \
-    (i) = bits >> 32;                            \
-  } while (false)
+#define GET_HIGH_WORD(i, d) \
+  (i) = static_cast<int32_t>(base::bit_cast<uint64_t>(d) >> 32)
+
+#define GET_HIGH_WORD_UNSIGNED(i, d) \
+  (i) = static_cast<uint32_t>(base::bit_cast<uint64_t>(d) >> 32)
 
 /* Get the less significant 32 bit int from a double.  */
 
@@ -210,7 +210,7 @@ int32_t __ieee754_rem_pio2(double x, double *y) {
     if (n < 32 && ix != npio2_hw[n - 1]) {
       y[0] = r - w; /* quick check no cancellation */
     } else {
-      uint32_t high;
+      int32_t high;
       j = ix >> 20;
       y[0] = r - w;
       GET_HIGH_WORD(high, y[0]);
@@ -763,7 +763,7 @@ double __kernel_tan(double x, double y, int iy) {
     if (static_cast<int>(x) == 0) { /* generate inexact */
       uint32_t low;
       GET_LOW_WORD(low, x);
-      if (((ix | low) | (iy + 1)) == 0) {
+      if (((ix | static_cast<int32_t>(low)) | (iy + 1)) == 0) {
         return one / fabs(x);
       } else {
         if (iy == 1) {
@@ -883,7 +883,7 @@ double acos(double x) {
   if (ix >= 0x3FF00000) { /* |x| >= 1 */
     uint32_t lx;
     GET_LOW_WORD(lx, x);
-    if (((ix - 0x3FF00000) | lx) == 0) { /* |x|==1 */
+    if (((ix - 0x3FF00000) | static_cast<int32_t>(lx)) == 0) { /* |x|==1 */
       if (hx > 0)
         return 0.0; /* acos(1) = 0  */
       else
@@ -949,7 +949,7 @@ double acosh(double x) {
     } else {
       return log(x) + ln2; /* acosh(huge)=log(2x) */
     }
-  } else if (((hx - 0x3FF00000) | lx) == 0) {
+  } else if (((hx - 0x3FF00000) | static_cast<int32_t>(lx)) == 0) {
     return 0.0;                 /* acosh(1) = 0 */
   } else if (hx > 0x40000000) { /* 2**28 > x > 2 */
     t = x * x;
@@ -1016,7 +1016,8 @@ double asin(double x) {
   if (ix >= 0x3FF00000) { /* |x|>= 1 */
     uint32_t lx;
     GET_LOW_WORD(lx, x);
-    if (((ix - 0x3FF00000) | lx) == 0) { /* asin(1)=+-pi/2 with inexact */
+    if (((ix - 0x3FF00000) | static_cast<int32_t>(lx)) == 0) {
+      /* asin(1)=+-pi/2 with inexact */
       return x * pio2_hi + x * pio2_lo;
     }
     return std::numeric_limits<double>::signaling_NaN();  // asin(|x|>1) is NaN
@@ -1199,6 +1200,13 @@ double atan(double x) {
   }
 }
 
+namespace {
+
+// Negates {x} as if it was a signed integer.
+uint32_t Negate(uint32_t x) { return (~x) + 1; }
+
+}  // namespace
+
 /* atan2(y,x)
  * Method :
  *  1. Reduce y to positive by atan2(y,x)=-atan2(-y,x).
@@ -1243,17 +1251,17 @@ double atan2(double y, double x) {
   ix = hx & 0x7FFFFFFF;
   EXTRACT_WORDS(hy, ly, y);
   iy = hy & 0x7FFFFFFF;
-  if (((ix | ((lx | NegateWithWraparound<int32_t>(lx)) >> 31)) > 0x7FF00000) ||
-      ((iy | ((ly | NegateWithWraparound<int32_t>(ly)) >> 31)) > 0x7FF00000)) {
+  if (((static_cast<uint32_t>(ix) | ((lx | Negate(lx)) >> 31)) > 0x7FF00000) ||
+      ((static_cast<uint32_t>(iy) | ((ly | Negate(ly)) >> 31)) > 0x7FF00000)) {
     return x + y; /* x or y is NaN */
   }
-  if ((SubWithWraparound(hx, 0x3FF00000) | lx) == 0) {
+  if (((static_cast<uint32_t>(hx) - 0x3FF00000) | lx) == 0) {
     return atan(y); /* x=1.0 */
   }
   m = ((hy >> 31) & 1) | ((hx >> 30) & 2);           /* 2*sign(x)+sign(y) */
 
   /* when y = 0 */
-  if ((iy | ly) == 0) {
+  if ((static_cast<uint32_t>(iy) | ly) == 0) {
     switch (m) {
       case 0:
       case 1:
@@ -1265,7 +1273,9 @@ double atan2(double y, double x) {
     }
   }
   /* when x = 0 */
-  if ((ix | lx) == 0) return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+  if ((static_cast<uint32_t>(ix) | lx) == 0) {
+    return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+  }
 
   /* when x is INF */
   if (ix == 0x7FF00000) {
@@ -1467,7 +1477,7 @@ double exp(double x) {
   int32_t k = 0, xsb;
   uint32_t hx;
 
-  GET_HIGH_WORD(hx, x);
+  GET_HIGH_WORD_UNSIGNED(hx, x);
   xsb = (hx >> 31) & 1; /* sign bit of x */
   hx &= 0x7FFFFFFF;     /* high word of |x| */
 
@@ -1559,7 +1569,7 @@ double atanh(double x) {
   uint32_t lx;
   EXTRACT_WORDS(hx, lx, x);
   ix = hx & 0x7FFFFFFF;
-  if ((ix | ((lx | NegateWithWraparound<int32_t>(lx)) >> 31)) > 0x3FF00000) {
+  if ((static_cast<uint32_t>(ix) | ((lx | Negate(lx)) >> 31)) > 0x3FF00000) {
     /* |x|>1 */
     return std::numeric_limits<double>::signaling_NaN();
   }
@@ -2102,7 +2112,7 @@ double log10(double x) {
   if (hx == 0x3FF00000 && lx == 0) return 0.0; /* log(1) = +0 */
   k += (hx >> 20) - 1023;
 
-  i = (k & 0x80000000) >> 31;
+  i = (static_cast<uint32_t>(k) & 0x80000000) >> 31;
   hx = (hx & 0x000FFFFF) | ((0x3FF - i) << 20);
   y = k + i;
   SET_HIGH_WORD(x, hx);
@@ -2225,10 +2235,10 @@ double expm1(double x) {
   static volatile double huge = 1.0e+300;
 
   double y, hi, lo, c, t, e, hxs, hfx, r1, twopk;
-  int32_t k, xsb;
-  uint32_t hx;
+  int32_t k;
+  uint32_t hx, xsb;
 
-  GET_HIGH_WORD(hx, x);
+  GET_HIGH_WORD_UNSIGNED(hx, x);
   xsb = hx & 0x80000000; /* sign bit of x */
   hx &= 0x7FFFFFFF;      /* high word of |x| */
 
@@ -2338,12 +2348,13 @@ double cbrt(double x) {
       P3 = -0.758397934778766047437,               /* 0xBFE844CB, 0xBEE751D9 */
       P4 = 0.145996192886612446982;                /* 0x3FC2B000, 0xD4E4EDD7 */
 
-  int32_t hx;
+  int32_t ihx;  // signed hx
   double r, s, t = 0.0, w;
-  uint32_t sign;
+  uint32_t hx, sign;
   uint32_t high, low;
 
-  EXTRACT_WORDS(hx, low, x);
+  EXTRACT_WORDS(ihx, low, x);
+  hx = static_cast<uint32_t>(ihx);
   sign = hx & 0x80000000; /* sign= sign(x) */
   hx ^= sign;
   if (hx >= 0x7FF00000) return (x + x); /* cbrt(NaN,INF) is itself */
@@ -2367,7 +2378,7 @@ double cbrt(double x) {
     if ((hx | low) == 0) return (x); /* cbrt(0) is itself */
     SET_HIGH_WORD(t, 0x43500000);    /* set t= 2**54 */
     t *= x;
-    GET_HIGH_WORD(high, t);
+    GET_HIGH_WORD_UNSIGNED(high, t);
     INSERT_WORDS(t, sign | ((high & 0x7FFFFFFF) / 3 + B2), 0);
   } else {
     INSERT_WORDS(t, sign | (hx / 3 + B1), 0);
@@ -2679,7 +2690,7 @@ double pow(double x, double y) {
   iy = hy & 0x7fffffff;
 
   /* y==zero: x**0 = 1 */
-  if ((iy | ly) == 0) return one;
+  if ((static_cast<uint32_t>(iy) | ly) == 0) return one;
 
   /* +-NaN return x+y */
   if (ix > 0x7ff00000 || ((ix == 0x7ff00000) && (lx != 0)) || iy > 0x7ff00000 ||
@@ -2699,7 +2710,7 @@ double pow(double x, double y) {
     } else if (iy >= 0x3ff00000) {
       k = (iy >> 20) - 0x3ff; /* exponent */
       if (k > 20) {
-        j = ly >> (52 - k);
+        j = static_cast<int>(ly >> (52 - k));
         if ((j << (52 - k)) == static_cast<int>(ly)) yisint = 2 - (j & 1);
       } else if (ly == 0) {
         j = iy >> (20 - k);
@@ -2711,7 +2722,7 @@ double pow(double x, double y) {
   /* special value of y */
   if (ly == 0) {
     if (iy == 0x7ff00000) { /* y is +-inf */
-      if (((ix - 0x3ff00000) | lx) == 0) {
+      if ((static_cast<uint32_t>(ix - 0x3ff00000) | lx) == 0) {
         return y - y;                /* inf**+-1 is NaN */
       } else if (ix >= 0x3ff00000) { /* (|x|>1)**+-inf = inf,0 */
         return (hy >= 0) ? y : zero;
@@ -2846,16 +2857,17 @@ double pow(double x, double y) {
   p_l = (y - y1) * t1 + y * t2;
   p_h = y1 * t1;
   z = p_l + p_h;
-  EXTRACT_WORDS(j, i, z);
-  if (j >= 0x40900000) {               /* z >= 1024 */
-    if (((j - 0x40900000) | i) != 0) { /* if z > 1024 */
-      return s * huge * huge;          /* overflow */
+  unsigned lz;
+  EXTRACT_WORDS(j, lz, z);
+  if (j >= 0x40900000) {                                      /* z >= 1024 */
+    if (((j - 0x40900000) | static_cast<int32_t>(lz)) != 0) { /* if z > 1024 */
+      return s * huge * huge;                                 /* overflow */
     } else {
       if (p_l + ovt > z - p_h) return s * huge * huge; /* overflow */
     }
-  } else if ((j & 0x7fffffff) >= 0x4090cc00) { /* z <= -1075 */
-    if (((j - 0xc090cc00) | i) != 0) {         /* z < -1075 */
-      return s * tiny * tiny;                  /* underflow */
+  } else if ((j & 0x7fffffff) >= 0x4090cc00) {                 /* z <= -1075 */
+    if (((static_cast<uint32_t>(j) - 0xc090cc00) | lz) != 0) { /* z < -1075 */
+      return s * tiny * tiny;                                  /* underflow */
     } else {
       if (p_l <= z - p_h) return s * tiny * tiny; /* underflow */
     }
@@ -3010,6 +3022,7 @@ double tanh(double x) {
 
 #undef EXTRACT_WORDS
 #undef GET_HIGH_WORD
+#undef GET_HIGH_WORD_UNSIGNED
 #undef GET_LOW_WORD
 #undef INSERT_WORDS
 #undef SET_HIGH_WORD

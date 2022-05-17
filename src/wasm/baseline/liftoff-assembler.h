@@ -752,10 +752,11 @@ class LiftoffAssembler : public TurboAssembler {
       DCHECK_EQ(kSmiShiftSize + kSmiTagSize, 4 * kBitsPerByte);
       offset += 4;
 #endif
-      Load(dst, src_addr, no_reg, offset, LoadType::kI32Load, pinned);
+      Load(dst, src_addr, no_reg, static_cast<uintptr_t>(offset),
+           LoadType::kI32Load, pinned);
     } else {
       DCHECK(SmiValuesAre31Bits());
-      Load(dst, src_addr, no_reg, offset, LoadType::kI32Load, pinned);
+      Load(dst, src_addr, no_reg, static_cast<uintptr_t>(offset), LoadType::kI32Load, pinned);
       emit_i32_sari(dst.gp(), dst.gp(), kSmiTagSize);
     }
   }
@@ -808,12 +809,12 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void AtomicFence();
 
-  inline void LoadCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
+  inline void LoadCallerFrameSlot(LiftoffRegister, int32_t caller_slot_idx,
                                   ValueKind);
-  inline void StoreCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
+  inline void StoreCallerFrameSlot(LiftoffRegister, int32_t caller_slot_idx,
                                    ValueKind);
   inline void LoadReturnStackSlot(LiftoffRegister, int offset, ValueKind);
-  inline void MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
+  inline void MoveStackValue(int32_t dst_offset, int32_t src_offset,
                              ValueKind);
 
   inline void Move(Register dst, Register src, ValueKind);

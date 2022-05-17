@@ -600,8 +600,9 @@ static void JSObjectPrintBody(std::ostream& os, JSObject obj,
   os << "}\n";
 
   if (print_elements) {
-    size_t length = obj.IsJSTypedArray() ? JSTypedArray::cast(obj).GetLength()
-                                         : obj.elements().length();
+    size_t length = obj.IsJSTypedArray()
+                        ? JSTypedArray::cast(obj).GetLength()
+                        : static_cast<size_t>(obj.elements().length());
     if (length > 0) obj.PrintElements(os);
   }
   int embedder_fields = obj.GetEmbedderFieldCount();
@@ -1816,7 +1817,7 @@ void WasmStruct::WasmStructPrint(std::ostream& os) {
     wasm::ValueType field = struct_type->field(i);
     os << "\n   - " << field.short_name() << ": ";
     uint32_t field_offset = struct_type->field_offset(i);
-    Address field_address = RawFieldAddress(field_offset);
+    Address field_address = RawFieldAddress(static_cast<int>(field_offset));
     switch (field.kind()) {
       case wasm::kI32:
         os << base::ReadUnalignedValue<int32_t>(field_address);
@@ -2690,7 +2691,7 @@ char* String::ToAsciiArray() {
   // This also means that previous results will be overwritten.
   static char* buffer = nullptr;
   if (buffer != nullptr) delete[] buffer;
-  buffer = new char[length() + 1];
+  buffer = new char[static_cast<size_t>(length()) + 1];
   WriteToFlat(*this, reinterpret_cast<uint8_t*>(buffer), 0, length());
   buffer[length()] = 0;
   return buffer;

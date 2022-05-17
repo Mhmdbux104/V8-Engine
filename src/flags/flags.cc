@@ -552,7 +552,7 @@ static void SplitArgument(const char* arg, char* buffer, int buffer_size,
     // get the value if any
     if (*arg == '=') {
       // make a copy so we can NUL-terminate flag name
-      size_t n = arg - *name;
+      size_t n = static_cast<size_t>(arg - *name);
       CHECK(n < static_cast<size_t>(buffer_size));  // buffer is too small
       MemCopy(buffer, *name, n);
       buffer[n] = '\0';
@@ -766,7 +766,7 @@ int FlagList::SetFlagsFromString(const char* str, size_t len) {
   }
 
   // allocate argument array
-  base::ScopedVector<char*> argv(argc);
+  base::ScopedVector<char*> argv(static_cast<size_t>(argc));
 
   // split the flags string into arguments
   argc = 1;  // be compatible with SetFlagsFromCommandLine()
@@ -825,13 +825,13 @@ template <class A, class B>
 bool TriggerImplication(bool premise, const char* premise_name,
                         A* conclusion_pointer, B value, bool weak_implication) {
   if (!premise) return false;
-  bool change_flag = *conclusion_pointer != implicit_cast<A>(value);
+  bool change_flag = *conclusion_pointer != static_cast<A>(value);
   Flag* conclusion_flag = FindFlagByPointer(conclusion_pointer);
   change_flag = conclusion_flag->CheckFlagChange(
       weak_implication ? Flag::SetBy::kWeakImplication
                        : Flag::SetBy::kImplication,
       change_flag, premise_name);
-  if (change_flag) *conclusion_pointer = value;
+  if (change_flag) *conclusion_pointer = static_cast<A>(value);
   return change_flag;
 }
 

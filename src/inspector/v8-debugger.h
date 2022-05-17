@@ -241,9 +241,9 @@ class V8Debugger : public v8::debug::DebugDelegate,
     struct Hash {
       size_t operator()(CachedStackFrameKey const& key) const {
         size_t code = 0;
-        code = code * 31 + key.scriptId;
-        code = code * 31 + key.lineNumber;
-        code = code * 31 + key.columnNumber;
+        code = code * 31 + static_cast<size_t>(key.scriptId);
+        code = code * 31 + static_cast<size_t>(key.lineNumber);
+        code = code * 31 + static_cast<size_t>(key.columnNumber);
         return code;
       }
     };

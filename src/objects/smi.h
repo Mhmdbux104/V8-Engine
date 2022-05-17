@@ -33,7 +33,7 @@ class Smi : public Object {
   inline int value() const { return Internals::SmiValue(ptr()); }
   inline Smi ToUint32Smi() {
     if (value() <= 0) return Smi::FromInt(0);
-    return Smi::FromInt(static_cast<uint32_t>(value()));
+    return Smi::FromInt(value());
   }
 
   // Convert a Smi object to an int.

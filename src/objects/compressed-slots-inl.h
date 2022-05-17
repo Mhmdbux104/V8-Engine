@@ -22,9 +22,9 @@ CompressedObjectSlot::CompressedObjectSlot(Object* object)
     : SlotBase(reinterpret_cast<Address>(&object->ptr_)) {}
 
 bool CompressedObjectSlot::contains_value(Address raw_value) const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
-  return static_cast<uint32_t>(value) ==
-         static_cast<uint32_t>(static_cast<Tagged_t>(raw_value));
+  uint32_t value =
+      static_cast<uint32_t>(AsAtomicTagged::Relaxed_Load(location()));
+  return value == static_cast<uint32_t>(static_cast<Tagged_t>(raw_value));
 }
 
 bool CompressedObjectSlot::contains_map_value(Address raw_value) const {
@@ -63,17 +63,20 @@ Map CompressedObjectSlot::load_map() const {
 }
 
 Object CompressedObjectSlot::Acquire_Load() const {
-  AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Acquire_Load(location()));
   return Object(DecompressTaggedAny(address(), value));
 }
 
 Object CompressedObjectSlot::Relaxed_Load() const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Relaxed_Load(location()));
   return Object(DecompressTaggedAny(address(), value));
 }
 
 Object CompressedObjectSlot::Relaxed_Load(PtrComprCageBase cage_base) const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Relaxed_Load(location()));
   return Object(DecompressTaggedAny(cage_base, value));
 }
 
@@ -115,13 +118,15 @@ void CompressedMaybeObjectSlot::store(MaybeObject value) const {
 }
 
 MaybeObject CompressedMaybeObjectSlot::Relaxed_Load() const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Relaxed_Load(location()));
   return MaybeObject(DecompressTaggedAny(address(), value));
 }
 
 MaybeObject CompressedMaybeObjectSlot::Relaxed_Load(
     PtrComprCageBase cage_base) const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Relaxed_Load(location()));
   return MaybeObject(DecompressTaggedAny(cage_base, value));
 }
 
@@ -181,13 +186,15 @@ void OffHeapCompressedObjectSlot::store(Object value) const {
 
 Object OffHeapCompressedObjectSlot::Relaxed_Load(
     PtrComprCageBase cage_base) const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Relaxed_Load(location()));
   return Object(DecompressTaggedAny(cage_base, value));
 }
 
 Object OffHeapCompressedObjectSlot::Acquire_Load(
     PtrComprCageBase cage_base) const {
-  AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location());
+  Tagged_t value =
+      static_cast<Tagged_t>(AsAtomicTagged::Acquire_Load(location()));
   return Object(DecompressTaggedAny(cage_base, value));
 }
 

@@ -135,7 +135,7 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
   DCHECK(!FLAG_enable_third_party_heap);
   // Check if we want to force a GC before growing the old space further.
   // If so, fail the allocation.
-  if (!heap()->CanExpandOldGeneration(object_size) ||
+  if (!heap()->CanExpandOldGeneration(static_cast<size_t>(object_size)) ||
       !heap()->ShouldExpandOldGenerationOnSlowAllocation()) {
     return AllocationResult::Failure();
   }
@@ -171,7 +171,8 @@ AllocationResult OldLargeObjectSpace::AllocateRawBackground(
   DCHECK(!FLAG_enable_third_party_heap);
   // Check if we want to force a GC before growing the old space further.
   // If so, fail the allocation.
-  if (!heap()->CanExpandOldGenerationBackground(local_heap, object_size) ||
+  if (!heap()->CanExpandOldGenerationBackground(
+          local_heap, static_cast<size_t>(object_size)) ||
       !heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap)) {
     return AllocationResult::Failure();
   }
@@ -197,13 +198,13 @@ AllocationResult OldLargeObjectSpace::AllocateRawBackground(
 LargePage* LargeObjectSpace::AllocateLargePage(int object_size,
                                                Executability executable) {
   LargePage* page = heap()->memory_allocator()->AllocateLargePage(
-      this, object_size, executable);
+      this, static_cast<size_t>(object_size), executable);
   if (page == nullptr) return nullptr;
   DCHECK_GE(page->area_size(), static_cast<size_t>(object_size));
 
   {
     base::MutexGuard guard(&allocation_mutex_);
-    AddPage(page, object_size);
+    AddPage(page, static_cast<size_t>(object_size));
   }
 
   HeapObject object = page->GetObject();
@@ -259,7 +260,7 @@ void OldLargeObjectSpace::PromoteNewLargeObject(LargePage* page) {
 }
 
 void LargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
-  size_ += static_cast<int>(page->size());
+  size_ += page->size();
   AccountCommitted(page->size());
   objects_size_ += object_size;
   page_count_++;
@@ -269,7 +270,7 @@ void LargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
                                   heap()->incremental_marking()->IsMarking());
 }
 void LargeObjectSpace::RemovePage(LargePage* page) {
-  size_ -= static_cast<int>(page->size());
+  size_ -= page->size();
   AccountUncommitted(page->size());
   page_count_--;
   memory_chunk_list_.Remove(page);

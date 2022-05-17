@@ -29,13 +29,13 @@ class DeoptimizedFrameInfo : public Malloced {
   // Get an incoming argument.
   Handle<Object> GetParameter(int index) {
     DCHECK(0 <= index && index < parameters_count());
-    return parameters_[index];
+    return parameters_[static_cast<size_t>(index)];
   }
 
   // Get an expression from the expression stack.
   Handle<Object> GetExpression(int index) {
     DCHECK(0 <= index && index < expression_count());
-    return expression_stack_[index];
+    return expression_stack_[static_cast<size_t>(index)];
   }
 
  private:
@@ -48,13 +48,13 @@ class DeoptimizedFrameInfo : public Malloced {
   // Set an incoming argument.
   void SetParameter(int index, Handle<Object> obj) {
     DCHECK(0 <= index && index < parameters_count());
-    parameters_[index] = obj;
+    parameters_[static_cast<size_t>(index)] = obj;
   }
 
   // Set an expression on the expression stack.
   void SetExpression(int index, Handle<Object> obj) {
     DCHECK(0 <= index && index < expression_count());
-    expression_stack_[index] = obj;
+    expression_stack_[static_cast<size_t>(index)] = obj;
   }
 
   Handle<Object> context_;

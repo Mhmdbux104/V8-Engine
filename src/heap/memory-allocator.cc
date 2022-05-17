@@ -639,10 +639,12 @@ void MemoryAllocator::ZapBlock(Address start, size_t size,
 }
 
 void MemoryAllocator::InitializeOncePerProcess() {
-  commit_page_size_ =
-      FLAG_v8_os_page_size > 0 ? FLAG_v8_os_page_size * KB : CommitPageSize();
+  commit_page_size_ = FLAG_v8_os_page_size > 0
+                          ? static_cast<size_t>(FLAG_v8_os_page_size * KB)
+                          : CommitPageSize();
   CHECK(base::bits::IsPowerOfTwo(commit_page_size_));
-  commit_page_size_bits_ = base::bits::WhichPowerOfTwo(commit_page_size_);
+  commit_page_size_bits_ =
+      static_cast<size_t>(base::bits::WhichPowerOfTwo(commit_page_size_));
 }
 
 base::AddressRegion MemoryAllocator::ComputeDiscardMemoryArea(Address addr,

@@ -24,7 +24,7 @@ void AllocationCounter::AddAllocationObserver(AllocationObserver* observer) {
     return;
   }
 
-  intptr_t step_size = observer->GetNextStepSize();
+  size_t step_size = static_cast<size_t>(observer->GetNextStepSize());
   size_t observer_next_counter = current_counter_ + step_size;
 
   observers_.push_back(AllocationObserverCounter(observer, current_counter_,
@@ -35,8 +35,7 @@ void AllocationCounter::AddAllocationObserver(AllocationObserver* observer) {
     next_counter_ = observer_next_counter;
   } else {
     size_t missing_bytes = next_counter_ - current_counter_;
-    next_counter_ = current_counter_ +
-                    std::min(static_cast<intptr_t>(missing_bytes), step_size);
+    next_counter_ = current_counter_ + std::min(missing_bytes, step_size);
   }
 }
 
@@ -105,7 +104,8 @@ void AllocationCounter::InvokeAllocationObservers(Address soon_object,
             static_cast<int>(current_counter_ - aoc.prev_counter_), soon_object,
             object_size);
       }
-      size_t observer_step_size = aoc.observer_->GetNextStepSize();
+      size_t observer_step_size =
+          static_cast<size_t>(aoc.observer_->GetNextStepSize());
 
       aoc.prev_counter_ = current_counter_;
       aoc.next_counter_ =
@@ -121,7 +121,8 @@ void AllocationCounter::InvokeAllocationObservers(Address soon_object,
 
   // Now process newly added allocation observers.
   for (AllocationObserverCounter& aoc : pending_added_) {
-    size_t observer_step_size = aoc.observer_->GetNextStepSize();
+    size_t observer_step_size =
+        static_cast<size_t>(aoc.observer_->GetNextStepSize());
     aoc.prev_counter_ = current_counter_;
     aoc.next_counter_ =
         current_counter_ + aligned_object_size + observer_step_size;

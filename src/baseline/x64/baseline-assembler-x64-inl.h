@@ -285,7 +285,7 @@ template <>
 struct PushHelper<interpreter::RegisterList> {
   static int Push(BaselineAssembler* basm, interpreter::RegisterList list) {
     for (int reg_index = 0; reg_index < list.register_count(); ++reg_index) {
-      PushSingle(basm->masm(), list[reg_index]);
+      PushSingle(basm->masm(), list[static_cast<size_t>(reg_index)]);
     }
     return list.register_count();
   }
@@ -293,7 +293,7 @@ struct PushHelper<interpreter::RegisterList> {
                          interpreter::RegisterList list) {
     for (int reg_index = list.register_count() - 1; reg_index >= 0;
          --reg_index) {
-      PushSingle(basm->masm(), list[reg_index]);
+      PushSingle(basm->masm(), list[static_cast<size_t>(reg_index)]);
     }
     return list.register_count();
   }

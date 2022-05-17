@@ -97,8 +97,8 @@ namespace {
 class DefaultAssemblerBuffer : public AssemblerBuffer {
  public:
   explicit DefaultAssemblerBuffer(int size)
-      : buffer_(base::OwnedVector<uint8_t>::NewForOverwrite(
-            std::max(AssemblerBase::kMinimalBufferSize, size))) {
+      : buffer_(base::OwnedVector<uint8_t>::NewForOverwrite(static_cast<size_t>(
+            std::max(AssemblerBase::kMinimalBufferSize, size)))) {
 #ifdef DEBUG
     ZapCode(reinterpret_cast<Address>(buffer_.start()), buffer_.size());
 #endif
@@ -283,7 +283,7 @@ int AssemblerBase::AddCodeTarget(Handle<CodeT> target) {
 
 Handle<CodeT> AssemblerBase::GetCodeTarget(intptr_t code_target_index) const {
   DCHECK_LT(static_cast<size_t>(code_target_index), code_targets_.size());
-  return code_targets_[code_target_index];
+  return code_targets_[static_cast<size_t>(code_target_index)];
 }
 
 AssemblerBase::EmbeddedObjectIndex AssemblerBase::AddEmbeddedObject(
@@ -333,7 +333,7 @@ void Assembler::CodeComment::Open(const std::string& comment) {
 void Assembler::CodeComment::Close() {
   assembler_->comment_depth_--;
   std::string comment = "]";
-  comment.insert(0, depth() * kIndentWidth, ' ');
+  comment.insert(0, static_cast<size_t>(depth() * kIndentWidth), ' ');
   DCHECK_LE(0, depth());
   assembler_->RecordComment(comment);
 }

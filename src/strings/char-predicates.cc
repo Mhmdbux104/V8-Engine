@@ -19,7 +19,7 @@ namespace internal {
 bool IsIdentifierStartSlow(base::uc32 c) {
   // cannot use u_isIDStart because it does not work for
   // Other_ID_Start characters.
-  return u_hasBinaryProperty(c, UCHAR_ID_START) ||
+  return u_hasBinaryProperty(static_cast<UChar32>(c), UCHAR_ID_START) ||
          (c < 0x60 && (c == '$' || c == '\\' || c == '_'));
 }
 
@@ -28,7 +28,7 @@ bool IsIdentifierStartSlow(base::uc32 c) {
 bool IsIdentifierPartSlow(base::uc32 c) {
   // Can't use u_isIDPart because it does not work for
   // Other_ID_Continue characters.
-  return u_hasBinaryProperty(c, UCHAR_ID_CONTINUE) ||
+  return u_hasBinaryProperty(static_cast<UChar32>(c), UCHAR_ID_CONTINUE) ||
          (c < 0x60 && (c == '$' || c == '\\' || c == '_')) || c == 0x200C ||
          c == 0x200D;
 }
@@ -36,7 +36,7 @@ bool IsIdentifierPartSlow(base::uc32 c) {
 // ES#sec-white-space White Space
 // gC=Zs, U+0009, U+000B, U+000C, U+FEFF
 bool IsWhiteSpaceSlow(base::uc32 c) {
-  return (u_charType(c) == U_SPACE_SEPARATOR) ||
+  return (u_charType(static_cast<UChar32>(c)) == U_SPACE_SEPARATOR) ||
          (c < 0x0D && (c == 0x09 || c == 0x0B || c == 0x0C)) || c == 0xFEFF;
 }
 

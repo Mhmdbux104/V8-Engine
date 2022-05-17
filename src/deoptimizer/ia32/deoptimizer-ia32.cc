@@ -12,7 +12,7 @@ namespace internal {
 const int Deoptimizer::kEagerDeoptExitSize = 5;
 const int Deoptimizer::kLazyDeoptExitSize = 5;
 
-Float32 RegisterValues::GetFloatRegister(unsigned n) const {
+Float32 RegisterValues::GetFloatRegister(int n) const {
   return Float32::FromBits(
       static_cast<uint32_t>(double_registers_[n].get_bits()));
 }

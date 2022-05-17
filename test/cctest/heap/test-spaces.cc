@@ -989,7 +989,8 @@ TEST(ReadOnlySpaceMetrics_TwoPages) {
 
   // Amount of OS allocated memory.
   size_t committed_memory_per_page =
-      RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + object_size,
+      RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() +
+                  static_cast<size_t>(object_size),
               MemoryAllocator::GetCommitPageSize());
   CHECK_EQ(faked_space->CommittedMemory(), 2 * committed_memory_per_page);
   CHECK_EQ(faked_space->CommittedPhysicalMemory(),
@@ -998,7 +999,8 @@ TEST(ReadOnlySpaceMetrics_TwoPages) {
   // Capacity will be the space up to the amount of committed memory minus the
   // page headers.
   size_t capacity_per_page =
-      RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + object_size,
+      RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() +
+                  static_cast<size_t>(object_size),
               MemoryAllocator::GetCommitPageSize()) -
       MemoryChunkLayout::ObjectStartOffsetInDataPage();
   CHECK_EQ(faked_space->Capacity(), 2 * capacity_per_page);

@@ -889,7 +889,7 @@ void TurboAssembler::Movq(Register dst, XMMRegister src) {
   }
 }
 
-void TurboAssembler::Pextrq(Register dst, XMMRegister src, int8_t imm8) {
+void TurboAssembler::Pextrq(Register dst, XMMRegister src, byte imm8) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope avx_scope(this, AVX);
     vpextrq(dst, src, imm8);
@@ -1558,9 +1558,9 @@ void TurboAssembler::Move(XMMRegister dst, uint32_t src) {
   if (src == 0) {
     Xorps(dst, dst);
   } else {
-    unsigned nlz = base::bits::CountLeadingZeros(src);
-    unsigned ntz = base::bits::CountTrailingZeros(src);
-    unsigned pop = base::bits::CountPopulation(src);
+    int nlz = base::bits::CountLeadingZeros(src);
+    int ntz = base::bits::CountTrailingZeros(src);
+    int pop = base::bits::CountPopulation(src);
     DCHECK_NE(0u, pop);
     if (pop + ntz + nlz == 32) {
       Pcmpeqd(dst, dst);
@@ -1577,9 +1577,9 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
   if (src == 0) {
     Xorpd(dst, dst);
   } else {
-    unsigned nlz = base::bits::CountLeadingZeros(src);
-    unsigned ntz = base::bits::CountTrailingZeros(src);
-    unsigned pop = base::bits::CountPopulation(src);
+    int nlz = base::bits::CountLeadingZeros(src);
+    int ntz = base::bits::CountTrailingZeros(src);
+    int pop = base::bits::CountPopulation(src);
     DCHECK_NE(0u, pop);
     if (pop + ntz + nlz == 64) {
       Pcmpeqd(dst, dst);
@@ -2077,7 +2077,7 @@ void TurboAssembler::JumpCodeTObject(Register code, JumpMode jump_mode) {
 }
 
 void TurboAssembler::PextrdPreSse41(Register dst, XMMRegister src,
-                                    uint8_t imm8) {
+                                    byte imm8) {
   if (imm8 == 0) {
     Movd(dst, src);
     return;
@@ -2090,7 +2090,7 @@ void TurboAssembler::PextrdPreSse41(Register dst, XMMRegister src,
 namespace {
 template <typename Op>
 void PinsrdPreSse41Helper(TurboAssembler* tasm, XMMRegister dst, Op src,
-                          uint8_t imm8, uint32_t* load_pc_offset) {
+                          byte imm8, uint32_t* load_pc_offset) {
   tasm->Movd(kScratchDoubleReg, src);
   if (load_pc_offset) *load_pc_offset = tasm->pc_offset();
   if (imm8 == 1) {
@@ -2102,24 +2102,24 @@ void PinsrdPreSse41Helper(TurboAssembler* tasm, XMMRegister dst, Op src,
 }
 }  // namespace
 
-void TurboAssembler::PinsrdPreSse41(XMMRegister dst, Register src, uint8_t imm8,
+void TurboAssembler::PinsrdPreSse41(XMMRegister dst, Register src, byte imm8,
                                     uint32_t* load_pc_offset) {
   PinsrdPreSse41Helper(this, dst, src, imm8, load_pc_offset);
 }
 
-void TurboAssembler::PinsrdPreSse41(XMMRegister dst, Operand src, uint8_t imm8,
+void TurboAssembler::PinsrdPreSse41(XMMRegister dst, Operand src, byte imm8,
                                     uint32_t* load_pc_offset) {
   PinsrdPreSse41Helper(this, dst, src, imm8, load_pc_offset);
 }
 
 void TurboAssembler::Pinsrq(XMMRegister dst, XMMRegister src1, Register src2,
-                            uint8_t imm8, uint32_t* load_pc_offset) {
+                            byte imm8, uint32_t* load_pc_offset) {
   PinsrHelper(this, &Assembler::vpinsrq, &Assembler::pinsrq, dst, src1, src2,
               imm8, load_pc_offset, {SSE4_1});
 }
 
 void TurboAssembler::Pinsrq(XMMRegister dst, XMMRegister src1, Operand src2,
-                            uint8_t imm8, uint32_t* load_pc_offset) {
+                            byte imm8, uint32_t* load_pc_offset) {
   PinsrHelper(this, &Assembler::vpinsrq, &Assembler::pinsrq, dst, src1, src2,
               imm8, load_pc_offset, {SSE4_1});
 }

@@ -98,18 +98,18 @@ class UnicodeData {
 
 class Utf16 {
  public:
-  static const int kNoPreviousCharacter = -1;
-  static inline bool IsSurrogatePair(int lead, int trail) {
+  static const uchar kNoPreviousCharacter = ~uchar{0};
+  static inline bool IsSurrogatePair(uchar lead, uchar trail) {
     return IsLeadSurrogate(lead) && IsTrailSurrogate(trail);
   }
-  static inline bool IsLeadSurrogate(int code) {
+  static inline bool IsLeadSurrogate(uchar code) {
     return (code & 0xfc00) == 0xd800;
   }
-  static inline bool IsTrailSurrogate(int code) {
+  static inline bool IsTrailSurrogate(uchar code) {
     return (code & 0xfc00) == 0xdc00;
   }
 
-  static inline int CombineSurrogatePair(uchar lead, uchar trail) {
+  static inline uchar CombineSurrogatePair(uchar lead, uchar trail) {
     return 0x10000 + ((lead & 0x3ff) << 10) + (trail & 0x3ff);
   }
   static const uchar kMaxNonSurrogateCharCode = 0xffff;
@@ -155,9 +155,9 @@ class V8_EXPORT_PRIVATE Utf8 {
  public:
   using State = Utf8DfaDecoder::State;
 
-  static inline uchar Length(uchar chr, int previous);
+  static inline uchar Length(uchar chr, uchar previous);
   static inline unsigned EncodeOneByte(char* out, uint8_t c);
-  static inline unsigned Encode(char* out, uchar c, int previous,
+  static inline unsigned Encode(char* out, uchar c, uchar previous,
                                 bool replace_invalid = false);
   static uchar CalculateValue(const byte* str, size_t length, size_t* cursor);
 

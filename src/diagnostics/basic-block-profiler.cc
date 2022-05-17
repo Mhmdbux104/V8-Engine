@@ -102,25 +102,21 @@ void BasicBlockProfilerData::CopyFromJSHeap(
 
 Handle<OnHeapBasicBlockProfilerData> BasicBlockProfilerData::CopyToJSHeap(
     Isolate* isolate) {
-  int id_array_size_in_bytes = static_cast<int>(n_blocks() * kBlockIdSlotSize);
-  CHECK(id_array_size_in_bytes >= 0 &&
-        static_cast<size_t>(id_array_size_in_bytes) / kBlockIdSlotSize ==
-            n_blocks());  // Overflow
+  size_t id_array_size_in_bytes = n_blocks() * kBlockIdSlotSize;
+  CHECK(id_array_size_in_bytes <= static_cast<size_t>(ByteArray::kMaxLength));
   Handle<ByteArray> block_ids = isolate->factory()->NewByteArray(
-      id_array_size_in_bytes, AllocationType::kOld);
-  for (int i = 0; i < static_cast<int>(n_blocks()); ++i) {
-    block_ids->set_int(i, block_ids_[i]);
+      static_cast<int>(id_array_size_in_bytes), AllocationType::kOld);
+  for (size_t i = 0; i < n_blocks(); ++i) {
+    block_ids->set_int(static_cast<int>(i), block_ids_[i]);
   }
 
-  int counts_array_size_in_bytes =
-      static_cast<int>(n_blocks() * kBlockCountSlotSize);
-  CHECK(counts_array_size_in_bytes >= 0 &&
-        static_cast<size_t>(counts_array_size_in_bytes) / kBlockCountSlotSize ==
-            n_blocks());  // Overflow
+  size_t counts_array_size_in_bytes = n_blocks() * kBlockCountSlotSize;
+  CHECK(counts_array_size_in_bytes <=
+        static_cast<size_t>(ByteArray::kMaxLength));
   Handle<ByteArray> counts = isolate->factory()->NewByteArray(
-      counts_array_size_in_bytes, AllocationType::kOld);
-  for (int i = 0; i < static_cast<int>(n_blocks()); ++i) {
-    counts->set_uint32(i, counts_[i]);
+      static_cast<int>(counts_array_size_in_bytes), AllocationType::kOld);
+  for (size_t i = 0; i < n_blocks(); ++i) {
+    counts->set_uint32(static_cast<int>(i), counts_[i]);
   }
 
   Handle<PodArray<std::pair<int32_t, int32_t>>> branches =

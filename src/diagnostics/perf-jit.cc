@@ -132,7 +132,7 @@ void LinuxPerfJitLogger::OpenJitDumpFile() {
   // Open the perf JIT dump file.
   perf_output_handle_ = nullptr;
 
-  int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
+  size_t bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
   base::ScopedVector<char> perf_dump_name(bufferSize);
   int size = SNPrintF(perf_dump_name, kFilenameFormatString, process_id_);
   CHECK_NE(size, -1);
@@ -167,8 +167,8 @@ void* LinuxPerfJitLogger::OpenMarkerFile(int fd) {
   // Mmap the file so that there is a mmap record in the perf_data file.
   //
   // The map must be PROT_EXEC to ensure it is not ignored by perf record.
-  void* marker_address =
-      mmap(nullptr, page_size, PROT_READ | PROT_EXEC, MAP_PRIVATE, fd, 0);
+  void* marker_address = mmap(nullptr, static_cast<size_t>(page_size),
+                              PROT_READ | PROT_EXEC, MAP_PRIVATE, fd, 0);
   return (marker_address == MAP_FAILED) ? nullptr : marker_address;
 }
 
@@ -176,7 +176,7 @@ void LinuxPerfJitLogger::CloseMarkerFile(void* marker_address) {
   if (marker_address == nullptr) return;
   long page_size = sysconf(_SC_PAGESIZE);  // NOLINT(runtime/int)
   if (page_size == -1) return;
-  munmap(marker_address, page_size);
+  munmap(marker_address, static_cast<size_t>(page_size));
 }
 
 LinuxPerfJitLogger::LinuxPerfJitLogger(Isolate* isolate)
@@ -208,8 +208,9 @@ uint64_t LinuxPerfJitLogger::GetTimestamp() {
   int result = clock_gettime(CLOCK_MONOTONIC, &ts);
   DCHECK_EQ(0, result);
   USE(result);
-  static const uint64_t kNsecPerSec = 1000000000;
-  return (ts.tv_sec * kNsecPerSec) + ts.tv_nsec;
+  static const uint64_t kNsecPerSec = 1'000'000'000;
+  return (static_cast<uint64_t>(ts.tv_sec) * kNsecPerSec) +
+         static_cast<uint64_t>(ts.tv_nsec);
 }
 
 void LinuxPerfJitLogger::LogRecordedBuffer(
@@ -249,8 +250,9 @@ void LinuxPerfJitLogger::LogRecordedBuffer(
   // Unwinding info comes right after debug info.
   if (FLAG_perf_prof_unwinding_info) LogWriteUnwindingInfo(*code);
 
-  WriteJitCodeLoadEntry(code_pointer, code->InstructionSize(), code_name,
-                        length);
+  WriteJitCodeLoadEntry(code_pointer,
+                        static_cast<uint32_t>(code->InstructionSize()),
+                        code_name, length);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -263,7 +265,8 @@ void LinuxPerfJitLogger::LogRecordedBuffer(const wasm::WasmCode* code,
   if (FLAG_perf_prof_annotate_wasm) LogWriteDebugInfo(code);
 
   WriteJitCodeLoadEntry(code->instructions().begin(),
-                        code->instructions().length(), name, length);
+                        static_cast<uint32_t>(code->instructions().size()),
+                        name, length);
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -273,7 +276,8 @@ void LinuxPerfJitLogger::WriteJitCodeLoadEntry(const uint8_t* code_pointer,
                                                int name_length) {
   PerfJitCodeLoad code_load;
   code_load.event_ = PerfJitCodeLoad::kLoad;
-  code_load.size_ = sizeof(code_load) + name_length + 1 + code_size;
+  code_load.size_ =
+      sizeof(code_load) + static_cast<uint32_t>(name_length) + 1 + code_size;
   code_load.time_stamp_ = GetTimestamp();
   code_load.process_id_ = static_cast<uint32_t>(process_id_);
   code_load.thread_id_ = static_cast<uint32_t>(base::OS::GetCurrentThreadId());
@@ -287,7 +291,8 @@ void LinuxPerfJitLogger::WriteJitCodeLoadEntry(const uint8_t* code_pointer,
   LogWriteBytes(reinterpret_cast<const char*>(&code_load), sizeof(code_load));
   LogWriteBytes(name, name_length);
   LogWriteBytes(kStringTerminator, sizeof(kStringTerminator));
-  LogWriteBytes(reinterpret_cast<const char*>(code_pointer), code_size);
+  LogWriteBytes(reinterpret_cast<const char*>(code_pointer),
+                static_cast<int>(code_size));
 }
 
 namespace {
@@ -375,14 +380,14 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
   // Add the sizes of fixed parts of entries.
   size += entry_count * sizeof(PerfJitDebugEntry);
 
-  int padding = ((size + 7) & (~7)) - size;
+  uint32_t padding = ((size + 7) & (~7u)) - size;
   debug_info.size_ = size + padding;
   LogWriteBytes(reinterpret_cast<const char*>(&debug_info), sizeof(debug_info));
 
   Address code_start = code->InstructionStart();
 
   last_script = Smi::zero();
-  int script_names_index = 0;
+  size_t script_names_index = 0;
   for (SourcePositionTableIterator iterator(source_position_table);
        !iterator.done(); iterator.Advance()) {
     SourcePositionInfo info(
@@ -391,7 +396,8 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
     // The entry point of the function will be placed straight after the ELF
     // header when processed by "perf inject". Adjust the position addresses
     // accordingly.
-    entry.address_ = code_start + iterator.code_offset() + kElfHeaderSize;
+    entry.address_ = code_start + static_cast<size_t>(iterator.code_offset()) +
+                     kElfHeaderSize;
     entry.line_number_ = info.line + 1;
     entry.column_ = info.column + 1;
     LogWriteBytes(reinterpret_cast<const char*>(&entry), sizeof(entry));
@@ -399,7 +405,7 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
     if (current_script != last_script) {
       auto name_string = script_names[script_names_index];
       LogWriteBytes(name_string.begin(),
-                    static_cast<uint32_t>(name_string.size()));
+                    static_cast<int>(name_string.size()));
       LogWriteBytes(kStringTerminator, sizeof(kStringTerminator));
       script_names_index++;
       last_script = current_script;
@@ -409,7 +415,7 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
     }
   }
   char padding_bytes[8] = {0};
-  LogWriteBytes(padding_bytes, padding);
+  LogWriteBytes(padding_bytes, static_cast<int>(padding));
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -417,7 +423,10 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
   wasm::WasmModuleSourceMap* source_map =
       code->native_module()->GetWasmSourceMap();
   wasm::WireBytesRef code_ref =
-      code->native_module()->module()->functions[code->index()].code;
+      code->native_module()
+          ->module()
+          ->functions[static_cast<size_t>(code->index())]
+          .code;
   uint32_t code_offset = code_ref.offset();
   uint32_t code_end_offset = code_ref.end_offset();
 
@@ -431,7 +440,9 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
 
   for (SourcePositionTableIterator iterator(code->source_positions());
        !iterator.done(); iterator.Advance()) {
-    uint32_t offset = iterator.source_position().ScriptOffset() + code_offset;
+    uint32_t offset =
+        static_cast<uint32_t>(iterator.source_position().ScriptOffset()) +
+        code_offset;
     if (!source_map->HasValidEntry(code_offset, offset)) continue;
     entry_count++;
     size += source_map->GetFilename(offset).size() + 1;
@@ -451,7 +462,7 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
   // Add the sizes of fixed parts of entries.
   size += entry_count * sizeof(PerfJitDebugEntry);
 
-  int padding = ((size + 7) & (~7)) - size;
+  uint32_t padding = ((size + 7) & (~7u)) - size;
   debug_info.size_ = size + padding;
   LogWriteBytes(reinterpret_cast<const char*>(&debug_info), sizeof(debug_info));
 
@@ -460,13 +471,17 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
 
   for (SourcePositionTableIterator iterator(code->source_positions());
        !iterator.done(); iterator.Advance()) {
-    uint32_t offset = iterator.source_position().ScriptOffset() + code_offset;
+    uint32_t offset =
+        static_cast<uint32_t>(iterator.source_position().ScriptOffset()) +
+        code_offset;
     if (!source_map->HasValidEntry(code_offset, offset)) continue;
     PerfJitDebugEntry entry;
     // The entry point of the function will be placed straight after the ELF
     // header when processed by "perf inject". Adjust the position addresses
     // accordingly.
-    entry.address_ = code_begin + iterator.code_offset() + kElfHeaderSize;
+    entry.address_ = code_begin +
+                     static_cast<uint32_t>(iterator.code_offset()) +
+                     kElfHeaderSize;
     entry.line_number_ =
         static_cast<int>(source_map->GetSourceLine(offset)) + 1;
     entry.column_ = 1;
@@ -477,7 +492,7 @@ void LinuxPerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
   }
 
   char padding_bytes[8] = {0};
-  LogWriteBytes(padding_bytes, padding);
+  LogWriteBytes(padding_bytes, static_cast<int>(padding));
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -488,7 +503,8 @@ void LinuxPerfJitLogger::LogWriteUnwindingInfo(Code code) {
   unwinding_info_header.eh_frame_hdr_size_ = EhFrameConstants::kEhFrameHdrSize;
 
   if (code.has_unwinding_info()) {
-    unwinding_info_header.unwinding_size_ = code.unwinding_info_size();
+    unwinding_info_header.unwinding_size_ =
+        static_cast<uint64_t>(code.unwinding_info_size());
     unwinding_info_header.mapped_size_ = unwinding_info_header.unwinding_size_;
   } else {
     unwinding_info_header.unwinding_size_ = EhFrameConstants::kEhFrameHdrSize;
@@ -498,7 +514,8 @@ void LinuxPerfJitLogger::LogWriteUnwindingInfo(Code code) {
   int content_size = static_cast<int>(sizeof(unwinding_info_header) +
                                       unwinding_info_header.unwinding_size_);
   int padding_size = RoundUp(content_size, 8) - content_size;
-  unwinding_info_header.size_ = content_size + padding_size;
+  unwinding_info_header.size_ =
+      static_cast<uint32_t>(content_size + padding_size);
 
   LogWriteBytes(reinterpret_cast<const char*>(&unwinding_info_header),
                 sizeof(unwinding_info_header));
@@ -523,7 +540,7 @@ void LinuxPerfJitLogger::CodeMoveEvent(AbstractCode from, AbstractCode to) {
 }
 
 void LinuxPerfJitLogger::LogWriteBytes(const char* bytes, int size) {
-  size_t rv = fwrite(bytes, 1, size, perf_output_handle_);
+  size_t rv = fwrite(bytes, 1, static_cast<size_t>(size), perf_output_handle_);
   DCHECK(static_cast<size_t>(size) == rv);
   USE(rv);
 }
@@ -537,7 +554,7 @@ void LinuxPerfJitLogger::LogWriteHeader() {
   header.size_ = sizeof(header);
   header.elf_mach_target_ = GetElfMach();
   header.reserved_ = 0xDEADBEEF;
-  header.process_id_ = process_id_;
+  header.process_id_ = static_cast<uint32_t>(process_id_);
   header.time_stamp_ =
       static_cast<uint64_t>(V8::GetCurrentPlatform()->CurrentClockTimeMillis() *
                             base::Time::kMicrosecondsPerMillisecond);

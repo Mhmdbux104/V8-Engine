@@ -262,7 +262,7 @@ Node* StateValuesCache::GetNodeForValues(
     }
   }
   if (liveness != nullptr) {
-    DCHECK_LE(count, static_cast<size_t>(liveness->register_count()));
+    DCHECK_LE(count, liveness->register_count());
 
     for (size_t i = 0; i < count; i++) {
       if (liveness->RegisterIsLive(static_cast<int>(i))) {

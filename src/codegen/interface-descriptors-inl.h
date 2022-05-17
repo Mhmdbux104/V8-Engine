@@ -144,7 +144,7 @@ struct FirstInvalidRegisterHelper<N, N> {
   static constexpr int Call(std::array<Register, N> regs) { return N; }
 };
 template <size_t N, size_t Index = 0>
-constexpr size_t FirstInvalidRegister(std::array<Register, N> regs) {
+constexpr int FirstInvalidRegister(std::array<Register, N> regs) {
   return FirstInvalidRegisterHelper<N, 0>::Call(regs);
 }
 constexpr size_t FirstInvalidRegister(EmptyRegisterArray regs) { return 0; }
@@ -168,10 +168,10 @@ StaticCallInterfaceDescriptor<DerivedDescriptor>::GetRegisterParameterCount() {
   //      kMaxBuiltinRegisterParams for most builtins,
   //      kMaxTFSBuiltinRegisterParams for TFS builtins, customizable by the
   //      subclass otherwise).
-  return std::min<int>({DerivedDescriptor::GetParameterCount(),
-                        static_cast<int>(detail::FirstInvalidRegister(
-                            DerivedDescriptor::registers())),
-                        DerivedDescriptor::kMaxRegisterParams});
+  return std::min<int>(
+      {DerivedDescriptor::GetParameterCount(),
+       detail::FirstInvalidRegister(DerivedDescriptor::registers()),
+       DerivedDescriptor::kMaxRegisterParams});
 }
 
 // static
@@ -186,7 +186,7 @@ StaticCallInterfaceDescriptor<DerivedDescriptor>::GetStackParameterCount() {
 template <typename DerivedDescriptor>
 constexpr Register
 StaticCallInterfaceDescriptor<DerivedDescriptor>::GetRegisterParameter(int i) {
-  return DerivedDescriptor::registers()[i];
+  return DerivedDescriptor::registers()[static_cast<size_t>(i)];
 }
 
 // static
@@ -194,7 +194,8 @@ template <typename DerivedDescriptor>
 constexpr DoubleRegister
 StaticCallInterfaceDescriptor<DerivedDescriptor>::GetDoubleRegisterParameter(
     int i) {
-  return DoubleRegister::from_code(DerivedDescriptor::registers()[i].code());
+  return DoubleRegister::from_code(
+      DerivedDescriptor::registers()[static_cast<size_t>(i)].code());
 }
 
 // static

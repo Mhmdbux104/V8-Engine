@@ -25,7 +25,7 @@ void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject object,
     if (source.IsExternalString(cage_base)) {
       ExternalString external_source_string = ExternalString::cast(source);
       int size = isolate->external_script_source_size();
-      size += external_source_string.ExternalPayloadSize();
+      size += static_cast<int>(external_source_string.ExternalPayloadSize());
       isolate->set_external_script_source_size(size);
     }
   } else if (object.IsAbstractCode(cage_base)) {
@@ -178,7 +178,7 @@ void CodeStatistics::CollectCommentStatistics(Isolate* isolate,
   }
 
   // Search for end of nested comment or a new nested comment
-  int prev_pc_offset = cit->GetPCOffset();
+  uint32_t prev_pc_offset = cit->GetPCOffset();
   int flat_delta = 0;
   cit->Next();
   for (; cit->HasCurrent(); cit->Next()) {
@@ -206,9 +206,10 @@ void CodeStatistics::CollectCodeCommentStatistics(HeapObject obj,
   }
 
   Code code = Code::cast(obj);
-  CodeCommentsIterator cit(code.code_comments(), code.code_comments_size());
+  CodeCommentsIterator cit(code.code_comments(),
+                           static_cast<uint32_t>(code.code_comments_size()));
   int delta = 0;
-  int prev_pc_offset = 0;
+  uint32_t prev_pc_offset = 0;
   while (cit.HasCurrent()) {
     delta += static_cast<int>(cit.GetPCOffset() - prev_pc_offset);
     CollectCommentStatistics(isolate, &cit);
@@ -216,8 +217,8 @@ void CodeStatistics::CollectCodeCommentStatistics(HeapObject obj,
     cit.Next();
   }
 
-  DCHECK(0 <= prev_pc_offset && prev_pc_offset <= code.InstructionSize());
-  delta += static_cast<int>(code.InstructionSize() - prev_pc_offset);
+  DCHECK_GE(code.InstructionSize(), static_cast<int>(prev_pc_offset));
+  delta += code.InstructionSize() - static_cast<int>(prev_pc_offset);
   EnterComment(isolate, "NoComment", delta);
 }
 #endif

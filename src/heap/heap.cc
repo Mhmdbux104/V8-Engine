@@ -607,10 +607,9 @@ void Heap::PrintFreeListsStats() {
                  "[category: length || total free bytes]\n");
   }
 
-  std::vector<int> categories_lengths(
-      old_space()->free_list()->number_of_categories(), 0);
-  std::vector<size_t> categories_sums(
-      old_space()->free_list()->number_of_categories(), 0);
+  size_t num_categories = static_cast<size_t>(old_space()->free_list()->number_of_categories());
+  std::vector<int> categories_lengths(num_categories, 0);
+  std::vector<size_t> categories_sums(num_categories, 0);
   unsigned int pageCnt = 0;
 
   // This loops computes freelists lengths and sum.
@@ -636,8 +635,8 @@ void Heap::PrintFreeListsStats() {
                 << (cat == old_space()->free_list()->last_category() ? "\n"
                                                                      : ", ");
       }
-      categories_lengths[cat] += length;
-      categories_sums[cat] += sum;
+      categories_lengths[static_cast<size_t>(cat)] += length;
+      categories_sums[static_cast<size_t>(cat)] += sum;
     }
 
     if (FLAG_trace_gc_freelists_verbose) {
@@ -665,9 +664,11 @@ void Heap::PrintFreeListsStats() {
   std::ostringstream out_str;
   for (int cat = kFirstCategory;
        cat <= old_space()->free_list()->last_category(); cat++) {
-    out_str << "[" << cat << ": " << categories_lengths[cat] << " || "
+    size_t sum = categories_sums[static_cast<size_t>(cat)];
+    out_str << "[" << cat << ": "
+            << categories_lengths[static_cast<size_t>(cat)] << " || "
             << std::fixed << std::setprecision(2)
-            << static_cast<double>(categories_sums[cat]) / KB << " KB]"
+            << static_cast<double>(sum) / KB << " KB]"
             << (cat == old_space()->free_list()->last_category() ? "\n" : ", ");
   }
   PrintIsolate(isolate_, "%s", out_str.str().c_str());
@@ -686,7 +687,7 @@ void Heap::DumpJSONHeapStatistics(std::stringstream& stream) {
   auto SpaceStatistics = [this](int space_index) {
     HeapSpaceStatistics space_stats;
     reinterpret_cast<v8::Isolate*>(isolate())->GetHeapSpaceStatistics(
-        &space_stats, space_index);
+        &space_stats, static_cast<size_t>(space_index));
     std::stringstream stream;
     stream << DICT(
       MEMBER("name")
@@ -767,16 +768,20 @@ class Heap::AllocationTrackerForDebugging final
       heap_->MonotonicallyIncreasingTimeInMs();
 
       UpdateAllocationsHash(HeapObject::FromAddress(addr));
-      UpdateAllocationsHash(size);
+      UpdateAllocationsHash(static_cast<uint32_t>(size));
 
-      if (allocations_count_ % FLAG_dump_allocations_digest_at_alloc == 0) {
+      if (allocations_count_ %
+              static_cast<size_t>(FLAG_dump_allocations_digest_at_alloc) ==
+          0) {
         PrintAllocationsHash();
       }
     } else if (FLAG_fuzzer_gc_analysis) {
       allocations_count_.fetch_add(1, std::memory_order_relaxed);
     } else if (FLAG_trace_allocation_stack_interval > 0) {
       allocations_count_.fetch_add(1, std::memory_order_relaxed);
-      if (allocations_count_ % FLAG_trace_allocation_stack_interval == 0) {
+      if (allocations_count_ %
+              static_cast<size_t>(FLAG_trace_allocation_stack_interval) ==
+          0) {
         heap_->isolate()->PrintStack(stdout, Isolate::kPrintStackConcise);
       }
     }
@@ -790,9 +795,11 @@ class Heap::AllocationTrackerForDebugging final
 
       UpdateAllocationsHash(HeapObject::FromAddress(source));
       UpdateAllocationsHash(HeapObject::FromAddress(target));
-      UpdateAllocationsHash(size);
+      UpdateAllocationsHash(static_cast<uint32_t>(size));
 
-      if (allocations_count_ % FLAG_dump_allocations_digest_at_alloc == 0) {
+      if (allocations_count_ %
+              static_cast<size_t>(FLAG_dump_allocations_digest_at_alloc) ==
+          0) {
         PrintAllocationsHash();
       }
     } else if (FLAG_fuzzer_gc_analysis) {
@@ -2123,7 +2130,8 @@ void Heap::MoveRange(HeapObject dst_object, const ObjectSlot dst_slot,
       }
     }
   } else {
-    MemMove(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(), len * kTaggedSize);
+    MemMove(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(),
+            static_cast<size_t>(len * kTaggedSize));
   }
   if (mode == SKIP_WRITE_BARRIER) return;
   WriteBarrierForRange(dst_object, dst_slot, dst_end);
@@ -2161,7 +2169,8 @@ void Heap::CopyRange(HeapObject dst_object, const TSlot dst_slot,
       ++src;
     }
   } else {
-    MemCopy(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(), len * kTaggedSize);
+    MemCopy(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(),
+            static_cast<size_t>(len * kTaggedSize));
   }
   if (mode == SKIP_WRITE_BARRIER) return;
   WriteBarrierForRange(dst_object, dst_slot, dst_end);
@@ -3155,7 +3164,8 @@ size_t Heap::GetCodeRangeReservedAreaSize() {
 
 HeapObject Heap::PrecedeWithFiller(HeapObject object, int filler_size) {
   CreateFillerObjectAt(object.address(), filler_size);
-  return HeapObject::FromAddress(object.address() + filler_size);
+  return HeapObject::FromAddress(object.address() +
+                                 static_cast<size_t>(filler_size));
 }
 
 HeapObject Heap::AlignWithFiller(HeapObject object, int object_size,
@@ -3169,7 +3179,8 @@ HeapObject Heap::AlignWithFiller(HeapObject object, int object_size,
     filler_size -= pre_filler;
   }
   if (filler_size) {
-    CreateFillerObjectAt(object.address() + object_size, filler_size);
+    CreateFillerObjectAt(object.address() + static_cast<size_t>(object_size),
+                         filler_size);
   }
   return object;
 }
@@ -3262,7 +3273,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
     FreeSpace::cast(filler).set_size(size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
-                   (size / kTaggedSize) - 2);
+                   static_cast<size_t>((size / kTaggedSize) - 2));
     }
   }
 
@@ -3323,9 +3334,9 @@ void Heap::CreateFillerObjectAtRaw(
   CreateFillerObjectAtImpl(this, addr, size, clear_memory_mode);
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
-      ClearRecordedSlotRange(addr, addr + size);
+      ClearRecordedSlotRange(addr, addr + static_cast<size_t>(size));
     } else if (verify_no_slots_recorded == VerifyNoSlotsRecorded::kYes) {
-      VerifyNoNeedToClearSlots(addr, addr + size);
+      VerifyNoNeedToClearSlots(addr, addr + static_cast<size_t>(size));
     }
   }
 }
@@ -3463,7 +3474,7 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
 
   // Calculate location of new array start.
   Address old_start = object.address();
-  Address new_start = old_start + bytes_to_trim;
+  Address new_start = old_start + static_cast<size_t>(bytes_to_trim);
 
   if (incremental_marking()->IsMarking()) {
     incremental_marking()->NotifyLeftTrimming(
@@ -3572,8 +3583,8 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
 
   // Calculate location of new array end.
   int old_size = object.Size();
-  Address old_end = object.address() + old_size;
-  Address new_end = old_end - bytes_to_trim;
+  Address old_end = object.address() + static_cast<size_t>(old_size);
+  Address new_end = old_end - static_cast<size_t>(bytes_to_trim);
 
 #ifdef DEBUG
   if (MayContainRecordedSlots(object)) {
@@ -3601,7 +3612,8 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
       Page* page = Page::FromAddress(new_end);
       incremental_marking()->marking_state()->bitmap(page)->ClearRange(
           page->AddressToMarkbitIndex(new_end),
-          page->AddressToMarkbitIndex(new_end + bytes_to_trim));
+          page->AddressToMarkbitIndex(new_end +
+                                      static_cast<size_t>(bytes_to_trim)));
     }
   } else if (clear_slots) {
     // Large objects are not swept, so it is not necessary to clear the
@@ -3935,7 +3947,7 @@ void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
   const ClearFreedMemoryMode clear_memory_mode =
       ClearFreedMemoryMode::kDontClearFreedMemory;
 
-  const Address filler = object.address() + new_size;
+  const Address filler = object.address() + static_cast<size_t>(new_size);
   const int filler_size = old_size - new_size;
   CreateFillerObjectAtRaw(filler, filler_size, clear_memory_mode,
                           clear_recorded_slots, verify_no_slots_recorded);
@@ -3987,9 +3999,11 @@ class SlotCollectingVisitor final : public ObjectVisitor {
 
   int number_of_slots() { return static_cast<int>(slots_.size()); }
 
-  MaybeObjectSlot slot(int i) { return slots_[i]; }
+  MaybeObjectSlot slot(int i) { return slots_[static_cast<size_t>(i)]; }
 #ifdef V8_EXTERNAL_CODE_SPACE
-  CodeObjectSlot code_slot(int i) { return code_slots_[i]; }
+  CodeObjectSlot code_slot(int i) {
+    return code_slots_[static_cast<size_t>(i)];
+  }
   int number_of_code_slots() { return static_cast<int>(code_slots_.size()); }
 #endif
 
@@ -4233,7 +4247,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
 
   // Estimate how much memory we can free.
   int64_t potential_garbage =
-      (CommittedMemory() - SizeOfObjects()) + external_memory_.total();
+      static_cast<int64_t>(CommittedMemory() - SizeOfObjects()) +
+      external_memory_.total();
   // If we can potentially free large amount of memory, then start GC right
   // away instead of waiting for memory reducer.
   if (potential_garbage >= kGarbageThresholdInBytes &&
@@ -4295,7 +4310,8 @@ void Heap::RemoveNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
                                        size_t heap_limit) {
   for (size_t i = 0; i < near_heap_limit_callbacks_.size(); i++) {
     if (near_heap_limit_callbacks_[i].first == callback) {
-      near_heap_limit_callbacks_.erase(near_heap_limit_callbacks_.begin() + i);
+      near_heap_limit_callbacks_.erase(near_heap_limit_callbacks_.begin() +
+                                       static_cast<ptrdiff_t>(i));
       if (heap_limit) {
         RestoreHeapLimit(heap_limit);
       }
@@ -4799,7 +4815,7 @@ void Heap::VerifyRememberedSetFor(HeapObject object) {
       chunk->mutex());
   PtrComprCageBase cage_base(isolate());
   Address start = object.address();
-  Address end = start + object.Size(cage_base);
+  Address end = start + static_cast<size_t>(object.Size(cage_base));
   std::set<Address> old_to_new;
   std::set<std::pair<SlotType, Address>> typed_old_to_new;
   if (!InYoungGeneration(object)) {
@@ -4848,7 +4864,8 @@ void Heap::ZapCodeObject(Address start_address, int size_in_bytes) {
 #ifdef DEBUG
   DCHECK(IsAligned(start_address, kIntSize));
   for (int i = 0; i < size_in_bytes / kIntSize; i++) {
-    Memory<int>(start_address + i * kIntSize) = kCodeZapValue;
+    Memory<int>(start_address + static_cast<size_t>(i * kIntSize)) =
+        kCodeZapValue;
   }
 #endif
 }
@@ -4953,7 +4970,7 @@ class ClearStaleLeftTrimmedHandlesVisitor : public RootVisitor {
                    ReadOnlyRoots(heap_).two_pointer_filler_map()) {
           next += 2 * kTaggedSize;
         } else {
-          next += current.Size();
+          next += static_cast<size_t>(current.Size());
         }
         current = HeapObject::cast(Object(next));
       }
@@ -5372,7 +5389,7 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
       InstanceType type = obj.map().instance_type();
       DCHECK(0 <= type && type <= LAST_TYPE);
       stats->objects_per_type[type]++;
-      stats->size_per_type[type] += obj.Size();
+      stats->size_per_type[type] += static_cast<size_t>(obj.Size());
     }
   }
   if (stats->last_few_messages != nullptr)
@@ -5514,10 +5531,11 @@ base::Optional<size_t> Heap::GlobalMemoryAvailable() {
 
   size_t global_size = GlobalSizeOfObjects();
 
-  if (global_size < global_allocation_limit_)
+  if (global_size < global_allocation_limit_) {
     return global_allocation_limit_ - global_size;
+  }
 
-  return 0;
+  return size_t{0};
 }
 
 double Heap::PercentToOldGenerationLimit() {
@@ -5851,8 +5869,10 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
         std::make_unique<Heap::AllocationTrackerForDebugging>(this);
   }
 
-  LOG(isolate_, IntPtrTEvent("heap-capacity", Capacity()));
-  LOG(isolate_, IntPtrTEvent("heap-available", Available()));
+  LOG(isolate_,
+      IntPtrTEvent("heap-capacity", static_cast<intptr_t>(Capacity())));
+  LOG(isolate_,
+      IntPtrTEvent("heap-available", static_cast<intptr_t>(Available())));
 
   mark_compact_collector()->SetUp();
   if (minor_mark_compact_collector_) {
@@ -5862,7 +5882,8 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
   if (new_space()) {
     scavenge_job_.reset(new ScavengeJob());
     scavenge_task_observer_.reset(new ScavengeTaskObserver(
-        this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
+        this, static_cast<intptr_t>(
+                  ScavengeJob::YoungGenerationTaskTriggerSize(this))));
     new_space()->AddAllocationObserver(scavenge_task_observer_.get());
   }
 
@@ -6537,10 +6558,9 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
     return true;
   }
 
-  static constexpr intptr_t kLogicalChunkAlignment =
-      (static_cast<uintptr_t>(1) << kPageSizeBits);
+  static constexpr Address kLogicalChunkAlignment = Address{1} << kPageSizeBits;
 
-  static constexpr intptr_t kLogicalChunkAlignmentMask =
+  static constexpr Address kLogicalChunkAlignmentMask =
       kLogicalChunkAlignment - 1;
 
   class MarkingVisitor : public ObjectVisitorWithCageBases, public RootVisitor {
@@ -6709,7 +6729,7 @@ void Heap::UpdateTotalGCTime(double duration) {
 }
 
 void Heap::ExternalStringTable::CleanUpYoung() {
-  int last = 0;
+  size_t last = 0;
   Isolate* isolate = heap_->isolate();
   for (size_t i = 0; i < young_strings_.size(); ++i) {
     Object o = young_strings_[i];
@@ -6731,7 +6751,7 @@ void Heap::ExternalStringTable::CleanUpYoung() {
 
 void Heap::ExternalStringTable::CleanUpAll() {
   CleanUpYoung();
-  int last = 0;
+  size_t last = 0;
   Isolate* isolate = heap_->isolate();
   for (size_t i = 0; i < old_strings_.size(); ++i) {
     Object o = old_strings_[i];
@@ -6992,7 +7012,7 @@ bool Heap::GetObjectTypeName(size_t index, const char** object_type,
 }
 
 size_t Heap::NumberOfNativeContexts() {
-  int result = 0;
+  size_t result = 0;
   Object context = native_contexts_list();
   while (!context.IsUndefined(isolate())) {
     ++result;
@@ -7026,7 +7046,7 @@ std::vector<WeakArrayList> Heap::FindAllRetainedMaps() {
 
 size_t Heap::NumberOfDetachedContexts() {
   // The detached_contexts() array has two entries per detached context.
-  return detached_contexts().length() / 2;
+  return static_cast<size_t>(detached_contexts().length() / 2);
 }
 
 void VerifyPointersVisitor::VisitPointers(HeapObject host, ObjectSlot start,
@@ -7203,7 +7223,7 @@ bool Heap::GcSafeCodeContains(Code code, Address addr) {
     return true;
   }
   Address start = code.address();
-  Address end = code.address() + code.SizeFromMap(map);
+  Address end = code.address() + static_cast<size_t>(code.SizeFromMap(map));
   return start <= addr && addr < end;
 }
 
@@ -7241,7 +7261,7 @@ Code Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
   // during stack iteration as RO_SPACE memory is not executable so cannot
   // appear on the stack as an instruction address.
   DCHECK(ReadOnlyHeap::Contains(
-      HeapObject::FromAddress(inner_pointer & ~kHeapObjectTagMask)));
+      HeapObject::FromAddress(inner_pointer & ~Address{kHeapObjectTagMask})));
 
   // TODO(delphick): Possibly optimize this as it iterates over all pages in
   // RO_SPACE instead of just the one containing the address.
@@ -7251,7 +7271,7 @@ Code Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
     if (!object.IsCode()) continue;
     Code code = Code::cast(object);
     if (inner_pointer >= code.address() &&
-        inner_pointer < code.address() + code.Size()) {
+        inner_pointer < code.address() + static_cast<size_t>(code.Size())) {
       return code;
     }
   }

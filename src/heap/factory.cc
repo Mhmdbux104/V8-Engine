@@ -354,7 +354,7 @@ HeapObject Factory::AllocateRawWithAllocationSite(
   result.set_map_after_allocation(*map, write_barrier_mode);
   if (!allocation_site.is_null()) {
     AllocationMemento alloc_memento = AllocationMemento::unchecked_cast(
-        Object(result.ptr() + map->instance_size()));
+        Object(result.ptr() + static_cast<size_t>(map->instance_size())));
     InitializeAllocationMemento(alloc_memento, *allocation_site);
   }
   return result;
@@ -456,7 +456,8 @@ Handle<PropertyArray> Factory::NewPropertyArray(int length,
   result.set_map_after_allocation(*property_array_map(), SKIP_WRITE_BARRIER);
   PropertyArray array = PropertyArray::cast(result);
   array.initialize_length(length);
-  MemsetTagged(array.data_start(), read_only_roots().undefined_value(), length);
+  MemsetTagged(array.data_start(), read_only_roots().undefined_value(),
+               static_cast<size_t>(length));
   return handle(array, isolate());
 }
 
@@ -478,7 +479,8 @@ MaybeHandle<FixedArray> Factory::TryNewFixedArray(
   result.set_map_after_allocation(*fixed_array_map(), SKIP_WRITE_BARRIER);
   FixedArray array = FixedArray::cast(result);
   array.set_length(length);
-  MemsetTagged(array.data_start(), *undefined_value(), length);
+  MemsetTagged(array.data_start(), *undefined_value(),
+               static_cast<size_t>(length));
   return handle(array, isolate());
 }
 
@@ -516,7 +518,8 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector.set_closure_feedback_cell_array(*closure_feedback_cell_array);
 
   // TODO(leszeks): Initialize based on the feedback metadata.
-  MemsetTagged(ObjectSlot(vector.slots_start()), *undefined_value(), length);
+  MemsetTagged(ObjectSlot(vector.slots_start()), *undefined_value(),
+               static_cast<size_t>(length));
   return handle(vector, isolate());
 }
 
@@ -555,8 +558,8 @@ Handle<T> Factory::AllocateSmallOrderedHashTable(Handle<Map> map, int capacity,
   // to something other than 2, capacity should be stored as another
   // field of this object.
   DCHECK_EQ(T::kLoadFactor, 2);
-  capacity =
-      base::bits::RoundUpToPowerOfTwo32(std::max({T::kMinCapacity, capacity}));
+  capacity = static_cast<int>(base::bits::RoundUpToPowerOfTwo32(
+      static_cast<uint32_t>(std::max({T::kMinCapacity, capacity}))));
   capacity = std::min({capacity, T::kMaxCapacity});
 
   DCHECK_LT(0, capacity);
@@ -652,16 +655,17 @@ Handle<String> Factory::InternalizeUtf8String(
       base::Vector<const uint8_t>::cast(string);
   Utf8Decoder decoder(utf8_data);
   if (decoder.is_ascii()) return InternalizeString(utf8_data);
+  size_t utf16_length = static_cast<size_t>(decoder.utf16_length());
   if (decoder.is_one_byte()) {
-    std::unique_ptr<uint8_t[]> buffer(new uint8_t[decoder.utf16_length()]);
+    std::unique_ptr<uint8_t[]> buffer(new uint8_t[utf16_length]);
     decoder.Decode(buffer.get(), utf8_data);
     return InternalizeString(
-        base::Vector<const uint8_t>(buffer.get(), decoder.utf16_length()));
+        base::Vector<const uint8_t>(buffer.get(), utf16_length));
   }
-  std::unique_ptr<uint16_t[]> buffer(new uint16_t[decoder.utf16_length()]);
+  std::unique_ptr<uint16_t[]> buffer(new uint16_t[utf16_length]);
   decoder.Decode(buffer.get(), utf8_data);
   return InternalizeString(
-      base::Vector<const base::uc16>(buffer.get(), decoder.utf16_length()));
+      base::Vector<const base::uc16>(buffer.get(), utf16_length));
 }
 
 template <typename SeqString>
@@ -693,7 +697,7 @@ MaybeHandle<String> Factory::NewStringFromOneByte(
   DisallowGarbageCollection no_gc;
   // Copy the characters into the new object.
   CopyChars(SeqOneByteString::cast(*result).GetChars(no_gc), string.begin(),
-            length);
+            static_cast<size_t>(length));
   return result;
 }
 
@@ -734,8 +738,8 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
   base::Vector<const uint8_t> utf8_data;
   {
     DisallowGarbageCollection no_gc;
-    utf8_data =
-        base::Vector<const uint8_t>(str->GetChars(no_gc) + begin, length);
+    utf8_data = base::Vector<const uint8_t>(str->GetChars(no_gc) + begin,
+                                            static_cast<size_t>(length));
   }
   Utf8Decoder decoder(utf8_data);
 
@@ -763,8 +767,8 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
     DisallowGarbageCollection no_gc;
     // Update pointer references, since the original string may have moved after
     // allocation.
-    utf8_data =
-        base::Vector<const uint8_t>(str->GetChars(no_gc) + begin, length);
+    utf8_data = base::Vector<const uint8_t>(str->GetChars(no_gc) + begin,
+                                            static_cast<size_t>(length));
     decoder.Decode(result->GetChars(no_gc), utf8_data);
     return result;
   }
@@ -778,7 +782,8 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
   DisallowGarbageCollection no_gc;
   // Update pointer references, since the original string may have moved after
   // allocation.
-  utf8_data = base::Vector<const uint8_t>(str->GetChars(no_gc) + begin, length);
+  utf8_data = base::Vector<const uint8_t>(str->GetChars(no_gc) + begin,
+                                          static_cast<size_t>(length));
   decoder.Decode(result->GetChars(no_gc), utf8_data);
   return result;
 }
@@ -794,14 +799,14 @@ MaybeHandle<String> Factory::NewStringFromTwoByte(const base::uc16* string,
     ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
                                NewRawOneByteString(length, allocation), String);
     DisallowGarbageCollection no_gc;
-    CopyChars(result->GetChars(no_gc), string, length);
+    CopyChars(result->GetChars(no_gc), string, static_cast<size_t>(length));
     return result;
   } else {
     Handle<SeqTwoByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
                                NewRawTwoByteString(length, allocation), String);
     DisallowGarbageCollection no_gc;
-    CopyChars(result->GetChars(no_gc), string, length);
+    CopyChars(result->GetChars(no_gc), string, static_cast<size_t>(length));
     return result;
   }
 }
@@ -1117,8 +1122,8 @@ Symbol Factory::NewSymbolInternal(AllocationType allocation) {
   DisallowGarbageCollection no_gc;
   // Generate a random hash value.
   int hash = isolate()->GenerateIdentityHash(Name::HashBits::kMax);
-  symbol.set_raw_hash_field(
-      Name::CreateHashFieldValue(hash, Name::HashFieldType::kHash));
+  symbol.set_raw_hash_field(Name::CreateHashFieldValue(
+      static_cast<uint32_t>(hash), Name::HashFieldType::kHash));
   symbol.set_description(read_only_roots().undefined_value(),
                          SKIP_WRITE_BARRIER);
   symbol.set_flags(0);
@@ -1661,7 +1666,7 @@ Handle<WasmArray> Factory::NewWasmArrayFromElements(
     }
   } else {
     for (uint32_t i = 0; i < length; i++) {
-      int offset = result.element_offset(i);
+      int offset = static_cast<int>(result.element_offset(i));
       TaggedField<Object>::store(result, offset, *elements[i].to_ref());
     }
   }
@@ -1684,7 +1689,7 @@ Handle<WasmArray> Factory::NewWasmArrayFromMemory(uint32_t length,
   result.set_length(length);
   MemCopy(reinterpret_cast<void*>(result.ElementAddress(0)),
           reinterpret_cast<void*>(source),
-          length * element_type.value_kind_size());
+          length * static_cast<uint32_t>(element_type.value_kind_size()));
 
   return handle(result, isolate());
 }
@@ -1698,7 +1703,7 @@ Handle<WasmStruct> Factory::NewWasmStruct(const wasm::StructType* type,
   WasmStruct result = WasmStruct::cast(raw);
   result.set_raw_properties_or_hash(*empty_fixed_array(), kRelaxedStore);
   for (uint32_t i = 0; i < type->field_count(); i++) {
-    int offset = type->field_offset(i);
+    int offset = static_cast<int>(type->field_offset(i));
     if (type->field(i).is_numeric()) {
       Address address = result.RawFieldAddress(offset);
       args[i].Packed(type->field(i)).CopyTo(reinterpret_cast<byte*>(address));
@@ -1868,7 +1873,7 @@ Map Factory::InitializeMap(Map map, InstanceType type, int instance_size,
   DisallowGarbageCollection no_gc;
   map.set_bit_field(0);
   map.set_bit_field2(Map::Bits2::NewTargetIsBaseBit::encode(true));
-  int bit_field3 =
+  uint32_t bit_field3 =
       Map::Bits3::EnumLengthBits::encode(kInvalidEnumCacheSentinel) |
       Map::Bits3::OwnsDescriptorsBit::encode(true) |
       Map::Bits3::ConstructionCounterBits::encode(Map::kNoSlackTracking) |
@@ -1954,12 +1959,13 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
     // By default, we shouldn't need to update the write barrier here, as the
     // clone will be allocated in new space.
     const ObjectSlot start(raw_clone.address());
-    const ObjectSlot end(raw_clone.address() + object_size);
+    const ObjectSlot end(raw_clone.address() +
+                         static_cast<size_t>(object_size));
     isolate()->heap()->WriteBarrierForRange(raw_clone, start, end);
   }
   if (!site.is_null()) {
     AllocationMemento alloc_memento = AllocationMemento::unchecked_cast(
-        Object(raw_clone.ptr() + object_size));
+        Object(raw_clone.ptr() + static_cast<size_t>(object_size)));
     InitializeAllocationMemento(alloc_memento, *site);
   }
 
@@ -2051,7 +2057,8 @@ Handle<T> Factory::CopyArrayAndGrow(Handle<T> src, int grow_by,
   WriteBarrierMode mode = result.GetWriteBarrierMode(no_gc);
   result.CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(result.data_start() + old_len),
-               read_only_roots().undefined_value(), grow_by);
+               read_only_roots().undefined_value(),
+               static_cast<size_t>(grow_by));
   return handle(result, isolate());
 }
 
@@ -2085,7 +2092,8 @@ Handle<WeakArrayList> Factory::NewWeakArrayList(int capacity,
   Handle<WeakArrayList> result =
       NewUninitializedWeakArrayList(capacity, allocation);
   MemsetTagged(ObjectSlot(result->data_start()),
-               read_only_roots().undefined_value(), capacity);
+               read_only_roots().undefined_value(),
+               static_cast<size_t>(capacity));
   return result;
 }
 
@@ -2110,7 +2118,8 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
   WriteBarrierMode mode = raw.GetWriteBarrierMode(no_gc);
   raw.CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(raw.data_start() + old_len),
-               read_only_roots().undefined_value(), new_capacity - old_len);
+               read_only_roots().undefined_value(),
+               static_cast<size_t>(new_capacity - old_len));
   return result;
 }
 
@@ -2134,7 +2143,8 @@ Handle<WeakArrayList> Factory::CompactWeakArrayList(Handle<WeakArrayList> src,
   raw_result.set_length(copy_to);
 
   MemsetTagged(ObjectSlot(raw_result.data_start() + copy_to),
-               read_only_roots().undefined_value(), new_capacity - copy_to);
+               read_only_roots().undefined_value(),
+               static_cast<size_t>(new_capacity - copy_to));
   return result;
 }
 
@@ -2379,7 +2389,7 @@ Handle<Code> Factory::CopyCode(Handle<Code> code) {
     // Set the {CodeDataContainer}, it cannot be shared.
     new_code->set_code_data_container(*data_container, kReleaseStore);
 
-    new_code->Relocate(new_addr - old_addr);
+    new_code->Relocate(static_cast<intptr_t>(new_addr - old_addr));
     // We have to iterate over the object and process its pointers when black
     // allocation is on.
     heap->incremental_marking()->ProcessBlackAllocatedObject(*new_code);
@@ -2980,7 +2990,8 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
 
   CHECK_LE(length, JSTypedArray::kMaxLength);
   CHECK_EQ(length, byte_length / element_size);
-  CHECK_EQ(0, byte_offset % ElementsKindToByteSize(elements_kind));
+  CHECK_EQ(0, byte_offset %
+                  static_cast<size_t>(ElementsKindToByteSize(elements_kind)));
 
   Handle<Map> map;
   switch (elements_kind) {
@@ -3082,12 +3093,12 @@ Handle<JSProxy> Factory::NewJSProxy(Handle<JSReceiver> target,
   Handle<Map> map;
   if (target->IsCallable()) {
     if (target->IsConstructor()) {
-      map = Handle<Map>(isolate()->proxy_constructor_map());
+      map = isolate()->proxy_constructor_map();
     } else {
-      map = Handle<Map>(isolate()->proxy_callable_map());
+      map = isolate()->proxy_callable_map();
     }
   } else {
-    map = Handle<Map>(isolate()->proxy_map());
+    map = isolate()->proxy_map();
   }
   DCHECK(map->prototype().IsNull(isolate()));
   JSProxy result = JSProxy::cast(New(map, AllocationType::kYoung));
@@ -3607,7 +3618,8 @@ void Factory::SetRegExpIrregexpData(Handle<JSRegExp> regexp,
   store.set(JSRegExp::kIrregexpCaptureCountIndex, Smi::FromInt(capture_count));
   store.set(JSRegExp::kIrregexpCaptureNameMapIndex, uninitialized);
   store.set(JSRegExp::kIrregexpTicksUntilTierUpIndex, ticks_until_tier_up);
-  store.set(JSRegExp::kIrregexpBacktrackLimit, Smi::FromInt(backtrack_limit));
+  store.set(JSRegExp::kIrregexpBacktrackLimit,
+            Smi::FromInt(static_cast<int>(backtrack_limit)));
   regexp->set_data(store);
 }
 

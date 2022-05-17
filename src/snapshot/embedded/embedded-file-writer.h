@@ -115,8 +115,8 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
     w->Newline();
 
     // Write external filenames.
-    int size = static_cast<int>(external_filenames_by_index_.size());
-    for (int i = 0; i < size; i++) {
+    size_t size = external_filenames_by_index_.size();
+    for (size_t i = 0; i < size; i++) {
       w->DeclareExternalFilename(ExternalFilenameIndexToId(i),
                                  external_filenames_by_index_[i]);
     }
@@ -174,11 +174,11 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
 
   // In assembly directives, filename ids need to begin with 1.
   static constexpr int kFirstExternalFilenameId = 1;
-  static int ExternalFilenameIndexToId(int index) {
-    return kFirstExternalFilenameId + index;
+  static int ExternalFilenameIndexToId(size_t index) {
+    return kFirstExternalFilenameId + static_cast<int>(index);
   }
-  static int ExternalFilenameIdToIndex(int id) {
-    return id - kFirstExternalFilenameId;
+  static size_t ExternalFilenameIdToIndex(int id) {
+    return static_cast<size_t>(id - kFirstExternalFilenameId);
   }
 
  private:

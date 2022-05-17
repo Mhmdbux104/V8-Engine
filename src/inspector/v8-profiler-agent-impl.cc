@@ -54,7 +54,7 @@ buildInspectorObjectForPositionTicks(const v8::CpuProfileNode* node) {
       std::unique_ptr<protocol::Profiler::PositionTickInfo> line =
           protocol::Profiler::PositionTickInfo::create()
               .setLine(entries[i].line)
-              .setTicks(entries[i].hit_count)
+              .setTicks(static_cast<int>(entries[i].hit_count))
               .build();
       array->emplace_back(std::move(line));
     }
@@ -76,8 +76,8 @@ std::unique_ptr<protocol::Profiler::ProfileNode> buildInspectorObjectFor(
           .build();
   auto result = protocol::Profiler::ProfileNode::create()
                     .setCallFrame(std::move(callFrame))
-                    .setHitCount(node->GetHitCount())
-                    .setId(node->GetNodeId())
+                    .setHitCount(static_cast<int>(node->GetHitCount()))
+                    .setId(static_cast<int>(node->GetNodeId()))
                     .build();
 
   const int childrenCount = node->GetChildrenCount();
@@ -111,9 +111,9 @@ std::unique_ptr<protocol::Array<int>> buildInspectorObjectForTimestamps(
     v8::CpuProfile* v8profile) {
   auto array = std::make_unique<protocol::Array<int>>();
   int count = v8profile->GetSamplesCount();
-  uint64_t lastTime = v8profile->GetStartTime();
+  int64_t lastTime = v8profile->GetStartTime();
   for (int i = 0; i < count; i++) {
-    uint64_t ts = v8profile->GetSampleTimestamp(i);
+    int64_t ts = v8profile->GetSampleTimestamp(i);
     array->emplace_back(static_cast<int>(ts - lastTime));
     lastTime = ts;
   }
@@ -203,7 +203,8 @@ void V8ProfilerAgentImpl::consoleProfileEnd(const String16& title) {
       if (m_startedProfiles[i].m_title == title) {
         resolvedTitle = title;
         id = m_startedProfiles[i].m_id;
-        m_startedProfiles.erase(m_startedProfiles.begin() + i);
+        m_startedProfiles.erase(m_startedProfiles.begin() +
+                                static_cast<ptrdiff_t>(i));
         break;
       }
     }
@@ -368,17 +369,17 @@ Response coverageToProtocol(
           protocol::Array<protocol::Profiler::CoverageRange>>();
 
       // Add function range.
-      ranges->emplace_back(createCoverageRange(function_data.StartOffset(),
-                                               function_data.EndOffset(),
-                                               function_data.Count()));
+      ranges->emplace_back(createCoverageRange(
+          function_data.StartOffset(), function_data.EndOffset(),
+          static_cast<int>(function_data.Count())));
 
       // Process inner blocks.
       for (size_t k = 0; k < function_data.BlockCount(); k++) {
         v8::debug::Coverage::BlockData block_data =
             function_data.GetBlockData(k);
-        ranges->emplace_back(createCoverageRange(block_data.StartOffset(),
-                                                 block_data.EndOffset(),
-                                                 block_data.Count()));
+        ranges->emplace_back(createCoverageRange(
+            block_data.StartOffset(), block_data.EndOffset(),
+            static_cast<int>(block_data.Count())));
       }
 
       functions->emplace_back(

@@ -36,8 +36,9 @@ BytecodeArrayIterator::~BytecodeArrayIterator() {
 
 void BytecodeArrayIterator::SetOffset(int offset) {
   if (offset < 0) return;
-  cursor_ = reinterpret_cast<uint8_t*>(
-      bytecode_array()->GetFirstBytecodeAddress() + offset);
+  cursor_ =
+      reinterpret_cast<uint8_t*>(bytecode_array()->GetFirstBytecodeAddress() +
+                                 static_cast<Address>(offset));
   UpdateOperandScale();
 }
 
@@ -72,8 +73,8 @@ uint32_t BytecodeArrayIterator::GetUnsignedOperand(
   DCHECK(Bytecodes::IsUnsignedOperandType(operand_type));
   Address operand_start =
       reinterpret_cast<Address>(cursor_) +
-      Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
-                                  current_operand_scale());
+      static_cast<Address>(Bytecodes::GetOperandOffset(
+          current_bytecode(), operand_index, current_operand_scale()));
   return BytecodeDecoder::DecodeUnsignedOperand(operand_start, operand_type,
                                                 current_operand_scale());
 }
@@ -87,8 +88,8 @@ int32_t BytecodeArrayIterator::GetSignedOperand(
   DCHECK(!Bytecodes::IsUnsignedOperandType(operand_type));
   Address operand_start =
       reinterpret_cast<Address>(cursor_) +
-      Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
-                                  current_operand_scale());
+      static_cast<Address>(Bytecodes::GetOperandOffset(
+          current_bytecode(), operand_index, current_operand_scale()));
   return BytecodeDecoder::DecodeSignedOperand(operand_start, operand_type,
                                               current_operand_scale());
 }
@@ -127,7 +128,7 @@ uint32_t BytecodeArrayIterator::GetIndexOperand(int operand_index) const {
 }
 
 FeedbackSlot BytecodeArrayIterator::GetSlotOperand(int operand_index) const {
-  int index = GetIndexOperand(operand_index);
+  int index = static_cast<int>(GetIndexOperand(operand_index));
   return FeedbackVector::ToSlot(index);
 }
 
@@ -147,8 +148,8 @@ Register BytecodeArrayIterator::GetRegisterOperand(int operand_index) const {
       Bytecodes::GetOperandType(current_bytecode(), operand_index);
   Address operand_start =
       reinterpret_cast<Address>(cursor_) +
-      Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
-                                  current_operand_scale());
+      static_cast<Address>(Bytecodes::GetOperandOffset(
+          current_bytecode(), operand_index, current_operand_scale()));
   return BytecodeDecoder::DecodeRegisterOperand(operand_start, operand_type,
                                                 current_operand_scale());
 }
@@ -163,7 +164,7 @@ std::pair<Register, Register> BytecodeArrayIterator::GetRegisterPairOperand(
 RegisterList BytecodeArrayIterator::GetRegisterListOperand(
     int operand_index) const {
   Register first = GetRegisterOperand(operand_index);
-  uint32_t count = GetRegisterCountOperand(operand_index + 1);
+  int count = static_cast<int>(GetRegisterCountOperand(operand_index + 1));
   return RegisterList(first.index(), count);
 }
 
@@ -175,7 +176,7 @@ int BytecodeArrayIterator::GetRegisterOperandRange(int operand_index) const {
   DCHECK(Bytecodes::IsRegisterOperandType(operand_type));
   if (operand_type == OperandType::kRegList ||
       operand_type == OperandType::kRegOutList) {
-    return GetRegisterCountOperand(operand_index + 1);
+    return static_cast<int>(GetRegisterCountOperand(operand_index + 1));
   } else {
     return Bytecodes::GetNumberOfRegistersRepresentedBy(operand_type);
   }
@@ -225,7 +226,8 @@ Smi BytecodeArrayIterator::GetConstantAtIndexAsSmi(int index) const {
 template <typename IsolateT>
 Handle<Object> BytecodeArrayIterator::GetConstantForIndexOperand(
     int operand_index, IsolateT* isolate) const {
-  return GetConstantAtIndex(GetIndexOperand(operand_index), isolate);
+  return GetConstantAtIndex(static_cast<int>(GetIndexOperand(operand_index)),
+                            isolate);
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
@@ -237,13 +239,13 @@ template Handle<Object> BytecodeArrayIterator::GetConstantForIndexOperand(
 int BytecodeArrayIterator::GetRelativeJumpTargetOffset() const {
   Bytecode bytecode = current_bytecode();
   if (interpreter::Bytecodes::IsJumpImmediate(bytecode)) {
-    int relative_offset = GetUnsignedImmediateOperand(0);
+    int relative_offset = static_cast<int>(GetUnsignedImmediateOperand(0));
     if (bytecode == Bytecode::kJumpLoop) {
       relative_offset = -relative_offset;
     }
     return relative_offset;
   } else if (interpreter::Bytecodes::IsJumpConstant(bytecode)) {
-    Smi smi = GetConstantAtIndexAsSmi(GetIndexOperand(0));
+    Smi smi = GetConstantAtIndexAsSmi(static_cast<int>(GetIndexOperand(0)));
     return smi.value();
   } else {
     UNREACHABLE();
@@ -268,7 +270,8 @@ JumpTableTargetOffsets BytecodeArrayIterator::GetJumpTableTargetOffsets()
     table_size = GetUnsignedImmediateOperand(1);
     case_value_base = GetImmediateOperand(2);
   }
-  return JumpTableTargetOffsets(this, table_start, table_size, case_value_base);
+  return JumpTableTargetOffsets(this, static_cast<int>(table_start),
+                                static_cast<int>(table_size), case_value_base);
 }
 
 int BytecodeArrayIterator::GetAbsoluteOffset(int relative_offset) const {
@@ -286,7 +289,7 @@ void BytecodeArrayIterator::UpdatePointers() {
   if (start != start_) {
     start_ = start;
     uint8_t* end = start + bytecode_array_->length();
-    size_t distance_to_end = end_ - cursor_;
+    ptrdiff_t distance_to_end = end_ - cursor_;
     cursor_ = end - distance_to_end;
     end_ = end;
   }

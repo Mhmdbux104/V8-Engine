@@ -67,7 +67,7 @@ BUILTIN(StringFromCodePoint) {
   // Optimistically assume that the resulting String contains only one byte
   // characters.
   std::vector<uint8_t> one_byte_buffer;
-  one_byte_buffer.reserve(length);
+  one_byte_buffer.reserve(static_cast<size_t>(length));
   base::uc32 code = 0;
   int index;
   for (index = 0; index < length; index++) {
@@ -78,7 +78,7 @@ BUILTIN(StringFromCodePoint) {
     if (code > String::kMaxOneByteCharCode) {
       break;
     }
-    one_byte_buffer.push_back(code);
+    one_byte_buffer.push_back(static_cast<uint8_t>(code));
   }
 
   if (index == length) {
@@ -88,12 +88,12 @@ BUILTIN(StringFromCodePoint) {
   }
 
   std::vector<base::uc16> two_byte_buffer;
-  two_byte_buffer.reserve(length - index);
+  two_byte_buffer.reserve(static_cast<size_t>(length - index));
 
   while (true) {
     if (code <=
         static_cast<base::uc32>(unibrow::Utf16::kMaxNonSurrogateCharCode)) {
-      two_byte_buffer.push_back(code);
+      two_byte_buffer.push_back(static_cast<base::uc16>(code));
     } else {
       two_byte_buffer.push_back(unibrow::Utf16::LeadSurrogate(code));
       two_byte_buffer.push_back(unibrow::Utf16::TrailSurrogate(code));
@@ -431,7 +431,7 @@ BUILTIN(StringPrototypeToUpperCase) {
 BUILTIN(StringRaw) {
   HandleScope scope(isolate);
   Handle<Object> templ = args.atOrUndefined(isolate, 1);
-  const uint32_t argc = args.length();
+  const uint32_t argc = static_cast<uint32_t>(args.length());
   Handle<String> raw_string =
       isolate->factory()->NewStringFromAsciiChecked("raw");
 
@@ -474,7 +474,7 @@ BUILTIN(StringRaw) {
         Handle<String> argument_string;
         ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
             isolate, argument_string,
-            Object::ToString(isolate, args.at(arg_i)));
+            Object::ToString(isolate, args.at(static_cast<int>(arg_i))));
         result_builder.AppendString(argument_string);
       }
 

@@ -21,10 +21,15 @@ std::pair<uint8_t, uint8_t> SplitByte(uint8_t byte, uint8_t split) {
 }
 
 v8::Maybe<uint8_t> DecodeByte(char byte) {
-  if ('A' <= byte && byte <= 'Z') return v8::Just<uint8_t>(byte - 'A');
-  if ('a' <= byte && byte <= 'z') return v8::Just<uint8_t>(byte - 'a' + 26);
-  if ('0' <= byte && byte <= '9')
-    return v8::Just<uint8_t>(byte - '0' + 26 + 26);
+  if ('A' <= byte && byte <= 'Z') {
+    return v8::Just<uint8_t>(static_cast<uint8_t>(byte - 'A'));
+  }
+  if ('a' <= byte && byte <= 'z') {
+    return v8::Just<uint8_t>(static_cast<uint8_t>(byte - 'a' + 26));
+  }
+  if ('0' <= byte && byte <= '9') {
+    return v8::Just<uint8_t>(static_cast<uint8_t>(byte - '0' + 26 + 26));
+  }
   if (byte == '+') return v8::Just<uint8_t>(62);
   if (byte == '/') return v8::Just<uint8_t>(63);
   return v8::Nothing<uint8_t>();
@@ -40,17 +45,17 @@ String Binary::toBase64() const {
   uint8_t last = 0;
   for (size_t n = 0; n < size();) {
     auto split = SplitByte((*bytes_)[n], 2 + 2 * (n % 3));
-    result.push_back(table[split.first | last]);
+    result.push_back(static_cast<UChar>(table[split.first | last]));
 
     ++n;
     if (n < size() && n % 3 == 0) {
-      result.push_back(table[split.second]);
+      result.push_back(static_cast<UChar>(table[split.second]));
       last = 0;
     } else {
       last = split.second;
     }
   }
-  result.push_back(table[last]);
+  result.push_back(static_cast<UChar>(table[last]));
   while (result.size() % 4 > 0) result.push_back('=');
   return String16(std::move(result));
 }
@@ -74,23 +79,27 @@ Binary Binary::fromBase64(const String& base64, bool* success) {
   // Iterate groups of four
   for (size_t i = 0; i < base64.length(); i += 4) {
     uint8_t a = 0, b = 0, c = 0, d = 0;
-    if (!DecodeByte(base64[i + 0]).To(&a)) return Binary::fromSpan(nullptr, 0);
-    if (!DecodeByte(base64[i + 1]).To(&b)) return Binary::fromSpan(nullptr, 0);
-    if (!DecodeByte(base64[i + 2]).To(&c)) {
+    if (!DecodeByte(static_cast<char>(base64[i + 0])).To(&a)) {
+      return Binary::fromSpan(nullptr, 0);
+    }
+    if (!DecodeByte(static_cast<char>(base64[i + 1])).To(&b)) {
+      return Binary::fromSpan(nullptr, 0);
+    }
+    if (!DecodeByte(static_cast<char>(base64[i + 2])).To(&c)) {
       // Padding is allowed only in the group on the last two positions
       if (i + 4 < base64.length() || base64[i + 2] != pad ||
           base64[i + 3] != pad) {
         return Binary::fromSpan(nullptr, 0);
       }
     }
-    if (!DecodeByte(base64[i + 3]).To(&d)) {
+    if (!DecodeByte(static_cast<char>(base64[i + 3])).To(&d)) {
       // Padding is allowed only in the group on the last two positions
       if (i + 4 < base64.length() || base64[i + 3] != pad) {
         return Binary::fromSpan(nullptr, 0);
       }
     }
 
-    result.push_back((a << 2) | (b >> 4));
+    result.push_back(static_cast<uint8_t>((a << 2) | (b >> 4)));
     if (base64[i + 2] != '=') result.push_back((0xFF & (b << 4)) | (c >> 2));
     if (base64[i + 3] != '=') result.push_back((0xFF & (c << 6)) | d);
   }
@@ -142,10 +151,11 @@ v8::Local<v8::String> toV8String(v8::Isolate* isolate,
 
 String16 toProtocolString(v8::Isolate* isolate, v8::Local<v8::String> value) {
   if (value.IsEmpty() || value->IsNullOrUndefined()) return String16();
-  std::unique_ptr<UChar[]> buffer(new UChar[value->Length()]);
+  std::unique_ptr<UChar[]> buffer(
+      new UChar[static_cast<size_t>(value->Length())]);
   value->Write(isolate, reinterpret_cast<uint16_t*>(buffer.get()), 0,
                value->Length());
-  return String16(buffer.get(), value->Length());
+  return String16(buffer.get(), static_cast<size_t>(value->Length()));
 }
 
 String16 toProtocolStringWithTypeCheck(v8::Isolate* isolate,

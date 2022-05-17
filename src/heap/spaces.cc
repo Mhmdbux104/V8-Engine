@@ -57,8 +57,8 @@ Page::Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
 
 void Page::AllocateFreeListCategories() {
   DCHECK_NULL(categories_);
-  categories_ =
-      new FreeListCategory*[owner()->free_list()->number_of_categories()]();
+  categories_ = new FreeListCategory*[static_cast<size_t>(
+      owner()->free_list()->number_of_categories())]();
   for (int i = kFirstCategory; i <= owner()->free_list()->last_category();
        i++) {
     DCHECK_NULL(categories_[i]);
@@ -116,7 +116,7 @@ Address SkipFillers(PtrComprCageBase cage_base, HeapObject filler,
   while (addr < end) {
     filler = HeapObject::FromAddress(addr);
     CHECK(filler.IsFreeSpaceOrFiller(cage_base));
-    addr = filler.address() + filler.Size(cage_base);
+    addr = filler.address() + static_cast<size_t>(filler.Size(cage_base));
   }
   return addr;
 }
@@ -162,7 +162,8 @@ size_t Page::ShrinkToHighWaterMark() {
         this, address() + size() - unused, unused, area_end() - unused);
     if (filler.address() != area_end()) {
       CHECK(filler.IsFreeSpaceOrFiller(cage_base));
-      CHECK_EQ(filler.address() + filler.Size(cage_base), area_end());
+      CHECK_EQ(filler.address() + static_cast<size_t>(filler.Size(cage_base)),
+               area_end());
     }
   }
   return unused;
@@ -250,8 +251,8 @@ Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
     // To make sure we can observe these allocations, we use a lower ©limit.
     size_t step = allocation_counter_.NextBytes();
     DCHECK_NE(step, 0);
-    size_t rounded_step =
-        RoundSizeDownToObjectAlignment(static_cast<int>(step - 1));
+    size_t rounded_step = static_cast<size_t>(
+        RoundSizeDownToObjectAlignment(static_cast<int>(step - 1)));
     // Use uint64_t to avoid overflow on 32-bit
     uint64_t step_end =
         static_cast<uint64_t>(start) + std::max(min_size, rounded_step);

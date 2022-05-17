@@ -45,7 +45,7 @@ JsonValue ReadMessage() {
 
   const int content_length = std::atoi(line.substr(kContentLengthSize).c_str());
   std::getline(std::cin, line);
-  std::string content(content_length, ' ');
+  std::string content(static_cast<size_t>(content_length), ' ');
   std::cin.read(&content[0], content_length);
 
   Logger::Log("[incoming] ", content, "\n\n");

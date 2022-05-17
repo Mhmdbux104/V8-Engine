@@ -391,7 +391,7 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
     }
     Map map = object.map(cage_base, kAcquireLoad);
     DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
-    int size = object.SizeFromMap(map);
+    size_t size = static_cast<size_t>(object.SizeFromMap(map));
     live_bytes += size;
     free_start = free_end + size;
 
@@ -600,7 +600,7 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
 #endif  // DEBUG
   page->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kPending);
   heap_->paged_space(space)->IncreaseAllocatedBytes(
-      marking_state_->live_bytes(page), page);
+      static_cast<size_t>(marking_state_->live_bytes(page)), page);
 }
 
 Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {

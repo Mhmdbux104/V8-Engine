@@ -197,7 +197,7 @@ class DebugSideTableBuilder {
       auto end = changed_values_.end();
       for (auto src = dst; src != end; ++src) {
         if (src->index < static_cast<int>(last_values.size()) &&
-            *src == last_values[src->index]) {
+            *src == last_values[static_cast<size_t>(src->index)]) {
           continue;
         }
         if (dst != src) *dst = *src;
@@ -262,10 +262,10 @@ class DebugSideTableBuilder {
       std::vector<Value>& last_values,
       base::Vector<DebugSideTable::Entry::Value> values) {
     std::vector<Value> changed_values;
-    int old_stack_size = static_cast<int>(last_values.size());
+    size_t old_stack_size = last_values.size();
     last_values.resize(values.size());
 
-    int index = 0;
+    size_t index = 0;
     for (const auto& value : values) {
       if (index >= old_stack_size || last_values[index] != value) {
         changed_values.push_back(value);
@@ -362,7 +362,7 @@ class LiftoffCompiler {
     MovableLabel label;
     std::unique_ptr<TryInfo> try_info;
     // Number of exceptions on the stack below this control.
-    int num_exceptions = 0;
+    uint32_t num_exceptions = 0;
 
     MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Control);
 
@@ -540,7 +540,7 @@ class LiftoffCompiler {
   }
 
   uint32_t GetTotalFrameSlotCountForGC() const {
-    return __ GetTotalFrameSlotCountForGC();
+    return static_cast<uint32_t>(__ GetTotalFrameSlotCountForGC());
   }
 
   int GetFeedbackVectorSlots() const {
@@ -627,9 +627,9 @@ class LiftoffCompiler {
       StdoutStream{} << "hint: add --trace-wasm-decoder to also see the wasm "
                         "instructions being decoded\n";
     }
-    int num_locals = decoder->num_locals();
+    uint32_t num_locals = decoder->num_locals();
     __ set_num_locals(num_locals);
-    for (int i = 0; i < num_locals; ++i) {
+    for (uint32_t i = 0; i < num_locals; ++i) {
       ValueKind kind = decoder->local_type(i).kind();
       __ set_local_kind(i, kind);
     }
@@ -763,8 +763,8 @@ class LiftoffCompiler {
   }
 
   bool SpillLocalsInitially(FullDecoder* decoder, uint32_t num_params) {
-    int actual_locals = __ num_locals() - num_params;
-    DCHECK_LE(0, actual_locals);
+    DCHECK_LE(num_params, __ num_locals());
+    uint32_t actual_locals = __ num_locals() - num_params;
     constexpr int kNumCacheRegisters = kLiftoffAssemblerGpCacheRegs.Count();
     // If we have many locals, we put them on the stack initially. This avoids
     // having to spill them on merge points. Use of these initial values should
@@ -784,7 +784,8 @@ class LiftoffCompiler {
     CODE_COMMENT("trace function entry");
     __ SpillAllRegisters();
     source_position_table_builder_.AddPosition(
-        __ pc_offset(), SourcePosition(decoder->position()), false);
+        static_cast<size_t>(__ pc_offset()),
+        SourcePosition(decoder->position()), false);
     __ CallRuntimeStub(WasmCode::kWasmTraceEnter);
     DefineSafepoint();
   }
@@ -821,16 +822,16 @@ class LiftoffCompiler {
     constexpr int kInstanceParameterIndex = 1;
     // Check that {kWasmInstanceRegister} matches our call descriptor.
     DCHECK_EQ(kWasmInstanceRegister,
-              Register::from_code(
+              Register::from_code(static_cast<int8_t>(
                   descriptor_->GetInputLocation(kInstanceParameterIndex)
-                      .AsRegister()));
+                      .AsRegister())));
     __ cache_state()->SetInstanceCacheRegister(kWasmInstanceRegister);
     // Load the feedback vector and cache it in a stack slot.
     constexpr LiftoffRegList kGpParamRegisters = GetGpParamRegisters();
     if (FLAG_wasm_speculative_inlining) {
       CODE_COMMENT("load feedback vector");
       int declared_func_index =
-          func_index_ - env_->module->num_imported_functions;
+          func_index_ - static_cast<int>(env_->module->num_imported_functions);
       DCHECK_GE(declared_func_index, 0);
       LiftoffRegList pinned = kGpParamRegisters;
       LiftoffRegister tmp = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
@@ -849,8 +850,8 @@ class LiftoffCompiler {
       LiftoffRegister tmp = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       LOAD_INSTANCE_FIELD(tmp.gp(), TieringBudgetArray, kSystemPointerSize,
                           pinned);
-      uint32_t offset =
-          kInt32Size * declared_function_index(env_->module, func_index_);
+      uint32_t offset = static_cast<uint32_t>(
+          kInt32Size * declared_function_index(env_->module, func_index_));
       __ Load(tmp, tmp.gp(), no_reg, offset, LoadType::kI32Load, pinned);
       __ Spill(liftoff::kTierupBudgetOffset, tmp, ValueKind::kI32);
     }
@@ -905,7 +906,7 @@ class LiftoffCompiler {
     DCHECK_EQ(__ num_locals(), __ cache_state()->stack_height());
 
     if (V8_UNLIKELY(debug_sidetable_builder_)) {
-      debug_sidetable_builder_->SetNumLocals(__ num_locals());
+      debug_sidetable_builder_->SetNumLocals(static_cast<int>(__ num_locals()));
     }
 
     // The function-prologue stack check is associated with position 0, which
@@ -959,7 +960,8 @@ class LiftoffCompiler {
     }
 
     source_position_table_builder_.AddPosition(
-        __ pc_offset(), SourcePosition(ool->position), true);
+        static_cast<size_t>(__ pc_offset()), SourcePosition(ool->position),
+        true);
     __ CallRuntimeStub(ool->stub);
     auto safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
 
@@ -1146,7 +1148,8 @@ class LiftoffCompiler {
   void EmitBreakpoint(FullDecoder* decoder) {
     DCHECK(for_debugging_);
     source_position_table_builder_.AddPosition(
-        __ pc_offset(), SourcePosition(decoder->position()), true);
+        static_cast<size_t>(__ pc_offset()),
+        SourcePosition(decoder->position()), true);
     __ CallRuntimeStub(WasmCode::kWasmDebugBreak);
     DefineSafepointWithCalleeSavedRegisters();
     RegisterDebugSideTableEntry(decoder,
@@ -1170,7 +1173,7 @@ class LiftoffCompiler {
     // pre-analysis of the function.
     __ SpillLocals();
 
-    __ PrepareLoopArgs(loop->start_merge.arity);
+    __ PrepareLoopArgs(static_cast<int>(loop->start_merge.arity));
 
     // Loop labels bind at the beginning of the block.
     __ bind(loop->label.get());
@@ -1250,9 +1253,10 @@ class LiftoffCompiler {
     CODE_COMMENT("load expected exception tag");
     Register imm_tag = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     LOAD_TAGGED_PTR_INSTANCE_FIELD(imm_tag, TagsTable, pinned);
-    __ LoadTaggedPointer(
-        imm_tag, imm_tag, no_reg,
-        wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index), {});
+    __ LoadTaggedPointer(imm_tag, imm_tag, no_reg,
+                         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(
+                             static_cast<int>(imm.index)),
+                         {});
 
     CODE_COMMENT("compare tags");
     Label caught;
@@ -1304,7 +1308,7 @@ class LiftoffCompiler {
   }
 
   void Rethrow(FullDecoder* decoder, Control* try_block) {
-    int index = try_block->try_info->catch_state.stack_height() - 1;
+    uint32_t index = try_block->try_info->catch_state.stack_height() - 1;
     auto& exception = __ cache_state()->stack_state[index];
     Rethrow(decoder, exception);
     int pc_offset = __ pc_offset();
@@ -6708,7 +6712,7 @@ class LiftoffCompiler {
   SafepointTableBuilder safepoint_table_builder_;
   // The pc offset of the instructions to reserve the stack frame. Needed to
   // patch the actually needed stack size in the end.
-  uint32_t pc_offset_stack_frame_construction_ = 0;
+  int pc_offset_stack_frame_construction_ = 0;
   // For emitting breakpoint, we store a pointer to the position of the next
   // breakpoint, and a pointer after the list of breakpoints as end marker.
   // A single breakpoint at offset 0 indicates that we should prepare the

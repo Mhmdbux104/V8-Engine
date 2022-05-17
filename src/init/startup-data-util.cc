@@ -55,9 +55,10 @@ void Load(const char* blob_file, v8::StartupData* startup_data,
   startup_data->raw_size = static_cast<int>(ftell(file));
   rewind(file);
 
-  startup_data->data = new char[startup_data->raw_size];
-  int read_size = static_cast<int>(fread(const_cast<char*>(startup_data->data),
-                                         1, startup_data->raw_size, file));
+  startup_data->data = new char[static_cast<size_t>(startup_data->raw_size)];
+  int read_size = static_cast<int>(
+      fread(const_cast<char*>(startup_data->data), 1,
+            static_cast<size_t>(startup_data->raw_size), file));
   base::Fclose(file);
 
   if (startup_data->raw_size == read_size) {

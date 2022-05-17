@@ -40,7 +40,8 @@ class SnapshotFileWriter {
     // but the build target is unusable. Ideally we would write out temporary
     // files and only move them to the final destination as last step.
     v8::base::Vector<const i::byte> blob_vector(
-        reinterpret_cast<const i::byte*>(blob.data), blob.raw_size);
+        reinterpret_cast<const i::byte*>(blob.data),
+        static_cast<size_t>(blob.raw_size));
     MaybeWriteSnapshotFile(blob_vector);
     MaybeWriteStartupBlob(blob_vector);
   }
@@ -51,9 +52,9 @@ class SnapshotFileWriter {
     if (!snapshot_blob_path_) return;
 
     FILE* fp = GetFileDescriptorOrDie(snapshot_blob_path_);
-    size_t written = fwrite(blob.begin(), 1, blob.length(), fp);
+    size_t written = fwrite(blob.begin(), 1, blob.size(), fp);
     v8::base::Fclose(fp);
-    if (written != static_cast<size_t>(blob.length())) {
+    if (written != blob.size()) {
       i::PrintF("Writing snapshot file failed.. Aborting.\n");
       remove(snapshot_blob_path_);
       exit(1);
@@ -109,7 +110,7 @@ class SnapshotFileWriter {
 
   static void WriteBinaryContentsAsCArray(
       FILE* fp, const v8::base::Vector<const i::byte>& blob) {
-    for (int i = 0; i < blob.length(); i++) {
+    for (size_t i = 0; i < blob.size(); i++) {
       if ((i & 0x1F) == 0x1F) fprintf(fp, "\n");
       if (i > 0) fprintf(fp, ",");
       fprintf(fp, "%u", static_cast<unsigned char>(blob.at(i)));
@@ -139,7 +140,7 @@ char* GetExtraCode(char* filename, const char* description) {
     exit(1);
   }
   fseek(file, 0, SEEK_END);
-  size_t size = ftell(file);
+  size_t size = static_cast<size_t>(ftell(file));
   rewind(file);
   char* chars = new char[size + 1];
   chars[size] = '\0';

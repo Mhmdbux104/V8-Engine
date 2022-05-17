@@ -105,7 +105,7 @@ class StraightForwardRegisterAllocator {
     NodeIdT freed_at_position;
   };
   struct SpillSlots {
-    int top = 0;
+    uint32_t top = 0;
     // Sorted from earliest freed_at_position to latest freed_at_position.
     std::vector<SpillSlotInfo> free_slots;
   };

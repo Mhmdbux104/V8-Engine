@@ -1285,8 +1285,10 @@ class WasmDecoder : public Decoder {
     // The number of locals_count is augmented by 1 so that the 'locals_count'
     // index can be used to track the instance cache.
     BitVector* assigned = zone->New<BitVector>(locals_count + 1, zone);
-    int depth = -1;  // We will increment the depth to 0 when we decode the
-                     // starting 'loop' opcode.
+    // We will increment the depth to 0 when we decode the starting 'loop'
+    // opcode.
+    constexpr size_t kInvalidDepth = size_t{0} - 1;
+    size_t depth = kInvalidDepth;
     // Since 'let' can add additional locals at the beginning of the locals
     // index space, we need to track this offset for every depth up to the
     // current depth.
@@ -1312,7 +1314,8 @@ class WasmDecoder : public Decoder {
           uint32_t locals_length;
           int new_locals_count = decoder->DecodeLocals(
               pc + 1 + imm.length, &locals_length, base::Optional<uint32_t>());
-          local_offsets[depth] = local_offsets[depth - 1] + new_locals_count;
+          local_offsets[depth] = local_offsets[depth - 1] +
+                                 static_cast<uint32_t>(new_locals_count);
           break;
         }
         case kExprLocalSet:
@@ -1330,7 +1333,7 @@ class WasmDecoder : public Decoder {
         case kExprCallIndirect:
         case kExprCallRef:
           // Add instance cache to the assigned set.
-          assigned->Add(locals_count);
+          assigned->Add(static_cast<int>(locals_count));
           break;
         case kExprEnd:
           depth--;
@@ -1338,7 +1341,7 @@ class WasmDecoder : public Decoder {
         default:
           break;
       }
-      if (depth < 0) break;
+      if (depth == kInvalidDepth) break;
       pc += OpcodeLength(decoder, pc);
     }
     return VALIDATE(decoder->ok()) ? assigned : nullptr;
@@ -2329,7 +2332,8 @@ class WasmDecoder : public Decoder {
       if (local_types_[i].is_defaultable()) initialized_locals_[i] = true;
     }
     if (non_defaultable_locals == 0) return;
-    locals_initializers_stack_.reserve(non_defaultable_locals);
+    locals_initializers_stack_.reserve(
+        static_cast<size_t>(non_defaultable_locals));
   }
 
   // The {Zone} is implicitly stored in the {ZoneAllocator} which is part of
@@ -2568,7 +2572,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
       uint8_t first_byte = *this->pc_;
       WasmOpcode opcode = static_cast<WasmOpcode>(first_byte);
       CALL_INTERFACE_IF_OK_AND_REACHABLE(NextInstruction, opcode);
-      int len;
+      uint32_t len;
       // Allowing two of the most common decoding functions to get inlined
       // appears to be the sweet spot.
       // Handling _all_ opcodes via a giant switch-statement has been tried
@@ -2656,11 +2660,11 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
       if (!FLAG_trace_wasm_decoder) return;
       va_list va_args;
       va_start(va_args, format);
-      size_t remaining_len = kMaxLen - len_;
+      size_t remaining_len = static_cast<size_t>(kMaxLen - len_);
       base::Vector<char> remaining_msg_space(buffer_ + len_, remaining_len);
       int len = base::VSNPrintF(remaining_msg_space, format, va_args);
       va_end(va_args);
-      len_ += len < 0 ? remaining_len : len;
+      len_ += len < 0 ? static_cast<int>(remaining_len) : len;
     }
 
    private:
@@ -2723,12 +2727,12 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   };
 #endif
 
-#define DECODE(name)                                                     \
-  static int Decode##name(WasmFullDecoder* decoder, WasmOpcode opcode) { \
-    TraceLine trace_msg(decoder);                                        \
-    return decoder->Decode##name##Impl(&trace_msg, opcode);              \
-  }                                                                      \
-  V8_INLINE int Decode##name##Impl(TraceLine* trace_msg, WasmOpcode opcode)
+#define DECODE(name)                                                          \
+  static uint32_t Decode##name(WasmFullDecoder* decoder, WasmOpcode opcode) { \
+    TraceLine trace_msg(decoder);                                             \
+    return decoder->Decode##name##Impl(&trace_msg, opcode);                   \
+  }                                                                           \
+  V8_INLINE uint32_t Decode##name##Impl(TraceLine* trace_msg, WasmOpcode opcode)
 
   DECODE(Nop) { return 1; }
 
@@ -3678,7 +3682,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return 0;
   }
 
-  using OpcodeHandler = int (*)(WasmFullDecoder*, WasmOpcode);
+  using OpcodeHandler = uint32_t (*)(WasmFullDecoder*, WasmOpcode);
 
   // Ideally we would use template specialization for the different opcodes, but
   // GCC does not allow to specialize templates in class scope
@@ -3946,7 +3950,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     current_code_reachable_and_ok_ = this->ok() && control_.back().reachable();
   }
 
-  int DecodeLoadMem(LoadType type, int prefix_len = 1) {
+  uint32_t DecodeLoadMem(LoadType type, uint32_t prefix_len = 1) {
     MemoryAccessImmediate<validate> imm =
         MakeMemoryAccessImmediate(prefix_len, type.size_log_2());
     if (!this->Validate(this->pc_ + prefix_len, imm)) return 0;
@@ -3959,8 +3963,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return prefix_len + imm.length;
   }
 
-  int DecodeLoadTransformMem(LoadType type, LoadTransformationKind transform,
-                             uint32_t opcode_length) {
+  uint32_t DecodeLoadTransformMem(LoadType type,
+                                  LoadTransformationKind transform,
+                                  uint32_t opcode_length) {
     // Load extends always load 64-bits.
     uint32_t max_alignment =
         transform == LoadTransformationKind::kExtend ? 3 : type.size_log_2();
@@ -3977,7 +3982,8 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return opcode_length + imm.length;
   }
 
-  int DecodeLoadLane(WasmOpcode opcode, LoadType type, uint32_t opcode_length) {
+  uint32_t DecodeLoadLane(WasmOpcode opcode, LoadType type,
+                          uint32_t opcode_length) {
     MemoryAccessImmediate<validate> mem_imm =
         MakeMemoryAccessImmediate(opcode_length, type.size_log_2());
     if (!this->Validate(this->pc_ + opcode_length, mem_imm)) return 0;
@@ -3995,8 +4001,8 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return opcode_length + mem_imm.length + lane_imm.length;
   }
 
-  int DecodeStoreLane(WasmOpcode opcode, StoreType type,
-                      uint32_t opcode_length) {
+  uint32_t DecodeStoreLane(WasmOpcode opcode, StoreType type,
+                           uint32_t opcode_length) {
     MemoryAccessImmediate<validate> mem_imm =
         MakeMemoryAccessImmediate(opcode_length, type.size_log_2());
     if (!this->Validate(this->pc_ + opcode_length, mem_imm)) return 0;
@@ -4012,7 +4018,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return opcode_length + mem_imm.length + lane_imm.length;
   }
 
-  int DecodeStoreMem(StoreType store, int prefix_len = 1) {
+  uint32_t DecodeStoreMem(StoreType store, uint32_t prefix_len = 1) {
     MemoryAccessImmediate<validate> imm =
         MakeMemoryAccessImmediate(prefix_len, store.size_log_2());
     if (!this->Validate(this->pc_ + prefix_len, imm)) return 0;
@@ -4237,7 +4243,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return 0;                                                          \
   }
 
-  int DecodeGCOpcode(WasmOpcode opcode, uint32_t opcode_length) {
+  uint32_t DecodeGCOpcode(WasmOpcode opcode, uint32_t opcode_length) {
     switch (opcode) {
       case kExprStructNew:
       case kExprStructNewWithRtt: {
@@ -5141,7 +5147,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     }
   }
 
-  int DecodeStringRefOpcode(WasmOpcode opcode, uint32_t opcode_length) {
+  uint32_t DecodeStringRefOpcode(WasmOpcode opcode, uint32_t opcode_length) {
     switch (opcode) {
       case kExprStringNewWtf8: {
         NON_CONST_ONLY
@@ -5606,14 +5612,15 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   }
 
   V8_NOINLINE void GrowStackSpace(int slots_needed) {
-    size_t new_stack_capacity =
-        std::max(size_t{8},
-                 base::bits::RoundUpToPowerOfTwo(stack_size() + slots_needed));
+    size_t new_stack_capacity = std::max(
+        size_t{8}, base::bits::RoundUpToPowerOfTwo(
+                       stack_size() + static_cast<uint32_t>(slots_needed)));
     Value* new_stack =
         this->zone()->template NewArray<Value>(new_stack_capacity);
     if (stack_) {
       std::copy(stack_, stack_end_, new_stack);
-      this->zone()->DeleteArray(stack_, stack_capacity_end_ - stack_);
+      this->zone()->DeleteArray(
+          stack_, static_cast<size_t>(stack_capacity_end_ - stack_));
     }
     stack_end_ = new_stack + (stack_end_ - stack_);
     stack_ = new_stack;
@@ -5808,12 +5815,12 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
       return false;
     }
     // TODO(manoskouk): Use similar code as above if we keep unreachable checks.
-    for (int i = arity - 1, depth = drop_values; i >= 0; --i, ++depth) {
-      Peek(depth, i, (*merge)[i].type);
+    for (uint32_t i = arity, depth = drop_values; i-- > 0; ++depth) {
+      Peek(static_cast<int>(depth), static_cast<int>(i), (*merge)[i].type);
     }
     if (push_branch_values) {
-      uint32_t inserted_value_count =
-          static_cast<uint32_t>(EnsureStackArguments(drop_values + arity));
+      uint32_t inserted_value_count = static_cast<uint32_t>(
+          EnsureStackArguments(static_cast<int>(drop_values + arity)));
       if (inserted_value_count > 0) {
         // EnsureStackSpace may have inserted unreachable values into the bottom
         // of the stack. If so, mark them with the correct type. If drop values

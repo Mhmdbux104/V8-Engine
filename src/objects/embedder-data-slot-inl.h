@@ -21,12 +21,12 @@ namespace v8 {
 namespace internal {
 
 EmbedderDataSlot::EmbedderDataSlot(EmbedderDataArray array, int entry_index)
-    : SlotBase(FIELD_ADDR(array,
-                          EmbedderDataArray::OffsetOfElementAt(entry_index))) {}
+    : SlotBase(array.GetFieldAddress(
+          EmbedderDataArray::OffsetOfElementAt(entry_index))) {}
 
 EmbedderDataSlot::EmbedderDataSlot(JSObject object, int embedder_field_index)
-    : SlotBase(FIELD_ADDR(
-          object, object.GetEmbedderFieldOffset(embedder_field_index))) {}
+    : SlotBase(object.GetFieldAddress(
+          object.GetEmbedderFieldOffset(embedder_field_index))) {}
 
 EmbedderDataSlot::EmbedderDataSlot(const EmbedderDataSlotSnapshot& snapshot)
     : SlotBase(reinterpret_cast<Address>(&snapshot)) {}
@@ -58,13 +58,11 @@ void EmbedderDataSlot::store_smi(Smi value) {
 void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
                                     Object value) {
   int slot_offset = EmbedderDataArray::OffsetOfElementAt(entry_index);
-  ObjectSlot(FIELD_ADDR(array, slot_offset + kTaggedPayloadOffset))
-      .Relaxed_Store(value);
+  array.RawField(slot_offset + kTaggedPayloadOffset).Relaxed_Store(value);
   WRITE_BARRIER(array, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
   // See gc_safe_store() for the reasons behind two stores.
-  ObjectSlot(FIELD_ADDR(array, slot_offset + kRawPayloadOffset))
-      .Relaxed_Store(Smi::zero());
+  array.RawField(slot_offset + kRawPayloadOffset).Relaxed_Store(Smi::zero());
 #endif
 }
 
@@ -72,13 +70,11 @@ void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
 void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
                                     Object value) {
   int slot_offset = object.GetEmbedderFieldOffset(embedder_field_index);
-  ObjectSlot(FIELD_ADDR(object, slot_offset + kTaggedPayloadOffset))
-      .Relaxed_Store(value);
+  object.RawField(slot_offset + kTaggedPayloadOffset).Relaxed_Store(value);
   WRITE_BARRIER(object, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
   // See gc_safe_store() for the reasons behind two stores.
-  ObjectSlot(FIELD_ADDR(object, slot_offset + kRawPayloadOffset))
-      .Relaxed_Store(Smi::zero());
+  object.RawField(slot_offset + kRawPayloadOffset).Relaxed_Store(Smi::zero());
 #endif
 }
 
@@ -163,7 +159,8 @@ void EmbedderDataSlot::gc_safe_store(Isolate* isolate, Address value) {
   //    (only kTaggedSize alignment is guaranteed).
   // TODO(ishell, v8:8875): revisit this once the allocation alignment
   // inconsistency is fixed.
-  Address lo = static_cast<intptr_t>(static_cast<int32_t>(value));
+  Address lo =
+      static_cast<Address>(static_cast<intptr_t>(static_cast<int32_t>(value)));
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi(lo));
   Address hi = value >> 32;
   ObjectSlot(address() + kRawPayloadOffset).Relaxed_Store(Object(hi));
@@ -184,7 +181,7 @@ void EmbedderDataSlot::PopulateEmbedderDataSnapshot(
   static_assert(sizeof(EmbedderDataSlotSnapshot) == kEmbedderDataSlotSize);
 
   const Address field_base =
-      FIELD_ADDR(js_object, js_object.GetEmbedderFieldOffset(entry_index));
+      js_object.GetFieldAddress(js_object.GetEmbedderFieldOffset(entry_index));
 
 #if defined(V8_TARGET_BIG_ENDIAN) && defined(V8_COMPRESS_POINTERS)
   const int index = 1;

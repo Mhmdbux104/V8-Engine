@@ -15,7 +15,7 @@ namespace internal {
 // static
 template <typename T, int kFieldOffset>
 Address TaggedField<T, kFieldOffset>::address(HeapObject host, int offset) {
-  return host.address() + kFieldOffset + offset;
+  return host.address() + kFieldOffset + static_cast<size_t>(offset);
 }
 
 // static
@@ -96,7 +96,7 @@ void TaggedField<T, kFieldOffset>::store(HeapObject host, int offset, T value) {
 // static
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Relaxed_Load(HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
@@ -105,7 +105,7 @@ T TaggedField<T, kFieldOffset>::Relaxed_Load(HeapObject host, int offset) {
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Relaxed_Load(PtrComprCageBase cage_base,
                                              HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
@@ -114,7 +114,7 @@ T TaggedField<T, kFieldOffset>::Relaxed_Load(PtrComprCageBase cage_base,
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Relaxed_Load_Map_Word(
     PtrComprCageBase cage_base, HeapObject host) {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location(host, 0));
+  Tagged_t value = AsAtomicTagged::Relaxed_Load(location(host, 0));
   return T(tagged_to_full(cage_base, value));
 }
 
@@ -145,7 +145,7 @@ void TaggedField<T, kFieldOffset>::Relaxed_Store(HeapObject host, int offset,
 // static
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Acquire_Load(HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
@@ -154,14 +154,14 @@ T TaggedField<T, kFieldOffset>::Acquire_Load(HeapObject host, int offset) {
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Acquire_Load_No_Unpack(
     PtrComprCageBase cage_base, HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
   return T(tagged_to_full(cage_base, value));
 }
 
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::Acquire_Load(PtrComprCageBase cage_base,
                                              HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
@@ -205,7 +205,7 @@ Tagged_t TaggedField<T, kFieldOffset>::Release_CompareAndSwap(HeapObject host,
 // static
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::SeqCst_Load(HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
@@ -214,7 +214,7 @@ T TaggedField<T, kFieldOffset>::SeqCst_Load(HeapObject host, int offset) {
 template <typename T, int kFieldOffset>
 T TaggedField<T, kFieldOffset>::SeqCst_Load(PtrComprCageBase cage_base,
                                             HeapObject host, int offset) {
-  AtomicTagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
+  Tagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
@@ -242,7 +242,7 @@ T TaggedField<T, kFieldOffset>::SeqCst_Swap(HeapObject host, int offset,
                                             T value) {
   Address ptr = value.ptr();
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
-  AtomicTagged_t old_value =
+  Tagged_t old_value =
       AsAtomicTagged::SeqCst_Swap(location(host, offset), full_to_tagged(ptr));
   return T(tagged_to_full(host.ptr(), old_value));
 }
@@ -254,7 +254,7 @@ T TaggedField<T, kFieldOffset>::SeqCst_Swap(PtrComprCageBase cage_base,
                                             T value) {
   Address ptr = value.ptr();
   DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
-  AtomicTagged_t old_value =
+  Tagged_t old_value =
       AsAtomicTagged::SeqCst_Swap(location(host, offset), full_to_tagged(ptr));
   return T(tagged_to_full(cage_base, old_value));
 }

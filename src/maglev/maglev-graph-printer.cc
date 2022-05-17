@@ -202,7 +202,7 @@ int MaglevPrintingVisitorOstream::overflow(int c) {
     PrintVerticalArrows(os_, *targets_);
     PrintPadding(os_, padding_size_);
   }
-  os_.rdbuf()->sputc(c);
+  os_.rdbuf()->sputc(static_cast<char>(c));
   previous_was_new_line_ = (c == '\n');
   return c;
 }

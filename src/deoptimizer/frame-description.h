@@ -23,12 +23,12 @@ namespace internal {
 
 class RegisterValues {
  public:
-  intptr_t GetRegister(unsigned n) const {
+  intptr_t GetRegister(int n) const {
 #if DEBUG
     // This convoluted DCHECK is needed to work around a gcc problem that
     // improperly detects an array bounds overflow in optimized debug builds
     // when using a plain DCHECK.
-    if (n >= arraysize(registers_)) {
+    if (static_cast<size_t>(n) >= arraysize(registers_)) {
       DCHECK(false);
       return 0;
     }
@@ -36,15 +36,15 @@ class RegisterValues {
     return registers_[n];
   }
 
-  Float32 GetFloatRegister(unsigned n) const;
+  Float32 GetFloatRegister(int n) const;
 
-  Float64 GetDoubleRegister(unsigned n) const {
-    DCHECK(n < arraysize(double_registers_));
+  Float64 GetDoubleRegister(int n) const {
+    DCHECK(static_cast<size_t>(n) < arraysize(double_registers_));
     return double_registers_[n];
   }
 
-  void SetRegister(unsigned n, intptr_t value) {
-    DCHECK(n < arraysize(registers_));
+  void SetRegister(int8_t n, intptr_t value) {
+    DCHECK(static_cast<size_t>(n) < arraysize(registers_));
     registers_[n] = value;
   }
 
@@ -66,7 +66,7 @@ class FrameDescription {
         context_(kZapUint32),
         constant_pool_(kZapUint32) {
     // Zap all the registers.
-    for (int r = 0; r < Register::kNumRegisters; r++) {
+    for (int8_t r = 0; r < Register::kNumRegisters; r++) {
       // TODO(jbramley): It isn't safe to use kZapUint32 here. If the register
       // isn't used before the next safepoint, the GC will try to scan it as a
       // tagged value. kZapUint32 looks like a valid tagged pointer, but it
@@ -115,7 +115,8 @@ class FrameDescription {
     if (pad_arguments) {
       parameter_slots = AddArgumentPaddingSlots(parameter_slots);
     }
-    return GetFrameSize() - parameter_slots * kSystemPointerSize;
+    return GetFrameSize() -
+           static_cast<uint32_t>(parameter_slots * kSystemPointerSize);
   }
 
   Address GetFramePointerAddress() {
@@ -123,8 +124,8 @@ class FrameDescription {
     // already contain a padding if necessary and it might contain
     // extra arguments (actual argument count > parameter count).
     const bool pad_arguments_bottom_frame = false;
-    int fp_offset = GetLastArgumentSlotOffset(pad_arguments_bottom_frame) -
-                    StandardFrameConstants::kCallerSPOffset;
+    unsigned fp_offset = GetLastArgumentSlotOffset(pad_arguments_bottom_frame) -
+                         StandardFrameConstants::kCallerSPOffset;
     return reinterpret_cast<Address>(GetFrameSlotPointer(fp_offset));
   }
 
@@ -140,15 +141,15 @@ class FrameDescription {
 
   void SetCallerConstantPool(unsigned offset, intptr_t value);
 
-  intptr_t GetRegister(unsigned n) const {
+  intptr_t GetRegister(int n) const {
     return register_values_.GetRegister(n);
   }
 
-  Float64 GetDoubleRegister(unsigned n) const {
+  Float64 GetDoubleRegister(int n) const {
     return register_values_.GetDoubleRegister(n);
   }
 
-  void SetRegister(unsigned n, intptr_t value) {
+  void SetRegister(int8_t n, intptr_t value) {
     register_values_.SetRegister(n, value);
   }
 
@@ -221,8 +222,9 @@ class FrameDescription {
 
   intptr_t* GetFrameSlotPointer(unsigned offset) {
     DCHECK(offset < frame_size_);
-    return reinterpret_cast<intptr_t*>(reinterpret_cast<Address>(this) +
-                                       frame_content_offset() + offset);
+    return reinterpret_cast<intptr_t*>(
+        reinterpret_cast<Address>(this) +
+        static_cast<size_t>(frame_content_offset()) + offset);
   }
 };
 

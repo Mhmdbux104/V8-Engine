@@ -797,8 +797,9 @@ class CallSiteBuilder {
         isolate_, 0, summary.code(),
         instance->module_object().shared_native_module());
     AppendFrame(instance,
-                handle(Smi::FromInt(summary.function_index()), isolate_), code,
-                summary.code_offset(), flags,
+                handle(Smi::FromInt(static_cast<int>(summary.function_index())),
+                       isolate_),
+                code, summary.code_offset(), flags,
                 isolate_->factory()->empty_fixed_array());
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -1304,7 +1305,7 @@ Address Isolate::GetAbstractPC(int* line, int* column) {
     UnoptimizedFrame* iframe = static_cast<UnoptimizedFrame*>(frame);
     Address bytecode_start =
         iframe->GetBytecodeArray().GetFirstBytecodeAddress();
-    return bytecode_start + iframe->GetBytecodeOffset();
+    return bytecode_start + static_cast<size_t>(iframe->GetBytecodeOffset());
   }
 
   return frame->pc();
@@ -1878,12 +1879,12 @@ Object Isolate::UnwindAndFindHandler() {
     // Store information to be consumed by the CEntry.
     thread_local_top()->pending_handler_context_ = context;
     thread_local_top()->pending_handler_entrypoint_ =
-        instruction_start + handler_offset;
+        instruction_start + static_cast<Address>(handler_offset);
     thread_local_top()->pending_handler_constant_pool_ = constant_pool_address;
     thread_local_top()->pending_handler_fp_ = handler_fp;
     thread_local_top()->pending_handler_sp_ = handler_sp;
     thread_local_top()->num_frames_above_pending_handler_ =
-        num_frames_above_handler;
+        static_cast<uintptr_t>(num_frames_above_handler);
 
     // Return and clear pending exception. The contract is that:
     // (1) the pending exception is stored in one place (no duplication), and
@@ -1932,9 +1933,9 @@ Object Isolate::UnwindAndFindHandler() {
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
         // Note: Needed by the deoptimizer to rematerialize frames.
-        Address return_sp = frame->fp() +
-                            StandardFrameConstants::kFixedFrameSizeAboveFp -
-                            code.stack_slots() * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() + StandardFrameConstants::kFixedFrameSizeAboveFp -
+            static_cast<size_t>(code.stack_slots() * kSystemPointerSize);
         return FoundHandler(Context(), code.InstructionStart(this, frame->pc()),
                             offset, code.constant_pool(), return_sp,
                             frame->fp(), visited_frames);
@@ -1977,9 +1978,9 @@ Object Isolate::UnwindAndFindHandler() {
         DCHECK_NE(-1, handler_offset);
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
-        Address return_sp = frame->fp() +
-                            StandardFrameConstants::kFixedFrameSizeAboveFp -
-                            code.stack_slots() * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() + StandardFrameConstants::kFixedFrameSizeAboveFp -
+            static_cast<size_t>(code.stack_slots() * kSystemPointerSize);
         return FoundHandler(Context(), instruction_start, handler_offset,
                             code.constant_pool(), return_sp, frame->fp(),
                             visited_frames);
@@ -2001,9 +2002,9 @@ Object Isolate::UnwindAndFindHandler() {
         wasm::GetWasmEngine()->SampleCatchEvent(this);
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
-        Address return_sp = frame->fp() +
-                            StandardFrameConstants::kFixedFrameSizeAboveFp -
-                            wasm_code->stack_slots() * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() + StandardFrameConstants::kFixedFrameSizeAboveFp -
+            static_cast<size_t>(wasm_code->stack_slots() * kSystemPointerSize);
 
         // This is going to be handled by WebAssembly, so we need to set the TLS
         // flag. The {SetThreadInWasmFlagScope} will set the flag after all
@@ -2031,9 +2032,9 @@ Object Isolate::UnwindAndFindHandler() {
         if (offset < 0) break;
         // Compute the stack pointer from the frame pointer. This ensures
         // that argument slots on the stack are dropped as returning would.
-        Address return_sp = frame->fp() +
-                            StandardFrameConstants::kFixedFrameSizeAboveFp -
-                            code.stack_slots() * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() + StandardFrameConstants::kFixedFrameSizeAboveFp -
+            static_cast<size_t>(code.stack_slots() * kSystemPointerSize);
 
         // TODO(bmeurer): Turbofanned BUILTIN frames appear as OPTIMIZED,
         // but do not have a code kind of TURBOFAN.
@@ -2070,9 +2071,9 @@ Object Isolate::UnwindAndFindHandler() {
 
         // Compute the stack pointer from the frame pointer. This ensures
         // that argument slots on the stack are dropped as returning would.
-        Address return_sp = frame->fp() +
-                            StandardFrameConstants::kFixedFrameSizeAboveFp -
-                            code.stack_slots() * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() + StandardFrameConstants::kFixedFrameSizeAboveFp -
+            static_cast<size_t>(code.stack_slots() * kSystemPointerSize);
 
         return FoundHandler(Context(), code.InstructionStart(this, frame->pc()),
                             offset, code.constant_pool(), return_sp,
@@ -2095,9 +2096,9 @@ Object Isolate::UnwindAndFindHandler() {
         // Note: This is only needed for interpreted frames that have been
         //       materialized by the deoptimizer. If there is a handler frame
         //       in between then {frame->sp()} would already be correct.
-        Address return_sp = frame->fp() -
-                            InterpreterFrameConstants::kFixedFrameSizeFromFp -
-                            register_slots * kSystemPointerSize;
+        Address return_sp =
+            frame->fp() - InterpreterFrameConstants::kFixedFrameSizeFromFp -
+            static_cast<size_t>(register_slots * kSystemPointerSize);
 
         // Patch the bytecode offset in the interpreted frame to reflect the
         // position of the exception handler. The special builtin below will
@@ -3925,7 +3926,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   time_millis_at_init_ = heap_.MonotonicallyIncreasingTimeInMs();
 
-  stress_deopt_count_ = FLAG_deopt_every_n_times;
+  stress_deopt_count_ = static_cast<uint32_t>(FLAG_deopt_every_n_times);
   force_slow_path_ = FLAG_force_slow_path;
 
   has_fatal_error_ = false;
@@ -4220,7 +4221,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   initialized_from_snapshot_ = !create_heap_objects;
 
   if (FLAG_stress_sampling_allocation_profiler > 0) {
-    uint64_t sample_interval = FLAG_stress_sampling_allocation_profiler;
+    uint64_t sample_interval =
+        static_cast<uint64_t>(FLAG_stress_sampling_allocation_profiler);
     int stack_depth = 128;
     v8::HeapProfiler::SamplingFlags sampling_flags =
         v8::HeapProfiler::SamplingFlags::kSamplingForceGC;
@@ -4420,7 +4422,7 @@ bool Isolate::use_optimizer() {
 void Isolate::IncreaseTotalRegexpCodeGenerated(Handle<HeapObject> code) {
   PtrComprCageBase cage_base(this);
   DCHECK(code->IsCode(cage_base) || code->IsByteArray(cage_base));
-  total_regexp_code_generated_ += code->Size(cage_base);
+  total_regexp_code_generated_ += static_cast<size_t>(code->Size(cage_base));
 }
 
 bool Isolate::NeedsDetailedOptimizedCodeLineInfo() const {
@@ -4506,7 +4508,7 @@ bool Isolate::IsInAnyContext(Object object, uint32_t index) {
   Object context = heap()->native_contexts_list();
   while (!context.IsUndefined(this)) {
     Context current_context = Context::cast(context);
-    if (current_context.get(index) == object) {
+    if (current_context.get(static_cast<int>(index)) == object) {
       return true;
     }
     context = current_context.next_context_link();
@@ -4563,7 +4565,7 @@ int Isolate::GenerateIdentityHash(uint32_t mask) {
   int hash;
   int attempts = 0;
   do {
-    hash = random_number_generator()->NextInt() & mask;
+    hash = random_number_generator()->NextInt() & static_cast<int>(mask);
   } while (hash == 0 && attempts++ < 30);
   return hash != 0 ? hash : 1;
 }
@@ -4824,9 +4826,9 @@ MaybeHandle<FixedArray> Isolate::GetImportAssertionsFromArgument(
 
   // The assertions will be passed to the host in the form: [key1,
   // value1, key2, value2, ...].
-  constexpr size_t kAssertionEntrySizeForDynamicImport = 2;
-  import_assertions_array = factory()->NewFixedArray(static_cast<int>(
-      assertion_keys->length() * kAssertionEntrySizeForDynamicImport));
+  constexpr int kAssertionEntrySizeForDynamicImport = 2;
+  import_assertions_array = factory()->NewFixedArray(
+      assertion_keys->length() * kAssertionEntrySizeForDynamicImport);
   for (int i = 0; i < assertion_keys->length(); i++) {
     Handle<String> assertion_key(String::cast(assertion_keys->get(i)), this);
     Handle<Object> assertion_value;
@@ -5555,7 +5557,7 @@ v8::metrics::Recorder::ContextId Isolate::GetOrRegisterRecorderContextId(
   if (id.IsNullOrUndefined()) {
     CHECK_LT(last_recorder_context_id_, i::Smi::kMaxValue);
     context->set_recorder_context_id(
-        i::Smi::FromIntptr(++last_recorder_context_id_));
+        i::Smi::FromIntptr(static_cast<intptr_t>(++last_recorder_context_id_)));
     v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(this));
     auto result = recorder_context_id_map_.emplace(
         std::piecewise_construct,

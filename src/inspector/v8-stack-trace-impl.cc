@@ -44,10 +44,11 @@ std::vector<std::shared_ptr<StackFrame>> toFramesVector(
           "v8.stack_trace"),
       "toFramesVector", "frameCount", frameCount);
 
-  std::vector<std::shared_ptr<StackFrame>> frames(frameCount);
+  std::vector<std::shared_ptr<StackFrame>> frames(
+      static_cast<size_t>(frameCount));
   for (int i = 0; i < frameCount; ++i) {
-    frames[i] =
-        debugger->symbolize(v8StackTrace->GetFrame(debugger->isolate(), i));
+    frames[static_cast<size_t>(i)] = debugger->symbolize(
+        v8StackTrace->GetFrame(debugger->isolate(), static_cast<uint32_t>(i)));
   }
   return frames;
 }
@@ -151,7 +152,7 @@ V8StackTraceId::V8StackTraceId(StringView json)
   internal::V8DebuggerId debuggerId(s);
   if (!debuggerId.isValid()) return;
   if (!dict->getBoolean(kShouldPause, &should_pause)) return;
-  id = parsedId;
+  id = static_cast<uintptr_t>(parsedId);
   debugger_id = debuggerId.pair();
 }
 
@@ -160,7 +161,7 @@ bool V8StackTraceId::IsInvalid() const { return !id; }
 std::unique_ptr<StringBuffer> V8StackTraceId::ToString() {
   if (IsInvalid()) return nullptr;
   auto dict = protocol::DictionaryValue::create();
-  dict->setString(kId, String16::fromInteger64(id));
+  dict->setString(kId, String16::fromInteger64(static_cast<int64_t>(id)));
   dict->setString(kDebuggerId, internal::V8DebuggerId(debugger_id).toString());
   dict->setBoolean(kShouldPause, should_pause);
   std::vector<uint8_t> json;

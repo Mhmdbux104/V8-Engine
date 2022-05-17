@@ -164,7 +164,7 @@ Symbol* Lexer::MatchToken(InputPosition* pos, InputPosition end) {
       symbol = &pair.second;
     }
   }
-  size_t pattern_size = *pos - token_start;
+  size_t pattern_size = static_cast<size_t>(*pos - token_start);
 
   // Now check for keywords. Prefer keywords over patterns unless the pattern is
   // longer. Iterate from the end to ensure that if one keyword is a prefix of

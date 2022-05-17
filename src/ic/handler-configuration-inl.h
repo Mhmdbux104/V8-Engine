@@ -54,61 +54,63 @@ Handle<Smi> LoadHandler::LoadSlow(Isolate* isolate) {
 }
 
 Handle<Smi> LoadHandler::LoadField(Isolate* isolate, FieldIndex field_index) {
-  int config = KindBits::encode(Kind::kField) |
-               IsInobjectBits::encode(field_index.is_inobject()) |
-               IsDoubleBits::encode(field_index.is_double()) |
-               FieldIndexBits::encode(field_index.index());
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config =
+      KindBits::encode(Kind::kField) |
+      IsInobjectBits::encode(field_index.is_inobject()) |
+      IsDoubleBits::encode(field_index.is_double()) |
+      FieldIndexBits::encode(static_cast<uint32_t>(field_index.index()));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadWasmStructField(Isolate* isolate,
                                              WasmValueType type, int offset) {
-  int config = KindBits::encode(Kind::kField) | IsWasmStructBits::encode(true) |
-               WasmFieldTypeBits::encode(type) |
-               WasmFieldOffsetBits::encode(offset);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kField) |
+                    IsWasmStructBits::encode(true) |
+                    WasmFieldTypeBits::encode(type) |
+                    WasmFieldOffsetBits::encode(static_cast<uint32_t>(offset));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadConstantFromPrototype(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kConstantFromPrototype);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kConstantFromPrototype);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadAccessor(Isolate* isolate, int descriptor) {
-  int config =
-      KindBits::encode(Kind::kAccessor) | DescriptorBits::encode(descriptor);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kAccessor) |
+                    DescriptorBits::encode(static_cast<uint32_t>(descriptor));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadProxy(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kProxy);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kProxy);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadNativeDataProperty(Isolate* isolate,
                                                 int descriptor) {
-  int config = KindBits::encode(Kind::kNativeDataProperty) |
-               DescriptorBits::encode(descriptor);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kNativeDataProperty) |
+               DescriptorBits::encode(static_cast<uint32_t>(descriptor));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadApiGetter(Isolate* isolate,
                                        bool holder_is_receiver) {
-  int config =
+  uint32_t config =
       KindBits::encode(holder_is_receiver ? Kind::kApiGetter
                                           : Kind::kApiGetterHolderIsPrototype);
-  return handle(Smi::FromInt(config), isolate);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadModuleExport(Isolate* isolate, int index) {
-  int config =
-      KindBits::encode(Kind::kModuleExport) | ExportsIndexBits::encode(index);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kModuleExport) |
+                    ExportsIndexBits::encode(static_cast<uint32_t>(index));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadNonExistent(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kNonExistent);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kNonExistent);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadElement(Isolate* isolate,
@@ -116,28 +118,28 @@ Handle<Smi> LoadHandler::LoadElement(Isolate* isolate,
                                      bool convert_hole_to_undefined,
                                      bool is_js_array,
                                      KeyedAccessLoadMode load_mode) {
-  int config =
+  uint32_t config =
       KindBits::encode(Kind::kElement) |
       AllowOutOfBoundsBits::encode(load_mode == LOAD_IGNORE_OUT_OF_BOUNDS) |
       ElementsKindBits::encode(elements_kind) |
       ConvertHoleBits::encode(convert_hole_to_undefined) |
       IsJsArrayBits::encode(is_js_array);
-  return handle(Smi::FromInt(config), isolate);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadIndexedString(Isolate* isolate,
                                            KeyedAccessLoadMode load_mode) {
-  int config =
+  uint32_t config =
       KindBits::encode(Kind::kIndexedString) |
       AllowOutOfBoundsBits::encode(load_mode == LOAD_IGNORE_OUT_OF_BOUNDS);
-  return handle(Smi::FromInt(config), isolate);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> LoadHandler::LoadWasmArrayElement(Isolate* isolate,
                                               WasmValueType type) {
-  int config = KindBits::encode(Kind::kElement) |
+  uint32_t config = KindBits::encode(Kind::kElement) |
                IsWasmArrayBits::encode(true) | WasmArrayTypeBits::encode(type);
-  return handle(Smi::FromInt(config), isolate);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 OBJECT_CONSTRUCTORS_IMPL(StoreHandler, DataHandler)
@@ -145,18 +147,18 @@ OBJECT_CONSTRUCTORS_IMPL(StoreHandler, DataHandler)
 CAST_ACCESSOR(StoreHandler)
 
 Handle<Smi> StoreHandler::StoreGlobalProxy(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kGlobalProxy);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kGlobalProxy);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreNormal(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kNormal);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kNormal);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreInterceptor(Isolate* isolate) {
-  int config = KindBits::encode(Kind::kInterceptor);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kInterceptor);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Builtin StoreHandler::StoreSloppyArgumentsBuiltin(KeyedAccessStoreMode mode) {
@@ -207,9 +209,9 @@ Builtin StoreHandler::ElementsTransitionAndStoreBuiltin(
 
 Handle<Smi> StoreHandler::StoreSlow(Isolate* isolate,
                                     KeyedAccessStoreMode store_mode) {
-  int config = KindBits::encode(Kind::kSlow) |
-               KeyedAccessStoreModeBits::encode(store_mode);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kSlow) |
+                    KeyedAccessStoreModeBits::encode(store_mode);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreProxy(Isolate* isolate) {
@@ -217,8 +219,8 @@ Handle<Smi> StoreHandler::StoreProxy(Isolate* isolate) {
 }
 
 Smi StoreHandler::StoreProxy() {
-  int config = KindBits::encode(Kind::kProxy);
-  return Smi::FromInt(config);
+  uint32_t config = KindBits::encode(Kind::kProxy);
+  return Smi::FromInt(static_cast<int>(config));
 }
 
 Handle<Smi> StoreHandler::StoreField(Isolate* isolate, Kind kind,
@@ -228,12 +230,13 @@ Handle<Smi> StoreHandler::StoreField(Isolate* isolate, Kind kind,
   DCHECK(kind == Kind::kField || kind == Kind::kConstField ||
          kind == Kind::kSharedStructField);
 
-  int config = KindBits::encode(kind) |
-               IsInobjectBits::encode(field_index.is_inobject()) |
-               RepresentationBits::encode(representation.kind()) |
-               DescriptorBits::encode(descriptor) |
-               FieldIndexBits::encode(field_index.index());
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config =
+      KindBits::encode(kind) |
+      IsInobjectBits::encode(field_index.is_inobject()) |
+      RepresentationBits::encode(representation.kind()) |
+      DescriptorBits::encode(static_cast<uint32_t>(descriptor)) |
+      FieldIndexBits::encode(static_cast<uint32_t>(field_index.index()));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreField(Isolate* isolate, int descriptor,
@@ -255,23 +258,23 @@ Handle<Smi> StoreHandler::StoreSharedStructField(
 
 Handle<Smi> StoreHandler::StoreNativeDataProperty(Isolate* isolate,
                                                   int descriptor) {
-  int config = KindBits::encode(Kind::kNativeDataProperty) |
-               DescriptorBits::encode(descriptor);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kNativeDataProperty) |
+                    DescriptorBits::encode(static_cast<uint32_t>(descriptor));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreAccessor(Isolate* isolate, int descriptor) {
-  int config =
-      KindBits::encode(Kind::kAccessor) | DescriptorBits::encode(descriptor);
-  return handle(Smi::FromInt(config), isolate);
+  uint32_t config = KindBits::encode(Kind::kAccessor) |
+                    DescriptorBits::encode(static_cast<uint32_t>(descriptor));
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 Handle<Smi> StoreHandler::StoreApiSetter(Isolate* isolate,
                                          bool holder_is_receiver) {
-  int config =
+  uint32_t config =
       KindBits::encode(holder_is_receiver ? Kind::kApiSetter
                                           : Kind::kApiSetterHolderIsPrototype);
-  return handle(Smi::FromInt(config), isolate);
+  return handle(Smi::FromInt(static_cast<int>(config)), isolate);
 }
 
 inline const char* WasmValueType2String(WasmValueType type) {

@@ -108,7 +108,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   base::Vector<const char> url() { return base::VectorOf(url_); }
 
   void SetUrl(base::Vector<const char> url) {
-    url_.assign(url.begin(), url.length());
+    url_.assign(url.begin(), url.size());
   }
 
   static std::unique_ptr<StreamingDecoder> CreateAsyncStreamingDecoder(

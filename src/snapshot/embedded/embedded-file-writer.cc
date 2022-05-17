@@ -37,7 +37,8 @@ int WriteLineEndIfNeeded(PlatformEmbeddedFileWriterBase* w,
   // Check if adding ',0xFF...FF\n"' would force a line wrap. This doesn't use
   // the actual size of the string to be written to determine this so it's
   // more conservative than strictly needed.
-  if (current_line_length + strlen(",0x") + write_size * 2 > kTextWidth) {
+  if (current_line_length + static_cast<int>(strlen(",0x")) + write_size * 2 >
+      kTextWidth) {
     fprintf(w->fp(), "\n");
     return 0;
   } else {
@@ -92,9 +93,10 @@ void EmbeddedFileWriter::WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
   uint32_t size = blob->PaddedInstructionSizeOfBuiltin(builtin);
   uint32_t i = 0;
   uint32_t next_source_pos_offset =
-      static_cast<uint32_t>(positions.done() ? size : positions.code_offset());
-  uint32_t next_label_offset = static_cast<uint32_t>(
-      (label == current_labels.end()) ? size : label->offset);
+      positions.done() ? size : static_cast<uint32_t>(positions.code_offset());
+  uint32_t next_label_offset = (label == current_labels.end())
+                                   ? size
+                                   : static_cast<uint32_t>(label->offset);
   uint32_t next_offset = 0;
   while (i < size) {
     if (i == next_source_pos_offset) {
@@ -104,15 +106,17 @@ void EmbeddedFileWriter::WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
                         positions.source_position().ExternalFileId()),
                     positions.source_position().ExternalLine());
       positions.Advance();
-      next_source_pos_offset = static_cast<uint32_t>(
-          positions.done() ? size : positions.code_offset());
+      next_source_pos_offset =
+          positions.done() ? size
+                           : static_cast<uint32_t>(positions.code_offset());
       CHECK_GE(next_source_pos_offset, i);
     }
     if (i == next_label_offset) {
       WriteBuiltinLabels(w, label->name);
       label++;
-      next_label_offset = static_cast<uint32_t>(
-          (label == current_labels.end()) ? size : label->offset);
+      next_label_offset = (label == current_labels.end())
+                              ? size
+                              : static_cast<uint32_t>(label->offset);
       CHECK_GE(next_label_offset, i);
     }
     next_offset = std::min(next_source_pos_offset, next_label_offset);
@@ -216,13 +220,13 @@ void EmbeddedFileWriter::WriteBinaryContentsAsInlineAssembly(
 
   // Begin by writing out byte chunks.
   const DataDirective directive = w->ByteChunkDataDirective();
-  const int byte_chunk_size = DataDirectiveSize(directive);
+  const uint32_t byte_chunk_size = DataDirectiveSize(directive);
   for (; i + byte_chunk_size < size; i += byte_chunk_size) {
     current_line_length =
         WriteDirectiveOrSeparator(w, current_line_length, directive);
     current_line_length += w->WriteByteChunk(data + i);
-    current_line_length =
-        WriteLineEndIfNeeded(w, current_line_length, byte_chunk_size);
+    current_line_length = WriteLineEndIfNeeded(
+        w, current_line_length, static_cast<int>(byte_chunk_size));
   }
   if (current_line_length != 0) w->Newline();
   current_line_length = 0;
@@ -244,8 +248,7 @@ int EmbeddedFileWriter::LookupOrAddExternallyCompiledFilename(
   if (result != external_filenames_.end()) {
     return result->second;
   }
-  int new_id =
-      ExternalFilenameIndexToId(static_cast<int>(external_filenames_.size()));
+  int new_id = ExternalFilenameIndexToId(external_filenames_.size());
   external_filenames_.insert(std::make_pair(filename, new_id));
   external_filenames_by_index_.push_back(filename);
   DCHECK_EQ(external_filenames_by_index_.size(), external_filenames_.size());
@@ -254,10 +257,8 @@ int EmbeddedFileWriter::LookupOrAddExternallyCompiledFilename(
 
 const char* EmbeddedFileWriter::GetExternallyCompiledFilename(
     int fileid) const {
-  size_t index = static_cast<size_t>(ExternalFilenameIdToIndex(fileid));
-  DCHECK_GE(index, 0);
+  size_t index = ExternalFilenameIdToIndex(fileid);
   DCHECK_LT(index, external_filenames_by_index_.size());
-
   return external_filenames_by_index_[index];
 }
 

@@ -113,18 +113,18 @@ class MutableBigInt : public FreshlyAllocatedBigInt {
 // Internal field setters. Non-mutable BigInts don't have these.
 #include "src/objects/object-macros.h"
   inline void set_sign(bool new_sign) {
-    int32_t bitfield = RELAXED_READ_INT32_FIELD(*this, kBitfieldOffset);
+    uint32_t bitfield = RELAXED_READ_UINT32_FIELD(*this, kBitfieldOffset);
     bitfield = SignBits::update(bitfield, new_sign);
-    RELAXED_WRITE_INT32_FIELD(*this, kBitfieldOffset, bitfield);
+    RELAXED_WRITE_UINT32_FIELD(*this, kBitfieldOffset, bitfield);
   }
   inline void set_length(int new_length, ReleaseStoreTag) {
-    int32_t bitfield = RELAXED_READ_INT32_FIELD(*this, kBitfieldOffset);
+    uint32_t bitfield = RELAXED_READ_UINT32_FIELD(*this, kBitfieldOffset);
     bitfield = LengthBits::update(bitfield, new_length);
-    RELEASE_WRITE_INT32_FIELD(*this, kBitfieldOffset, bitfield);
+    RELEASE_WRITE_UINT32_FIELD(*this, kBitfieldOffset, bitfield);
   }
   inline void initialize_bitfield(bool sign, int length) {
-    int32_t bitfield = LengthBits::encode(length) | SignBits::encode(sign);
-    WriteField<int32_t>(kBitfieldOffset, bitfield);
+    uint32_t bitfield = LengthBits::encode(length) | SignBits::encode(sign);
+    WriteField<uint32_t>(kBitfieldOffset, bitfield);
   }
   inline void set_digit(int n, digit_t value) {
     SLOW_DCHECK(0 <= n && n < length());
@@ -204,13 +204,13 @@ Handle<BigInt> MutableBigInt::NewFromInt(Isolate* isolate, int value) {
   bool sign = value < 0;
   result->initialize_bitfield(sign, 1);
   if (!sign) {
-    result->set_digit(0, value);
+    result->set_digit(0, static_cast<BigInt::digit_t>(value));
   } else {
     if (value == kMinInt) {
       static_assert(kMinInt == -kMaxInt - 1);
       result->set_digit(0, static_cast<BigInt::digit_t>(kMaxInt) + 1);
     } else {
-      result->set_digit(0, -value);
+      result->set_digit(0, static_cast<BigInt::digit_t>(-value));
     }
   }
   return MakeImmutable(result);
@@ -289,15 +289,16 @@ Handle<MutableBigInt> MutableBigInt::Copy(Isolate* isolate,
   int length = source->length();
   // Allocating a BigInt of the same length as an existing BigInt cannot throw.
   Handle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
-  memcpy(reinterpret_cast<void*>(result->address() + BigIntBase::kHeaderSize),
-         reinterpret_cast<void*>(source->address() + BigIntBase::kHeaderSize),
-         BigInt::SizeFor(length) - BigIntBase::kHeaderSize);
+  memcpy(
+      reinterpret_cast<void*>(result->address() + BigIntBase::kHeaderSize),
+      reinterpret_cast<void*>(source->address() + BigIntBase::kHeaderSize),
+      static_cast<size_t>(BigInt::SizeFor(length) - BigIntBase::kHeaderSize));
   return result;
 }
 
 void MutableBigInt::InitializeDigits(int length, byte value) {
   memset(reinterpret_cast<void*>(ptr() + kDigitsOffset - kHeapObjectTag), value,
-         length * kDigitSize);
+         static_cast<size_t>(length * kDigitSize));
 }
 
 MaybeHandle<BigInt> MutableBigInt::MakeImmutable(
@@ -321,7 +322,8 @@ void MutableBigInt::Canonicalize(MutableBigInt result) {
   int to_trim = old_length - new_length;
   if (to_trim != 0) {
     int size_delta = to_trim * MutableBigInt::kDigitSize;
-    Address new_end = result.address() + BigInt::SizeFor(new_length);
+    Address new_end =
+        result.address() + static_cast<size_t>(BigInt::SizeFor(new_length));
     Heap* heap = result.GetHeap();
     if (!heap->IsLargeObject(result)) {
       // We do not create a filler for objects in large object space.
@@ -804,7 +806,8 @@ ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
     static_assert(sizeof(digit_t) >= sizeof(y_value));
     if (x->length() > 1) return AbsoluteGreater(x_sign);
 
-    digit_t abs_value = std::abs(static_cast<int64_t>(y_value));
+    digit_t abs_value =
+        static_cast<digit_t>(std::abs(static_cast<int64_t>(y_value)));
     digit_t x_digit = x->digit(0);
     if (x_digit > abs_value) return AbsoluteGreater(x_sign);
     if (x_digit < abs_value) return AbsoluteLess(x_sign);
@@ -962,7 +965,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
       // "9", so we must allocate 2 characters for it, and will only later find
       // out whether all characters were used.
       chars_written = chars_allocated - static_cast<int>(out - start);
-      std::memmove(start, out, chars_written);
+      std::memmove(start, out, static_cast<size_t>(chars_written));
     }
   } else {
     // Generic path, handles anything.
@@ -998,7 +1001,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
     int string_size = SeqOneByteString::SizeFor(chars_allocated);
     int needed_size = SeqOneByteString::SizeFor(chars_written);
     if (needed_size < string_size && !isolate->heap()->IsLargeObject(*result)) {
-      Address new_end = result->address() + needed_size;
+      Address new_end = result->address() + static_cast<size_t>(needed_size);
       isolate->heap()->CreateFillerObjectAt(new_end,
                                             (string_size - needed_size));
     }
@@ -1092,7 +1095,7 @@ double MutableBigInt::ToDouble(Handle<BigIntBase> x) {
   int msd_leading_zeros = base::bits::CountLeadingZeros(x_msd);
   int x_bitlength = x_length * kDigitBits - msd_leading_zeros;
   if (x_bitlength > 1024) return x->sign() ? -V8_INFINITY : V8_INFINITY;
-  uint64_t exponent = x_bitlength - 1;
+  uint64_t exponent = static_cast<uint64_t>(x_bitlength - 1);
   // We need the most significant bit shifted to the position of a double's
   // "hidden bit". We also need to hide that MSB, so we shift it out.
   uint64_t current_digit = x_msd;
@@ -1351,7 +1354,7 @@ void BigInt::SerializeDigits(uint8_t* storage) {
   void* digits =
       reinterpret_cast<void*>(ptr() + kDigitsOffset - kHeapObjectTag);
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  int bytelength = length() * kDigitSize;
+  size_t bytelength = static_cast<size_t>(length()) * kDigitSize;
   memcpy(storage, digits, bytelength);
 #elif defined(V8_TARGET_BIG_ENDIAN)
   digit_t* digit_storage = reinterpret_cast<digit_t*>(storage);
@@ -1379,10 +1382,11 @@ MaybeHandle<BigInt> BigInt::FromSerializedDigits(
   void* digits =
       reinterpret_cast<void*>(result->ptr() + kDigitsOffset - kHeapObjectTag);
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  memcpy(digits, digits_storage.begin(), bytelength);
-  void* padding_start =
-      reinterpret_cast<void*>(reinterpret_cast<Address>(digits) + bytelength);
-  memset(padding_start, 0, length * kDigitSize - bytelength);
+  memcpy(digits, digits_storage.begin(), static_cast<size_t>(bytelength));
+  void* padding_start = reinterpret_cast<void*>(
+      reinterpret_cast<Address>(digits) + static_cast<size_t>(bytelength));
+  memset(padding_start, 0,
+         static_cast<size_t>(length * kDigitSize - bytelength));
 #elif defined(V8_TARGET_BIG_ENDIAN)
   digit_t* digit = reinterpret_cast<digit_t*>(digits);
   const digit_t* digit_storage =

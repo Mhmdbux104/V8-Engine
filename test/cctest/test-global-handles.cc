@@ -382,7 +382,8 @@ TEST(TracedReferenceToJSApiObjectWithIdentityHashSurvivesScavenge) {
         Handle<JSReceiver> key =
             Utils::OpenHandle(*fp->handle.Get(CcTest::isolate()));
         Handle<Smi> smi(Smi::FromInt(23), i_isolate);
-        int32_t hash = key->GetOrCreateHash(i_isolate).value();
+        uint32_t hash =
+            static_cast<uint32_t>(key->GetOrCreateHash(i_isolate).value());
         JSWeakCollection::Set(weakmap, key, smi, hash);
       },
       SurvivalMode::kSurvives);

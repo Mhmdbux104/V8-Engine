@@ -120,9 +120,10 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
   gc_state_ = GarbageCollectionState::kSweeping;
   current_.marked_bytes = marked_bytes;
   current_.object_size_before_sweep_bytes =
-      marked_bytes_so_far_ + allocated_bytes_since_end_of_marking_ +
-      allocated_bytes_since_safepoint_ -
-      explicitly_freed_bytes_since_safepoint_;
+      marked_bytes_so_far_ +
+      static_cast<size_t>(allocated_bytes_since_end_of_marking_ +
+                          allocated_bytes_since_safepoint_ -
+                          explicitly_freed_bytes_since_safepoint_);
   allocated_bytes_since_safepoint_ = 0;
   explicitly_freed_bytes_since_safepoint_ = 0;
 
@@ -136,7 +137,8 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
 
   DCHECK_LE(memory_freed_bytes_since_end_of_marking_, memory_allocated_bytes_);
   memory_allocated_bytes_ -= memory_freed_bytes_since_end_of_marking_;
-  current_.memory_size_before_sweep_bytes = memory_allocated_bytes_;
+  current_.memory_size_before_sweep_bytes =
+      static_cast<size_t>(memory_allocated_bytes_);
   memory_freed_bytes_since_end_of_marking_ = 0;
 
   ForAllAllocationObservers([this](AllocationObserver* observer) {
@@ -231,6 +233,14 @@ void StatsCollector::NotifySweepingCompleted() {
   previous_ = std::move(current_);
   current_ = Event();
   if (metric_recorder_) {
+    int64_t objects_before =
+        static_cast<int64_t>(previous_.object_size_before_sweep_bytes);
+    int64_t objects_after = static_cast<int64_t>(marked_bytes_so_far_);
+    int64_t objects_freed = objects_before - objects_after;
+    int64_t memory_before =
+        static_cast<int64_t>(previous_.memory_size_before_sweep_bytes);
+    int64_t memory_freed = memory_freed_bytes_since_end_of_marking_;
+    int64_t memory_after = memory_before - memory_freed;
     MetricRecorder::GCCycle event = GetCycleEventForMetricRecorder(
         previous_.collection_type,
         previous_.scope_data[kAtomicMark].InMicroseconds(),
@@ -240,25 +250,21 @@ void StatsCollector::NotifySweepingCompleted() {
         previous_.scope_data[kIncrementalMark].InMicroseconds(),
         previous_.scope_data[kIncrementalSweep].InMicroseconds(),
         previous_.concurrent_scope_data[kConcurrentMark],
-        previous_.concurrent_scope_data[kConcurrentSweep],
-        previous_.object_size_before_sweep_bytes /* objects_before */,
-        marked_bytes_so_far_ /* objects_after */,
-        previous_.object_size_before_sweep_bytes -
-            marked_bytes_so_far_ /* objects_freed */,
-        previous_.memory_size_before_sweep_bytes /* memory_before */,
-        previous_.memory_size_before_sweep_bytes -
-            memory_freed_bytes_since_end_of_marking_ /* memory_after */,
-        memory_freed_bytes_since_end_of_marking_ /* memory_freed */);
+        previous_.concurrent_scope_data[kConcurrentSweep], objects_before,
+        objects_after, objects_freed, memory_before, memory_after,
+        memory_freed);
     metric_recorder_->AddMainThreadEvent(event);
   }
 }
 
 size_t StatsCollector::allocated_memory_size() const {
-  return memory_allocated_bytes_ - memory_freed_bytes_since_end_of_marking_;
+  return static_cast<size_t>(memory_allocated_bytes_ -
+                             memory_freed_bytes_since_end_of_marking_);
 }
 
 size_t StatsCollector::allocated_object_size() const {
-  return marked_bytes_so_far_ + allocated_bytes_since_end_of_marking_;
+  return marked_bytes_so_far_ +
+         static_cast<size_t>(allocated_bytes_since_end_of_marking_);
 }
 
 size_t StatsCollector::marked_bytes() const {

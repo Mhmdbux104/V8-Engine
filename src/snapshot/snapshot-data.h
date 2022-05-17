@@ -21,7 +21,7 @@ class Serializer;
 class SerializedData {
  public:
   SerializedData(byte* data, int size)
-      : data_(data), size_(size), owns_data_(false) {}
+      : data_(data), size_(static_cast<uint32_t>(size)), owns_data_(false) {}
   SerializedData() : data_(nullptr), size_(0), owns_data_(false) {}
   SerializedData(SerializedData&& other) V8_NOEXCEPT
       : data_(other.data_),

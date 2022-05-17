@@ -51,12 +51,14 @@
 namespace v8 {
 namespace internal {
 
-PropertyDetails::PropertyDetails(Smi smi) { value_ = smi.value(); }
+PropertyDetails::PropertyDetails(Smi smi) {
+  value_ = static_cast<uint32_t>(smi.value());
+}
 
 Smi PropertyDetails::AsSmi() const {
   // Ensure the upper 2 bits have the same value by sign extending it. This is
   // necessary to be able to use the 31st bit of the property details.
-  int value = value_ << 1;
+  int value = static_cast<int>(value_ << 1);
   return Smi::FromInt(value >> 1);
 }
 
@@ -1117,7 +1119,8 @@ MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
 Object Object::GetSimpleHash(Object object) {
   DisallowGarbageCollection no_gc;
   if (object.IsSmi()) {
-    uint32_t hash = ComputeUnseededHash(Smi::ToInt(object));
+    uint32_t hash =
+        ComputeUnseededHash(static_cast<uint32_t>(Smi::ToInt(object)));
     return Smi::FromInt(hash & Smi::kMaxValue);
   }
   auto instance_type = HeapObject::cast(object).map().instance_type();
@@ -1129,17 +1132,17 @@ Object Object::GetSimpleHash(Object object) {
     uint32_t hash;
     // Check range before conversion to avoid undefined behavior.
     if (num >= kMinInt && num <= kMaxInt && FastI2D(FastD2I(num)) == num) {
-      hash = ComputeUnseededHash(FastD2I(num));
+      hash = ComputeUnseededHash(static_cast<uint32_t>(FastD2I(num)));
     } else {
       hash = ComputeLongHash(base::double_to_uint64(num));
     }
     return Smi::FromInt(hash & Smi::kMaxValue);
   } else if (InstanceTypeChecker::IsName(instance_type)) {
     uint32_t hash = Name::cast(object).EnsureHash();
-    return Smi::FromInt(hash);
+    return Smi::FromInt(hash & Smi::kMaxValue);
   } else if (InstanceTypeChecker::IsOddball(instance_type)) {
     uint32_t hash = Oddball::cast(object).to_string().EnsureHash();
-    return Smi::FromInt(hash);
+    return Smi::FromInt(hash & Smi::kMaxValue);
   } else if (InstanceTypeChecker::IsBigInt(instance_type)) {
     uint32_t hash = BigInt::cast(object).Hash();
     return Smi::FromInt(hash & Smi::kMaxValue);

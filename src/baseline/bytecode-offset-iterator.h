@@ -74,7 +74,7 @@ class V8_EXPORT_PRIVATE BytecodeOffsetIterator {
 
  private:
   void Initialize();
-  inline int ReadPosition() {
+  inline Address ReadPosition() {
     return base::VLQDecodeUnsigned(data_start_address_, &current_index_);
   }
 

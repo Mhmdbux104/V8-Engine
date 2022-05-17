@@ -75,7 +75,7 @@ bool InitializeICU(const char* icu_data_file) {
   if (!inf) return false;
 
   fseek(inf, 0, SEEK_END);
-  size_t size = ftell(inf);
+  size_t size = static_cast<size_t>(ftell(inf));
   rewind(inf);
 
   g_icu_data_ptr = new char[size];

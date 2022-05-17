@@ -42,7 +42,8 @@ class LiteralBuffer final {
 
   bool Equals(base::Vector<const char> keyword) const {
     return is_one_byte() && keyword.length() == position_ &&
-           (memcmp(keyword.begin(), backing_store_.begin(), position_) == 0);
+           (memcmp(keyword.begin(), backing_store_.begin(),
+                   static_cast<size_t>(position_)) == 0);
   }
 
   base::Vector<const uint16_t> two_byte_literal() const {
@@ -56,10 +57,10 @@ class LiteralBuffer final {
   template <typename Char>
   base::Vector<const Char> literal() const {
     DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-    DCHECK_EQ(position_ & (sizeof(Char) - 1), 0);
+    DCHECK_EQ(position_ & static_cast<int>(sizeof(Char) - 1), 0);
     return base::Vector<const Char>(
         reinterpret_cast<const Char*>(backing_store_.begin()),
-        position_ >> (sizeof(Char) - 1));
+        static_cast<size_t>(position_) >> (sizeof(Char) - 1));
   }
 
   int length() const { return is_one_byte() ? position_ : (position_ >> 1); }
@@ -93,7 +94,7 @@ class LiteralBuffer final {
   }
 
   void AddTwoByteChar(base::uc32 code_unit);
-  int NewCapacity(int min_capacity);
+  size_t NewCapacity(int min_capacity);
   void ExpandBuffer();
   void ConvertToTwoByte();
 

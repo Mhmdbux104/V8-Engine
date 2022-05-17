@@ -610,7 +610,7 @@ class NodeBase : public ZoneObject {
   // useable as scratch registers) on entry into this node.
   //
   // Includes any registers requested by RequireSpecificTemporary.
-  void set_temporaries_needed(int value) {
+  void set_temporaries_needed(uint8_t value) {
     DCHECK_EQ(num_temporaries_needed_, 0);
     num_temporaries_needed_ = value;
   }
@@ -648,12 +648,13 @@ class NodeBase : public ZoneObject {
         (Derived::kProperties.can_eager_deopt() ? sizeof(EagerDeoptInfo) : 0) +
         (Derived::kProperties.can_lazy_deopt() ? sizeof(LazyDeoptInfo) : 0);
     const size_t size = size_before_node + sizeof(Derived);
-    intptr_t raw_buffer =
-        reinterpret_cast<intptr_t>(zone->Allocate<NodeWithInlineInputs>(size));
+    uintptr_t raw_buffer =
+        reinterpret_cast<uintptr_t>(zone->Allocate<NodeWithInlineInputs>(size));
     void* node_buffer = reinterpret_cast<void*>(raw_buffer + size_before_node);
-    uint32_t bitfield = OpcodeField::encode(opcode_of<Derived>) |
-                        OpPropertiesField::encode(Derived::kProperties) |
-                        InputCountField::encode(input_count);
+    uint32_t bitfield =
+        OpcodeField::encode(opcode_of<Derived>) |
+        OpPropertiesField::encode(Derived::kProperties) |
+        InputCountField::encode(static_cast<uint16_t>(input_count));
     Derived* node =
         new (node_buffer) Derived(bitfield, std::forward<Args>(args)...);
     return node;

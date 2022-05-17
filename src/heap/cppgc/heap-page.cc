@@ -231,7 +231,8 @@ LargePage* LargePage::Create(PageBackend& page_backend, LargePageSpace& space,
   void* memory = page_backend.AllocateLargePageMemory(allocation_size);
   LargePage* page = new (memory) LargePage(*heap, space, size);
   page->SynchronizedStore();
-  page->heap().stats_collector()->NotifyAllocatedMemory(allocation_size);
+  page->heap().stats_collector()->NotifyAllocatedMemory(
+      static_cast<int64_t>(allocation_size));
   return page;
 }
 
@@ -251,7 +252,7 @@ void LargePage::Destroy(LargePage* page) {
   page->~LargePage();
   PageBackend* backend = page->heap().page_backend();
   page->heap().stats_collector()->NotifyFreedMemory(
-      AllocationSize(page->PayloadSize()));
+      static_cast<int64_t>(AllocationSize(page->PayloadSize())));
   backend->FreeLargePageMemory(reinterpret_cast<Address>(page));
 }
 

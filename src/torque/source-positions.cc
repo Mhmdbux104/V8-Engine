@@ -18,7 +18,7 @@ DEFINE_CONTEXTUAL_VARIABLE(SourceFileMap)
 // static
 const std::string& SourceFileMap::PathFromV8Root(SourceId file) {
   CHECK(file.IsValid());
-  return Get().sources_[file.id_];
+  return Get().sources_[static_cast<size_t>(file.id_)];
 }
 
 // static
@@ -58,7 +58,7 @@ SourceId SourceFileMap::GetSourceId(const std::string& path) {
 std::vector<SourceId> SourceFileMap::AllSources() {
   SourceFileMap& self = Get();
   std::vector<SourceId> result;
-  result.reserve(static_cast<int>(self.sources_.size()));
+  result.reserve(self.sources_.size());
   for (int i = 0; i < static_cast<int>(self.sources_.size()); ++i) {
     result.push_back(SourceId(i));
   }

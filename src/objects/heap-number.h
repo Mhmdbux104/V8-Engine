@@ -27,7 +27,6 @@ class HeapNumber
   inline void set_value_as_bits(uint64_t bits, RelaxedStoreTag);
 
   inline int get_exponent();
-  inline int get_sign();
 
   // Layout description.
   // IEEE doubles are two 32 bit words.  The first is just mantissa, the second

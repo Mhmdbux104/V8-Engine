@@ -583,7 +583,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return scope_info_;
   }
 
-  int num_var() const { return variables_.occupancy(); }
+  uint32_t num_var() const { return variables_.occupancy(); }
 
   // ---------------------------------------------------------------------------
   // Debugging.

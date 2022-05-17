@@ -5987,7 +5987,7 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   DisallowGarbageCollection no_gc;
   PtrComprCageBase cage_base{isolate};
   ReadOnlyRoots roots(isolate);
-  const int32_t hash = ShapeT::Hash(roots, name);
+  const uint32_t hash = ShapeT::Hash(roots, name);
   const uint32_t capacity = Capacity();
   uint32_t count = 1;
   Object undefined = roots.undefined_value();
@@ -6043,7 +6043,7 @@ Handle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
 Handle<ObjectHashSet> ObjectHashSet::Add(Isolate* isolate,
                                          Handle<ObjectHashSet> set,
                                          Handle<Object> key) {
-  int32_t hash = key->GetOrCreateHash(isolate).value();
+  uint32_t hash = static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
   if (!set->Has(isolate, key, hash)) {
     set = EnsureCapacity(isolate, set);
     InternalIndex entry = set->FindInsertionEntry(isolate, hash);
@@ -6320,7 +6320,7 @@ void ObjectHashTableBase<Derived, Shape>::FillEntriesWithHoles(
 template <typename Derived, typename Shape>
 Object ObjectHashTableBase<Derived, Shape>::Lookup(PtrComprCageBase cage_base,
                                                    Handle<Object> key,
-                                                   int32_t hash) {
+                                                   uint32_t hash) {
   DisallowGarbageCollection no_gc;
   ReadOnlyRoots roots = this->GetReadOnlyRoots(cage_base);
   DCHECK(this->IsKey(roots, *key));
@@ -6360,7 +6360,7 @@ Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
 
 template <typename Derived, typename Shape>
 Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key,
-                                                   int32_t hash) {
+                                                   uint32_t hash) {
   return Lookup(GetPtrComprCageBase(*this), key, hash);
 }
 
@@ -6396,7 +6396,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Handle<Derived> table,
   DCHECK(!value->IsTheHole(ReadOnlyRoots(isolate)));
 
   // Make sure the key object has an identity hash code.
-  int32_t hash = key->GetOrCreateHash(isolate).value();
+  uint32_t hash = static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
 
   return ObjectHashTableBase<Derived, Shape>::Put(isolate, table, key, value,
                                                   hash);
@@ -6407,7 +6407,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Isolate* isolate,
                                                          Handle<Derived> table,
                                                          Handle<Object> key,
                                                          Handle<Object> value,
-                                                         int32_t hash) {
+                                                         uint32_t hash) {
   ReadOnlyRoots roots(isolate);
   DCHECK(table->IsKey(roots, *key));
   DCHECK(!value->IsTheHole(roots));
@@ -6463,7 +6463,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
 template <typename Derived, typename Shape>
 Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
     Isolate* isolate, Handle<Derived> table, Handle<Object> key,
-    bool* was_present, int32_t hash) {
+    bool* was_present, uint32_t hash) {
   ReadOnlyRoots roots = table->GetReadOnlyRoots();
   DCHECK(table->IsKey(roots, *key));
 
@@ -6538,7 +6538,7 @@ void JSWeakCollection::Initialize(Handle<JSWeakCollection> weak_collection,
 
 void JSWeakCollection::Set(Handle<JSWeakCollection> weak_collection,
                            Handle<Object> key, Handle<Object> value,
-                           int32_t hash) {
+                           uint32_t hash) {
   DCHECK(key->IsJSReceiver() || key->IsSymbol());
   Handle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),
@@ -6554,7 +6554,7 @@ void JSWeakCollection::Set(Handle<JSWeakCollection> weak_collection,
 }
 
 bool JSWeakCollection::Delete(Handle<JSWeakCollection> weak_collection,
-                              Handle<Object> key, int32_t hash) {
+                              Handle<Object> key, uint32_t hash) {
   DCHECK(key->IsJSReceiver() || key->IsSymbol());
   Handle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),

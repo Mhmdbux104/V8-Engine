@@ -415,7 +415,7 @@ VariableTracker::State VariableTracker::MergeInputs(Node* effect_phi) {
   Node* control = NodeProperties::GetControlInput(effect_phi, 0);
   TRACE("control: %s#%d\n", control->op()->mnemonic(), control->id());
   bool is_loop = control->opcode() == IrOpcode::kLoop;
-  buffer_.reserve(arity + 1);
+  buffer_.reserve(static_cast<size_t>(arity + 1));
 
   State first_input = table_.Get(NodeProperties::GetEffectInput(effect_phi, 0));
   State result = first_input;
@@ -457,7 +457,9 @@ VariableTracker::State VariableTracker::MergeInputs(Node* effect_phi) {
         // must have been created by a previous reduction of this [effect_phi].
         for (int i = 0; i < arity; ++i) {
           Node* old_input = NodeProperties::GetValueInput(old_value, i);
-          Node* new_input = buffer_[i] ? buffer_[i] : graph_->Dead();
+          Node* new_input = buffer_[static_cast<size_t>(i)]
+                                ? buffer_[static_cast<size_t>(i)]
+                                : graph_->Dead();
           if (old_input != new_input) {
             NodeProperties::ReplaceValueInput(old_value, new_input, i);
             reducer_->Revisit(old_value);
@@ -889,7 +891,7 @@ VirtualObject::VirtualObject(VariableTracker* var_states, VirtualObject::Id id,
   DCHECK(IsAligned(size, kTaggedSize));
   TRACE("Creating VirtualObject id:%d size:%d\n", id, size);
   int num_fields = size / kTaggedSize;
-  fields_.reserve(num_fields);
+  fields_.reserve(static_cast<size_t>(num_fields));
   for (int i = 0; i < num_fields; ++i) {
     fields_.push_back(var_states->NewVariable());
   }

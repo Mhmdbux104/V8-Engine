@@ -188,6 +188,9 @@ void CCGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
         out() << "Smi::FromInt";
       }
     }
+    if (IsAnyUnsignedInteger(return_type) || IsAnySignedInteger(return_type)) {
+      out() << "static_cast<" << return_type->GetRuntimeType() << ">";
+    }
     // Wrap the raw constexpr value in a static_cast to ensure that
     // enums get properly casted to their backing integral value.
     out() << "(CastToUnderlyingTypeIfEnum";
@@ -461,9 +464,11 @@ void CCGenerator::EmitInstruction(const LoadBitFieldInstruction& instruction,
     struct_type = *smi_tagged_type;
   }
 
-  out() << "  " << result_name << " = CastToUnderlyingTypeIfEnum("
+  out() << "  " << result_name << " = static_cast<"
+        << instruction.bit_field.name_and_type.type->GetRuntimeType()
+        << ">(CastToUnderlyingTypeIfEnum("
         << GetBitFieldSpecialization(struct_type, instruction.bit_field)
-        << "::decode(" << bit_field_struct << "));\n";
+        << "::decode(" << bit_field_struct << ")));\n";
 }
 
 void CCGenerator::EmitInstruction(const StoreBitFieldInstruction& instruction,

@@ -164,7 +164,8 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
     HeapObject object;
     int size = 0;
     while (current_cell_ != 0) {
-      uint32_t trailing_zeros = base::bits::CountTrailingZeros(current_cell_);
+      uint32_t trailing_zeros =
+          static_cast<uint32_t>(base::bits::CountTrailingZeros(current_cell_));
       Address addr = cell_base_ + trailing_zeros * kTaggedSize;
 
       // Clear the first bit of the found object..
@@ -199,8 +200,8 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         // Map might be forwarded during GC.
         DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
         size = black_object.SizeFromMap(map);
-        CHECK_LE(addr + size, chunk_->area_end());
-        Address end = addr + size - kTaggedSize;
+        CHECK_LE(addr + static_cast<size_t>(size), chunk_->area_end());
+        Address end = addr + static_cast<size_t>(size) - kTaggedSize;
         // One word filler objects do not borrow the second mark bit. We have
         // to jump over the advancing and clearing part.
         // Note that we know that we are at a one word filler when
@@ -231,7 +232,7 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         map = Map::cast(map_object);
         DCHECK(map.IsMap(cage_base));
         size = object.SizeFromMap(map);
-        CHECK_LE(addr + size, chunk_->area_end());
+        CHECK_LE(addr + static_cast<size_t>(size), chunk_->area_end());
       }
 
       // We found a live object.

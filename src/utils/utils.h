@@ -401,7 +401,7 @@ inline constexpr bool is_intn(int64_t x, unsigned n) {
   return (-limit <= x) && (x < limit);
 }
 
-inline constexpr bool is_uintn(int64_t x, unsigned n) {
+inline constexpr bool is_uintn(uint64_t x, unsigned n) {
   DCHECK((0 < n) && (n < (sizeof(x) * kBitsPerByte)));
   return !(x >> n);
 }
@@ -425,10 +425,10 @@ inline constexpr T truncate_to_intn(T x, unsigned n) {
 
 #define DECLARE_IS_INT_N(N) \
   inline constexpr bool is_int##N(int64_t x) { return is_intn(x, N); }
-#define DECLARE_IS_UINT_N(N)              \
-  template <class T>                      \
-  inline constexpr bool is_uint##N(T x) { \
-    return is_uintn(x, N);                \
+#define DECLARE_IS_UINT_N(N)                      \
+  template <class T>                              \
+  inline constexpr bool is_uint##N(T x) {         \
+    return is_uintn(static_cast<uint64_t>(x), N); \
   }
 #define DECLARE_TRUNCATE_TO_INT_N(N)           \
   template <class T>                           \
@@ -472,7 +472,9 @@ class FeedbackSlot {
   bool operator==(FeedbackSlot that) const { return this->id_ == that.id_; }
   bool operator!=(FeedbackSlot that) const { return !(*this == that); }
 
-  friend size_t hash_value(FeedbackSlot slot) { return slot.ToInt(); }
+  friend size_t hash_value(FeedbackSlot slot) {
+    return static_cast<size_t>(slot.ToInt());
+  }
   V8_EXPORT_PRIVATE friend std::ostream& operator<<(std::ostream& os,
                                                     FeedbackSlot);
 

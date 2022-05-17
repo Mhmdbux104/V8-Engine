@@ -81,18 +81,19 @@ void ExternalizeStringExtension::Externalize(
     args.GetIsolate()->ThrowError("string does not support externalization.");
     return;
   }
+  size_t length = static_cast<size_t>(string->length());
   if (string->IsOneByteRepresentation() && !force_two_byte) {
-    uint8_t* data = new uint8_t[string->length()];
+    uint8_t* data = new uint8_t[length];
     String::WriteToFlat(*string, data, 0, string->length());
-    SimpleOneByteStringResource* resource = new SimpleOneByteStringResource(
-        reinterpret_cast<char*>(data), string->length());
+    SimpleOneByteStringResource* resource =
+        new SimpleOneByteStringResource(reinterpret_cast<char*>(data), length);
     result = Utils::ToLocal(string)->MakeExternal(resource);
     if (!result) delete resource;
   } else {
-    base::uc16* data = new base::uc16[string->length()];
+    base::uc16* data = new base::uc16[length];
     String::WriteToFlat(*string, data, 0, string->length());
-    SimpleTwoByteStringResource* resource = new SimpleTwoByteStringResource(
-        data, string->length());
+    SimpleTwoByteStringResource* resource =
+        new SimpleTwoByteStringResource(data, length);
     result = Utils::ToLocal(string)->MakeExternal(resource);
     if (!result) delete resource;
   }

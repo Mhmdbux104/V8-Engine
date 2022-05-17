@@ -73,9 +73,9 @@ class ReplacementStringBuilder {
     DCHECK_GT(length, 0);
     if (StringBuilderSubstringLength::is_valid(length) &&
         StringBuilderSubstringPosition::is_valid(from)) {
-      int encoded_slice = StringBuilderSubstringLength::encode(length) |
-                          StringBuilderSubstringPosition::encode(from);
-      builder->Add(Smi::FromInt(encoded_slice));
+      uint32_t encoded_slice = StringBuilderSubstringLength::encode(length) |
+                               StringBuilderSubstringPosition::encode(from);
+      builder->Add(Smi::FromInt(static_cast<int>(encoded_slice)));
     } else {
       // Otherwise encode as two smis.
       builder->Add(Smi::FromInt(-length));
@@ -135,7 +135,7 @@ class IncrementalStringBuilder {
     // Note that the literal contains the zero char.
     const int length = N - 1;
     static_assert(length > 0);
-    if (length == 1) return AppendCharacter(literal[0]);
+    if (length == 1) return AppendCharacter(static_cast<uint8_t>(literal[0]));
     if (encoding_ == String::ONE_BYTE_ENCODING && CurrentPartCanFit(N)) {
       const uint8_t* chars = reinterpret_cast<const uint8_t*>(literal);
       SeqOneByteString::cast(*current_part_)

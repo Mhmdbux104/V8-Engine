@@ -58,13 +58,14 @@ struct CodeDescOps {
   const CodeDesc* code_desc;
 
   Address constant_pool() const {
-    return instruction_start() + code_desc->constant_pool_offset;
+    return instruction_start() +
+           static_cast<size_t>(code_desc->constant_pool_offset);
   }
   Address instruction_start() const {
     return reinterpret_cast<Address>(code_desc->buffer);
   }
   Address instruction_end() const {
-    return instruction_start() + code_desc->instr_size;
+    return instruction_start() + static_cast<size_t>(code_desc->instr_size);
   }
   int instruction_size() const { return code_desc->instr_size; }
   const byte* relocation_start() const {
@@ -75,7 +76,8 @@ struct CodeDescOps {
   }
   int relocation_size() const { return code_desc->reloc_size; }
   Address code_comments() const {
-    return instruction_start() + code_desc->code_comments_offset;
+    return instruction_start() +
+           static_cast<size_t>(code_desc->code_comments_offset);
   }
   int code_comments_size() const { return code_desc->code_comments_size; }
 };

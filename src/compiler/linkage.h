@@ -188,7 +188,7 @@ class LinkageLocation {
     machine_type_ = machine_type;
   }
 
-  int32_t bit_field_;
+  uint32_t bit_field_;
   MachineType machine_type_;
 };
 
@@ -553,12 +553,14 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Get the location of an (incoming) parameter to this function.
   LinkageLocation GetParameterLocation(int index) const {
-    return incoming_->GetInputLocation(index + 1);  // + 1 to skip target.
+    // + 1 to skip target.
+    return incoming_->GetInputLocation(static_cast<size_t>(index) + 1);
   }
 
   // Get the machine type of an (incoming) parameter to this function.
   MachineType GetParameterType(int index) const {
-    return incoming_->GetInputType(index + 1);  // + 1 to skip target.
+    // + 1 to skip target.
+    return incoming_->GetInputType(static_cast<size_t>(index) + 1);
   }
 
   // Get the location where this function should place its return value.

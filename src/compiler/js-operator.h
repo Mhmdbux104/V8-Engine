@@ -252,7 +252,7 @@ class CallParameters final {
     DCHECK_IMPLIES(!feedback.IsValid(),
                    feedback_relation == CallFeedbackRelation::kUnrelated);
     DCHECK_GE(arity, kExtraCallInputCount);
-    DCHECK(is_int32(arity));
+    DCHECK(is_int32(static_cast<intptr_t>(arity)));
   }
 
   // TODO(jgruber): Consider removing `arity()` and just storing the arity

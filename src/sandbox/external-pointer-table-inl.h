@@ -93,7 +93,7 @@ uint32_t ExternalPointerTable::Allocate() {
     // and so requires an acquire load as well as a release store in Grow() to
     // prevent reordering of memory accesses, which could for example cause one
     // thread to read a freelist entry before it has been properly initialized.
-    uint32_t freelist_head = base::Acquire_Load(freelist_head_ptr);
+    base::Atomic32 freelist_head = base::Acquire_Load(freelist_head_ptr);
     if (!freelist_head) {
       // Freelist is empty. Need to take the lock, then attempt to grow the
       // table if no other thread has done it in the meantime.
@@ -104,18 +104,19 @@ uint32_t ExternalPointerTable::Allocate() {
 
       if (!freelist_head) {
         // Freelist is (still) empty so grow the table.
-        freelist_head = Grow();
+        freelist_head = static_cast<base::Atomic32>(Grow());
       }
     }
 
     DCHECK(freelist_head);
-    DCHECK_LT(freelist_head, capacity_);
-    index = freelist_head;
+    DCHECK_LT(static_cast<uint32_t>(freelist_head), capacity_);
+    index = static_cast<uint32_t>(freelist_head);
 
     // The next free element is stored in the lower 32 bits of the entry.
-    uint32_t new_freelist_head = static_cast<uint32_t>(load_atomic(index));
+    base::Atomic32 new_freelist_head =
+        static_cast<base::Atomic32>(load_atomic(index));
 
-    uint32_t old_val = base::Relaxed_CompareAndSwap(
+    base::Atomic32 old_val = base::Relaxed_CompareAndSwap(
         freelist_head_ptr, freelist_head, new_freelist_head);
     success = old_val == freelist_head;
   }
@@ -127,16 +128,17 @@ void ExternalPointerTable::Mark(uint32_t index) {
   DCHECK_LT(index, capacity_);
   static_assert(sizeof(base::Atomic64) == sizeof(Address));
 
-  base::Atomic64 old_val = load_atomic(index);
+  Address old_val = load_atomic(index);
   DCHECK(!is_free(old_val));
-  base::Atomic64 new_val = set_mark_bit(old_val);
+  base::Atomic64 new_val = static_cast<base::Atomic64>(set_mark_bit(old_val));
 
   // We don't need to perform the CAS in a loop: if the new value is not equal
   // to the old value, then the mutator must've just written a new value into
   // the entry. This in turn must've set the marking bit already (see
   // ExternalPointerTable::Set), so we don't need to do it again.
   base::Atomic64* ptr = reinterpret_cast<base::Atomic64*>(entry_address(index));
-  base::Atomic64 val = base::Relaxed_CompareAndSwap(ptr, old_val, new_val);
+  Address val = static_cast<Address>(base::Relaxed_CompareAndSwap(
+      ptr, static_cast<base::Atomic64>(old_val), new_val));
   DCHECK((val == old_val) || is_marked(val));
   USE(val);
 }

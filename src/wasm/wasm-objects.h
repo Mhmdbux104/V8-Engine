@@ -967,7 +967,7 @@ class WasmArray : public TorqueGeneratedWasmArray<WasmArray, WasmObject> {
   inline ObjectSlot ElementSlot(uint32_t index);
   V8_EXPORT_PRIVATE wasm::WasmValue GetElement(uint32_t index);
 
-  static inline int SizeFor(Map map, int length);
+  static inline int SizeFor(Map map, uint32_t length);
 
   // Returns boxed value of the array's element.
   static inline Handle<Object> GetElement(Isolate* isolate,
@@ -986,7 +986,8 @@ class WasmArray : public TorqueGeneratedWasmArray<WasmArray, WasmObject> {
   }
 
   static int MaxLength(const wasm::ArrayType* type) {
-    return MaxLength(type->element_type().value_kind_size());
+    return MaxLength(
+        static_cast<uint32_t>(type->element_type().value_kind_size()));
   }
 
   static inline void EncodeElementSizeInMap(int element_size, Map map);

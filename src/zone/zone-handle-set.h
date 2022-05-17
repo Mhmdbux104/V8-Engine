@@ -35,7 +35,7 @@ class ZoneHandleSet final {
       DCHECK_EQ(0u, i);
       return Handle<T>(singleton());
     }
-    return Handle<T>(list()->at(static_cast<int>(i)));
+    return Handle<T>(list()->at(i));
   }
 
   Handle<T> operator[](size_t i) const { return at(i); }

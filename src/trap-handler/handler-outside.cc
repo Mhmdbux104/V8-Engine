@@ -223,7 +223,7 @@ void ReleaseHandlerData(int index) {
     gCodeObjects[index].code_info = nullptr;
 
     gCodeObjects[index].next_free = gNextCodeObject;
-    gNextCodeObject = index;
+    gNextCodeObject = static_cast<size_t>(index);
 
     if (kEnableSlowChecks) {
       ValidateCodeObjects();

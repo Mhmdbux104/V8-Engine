@@ -28,7 +28,7 @@ void ScriptContextTable::AddLocalNamesFromContext(
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
     Handle<Name> name(it->name(cage_base), isolate);
     if (ignore_duplicates) {
-      int32_t hash = NameToIndexShape::Hash(roots, name);
+      uint32_t hash = NameToIndexShape::Hash(roots, name);
       if (names_table->FindEntry(cage_base, roots, name, hash).is_found()) {
         continue;
       }

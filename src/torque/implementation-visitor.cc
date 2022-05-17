@@ -3411,9 +3411,11 @@ DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::CurrentReturnValue)
 
 bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
                            size_t label_count) {
-  auto i = sig.parameter_types.types.begin() + sig.implicit_count;
-  if ((sig.parameter_types.types.size() - sig.implicit_count) > types.size())
+  auto i = sig.parameter_types.types.begin() +
+           static_cast<intptr_t>(sig.implicit_count);
+  if ((sig.parameter_types.types.size() - sig.implicit_count) > types.size()) {
     return false;
+  }
   if (sig.labels.size() != label_count) return false;
   for (auto current : types) {
     if (i == sig.parameter_types.types.end()) {

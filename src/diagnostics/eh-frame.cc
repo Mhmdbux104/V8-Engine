@@ -129,7 +129,7 @@ void EhFrameWriter::WriteCie() {
   cie_size_ = record_end_offset - size_offset;
 
   // Patch the size of the CIE now that we know it.
-  PatchInt32(size_offset, encoded_cie_size);
+  PatchInt32(size_offset, static_cast<uint32_t>(encoded_cie_size));
 }
 
 void EhFrameWriter::WriteFdeHeader() {
@@ -140,7 +140,7 @@ void EhFrameWriter::WriteFdeHeader() {
   WriteInt32(kInt32Placeholder);
 
   // Backwards offset to the CIE.
-  WriteInt32(cie_size_ + kInt32Size);
+  WriteInt32(static_cast<uint32_t>(cie_size_ + kInt32Size));
 
   // Placeholder for pointer to procedure. Will be filled in Finish().
   DCHECK_EQ(eh_frame_offset(), GetProcedureAddressOffset());
@@ -218,19 +218,20 @@ void EhFrameWriter::WriteEhFrameHdr(int code_size) {
   WriteByte(EhFrameConstants::kSData4 | EhFrameConstants::kDataRel);
 
   // Pointer to .eh_frame, relative to this offset (A -> D in the diagram).
-  WriteInt32(-(eh_frame_size + EhFrameConstants::kFdeVersionSize +
-               EhFrameConstants::kFdeEncodingSpecifiersSize));
+  WriteInt32(static_cast<uint32_t>(
+      -(eh_frame_size + EhFrameConstants::kFdeVersionSize +
+        EhFrameConstants::kFdeEncodingSpecifiersSize)));
 
   // Number of entries in the LUT, one for the only routine.
   WriteInt32(1);
 
   // Pointer to the start of the routine, relative to the beginning of the
   // .eh_frame_hdr (B -> F in the diagram).
-  WriteInt32(-(RoundUp(code_size, 8) + eh_frame_size));
+  WriteInt32(static_cast<uint32_t>(-(RoundUp(code_size, 8) + eh_frame_size)));
 
   // Pointer to the start of the associated FDE, relative to the start of the
   // .eh_frame_hdr (B -> C  in the diagram).
-  WriteInt32(-(eh_frame_size - cie_size_));
+  WriteInt32(static_cast<uint32_t>(-(eh_frame_size - cie_size_)));
 
   DCHECK_EQ(eh_frame_offset() - eh_frame_size,
             EhFrameConstants::kEhFrameHdrSize);
@@ -251,10 +252,10 @@ void EhFrameWriter::WritePaddingToAlignedSize(int unpadded_size) {
 void EhFrameWriter::AdvanceLocation(int pc_offset) {
   DCHECK_EQ(writer_state_, InternalState::kInitialized);
   DCHECK_GE(pc_offset, last_pc_offset_);
-  uint32_t delta = pc_offset - last_pc_offset_;
+  int delta = pc_offset - last_pc_offset_;
 
-  DCHECK_EQ(delta % EhFrameConstants::kCodeAlignmentFactor, 0u);
-  uint32_t factored_delta = delta / EhFrameConstants::kCodeAlignmentFactor;
+  DCHECK_EQ(delta % EhFrameConstants::kCodeAlignmentFactor, 0);
+  int factored_delta = delta / EhFrameConstants::kCodeAlignmentFactor;
 
   if (factored_delta <= EhFrameConstants::kLocationMask) {
     WriteByte((EhFrameConstants::kLocationTag
@@ -262,13 +263,13 @@ void EhFrameWriter::AdvanceLocation(int pc_offset) {
               (factored_delta & EhFrameConstants::kLocationMask));
   } else if (factored_delta <= kMaxUInt8) {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kAdvanceLoc1);
-    WriteByte(factored_delta);
+    WriteByte(static_cast<byte>(factored_delta));
   } else if (factored_delta <= kMaxUInt16) {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kAdvanceLoc2);
-    WriteInt16(factored_delta);
+    WriteInt16(static_cast<uint16_t>(factored_delta));
   } else {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kAdvanceLoc4);
-    WriteInt32(factored_delta);
+    WriteInt32(static_cast<uint32_t>(factored_delta));
   }
 
   last_pc_offset_ = pc_offset;
@@ -278,7 +279,7 @@ void EhFrameWriter::SetBaseAddressOffset(int base_offset) {
   DCHECK_EQ(writer_state_, InternalState::kInitialized);
   DCHECK_GE(base_offset, 0);
   WriteOpcode(EhFrameConstants::DwarfOpcodes::kDefCfaOffset);
-  WriteULeb128(base_offset);
+  WriteULeb128(static_cast<uint32_t>(base_offset));
   base_offset_ = base_offset;
 }
 
@@ -286,7 +287,7 @@ void EhFrameWriter::SetBaseAddressRegister(Register base_register) {
   DCHECK_EQ(writer_state_, InternalState::kInitialized);
   int code = RegisterToDwarfCode(base_register);
   WriteOpcode(EhFrameConstants::DwarfOpcodes::kDefCfaRegister);
-  WriteULeb128(code);
+  WriteULeb128(static_cast<uint32_t>(code));
   base_register_ = base_register;
 }
 
@@ -296,8 +297,8 @@ void EhFrameWriter::SetBaseAddressRegisterAndOffset(Register base_register,
   DCHECK_GE(base_offset, 0);
   int code = RegisterToDwarfCode(base_register);
   WriteOpcode(EhFrameConstants::DwarfOpcodes::kDefCfa);
-  WriteULeb128(code);
-  WriteULeb128(base_offset);
+  WriteULeb128(static_cast<uint32_t>(code));
+  WriteULeb128(static_cast<uint32_t>(base_offset));
   base_offset_ = base_offset;
   base_register_ = base_register;
 }
@@ -312,10 +313,10 @@ void EhFrameWriter::RecordRegisterSavedToStack(int dwarf_register_code,
     WriteByte((EhFrameConstants::kSavedRegisterTag
                << EhFrameConstants::kSavedRegisterMaskSize) |
               (dwarf_register_code & EhFrameConstants::kSavedRegisterMask));
-    WriteULeb128(factored_offset);
+    WriteULeb128(static_cast<uint32_t>(factored_offset));
   } else {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kOffsetExtendedSf);
-    WriteULeb128(dwarf_register_code);
+    WriteULeb128(static_cast<uint32_t>(dwarf_register_code));
     WriteSLeb128(factored_offset);
   }
 }
@@ -327,7 +328,7 @@ void EhFrameWriter::RecordRegisterNotModified(Register name) {
 void EhFrameWriter::RecordRegisterNotModified(int dwarf_register_code) {
   DCHECK_EQ(writer_state_, InternalState::kInitialized);
   WriteOpcode(EhFrameConstants::DwarfOpcodes::kSameValue);
-  WriteULeb128(dwarf_register_code);
+  WriteULeb128(static_cast<uint32_t>(dwarf_register_code));
 }
 
 void EhFrameWriter::RecordRegisterFollowsInitialRule(Register name) {
@@ -342,7 +343,7 @@ void EhFrameWriter::RecordRegisterFollowsInitialRule(int dwarf_register_code) {
               (dwarf_register_code & EhFrameConstants::kFollowInitialRuleMask));
   } else {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kRestoreExtended);
-    WriteULeb128(dwarf_register_code);
+    WriteULeb128(static_cast<uint32_t>(dwarf_register_code));
   }
 }
 
@@ -356,12 +357,13 @@ void EhFrameWriter::Finish(int code_size) {
   // Write the size of the FDE now that we know it.
   // The encoded size does not include the size field itself.
   int encoded_fde_size = eh_frame_offset() - fde_offset() - kInt32Size;
-  PatchInt32(fde_offset(), encoded_fde_size);
+  PatchInt32(fde_offset(), static_cast<uint32_t>(encoded_fde_size));
 
   // Write size and offset to procedure.
   PatchInt32(GetProcedureAddressOffset(),
-             -(RoundUp(code_size, 8) + GetProcedureAddressOffset()));
-  PatchInt32(GetProcedureSizeOffset(), code_size);
+             static_cast<uint32_t>(
+                 -(RoundUp(code_size, 8) + GetProcedureAddressOffset())));
+  PatchInt32(GetProcedureSizeOffset(), static_cast<uint32_t>(code_size));
 
   // Terminate the .eh_frame.
   static const byte kTerminator[EhFrameConstants::kEhFrameTerminatorSize] = {0};
@@ -425,7 +427,7 @@ uint32_t EhFrameIterator::DecodeULeb128(const byte* encoded,
 
   do {
     DCHECK_LT(shift, 8 * static_cast<int>(sizeof(result)));
-    result |= (*current & 0x7F) << shift;
+    result |= static_cast<uint32_t>((*current & 0x7F) << shift);
     shift += 7;
   } while (*current++ >= 128);
 
@@ -495,7 +497,7 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
         EhFrameConstants::kLocationTag) {
       int value = (bytecode & EhFrameConstants::kLocationMask) *
                   EhFrameConstants::kCodeAlignmentFactor;
-      offset_in_procedure += value;
+      offset_in_procedure += static_cast<uint32_t>(value);
       stream << "| pc_offset=" << offset_in_procedure << " (delta=" << value
              << ")\n";
       continue;
@@ -503,12 +505,13 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
 
     if (((bytecode >> EhFrameConstants::kSavedRegisterMaskSize) & 0xFF) ==
         EhFrameConstants::kSavedRegisterTag) {
-      int32_t decoded_offset = eh_frame_iterator.GetNextULeb128();
+      uint32_t decoded_offset = eh_frame_iterator.GetNextULeb128();
       stream << "| "
              << DwarfRegisterCodeToString(bytecode &
                                           EhFrameConstants::kLocationMask)
              << " saved at base" << std::showpos
-             << decoded_offset * EhFrameConstants::kDataAlignmentFactor
+             << decoded_offset * static_cast<uint32_t>(
+                                     EhFrameConstants::kDataAlignmentFactor)
              << std::noshowpos << '\n';
       continue;
     }
@@ -525,7 +528,8 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
     switch (static_cast<EhFrameConstants::DwarfOpcodes>(bytecode)) {
       case EhFrameConstants::DwarfOpcodes::kOffsetExtendedSf: {
         stream << "| "
-               << DwarfRegisterCodeToString(eh_frame_iterator.GetNextULeb128());
+               << DwarfRegisterCodeToString(
+                      static_cast<int>(eh_frame_iterator.GetNextULeb128()));
         int32_t decoded_offset = eh_frame_iterator.GetNextSLeb128();
         stream << " saved at base" << std::showpos
                << decoded_offset * EhFrameConstants::kDataAlignmentFactor
@@ -535,7 +539,7 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
       case EhFrameConstants::DwarfOpcodes::kAdvanceLoc1: {
         int value = eh_frame_iterator.GetNextByte() *
                     EhFrameConstants::kCodeAlignmentFactor;
-        offset_in_procedure += value;
+        offset_in_procedure += static_cast<uint32_t>(value);
         stream << "| pc_offset=" << offset_in_procedure << " (delta=" << value
                << ")\n";
         break;
@@ -543,14 +547,15 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
       case EhFrameConstants::DwarfOpcodes::kAdvanceLoc2: {
         int value = eh_frame_iterator.GetNextUInt16() *
                     EhFrameConstants::kCodeAlignmentFactor;
-        offset_in_procedure += value;
+        offset_in_procedure += static_cast<uint32_t>(value);
         stream << "| pc_offset=" << offset_in_procedure << " (delta=" << value
                << ")\n";
         break;
       }
       case EhFrameConstants::DwarfOpcodes::kAdvanceLoc4: {
-        int value = eh_frame_iterator.GetNextUInt32() *
-                    EhFrameConstants::kCodeAlignmentFactor;
+        uint32_t value =
+            eh_frame_iterator.GetNextUInt32() *
+            static_cast<uint32_t>(EhFrameConstants::kCodeAlignmentFactor);
         offset_in_procedure += value;
         stream << "| pc_offset=" << offset_in_procedure << " (delta=" << value
                << ")\n";
@@ -559,7 +564,8 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
       case EhFrameConstants::DwarfOpcodes::kDefCfa: {
         uint32_t base_register = eh_frame_iterator.GetNextULeb128();
         uint32_t base_offset = eh_frame_iterator.GetNextULeb128();
-        stream << "| base_register=" << DwarfRegisterCodeToString(base_register)
+        stream << "| base_register="
+               << DwarfRegisterCodeToString(static_cast<int>(base_register))
                << ", base_offset=" << base_offset << '\n';
         break;
       }
@@ -570,13 +576,15 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
       }
       case EhFrameConstants::DwarfOpcodes::kDefCfaRegister: {
         stream << "| base_register="
-               << DwarfRegisterCodeToString(eh_frame_iterator.GetNextULeb128())
+               << DwarfRegisterCodeToString(
+                      static_cast<int>(eh_frame_iterator.GetNextULeb128()))
                << '\n';
         break;
       }
       case EhFrameConstants::DwarfOpcodes::kSameValue: {
         stream << "| "
-               << DwarfRegisterCodeToString(eh_frame_iterator.GetNextULeb128())
+               << DwarfRegisterCodeToString(
+                      static_cast<int>(eh_frame_iterator.GetNextULeb128()))
                << " not modified from previous frame\n";
         break;
       }
@@ -592,7 +600,7 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
 void EhFrameDisassembler::DisassembleToStream(std::ostream& stream) {
   // The encoded CIE size does not include the size field itself.
   const int cie_size =
-      base::ReadUnalignedValue<uint32_t>(reinterpret_cast<Address>(start_)) +
+      base::ReadUnalignedValue<int32_t>(reinterpret_cast<Address>(start_)) +
       kInt32Size;
   const int fde_offset = cie_size;
 
@@ -605,13 +613,13 @@ void EhFrameDisassembler::DisassembleToStream(std::ostream& stream) {
   DumpDwarfDirectives(stream, cie_directives_start, cie_directives_end);
 
   Address procedure_offset_address =
-      reinterpret_cast<Address>(start_) + fde_offset +
+      reinterpret_cast<Address>(start_) + static_cast<Address>(fde_offset) +
       EhFrameConstants::kProcedureAddressOffsetInFde;
   int32_t procedure_offset =
       base::ReadUnalignedValue<int32_t>(procedure_offset_address);
 
   Address procedure_size_address = reinterpret_cast<Address>(start_) +
-                                   fde_offset +
+                                   static_cast<Address>(fde_offset) +
                                    EhFrameConstants::kProcedureSizeOffsetInFde;
   uint32_t procedure_size =
       base::ReadUnalignedValue<uint32_t>(procedure_size_address);

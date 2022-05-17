@@ -139,8 +139,8 @@ class UtilsExtension : public InspectorIsolateData::SetupGlobalTask {
       }
 
       v8::String::Utf8Value str(args.GetIsolate(), str_obj);
-      int n =
-          static_cast<int>(fwrite(*str, sizeof(**str), str.length(), stdout));
+      int n = static_cast<int>(fwrite(
+          *str, sizeof(**str), static_cast<size_t>(str.length()), stdout));
       if (n != str.length()) {
         FATAL("Error in fwrite\n");
       }
@@ -170,7 +170,7 @@ class UtilsExtension : public InspectorIsolateData::SetupGlobalTask {
                        std::string* chars) {
     v8::String::Utf8Value str(isolate, name);
     bool exists = false;
-    std::string filename(*str, str.length());
+    std::string filename(*str, static_cast<size_t>(str.length()));
     *chars = v8::internal::ReadFile(filename.c_str(), &exists);
     if (!exists) {
       isolate->ThrowError("Error reading file");

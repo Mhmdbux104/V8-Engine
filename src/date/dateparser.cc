@@ -102,7 +102,8 @@ bool DateParser::TimeZoneComposer::Write(double* output) {
     if (minute_ == kNone) minute_ = 0;
     // Avoid signed integer overflow (undefined behavior) by doing unsigned
     // arithmetic.
-    unsigned total_seconds_unsigned = hour_ * 3600U + minute_ * 60U;
+    unsigned total_seconds_unsigned = static_cast<unsigned>(hour_) * 3600U +
+                                      static_cast<unsigned>(minute_) * 60U;
     if (total_seconds_unsigned > Smi::kMaxValue) return false;
     int total_seconds = static_cast<int>(total_seconds_unsigned);
     if (sign_ < 0) {

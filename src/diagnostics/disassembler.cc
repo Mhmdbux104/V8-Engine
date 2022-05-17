@@ -136,7 +136,7 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
       Builtins::kBuiltinCount * kSystemPointerSize;
 
   if (static_cast<unsigned>(offset - kRootsTableStart) < kRootsTableSize) {
-    uint32_t offset_in_roots_table = offset - kRootsTableStart;
+    int offset_in_roots_table = offset - kRootsTableStart;
 
     // Fail safe in the unlikely case of an arbitrary root-relative offset.
     if (offset_in_roots_table % kSystemPointerSize != 0) return nullptr;
@@ -148,7 +148,8 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
     return v8_buffer_.begin();
   } else if (static_cast<unsigned>(offset - kExtRefsTableStart) <
              kExtRefsTableSize) {
-    uint32_t offset_in_extref_table = offset - kExtRefsTableStart;
+    uint32_t offset_in_extref_table =
+        static_cast<uint32_t>(offset - kExtRefsTableStart);
 
     // Fail safe in the unlikely case of an arbitrary root-relative offset.
     if (offset_in_extref_table % ExternalReferenceTable::kEntrySize != 0) {
@@ -166,7 +167,7 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
     return v8_buffer_.begin();
   } else if (static_cast<unsigned>(offset - kBuiltinTier0TableStart) <
              kBuiltinTier0TableSize) {
-    uint32_t offset_in_builtins_table = (offset - kBuiltinTier0TableStart);
+    int offset_in_builtins_table = (offset - kBuiltinTier0TableStart);
 
     Builtin builtin =
         Builtins::FromInt(offset_in_builtins_table / kSystemPointerSize);
@@ -175,7 +176,7 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
     return v8_buffer_.begin();
   } else if (static_cast<unsigned>(offset - kBuiltinTableStart) <
              kBuiltinTableSize) {
-    uint32_t offset_in_builtins_table = (offset - kBuiltinTableStart);
+    int offset_in_builtins_table = (offset - kBuiltinTableStart);
 
     Builtin builtin =
         Builtins::FromInt(offset_in_builtins_table / kSystemPointerSize);
@@ -299,7 +300,8 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
   disasm::Disassembler d(converter,
                          disasm::Disassembler::kContinueOnUnimplementedOpcode);
   RelocIterator* it = nullptr;
-  CodeCommentsIterator cit(code.code_comments(), code.code_comments_size());
+  CodeCommentsIterator cit(code.code_comments(),
+                           static_cast<uint32_t>(code.code_comments_size()));
   // Relocation exists if we either have no isolate (wasm code),
   // or we have an isolate and it is not an off-heap instruction stream.
   if (!isolate || !OffHeapInstructionStream::PcIsOffHeap(

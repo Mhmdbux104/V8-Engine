@@ -76,8 +76,9 @@ uint8_t DefaultJobState::AcquireTaskId() {
   do {
     // Count trailing one bits. This is the id of the right-most 0-bit in
     // |assigned_task_ids|.
-    task_id = v8::base::bits::CountTrailingZeros32(~assigned_task_ids);
-    new_assigned_task_ids = assigned_task_ids | (uint32_t(1) << task_id);
+    task_id = static_cast<uint8_t>(
+        v8::base::bits::CountTrailingZeros32(~assigned_task_ids));
+    new_assigned_task_ids = assigned_task_ids | (1u << task_id);
   } while (!assigned_task_ids_.compare_exchange_weak(
       assigned_task_ids, new_assigned_task_ids, std::memory_order_acquire,
       std::memory_order_relaxed));
@@ -87,7 +88,7 @@ uint8_t DefaultJobState::AcquireTaskId() {
 void DefaultJobState::ReleaseTaskId(uint8_t task_id) {
   // memory_order_release to match AcquireTaskId().
   uint32_t previous_task_ids = assigned_task_ids_.fetch_and(
-      ~(uint32_t(1) << task_id), std::memory_order_release);
+      ~(1u << task_id), std::memory_order_release);
   DCHECK(previous_task_ids & (uint32_t(1) << task_id));
   USE(previous_task_ids);
 }
@@ -100,7 +101,8 @@ void DefaultJobState::Join() {
     // Reserve a worker for the joining thread. GetMaxConcurrency() is ignored
     // here, but WaitForParticipationOpportunityLockRequired() waits for
     // workers to return if necessary so we don't exceed GetMaxConcurrency().
-    num_worker_threads_ = platform_->NumberOfWorkerThreads() + 1;
+    num_worker_threads_ =
+        static_cast<size_t>(platform_->NumberOfWorkerThreads() + 1);
     ++active_workers_;
     can_run = WaitForParticipationOpportunityLockRequired();
   }

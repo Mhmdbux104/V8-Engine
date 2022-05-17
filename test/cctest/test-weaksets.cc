@@ -94,7 +94,8 @@ TEST(WeakSet_Weakness) {
   {
     HandleScope inner_scope(isolate);
     Handle<Smi> smi(Smi::FromInt(23), isolate);
-    int32_t hash = key->GetOrCreateHash(isolate).value();
+    uint32_t hash =
+        static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
     JSWeakCollection::Set(weakset, key, smi, hash);
   }
   CHECK_EQ(1, EphemeronHashTable::cast(weakset->table()).NumberOfElements());
@@ -138,7 +139,8 @@ TEST(WeakSet_Shrinking) {
     for (int i = 0; i < 32; i++) {
       Handle<JSObject> object = factory->NewJSObjectFromMap(map);
       Handle<Smi> smi(Smi::FromInt(i), isolate);
-      int32_t hash = object->GetOrCreateHash(isolate).value();
+      uint32_t hash =
+          static_cast<uint32_t>(object->GetOrCreateHash(isolate).value());
       JSWeakCollection::Set(weakset, object, smi, hash);
     }
   }
@@ -190,7 +192,8 @@ TEST(WeakSet_Regress2060a) {
       CHECK(!Heap::InYoungGeneration(*object));
       CHECK_IMPLIES(!FLAG_enable_third_party_heap,
                     !first_page->Contains(object->address()));
-      int32_t hash = key->GetOrCreateHash(isolate).value();
+      uint32_t hash =
+          static_cast<uint32_t>(key->GetOrCreateHash(isolate).value());
       JSWeakCollection::Set(weakset, key, object, hash);
     }
   }
@@ -235,7 +238,8 @@ TEST(WeakSet_Regress2060b) {
   Handle<JSWeakSet> weakset = AllocateJSWeakSet(isolate);
   for (int i = 0; i < 32; i++) {
     Handle<Smi> smi(Smi::FromInt(i), isolate);
-    int32_t hash = keys[i]->GetOrCreateHash(isolate).value();
+    uint32_t hash =
+        static_cast<uint32_t>(keys[i]->GetOrCreateHash(isolate).value());
     JSWeakCollection::Set(weakset, keys[i], smi, hash);
   }
 

@@ -415,7 +415,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithPrototype(
   Handle<SharedFunctionInfo> info =
       factory->NewSharedFunctionInfoForBuiltin(name, builtin);
   info->set_language_mode(LanguageMode::kStrict);
-  info->set_expected_nof_properties(inobject_properties);
+  info->set_expected_nof_properties(static_cast<uint8_t>(inobject_properties));
 
   Handle<JSFunction> result =
       Factory::JSFunctionBuilder{isolate, info, context}.set_map(map).Build();
@@ -557,7 +557,7 @@ V8_NOINLINE Handle<JSFunction> SimpleCreateFunction(Isolate* isolate,
   } else {
     fun->shared().DontAdaptArguments();
   }
-  fun->shared().set_length(len);
+  fun->shared().set_length(static_cast<int16_t>(len));
   return fun;
 }
 
@@ -1440,7 +1440,7 @@ static void InstallError(Isolate* isolate, Handle<JSObject> global,
       isolate, global, name, JS_ERROR_TYPE, kErrorObjectSize,
       in_object_properties, factory->the_hole_value(), error_constructor);
   error_fun->shared().DontAdaptArguments();
-  error_fun->shared().set_length(error_function_length);
+  error_fun->shared().set_length(static_cast<int16_t>(error_function_length));
 
   if (context_index == Context::ERROR_FUNCTION_INDEX) {
     SimpleInstallFunction(isolate, error_fun, "captureStackTrace",

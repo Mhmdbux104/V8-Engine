@@ -137,7 +137,7 @@ class VirtualObject : public Dependable {
       // once we can handle dead nodes everywhere.
       return Nothing<Variable>();
     }
-    return Just(fields_.at(offset / kTaggedSize));
+    return Just(fields_.at(static_cast<size_t>(offset / kTaggedSize)));
   }
   Maybe<Variable> FieldAt(Maybe<int> maybe_offset) const {
     int offset;

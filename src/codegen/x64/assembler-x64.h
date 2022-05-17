@@ -217,9 +217,9 @@ class V8_EXPORT_PRIVATE Operand {
 
   // [rip + disp/r]
   V8_INLINE explicit Operand(Label* label, int addend = 0) {
-    data_.addend = addend;
     DCHECK_NOT_NULL(label);
     DCHECK(addend == 0 || (is_int8(addend) && label->is_bound()));
+    data_.addend = static_cast<int8_t>(addend);
     set_modrm(0, rbp);
     set_disp64(reinterpret_cast<intptr_t>(label));
   }
@@ -236,7 +236,7 @@ class V8_EXPORT_PRIVATE Operand {
  private:
   V8_INLINE constexpr void set_modrm(int mod, Register rm_reg) {
     DCHECK(is_uint2(mod));
-    data_.buf[0] = mod << 6 | rm_reg.low_bits();
+    data_.buf[0] = static_cast<byte>(mod << 6 | rm_reg.low_bits());
     // Set REX.B to the high bit of rm.code().
     data_.rex |= rm_reg.high_bit();
   }
@@ -248,7 +248,8 @@ class V8_EXPORT_PRIVATE Operand {
     // Use SIB with no index register only for base rsp or r12. Otherwise we
     // would skip the SIB byte entirely.
     DCHECK(index != rsp || base == rsp || base == r12);
-    data_.buf[1] = (scale << 6) | (index.low_bits() << 3) | base.low_bits();
+    data_.buf[1] = static_cast<byte>((scale << 6) | (index.low_bits() << 3) |
+                                     base.low_bits());
     data_.rex |= index.high_bit() << 1 | base.high_bit();
     data_.len = 2;
   }
@@ -256,7 +257,7 @@ class V8_EXPORT_PRIVATE Operand {
   V8_INLINE constexpr void set_disp8(int disp) {
     DCHECK(is_int8(disp));
     DCHECK(data_.len == 1 || data_.len == 2);
-    data_.buf[data_.len] = disp;
+    data_.buf[data_.len] = static_cast<byte>(disp);
     data_.len += sizeof(int8_t);
   }
 
@@ -988,7 +989,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void sse2_instr(XMMRegister reg, byte imm8, byte prefix, byte escape,
                   byte opcode, int extension) {
-    XMMRegister ext_reg = XMMRegister::from_code(extension);
+    XMMRegister ext_reg =
+        XMMRegister::from_code(static_cast<int8_t>(extension));
     sse2_instr(ext_reg, reg, prefix, escape, opcode);
     emit(imm8);
   }
@@ -1102,11 +1104,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // SSE4
   void sse4_instr(Register dst, XMMRegister src, byte prefix, byte escape1,
-                  byte escape2, byte opcode, int8_t imm8);
+                  byte escape2, byte opcode, byte imm8);
   void sse4_instr(Operand dst, XMMRegister src, byte prefix, byte escape1,
-                  byte escape2, byte opcode, int8_t imm8);
+                  byte escape2, byte opcode, byte imm8);
   void sse4_instr(XMMRegister dst, Register src, byte prefix, byte escape1,
-                  byte escape2, byte opcode, int8_t imm8);
+                  byte escape2, byte opcode, byte imm8);
   void sse4_instr(XMMRegister dst, XMMRegister src, byte prefix, byte escape1,
                   byte escape2, byte opcode);
   void sse4_instr(XMMRegister dst, Operand src, byte prefix, byte escape1,
@@ -1129,11 +1131,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
 #define DECLARE_SSE4_EXTRACT_INSTRUCTION(instruction, prefix, escape1,     \
                                          escape2, opcode)                  \
-  void instruction(Register dst, XMMRegister src, uint8_t imm8) {          \
+  void instruction(Register dst, XMMRegister src, byte imm8) {             \
     sse4_instr(dst, src, 0x##prefix, 0x##escape1, 0x##escape2, 0x##opcode, \
                imm8);                                                      \
   }                                                                        \
-  void instruction(Operand dst, XMMRegister src, uint8_t imm8) {           \
+  void instruction(Operand dst, XMMRegister src, byte imm8) {              \
     sse4_instr(dst, src, 0x##prefix, 0x##escape1, 0x##escape2, 0x##opcode, \
                imm8);                                                      \
   }
@@ -1202,39 +1204,39 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
                  XMMRegister mask) {
     vinstr(0x4C, dst, src1, src2, k66, k0F3A, kW0);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
   void vpblendvb(YMMRegister dst, YMMRegister src1, YMMRegister src2,
                  YMMRegister mask) {
     vinstr(0x4C, dst, src1, src2, k66, k0F3A, kW0, AVX2);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
 
   void vblendvps(XMMRegister dst, XMMRegister src1, XMMRegister src2,
                  XMMRegister mask) {
     vinstr(0x4A, dst, src1, src2, k66, k0F3A, kW0);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
   void vblendvps(YMMRegister dst, YMMRegister src1, YMMRegister src2,
                  YMMRegister mask) {
     vinstr(0x4A, dst, src1, src2, k66, k0F3A, kW0, AVX);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
 
   void vblendvpd(XMMRegister dst, XMMRegister src1, XMMRegister src2,
                  XMMRegister mask) {
     vinstr(0x4B, dst, src1, src2, k66, k0F3A, kW0);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
   void vblendvpd(YMMRegister dst, YMMRegister src1, YMMRegister src2,
                  YMMRegister mask) {
     vinstr(0x4B, dst, src1, src2, k66, k0F3A, kW0, AVX);
     // The mask operand is encoded in bits[7:4] of the immediate byte.
-    emit(mask.code() << 4);
+    emit(static_cast<byte>(mask.code() << 4));
   }
 
 #define DECLARE_SSE4_PMOV_AVX_INSTRUCTION(instruction, prefix, escape1,      \
@@ -1676,35 +1678,35 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     vsd(0xC2, dst, dst, src);
     emit(0x00);  // EQ == 0
   }
-  void vcmpps(XMMRegister dst, XMMRegister src1, XMMRegister src2, int8_t cmp) {
+  void vcmpps(XMMRegister dst, XMMRegister src1, XMMRegister src2, byte cmp) {
     vps(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmpps(YMMRegister dst, YMMRegister src1, YMMRegister src2, int8_t cmp) {
+  void vcmpps(YMMRegister dst, YMMRegister src1, YMMRegister src2, byte cmp) {
     vps(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmpps(XMMRegister dst, XMMRegister src1, Operand src2, int8_t cmp) {
+  void vcmpps(XMMRegister dst, XMMRegister src1, Operand src2, byte cmp) {
     vps(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmpps(YMMRegister dst, YMMRegister src1, Operand src2, int8_t cmp) {
+  void vcmpps(YMMRegister dst, YMMRegister src1, Operand src2, byte cmp) {
     vps(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmppd(XMMRegister dst, XMMRegister src1, XMMRegister src2, int8_t cmp) {
+  void vcmppd(XMMRegister dst, XMMRegister src1, XMMRegister src2, byte cmp) {
     vpd(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmppd(YMMRegister dst, YMMRegister src1, YMMRegister src2, int8_t cmp) {
+  void vcmppd(YMMRegister dst, YMMRegister src1, YMMRegister src2, byte cmp) {
     vpd(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmppd(XMMRegister dst, XMMRegister src1, Operand src2, int8_t cmp) {
+  void vcmppd(XMMRegister dst, XMMRegister src1, Operand src2, byte cmp) {
     vpd(0xC2, dst, src1, src2);
     emit(cmp);
   }
-  void vcmppd(YMMRegister dst, YMMRegister src1, Operand src2, int8_t cmp) {
+  void vcmppd(YMMRegister dst, YMMRegister src1, Operand src2, byte cmp) {
     vpd(0xC2, dst, src1, src2);
     emit(cmp);
   }
@@ -1753,131 +1755,131 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     vinstr(0x21, dst, src1, src2, k66, k0F3A, kWIG);
     emit(imm8);
   }
-  void vpextrq(Register dst, XMMRegister src, int8_t imm8) {
+  void vpextrq(Register dst, XMMRegister src, byte imm8) {
     XMMRegister idst = XMMRegister::from_code(dst.code());
     vinstr(0x16, src, xmm0, idst, k66, k0F3A, kW1);
     emit(imm8);
   }
-  void vpinsrb(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
+  void vpinsrb(XMMRegister dst, XMMRegister src1, Register src2, byte imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
     vinstr(0x20, dst, src1, isrc, k66, k0F3A, kW0);
     emit(imm8);
   }
-  void vpinsrb(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpinsrb(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8) {
     vinstr(0x20, dst, src1, src2, k66, k0F3A, kW0);
     emit(imm8);
   }
-  void vpinsrw(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
+  void vpinsrw(XMMRegister dst, XMMRegister src1, Register src2, byte imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
     vinstr(0xc4, dst, src1, isrc, k66, k0F, kW0);
     emit(imm8);
   }
-  void vpinsrw(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpinsrw(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8) {
     vinstr(0xc4, dst, src1, src2, k66, k0F, kW0);
     emit(imm8);
   }
-  void vpinsrd(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
+  void vpinsrd(XMMRegister dst, XMMRegister src1, Register src2, byte imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
     vinstr(0x22, dst, src1, isrc, k66, k0F3A, kW0);
     emit(imm8);
   }
-  void vpinsrd(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpinsrd(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8) {
     vinstr(0x22, dst, src1, src2, k66, k0F3A, kW0);
     emit(imm8);
   }
-  void vpinsrq(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
+  void vpinsrq(XMMRegister dst, XMMRegister src1, Register src2, byte imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
     vinstr(0x22, dst, src1, isrc, k66, k0F3A, kW1);
     emit(imm8);
   }
-  void vpinsrq(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpinsrq(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8) {
     vinstr(0x22, dst, src1, src2, k66, k0F3A, kW1);
     emit(imm8);
   }
 
-  void vpshufd(XMMRegister dst, XMMRegister src, uint8_t imm8) {
+  void vpshufd(XMMRegister dst, XMMRegister src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, k66, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufd(YMMRegister dst, YMMRegister src, uint8_t imm8) {
+  void vpshufd(YMMRegister dst, YMMRegister src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, k66, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufd(XMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshufd(XMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, k66, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufd(YMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshufd(YMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, k66, k0F, kWIG);
     emit(imm8);
   }
-  void vpshuflw(XMMRegister dst, XMMRegister src, uint8_t imm8) {
+  void vpshuflw(XMMRegister dst, XMMRegister src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, kF2, k0F, kWIG);
     emit(imm8);
   }
-  void vpshuflw(YMMRegister dst, YMMRegister src, uint8_t imm8) {
+  void vpshuflw(YMMRegister dst, YMMRegister src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, kF2, k0F, kWIG);
     emit(imm8);
   }
-  void vpshuflw(XMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshuflw(XMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, kF2, k0F, kWIG);
     emit(imm8);
   }
-  void vpshuflw(YMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshuflw(YMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, kF2, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufhw(XMMRegister dst, XMMRegister src, uint8_t imm8) {
+  void vpshufhw(XMMRegister dst, XMMRegister src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, kF3, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufhw(YMMRegister dst, YMMRegister src, uint8_t imm8) {
+  void vpshufhw(YMMRegister dst, YMMRegister src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, kF3, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufhw(XMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshufhw(XMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, xmm0, src, kF3, k0F, kWIG);
     emit(imm8);
   }
-  void vpshufhw(YMMRegister dst, Operand src, uint8_t imm8) {
+  void vpshufhw(YMMRegister dst, Operand src, byte imm8) {
     vinstr(0x70, dst, ymm0, src, kF3, k0F, kWIG);
     emit(imm8);
   }
 
   void vpblendw(XMMRegister dst, XMMRegister src1, XMMRegister src2,
-                uint8_t mask) {
+                byte mask) {
     vinstr(0x0E, dst, src1, src2, k66, k0F3A, kWIG);
     emit(mask);
   }
   void vpblendw(YMMRegister dst, YMMRegister src1, YMMRegister src2,
-                uint8_t mask) {
+                byte mask) {
     vinstr(0x0E, dst, src1, src2, k66, k0F3A, kWIG);
     emit(mask);
   }
-  void vpblendw(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t mask) {
+  void vpblendw(XMMRegister dst, XMMRegister src1, Operand src2, byte mask) {
     vinstr(0x0E, dst, src1, src2, k66, k0F3A, kWIG);
     emit(mask);
   }
-  void vpblendw(YMMRegister dst, YMMRegister src1, Operand src2, uint8_t mask) {
+  void vpblendw(YMMRegister dst, YMMRegister src1, Operand src2, byte mask) {
     vinstr(0x0E, dst, src1, src2, k66, k0F3A, kWIG);
     emit(mask);
   }
 
   void vpalignr(XMMRegister dst, XMMRegister src1, XMMRegister src2,
-                uint8_t imm8) {
+                byte imm8) {
     vinstr(0x0F, dst, src1, src2, k66, k0F3A, kWIG);
     emit(imm8);
   }
   void vpalignr(YMMRegister dst, YMMRegister src1, YMMRegister src2,
-                uint8_t imm8) {
+                byte imm8) {
     vinstr(0x0F, dst, src1, src2, k66, k0F3A, kWIG);
     emit(imm8);
   }
-  void vpalignr(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpalignr(XMMRegister dst, XMMRegister src1, Operand src2, byte imm8) {
     vinstr(0x0F, dst, src1, src2, k66, k0F3A, kWIG);
     emit(imm8);
   }
-  void vpalignr(YMMRegister dst, YMMRegister src1, Operand src2, uint8_t imm8) {
+  void vpalignr(YMMRegister dst, YMMRegister src1, Operand src2, byte imm8) {
     vinstr(0x0F, dst, src1, src2, k66, k0F3A, kWIG);
     emit(imm8);
   }
@@ -2121,6 +2123,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void GrowBuffer();
 
   void emit(byte x) { *pc_++ = x; }
+  void emit(int one_byte) { emit(static_cast<byte>(one_byte)); }
   inline void emitl(uint32_t x);
   inline void emitq(uint64_t x);
   inline void emitw(uint16_t x);
@@ -2285,14 +2288,14 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Emit a ModR/M byte with registers coded in the reg and rm_reg fields.
   void emit_modrm(Register reg, Register rm_reg) {
-    emit(0xC0 | reg.low_bits() << 3 | rm_reg.low_bits());
+    emit(static_cast<byte>(0xC0 | reg.low_bits() << 3 | rm_reg.low_bits()));
   }
 
   // Emit a ModR/M byte with an operation subcode in the reg field and
   // a register in the rm_reg field.
   void emit_modrm(int code, Register rm_reg) {
     DCHECK(is_uint3(code));
-    emit(0xC0 | code << 3 | rm_reg.low_bits());
+    emit(static_cast<byte>(0xC0 | code << 3 | rm_reg.low_bits()));
   }
 
   // Emit the code-object-relative offset of the label's position

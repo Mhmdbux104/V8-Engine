@@ -83,15 +83,15 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
     heap_->main_thread_local_heap()->Safepoint();
   }
 
-  const size_t large_object_threshold = heap_->MaxRegularHeapObjectSize(type);
-  const bool large_object =
-      static_cast<size_t>(size_in_bytes) > large_object_threshold;
+  const int large_object_threshold = heap_->MaxRegularHeapObjectSize(type);
+  const bool large_object = size_in_bytes > large_object_threshold;
 
   HeapObject object;
   AllocationResult allocation;
 
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
-    allocation = heap_->tp_heap_->Allocate(size_in_bytes, type, alignment);
+    allocation = heap_->tp_heap_->Allocate(static_cast<size_t>(size_in_bytes),
+                                           type, alignment);
   } else {
     if (V8_UNLIKELY(large_object)) {
       allocation =

@@ -197,7 +197,7 @@ class Differencer {
   }
 
   int get_value4(int i1, int i2) {
-    return get_cell(i1, i2) & (kMaxUInt32 ^ kDirectionMask);
+    return get_cell(i1, i2) & (-1 ^ kDirectionMask);
   }
   Direction get_direction(int i1, int i2) {
     return static_cast<Direction>(get_cell(i1, i2) & kDirectionMask);
@@ -205,7 +205,7 @@ class Differencer {
 
   static const int kDirectionSizeBits = 2;
   static const int kDirectionMask = (1 << kDirectionSizeBits) - 1;
-  static const int kEmptyCellValue = ~0u << kDirectionSizeBits;
+  static const int kEmptyCellValue = ~0 << kDirectionSizeBits;
 
   // This method only holds static assert statement (unfortunately you cannot
   // place one in class scope).
@@ -941,7 +941,7 @@ void TranslateSourcePositionTable(Isolate* isolate, Handle<BytecodeArray> code,
     SourcePosition position = iterator.source_position();
     position.SetScriptOffset(
         LiveEdit::TranslatePosition(diffs, position.ScriptOffset()));
-    builder.AddPosition(iterator.code_offset(), position,
+    builder.AddPosition(static_cast<size_t>(iterator.code_offset()), position,
                         iterator.is_statement());
   }
 

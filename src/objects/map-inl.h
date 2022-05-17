@@ -471,12 +471,13 @@ void Map::AccountAddedOutOfObjectPropertyField(int unused_in_property_array) {
 #if V8_ENABLE_WEBASSEMBLY
 uint8_t Map::WasmByte1() const {
   DCHECK(IsWasmObjectMap());
-  return inobject_properties_start_or_constructor_function_index();
+  return static_cast<uint8_t>(
+      inobject_properties_start_or_constructor_function_index());
 }
 
 uint8_t Map::WasmByte2() const {
   DCHECK(IsWasmObjectMap());
-  return used_or_unused_instance_size_in_words();
+  return static_cast<uint8_t>(used_or_unused_instance_size_in_words());
 }
 
 void Map::SetWasmByte1(uint8_t value) {

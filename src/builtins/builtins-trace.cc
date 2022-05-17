@@ -43,7 +43,7 @@ class MaybeUtf8 {
         // guaranteed to be null terminated.
         DisallowGarbageCollection no_gc;
         memcpy(buf_, Handle<SeqOneByteString>::cast(string)->GetChars(no_gc),
-               len);
+               static_cast<size_t>(len));
       }
     } else {
       Local<v8::String> local = Utils::ToLocal(string);
@@ -61,7 +61,7 @@ class MaybeUtf8 {
  private:
   void AllocateSufficientSpace(int len) {
     if (len + 1 > MAX_STACK_LENGTH) {
-      allocated_ = std::make_unique<uint8_t[]>(len + 1);
+      allocated_ = std::make_unique<uint8_t[]>(static_cast<size_t>(len) + 1);
       buf_ = allocated_.get();
     }
   }
@@ -238,8 +238,9 @@ BUILTIN(Trace) {
   }
 
   TRACE_EVENT_API_ADD_TRACE_EVENT(
-      phase, category_group_enabled, *name, tracing::kGlobalScope, id,
-      tracing::kNoId, num_args, &arg_name, &arg_type, &arg_value, flags);
+      phase, category_group_enabled, *name, tracing::kGlobalScope,
+      static_cast<uint64_t>(id), tracing::kNoId, num_args, &arg_name, &arg_type,
+      &arg_value, flags);
 #endif  // !defined(V8_USE_PERFETTO)
 
   return ReadOnlyRoots(isolate).true_value();

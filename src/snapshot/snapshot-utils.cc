@@ -18,7 +18,8 @@ uint32_t Checksum(base::Vector<const byte> payload) {
 #endif  // MEMORY_SANITIZER
   // Priming the adler32 call so it can see what CPU features are available.
   adler32(0, nullptr, 0);
-  return static_cast<uint32_t>(adler32(0, payload.begin(), payload.length()));
+  return static_cast<uint32_t>(
+      adler32(0, payload.begin(), static_cast<uint32_t>(payload.length())));
 }
 
 }  // namespace internal

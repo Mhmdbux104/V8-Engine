@@ -179,7 +179,7 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
   ZoneVector<Handle<Object>> data(
       SourceTextModuleInfo::kRegularExportLength * regular_exports_.size(),
       zone);
-  int index = 0;
+  size_t index = 0;
 
   for (auto it = regular_exports_.begin(); it != regular_exports_.end();) {
     // Find out how many export names this local name has.
@@ -212,15 +212,15 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
     // Continue with the next distinct key.
     DCHECK(it == next);
   }
-  DCHECK_LE(index, static_cast<int>(data.size()));
+  DCHECK_LE(index, data.size());
   data.resize(index);
 
   // We cannot create the FixedArray earlier because we only now know the
   // precise size.
-  Handle<FixedArray> result =
-      isolate->factory()->NewFixedArray(index, AllocationType::kOld);
-  for (int i = 0; i < index; ++i) {
-    result->set(i, *data[i]);
+  Handle<FixedArray> result = isolate->factory()->NewFixedArray(
+      static_cast<int>(index), AllocationType::kOld);
+  for (size_t i = 0; i < index; ++i) {
+    result->set(static_cast<int>(i), *data[i]);
   }
   return result;
 }

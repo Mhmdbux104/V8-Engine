@@ -32,7 +32,8 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
         input_queue_shift_(0),
         ref_count_(0),
         recompilation_delay_(FLAG_concurrent_recompilation_delay) {
-    input_queue_ = NewArray<TurbofanCompilationJob*>(input_queue_capacity_);
+    input_queue_ = NewArray<TurbofanCompilationJob*>(
+        static_cast<size_t>(input_queue_capacity_));
   }
 
   ~OptimizingCompileDispatcher();

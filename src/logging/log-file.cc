@@ -154,9 +154,9 @@ void LogFile::MessageBuilder::AppendString(const char* str, size_t length,
 void LogFile::MessageBuilder::AppendFormatString(const char* format, ...) {
   va_list args;
   va_start(args, format);
-  const int length = FormatStringIntoBuffer(format, args);
+  size_t length = static_cast<size_t>(FormatStringIntoBuffer(format, args));
   va_end(args);
-  for (int i = 0; i < length; i++) {
+  for (size_t i = 0; i < length; i++) {
     DCHECK_NE(log_->format_buffer_[i], '\0');
     AppendCharacter(log_->format_buffer_[i]);
   }
@@ -234,9 +234,9 @@ int LogFile::MessageBuilder::FormatStringIntoBuffer(const char* format,
 void LogFile::MessageBuilder::AppendRawFormatString(const char* format, ...) {
   va_list args;
   va_start(args, format);
-  const int length = FormatStringIntoBuffer(format, args);
+  size_t length = static_cast<size_t>(FormatStringIntoBuffer(format, args));
   va_end(args);
-  for (int i = 0; i < length; i++) {
+  for (size_t i = 0; i < length; i++) {
     DCHECK_NE(log_->format_buffer_[i], '\0');
     AppendRawCharacter(log_->format_buffer_[i]);
   }

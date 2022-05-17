@@ -109,7 +109,7 @@ Address AbstractCode::raw_instruction_end() {
     return GetCode().raw_instruction_end();
   } else {
     return GetBytecodeArray().GetFirstBytecodeAddress() +
-           GetBytecodeArray().length();
+           static_cast<size_t>(GetBytecodeArray().length());
   }
 }
 
@@ -118,7 +118,7 @@ Address AbstractCode::InstructionEnd() {
     return GetCode().InstructionEnd();
   } else {
     return GetBytecodeArray().GetFirstBytecodeAddress() +
-           GetBytecodeArray().length();
+           static_cast<size_t>(GetBytecodeArray().length());
   }
 }
 
@@ -128,7 +128,7 @@ bool AbstractCode::contains(Isolate* isolate, Address inner_pointer) {
     return GetCode().contains(isolate, inner_pointer);
   } else {
     return (address() <= inner_pointer) &&
-           (inner_pointer <= address() + Size(cage_base));
+           (inner_pointer <= address() + static_cast<size_t>(Size(cage_base)));
   }
 }
 
@@ -352,7 +352,7 @@ void Code::clear_padding() {
 
   // Clear the padding after `raw_body_end`.
   size_t trailing_padding_size =
-      CodeSize() - Code::kHeaderSize - raw_body_size();
+      static_cast<size_t>(CodeSize() - Code::kHeaderSize - raw_body_size());
   memset(reinterpret_cast<void*>(raw_body_end()), 0, trailing_padding_size);
 }
 
@@ -375,7 +375,7 @@ void Code::set_next_code_link(Object value) {
 Address Code::raw_body_start() const { return raw_instruction_start(); }
 
 Address Code::raw_body_end() const {
-  return raw_body_start() + raw_body_size();
+  return raw_body_start() + static_cast<size_t>(raw_body_size());
 }
 
 int Code::raw_body_size() const {
@@ -399,7 +399,7 @@ Address Code::InstructionStart() const {
 }
 
 Address Code::raw_instruction_end() const {
-  return raw_instruction_start() + raw_instruction_size();
+  return raw_instruction_start() + static_cast<size_t>(raw_instruction_size());
 }
 
 Address Code::InstructionEnd() const {
@@ -409,7 +409,7 @@ Address Code::InstructionEnd() const {
 }
 
 Address Code::raw_metadata_start() const {
-  return raw_instruction_start() + raw_instruction_size();
+  return raw_instruction_start() + static_cast<size_t>(raw_instruction_size());
 }
 
 Address Code::InstructionStart(Isolate* isolate, Address pc) const {
@@ -432,7 +432,7 @@ int Code::GetOffsetFromInstructionStart(Isolate* isolate, Address pc) const {
 }
 
 Address Code::raw_metadata_end() const {
-  return raw_metadata_start() + raw_metadata_size();
+  return raw_metadata_start() + static_cast<size_t>(raw_metadata_size());
 }
 
 int Code::MetadataSize() const {
@@ -453,7 +453,8 @@ int Code::SizeIncludingMetadata() const {
 Address Code::SafepointTableAddress() const {
   return V8_UNLIKELY(is_off_heap_trampoline())
              ? OffHeapSafepointTableAddress(*this, builtin_id())
-             : raw_metadata_start() + safepoint_table_offset();
+             : raw_metadata_start() +
+                   static_cast<size_t>(safepoint_table_offset());
 }
 
 int Code::safepoint_table_size() const {
@@ -466,7 +467,8 @@ bool Code::has_safepoint_table() const { return safepoint_table_size() > 0; }
 Address Code::HandlerTableAddress() const {
   return V8_UNLIKELY(is_off_heap_trampoline())
              ? OffHeapHandlerTableAddress(*this, builtin_id())
-             : raw_metadata_start() + handler_table_offset();
+             : raw_metadata_start() +
+                   static_cast<size_t>(handler_table_offset());
 }
 
 int Code::handler_table_size() const {
@@ -520,7 +522,7 @@ bool Code::contains(Isolate* isolate, Address inner_pointer) {
     }
   }
   return (address() <= inner_pointer) &&
-         (inner_pointer < address() + CodeSize());
+         (inner_pointer < address() + static_cast<size_t>(CodeSize()));
 }
 
 // static
@@ -822,19 +824,22 @@ Address Code::constant_pool() const {
   if (!has_constant_pool()) return kNullAddress;
   return V8_UNLIKELY(is_off_heap_trampoline())
              ? OffHeapConstantPoolAddress(*this, builtin_id())
-             : raw_metadata_start() + constant_pool_offset();
+             : raw_metadata_start() +
+                   static_cast<size_t>(constant_pool_offset());
 }
 
 Address Code::code_comments() const {
   return V8_UNLIKELY(is_off_heap_trampoline())
              ? OffHeapCodeCommentsAddress(*this, builtin_id())
-             : raw_metadata_start() + code_comments_offset();
+             : raw_metadata_start() +
+                   static_cast<size_t>(code_comments_offset());
 }
 
 Address Code::unwinding_info_start() const {
   return V8_UNLIKELY(is_off_heap_trampoline())
              ? OffHeapUnwindingInfoAddress(*this, builtin_id())
-             : raw_metadata_start() + unwinding_info_offset();
+             : raw_metadata_start() +
+                   static_cast<size_t>(unwinding_info_offset());
 }
 
 Address Code::unwinding_info_end() const {
@@ -1077,7 +1082,7 @@ static_assert(Builtins::kBuiltinCount < std::numeric_limits<int16_t>::max());
 
 void CodeDataContainer::initialize_flags(CodeKind kind, Builtin builtin_id) {
   CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  uint16_t value = KindField::encode(kind);
+  uint16_t value = static_cast<uint16_t>(KindField::encode(kind));
   set_flags(value, kRelaxedStore);
 
   WriteField<int16_t>(kBuiltinIdOffset, static_cast<int16_t>(builtin_id));
@@ -1219,8 +1224,8 @@ int32_t BytecodeArray::parameter_count() const {
 
 void BytecodeArray::clear_padding() {
   int data_size = kHeaderSize + length();
-  memset(reinterpret_cast<void*>(address() + data_size), 0,
-         SizeFor(length()) - data_size);
+  memset(reinterpret_cast<void*>(address() + static_cast<size_t>(data_size)), 0,
+         static_cast<size_t>(SizeFor(length()) - data_size));
 }
 
 Address BytecodeArray::GetFirstBytecodeAddress() {

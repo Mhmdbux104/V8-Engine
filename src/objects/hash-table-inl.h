@@ -118,7 +118,8 @@ int HashTableBase::ComputeCapacity(int at_least_space_for) {
   // See matching computation in HashTable::HasSufficientCapacityToAdd().
   // Must be kept in sync with CodeStubAssembler::HashTableComputeCapacity().
   int raw_cap = at_least_space_for + (at_least_space_for >> 1);
-  int capacity = base::bits::RoundUpToPowerOfTwo32(raw_cap);
+  int capacity = static_cast<int>(
+      base::bits::RoundUpToPowerOfTwo32(static_cast<uint32_t>(raw_cap)));
   return std::max({capacity, kMinCapacity});
 }
 
@@ -162,14 +163,14 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(IsolateT* isolate, Key key) {
 template <typename Derived, typename Shape>
 InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
                                                    ReadOnlyRoots roots, Key key,
-                                                   int32_t hash) {
+                                                   uint32_t hash) {
   DisallowGarbageCollection no_gc;
-  uint32_t capacity = Capacity();
+  uint32_t capacity = static_cast<uint32_t>(Capacity());
   uint32_t count = 1;
   Object undefined = roots.undefined_value();
   Object the_hole = roots.the_hole_value();
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
+  for (InternalIndex entry = FirstProbe(static_cast<uint32_t>(hash), capacity);;
        entry = NextProbe(entry, count++, capacity)) {
     Object element = KeyAt(cage_base, entry);
     // Empty entry. Uses raw unchecked accessors because it is called by the
@@ -267,14 +268,15 @@ void HashTable<Derived, Shape>::SetCapacity(int capacity) {
   set(kCapacityIndex, Smi::FromInt(capacity));
 }
 
-bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key, int32_t hash) {
+bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key, uint32_t hash) {
   return FindEntry(isolate, ReadOnlyRoots(isolate), key, hash).is_found();
 }
 
 bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key) {
   Object hash = key->GetHash();
   if (!hash.IsSmi()) return false;
-  return FindEntry(isolate, ReadOnlyRoots(isolate), key, Smi::ToInt(hash))
+  return FindEntry(isolate, ReadOnlyRoots(isolate), key,
+                   static_cast<uint32_t>(Smi::ToInt(hash)))
       .is_found();
 }
 
@@ -310,12 +312,12 @@ uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, Handle<Name> key) {
 }
 
 uint32_t ObjectHashTableShape::Hash(ReadOnlyRoots roots, Handle<Object> key) {
-  return Smi::ToInt(key->GetHash());
+  return static_cast<uint32_t>(Smi::ToInt(key->GetHash()));
 }
 
 uint32_t ObjectHashTableShape::HashForObject(ReadOnlyRoots roots,
                                              Object other) {
-  return Smi::ToInt(other.GetHash());
+  return static_cast<uint32_t>(Smi::ToInt(other.GetHash()));
 }
 
 template <typename IsolateT>

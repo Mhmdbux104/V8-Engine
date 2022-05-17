@@ -70,14 +70,15 @@ void CodeCommentsWriter::Emit(Assembler* assm) {
     assm->dd(i->comment_length());
     for (char c : i->comment) {
       EnsureSpace ensure_space(assm);
-      assm->db(c);
+      assm->db(static_cast<uint8_t>(c));
     }
     assm->db('\0');
   }
 }
 
-void CodeCommentsWriter::Add(uint32_t pc_offset, std::string comment) {
-  CodeCommentEntry entry = {pc_offset, std::move(comment)};
+void CodeCommentsWriter::Add(int pc_offset, std::string comment) {
+  CodeCommentEntry entry = {static_cast<uint32_t>(pc_offset),
+                            std::move(comment)};
   byte_count_ += entry.size();
   comments_.push_back(std::move(entry));
 }

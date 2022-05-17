@@ -391,8 +391,9 @@ BUILTIN(ArrayPush) {
   ElementsAccessor* accessor = array->GetElementsAccessor();
   uint32_t new_length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, new_length, accessor->Push(array, &args, to_add));
-  return *isolate->factory()->NewNumberFromUint((new_length));
+      isolate, new_length,
+      accessor->Push(array, &args, static_cast<uint32_t>(to_add)));
+  return *isolate->factory()->NewNumberFromUint(new_length);
 }
 
 namespace {
@@ -636,8 +637,9 @@ BUILTIN(ArrayUnshift) {
   ElementsAccessor* accessor = array->GetElementsAccessor();
   uint32_t new_length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, new_length, accessor->Unshift(array, &args, to_add));
-  return Smi::FromInt(new_length);
+      isolate, new_length,
+      accessor->Unshift(array, &args, static_cast<uint32_t>(to_add)));
+  return Smi::FromInt(static_cast<int>(new_length));
 }
 
 // Array Concat -------------------------------------------------------------
@@ -699,7 +701,7 @@ class ArrayConcatVisitor {
 
     if (fast_elements()) {
       if (index < static_cast<uint32_t>(storage_fixed_array()->length())) {
-        storage_fixed_array()->set(index, *elm);
+        storage_fixed_array()->set(static_cast<int>(index), *elm);
         return true;
       }
       // Our initial estimate of length was foiled, possibly by
@@ -786,7 +788,8 @@ class ArrayConcatVisitor {
     uint32_t current_length = static_cast<uint32_t>(current_storage->length());
     FOR_WITH_HANDLE_SCOPE(
         isolate_, uint32_t, i = 0, i, i < current_length, i++, {
-          Handle<Object> element(current_storage->get(i), isolate_);
+          Handle<Object> element(current_storage->get(static_cast<int>(i)),
+                                 isolate_);
           if (!element->IsTheHole(isolate_)) {
             // The object holding this backing store has just been allocated, so
             // it cannot yet be used as a prototype.
@@ -841,7 +844,7 @@ class ArrayConcatVisitor {
 uint32_t EstimateElementCount(Isolate* isolate, Handle<JSArray> array) {
   DisallowGarbageCollection no_gc;
   uint32_t length = static_cast<uint32_t>(array->length().Number());
-  int element_count = 0;
+  uint32_t element_count = 0;
   switch (array->GetElementsKind()) {
     case PACKED_SMI_ELEMENTS:
     case HOLEY_SMI_ELEMENTS:
@@ -931,7 +934,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       uint32_t length = static_cast<uint32_t>(elements.length());
       if (range < length) length = range;
       for (uint32_t i = 0; i < length; i++) {
-        if (!elements.get(i).IsTheHole(isolate)) {
+        if (!elements.get(static_cast<int>(i)).IsTheHole(isolate)) {
           indices->push_back(i);
         }
       }
@@ -948,7 +951,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       uint32_t length = static_cast<uint32_t>(elements->length());
       if (range < length) length = range;
       for (uint32_t i = 0; i < length; i++) {
-        if (!elements->is_the_hole(i)) {
+        if (!elements->is_the_hole(static_cast<int>(i))) {
           indices->push_back(i);
         }
       }
@@ -957,9 +960,9 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
     case DICTIONARY_ELEMENTS: {
       DisallowGarbageCollection no_gc;
       NumberDictionary dict = NumberDictionary::cast(object->elements());
-      uint32_t capacity = dict.Capacity();
+      int capacity = dict.Capacity();
       ReadOnlyRoots roots(isolate);
-      FOR_WITH_HANDLE_SCOPE(isolate, uint32_t, j = 0, j, j < capacity, j++, {
+      FOR_WITH_HANDLE_SCOPE(isolate, int, j = 0, j, j < capacity, j++, {
         Object k = dict.KeyAt(InternalIndex(j));
         if (!dict.IsKey(roots, k)) continue;
         DCHECK(k.IsNumber());
@@ -1117,10 +1120,11 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
       // Run through the elements FixedArray and use HasElement and GetElement
       // to check the prototype for missing elements.
       Handle<FixedArray> elements(FixedArray::cast(array->elements()), isolate);
-      int fast_length = static_cast<int>(length);
-      DCHECK(fast_length <= elements->length());
-      FOR_WITH_HANDLE_SCOPE(isolate, int, j = 0, j, j < fast_length, j++, {
-        Handle<Object> element_value(elements->get(j), isolate);
+      uint32_t fast_length = length;
+      DCHECK(fast_length <= static_cast<uint32_t>(elements->length()));
+      FOR_WITH_HANDLE_SCOPE(isolate, uint32_t, j = 0, j, j < fast_length, j++, {
+        Handle<Object> element_value(elements->get(static_cast<int>(j)),
+                                     isolate);
         if (!element_value->IsTheHole(isolate)) {
           if (!visitor->visit(j, element_value)) return false;
         } else {
@@ -1153,11 +1157,11 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
       }
       Handle<FixedDoubleArray> elements(
           FixedDoubleArray::cast(array->elements()), isolate);
-      int fast_length = static_cast<int>(length);
-      DCHECK(fast_length <= elements->length());
-      FOR_WITH_HANDLE_SCOPE(isolate, int, j = 0, j, j < fast_length, j++, {
-        if (!elements->is_the_hole(j)) {
-          double double_value = elements->get_scalar(j);
+      uint32_t fast_length = length;
+      DCHECK(fast_length <= static_cast<uint32_t>(elements->length()));
+      FOR_WITH_HANDLE_SCOPE(isolate, uint32_t, j = 0, j, j < fast_length, j++, {
+        if (!elements->is_the_hole(static_cast<int>(j))) {
+          double double_value = elements->get_scalar(static_cast<int>(j));
           Handle<Object> element_value =
               isolate->factory()->NewNumber(double_value);
           if (!visitor->visit(j, element_value)) return false;
@@ -1184,7 +1188,7 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
 
       Handle<NumberDictionary> dict(array->element_dictionary(), isolate);
       std::vector<uint32_t> indices;
-      indices.reserve(dict->Capacity() / 2);
+      indices.reserve(static_cast<size_t>(dict->Capacity()) / 2);
 
       // Collect all indices in the object and the prototypes less
       // than length. This might introduce duplicates in the indices list.
@@ -1314,8 +1318,8 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
                    Protectors::IsIsConcatSpreadableLookupChainIntact(isolate);
 
   if (fast_case && kind == PACKED_DOUBLE_ELEMENTS) {
-    Handle<FixedArrayBase> storage =
-        isolate->factory()->NewFixedDoubleArray(estimate_result_length);
+    Handle<FixedArrayBase> storage = isolate->factory()->NewFixedDoubleArray(
+        static_cast<int>(estimate_result_length));
     int j = 0;
     bool failure = false;
     if (estimate_result_length > 0) {
@@ -1332,7 +1336,7 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
         } else {
           DisallowGarbageCollection no_gc;
           JSArray array = JSArray::cast(*obj);
-          uint32_t length = static_cast<uint32_t>(array.length().Number());
+          int length = static_cast<int>(array.length().Number());
           switch (array.GetElementsKind()) {
             case HOLEY_DOUBLE_ELEMENTS:
             case PACKED_DOUBLE_ELEMENTS: {
@@ -1340,7 +1344,7 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
               if (length == 0) break;
               FixedDoubleArray elements =
                   FixedDoubleArray::cast(array.elements());
-              for (uint32_t k = 0; k < length; k++) {
+              for (int k = 0; k < length; k++) {
                 if (elements.is_the_hole(k)) {
                   // TODO(jkummerow/verwaest): We could be a bit more clever
                   // here: Check if there are no elements/getters on the
@@ -1360,7 +1364,7 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
             case PACKED_SMI_ELEMENTS: {
               Object the_hole = ReadOnlyRoots(isolate).the_hole_value();
               FixedArray elements(FixedArray::cast(array.elements()));
-              for (uint32_t k = 0; k < length; k++) {
+              for (int k = 0; k < length; k++) {
                 Object element = elements.get(k);
                 if (element == the_hole) {
                   failure = true;
@@ -1382,7 +1386,7 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
             case PACKED_NONEXTENSIBLE_ELEMENTS:
             case DICTIONARY_ELEMENTS:
             case NO_ELEMENTS:
-              DCHECK_EQ(0u, length);
+              DCHECK_EQ(0, array.length().Number());
               break;
             default:
               UNREACHABLE();
@@ -1401,10 +1405,10 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
   if (fast_case) {
     // The backing storage array must have non-existing elements to preserve
     // holes across concat operations.
-    storage =
-        isolate->factory()->NewFixedArrayWithHoles(estimate_result_length);
+    storage = isolate->factory()->NewFixedArrayWithHoles(
+        static_cast<int>(estimate_result_length));
   } else if (is_array_species) {
-    storage = NumberDictionary::New(isolate, estimate_nof);
+    storage = NumberDictionary::New(isolate, static_cast<int>(estimate_nof));
   } else {
     DCHECK(species->IsConstructor());
     Handle<Object> length(Smi::zero(), isolate);
@@ -1648,12 +1652,11 @@ inline MaybeHandle<OrderedHashMap> FastArrayGroupBy(
   DCHECK_NOT_NULL(result_elements_kind);
 
   Handle<Map> original_map = Handle<Map>(array->map(), isolate);
-  uint32_t uint_len = static_cast<uint32_t>(len);
   ElementsAccessor* accessor = array->GetElementsAccessor();
 
   // 4. Let k be 0.
   // 6. Repeat, while k < len
-  for (InternalIndex k : InternalIndex::Range(uint_len)) {
+  for (InternalIndex k : InternalIndex::Range(static_cast<size_t>(len))) {
     if (!CheckArrayMapNotModified(array, original_map) ||
         k.as_uint32() >= static_cast<uint32_t>(array->length().Number())) {
       return GenericArrayGroupBy<mode>(isolate, array, callbackfn, groups,

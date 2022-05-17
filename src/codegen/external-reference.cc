@@ -1146,7 +1146,7 @@ ExternalReference ExternalReference::stack_is_iterable_address(
 FUNCTION_REFERENCE(call_enqueue_microtask_function,
                    MicrotaskQueue::CallEnqueueMicrotask)
 
-static int64_t atomic_pair_load(intptr_t address) {
+static int64_t atomic_pair_load(Address address) {
   return std::atomic_load(reinterpret_cast<std::atomic<int64_t>*>(address));
 }
 
@@ -1154,9 +1154,10 @@ ExternalReference ExternalReference::atomic_pair_load_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_load)));
 }
 
-static void atomic_pair_store(intptr_t address, int value_low, int value_high) {
+static void atomic_pair_store(Address address, uint32_t value_low,
+                              uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   std::atomic_store(reinterpret_cast<std::atomic<int64_t>*>(address), value);
 }
 
@@ -1164,10 +1165,10 @@ ExternalReference ExternalReference::atomic_pair_store_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_store)));
 }
 
-static int64_t atomic_pair_add(intptr_t address, int value_low,
-                               int value_high) {
+static int64_t atomic_pair_add(Address address, uint32_t value_low,
+                               uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_fetch_add(reinterpret_cast<std::atomic<int64_t>*>(address),
                                value);
 }
@@ -1176,10 +1177,10 @@ ExternalReference ExternalReference::atomic_pair_add_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_add)));
 }
 
-static int64_t atomic_pair_sub(intptr_t address, int value_low,
-                               int value_high) {
+static int64_t atomic_pair_sub(Address address, uint32_t value_low,
+                               uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_fetch_sub(reinterpret_cast<std::atomic<int64_t>*>(address),
                                value);
 }
@@ -1188,10 +1189,10 @@ ExternalReference ExternalReference::atomic_pair_sub_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_sub)));
 }
 
-static int64_t atomic_pair_and(intptr_t address, int value_low,
-                               int value_high) {
+static int64_t atomic_pair_and(Address address, uint32_t value_low,
+                               uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_fetch_and(reinterpret_cast<std::atomic<int64_t>*>(address),
                                value);
 }
@@ -1200,9 +1201,10 @@ ExternalReference ExternalReference::atomic_pair_and_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_and)));
 }
 
-static int64_t atomic_pair_or(intptr_t address, int value_low, int value_high) {
+static int64_t atomic_pair_or(Address address, uint32_t value_low,
+                              uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_fetch_or(reinterpret_cast<std::atomic<int64_t>*>(address),
                               value);
 }
@@ -1211,10 +1213,10 @@ ExternalReference ExternalReference::atomic_pair_or_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_or)));
 }
 
-static int64_t atomic_pair_xor(intptr_t address, int value_low,
-                               int value_high) {
+static int64_t atomic_pair_xor(Address address, uint32_t value_low,
+                               uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_fetch_xor(reinterpret_cast<std::atomic<int64_t>*>(address),
                                value);
 }
@@ -1223,10 +1225,10 @@ ExternalReference ExternalReference::atomic_pair_xor_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_xor)));
 }
 
-static int64_t atomic_pair_exchange(intptr_t address, int value_low,
-                                    int value_high) {
+static int64_t atomic_pair_exchange(Address address, uint32_t value_low,
+                                    uint32_t value_high) {
   int64_t value =
-      static_cast<int64_t>(value_high) << 32 | (value_low & 0xFFFFFFFF);
+      static_cast<int64_t>((uint64_t{value_high} << 32) | value_low);
   return std::atomic_exchange(reinterpret_cast<std::atomic<int64_t>*>(address),
                               value);
 }
@@ -1235,15 +1237,13 @@ ExternalReference ExternalReference::atomic_pair_exchange_function() {
   return ExternalReference(Redirect(FUNCTION_ADDR(atomic_pair_exchange)));
 }
 
-static uint64_t atomic_pair_compare_exchange(intptr_t address,
-                                             int old_value_low,
-                                             int old_value_high,
-                                             int new_value_low,
-                                             int new_value_high) {
-  uint64_t old_value = static_cast<uint64_t>(old_value_high) << 32 |
-                       (old_value_low & 0xFFFFFFFF);
-  uint64_t new_value = static_cast<uint64_t>(new_value_high) << 32 |
-                       (new_value_low & 0xFFFFFFFF);
+static uint64_t atomic_pair_compare_exchange(Address address,
+                                             uint32_t old_value_low,
+                                             uint32_t old_value_high,
+                                             uint32_t new_value_low,
+                                             uint32_t new_value_high) {
+  uint64_t old_value = (uint64_t{old_value_high} << 32) | old_value_low;
+  uint64_t new_value = (uint64_t{new_value_high} << 32) | new_value_low;
   std::atomic_compare_exchange_strong(
       reinterpret_cast<std::atomic<uint64_t>*>(address), &old_value, new_value);
   return old_value;

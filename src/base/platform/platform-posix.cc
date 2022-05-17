@@ -445,7 +445,8 @@ void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
   DCHECK_EQ(0, size % AllocatePageSize());
   int prot = GetProtectionFromMemoryPermission(access);
   int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  void* result = mmap(hint, size, prot, MAP_SHARED, fd, offset);
+  void* result =
+      mmap(hint, size, prot, MAP_SHARED, fd, static_cast<off_t>(offset));
   if (result == MAP_FAILED) return nullptr;
   return result;
 }
@@ -617,7 +618,7 @@ PlatformSharedMemoryHandle OS::CreateSharedMemoryHandleForTesting(size_t size) {
     if (fd != -1) CHECK_EQ(0, unlink(filename));
   }
   if (fd == -1) return kInvalidSharedMemoryHandle;
-  CHECK_EQ(0, ftruncate(fd, size));
+  CHECK_EQ(0, ftruncate(fd, static_cast<off_t>(size)));
   return SharedMemoryHandleFromFileDescriptor(fd);
 #else
   return kInvalidSharedMemoryHandle;
@@ -724,9 +725,11 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
             flags = MAP_SHARED;
           }
           void* const memory =
-              mmap(OS::GetRandomMmapAddr(), size, prot, flags, fileno(file), 0);
+              mmap(OS::GetRandomMmapAddr(), static_cast<size_t>(size), prot,
+                   flags, fileno(file), 0);
           if (memory != MAP_FAILED) {
-            return new PosixMemoryMappedFile(file, memory, size);
+            return new PosixMemoryMappedFile(file, memory,
+                                             static_cast<size_t>(size));
           }
         }
       }
@@ -926,7 +929,7 @@ int OS::VSNPrintF(char* str,
                   int length,
                   const char* format,
                   va_list args) {
-  int n = vsnprintf(str, length, format, args);
+  int n = vsnprintf(str, static_cast<size_t>(length), format, args);
   if (n < 0 || n >= length) {
     // If the length is zero, the assignment fails.
     if (length > 0)
@@ -995,8 +998,8 @@ bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
   DCHECK(Contains(address, size));
   int prot = GetProtectionFromMemoryPermission(access);
   int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, fd, offset) !=
-         MAP_FAILED;
+  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, fd,
+              static_cast<off_t>(offset)) != MAP_FAILED;
 }
 #endif  // !defined(V8_OS_MACOS)
 
@@ -1107,7 +1110,7 @@ bool Thread::Start() {
   memset(&attr, 0, sizeof(attr));
   result = pthread_attr_init(&attr);
   if (result != 0) return false;
-  size_t stack_size = stack_size_;
+  int stack_size = stack_size_;
   if (stack_size == 0) {
 #if V8_OS_DARWIN
     // Default on Mac OS X is 512kB -- bump up to 1MB
@@ -1118,7 +1121,7 @@ bool Thread::Start() {
 #endif
   }
   if (stack_size > 0) {
-    result = pthread_attr_setstacksize(&attr, stack_size);
+    result = pthread_attr_setstacksize(&attr, static_cast<size_t>(stack_size));
     if (result != 0) return pthread_attr_destroy(&attr), false;
   }
   {

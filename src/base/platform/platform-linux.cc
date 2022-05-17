@@ -60,7 +60,7 @@ void OS::SignalCodeMovingGC() {
   // it. This injects a GC marker into the stream of events generated
   // by the kernel and allows us to synchronize V8 code log and the
   // kernel log.
-  long size = sysconf(_SC_PAGESIZE);  // NOLINT(runtime/int)
+  size_t size = static_cast<size_t>(sysconf(_SC_PAGESIZE));
   FILE* f = fopen(OS::GetGCFakeMMapFile(), "w+");
   if (f == nullptr) {
     OS::PrintError("Failed to open %s\n", OS::GetGCFakeMMapFile());
@@ -160,7 +160,7 @@ base::Optional<MemoryRegion> MemoryRegion::FromMapsLine(const char* line) {
   }
   region.permissions[4] = '\0';
   region.inode = inode;
-  region.offset = offset;
+  region.offset = static_cast<off_t>(offset);
   region.dev = makedev(dev_major, dev_minor);
   region.pathname.assign(line + path_index);
 
@@ -261,10 +261,10 @@ std::vector<OS::SharedLibraryAddress> GetSharedLibraryAddresses(FILE* fp) {
       // Only adjust {start} based on {offset} if the file isn't the APK,
       // since we load the library directly from the APK and don't want to
       // apply the offset of the .so in the APK as the libraries offset.
-      start -= region.offset;
+      start -= static_cast<size_t>(region.offset);
     }
 #else
-    start -= region.offset;
+    start -= static_cast<size_t>(region.offset);
 #endif
     result.emplace_back(region.pathname, start, region.end);
   }
@@ -331,7 +331,8 @@ bool OS::RemapPages(const void* address, size_t size, void* new_address,
   }
 
   size_t offset_in_mapping = address_addr - enclosing_region.start;
-  size_t offset_in_file = enclosing_region.offset + offset_in_mapping;
+  off_t offset_in_file =
+      enclosing_region.offset + static_cast<off_t>(offset_in_mapping);
   int protection = GetProtectionFromMemoryPermission(access);
 
   void* mapped_address = mmap(new_address, size, protection,

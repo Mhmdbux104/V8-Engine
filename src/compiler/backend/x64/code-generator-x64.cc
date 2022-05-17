@@ -4631,7 +4631,7 @@ void CodeGenerator::FinishFrame(Frame* frame) {
   const DoubleRegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (!saves_fp.is_empty()) {  // Save callee-saved XMM registers.
     frame->AlignSavedCalleeRegisterSlots();
-    const uint32_t saves_fp_count = saves_fp.Count();
+    const int saves_fp_count = saves_fp.Count();
     frame->AllocateSavedCalleeRegisterSlots(
         saves_fp_count * (kQuadWordSize / kSystemPointerSize));
   }
@@ -4743,7 +4743,7 @@ void CodeGenerator::AssembleConstructFrame() {
   }
 
   if (!saves_fp.is_empty()) {  // Save callee-saved XMM registers.
-    const uint32_t saves_fp_count = saves_fp.Count();
+    const int saves_fp_count = saves_fp.Count();
     const int stack_size = saves_fp_count * kQuadWordSize;
     // Adjust the stack pointer.
     __ AllocateStackSpace(stack_size);
@@ -4783,7 +4783,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   }
   const DoubleRegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (!saves_fp.is_empty()) {
-    const uint32_t saves_fp_count = saves_fp.Count();
+    const int saves_fp_count = saves_fp.Count();
     const int stack_size = saves_fp_count * kQuadWordSize;
     // Load the registers from the stack.
     int slot_idx = 0;

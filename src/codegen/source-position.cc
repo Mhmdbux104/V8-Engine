@@ -51,7 +51,8 @@ std::vector<SourcePositionInfo> SourcePosition::InliningStack(
   SourcePosition pos = *this;
   std::vector<SourcePositionInfo> stack;
   while (pos.isInlined()) {
-    const auto& inl = cinfo->inlined_functions()[pos.InliningId()];
+    const auto& inl =
+        cinfo->inlined_functions()[static_cast<size_t>(pos.InliningId())];
     stack.push_back(SourcePositionInfo(pos, inl.shared_info));
     pos = inl.position.position;
   }

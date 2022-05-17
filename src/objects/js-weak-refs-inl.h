@@ -41,7 +41,8 @@ void JSFinalizationRegistry::RegisterWeakCellWithUnregisterToken(
   // Unregister tokens are held weakly as objects are often their own
   // unregister token. To avoid using an ephemeron map, the map for token
   // lookup is keyed on the token's identity hash instead of the token itself.
-  uint32_t key = weak_cell->unregister_token().GetOrCreateHash(isolate).value();
+  uint32_t key = static_cast<uint32_t>(
+      weak_cell->unregister_token().GetOrCreateHash(isolate).value());
   InternalIndex entry = key_map->FindEntry(isolate, key);
   if (entry.is_found()) {
     Object value = key_map->ValueAt(entry);
@@ -85,7 +86,7 @@ bool JSFinalizationRegistry::RemoveUnregisterToken(
   if (hash.IsUndefined(isolate)) {
     return false;
   }
-  uint32_t key = Smi::ToInt(hash);
+  uint32_t key = static_cast<uint32_t>(Smi::ToInt(hash));
   InternalIndex entry = key_map.FindEntry(isolate, key);
   if (entry.is_not_found()) {
     return false;

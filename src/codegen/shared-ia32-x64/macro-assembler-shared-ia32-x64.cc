@@ -32,7 +32,7 @@ void SharedTurboAssembler::Move(Register dst, uint32_t src) {
 #if V8_TARGET_ARCH_IA32
   mov(dst, Immediate(src));
 #elif V8_TARGET_ARCH_X64
-  movl(dst, Immediate(src));
+  movl(dst, Immediate(static_cast<int32_t>(src)));
 #else
 #error Unsupported target architecture.
 #endif
@@ -411,7 +411,7 @@ void SharedTurboAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
   uint8_t shift = truncate_to_int3(src2);
   Psllw(dst, src1, byte{shift});
 
-  uint8_t bmask = static_cast<uint8_t>(0xff << shift);
+  uint32_t bmask = static_cast<uint32_t>(static_cast<uint8_t>(0xff << shift));
   uint32_t mask = bmask << 24 | bmask << 16 | bmask << 8 | bmask;
   Move(tmp1, mask);
   Movd(tmp2, tmp1);
@@ -495,7 +495,7 @@ void SharedTurboAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
   uint8_t shift = truncate_to_int3(src2);
   Psrlw(dst, src1, shift);
 
-  uint8_t bmask = 0xff >> shift;
+  uint32_t bmask = 0xffu >> shift;
   uint32_t mask = bmask << 24 | bmask << 16 | bmask << 8 | bmask;
   Move(tmp1, mask);
   Movd(tmp2, tmp1);

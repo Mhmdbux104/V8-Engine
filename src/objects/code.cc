@@ -77,7 +77,7 @@ Address OffHeapInstructionEnd(HeapObject code, Builtin builtin) {
 
 int OffHeapInstructionSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.InstructionSizeOfBuiltin(builtin);
+  return static_cast<int>(d.InstructionSizeOfBuiltin(builtin));
 }
 
 Address OffHeapMetadataStart(HeapObject code, Builtin builtin) {
@@ -92,7 +92,7 @@ Address OffHeapMetadataEnd(HeapObject code, Builtin builtin) {
 
 int OffHeapMetadataSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.MetadataSizeOfBuiltin(builtin);
+  return static_cast<int>(d.MetadataSizeOfBuiltin(builtin));
 }
 
 Address OffHeapSafepointTableAddress(HeapObject code, Builtin builtin) {
@@ -102,7 +102,7 @@ Address OffHeapSafepointTableAddress(HeapObject code, Builtin builtin) {
 
 int OffHeapSafepointTableSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.SafepointTableSizeOf(builtin);
+  return static_cast<int>(d.SafepointTableSizeOf(builtin));
 }
 
 Address OffHeapHandlerTableAddress(HeapObject code, Builtin builtin) {
@@ -112,7 +112,7 @@ Address OffHeapHandlerTableAddress(HeapObject code, Builtin builtin) {
 
 int OffHeapHandlerTableSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.HandlerTableSizeOf(builtin);
+  return static_cast<int>(d.HandlerTableSizeOf(builtin));
 }
 
 Address OffHeapConstantPoolAddress(HeapObject code, Builtin builtin) {
@@ -122,7 +122,7 @@ Address OffHeapConstantPoolAddress(HeapObject code, Builtin builtin) {
 
 int OffHeapConstantPoolSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.ConstantPoolSizeOf(builtin);
+  return static_cast<int>(d.ConstantPoolSizeOf(builtin));
 }
 
 Address OffHeapCodeCommentsAddress(HeapObject code, Builtin builtin) {
@@ -132,7 +132,7 @@ Address OffHeapCodeCommentsAddress(HeapObject code, Builtin builtin) {
 
 int OffHeapCodeCommentsSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.CodeCommentsSizeOf(builtin);
+  return static_cast<int>(d.CodeCommentsSizeOf(builtin));
 }
 
 Address OffHeapUnwindingInfoAddress(HeapObject code, Builtin builtin) {
@@ -142,7 +142,7 @@ Address OffHeapUnwindingInfoAddress(HeapObject code, Builtin builtin) {
 
 int OffHeapUnwindingInfoSize(HeapObject code, Builtin builtin) {
   EmbeddedData d = EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(code);
-  return d.UnwindingInfoSizeOf(builtin);
+  return static_cast<int>(d.UnwindingInfoSizeOf(builtin));
 }
 
 void Code::ClearEmbeddedObjects(Heap* heap) {
@@ -163,7 +163,8 @@ void Code::Relocate(intptr_t delta) {
 }
 
 void Code::FlushICache() const {
-  FlushInstructionCache(raw_instruction_start(), raw_instruction_size());
+  FlushInstructionCache(raw_instruction_start(),
+                        static_cast<size_t>(raw_instruction_size()));
 }
 
 void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
@@ -173,7 +174,8 @@ void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
   CopyBytes(reinterpret_cast<byte*>(raw_instruction_start()), desc.buffer,
             static_cast<size_t>(desc.instr_size));
   // TODO(jgruber,v8:11036): Merge with the above.
-  CopyBytes(reinterpret_cast<byte*>(raw_instruction_start() + desc.instr_size),
+  CopyBytes(reinterpret_cast<byte*>(raw_instruction_start() +
+                                    static_cast<size_t>(desc.instr_size)),
             desc.unwinding_info, static_cast<size_t>(desc.unwinding_info_size));
 
   // Copy reloc info.
@@ -207,8 +209,8 @@ void Code::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
       it.rinfo()->set_target_runtime_entry(p, UPDATE_WRITE_BARRIER,
                                            SKIP_ICACHE_FLUSH);
     } else {
-      intptr_t delta =
-          raw_instruction_start() - reinterpret_cast<Address>(desc.buffer);
+      intptr_t delta = static_cast<intptr_t>(
+          raw_instruction_start() - reinterpret_cast<Address>(desc.buffer));
       it.rinfo()->apply(delta);
     }
   }
@@ -277,7 +279,8 @@ bool Code::CanDeoptAt(Isolate* isolate, Address pc) {
   Address code_start_address = InstructionStart(isolate, pc);
   for (int i = 0; i < deopt_data.DeoptCount(); i++) {
     if (deopt_data.Pc(i).value() == -1) continue;
-    Address address = code_start_address + deopt_data.Pc(i).value();
+    Address address =
+        code_start_address + static_cast<size_t>(deopt_data.Pc(i).value());
     if (address == pc &&
         deopt_data.GetBytecodeOffset(i) != BytecodeOffset::None()) {
       return true;
@@ -506,7 +509,7 @@ void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   os << "address = " << reinterpret_cast<void*>(ptr()) << "\n\n";
 
   if (is_off_heap_trampoline()) {
-    int trampoline_size = raw_instruction_size();
+    size_t trampoline_size = static_cast<size_t>(raw_instruction_size());
     os << "Trampoline (size = " << trampoline_size << ")\n";
     DisassembleCodeRange(isolate, os, *this, raw_instruction_start(),
                          trampoline_size, current_pc);
@@ -514,7 +517,7 @@ void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   }
 
   {
-    int code_size = InstructionSize();
+    size_t code_size = static_cast<size_t>(InstructionSize());
     os << "Instructions (size = " << code_size << ")\n";
     DisassembleCodeRange(isolate, os, *this, InstructionStart(), code_size,
                          current_pc);
@@ -629,13 +632,15 @@ void BytecodeArray::Disassemble(std::ostream& os) {
     } else {
       os << "         ";
     }
-    Address current_address = base_address + iterator.current_offset();
+    Address current_address =
+        base_address + static_cast<size_t>(iterator.current_offset());
     os << reinterpret_cast<const void*>(current_address) << " @ "
        << std::setw(4) << iterator.current_offset() << " : ";
     interpreter::BytecodeDecoder::Decode(
         os, reinterpret_cast<byte*>(current_address));
     if (interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
-      Address jump_target = base_address + iterator.GetJumpTargetOffset();
+      Address jump_target =
+          base_address + static_cast<size_t>(iterator.GetJumpTargetOffset());
       os << " (" << reinterpret_cast<void*>(jump_target) << " @ "
          << iterator.GetJumpTargetOffset() << ")";
     }
@@ -687,14 +692,15 @@ void BytecodeArray::CopyBytecodesTo(BytecodeArray to) {
   DCHECK_EQ(from.length(), to.length());
   CopyBytes(reinterpret_cast<byte*>(to.GetFirstBytecodeAddress()),
             reinterpret_cast<byte*>(from.GetFirstBytecodeAddress()),
-            from.length());
+            static_cast<size_t>(from.length()));
 }
 
 void BytecodeArray::MakeOlder() {
   // BytecodeArray is aged in concurrent marker.
   // The word must be completely within the byte code array.
   Address age_addr = address() + kBytecodeAgeOffset;
-  DCHECK_LE(RoundDown(age_addr, kTaggedSize) + kTaggedSize, address() + Size());
+  DCHECK_LE(RoundDown(age_addr, kTaggedSize) + kTaggedSize,
+            address() + static_cast<size_t>(Size()));
   Age age = bytecode_age();
   if (age < kLastBytecodeAge) {
     static_assert(kBytecodeAgeSize == kUInt16Size);
@@ -778,8 +784,8 @@ Handle<DependentCode> DependentCode::InsertWeakCode(
 
   MaybeObjectHandle code_slot(HeapObjectReference::Weak(ToCodeT(*code)),
                               isolate);
-  MaybeObjectHandle group_slot(MaybeObject::FromSmi(Smi::FromInt(groups)),
-                               isolate);
+  MaybeObjectHandle group_slot(
+      MaybeObject::FromSmi(Smi::FromInt(static_cast<int>(groups))), isolate);
   entries = Handle<DependentCode>::cast(
       WeakArrayList::AddToEnd(isolate, entries, code_slot, group_slot));
   return entries;
@@ -791,7 +797,7 @@ Handle<DependentCode> DependentCode::New(Isolate* isolate,
   Handle<DependentCode> result = Handle<DependentCode>::cast(
       isolate->factory()->NewWeakArrayList(LengthFor(1), AllocationType::kOld));
   result->Set(0, HeapObjectReference::Weak(ToCodeT(*code)));
-  result->Set(1, Smi::FromInt(groups));
+  result->Set(1, Smi::FromInt(static_cast<int>(groups)));
   return result;
 }
 

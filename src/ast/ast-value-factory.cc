@@ -123,7 +123,7 @@ bool AstRawString::Equal(const AstRawString* lhs, const AstRawString* rhs) {
   if (lhs->length() == 0) return true;
   const unsigned char* l = lhs->raw_data();
   const unsigned char* r = rhs->raw_data();
-  size_t length = rhs->length();
+  size_t length = static_cast<size_t>(rhs->length());
   if (lhs->is_one_byte()) {
     if (rhs->is_one_byte()) {
       return CompareCharsEqualUnsigned(reinterpret_cast<const uint8_t*>(l),
@@ -153,7 +153,7 @@ int AstRawString::Compare(const AstRawString* lhs, const AstRawString* rhs) {
 
   const unsigned char* lhs_data = lhs->raw_data();
   const unsigned char* rhs_data = rhs->raw_data();
-  size_t length = std::min(lhs->length(), rhs->length());
+  size_t length = static_cast<size_t>(std::min(lhs->length(), rhs->length()));
 
   // Code point order by contents.
   if (lhs->is_one_byte()) {
@@ -240,7 +240,7 @@ Handle<String> AstConsString::AllocateFlat(IsolateT* isolate) const {
          current = current->next) {
       int length = current->string->length();
       dest -= length;
-      CopyChars(dest, current->string->raw_data(), length);
+      CopyChars(dest, current->string->raw_data(), static_cast<size_t>(length));
     }
     DCHECK_EQ(dest, result->GetChars(
                         no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()));
@@ -260,11 +260,11 @@ Handle<String> AstConsString::AllocateFlat(IsolateT* isolate) const {
     int length = current->string->length();
     dest -= length;
     if (current->string->is_one_byte()) {
-      CopyChars(dest, current->string->raw_data(), length);
+      CopyChars(dest, current->string->raw_data(), static_cast<size_t>(length));
     } else {
       CopyChars(dest,
                 reinterpret_cast<const uint16_t*>(current->string->raw_data()),
-                length);
+                static_cast<size_t>(length));
     }
   }
   DCHECK_EQ(dest, result->GetChars(
@@ -300,8 +300,7 @@ AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
   {                                                                          \
     const char* data = str;                                                  \
     base::Vector<const uint8_t> literal(                                     \
-        reinterpret_cast<const uint8_t*>(data),                              \
-        static_cast<int>(strlen(data)));                                     \
+        reinterpret_cast<const uint8_t*>(data), strlen(data));               \
     uint32_t raw_hash_field = StringHasher::HashSequentialString<uint8_t>(   \
         literal.begin(), literal.length(), hash_seed_);                      \
     name##_string_ = zone_.New<AstRawString>(true, literal, raw_hash_field); \
@@ -396,7 +395,7 @@ const AstRawString* AstValueFactory::GetString(
       &key, key.Hash(),
       [&]() {
         // Copy literal contents for later comparison.
-        int length = literal_bytes.length();
+        size_t length = static_cast<size_t>(literal_bytes.length());
         byte* new_literal_bytes = ast_raw_string_zone()->NewArray<byte>(length);
         memcpy(new_literal_bytes, literal_bytes.begin(), length);
         AstRawString* new_string = ast_raw_string_zone()->New<AstRawString>(

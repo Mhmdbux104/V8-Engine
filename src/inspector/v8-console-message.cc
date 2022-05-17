@@ -241,8 +241,8 @@ void V8ConsoleMessage::reportToFrontend(
           .setLevel(level)
           .setText(m_message)
           .build();
-  if (m_lineNumber) result->setLine(m_lineNumber);
-  if (m_columnNumber) result->setColumn(m_columnNumber);
+  if (m_lineNumber) result->setLine(static_cast<int>(m_lineNumber));
+  if (m_columnNumber) result->setColumn(static_cast<int>(m_columnNumber));
   if (!m_url.isEmpty()) result->setUrl(m_url);
   frontend->messageAdded(std::move(result));
 }
@@ -319,13 +319,16 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     if (!inspector->hasConsoleMessageStorage(contextGroupId)) return;
     std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
         protocol::Runtime::ExceptionDetails::create()
-            .setExceptionId(m_exceptionId)
+            .setExceptionId(static_cast<int>(m_exceptionId))
             .setText(exception ? m_message : m_detailedMessage)
-            .setLineNumber(m_lineNumber ? m_lineNumber - 1 : 0)
-            .setColumnNumber(m_columnNumber ? m_columnNumber - 1 : 0)
+            .setLineNumber(m_lineNumber ? static_cast<int>(m_lineNumber - 1)
+                                        : 0)
+            .setColumnNumber(
+                m_columnNumber ? static_cast<int>(m_columnNumber - 1) : 0)
             .build();
-    if (m_scriptId)
+    if (m_scriptId) {
       exceptionDetails->setScriptId(String16::fromInteger(m_scriptId));
+    }
     if (!m_url.isEmpty()) exceptionDetails->setUrl(m_url);
     if (m_stackTrace) {
       exceptionDetails->setStackTrace(
@@ -340,7 +343,8 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     return;
   }
   if (m_origin == V8MessageOrigin::kRevokedException) {
-    frontend->exceptionRevoked(m_message, m_revokedExceptionId);
+    frontend->exceptionRevoked(m_message,
+                               static_cast<int>(m_revokedExceptionId));
     return;
   }
   if (m_origin == V8MessageOrigin::kConsole) {
@@ -434,8 +438,9 @@ std::unique_ptr<V8ConsoleMessage> V8ConsoleMessage::createForConsoleAPI(
       new V8ConsoleMessage(V8MessageOrigin::kConsole, timestamp, String16()));
   if (stackTrace && !stackTrace->isEmpty()) {
     message->m_url = toString16(stackTrace->topSourceURL());
-    message->m_lineNumber = stackTrace->topLineNumber();
-    message->m_columnNumber = stackTrace->topColumnNumber();
+    message->m_lineNumber = static_cast<uint32_t>(stackTrace->topLineNumber());
+    message->m_columnNumber =
+        static_cast<uint32_t>(stackTrace->topColumnNumber());
   }
   message->m_stackTrace = std::move(stackTrace);
   message->m_consoleContext = consoleContext;

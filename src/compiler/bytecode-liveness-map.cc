@@ -11,8 +11,8 @@ namespace compiler {
 std::string ToString(const BytecodeLivenessState& liveness) {
   std::string out;
   out.resize(liveness.register_count() + 1);
-  for (int i = 0; i < liveness.register_count(); ++i) {
-    if (liveness.RegisterIsLive(i)) {
+  for (size_t i = 0; i < liveness.register_count(); ++i) {
+    if (liveness.RegisterIsLive(static_cast<int>(i))) {
       out[i] = 'L';
     } else {
       out[i] = '.';

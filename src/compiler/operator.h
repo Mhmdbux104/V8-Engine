@@ -99,13 +99,13 @@ class V8_EXPORT_PRIVATE Operator : public NON_EXPORTED_BASE(ZoneObject) {
   Properties properties() const { return properties_; }
 
   // TODO(titzer): convert return values here to size_t.
-  int ValueInputCount() const { return value_in_; }
-  int EffectInputCount() const { return effect_in_; }
-  int ControlInputCount() const { return control_in_; }
+  int ValueInputCount() const { return static_cast<int>(value_in_); }
+  int EffectInputCount() const { return static_cast<int>(effect_in_); }
+  int ControlInputCount() const { return static_cast<int>(control_in_); }
 
-  int ValueOutputCount() const { return value_out_; }
-  int EffectOutputCount() const { return effect_out_; }
-  int ControlOutputCount() const { return control_out_; }
+  int ValueOutputCount() const { return static_cast<int>(value_out_); }
+  int EffectOutputCount() const { return static_cast<int>(effect_out_); }
+  int ControlOutputCount() const { return static_cast<int>(control_out_); }
 
   static size_t ZeroIfEliminatable(Properties properties) {
     return (properties & kEliminatable) == kEliminatable ? 0 : 1;

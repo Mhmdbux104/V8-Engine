@@ -137,7 +137,7 @@ void AsmJsScanner::Next() {
         SIMPLE_SINGLE_TOKEN_LIST(V)
 #undef V
         // Use fixed token IDs for ASCII.
-        token_ = ch;
+        token_ = static_cast<token_t>(ch);
         return;
 
       default:
@@ -227,7 +227,7 @@ void AsmJsScanner::ConsumeIdentifier(base::uc32 ch) {
   // Consume characters while still part of the identifier.
   identifier_string_.clear();
   while (IsIdentifierPart(ch)) {
-    identifier_string_ += ch;
+    identifier_string_ += static_cast<char>(ch);
     ch = stream_->Advance();
   }
   // Go back one for next time.
@@ -273,7 +273,7 @@ void AsmJsScanner::ConsumeIdentifier(base::uc32 ch) {
 
 void AsmJsScanner::ConsumeNumber(base::uc32 ch) {
   std::string number;
-  number.assign(1, ch);
+  number.assign(1, static_cast<char>(ch));
   bool has_dot = ch == '.';
   bool has_prefix = false;
   for (;;) {
@@ -291,7 +291,7 @@ void AsmJsScanner::ConsumeNumber(base::uc32 ch) {
       if (ch == 'b' || ch == 'o' || ch == 'x') {
         has_prefix = true;
       }
-      number.push_back(ch);
+      number.push_back(static_cast<char>(ch));
     } else {
       break;
     }
@@ -419,7 +419,7 @@ void AsmJsScanner::ConsumeCompareOrShift(base::uc32 ch) {
     }
   } else {
     stream_->Back();
-    token_ = ch;
+    token_ = static_cast<token_t>(ch);
   }
 }
 

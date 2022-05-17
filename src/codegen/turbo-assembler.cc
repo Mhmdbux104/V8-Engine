@@ -68,7 +68,7 @@ void TurboAssemblerBase::IndirectLoadConstant(Register destination,
     uint32_t index = builder->AddObject(object);
 
     // Slow load from the constants table.
-    LoadFromConstantsTable(destination, index);
+    LoadFromConstantsTable(destination, static_cast<int>(index));
   }
 }
 
@@ -117,7 +117,7 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
   CHECK(!v.is_from_api());
 
   return IsolateData::external_reference_table_offset() +
-         ExternalReferenceTable::OffsetOfEntry(v.index());
+         static_cast<int32_t>(ExternalReferenceTable::OffsetOfEntry(v.index()));
 }
 
 // static

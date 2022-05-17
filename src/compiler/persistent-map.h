@@ -204,7 +204,8 @@ class PersistentMap<Key, Value, Hasher>::HashValue {
 
   Bit operator[](int pos) const {
     DCHECK_LT(pos, kHashBits);
-    return bits_ & (static_cast<decltype(bits_)>(1) << (kHashBits - pos - 1))
+    return bits_ & (static_cast<decltype(bits_)>(1)
+                    << (kHashBits - static_cast<size_t>(pos) - 1))
                ? kRight
                : kLeft;
   }
@@ -248,14 +249,16 @@ class PersistentMap<Key, Value, Hasher>::iterator {
         return *this;
       }
       --level_;
-      while (current_->key_hash[level_] == kRight || path_[level_] == nullptr) {
+      while (current_->key_hash[level_] == kRight ||
+             path_[static_cast<size_t>(level_)] == nullptr) {
         if (level_ == 0) {
           *this = end(def_value_);
           return *this;
         }
         --level_;
       }
-      const FocusedTree* first_right_alternative = path_[level_];
+      const FocusedTree* first_right_alternative =
+          path_[static_cast<size_t>(level_)];
       level_++;
       current_ = FindLeftmost(first_right_alternative, &level_, &path_);
       if (current_->more) {
@@ -393,8 +396,9 @@ void PersistentMap<Key, Value, Hasher>::Set(Key key, Value value) {
     more->erase(key);
     more->emplace(key, value);
   }
-  size_t size = sizeof(FocusedTree) +
-                std::max(0, length - 1) * sizeof(const FocusedTree*);
+  size_t size =
+      sizeof(FocusedTree) +
+      static_cast<size_t>(std::max(0, length - 1)) * sizeof(const FocusedTree*);
   FocusedTree* tree = new (zone_->Allocate<FocusedTree>(size))
       FocusedTree{KeyValue(std::move(key), std::move(value)),
                   static_cast<int8_t>(length),
@@ -402,7 +406,7 @@ void PersistentMap<Key, Value, Hasher>::Set(Key key, Value value) {
                   more,
                   {}};
   for (int i = 0; i < length; ++i) {
-    tree->path(i) = path[i];
+    tree->path(i) = path[static_cast<size_t>(i)];
   }
   *this = PersistentMap(tree, zone_, def_value_);
 }
@@ -432,16 +436,17 @@ PersistentMap<Key, Value, Hasher>::FindHash(
   while (tree && hash != tree->key_hash) {
     int map_length = tree->length;
     while ((hash ^ tree->key_hash)[level] == 0) {
-      (*path)[level] = level < map_length ? tree->path(level) : nullptr;
+      (*path)[static_cast<size_t>(level)] =
+          level < map_length ? tree->path(level) : nullptr;
       ++level;
     }
-    (*path)[level] = tree;
+    (*path)[static_cast<size_t>(level)] = tree;
     tree = level < tree->length ? tree->path(level) : nullptr;
     ++level;
   }
   if (tree) {
     while (level < tree->length) {
-      (*path)[level] = tree->path(level);
+      (*path)[static_cast<size_t>(level)] = tree->path(level);
       ++level;
     }
   }
@@ -491,12 +496,12 @@ PersistentMap<Key, Value, Hasher>::FindLeftmost(
   const FocusedTree* current = start;
   while (*level < current->length) {
     if (const FocusedTree* left_child = GetChild(current, *level, kLeft)) {
-      (*path)[*level] = GetChild(current, *level, kRight);
+      (*path)[static_cast<size_t>(*level)] = GetChild(current, *level, kRight);
       current = left_child;
       ++*level;
     } else if (const FocusedTree* right_child =
                    GetChild(current, *level, kRight)) {
-      (*path)[*level] = GetChild(current, *level, kLeft);
+      (*path)[static_cast<size_t>(*level)] = GetChild(current, *level, kLeft);
       current = right_child;
       ++*level;
     } else {

@@ -517,12 +517,12 @@ class LocationOperand : public InstructionOperand {
 
   Register GetRegister() const {
     DCHECK(IsRegister());
-    return Register::from_code(register_code());
+    return Register::from_code(static_cast<int8_t>(register_code()));
   }
 
   FloatRegister GetFloatRegister() const {
     DCHECK(IsFloatRegister());
-    return FloatRegister::from_code(register_code());
+    return FloatRegister::from_code(static_cast<int8_t>(register_code()));
   }
 
   DoubleRegister GetDoubleRegister() const {
@@ -530,12 +530,12 @@ class LocationOperand : public InstructionOperand {
     // are all the same type, it's convenient to treat everything as a
     // DoubleRegister, so be lax about type checking here.
     DCHECK(IsFPRegister());
-    return DoubleRegister::from_code(register_code());
+    return DoubleRegister::from_code(static_cast<int8_t>(register_code()));
   }
 
   Simd128Register GetSimd128Register() const {
     DCHECK(IsSimd128Register());
-    return Simd128Register::from_code(register_code());
+    return Simd128Register::from_code(static_cast<int8_t>(register_code()));
   }
 
   LocationKind location_kind() const {
@@ -920,9 +920,8 @@ class V8_EXPORT_PRIVATE Instruction final {
 
     size_t total_extra_ops = output_count + input_count + temp_count;
     if (total_extra_ops != 0) total_extra_ops--;
-    int size = static_cast<int>(
-        RoundUp(sizeof(Instruction), sizeof(InstructionOperand)) +
-        total_extra_ops * sizeof(InstructionOperand));
+    size_t size = RoundUp(sizeof(Instruction), sizeof(InstructionOperand)) +
+                  total_extra_ops * sizeof(InstructionOperand);
     return new (zone->Allocate<Instruction>(size)) Instruction(
         opcode, output_count, outputs, input_count, inputs, temp_count, temps);
   }
@@ -1358,8 +1357,9 @@ class StateValueList {
     fields_.insert(fields_.end(), num, StateValueDescriptor::OptimizedOut());
   }
   void PushCachedSlice(const Slice& cached) {
-    fields_.insert(fields_.end(), cached.start_position,
-                   cached.start_position + cached.fields_count);
+    fields_.insert(
+        fields_.end(), cached.start_position,
+        cached.start_position + static_cast<int>(cached.fields_count));
   }
 
   // Returns a Slice representing the (non-nested) fields in StateValueList from
@@ -1367,7 +1367,8 @@ class StateValueList {
   Slice MakeSlice(size_t values_start) {
     DCHECK(!HasNestedFieldsAfter(values_start));
     size_t fields_count = fields_.size() - values_start;
-    return Slice(fields_.begin() + values_start, fields_count);
+    return Slice(fields_.begin() + static_cast<int>(values_start),
+                 fields_count);
   }
 
   iterator begin() { return iterator(fields_.begin(), nested_.begin()); }
@@ -1375,7 +1376,7 @@ class StateValueList {
 
  private:
   bool HasNestedFieldsAfter(size_t values_start) {
-    auto it = fields_.begin() + values_start;
+    auto it = fields_.begin() + static_cast<int>(values_start);
     for (; it != fields_.end(); it++) {
       if (it->IsNested()) return true;
     }
@@ -1730,7 +1731,7 @@ class V8_EXPORT_PRIVATE InstructionSequence final
   Instruction* InstructionAt(int index) const {
     DCHECK_LE(0, index);
     DCHECK_GT(instructions_.size(), index);
-    return instructions_[index];
+    return instructions_[static_cast<size_t>(index)];
   }
 
   Isolate* isolate() const { return isolate_; }
@@ -1801,13 +1802,13 @@ class V8_EXPORT_PRIVATE InstructionSequence final
         int index = op->indexed_value();
         DCHECK_LE(0, index);
         DCHECK_GT(rpo_immediates_.size(), index);
-        return Constant(rpo_immediates_[index]);
+        return Constant(rpo_immediates_[static_cast<size_t>(index)]);
       }
       case ImmediateOperand::INDEXED_IMM: {
         int index = op->indexed_value();
         DCHECK_LE(0, index);
         DCHECK_GT(immediates_.size(), index);
-        return immediates_[index];
+        return immediates_[static_cast<size_t>(index)];
       }
     }
     UNREACHABLE();

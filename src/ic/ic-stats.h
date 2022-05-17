@@ -43,13 +43,13 @@ struct ICInfo {
   // Whether map is a dictionary map.
   bool is_dictionary_map;
   // Number of own descriptors.
-  unsigned number_of_own_descriptors;
+  int number_of_own_descriptors;
   std::string instance_type;
 };
 
 class ICStats {
  public:
-  const int MAX_IC_INFO = 4096;
+  const size_t MAX_IC_INFO = 4096;
 
   ICStats();
   void Dump();
@@ -72,7 +72,7 @@ class ICStats {
   std::unordered_map<Address, std::unique_ptr<char[]>> script_name_map_;
   // Keys are JSFunction pointers; uses raw Address to keep includes light.
   std::unordered_map<Address, std::unique_ptr<char[]>> function_name_map_;
-  int pos_;
+  size_t pos_;
 };
 
 }  // namespace internal

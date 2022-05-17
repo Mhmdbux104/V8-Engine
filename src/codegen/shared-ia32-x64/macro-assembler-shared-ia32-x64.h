@@ -498,13 +498,17 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
                    base::Optional<CpuFeature> feature = base::nullopt) {
     if (CpuFeatures::IsSupported(AVX)) {
       CpuFeatureScope scope(assm, AVX);
-      if (load_pc_offset) *load_pc_offset = assm->pc_offset();
+      if (load_pc_offset) {
+        *load_pc_offset = static_cast<uint32_t>(assm->pc_offset());
+      }
       (assm->*avx)(dst, src1, src2, imm8);
       return;
     }
 
     if (dst != src1) assm->movaps(dst, src1);
-    if (load_pc_offset) *load_pc_offset = assm->pc_offset();
+    if (load_pc_offset) {
+      *load_pc_offset = static_cast<uint32_t>(assm->pc_offset());
+    }
     if (feature.has_value()) {
       DCHECK(CpuFeatures::IsSupported(*feature));
       CpuFeatureScope scope(assm, *feature);

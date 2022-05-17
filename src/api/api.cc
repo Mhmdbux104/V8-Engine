@@ -604,8 +604,9 @@ StartupData SnapshotCreator::CreateBlob(
   DCHECK(!data->created_);
   DCHECK(!data->default_context_.IsEmpty());
 
-  const int num_additional_contexts = static_cast<int>(data->contexts_.Size());
-  const int num_contexts = num_additional_contexts + 1;  // The default context.
+  const size_t num_additional_contexts = data->contexts_.Size();
+  // The default context.
+  const size_t num_contexts = num_additional_contexts + 1;
 
   // Create and store lists of embedder-provided data needed during
   // serialization.
@@ -617,19 +618,19 @@ StartupData SnapshotCreator::CreateBlob(
     // Convert lists of context-dependent data to FixedArray.
     ConvertSerializedObjectsToFixedArray(
         data->default_context_.Get(data->isolate_));
-    for (int i = 0; i < num_additional_contexts; i++) {
+    for (size_t i = 0; i < num_additional_contexts; i++) {
       ConvertSerializedObjectsToFixedArray(data->contexts_.Get(i));
     }
 
     // We need to store the global proxy size upfront in case we need the
     // bootstrapper to create a global proxy before we deserialize the context.
     i::Handle<i::FixedArray> global_proxy_sizes =
-        i_isolate->factory()->NewFixedArray(num_additional_contexts,
-                                            i::AllocationType::kOld);
-    for (int i = 0; i < num_additional_contexts; i++) {
+        i_isolate->factory()->NewFixedArray(
+            static_cast<int>(num_additional_contexts), i::AllocationType::kOld);
+    for (size_t i = 0; i < num_additional_contexts; i++) {
       i::Handle<i::Context> context =
           v8::Utils::OpenHandle(*data->contexts_.Get(i));
-      global_proxy_sizes->set(i,
+      global_proxy_sizes->set(static_cast<int>(i),
                               i::Smi::FromInt(context->global_proxy().Size()));
     }
     i_isolate->heap()->SetSerializedGlobalProxySizes(*global_proxy_sizes);
@@ -664,7 +665,7 @@ StartupData SnapshotCreator::CreateBlob(
     contexts.push_back(
         *v8::Utils::OpenHandle(*data->default_context_.Get(data->isolate_)));
     data->default_context_.Reset();
-    for (int i = 0; i < num_additional_contexts; i++) {
+    for (size_t i = 0; i < num_additional_contexts; i++) {
       i::Handle<i::Context> context =
           v8::Utils::OpenHandle(*data->contexts_.Get(i));
       contexts.push_back(*context);
@@ -681,7 +682,7 @@ StartupData SnapshotCreator::CreateBlob(
   embedder_fields_serializers.reserve(num_contexts);
   embedder_fields_serializers.push_back(
       data->default_embedder_fields_serializer_);
-  for (int i = 0; i < num_additional_contexts; i++) {
+  for (size_t i = 0; i < num_additional_contexts; i++) {
     embedder_fields_serializers.push_back(
         data->embedder_fields_serializers_[i]);
   }
@@ -765,8 +766,8 @@ Extension::Extension(const char* name, const char* source, int dep_count,
                      const char** deps, int source_length)
     : name_(name),
       source_length_(source_length >= 0
-                         ? source_length
-                         : (source ? static_cast<int>(strlen(source)) : 0)),
+                         ? static_cast<size_t>(source_length)
+                         : (source ? strlen(source) : 0u)),
       dep_count_(dep_count),
       deps_(deps),
       auto_enable_(false) {
@@ -1385,8 +1386,9 @@ Local<FunctionTemplate> FunctionTemplate::New(
       Local<Private>(), side_effect_type,
       c_function ? MemorySpan<const CFunction>{c_function, 1}
                  : MemorySpan<const CFunction>{},
-      instance_type, allowed_receiver_instance_type_range_start,
-      allowed_receiver_instance_type_range_end);
+      static_cast<uint8_t>(instance_type),
+      static_cast<uint8_t>(allowed_receiver_instance_type_range_start),
+      static_cast<uint8_t>(allowed_receiver_instance_type_range_end));
 }
 
 Local<FunctionTemplate> FunctionTemplate::NewWithCFunctionOverloads(
@@ -2483,7 +2485,7 @@ Local<Module> Module::CreateSyntheticModule(
       static_cast<int>(export_names.size()));
   for (int i = 0; i < i_export_names->length(); ++i) {
     i::Handle<i::String> str = i_isolate->factory()->InternalizeString(
-        Utils::OpenHandle(*export_names[i]));
+        Utils::OpenHandle(*export_names[static_cast<size_t>(i)]));
     i_export_names->set(i, *str);
   }
   return v8::Utils::ToLocal(
@@ -3204,7 +3206,9 @@ Local<StackFrame> StackTrace::GetFrame(Isolate* v8_isolate,
                                        uint32_t index) const {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::StackFrameInfo> info(
-      i::StackFrameInfo::cast(Utils::OpenHandle(this)->get(index)), i_isolate);
+      i::StackFrameInfo::cast(
+          Utils::OpenHandle(this)->get(static_cast<int>(index))),
+      i_isolate);
   return Utils::StackFrameToLocal(info);
 }
 
@@ -4257,7 +4261,8 @@ MaybeLocal<Uint32> Value::ToArrayIndex(Local<Context> context) const {
   if (str->AsArrayIndex(&index)) {
     i::Handle<i::Object> value;
     if (index <= static_cast<uint32_t>(i::Smi::kMaxValue)) {
-      value = i::Handle<i::Object>(i::Smi::FromInt(index), i_isolate);
+      value = i::Handle<i::Object>(i::Smi::FromInt(static_cast<int>(index)),
+                                   i_isolate);
     } else {
       value = i_isolate->factory()->NewNumber(index);
     }
@@ -5568,7 +5573,7 @@ int String::Utf8Length(Isolate* v8_isolate) const {
     }
     utf8_length += length;
   } else {
-    int last_character = unibrow::Utf16::kNoPreviousCharacter;
+    unibrow::uchar last_character = unibrow::Utf16::kNoPreviousCharacter;
     for (uint16_t c : flat.ToUC16Vector()) {
       utf8_length += unibrow::Utf8::Length(c, last_character);
       last_character = c;
@@ -5597,7 +5602,7 @@ static int WriteUtf8Impl(base::Vector<const Char> string, char* write_start,
   const Char* read_start = string.begin();
   int read_index = 0;
   int read_length = string.length();
-  int prev_char = unibrow::Utf16::kNoPreviousCharacter;
+  unibrow::uchar prev_char = unibrow::Utf16::kNoPreviousCharacter;
   // Do a fast loop where there is no exit capacity check.
   // Need enough space to write everything but one character.
   static_assert(unibrow::Utf16::kMaxExtraUtf8BytesForOneUtf16CodeUnit == 3);
@@ -5650,7 +5655,7 @@ static int WriteUtf8Impl(base::Vector<const Char> string, char* write_start,
     DCHECK_GE(remaining_capacity, 0);
     for (; read_index < read_length && remaining_capacity > 0; read_index++) {
       uint32_t character = read_start[read_index];
-      int written = 0;
+      uint32_t written = 0;
       // We can't use a local buffer here because Encode needs to modify
       // previous characters in the stream.  We know, however, that
       // exactly one character will be advanced.
@@ -5678,13 +5683,15 @@ static int WriteUtf8Impl(base::Vector<const Char> string, char* write_start,
         written = unibrow::Utf8::Encode(temp_buffer, character,
                                         unibrow::Utf16::kNoPreviousCharacter,
                                         replace_invalid_utf8);
-        if (written > remaining_capacity) {
+        if (static_cast<int>(written) > remaining_capacity) {
           // Won't fit. Abort and do not null-terminate the result.
           write_null = false;
           break;
         }
         // Copy over the character from temp_buffer.
-        for (int i = 0; i < written; i++) current_write[i] = temp_buffer[i];
+        for (uint32_t i = 0; i < written; i++) {
+          current_write[i] = temp_buffer[i];
+        }
       }
 
       current_write += written;
@@ -5942,7 +5949,7 @@ int32_t Int32::Value() const {
 uint32_t Uint32::Value() const {
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) {
-    return i::Smi::ToInt(obj);
+    return static_cast<uint32_t>(i::Smi::ToInt(obj));
   } else {
     return static_cast<uint32_t>(obj.Number());
   }
@@ -6858,23 +6865,23 @@ static_assert(v8::String::kMaxLength == i::String::kMaxLength);
 }  // anonymous namespace
 
 // TODO(dcarney): throw a context free exception.
-#define NEW_STRING(v8_isolate, class_name, function_name, Char, data, type,   \
-                   length)                                                    \
-  MaybeLocal<String> result;                                                  \
-  if (length == 0) {                                                          \
-    result = String::Empty(v8_isolate);                                       \
-  } else if (length > i::String::kMaxLength) {                                \
-    result = MaybeLocal<String>();                                            \
-  } else {                                                                    \
-    i::Isolate* i_isolate = reinterpret_cast<internal::Isolate*>(v8_isolate); \
-    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                               \
-    API_RCS_SCOPE(i_isolate, class_name, function_name);                      \
-    if (length < 0) length = StringLength(data);                              \
-    i::Handle<i::String> handle_result =                                      \
-        NewString(i_isolate->factory(), type,                                 \
-                  base::Vector<const Char>(data, length))                     \
-            .ToHandleChecked();                                               \
-    result = Utils::ToLocal(handle_result);                                   \
+#define NEW_STRING(v8_isolate, class_name, function_name, Char, data, type,    \
+                   length)                                                     \
+  MaybeLocal<String> result;                                                   \
+  if (length == 0) {                                                           \
+    result = String::Empty(v8_isolate);                                        \
+  } else if (length > i::String::kMaxLength) {                                 \
+    result = MaybeLocal<String>();                                             \
+  } else {                                                                     \
+    i::Isolate* i_isolate = reinterpret_cast<internal::Isolate*>(v8_isolate);  \
+    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                                \
+    API_RCS_SCOPE(i_isolate, class_name, function_name);                       \
+    if (length < 0) length = StringLength(data);                               \
+    i::Handle<i::String> handle_result =                                       \
+        NewString(i_isolate->factory(), type,                                  \
+                  base::Vector<const Char>(data, static_cast<size_t>(length))) \
+            .ToHandleChecked();                                                \
+    result = Utils::ToLocal(handle_result);                                    \
   }
 
 Local<String> String::NewFromUtf8Literal(Isolate* v8_isolate,
@@ -6886,7 +6893,7 @@ Local<String> String::NewFromUtf8Literal(Isolate* v8_isolate,
   API_RCS_SCOPE(i_isolate, String, NewFromUtf8Literal);
   i::Handle<i::String> handle_result =
       NewString(i_isolate->factory(), type,
-                base::Vector<const char>(literal, length))
+                base::Vector<const char>(literal, static_cast<size_t>(length)))
           .ToHandleChecked();
   return Utils::ToLocal(handle_result);
 }
@@ -7402,7 +7409,7 @@ uint32_t v8::Array::Length() const {
   i::Handle<i::JSArray> obj = Utils::OpenHandle(this);
   i::Object length = obj->length();
   if (length.IsSmi()) {
-    return i::Smi::ToInt(length);
+    return static_cast<uint32_t>(i::Smi::ToInt(length));
   } else {
     return static_cast<uint32_t>(length.Number());
   }
@@ -7418,7 +7425,8 @@ Local<v8::Map> v8::Map::New(Isolate* v8_isolate) {
 
 size_t v8::Map::Size() const {
   i::Handle<i::JSMap> obj = Utils::OpenHandle(this);
-  return i::OrderedHashMap::cast(obj->table()).NumberOfElements();
+  return static_cast<size_t>(
+      i::OrderedHashMap::cast(obj->table()).NumberOfElements());
 }
 
 void Map::Clear() {

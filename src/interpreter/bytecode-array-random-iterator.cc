@@ -13,7 +13,7 @@ namespace interpreter {
 BytecodeArrayRandomIterator::BytecodeArrayRandomIterator(
     Handle<BytecodeArray> bytecode_array, Zone* zone)
     : BytecodeArrayIterator(bytecode_array, 0), offsets_(zone) {
-  offsets_.reserve(bytecode_array->length() / 2);
+  offsets_.reserve(static_cast<size_t>(bytecode_array->length() / 2));
   Initialize();
 }
 
@@ -34,7 +34,7 @@ bool BytecodeArrayRandomIterator::IsValid() const {
 
 void BytecodeArrayRandomIterator::UpdateOffsetFromIndex() {
   if (IsValid()) {
-    SetOffset(offsets_[current_index_]);
+    SetOffset(offsets_[static_cast<size_t>(current_index_)]);
   }
 }
 

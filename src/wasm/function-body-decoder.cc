@@ -39,7 +39,7 @@ bool DecodeLocalDecls(const WasmFeatures& enabled, BodyLocalDecls* decls,
   WasmDecoder<Decoder::kFullValidation> decoder(
       zone, module, enabled, &no_features, nullptr, start, end, 0);
   uint32_t length;
-  if (decoder.DecodeLocals(decoder.pc(), &length, 0) < 0) {
+  if (decoder.DecodeLocals(decoder.pc(), &length, 0u) < 0) {
     decls->encoded_size = 0;
     return false;
   }
@@ -201,13 +201,13 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
       opcode = i.prefixed_opcode();
       offset = 2;
     }
-    if (line_numbers) line_numbers->push_back(i.position());
+    if (line_numbers) line_numbers->push_back(static_cast<int>(i.position()));
     if (opcode == kExprElse || opcode == kExprCatch ||
         opcode == kExprCatchAll) {
       control_depth--;
     }
 
-    int num_whitespaces = control_depth < 32 ? 2 * control_depth : 64;
+    uint32_t num_whitespaces = control_depth < 32 ? 2 * control_depth : 64;
 
     // 64 whitespaces
     const char* padding =

@@ -18,7 +18,7 @@ namespace internal {
 // We use the full 16 bits of the instance_type field to encode heap object
 // instance types. All the high-order bits (bits 7-15) are cleared if the object
 // is a string, and contain set bits if it is not a string.
-const uint32_t kIsNotStringMask = ~((1 << 7) - 1);
+const uint32_t kIsNotStringMask = ~((1u << 7) - 1);
 const uint32_t kStringTag = 0x0;
 
 // For strings, bits 0-2 indicate the representation of the string. In
@@ -99,7 +99,8 @@ const uint32_t kShortcutTypeMask =
 const uint32_t kShortcutTypeTag = kConsStringTag | kNotInternalizedTag;
 
 static inline bool IsShortcutCandidate(int type) {
-  return ((type & kShortcutTypeMask) == kShortcutTypeTag);
+  return ((static_cast<uint32_t>(type) & kShortcutTypeMask) ==
+          kShortcutTypeTag);
 }
 
 enum InstanceType : uint16_t {

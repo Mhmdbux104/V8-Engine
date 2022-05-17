@@ -420,7 +420,8 @@ void FixedDoubleArray::MoveElements(Isolate* isolate, int dst_index,
                                     WriteBarrierMode mode) {
   DCHECK_EQ(SKIP_WRITE_BARRIER, mode);
   double* data_start = reinterpret_cast<double*>(field_address(kHeaderSize));
-  MemMove(data_start + dst_index, data_start + src_index, len * kDoubleSize);
+  MemMove(data_start + dst_index, data_start + src_index,
+          static_cast<size_t>(len * kDoubleSize));
 }
 
 void FixedDoubleArray::FillWithHoles(int from, int to) {
@@ -576,7 +577,8 @@ void ByteArray::copy_in(int index, const byte* buffer, int slice_length) {
   DCHECK_LE(slice_length, kMaxInt - index);
   DCHECK_LE(index + slice_length, length());
   Address dst_addr = field_address(kHeaderSize + index * kCharSize);
-  memcpy(reinterpret_cast<void*>(dst_addr), buffer, slice_length);
+  memcpy(reinterpret_cast<void*>(dst_addr), buffer,
+         static_cast<size_t>(slice_length));
 }
 
 void ByteArray::copy_out(int index, byte* buffer, int slice_length) {
@@ -585,7 +587,8 @@ void ByteArray::copy_out(int index, byte* buffer, int slice_length) {
   DCHECK_LE(slice_length, kMaxInt - index);
   DCHECK_LE(index + slice_length, length());
   Address src_addr = field_address(kHeaderSize + index * kCharSize);
-  memcpy(buffer, reinterpret_cast<void*>(src_addr), slice_length);
+  memcpy(buffer, reinterpret_cast<void*>(src_addr),
+         static_cast<size_t>(slice_length));
 }
 
 int ByteArray::get_int(int index) const {
@@ -615,13 +618,15 @@ void ByteArray::set_uint32(int index, uint32_t value) {
 uint32_t ByteArray::get_uint32_relaxed(int index) const {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, length() / kUInt32Size);
-  return RELAXED_READ_UINT32_FIELD(*this, kHeaderSize + index * kUInt32Size);
+  return RELAXED_READ_UINT32_FIELD(
+      *this, static_cast<size_t>(kHeaderSize + index * kUInt32Size));
 }
 
 void ByteArray::set_uint32_relaxed(int index, uint32_t value) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, length() / kUInt32Size);
-  RELAXED_WRITE_UINT32_FIELD(*this, kHeaderSize + index * kUInt32Size, value);
+  RELAXED_WRITE_UINT32_FIELD(
+      *this, static_cast<size_t>(kHeaderSize + index * kUInt32Size), value);
 }
 
 uint16_t ByteArray::get_uint16(int index) const {
@@ -637,8 +642,9 @@ void ByteArray::set_uint16(int index, uint16_t value) {
 }
 
 void ByteArray::clear_padding() {
-  int data_size = length() + kHeaderSize;
-  memset(reinterpret_cast<void*>(address() + data_size), 0, Size() - data_size);
+  size_t data_size = static_cast<size_t>(length() + kHeaderSize);
+  memset(reinterpret_cast<void*>(address() + data_size), 0,
+         static_cast<size_t>(Size()) - data_size);
 }
 
 ByteArray ByteArray::FromDataStartAddress(Address address) {
@@ -670,13 +676,13 @@ PodArray<T> PodArray<T>::cast(Object object) {
 template <class T>
 Handle<PodArray<T>> PodArray<T>::New(Isolate* isolate, int length,
                                      AllocationType allocation) {
-  return Handle<PodArray<T>>::cast(
-      isolate->factory()->NewByteArray(length * sizeof(T), allocation));
+  return Handle<PodArray<T>>::cast(isolate->factory()->NewByteArray(
+      length * static_cast<int>(sizeof(T)), allocation));
 }
 
 template <class T>
 int PodArray<T>::length() const {
-  return ByteArray::length() / sizeof(T);
+  return ByteArray::length() / static_cast<int>(sizeof(T));
 }
 
 int TemplateList::length() const {

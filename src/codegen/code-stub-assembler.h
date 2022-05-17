@@ -984,7 +984,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     DCHECK_EQ(strlen(single_char), 1);
     return HeapConstant(
         isolate()->factory()->LookupSingleCharacterStringFromCode(
-            single_char[0]));
+            static_cast<uint16_t>(single_char[0])));
   }
 
   TNode<Int32T> TruncateWordToInt32(TNode<WordT> value);
@@ -2907,19 +2907,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Returns true if any of the mask's bits in given |word32| are set.
   TNode<BoolT> IsSetWord32(TNode<Word32T> word32, uint32_t mask) {
-    return Word32NotEqual(Word32And(word32, Int32Constant(mask)),
-                          Int32Constant(0));
+    return Word32NotEqual(
+        Word32And(word32, Int32Constant(static_cast<int32_t>(mask))),
+        Int32Constant(0));
   }
 
   // Returns true if none of the mask's bits in given |word32| are set.
   TNode<BoolT> IsNotSetWord32(TNode<Word32T> word32, uint32_t mask) {
-    return Word32Equal(Word32And(word32, Int32Constant(mask)),
-                       Int32Constant(0));
+    return Word32Equal(
+        Word32And(word32, Int32Constant(static_cast<int32_t>(mask))),
+        Int32Constant(0));
   }
 
   // Returns true if all of the mask's bits in a given |word32| are set.
   TNode<BoolT> IsAllSetWord32(TNode<Word32T> word32, uint32_t mask) {
-    TNode<Int32T> const_mask = Int32Constant(mask);
+    TNode<Int32T> const_mask = Int32Constant(static_cast<int32_t>(mask));
     return Word32Equal(Word32And(word32, const_mask), const_mask);
   }
 
@@ -2969,8 +2971,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Returns true if all of the mask's bits in given |word32| are clear.
   TNode<BoolT> IsClearWord32(TNode<Word32T> word32, uint32_t mask) {
-    return Word32Equal(Word32And(word32, Int32Constant(mask)),
-                       Int32Constant(0));
+    return Word32Equal(
+        Word32And(word32, Int32Constant(static_cast<int32_t>(mask))),
+        Int32Constant(0));
   }
 
   // Returns true if all of the |T|'s bits in given |word| are clear.
@@ -3894,7 +3897,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool ConstexprInt32NotEqual(int32_t a, int32_t b) { return a != b; }
   bool ConstexprInt32GreaterThanEqual(int32_t a, int32_t b) { return a >= b; }
   uint32_t ConstexprUint32Add(uint32_t a, uint32_t b) { return a + b; }
-  int32_t ConstexprUint32Sub(uint32_t a, uint32_t b) { return a - b; }
+  int32_t ConstexprUint32Sub(uint32_t a, uint32_t b) {
+    return static_cast<int32_t>(a - b);
+  }
   int32_t ConstexprInt32Sub(int32_t a, int32_t b) { return a - b; }
   int32_t ConstexprInt32Add(int32_t a, int32_t b) { return a + b; }
   int31_t ConstexprInt31Add(int31_t a, int31_t b) {

@@ -84,11 +84,11 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
   // 0 for each scope separately).
   static size_t LocalIndex(token_t token) {
     DCHECK(IsLocal(token));
-    return -(token - kLocalsStart);
+    return static_cast<size_t>(-(token - kLocalsStart));
   }
   static size_t GlobalIndex(token_t token) {
     DCHECK(IsGlobal(token));
-    return token - kGlobalsStart;
+    return static_cast<size_t>(token - kGlobalsStart);
   }
 
   // Methods to check if the current token is a numeric literal considered an

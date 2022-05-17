@@ -45,7 +45,7 @@ class MemoryMeasurementResultBuilder {
       int length = static_cast<int>(other_.size());
       Handle<FixedArray> other = factory_->NewFixedArray(length);
       for (int i = 0; i < length; i++) {
-        other->set(i, *other_[i]);
+        other->set(i, *other_[static_cast<size_t>(i)]);
       }
       AddProperty(result_, factory_->other_string(),
                   factory_->NewJSArrayWithElements(other));
@@ -179,13 +179,14 @@ bool MemoryMeasurement::EnqueueRequest(
   Handle<WeakFixedArray> weak_contexts =
       isolate_->factory()->NewWeakFixedArray(length);
   for (int i = 0; i < length; ++i) {
-    weak_contexts->Set(i, HeapObjectReference::Weak(*contexts[i]));
+    weak_contexts->Set(
+        i, HeapObjectReference::Weak(*contexts[static_cast<size_t>(i)]));
   }
   Handle<WeakFixedArray> global_weak_contexts =
       isolate_->global_handles()->Create(*weak_contexts);
   Request request = {std::move(delegate),
                      global_weak_contexts,
-                     std::vector<size_t>(length),
+                     std::vector<size_t>(static_cast<size_t>(length)),
                      0u,
                      {}};
   request.timer.Start();
@@ -222,7 +223,7 @@ void MemoryMeasurement::FinishProcessing(const NativeContextStats& stats) {
       if (!request.contexts->Get(i).GetHeapObject(&context)) {
         continue;
       }
-      request.sizes[i] = stats.Get(context.ptr());
+      request.sizes[static_cast<size_t>(i)] = stats.Get(context.ptr());
     }
     request.shared = stats.Get(MarkingWorklists::kSharedContext);
     done_.push_back(std::move(request));
@@ -321,7 +322,8 @@ void MemoryMeasurement::ReportResults() {
       }
       v8::Local<v8::Context> context = Utils::Convert<HeapObject, v8::Context>(
           handle(raw_context, isolate_));
-      sizes.push_back(std::make_pair(context, request.sizes[i]));
+      sizes.push_back(
+          std::make_pair(context, request.sizes[static_cast<size_t>(i)]));
     }
     request.delegate->MeasurementComplete(sizes, request.shared);
     isolate_->counters()->measure_memory_delay_ms()->AddSample(

@@ -272,7 +272,8 @@ class Stack {
     DCHECK_GE(elements_.size(), count);
     std::vector<T> result;
     result.reserve(count);
-    for (auto it = elements_.end() - count; it != elements_.end(); ++it) {
+    for (auto it = elements_.end() - static_cast<intptr_t>(count);
+         it != elements_.end(); ++it) {
       result.push_back(std::move(*it));
     }
     elements_.resize(elements_.size() - count);

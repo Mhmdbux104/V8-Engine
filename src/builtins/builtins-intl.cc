@@ -247,7 +247,7 @@ Handle<JSFunction> CreateBoundFunction(Isolate* isolate,
           isolate->factory()->empty_string(), builtin,
           FunctionKind::kNormalFunction);
   info->set_internal_formal_parameter_count(JSParameterCount(len));
-  info->set_length(len);
+  info->set_length(static_cast<int16_t>(len));
 
   return Factory::JSFunctionBuilder{isolate, info, context}
       .set_map(isolate->strict_function_without_prototype_map())

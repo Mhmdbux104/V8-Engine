@@ -20,6 +20,9 @@ namespace internal {
 class InternalIndex {
  public:
   explicit constexpr InternalIndex(size_t raw) : entry_(raw) {}
+  explicit constexpr InternalIndex(int raw) : entry_(static_cast<size_t>(raw)) {
+    DCHECK_GE(raw, 0);
+  }
   static InternalIndex NotFound() { return InternalIndex(kNotFound); }
 
   V8_WARN_UNUSED_RESULT InternalIndex adjust_down(size_t subtract) const {
@@ -65,6 +68,7 @@ class InternalIndex {
   class Range {
    public:
     explicit Range(size_t max) : min_(0), max_(max) {}
+    explicit Range(int max) : min_(0), max_(static_cast<size_t>(max)) {}
     Range(size_t min, size_t max) : min_(min), max_(max) {}
 
     InternalIndex begin() { return InternalIndex(min_); }

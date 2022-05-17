@@ -109,7 +109,7 @@ void WeakObjects::UpdateWeakReferences(
         HeapObject forwarded = ForwardingAddress(heap_obj);
 
         if (!forwarded.is_null()) {
-          ptrdiff_t distance_to_slot =
+          Address distance_to_slot =
               slot_in.second.address() - slot_in.first.ptr();
           Address new_slot = forwarded.ptr() + distance_to_slot;
           slot_out->first = forwarded;

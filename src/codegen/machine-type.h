@@ -317,7 +317,7 @@ class MachineType {
   }
 
   constexpr byte MemSize() const {
-    return 1 << i::ElementSizeLog2Of(this->representation());
+    return static_cast<byte>(1 << i::ElementSizeLog2Of(this->representation()));
   }
 
  private:

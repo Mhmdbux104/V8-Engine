@@ -291,7 +291,7 @@ class InjectedScript::ProtocolPromiseHandler {
         m_replMode ? "Uncaught" : "Uncaught (in promise)" + messageString;
     std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
         protocol::Runtime::ExceptionDetails::create()
-            .setExceptionId(m_inspector->nextExceptionId())
+            .setExceptionId(static_cast<int>(m_inspector->nextExceptionId()))
             .setText(exceptionDetailsText)
             .setLineNumber(stack && !stack->isEmpty() ? stack->topLineNumber()
                                                       : 0)
@@ -806,7 +806,8 @@ Response InjectedScript::createExceptionDetails(
           : toProtocolString(m_context->isolate(), message->Get());
   std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
       protocol::Runtime::ExceptionDetails::create()
-          .setExceptionId(m_context->inspector()->nextExceptionId())
+          .setExceptionId(
+              static_cast<int>(m_context->inspector()->nextExceptionId()))
           .setText(exception.IsEmpty() ? messageText : String16("Uncaught"))
           .setLineNumber(
               message.IsEmpty()

@@ -14,7 +14,7 @@ namespace v8 {
 namespace internal {
 
 HeapEntry* HeapGraphEdge::from() const {
-  return &snapshot()->entries()[from_index()];
+  return &snapshot()->entries()[static_cast<size_t>(from_index())];
 }
 
 Isolate* HeapGraphEdge::isolate() const { return to_entry_->isolate(); }
@@ -31,7 +31,7 @@ int HeapEntry::set_children_index(int index) {
 }
 
 void HeapEntry::add_child(HeapGraphEdge* edge) {
-  snapshot_->children()[children_end_index_++] = edge;
+  snapshot_->children()[static_cast<size_t>(children_end_index_++)] = edge;
 }
 
 HeapGraphEdge* HeapEntry::child(int i) { return children_begin()[i]; }

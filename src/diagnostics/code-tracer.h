@@ -28,7 +28,7 @@ class CodeTracer final : public Malloced {
 
     if (FLAG_redirect_code_traces_to != nullptr) {
       base::StrNCpy(filename_, FLAG_redirect_code_traces_to,
-                    filename_.length());
+                    filename_.size());
     } else if (isolate_id >= 0) {
       base::SNPrintF(filename_, "code-%d-%d.asm",
                      base::OS::GetCurrentProcessId(), isolate_id);

@@ -23,7 +23,7 @@ void ProcessorImpl::FromStringClassic(RWDigits Z,
   int num_stack_parts = accumulator->stack_parts_used_;
   if (num_stack_parts == 1) return;
   const std::vector<digit_t>& heap_parts = accumulator->heap_parts_;
-  int num_heap_parts = static_cast<int>(heap_parts.size());
+  size_t num_heap_parts = heap_parts.size();
   // All multipliers are the same, except possibly for the last.
   const digit_t max_multiplier = accumulator->max_multiplier_;
 
@@ -38,7 +38,7 @@ void ProcessorImpl::FromStringClassic(RWDigits Z,
     return;
   }
   // Parts are stored on the heap.
-  for (int i = 1; i < num_heap_parts - 1; i++) {
+  for (size_t i = 1; i < num_heap_parts - 1; i++) {
     MultiplySingle(Z, already_set, max_multiplier);
     Add(Z, accumulator->heap_parts_[i]);
     already_set.set_len(already_set.len() + 1);
@@ -138,7 +138,7 @@ void ProcessorImpl::FromStringLarge(RWDigits Z,
     parts = new_parts;
     multipliers = new_multipliers;
     temp = new_temp;
-    AddWorkEstimate(num_parts);
+    AddWorkEstimate(static_cast<uintptr_t>(num_parts));
   }
   int part_len = 2;
 

@@ -169,7 +169,7 @@ class HeapType {
   constexpr int32_t code() const {
     // Type codes represent the first byte of the LEB128 encoding. To get the
     // int32 represented by a code, we need to sign-extend it from 7 to 32 bits.
-    int32_t mask = 0xFFFFFF80;
+    int32_t mask = static_cast<int32_t>(0xFFFFFF80);
     switch (representation_) {
       case kFunc:
         return mask | kFuncRefCode;

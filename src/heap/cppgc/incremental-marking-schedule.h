@@ -49,7 +49,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule {
   static constexpr double kNoSetElapsedTimeForTesting = -1;
   double elapsed_time_for_testing_ = kNoSetElapsedTimeForTesting;
 
-  static constexpr size_t kInvalidLastEstimatedLiveBytes = -1;
+  static constexpr size_t kInvalidLastEstimatedLiveBytes = ~size_t{0};
   size_t last_estimated_live_bytes_ = kInvalidLastEstimatedLiveBytes;
   double ephemeron_pairs_flushing_ratio_target = 0.25;
   static constexpr double kEphemeronPairsFlushingRatioIncrements = 0.25;

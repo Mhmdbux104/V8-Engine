@@ -529,6 +529,13 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<Uint32T> Uint32Constant(uint32_t value) {
     return Unsigned(Int32Constant(base::bit_cast<int32_t>(value)));
   }
+  // Torque needs these sign-mismatched overloads.
+  TNode<Int32T> Int32Constant(uint32_t value) {
+    return Int32Constant(static_cast<int32_t>(value));
+  }
+  TNode<Uint32T> Uint32Constant(int32_t value) {
+    return Unsigned(Int32Constant(value));
+  }
   TNode<UintPtrT> UintPtrConstant(uintptr_t value) {
     return Unsigned(IntPtrConstant(base::bit_cast<intptr_t>(value)));
   }

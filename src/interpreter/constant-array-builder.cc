@@ -135,8 +135,8 @@ ConstantArrayBuilder::ConstantArrayBuilder(Zone* zone)
       smi_map_(zone),
       smi_pairs_(zone),
       heap_number_map_(zone) {
-  idx_slice_[0] =
-      zone->New<ConstantArraySlice>(zone, 0, k8BitCapacity, OperandSize::kByte);
+  idx_slice_[0] = zone->New<ConstantArraySlice>(zone, 0u, k8BitCapacity,
+                                                OperandSize::kByte);
   idx_slice_[1] = zone->New<ConstantArraySlice>(
       zone, k8BitCapacity, k16BitCapacity, OperandSize::kShort);
   idx_slice_[2] = zone->New<ConstantArraySlice>(
@@ -263,12 +263,12 @@ size_t ConstantArrayBuilder::Insert(const Scope* scope) {
       ->value;
 }
 
-#define INSERT_ENTRY(NAME, LOWER_NAME)              \
-  size_t ConstantArrayBuilder::Insert##NAME() {     \
-    if (LOWER_NAME##_ < 0) {                        \
-      LOWER_NAME##_ = AllocateIndex(Entry::NAME()); \
-    }                                               \
-    return LOWER_NAME##_;                           \
+#define INSERT_ENTRY(NAME, LOWER_NAME)                                \
+  size_t ConstantArrayBuilder::Insert##NAME() {                       \
+    if (LOWER_NAME##_ < 0) {                                          \
+      LOWER_NAME##_ = static_cast<int>(AllocateIndex(Entry::NAME())); \
+    }                                                                 \
+    return static_cast<size_t>(LOWER_NAME##_);                        \
   }
 SINGLETON_CONSTANT_ENTRY_TYPES(INSERT_ENTRY)
 #undef INSERT_ENTRY

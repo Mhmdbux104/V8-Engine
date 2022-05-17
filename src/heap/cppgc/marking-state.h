@@ -394,7 +394,7 @@ class MutatorMarkingState : public BasicMarkingState {
 
    private:
     std::vector<const HeapObjectHeader*> recently_retraced_cache_;
-    size_t last_used_index_ = -1;
+    size_t last_used_index_ = ~size_t{0};
   } recently_retraced_weak_containers_;
 };
 

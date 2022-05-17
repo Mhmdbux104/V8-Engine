@@ -749,7 +749,8 @@ void SloppyArgumentsElementsVerify(Isolate* isolate,
       if (!is_fast) continue;
       // Fast sloppy arguments elements are never holey. Either the element is
       // context-mapped or present in the arguments elements.
-      CHECK(accessor->HasElement(holder, i, arg_elements));
+      CHECK(
+          accessor->HasElement(holder, static_cast<uint32_t>(i), arg_elements));
       continue;
     }
     int mappedIndex = Smi::ToInt(mapped);
@@ -760,7 +761,8 @@ void SloppyArgumentsElementsVerify(Isolate* isolate,
     CHECK(value.IsObject());
     // None of the context-mapped entries should exist in the arguments
     // elements.
-    CHECK(!accessor->HasElement(holder, i, arg_elements));
+    CHECK(
+        !accessor->HasElement(holder, static_cast<uint32_t>(i), arg_elements));
   }
   CHECK_LE(nofMappedParameters, context_object.length());
   CHECK_LE(nofMappedParameters, arg_elements.length());
@@ -1652,8 +1654,8 @@ void Module::ModuleVerify(Isolate* isolate) {
 
 void ModuleRequest::ModuleRequestVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::ModuleRequestVerify(*this, isolate);
-  CHECK_EQ(0,
-           import_assertions().length() % ModuleRequest::kAssertionEntrySize);
+  CHECK_EQ(0, import_assertions().length() %
+                  static_cast<int>(ModuleRequest::kAssertionEntrySize));
 
   for (int i = 0; i < import_assertions().length();
        i += ModuleRequest::kAssertionEntrySize) {

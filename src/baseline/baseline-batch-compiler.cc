@@ -103,7 +103,7 @@ class BaselineBatchCompilerJob {
   BaselineBatchCompilerJob(Isolate* isolate, Handle<WeakFixedArray> task_queue,
                            int batch_size) {
     handles_ = isolate->NewPersistentHandles();
-    tasks_.reserve(batch_size);
+    tasks_.reserve(static_cast<size_t>(batch_size));
     for (int i = 0; i < batch_size; i++) {
       MaybeObject maybe_sfi = task_queue->Get(i);
       // TODO(victorgomes): Do I need to clear the value?

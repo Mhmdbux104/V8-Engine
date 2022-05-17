@@ -91,7 +91,7 @@ class StackMemory {
     id_ = next_id.fetch_add(1);
     PageAllocator* allocator = GetPlatformPageAllocator();
     int kJsStackSizeKB = 4;
-    size_ = (kJsStackSizeKB + kJSLimitOffsetKB) * KB;
+    size_ = static_cast<size_t>((kJsStackSizeKB + kJSLimitOffsetKB) * KB);
     size_ = RoundUp(size_, allocator->AllocatePageSize());
     limit_ = static_cast<byte*>(
         allocator->AllocatePages(nullptr, size_, allocator->AllocatePageSize(),

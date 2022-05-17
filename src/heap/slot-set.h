@@ -485,7 +485,8 @@ class SlotSet {
             while (cell) {
               int bit_offset = base::bits::CountTrailingZeros(cell);
               uint32_t bit_mask = 1u << bit_offset;
-              Address slot = (cell_offset + bit_offset) << kTaggedSizeLog2;
+              Address slot = (cell_offset + static_cast<size_t>(bit_offset))
+                             << kTaggedSizeLog2;
               if (callback(MaybeObjectSlot(chunk_start + slot)) == KEEP_SLOT) {
                 ++in_bucket_count;
               } else {
@@ -657,7 +658,7 @@ class V8_EXPORT_PRIVATE TypedSlots {
   void Merge(TypedSlots* other);
 
  protected:
-  using OffsetField = base::BitField<int, 0, 29>;
+  using OffsetField = base::BitField<uint32_t, 0, 29>;
   using TypeField = base::BitField<SlotType, 29, 3>;
   struct TypedSlot {
     uint32_t type_and_offset;

@@ -43,7 +43,7 @@ LocalHandles::~LocalHandles() {
 }
 
 void LocalHandles::Iterate(RootVisitor* visitor) {
-  for (int i = 0; i < static_cast<int>(blocks_.size()) - 1; i++) {
+  for (size_t i = 0; i < blocks_.size() - 1; i++) {
     Address* block = blocks_[i];
     visitor->VisitRootPointers(Root::kHandleScope, nullptr,
                                FullObjectSlot(block),

@@ -24,10 +24,10 @@ Handle<String> LiteralBuffer::Internalize(IsolateT* isolate) const {
 template Handle<String> LiteralBuffer::Internalize(Isolate* isolate) const;
 template Handle<String> LiteralBuffer::Internalize(LocalIsolate* isolate) const;
 
-int LiteralBuffer::NewCapacity(int min_capacity) {
+size_t LiteralBuffer::NewCapacity(int min_capacity) {
   return min_capacity < (kMaxGrowth / (kGrowthFactor - 1))
-             ? min_capacity * kGrowthFactor
-             : min_capacity + kMaxGrowth;
+             ? static_cast<size_t>(min_capacity * kGrowthFactor)
+             : static_cast<size_t>(min_capacity + kMaxGrowth);
 }
 
 void LiteralBuffer::ExpandBuffer() {
@@ -35,7 +35,8 @@ void LiteralBuffer::ExpandBuffer() {
   base::Vector<byte> new_store =
       base::Vector<byte>::New(NewCapacity(min_capacity));
   if (position_ > 0) {
-    MemCopy(new_store.begin(), backing_store_.begin(), position_);
+    MemCopy(new_store.begin(), backing_store_.begin(),
+            static_cast<size_t>(position_));
   }
   backing_store_.Dispose();
   backing_store_ = new_store;
@@ -70,7 +71,8 @@ void LiteralBuffer::AddTwoByteChar(base::uc32 code_unit) {
   if (position_ >= backing_store_.length()) ExpandBuffer();
   if (code_unit <=
       static_cast<base::uc32>(unibrow::Utf16::kMaxNonSurrogateCharCode)) {
-    *reinterpret_cast<uint16_t*>(&backing_store_[position_]) = code_unit;
+    *reinterpret_cast<uint16_t*>(&backing_store_[position_]) =
+        static_cast<uint16_t>(code_unit);
     position_ += base::kUC16Size;
   } else {
     *reinterpret_cast<uint16_t*>(&backing_store_[position_]) =

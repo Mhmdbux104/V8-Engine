@@ -719,7 +719,8 @@ v8::MaybeLocal<v8::Value> V8Debugger::getTargetScopes(
                        toV8String(m_isolate, description));
     createDataProperty(context, scope,
                        toV8StringInternalized(m_isolate, "object"), object);
-    createDataProperty(context, result, result->Length(), scope);
+    createDataProperty(context, result, result->Length(),
+                       scope);
   }
   if (!addInternalObject(context, result, V8InternalValueType::kScopeList))
     return v8::MaybeLocal<v8::Value>();
@@ -758,8 +759,9 @@ v8::MaybeLocal<v8::Array> V8Debugger::collectionsEntries(
     v8::Local<v8::Value> value;
     if (isKeyValue && !entries->Get(context, i + 1).ToLocal(&value)) continue;
     v8::Local<v8::Object> wrapper = v8::Object::New(isolate);
-    if (!wrapper->SetPrototype(context, v8::Null(isolate)).FromMaybe(false))
+    if (!wrapper->SetPrototype(context, v8::Null(isolate)).FromMaybe(false)) {
       continue;
+    }
     createDataProperty(
         context, wrapper,
         toV8StringInternalized(isolate, isKeyValue ? "key" : "value"), item);
@@ -767,8 +769,9 @@ v8::MaybeLocal<v8::Array> V8Debugger::collectionsEntries(
       createDataProperty(context, wrapper,
                          toV8StringInternalized(isolate, "value"), value);
     }
-    if (!addInternalObject(context, wrapper, V8InternalValueType::kEntry))
+    if (!addInternalObject(context, wrapper, V8InternalValueType::kEntry)) {
       continue;
+    }
     createDataProperty(context, wrappedEntries, wrappedEntries->Length(),
                        wrapper);
   }
@@ -778,8 +781,10 @@ v8::MaybeLocal<v8::Array> V8Debugger::collectionsEntries(
 v8::MaybeLocal<v8::Array> V8Debugger::internalProperties(
     v8::Local<v8::Context> context, v8::Local<v8::Value> value) {
   v8::Local<v8::Array> properties;
-  if (!v8::debug::GetInternalProperties(m_isolate, value).ToLocal(&properties))
+  if (!v8::debug::GetInternalProperties(m_isolate, value)
+           .ToLocal(&properties)) {
     return v8::MaybeLocal<v8::Array>();
+  }
   v8::Local<v8::Array> entries;
   if (collectionsEntries(context, value).ToLocal(&entries)) {
     createDataProperty(context, properties, properties->Length(),
@@ -818,7 +823,7 @@ v8::Local<v8::Array> V8Debugger::queryObjects(v8::Local<v8::Context> context,
   v8::Local<v8::Array> resultArray = v8::Array::New(
       m_inspector->isolate(), static_cast<int>(v8Objects.Size()));
   for (size_t i = 0; i < v8Objects.Size(); ++i) {
-    createDataProperty(context, resultArray, static_cast<int>(i),
+    createDataProperty(context, resultArray, static_cast<uint32_t>(i),
                        v8Objects.Get(i));
   }
   return resultArray;
@@ -831,15 +836,17 @@ std::unique_ptr<V8StackTraceImpl> V8Debugger::createStackTrace(
 }
 
 void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
-  if (depth <= 0)
+  if (depth <= 0) {
     m_maxAsyncCallStackDepthMap.erase(agent);
-  else
+  } else {
     m_maxAsyncCallStackDepthMap[agent] = depth;
+  }
 
   int maxAsyncCallStackDepth = 0;
   for (const auto& pair : m_maxAsyncCallStackDepthMap) {
-    if (pair.second > maxAsyncCallStackDepth)
+    if (pair.second > maxAsyncCallStackDepth) {
       maxAsyncCallStackDepth = pair.second;
+    }
   }
 
   if (m_maxAsyncCallStackDepth == maxAsyncCallStackDepth) return;
@@ -882,8 +889,9 @@ void V8Debugger::setMaxCallStackSizeToCapture(V8RuntimeAgentImpl* agent,
   } else {
     m_maxCallStackSizeToCapture = 0;
     for (auto const& pair : m_maxCallStackSizeToCaptureMap) {
-      if (m_maxCallStackSizeToCapture < pair.second)
+      if (m_maxCallStackSizeToCapture < pair.second) {
         m_maxCallStackSizeToCapture = pair.second;
+      }
     }
     m_isolate->SetCaptureStackTraceForUncaughtExceptions(
         m_maxCallStackSizeToCapture > 0, m_maxCallStackSizeToCapture);
@@ -1161,7 +1169,7 @@ std::shared_ptr<StackFrame> V8Debugger::symbolize(
 void V8Debugger::setMaxAsyncTaskStacksForTest(int limit) {
   m_maxAsyncCallStacks = 0;
   collectOldAsyncStacksIfNeeded();
-  m_maxAsyncCallStacks = limit;
+  m_maxAsyncCallStacks = static_cast<size_t>(limit);
 }
 
 internal::V8DebuggerId V8Debugger::debuggerIdFor(int contextGroupId) {

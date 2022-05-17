@@ -197,7 +197,7 @@ int32_t NumberToInt32(Object number) {
 }
 
 uint32_t NumberToUint32(Object number) {
-  if (number.IsSmi()) return Smi::ToInt(number);
+  if (number.IsSmi()) return static_cast<uint32_t>(Smi::ToInt(number));
   return DoubleToUint32(HeapNumber::cast(number).value());
 }
 
@@ -205,7 +205,7 @@ uint32_t PositiveNumberToUint32(Object number) {
   if (number.IsSmi()) {
     int value = Smi::ToInt(number);
     if (value <= 0) return 0;
-    return value;
+    return static_cast<uint32_t>(value);
   }
   double value = HeapNumber::cast(number).value();
   // Catch all values smaller than 1 and use the double-negation trick for NANs.
@@ -232,7 +232,7 @@ uint64_t PositiveNumberToUint64(Object number) {
   if (number.IsSmi()) {
     int value = Smi::ToInt(number);
     if (value <= 0) return 0;
-    return value;
+    return static_cast<uint64_t>(value);
   }
   double value = HeapNumber::cast(number).value();
   // Catch all values smaller than 1 and use the double-negation trick for NANs.

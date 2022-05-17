@@ -124,7 +124,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(common()->RelocatableInt64Constant(value, rmode));
   }
 
-  Node* Projection(int index, Node* a) {
+  Node* Projection(size_t index, Node* a) {
     return AddNode(common()->Projection(index), a);
   }
 

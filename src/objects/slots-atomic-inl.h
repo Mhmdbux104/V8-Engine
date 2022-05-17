@@ -86,7 +86,8 @@ class AtomicSlot : public SlotBase<AtomicSlot, Tagged_t> {
     return Reference(reinterpret_cast<Tagged_t*>(address()));
   }
   Reference operator[](difference_type i) const {
-    return Reference(reinterpret_cast<Tagged_t*>(address() + i * kTaggedSize));
+    return Reference(reinterpret_cast<Tagged_t*>(
+        address() + static_cast<size_t>(i * kTaggedSize)));
   }
 
   friend void swap(Reference lhs, Reference rhs) { lhs.swap(rhs); }

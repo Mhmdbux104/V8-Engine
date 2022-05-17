@@ -60,7 +60,9 @@ struct MemoryChunk {
   V8_INLINE static heap_internals::MemoryChunk* FromHeapObject(
       HeapObject object) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<MemoryChunk*>(object.ptr() & ~kPageAlignmentMask);
+
+    return reinterpret_cast<MemoryChunk*>(object.ptr() &
+                                          ~Address{kPageAlignmentMask});
   }
 
   V8_INLINE bool IsMarking() const { return GetFlags() & kMarkingBit; }

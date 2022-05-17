@@ -76,7 +76,7 @@ void CallPrinter::Find(AstNode* node, bool print) {
 void CallPrinter::Print(char c) {
   if (!found_ || done_) return;
   num_prints_++;
-  builder_->AppendCharacter(c);
+  builder_->AppendCharacter(static_cast<uint8_t>(c));
 }
 
 void CallPrinter::Print(const char* str) {
@@ -640,7 +640,7 @@ const char* AstPrinter::Print(AstNode* node) {
 void AstPrinter::Init() {
   if (size_ == 0) {
     DCHECK_NULL(output_);
-    const int initial_size = 256;
+    const size_t initial_size = 256;
     output_ = NewArray<char>(initial_size);
     size_ = initial_size;
   }
@@ -658,12 +658,12 @@ void AstPrinter::Print(const char* format, ...) {
 
     if (n >= 0) {
       // there was enough space - we are done
-      pos_ += n;
+      pos_ += static_cast<size_t>(n);
       return;
     } else {
       // there was not enough space - allocate more and try again
-      const int slack = 32;
-      int new_size = size_ + (size_ >> 1) + slack;
+      const size_t slack = 32;
+      size_t new_size = size_ + (size_ >> 1) + slack;
       char* new_output = NewArray<char>(new_size);
       MemCopy(new_output, output_, pos_);
       DeleteArray(output_);
@@ -810,7 +810,7 @@ void AstPrinter::PrintLiteralWithModeIndented(const char* info, Variable* var,
         SNPrintF(buf, "%s (%p) (mode = %s, assigned = %s", info,
                  reinterpret_cast<void*>(var), VariableMode2String(var->mode()),
                  var->maybe_assigned() == kMaybeAssigned ? "true" : "false");
-    SNPrintF(buf + pos, ")");
+    SNPrintF(buf + static_cast<size_t>(pos), ")");
     PrintLiteralIndented(buf.begin(), value, true);
   }
 }
@@ -1258,7 +1258,7 @@ void AstPrinter::VisitArrayLiteral(ArrayLiteral* node) {
 
 void AstPrinter::VisitVariableProxy(VariableProxy* node) {
   base::EmbeddedVector<char, 128> buf;
-  int pos = SNPrintF(buf, "VAR PROXY");
+  size_t pos = static_cast<size_t>(SNPrintF(buf, "VAR PROXY"));
 
   if (!node->is_resolved()) {
     SNPrintF(buf + pos, " unresolved");

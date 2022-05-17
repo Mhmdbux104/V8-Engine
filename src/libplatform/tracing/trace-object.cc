@@ -103,8 +103,8 @@ void TraceObject::Initialize(
 TraceObject::~TraceObject() { delete[] parameter_copy_storage_; }
 
 void TraceObject::UpdateDuration(int64_t timestamp, int64_t cpu_timestamp) {
-  duration_ = timestamp - ts_;
-  cpu_duration_ = cpu_timestamp - tts_;
+  duration_ = static_cast<uint64_t>(timestamp - ts_);
+  cpu_duration_ = static_cast<uint64_t>(cpu_timestamp - tts_);
 }
 
 void TraceObject::InitializeForTesting(

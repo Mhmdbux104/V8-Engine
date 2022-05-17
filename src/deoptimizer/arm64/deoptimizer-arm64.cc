@@ -16,7 +16,7 @@ const int Deoptimizer::kLazyDeoptExitSize = 2 * kInstrSize;
 const int Deoptimizer::kLazyDeoptExitSize = 1 * kInstrSize;
 #endif
 
-Float32 RegisterValues::GetFloatRegister(unsigned n) const {
+Float32 RegisterValues::GetFloatRegister(int n) const {
   return Float32::FromBits(
       static_cast<uint32_t>(double_registers_[n].get_bits()));
 }

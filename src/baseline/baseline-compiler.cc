@@ -213,7 +213,8 @@ struct ArgumentSettingHelper<Descriptor, ArgIndex, true,
     for (int i = 0; ArgIndex + i < Descriptor::GetRegisterParameterCount();
          ++i) {
       Register target = Descriptor::GetRegisterParameter(ArgIndex + i);
-      masm->Move(target, masm->RegisterFrameOperand(list[i]));
+      masm->Move(target,
+                 masm->RegisterFrameOperand(list[static_cast<size_t>(i)]));
     }
   }
 };
@@ -275,15 +276,16 @@ BaselineCompiler::BaselineCompiler(
       basm_(&masm_),
       iterator_(bytecode_),
       zone_(local_isolate->allocator(), ZONE_NAME),
-      labels_(zone_.NewArray<BaselineLabels*>(bytecode_->length())) {
-  MemsetPointer(labels_, nullptr, bytecode_->length());
+      labels_(zone_.NewArray<BaselineLabels*>(
+          static_cast<size_t>(bytecode_->length()))) {
+  MemsetPointer(labels_, nullptr, static_cast<size_t>(bytecode_->length()));
 
   // Empirically determined expected size of the offset table at the 95th %ile,
   // based on the size of the bytecode, to be:
   //
   //   16 + (bytecode size) / 4
-  bytecode_offset_table_builder_.Reserve(
-      base::bits::RoundUpToPowerOfTwo(16 + bytecode_->Size() / 4));
+  bytecode_offset_table_builder_.Reserve(base::bits::RoundUpToPowerOfTwo(
+      static_cast<size_t>(16 + bytecode_->Size() / 4)));
 }
 
 #define __ basm_.
@@ -394,13 +396,13 @@ TaggedIndex BaselineCompiler::UintAsTagged(int operand_index) {
   return TaggedIndex::FromIntptr(Uint(operand_index));
 }
 Smi BaselineCompiler::IndexAsSmi(int operand_index) {
-  return Smi::FromInt(Index(operand_index));
+  return Smi::FromInt(static_cast<int>(Index(operand_index)));
 }
 Smi BaselineCompiler::IntAsSmi(int operand_index) {
   return Smi::FromInt(Int(operand_index));
 }
 Smi BaselineCompiler::FlagAsSmi(int operand_index) {
-  return Smi::FromInt(Flag(operand_index));
+  return Smi::FromInt(static_cast<int>(Flag(operand_index)));
 }
 
 MemOperand BaselineCompiler::FeedbackVector() {
@@ -430,7 +432,8 @@ void BaselineCompiler::SelectBooleanConstant(
 }
 
 void BaselineCompiler::AddPosition() {
-  bytecode_offset_table_builder_.AddPosition(__ pc_offset());
+  bytecode_offset_table_builder_.AddPosition(
+      static_cast<size_t>(__ pc_offset()));
 }
 
 void BaselineCompiler::PreVisitSingleBytecode() {
@@ -727,12 +730,12 @@ void BaselineCompiler::VisitLdaContextSlot() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register context = scratch_scope.AcquireScratch();
   LoadRegister(context, 0);
-  int depth = Uint(2);
+  uint32_t depth = Uint(2);
   for (; depth > 0; --depth) {
     __ LoadTaggedPointerField(context, context, Context::kPreviousOffset);
   }
   __ LoadTaggedAnyField(kInterpreterAccumulatorRegister, context,
-                        Context::OffsetOfElementAt(Index(1)));
+                        Context::OffsetOfElementAt(static_cast<int>(Index(1))));
 }
 
 void BaselineCompiler::VisitLdaImmutableContextSlot() { VisitLdaContextSlot(); }
@@ -742,7 +745,7 @@ void BaselineCompiler::VisitLdaCurrentContextSlot() {
   Register context = scratch_scope.AcquireScratch();
   __ LoadContext(context);
   __ LoadTaggedAnyField(kInterpreterAccumulatorRegister, context,
-                        Context::OffsetOfElementAt(Index(0)));
+                        Context::OffsetOfElementAt(static_cast<int>(Index(0))));
 }
 
 void BaselineCompiler::VisitLdaImmutableCurrentContextSlot() {
@@ -755,13 +758,12 @@ void BaselineCompiler::VisitStaContextSlot() {
   DCHECK(!AreAliased(value, context, kInterpreterAccumulatorRegister));
   __ Move(value, kInterpreterAccumulatorRegister);
   LoadRegister(context, 0);
-  int depth = Uint(2);
+  uint32_t depth = Uint(2);
   for (; depth > 0; --depth) {
     __ LoadTaggedPointerField(context, context, Context::kPreviousOffset);
   }
   __ StoreTaggedFieldWithWriteBarrier(
-      context, Context::OffsetOfElementAt(iterator().GetIndexOperand(1)),
-      value);
+      context, Context::OffsetOfElementAt(static_cast<int>(Index(1))), value);
 }
 
 void BaselineCompiler::VisitStaCurrentContextSlot() {
@@ -771,7 +773,7 @@ void BaselineCompiler::VisitStaCurrentContextSlot() {
   __ Move(value, kInterpreterAccumulatorRegister);
   __ LoadContext(context);
   __ StoreTaggedFieldWithWriteBarrier(
-      context, Context::OffsetOfElementAt(Index(0)), value);
+      context, Context::OffsetOfElementAt(static_cast<int>(Index(0))), value);
 }
 
 void BaselineCompiler::VisitLdaLookupSlot() {
@@ -871,7 +873,7 @@ void BaselineCompiler::VisitLdaModuleVariable() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register scratch = scratch_scope.AcquireScratch();
   __ LoadContext(scratch);
-  int depth = Uint(1);
+  uint32_t depth = Uint(1);
   for (; depth > 0; --depth) {
     __ LoadTaggedPointerField(scratch, scratch, Context::kPreviousOffset);
   }
@@ -907,7 +909,7 @@ void BaselineCompiler::VisitStaModuleVariable() {
   DCHECK(!AreAliased(value, scratch, kInterpreterAccumulatorRegister));
   __ Move(value, kInterpreterAccumulatorRegister);
   __ LoadContext(scratch);
-  int depth = Uint(1);
+  uint32_t depth = Uint(1);
   for (; depth > 0; --depth) {
     __ LoadTaggedPointerField(scratch, scratch, Context::kPreviousOffset);
   }
@@ -1221,7 +1223,7 @@ void BaselineCompiler::BuildCall(uint32_t slot, uint32_t arg_count,
 
 void BaselineCompiler::VisitCallAnyReceiver() {
   interpreter::RegisterList args = iterator().GetRegisterListOperand(1);
-  uint32_t arg_count = args.register_count();
+  uint32_t arg_count = static_cast<uint32_t>(args.register_count());
   BuildCall<ConvertReceiverMode::kAny>(Index(3), arg_count, args);
 }
 

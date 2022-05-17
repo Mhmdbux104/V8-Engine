@@ -42,12 +42,12 @@ class SimpleStringBuilder {
   // Create a string builder with a buffer of the given size. The
   // buffer is allocated through NewArray<char> and must be
   // deallocated by the caller of Finalize().
-  explicit SimpleStringBuilder(int size) {
+  explicit SimpleStringBuilder(size_t size) {
     buffer_ = base::Vector<char>::New(size);
     position_ = 0;
   }
 
-  SimpleStringBuilder(char* buffer, int size)
+  SimpleStringBuilder(char* buffer, size_t size)
       : buffer_(buffer, size), position_(0) {}
 
   ~SimpleStringBuilder() {
@@ -82,7 +82,7 @@ class SimpleStringBuilder {
   void AddSubstring(const char* s, int n) {
     DCHECK(!is_finalized() && position_ + n <= buffer_.length());
     DCHECK_LE(n, strlen(s));
-    std::memcpy(&buffer_[position_], s, n * kCharSize);
+    std::memcpy(&buffer_[position_], s, static_cast<size_t>(n * kCharSize));
     position_ += n;
   }
 
@@ -560,7 +560,8 @@ class NumberParseIntHelper : public StringToIntHelper<Isolate> {
 
     SLOW_DCHECK(buffer_pos < kBufferSize);
     buffer[buffer_pos] = '\0';
-    base::Vector<const char> buffer_vector(buffer, buffer_pos);
+    base::Vector<const char> buffer_vector(buffer,
+                                           static_cast<size_t>(buffer_pos));
     result_ = Strtod(buffer_vector, 0);
     set_state(State::kDone);
   }
@@ -609,7 +610,7 @@ void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
       const uint32_t kMaximumMultiplier = 0xFFFFFFFFU / 36;
       uint32_t m = multiplier * static_cast<uint32_t>(radix());
       if (m > kMaximumMultiplier) break;
-      part = part * radix() + d;
+      part = part * static_cast<uint32_t>(radix()) + d;
       multiplier = m;
       DCHECK(multiplier > part);
 
@@ -888,7 +889,8 @@ parsing_done:
   buffer[buffer_pos] = '\0';
 
   double converted =
-      Strtod(base::Vector<const char>(buffer, buffer_pos), exponent);
+      Strtod(base::Vector<const char>(buffer, static_cast<size_t>(buffer_pos)),
+             exponent);
   return (sign == Sign::kNegative) ? -converted : converted;
 }
 
@@ -978,13 +980,14 @@ class StringToBigIntHelper : public StringToIntHelper<IsolateT> {
     this->ParseInt();
     DCHECK_EQ(this->state(), State::kDone);
     int num_digits = accumulator_.ResultLength();
-    base::SmallVector<bigint::digit_t, 8> digit_storage(num_digits);
+    base::SmallVector<bigint::digit_t, 8> digit_storage(
+        static_cast<size_t>(num_digits));
     bigint::RWDigits digits(digit_storage.data(), num_digits);
     processor->FromString(digits, &accumulator_);
     int num_chars = bigint::ToStringResultLength(digits, 10, false);
-    std::unique_ptr<char[]> out(new char[num_chars + 1]);
+    std::unique_ptr<char[]> out(new char[static_cast<size_t>(num_chars + 1)]);
     processor->ToString(out.get(), &num_chars, digits, 10, false);
-    out[num_chars] = '\0';
+    out[static_cast<size_t>(num_chars)] = '\0';
     return out;
   }
 
@@ -994,7 +997,8 @@ class StringToBigIntHelper : public StringToIntHelper<IsolateT> {
     using Result = bigint::FromStringAccumulator::Result;
     Char current = start + this->cursor();
     Char end = start + this->length();
-    current = accumulator_.Parse(current, end, this->radix());
+    current = accumulator_.Parse(current, end,
+                                 static_cast<bigint::digit_t>(this->radix()));
 
     Result result = accumulator_.result();
     if (result == Result::kMaxSizeExceeded) {
@@ -1057,7 +1061,7 @@ const char* DoubleToCString(double v, base::Vector<char> buffer) {
         // (see ES section 7.1.12.1 #sec-tostring-applied-to-the-number-type)
         return IntToCString(FastD2I(v), buffer);
       }
-      SimpleStringBuilder builder(buffer.begin(), buffer.length());
+      SimpleStringBuilder builder(buffer.begin(), buffer.size());
       int decimal_point;
       int sign;
       const int kV8DtoaBufferCapacity = base::kBase10MaximalLength + 1;
@@ -1171,8 +1175,8 @@ char* DoubleToFixedCString(double value, int f) {
         decimal_point + f - decimal_rep_length - zero_prefix_length;
   }
 
-  unsigned rep_length =
-      zero_prefix_length + decimal_rep_length + zero_postfix_length;
+  size_t rep_length = static_cast<size_t>(
+      zero_prefix_length + decimal_rep_length + zero_postfix_length);
   SimpleStringBuilder rep_builder(rep_length + 1);
   rep_builder.AddPadding('0', zero_prefix_length);
   rep_builder.AddString(decimal_rep);
@@ -1181,7 +1185,7 @@ char* DoubleToFixedCString(double value, int f) {
 
   // Create the result string by appending a minus and putting in a
   // decimal point if needed.
-  unsigned result_size = decimal_point + f + 2;
+  size_t result_size = static_cast<size_t>(decimal_point + f + 2);
   SimpleStringBuilder builder(result_size + 1);
   if (negative) builder.AddCharacter('-');
   builder.AddSubstring(rep, decimal_point);
@@ -1205,7 +1209,7 @@ static char* CreateExponentialRepresentation(char* decimal_rep, int exponent,
   // Leave room in the result for appending a minus, for a period, the
   // letter 'e', a minus or a plus depending on the exponent, and a
   // three digit exponent.
-  unsigned result_size = significant_digits + 7;
+  size_t result_size = static_cast<size_t>(significant_digits + 7);
   SimpleStringBuilder builder(result_size + 1);
 
   if (negative) builder.AddCharacter('-');
@@ -1304,8 +1308,8 @@ char* DoubleToPrecisionCString(double value, int p) {
     // Leave room in the result for appending a minus, a period and in
     // the case where decimal_point is not positive for a zero in
     // front of the period.
-    unsigned result_size =
-        (decimal_point <= 0) ? -decimal_point + p + 3 : p + 2;
+    size_t result_size = static_cast<size_t>(
+        (decimal_point <= 0) ? -decimal_point + p + 3 : p + 2);
     SimpleStringBuilder builder(result_size + 1);
     if (negative) builder.AddCharacter('-');
     if (decimal_point <= 0) {
@@ -1418,7 +1422,8 @@ char* DoubleToRadixCString(double value, int radix) {
   DCHECK_LT(fraction_cursor, kBufferSize);
   DCHECK_LE(0, integer_cursor);
   // Allocate new string as return value.
-  char* result = NewArray<char>(fraction_cursor - integer_cursor);
+  char* result =
+      NewArray<char>(static_cast<size_t>(fraction_cursor - integer_cursor));
   memcpy(result, buffer + integer_cursor, fraction_cursor - integer_cursor);
   return result;
 }

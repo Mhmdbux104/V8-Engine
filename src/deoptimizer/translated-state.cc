@@ -1156,7 +1156,8 @@ int TranslatedState::CreateNextTranslatedValue(
     case TranslationOpcode::STACK_SLOT: {
       int slot_offset =
           OptimizedFrame::StackSlotOffsetRelativeToFp(iterator->Next());
-      intptr_t value = *(reinterpret_cast<intptr_t*>(fp + slot_offset));
+      intptr_t value =
+          *(reinterpret_cast<intptr_t*>(fp + static_cast<size_t>(slot_offset)));
       Address uncompressed_value = DecompressIfNeeded(value);
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ;  [fp %c %3d]  ",

@@ -248,7 +248,7 @@ FrameSummary StackTraceFrameIterator::GetTopValidFrame() const {
   std::vector<FrameSummary> frames;
   frame()->Summarize(&frames);
   if (is_javascript()) {
-    for (int i = static_cast<int>(frames.size()) - 1; i >= 0; i--) {
+    for (size_t i = frames.size(); i-- > 0;) {
       if (!IsValidJSFunction(*frames[i].AsJavaScript().function())) continue;
       return frames[i];
     }
@@ -293,12 +293,15 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
     return true;
   } else if (FLAG_interpreted_frames_native_stack) {
     intptr_t marker = Memory<intptr_t>(
-        state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
+        state->fp +
+        static_cast<size_t>(CommonFrameConstants::kContextOrFrameTypeOffset));
     MSAN_MEMORY_IS_INITIALIZED(
-        state->fp + StandardFrameConstants::kFunctionOffset,
+        state->fp +
+            static_cast<size_t>(StandardFrameConstants::kFunctionOffset),
         kSystemPointerSize);
-    Object maybe_function = Object(
-        Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
+    Object maybe_function = Object(Memory<Address>(
+        state->fp +
+        static_cast<size_t>(StandardFrameConstants::kFunctionOffset)));
     // There's no need to run a full ContainsSlow if we know the frame can't be
     // an InterpretedFrame,  so we do these fast checks first
     if (StackFrame::IsTypeMarker(marker) || maybe_function.IsSmi()) {
@@ -329,16 +332,15 @@ bool SafeStackFrameIterator::IsNoFrameBytecodeHandlerPc(Isolate* isolate,
     return false;
   }
 
-  if (!IsValidStackAddress(fp +
-                           CommonFrameConstants::kContextOrFrameTypeOffset)) {
+  Address slot =
+      fp + static_cast<size_t>(CommonFrameConstants::kContextOrFrameTypeOffset);
+  if (!IsValidStackAddress(slot)) {
     return false;
   }
 
   // Check if top stack frame is a bytecode handler stub frame.
-  MSAN_MEMORY_IS_INITIALIZED(
-      fp + CommonFrameConstants::kContextOrFrameTypeOffset, kSystemPointerSize);
-  intptr_t marker =
-      Memory<intptr_t>(fp + CommonFrameConstants::kContextOrFrameTypeOffset);
+  MSAN_MEMORY_IS_INITIALIZED(slot, kSystemPointerSize);
+  intptr_t marker = Memory<intptr_t>(slot);
   if (StackFrame::IsTypeMarker(marker) &&
       StackFrame::MarkerToType(marker) == StackFrame::STUB) {
     // Bytecode handler built a frame.
@@ -422,7 +424,8 @@ SafeStackFrameIterator::SafeStackFrameIterator(Isolate* isolate, Address pc,
     // kMarkerOffset.
     static_assert(StandardFrameConstants::kFunctionOffset <
                   StandardFrameConstants::kContextOffset);
-    Address frame_marker = fp + StandardFrameConstants::kFunctionOffset;
+    Address frame_marker =
+        fp + static_cast<size_t>(StandardFrameConstants::kFunctionOffset);
     if (IsValidStackAddress(frame_marker)) {
       if (is_no_frame_bytecode_handler) {
         type = StackFrame::INTERPRETED;
@@ -430,13 +433,14 @@ SafeStackFrameIterator::SafeStackFrameIterator(Isolate* isolate, Address pc,
         type = StackFrame::ComputeType(this, &state);
       }
       top_frame_type_ = type;
-      MSAN_MEMORY_IS_INITIALIZED(
-          fp + CommonFrameConstants::kContextOrFrameTypeOffset,
-          kSystemPointerSize);
-      Address type_or_context_address =
-          Memory<Address>(fp + CommonFrameConstants::kContextOrFrameTypeOffset);
-      if (!StackFrame::IsTypeMarker(type_or_context_address))
+      Address slot = fp + static_cast<size_t>(
+                              CommonFrameConstants::kContextOrFrameTypeOffset);
+      MSAN_MEMORY_IS_INITIALIZED(slot, kSystemPointerSize);
+      Address type_or_context_address = Memory<Address>(slot);
+      if (!StackFrame::IsTypeMarker(
+              static_cast<intptr_t>(type_or_context_address))) {
         top_context_address_ = type_or_context_address;
+      }
     } else {
       // Mark the frame as OPTIMIZED if we cannot determine its type.
       // We chose OPTIMIZED rather than INTERPRETED because it's closer to
@@ -499,8 +503,9 @@ bool SafeStackFrameIterator::IsValidCaller(StackFrame* frame) {
     // See EntryFrame::GetCallerState. It computes the caller FP address
     // and calls ExitFrame::GetStateForFramePointer on it. We need to be
     // sure that caller FP address is valid.
-    Address caller_fp =
-        Memory<Address>(frame->fp() + EntryFrameConstants::kCallerFPOffset);
+    Address caller_fp = Memory<Address>(
+        frame->fp() +
+        static_cast<size_t>(EntryFrameConstants::kCallerFPOffset));
     if (!IsValidExitFrame(caller_fp)) return false;
   }
   frame->ComputeCallerState(&state);
@@ -575,7 +580,8 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
   Address old_pc = ReadPC(pc_address);
   DCHECK(ReadOnlyHeap::Contains(holder) ||
          holder.GetHeap()->GcSafeCodeContains(holder, old_pc));
-  unsigned pc_offset = holder.GetOffsetFromInstructionStart(isolate_, old_pc);
+  uint32_t pc_offset = static_cast<uint32_t>(
+      holder.GetOffsetFromInstructionStart(isolate_, old_pc));
   Object code = holder;
   v->VisitRunningCode(FullObjectSlot(&code));
   if (code == holder) return;
@@ -603,11 +609,11 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
   }
 #endif
 
-  MSAN_MEMORY_IS_INITIALIZED(
-      state->fp + CommonFrameConstants::kContextOrFrameTypeOffset,
-      kSystemPointerSize);
-  intptr_t marker = Memory<intptr_t>(
-      state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
+  Address marker_slot =
+      state->fp +
+      static_cast<size_t>(CommonFrameConstants::kContextOrFrameTypeOffset);
+  MSAN_MEMORY_IS_INITIALIZED(marker_slot, kSystemPointerSize);
+  intptr_t marker = Memory<intptr_t>(marker_slot);
   Address pc = StackFrame::ReadPC(state->pc_address);
   if (!iterator->can_access_heap_objects_) {
     // TODO(titzer): "can_access_heap_objects" is kind of bogus. It really
@@ -615,11 +621,11 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
     // the VM with a signal at any arbitrary instruction, with essentially
     // anything on the stack. So basically none of these checks are 100%
     // reliable.
-    MSAN_MEMORY_IS_INITIALIZED(
-        state->fp + StandardFrameConstants::kFunctionOffset,
-        kSystemPointerSize);
-    Object maybe_function = Object(
-        Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
+    Address function_slot =
+        state->fp +
+        static_cast<size_t>(StandardFrameConstants::kFunctionOffset);
+    MSAN_MEMORY_IS_INITIALIZED(function_slot, kSystemPointerSize);
+    Object maybe_function = Object(Memory<Address>(function_slot));
     if (!StackFrame::IsTypeMarker(marker)) {
       if (maybe_function.IsSmi()) {
         return NATIVE;
@@ -766,14 +772,15 @@ void EntryFrame::ComputeCallerState(State* state) const {
 }
 
 StackFrame::Type EntryFrame::GetCallerState(State* state) const {
-  const int offset = EntryFrameConstants::kCallerFPOffset;
+  size_t offset = static_cast<size_t>(EntryFrameConstants::kCallerFPOffset);
   Address fp = Memory<Address>(this->fp() + offset);
   return ExitFrame::GetStateForFramePointer(fp, state);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
 StackFrame::Type CWasmEntryFrame::GetCallerState(State* state) const {
-  const int offset = CWasmEntryFrameConstants::kCEntryFPOffset;
+  size_t offset =
+      static_cast<size_t>(CWasmEntryFrameConstants::kCEntryFPOffset);
   Address fp = Memory<Address>(this->fp() + offset);
   return ExitFrame::GetStateForFramePointer(fp, state);
 }
@@ -819,7 +826,7 @@ StackFrame::Type ExitFrame::GetStateForFramePointer(Address fp, State* state) {
 StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
   // Distinguish between between regular and builtin exit frames.
   // Default to EXIT in all hairy cases (e.g., when called from profiler).
-  const int offset = ExitFrameConstants::kFrameTypeOffset;
+  size_t offset = static_cast<size_t>(ExitFrameConstants::kFrameTypeOffset);
   Object marker(Memory<Address>(fp + offset));
 
   if (!marker.IsSmi()) {
@@ -842,18 +849,19 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
 }
 
 Address ExitFrame::ComputeStackPointer(Address fp) {
-  MSAN_MEMORY_IS_INITIALIZED(fp + ExitFrameConstants::kSPOffset,
-                             kSystemPointerSize);
-  return Memory<Address>(fp + ExitFrameConstants::kSPOffset);
+  Address sp_slot = fp + static_cast<size_t>(ExitFrameConstants::kSPOffset);
+  MSAN_MEMORY_IS_INITIALIZED(sp_slot, kSystemPointerSize);
+  return Memory<Address>(sp_slot);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
 Address WasmExitFrame::ComputeStackPointer(Address fp) {
   // For WASM_EXIT frames, {sp} is only needed for finding the PC slot,
   // everything else is handled via safepoint information.
-  Address sp = fp + WasmExitFrameConstants::kWasmInstanceOffset;
+  Address sp =
+      fp + static_cast<size_t>(WasmExitFrameConstants::kWasmInstanceOffset);
   DCHECK_EQ(sp - 1 * kPCOnStackSize,
-            fp + WasmExitFrameConstants::kCallingPCOffset);
+            fp + static_cast<size_t>(WasmExitFrameConstants::kCallingPCOffset));
   return sp;
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -891,8 +899,8 @@ Object BuiltinExitFrame::receiver() const { return receiver_slot_object(); }
 
 Object BuiltinExitFrame::GetParameter(int i) const {
   DCHECK(i >= 0 && i < ComputeParametersCount());
-  int offset =
-      BuiltinExitFrameConstants::kFirstArgumentOffset + i * kSystemPointerSize;
+  size_t offset = static_cast<size_t>(
+      BuiltinExitFrameConstants::kFirstArgumentOffset + i * kSystemPointerSize);
   return Object(Memory<Address>(fp() + offset));
 }
 
@@ -974,13 +982,15 @@ void BuiltinExitFrame::Print(StringStream* accumulator, PrintMode mode,
 }
 
 Address CommonFrame::GetExpressionAddress(int n) const {
-  const int offset = StandardFrameConstants::kExpressionsOffset;
-  return fp() + offset - n * kSystemPointerSize;
+  size_t offset = static_cast<size_t>(
+      StandardFrameConstants::kExpressionsOffset - n * kSystemPointerSize);
+  return fp() + offset;
 }
 
 Address UnoptimizedFrame::GetExpressionAddress(int n) const {
-  const int offset = UnoptimizedFrameConstants::kExpressionsOffset;
-  return fp() + offset - n * kSystemPointerSize;
+  size_t offset = static_cast<size_t>(
+      UnoptimizedFrameConstants::kExpressionsOffset - n * kSystemPointerSize);
+  return fp() + offset;
 }
 
 Object CommonFrame::context() const {
@@ -1033,7 +1043,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
   // Find the code and compute the safepoint information.
   Address inner_pointer = pc();
   SafepointEntry safepoint_entry;
-  uint32_t stack_slots = 0;
+  int stack_slots = 0;
   Code code;
   bool has_tagged_outgoing_params = false;
   uint16_t first_tagged_parameter_slot = 0;
@@ -1089,8 +1099,9 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
 
   // Determine the fixed header and spill slot area size.
   int frame_header_size = StandardFrameConstants::kFixedFrameSizeFromFp;
-  intptr_t marker =
-      Memory<intptr_t>(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
+  intptr_t marker = Memory<intptr_t>(
+      fp() +
+      static_cast<size_t>(CommonFrameConstants::kContextOrFrameTypeOffset));
   bool typed_frame = StackFrame::IsTypeMarker(marker);
   if (typed_frame) {
     StackFrame::Type candidate = StackFrame::MarkerToType(marker);
@@ -1147,13 +1158,14 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
 
   // slot_space holds the actual number of spill slots, without fixed frame
   // slots.
-  const uint32_t slot_space =
+  const uint32_t slot_space = static_cast<uint32_t>(
       stack_slots * kSystemPointerSize -
-      (frame_header_size + StandardFrameConstants::kFixedFrameSizeAboveFp);
+      (frame_header_size + StandardFrameConstants::kFixedFrameSizeAboveFp));
 
   // base <= limit.
   // Fixed frame slots.
-  FullObjectSlot frame_header_base(&Memory<Address>(fp() - frame_header_size));
+  FullObjectSlot frame_header_base(
+      &Memory<Address>(fp() - static_cast<size_t>(frame_header_size)));
   FullObjectSlot frame_header_limit(
       &Memory<Address>(fp() - StandardFrameConstants::kCPSlotSize));
   // Parameters passed to the callee.
@@ -1308,8 +1320,9 @@ Code CommonFrameWithJSLinkage::unchecked_code() const {
 int OptimizedFrame::ComputeParametersCount() const {
   Code code = LookupCode();
   if (code.kind() == CodeKind::BUILTIN) {
-    return static_cast<int>(
-               Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset)) -
+    return static_cast<int>(Memory<intptr_t>(
+               fp() +
+               static_cast<size_t>(StandardFrameConstants::kArgCOffset))) -
            kJSArgcReceiverSlots;
   } else {
     return JavaScriptFrame::ComputeParametersCount();
@@ -1370,7 +1383,7 @@ Object JavaScriptFrame::unchecked_function() const {
 Object CommonFrameWithJSLinkage::receiver() const { return GetParameter(-1); }
 
 Object JavaScriptFrame::context() const {
-  const int offset = StandardFrameConstants::kContextOffset;
+  size_t offset = static_cast<size_t>(StandardFrameConstants::kContextOffset);
   Object maybe_result(Memory<Address>(fp() + offset));
   DCHECK(!maybe_result.IsSmi());
   return maybe_result;
@@ -1493,8 +1506,8 @@ int CommonFrameWithJSLinkage::ComputeParametersCount() const {
 }
 
 int JavaScriptFrame::GetActualArgumentCount() const {
-  return static_cast<int>(
-             Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset)) -
+  return static_cast<int>(Memory<intptr_t>(
+             fp() + static_cast<size_t>(StandardFrameConstants::kArgCOffset))) -
          kJSArgcReceiverSlots;
 }
 
@@ -1513,7 +1526,8 @@ Handle<FixedArray> CommonFrameWithJSLinkage::GetParameters() const {
 }
 
 JSFunction JavaScriptBuiltinContinuationFrame::function() const {
-  const int offset = BuiltinContinuationFrameConstants::kFunctionOffset;
+  size_t offset =
+      static_cast<size_t>(BuiltinContinuationFrameConstants::kFunctionOffset);
   return JSFunction::cast(Object(base::Memory<Address>(fp() + offset)));
 }
 
@@ -1522,29 +1536,34 @@ int JavaScriptBuiltinContinuationFrame::ComputeParametersCount() const {
   // register.
   DCHECK_EQ(RegisterConfiguration::Default()->GetAllocatableGeneralCode(0),
             kJavaScriptCallArgCountRegister.code());
-  Object argc_object(
-      Memory<Address>(fp() + BuiltinContinuationFrameConstants::kArgCOffset));
+  Object argc_object(Memory<Address>(
+      fp() +
+      static_cast<size_t>(BuiltinContinuationFrameConstants::kArgCOffset)));
   return Smi::ToInt(argc_object) - kJSArgcReceiverSlots;
 }
 
-intptr_t JavaScriptBuiltinContinuationFrame::GetSPToFPDelta() const {
+uintptr_t JavaScriptBuiltinContinuationFrame::GetSPToFPDelta() const {
   Address height_slot =
-      fp() + BuiltinContinuationFrameConstants::kFrameSPtoFPDeltaAtDeoptimize;
+      fp() +
+      static_cast<size_t>(
+          BuiltinContinuationFrameConstants::kFrameSPtoFPDeltaAtDeoptimize);
   intptr_t height = Smi::ToInt(Smi(Memory<Address>(height_slot)));
-  return height;
+  return static_cast<uintptr_t>(height);
 }
 
 Object JavaScriptBuiltinContinuationFrame::context() const {
   return Object(Memory<Address>(
-      fp() + BuiltinContinuationFrameConstants::kBuiltinContextOffset));
+      fp() + static_cast<size_t>(
+                 BuiltinContinuationFrameConstants::kBuiltinContextOffset)));
 }
 
 void JavaScriptBuiltinContinuationWithCatchFrame::SetException(
     Object exception) {
   int argc = ComputeParametersCount();
   Address exception_argument_slot =
-      fp() + BuiltinContinuationFrameConstants::kFixedFrameSizeAboveFp +
-      (argc - 1) * kSystemPointerSize;
+      fp() + static_cast<size_t>(
+                 BuiltinContinuationFrameConstants::kFixedFrameSizeAboveFp +
+                 (argc - 1) * kSystemPointerSize);
 
   // Only allow setting exception if previous value was the hole.
   CHECK_EQ(ReadOnlyRoots(isolate()).the_hole_value(),
@@ -1652,7 +1671,7 @@ Handle<Object> FrameSummary::WasmFrameSummary::receiver() const {
 }
 
 uint32_t FrameSummary::WasmFrameSummary::function_index() const {
-  return code()->index();
+  return static_cast<uint32_t>(code()->index());
 }
 
 int FrameSummary::WasmFrameSummary::byte_offset() const {
@@ -1661,7 +1680,8 @@ int FrameSummary::WasmFrameSummary::byte_offset() const {
 
 int FrameSummary::WasmFrameSummary::SourcePosition() const {
   const wasm::WasmModule* module = wasm_instance()->module_object().module();
-  return GetSourcePosition(module, function_index(), byte_offset(),
+  return GetSourcePosition(module, function_index(),
+                           static_cast<uint32_t>(byte_offset()),
                            at_to_number_conversion());
 }
 
@@ -1718,8 +1738,8 @@ FrameSummary FrameSummary::Get(const CommonFrame* frame, int index) {
   DCHECK_LE(0, index);
   std::vector<FrameSummary> frames;
   frame->Summarize(&frames);
-  DCHECK_GT(frames.size(), index);
-  return frames[index];
+  DCHECK_GT(frames.size(), static_cast<size_t>(index));
+  return frames[static_cast<size_t>(index)];
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -1804,7 +1824,7 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
       // Determine the underlying code object and the position within it from
       // the translation corresponding to the frame type in question.
       Handle<AbstractCode> abstract_code;
-      unsigned code_offset;
+      int code_offset;
       if (it->kind() == TranslatedFrame::kJavaScriptBuiltinContinuation ||
           it->kind() ==
               TranslatedFrame::kJavaScriptBuiltinContinuationWithCatch) {
@@ -1938,7 +1958,8 @@ int OptimizedFrame::StackSlotOffsetRelativeToFp(int slot_index) {
 }
 
 Object OptimizedFrame::StackSlotAt(int index) const {
-  return Object(Memory<Address>(fp() + StackSlotOffsetRelativeToFp(index)));
+  return Object(Memory<Address>(
+      fp() + static_cast<size_t>(StackSlotOffsetRelativeToFp(index))));
 }
 
 int UnoptimizedFrame::position() const {
@@ -1996,7 +2017,8 @@ int InterpretedFrame::GetBytecodeOffset(Address fp) {
   DCHECK_EQ(InterpreterFrameConstants::kBytecodeOffsetFromFp,
             InterpreterFrameConstants::kExpressionsOffset -
                 index * kSystemPointerSize);
-  Address expression_offset = fp + offset - index * kSystemPointerSize;
+  Address expression_offset =
+      fp + static_cast<size_t>(offset - index * kSystemPointerSize);
   int raw_offset = Smi::ToInt(Object(Memory<Address>(expression_offset)));
   return raw_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
 }
@@ -2024,22 +2046,23 @@ int BaselineFrame::GetBytecodeOffset() const {
 }
 
 intptr_t BaselineFrame::GetPCForBytecodeOffset(int bytecode_offset) const {
-  return LookupCode().GetBaselineStartPCForBytecodeOffset(bytecode_offset,
-                                                          GetBytecodeArray());
+  return static_cast<intptr_t>(LookupCode().GetBaselineStartPCForBytecodeOffset(
+      bytecode_offset, GetBytecodeArray()));
 }
 
 void BaselineFrame::PatchContext(Context value) {
-  base::Memory<Address>(fp() + BaselineFrameConstants::kContextOffset) =
+  base::Memory<Address>(
+      fp() + static_cast<size_t>(BaselineFrameConstants::kContextOffset)) =
       value.ptr();
 }
 
 JSFunction BuiltinFrame::function() const {
-  const int offset = BuiltinFrameConstants::kFunctionOffset;
+  size_t offset = static_cast<size_t>(BuiltinFrameConstants::kFunctionOffset);
   return JSFunction::cast(Object(base::Memory<Address>(fp() + offset)));
 }
 
 int BuiltinFrame::ComputeParametersCount() const {
-  const int offset = BuiltinFrameConstants::kLengthOffset;
+  size_t offset = static_cast<size_t>(BuiltinFrameConstants::kLengthOffset);
   return Smi::ToInt(Object(base::Memory<Address>(fp() + offset))) -
          kJSArgcReceiverSlots;
 }
@@ -2062,12 +2085,13 @@ void WasmFrame::Print(StringStream* accumulator, PrintMode mode,
   const int kMaxPrintedFunctionName = 64;
   char func_name[kMaxPrintedFunctionName + 1];
   int func_name_len = std::min(kMaxPrintedFunctionName, raw_func_name.length());
-  memcpy(func_name, raw_func_name.begin(), func_name_len);
+  memcpy(func_name, raw_func_name.begin(), static_cast<size_t>(func_name_len));
   func_name[func_name_len] = '\0';
   int pos = position();
   const wasm::WasmModule* module = wasm_instance().module_object().module();
   int func_index = function_index();
-  int func_code_offset = module->functions[func_index].code.offset();
+  int func_code_offset = static_cast<int>(
+      module->functions[static_cast<size_t>(func_index)].code.offset());
   accumulator->Add("], function #%u ('%s'), pc=%p (+0x%x), pos=%d (+%d)\n",
                    func_index, func_name, reinterpret_cast<void*>(pc()),
                    static_cast<int>(pc() - instruction_start), pos,
@@ -2080,7 +2104,7 @@ wasm::WasmCode* WasmFrame::wasm_code() const {
 }
 
 WasmInstanceObject WasmFrame::wasm_instance() const {
-  const int offset = WasmFrameConstants::kWasmInstanceOffset;
+  size_t offset = static_cast<size_t>(WasmFrameConstants::kWasmInstanceOffset);
   Object instance(Memory<Address>(fp() + offset));
   return WasmInstanceObject::cast(instance);
 }
@@ -2103,7 +2127,8 @@ Script WasmFrame::script() const { return module_object().script(); }
 int WasmFrame::position() const {
   wasm::WasmCodeRefScope code_ref_scope;
   const wasm::WasmModule* module = wasm_instance().module_object().module();
-  return GetSourcePosition(module, function_index(), byte_offset(),
+  return GetSourcePosition(module, static_cast<uint32_t>(function_index()),
+                           static_cast<uint32_t>(byte_offset()),
                            at_to_number_conversion());
 }
 
@@ -2171,8 +2196,9 @@ void WasmDebugBreakFrame::Iterate(RootVisitor* v) const {
     int reg_code = base::bits::CountTrailingZeros(tagged_register_indexes);
     tagged_register_indexes &= ~(1 << reg_code);
     FullObjectSlot spill_slot(&Memory<Address>(
-        fp() +
-        WasmDebugBreakFrameConstants::GetPushedGpRegisterOffset(reg_code)));
+        fp() + static_cast<size_t>(
+                   WasmDebugBreakFrameConstants::GetPushedGpRegisterOffset(
+                       reg_code))));
 
     v->VisitRootPointer(Root::kStackRoots, nullptr, spill_slot);
   }
@@ -2211,11 +2237,12 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
   // The [fp + BuiltinFrameConstants::kGCScanSlotCount] on the stack is a value
   // indicating how many values should be scanned from the top.
   intptr_t scan_count = *reinterpret_cast<intptr_t*>(
-      fp() + BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+      fp() +
+      static_cast<size_t>(BuiltinWasmWrapperConstants::kGCScanSlotCountOffset));
 
   FullObjectSlot spill_slot_base(&Memory<Address>(sp()));
-  FullObjectSlot spill_slot_limit(
-      &Memory<Address>(sp() + scan_count * kSystemPointerSize));
+  FullObjectSlot spill_slot_limit(&Memory<Address>(
+      sp() + static_cast<size_t>(scan_count * kSystemPointerSize)));
   v->VisitRootPointers(Root::kStackRoots, nullptr, spill_slot_base,
                        spill_slot_limit);
 }
@@ -2227,11 +2254,12 @@ void StackSwitchFrame::Iterate(RootVisitor* v) const {
   // The [fp + BuiltinFrameConstants::kGCScanSlotCountOffset] on the stack is a
   // value indicating how many values should be scanned from the top.
   intptr_t scan_count = *reinterpret_cast<intptr_t*>(
-      fp() + BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+      fp() +
+      static_cast<size_t>(BuiltinWasmWrapperConstants::kGCScanSlotCountOffset));
 
   FullObjectSlot spill_slot_base(&Memory<Address>(sp()));
-  FullObjectSlot spill_slot_limit(
-      &Memory<Address>(sp() + scan_count * kSystemPointerSize));
+  FullObjectSlot spill_slot_limit(&Memory<Address>(
+      sp() + static_cast<size_t>(scan_count * kSystemPointerSize)));
   v->VisitRootPointers(Root::kStackRoots, nullptr, spill_slot_base,
                        spill_slot_limit);
 }
@@ -2250,12 +2278,14 @@ WasmInstanceObject WasmCompileLazyFrame::wasm_instance() const {
 }
 
 FullObjectSlot WasmCompileLazyFrame::wasm_instance_slot() const {
-  const int offset = WasmCompileLazyFrameConstants::kWasmInstanceOffset;
+  size_t offset =
+      static_cast<size_t>(WasmCompileLazyFrameConstants::kWasmInstanceOffset);
   return FullObjectSlot(&Memory<Address>(fp() + offset));
 }
 
 void WasmCompileLazyFrame::Iterate(RootVisitor* v) const {
-  const int header_size = WasmCompileLazyFrameConstants::kFixedFrameSizeFromFp;
+  size_t header_size =
+      static_cast<size_t>(WasmCompileLazyFrameConstants::kFixedFrameSizeFromFp);
   FullObjectSlot base(&Memory<Address>(sp()));
   FullObjectSlot limit(&Memory<Address>(fp() - header_size));
   v->VisitRootPointers(Root::kStackRoots, nullptr, base, limit);
@@ -2397,9 +2427,11 @@ void EntryFrame::Iterate(RootVisitor* v) const {
 }
 
 void CommonFrame::IterateExpressions(RootVisitor* v) const {
-  const int last_object_offset = StandardFrameConstants::kLastObjectOffset;
-  intptr_t marker =
-      Memory<intptr_t>(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
+  size_t last_object_offset =
+      static_cast<size_t>(StandardFrameConstants::kLastObjectOffset);
+  intptr_t marker = Memory<intptr_t>(
+      fp() +
+      static_cast<size_t>(CommonFrameConstants::kContextOrFrameTypeOffset));
   FullObjectSlot base(&Memory<Address>(sp()));
   FullObjectSlot limit(&Memory<Address>(fp() + last_object_offset) + 1);
   if (StackFrame::IsTypeMarker(marker)) {
@@ -2407,8 +2439,8 @@ void CommonFrame::IterateExpressions(RootVisitor* v) const {
   } else {
     // The frame contains the actual argument count (intptr) that should not be
     // visited.
-    FullObjectSlot argc(
-        &Memory<Address>(fp() + StandardFrameConstants::kArgCOffset));
+    FullObjectSlot argc(&Memory<Address>(
+        fp() + static_cast<size_t>(StandardFrameConstants::kArgCOffset)));
     v->VisitRootPointers(Root::kStackRoots, nullptr, base, argc);
     v->VisitRootPointers(Root::kStackRoots, nullptr, argc + 1, limit);
   }
@@ -2454,7 +2486,7 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
   uint32_t hash =
       ComputeUnseededHash(PcAddressForHashing(isolate_, inner_pointer));
   uint32_t index = hash & (kInnerPointerToCodeCacheSize - 1);
-  InnerPointerToCodeCacheEntry* entry = cache(index);
+  InnerPointerToCodeCacheEntry* entry = cache(static_cast<int>(index));
   if (entry->inner_pointer == inner_pointer) {
     DCHECK(entry->code ==
            isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer));
@@ -2502,15 +2534,16 @@ UnoptimizedFrameInfo::UnoptimizedFrameInfo(int parameters_count_with_receiver,
                                            FrameInfoKind frame_info_kind) {
   const int locals_count = translation_height;
 
-  register_stack_slot_count_ =
-      UnoptimizedFrameConstants::RegisterStackSlotCount(locals_count);
+  register_stack_slot_count_ = static_cast<uint32_t>(
+      UnoptimizedFrameConstants::RegisterStackSlotCount(locals_count));
 
-  static constexpr int kTheAccumulator = 1;
-  static constexpr int kTopOfStackPadding = TopOfStackRegisterPaddingSlots();
-  int maybe_additional_slots =
+  static constexpr uint32_t kTheAccumulator = 1;
+  static constexpr uint32_t kTopOfStackPadding =
+      static_cast<uint32_t>(TopOfStackRegisterPaddingSlots());
+  uint32_t maybe_additional_slots =
       (is_topmost || frame_info_kind == FrameInfoKind::kConservative)
           ? (kTheAccumulator + kTopOfStackPadding)
-          : 0;
+          : 0u;
   frame_size_in_bytes_without_fixed_ =
       (register_stack_slot_count_ + maybe_additional_slots) *
       kSystemPointerSize;
@@ -2524,14 +2557,16 @@ UnoptimizedFrameInfo::UnoptimizedFrameInfo(int parameters_count_with_receiver,
       InterpreterFrameConstants::kFixedFrameSize +
       (parameters_count_with_receiver + parameter_padding_slots) *
           kSystemPointerSize;
-  frame_size_in_bytes_ = frame_size_in_bytes_without_fixed_ + fixed_frame_size;
+  frame_size_in_bytes_ = frame_size_in_bytes_without_fixed_ +
+                         static_cast<uint32_t>(fixed_frame_size);
 }
 
 // static
 uint32_t UnoptimizedFrameInfo::GetStackSizeForAdditionalArguments(
     int parameters_count) {
-  return (parameters_count + ArgumentPaddingSlots(parameters_count)) *
-         kSystemPointerSize;
+  return static_cast<uint32_t>(
+      (parameters_count + ArgumentPaddingSlots(parameters_count)) *
+      kSystemPointerSize);
 }
 
 ConstructStubFrameInfo::ConstructStubFrameInfo(int translation_height,
@@ -2556,7 +2591,8 @@ ConstructStubFrameInfo::ConstructStubFrameInfo(int translation_height,
           ? parameters_count + argument_padding + kTheResult +
                 kTopOfStackPadding
           : parameters_count + argument_padding;
-  frame_size_in_bytes_without_fixed_ = adjusted_height * kSystemPointerSize;
+  frame_size_in_bytes_without_fixed_ =
+      static_cast<uint32_t>(adjusted_height * kSystemPointerSize);
   frame_size_in_bytes_ = frame_size_in_bytes_without_fixed_ +
                          ConstructFrameConstants::kFixedFrameSize;
 }
@@ -2591,11 +2627,12 @@ BuiltinContinuationFrameInfo::BuiltinContinuationFrameInfo(
   const int register_parameter_count =
       continuation_descriptor.GetRegisterParameterCount();
   translated_stack_parameter_count_ =
-      parameters_count - register_parameter_count;
-  stack_parameter_count_ = translated_stack_parameter_count_ +
-                           result_slot_count + exception_slot_count;
+      static_cast<uint32_t>(parameters_count - register_parameter_count);
+  stack_parameter_count_ =
+      translated_stack_parameter_count_ +
+      static_cast<uint32_t>(result_slot_count + exception_slot_count);
   const int stack_param_pad_count =
-      ArgumentPaddingSlots(stack_parameter_count_);
+      ArgumentPaddingSlots(static_cast<int>(stack_parameter_count_));
 
   // If the builtins frame appears to be topmost we should ensure that the
   // value of result register is preserved during continuation execution.
@@ -2607,17 +2644,17 @@ BuiltinContinuationFrameInfo::BuiltinContinuationFrameInfo(
   const int push_result_count =
       (is_topmost || is_conservative) ? kTheResult + kTopOfStackPadding : 0;
 
-  frame_size_in_bytes_ =
-      kSystemPointerSize * (stack_parameter_count_ + stack_param_pad_count +
-                            allocatable_register_count + padding_slot_count +
-                            push_result_count) +
-      BuiltinContinuationFrameConstants::kFixedFrameSize;
+  frame_size_in_bytes_ = static_cast<uint32_t>(
+      kSystemPointerSize * (static_cast<int>(stack_parameter_count_) +
+                            stack_param_pad_count + allocatable_register_count +
+                            padding_slot_count + push_result_count) +
+      BuiltinContinuationFrameConstants::kFixedFrameSize);
 
-  frame_size_in_bytes_above_fp_ =
+  frame_size_in_bytes_above_fp_ = static_cast<uint32_t>(
       kSystemPointerSize * (allocatable_register_count + padding_slot_count +
                             push_result_count) +
       (BuiltinContinuationFrameConstants::kFixedFrameSize -
-       BuiltinContinuationFrameConstants::kFixedFrameSizeAboveFp);
+       BuiltinContinuationFrameConstants::kFixedFrameSizeAboveFp));
 }
 
 }  // namespace internal

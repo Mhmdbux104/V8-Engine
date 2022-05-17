@@ -35,7 +35,7 @@ template <ArgumentsType T>
 uint32_t Arguments<T>::positive_smi_value_at(int index) const {
   int value = smi_value_at(index);
   DCHECK_LE(0, value);
-  return value;
+  return static_cast<uint32_t>(value);
 }
 
 template <ArgumentsType T>

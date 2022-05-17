@@ -376,11 +376,11 @@ int32_t ExecuteI32Clz(uint32_t val, TrapReason* trap) {
 }
 
 uint32_t ExecuteI32Ctz(uint32_t val, TrapReason* trap) {
-  return base::bits::CountTrailingZeros(val);
+  return static_cast<uint32_t>(base::bits::CountTrailingZeros(val));
 }
 
 uint32_t ExecuteI32Popcnt(uint32_t val, TrapReason* trap) {
-  return base::bits::CountPopulation(val);
+  return static_cast<uint32_t>(base::bits::CountPopulation(val));
 }
 
 uint32_t ExecuteI32Eqz(uint32_t val, TrapReason* trap) {
@@ -392,7 +392,7 @@ int64_t ExecuteI64Clz(uint64_t val, TrapReason* trap) {
 }
 
 uint64_t ExecuteI64Ctz(uint64_t val, TrapReason* trap) {
-  return base::bits::CountTrailingZeros(val);
+  return static_cast<uint64_t>(base::bits::CountTrailingZeros(val));
 }
 
 int64_t ExecuteI64Popcnt(uint64_t val, TrapReason* trap) {
@@ -507,7 +507,7 @@ int64_t ExecuteI64SConvertI32(int32_t a, TrapReason* trap) {
 }
 
 int64_t ExecuteI64UConvertI32(uint32_t a, TrapReason* trap) {
-  return static_cast<uint64_t>(a);
+  return static_cast<int64_t>(static_cast<uint64_t>(a));
 }
 
 float ExecuteF32SConvertI32(int32_t a, TrapReason* trap) {
@@ -532,7 +532,7 @@ float ExecuteF32ConvertF64(double a, TrapReason* trap) {
 }
 
 Float32 ExecuteF32ReinterpretI32(int32_t a, TrapReason* trap) {
-  return Float32::FromBits(a);
+  return Float32::FromBits(static_cast<uint32_t>(a));
 }
 
 double ExecuteF64SConvertI32(int32_t a, TrapReason* trap) {
@@ -557,15 +557,15 @@ double ExecuteF64ConvertF32(float a, TrapReason* trap) {
 }
 
 Float64 ExecuteF64ReinterpretI64(int64_t a, TrapReason* trap) {
-  return Float64::FromBits(a);
+  return Float64::FromBits(static_cast<uint64_t>(a));
 }
 
 int32_t ExecuteI32ReinterpretF32(WasmValue a) {
-  return a.to_f32_boxed().get_bits();
+  return static_cast<int32_t>(a.to_f32_boxed().get_bits());
 }
 
 int64_t ExecuteI64ReinterpretF64(WasmValue a) {
-  return a.to_f64_boxed().get_bits();
+  return static_cast<int64_t>(a.to_f64_boxed().get_bits());
 }
 
 constexpr int32_t kCatchAllExceptionIndex = -1;
@@ -768,8 +768,10 @@ class SideTable : public ZoneObject {
         DCHECK_GE(stack_height, stack_effect.first);
         DCHECK_GE(kMaxUInt32, static_cast<uint64_t>(stack_height) -
                                   stack_effect.first + stack_effect.second);
-        exceptional_stack_height = stack_height - stack_effect.first;
-        stack_height = stack_height - stack_effect.first + stack_effect.second;
+        exceptional_stack_height =
+            stack_height - static_cast<int>(stack_effect.first);
+        stack_height = stack_height - static_cast<int>(stack_effect.first +
+                                                       stack_effect.second);
         if (stack_height > max_stack_height_) max_stack_height_ = stack_height;
       }
       if (!exception_stack.empty() && WasmOpcodes::IsThrowingOpcode(opcode)) {
@@ -802,7 +804,8 @@ class SideTable : public ZoneObject {
                 is_loop ? "Loop" : "Block", imm.in_arity(), imm.out_arity());
           DCHECK_IMPLIES(!unreachable,
                          stack_height >= static_cast<int32_t>(imm.in_arity()));
-          int32_t target_stack_height = stack_height - imm.in_arity();
+          int32_t target_stack_height =
+              stack_height - static_cast<int>(imm.in_arity());
           // The stack may underflow in unreachable code. In this case the
           // stack height is clamped at 0.
           if (V8_UNLIKELY(target_stack_height < 0)) target_stack_height = 0;
@@ -824,7 +827,8 @@ class SideTable : public ZoneObject {
                 imm.in_arity(), imm.out_arity());
           DCHECK_IMPLIES(!unreachable,
                          stack_height >= static_cast<int32_t>(imm.in_arity()));
-          int32_t target_stack_height = stack_height - imm.in_arity();
+          int32_t target_stack_height =
+              stack_height - static_cast<int>(imm.in_arity());
           // The stack may underflow in unreachable code. In this case the
           // stack height is clamped at 0.
           if (V8_UNLIKELY(target_stack_height < 0)) target_stack_height = 0;
@@ -883,7 +887,8 @@ class SideTable : public ZoneObject {
           }
           TRACE("control @%u: Try, arity %d->%d\n", i.pc_offset(),
                 imm.in_arity(), imm.out_arity());
-          int target_stack_height = stack_height - imm.in_arity();
+          int target_stack_height =
+              stack_height - static_cast<int>(imm.in_arity());
           if (target_stack_height < 0) {
             // Allowed in unreachable code, but the stack height stays at 0.
             DCHECK(unreachable);
@@ -901,7 +906,8 @@ class SideTable : public ZoneObject {
         }
         case kExprRethrow: {
           BranchDepthImmediate<Decoder::kNoValidation> imm(&i, i.pc() + 1);
-          int index = static_cast<int>(control_stack.size()) - 1 - imm.depth;
+          int index = static_cast<int>(control_stack.size()) - 1 -
+                      static_cast<int>(imm.depth);
           rethrow_map_.emplace(i.pc() - i.start(), index);
           break;
         }

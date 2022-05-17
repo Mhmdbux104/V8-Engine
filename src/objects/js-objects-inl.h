@@ -226,7 +226,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
     Handle<FixedDoubleArray> double_array =
         Handle<FixedDoubleArray>::cast(elements);
     for (uint32_t i = 0; i < length; ++i) {
-      if (double_array->is_the_hole(i)) {
+      if (double_array->is_the_hole(static_cast<int>(i))) {
         TransitionElementsKind(object, HOLEY_DOUBLE_ELEMENTS);
         return;
       }
@@ -906,9 +906,11 @@ ACCESSORS(JSIteratorResult, done, Object, kDoneOffset)
 // static
 static inline bool ShouldConvertToSlowElements(uint32_t used_elements,
                                                uint32_t new_capacity) {
+  uint32_t needed_capacity = static_cast<uint32_t>(
+      NumberDictionary::ComputeCapacity(static_cast<int>(used_elements)));
   uint32_t size_threshold = NumberDictionary::kPreferFastElementsSizeFactor *
-                            NumberDictionary::ComputeCapacity(used_elements) *
-                            NumberDictionary::kEntrySize;
+                            needed_capacity *
+                            uint32_t{NumberDictionary::kEntrySize};
   return size_threshold <= new_capacity;
 }
 
@@ -930,8 +932,8 @@ static inline bool ShouldConvertToSlowElements(JSObject object,
        ObjectInYoungGeneration(object))) {
     return false;
   }
-  return ShouldConvertToSlowElements(object.GetFastElementsUsage(),
-                                     *new_capacity);
+  return ShouldConvertToSlowElements(
+      static_cast<uint32_t>(object.GetFastElementsUsage()), *new_capacity);
 }
 
 }  // namespace internal

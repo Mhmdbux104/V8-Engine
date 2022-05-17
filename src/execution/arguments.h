@@ -71,12 +71,12 @@ class Arguments {
 
   V8_INLINE Address* address_of_arg_at(int index) const {
     DCHECK_LE(static_cast<uint32_t>(index), static_cast<uint32_t>(length_));
-    uintptr_t offset = index * kSystemPointerSize;
+    intptr_t offset = index * kSystemPointerSize;
     if (arguments_type == ArgumentsType::kJS) {
       offset = (length_ - index - 1) * kSystemPointerSize;
     }
     return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) -
-                                      offset);
+                                      static_cast<Address>(offset));
   }
 
   // Get the total number of arguments including the receiver.

@@ -44,7 +44,7 @@ Utf8Decoder::Utf8Decoder(const base::Vector<const uint8_t>& chars)
 
 template <typename Char>
 void Utf8Decoder::Decode(Char* out, const base::Vector<const uint8_t>& data) {
-  CopyChars(out, data.begin(), non_ascii_start_);
+  CopyChars(out, data.begin(), static_cast<size_t>(non_ascii_start_));
 
   out += non_ascii_start_;
 
@@ -61,8 +61,8 @@ void Utf8Decoder::Decode(Char* out, const base::Vector<const uint8_t>& data) {
       if (sizeof(Char) == 1 || t <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
         *(out++) = static_cast<Char>(t);
       } else {
-        *(out++) = unibrow::Utf16::LeadSurrogate(t);
-        *(out++) = unibrow::Utf16::TrailSurrogate(t);
+        *(out++) = static_cast<Char>(unibrow::Utf16::LeadSurrogate(t));
+        *(out++) = static_cast<Char>(unibrow::Utf16::TrailSurrogate(t));
       }
     }
   }

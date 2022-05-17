@@ -26,14 +26,14 @@ namespace {
 // Helper function for {ModFn} below.
 void ModFn_Helper(digit_t* x, int len, signed_digit_t high) {
   if (high > 0) {
-    digit_t borrow = high;
+    digit_t borrow = static_cast<digit_t>(high);
     x[len - 1] = 0;
     for (int i = 0; i < len; i++) {
       x[i] = digit_sub(x[i], borrow, &borrow);
       if (borrow == 0) break;
     }
   } else {
-    digit_t carry = -high;
+    digit_t carry = static_cast<digit_t>(-high);
     x[len - 1] = 0;
     for (int i = 0; i < len; i++) {
       x[i] = digit_add2(x[i], carry, &carry);
@@ -46,14 +46,14 @@ void ModFn_Helper(digit_t* x, int len, signed_digit_t high) {
 // after addition of two numbers that were mod-F_n-normalized before).
 void ModFn(digit_t* x, int len) {
   int K = len - 1;
-  signed_digit_t high = x[K];
+  signed_digit_t high = static_cast<signed_digit_t>(x[K]);
   if (high == 0) return;
   ModFn_Helper(x, len, high);
-  high = x[K];
+  high = static_cast<signed_digit_t>(x[K]);
   if (high == 0) return;
   DCHECK(high == 1 || high == -1);
   ModFn_Helper(x, len, high);
-  high = x[K];
+  high = static_cast<signed_digit_t>(x[K]);
   if (high == -1) ModFn_Helper(x, len, high);
 }
 
@@ -317,11 +317,11 @@ void ComputeParameters(int N, int m, Parameters* params) {
   const int threshold = (K + 1 >= kFftInnerThreshold * kDigitBits)
                             ? 3 + kLog2DigitBits
                             : kLog2DigitBits;
-  int K_tz = CountTrailingZeros(K);
+  int K_tz = CountTrailingZeros(static_cast<uint32_t>(K));
   while (K_tz < threshold) {
     K += (1 << K_tz);
     r = K >> (m - 1);
-    K_tz = CountTrailingZeros(K);
+    K_tz = CountTrailingZeros(static_cast<uint32_t>(K));
   }
 
   DCHECK(K % kDigitBits == 0);
@@ -334,7 +334,7 @@ void ComputeParameters(int N, int m, Parameters* params) {
 
 // Computes parameters for recursive invocations ("inner layer").
 void ComputeParameters_Inner(int N, Parameters* params) {
-  int max_m = CountTrailingZeros(N);
+  int max_m = CountTrailingZeros(static_cast<uint32_t>(N));
   int N_bits = BitLength(N);
   int m = N_bits - 4;  // Don't let s get too small.
   m = std::min(max_m, m);
@@ -431,13 +431,13 @@ class FFTContainer {
   // {K} determines F_n = 2^(K * kDigitBits) + 1.
   FFTContainer(int n, int K, ProcessorImpl* processor)
       : n_(n), K_(K), length_(K + 1), processor_(processor) {
-    storage_ = new digit_t[length_ * n_];
-    part_ = new digit_t*[n_];
+    storage_ = new digit_t[static_cast<size_t>(length_ * n_)];
+    part_ = new digit_t*[static_cast<size_t>(n_)];
     digit_t* ptr = storage_;
     for (int i = 0; i < n; i++, ptr += length_) {
       part_[i] = ptr;
     }
-    temp_ = new digit_t[length_ * 2];
+    temp_ = new digit_t[static_cast<size_t>(length_ * 2)];
   }
   FFTContainer() = delete;
   FFTContainer(const FFTContainer&) = delete;
@@ -480,7 +480,7 @@ class FFTContainer {
 
 inline void CopyAndZeroExtend(digit_t* dst, const digit_t* src,
                               int digits_to_copy, size_t total_bytes) {
-  size_t bytes_to_copy = digits_to_copy * sizeof(digit_t);
+  size_t bytes_to_copy = static_cast<size_t>(digits_to_copy) * sizeof(digit_t);
   memcpy(dst, src, bytes_to_copy);
   memset(dst + digits_to_copy, 0, total_bytes - bytes_to_copy);
 }
@@ -491,7 +491,8 @@ void FFTContainer::Start_Default(Digits X, int chunk_size, int theta,
                                  int omega) {
   int len = X.len();
   const digit_t* pointer = X.digits();
-  const size_t part_length_in_bytes = length_ * sizeof(digit_t);
+  const size_t part_length_in_bytes =
+      static_cast<size_t>(length_) * sizeof(digit_t);
   int current_theta = 0;
   int i = 0;
   for (; i < n_ && len > 0; i++, current_theta += theta) {
@@ -533,7 +534,8 @@ void FFTContainer::Start(Digits X, int chunk_size, int theta, int omega) {
   }
   DCHECK(theta == 0);
   const digit_t* pointer = X.digits();
-  const size_t part_length_in_bytes = length_ * sizeof(digit_t);
+  const size_t part_length_in_bytes =
+      static_cast<size_t>(length_) * sizeof(digit_t);
   int nhalf = n_ / 2;
   // Unrolled first iteration.
   CopyAndZeroExtend(part_[0], pointer, chunk_size, part_length_in_bytes);
@@ -658,7 +660,7 @@ void FFTContainer::CounterWeightAndRecombine(int theta, int m, RWDigits Z,
     digit_t* input = part_[k];
     ShiftModFn(temp_, input, shift, K_);
     int remaining_z = Z.len() - z_index;
-    if (ShouldBeNegative(temp_, length_, k + 1, s)) {
+    if (ShouldBeNegative(temp_, length_, static_cast<digit_t>(k + 1), s)) {
       // Subtract F_n from input before adding to result. We use the following
       // transformation (knowing that X < F_n):
       // Z + (X - F_n) == Z - (F_n - X)

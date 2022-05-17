@@ -48,7 +48,7 @@ void Assembler::emit(Immediate x) {
   if (!RelocInfo::IsNoInfo(x.rmode_)) {
     RecordRelocInfo(x.rmode_);
   }
-  emitl(x.value_);
+  emitl(static_cast<uint32_t>(x.value_));
 }
 
 void Assembler::emit(Immediate64 x) {
@@ -102,12 +102,12 @@ void Assembler::emit_rex_32(Register rm_reg) { emit(0x40 | rm_reg.high_bit()); }
 void Assembler::emit_rex_32(Operand op) { emit(0x40 | op.data().rex); }
 
 void Assembler::emit_optional_rex_32(Register reg, Register rm_reg) {
-  byte rex_bits = reg.high_bit() << 2 | rm_reg.high_bit();
+  byte rex_bits = static_cast<byte>(reg.high_bit() << 2 | rm_reg.high_bit());
   if (rex_bits != 0) emit(0x40 | rex_bits);
 }
 
 void Assembler::emit_optional_rex_32(Register reg, Operand op) {
-  byte rex_bits = reg.high_bit() << 2 | op.data().rex;
+  byte rex_bits = static_cast<byte>(reg.high_bit() << 2 | op.data().rex);
   if (rex_bits != 0) emit(0x40 | rex_bits);
 }
 
@@ -162,20 +162,20 @@ void Assembler::emit_optional_rex_8(Register reg, Operand op) {
 // byte 1 of 3-byte VEX
 void Assembler::emit_vex3_byte1(XMMRegister reg, XMMRegister rm,
                                 LeadingOpcode m) {
-  byte rxb = static_cast<byte>(~((reg.high_bit() << 2) | rm.high_bit())) << 5;
+  byte rxb = static_cast<byte>(~((reg.high_bit() << 2) | rm.high_bit()) << 5);
   emit(rxb | m);
 }
 
 // byte 1 of 3-byte VEX
 void Assembler::emit_vex3_byte1(XMMRegister reg, Operand rm, LeadingOpcode m) {
-  byte rxb = static_cast<byte>(~((reg.high_bit() << 2) | rm.data().rex)) << 5;
+  byte rxb = static_cast<byte>(~((reg.high_bit() << 2) | rm.data().rex) << 5);
   emit(rxb | m);
 }
 
 // byte 1 of 2-byte VEX
 void Assembler::emit_vex2_byte1(XMMRegister reg, XMMRegister v, VectorLength l,
                                 SIMDPrefix pp) {
-  byte rv = static_cast<byte>(~((reg.high_bit() << 4) | v.code())) << 3;
+  byte rv = static_cast<byte>(~((reg.high_bit() << 4) | v.code()) << 3);
   emit(rv | l | pp);
 }
 
@@ -229,7 +229,7 @@ void Assembler::emit_vex_prefix(Register reg, Register vreg, Operand rm,
 }
 
 Address Assembler::target_address_at(Address pc, Address constant_pool) {
-  return ReadUnalignedValue<int32_t>(pc) + pc + 4;
+  return static_cast<Address>(ReadUnalignedValue<int32_t>(pc)) + pc + 4;
 }
 
 void Assembler::set_target_address_at(Address pc, Address constant_pool,
@@ -243,7 +243,7 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
 
 int32_t Assembler::relative_target_offset(Address target, Address pc) {
   Address offset = target - pc - 4;
-  DCHECK(is_int32(offset));
+  DCHECK(is_int32(static_cast<int64_t>(offset)));
   return static_cast<int32_t>(offset);
 }
 
@@ -273,7 +273,8 @@ Handle<HeapObject> Assembler::compressed_embedded_object_handle_at(Address pc) {
 }
 
 Address Assembler::runtime_entry_at(Address pc) {
-  return ReadUnalignedValue<int32_t>(pc) + options().code_range_base;
+  return static_cast<Address>(ReadUnalignedValue<int32_t>(pc)) +
+         options().code_range_base;
 }
 
 // -----------------------------------------------------------------------------
@@ -286,7 +287,8 @@ void RelocInfo::apply(intptr_t delta) {
         pc_, ReadUnalignedValue<int32_t>(pc_) - static_cast<int32_t>(delta));
   } else if (IsInternalReference(rmode_)) {
     // Absolute code pointer inside code object moves with the code object.
-    WriteUnalignedValue(pc_, ReadUnalignedValue<Address>(pc_) + delta);
+    WriteUnalignedValue(
+        pc_, ReadUnalignedValue<Address>(pc_) + static_cast<Address>(delta));
   }
 }
 

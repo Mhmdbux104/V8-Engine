@@ -47,7 +47,7 @@ int SpecialCompare(digit_t a_high, Digits A, Digits B) {
 }
 
 void SetOnes(RWDigits X) {
-  memset(X.digits(), 0xFF, X.len() * sizeof(digit_t));
+  memset(X.digits(), 0xFF, static_cast<size_t>(X.len()) * sizeof(digit_t));
 }
 
 // Since the Burnikel-Ziegler method is inherently recursive, we put

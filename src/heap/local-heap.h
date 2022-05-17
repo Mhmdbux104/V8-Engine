@@ -239,7 +239,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
     }
 
     ThreadState ClearSafepointRequested() {
-      return ThreadState(raw_state_.fetch_and(~SafepointRequestedBit::kMask));
+      return ThreadState(raw_state_.fetch_and(
+          static_cast<unsigned char>(~SafepointRequestedBit::kMask)));
     }
 
     ThreadState SetCollectionRequested() {
@@ -247,7 +248,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
     }
 
     ThreadState ClearCollectionRequested() {
-      return ThreadState(raw_state_.fetch_and(~CollectionRequestedBit::kMask));
+      return ThreadState(raw_state_.fetch_and(
+          static_cast<unsigned char>(~CollectionRequestedBit::kMask)));
     }
 
     ThreadState load_relaxed() const {

@@ -20,7 +20,7 @@ void ProcessorImpl::MultiplySingle(RWDigits Z, Digits X, digit_t y) {
     Z[i] = digit_add3(low, high, carry, &carry);
     high = new_high;
   }
-  AddWorkEstimate(X.len());
+  AddWorkEstimate(static_cast<uintptr_t>(X.len()));
   Z[X.len()] = carry + high;
   for (int i = X.len() + 1; i < Z.len(); i++) Z[i] = 0;
 }
@@ -70,7 +70,7 @@ void ProcessorImpl::MultiplySchoolbook(RWDigits Z, Digits X, Digits Y) {
     carry = 0;
     next_carry = 0;
     BODY(0, i);
-    AddWorkEstimate(i);
+    AddWorkEstimate(static_cast<uintptr_t>(i));
   }
   // Last part: i exceeds Y now, we have to be careful about bounds.
   int loop_end = X.len() + Y.len() - 2;
@@ -83,7 +83,7 @@ void ProcessorImpl::MultiplySchoolbook(RWDigits Z, Digits X, Digits Y) {
     carry = 0;
     next_carry = 0;
     BODY(min_x_index, max_x_index);
-    AddWorkEstimate(max_x_index - min_x_index);
+    AddWorkEstimate(static_cast<uintptr_t>(max_x_index - min_x_index));
   }
   // Write the last digit, and zero out any extra space in Z.
   Z[i++] = digit_add2(next, carry, &carry);

@@ -50,11 +50,11 @@ void CallInterfaceDescriptorData::InitializeTypes(
 
   // Machine types are either fully initialized or null.
   if (machine_types == nullptr) {
-    machine_types_ =
-        NewArray<MachineType>(types_length, MachineType::AnyTagged());
+    machine_types_ = NewArray<MachineType>(static_cast<size_t>(types_length),
+                                           MachineType::AnyTagged());
   } else {
     DCHECK_EQ(machine_types_length, types_length);
-    machine_types_ = NewArray<MachineType>(types_length);
+    machine_types_ = NewArray<MachineType>(static_cast<size_t>(types_length));
     for (int i = 0; i < types_length; i++) machine_types_[i] = machine_types[i];
   }
 

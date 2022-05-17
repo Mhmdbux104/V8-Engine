@@ -121,7 +121,8 @@ int64_t SysInfo::AmountOfVirtualMemory() {
   if (result != 0) {
     return 0;
   }
-  return (rlim.rlim_cur == RLIM_INFINITY) ? 0 : rlim.rlim_cur;
+  return (rlim.rlim_cur == RLIM_INFINITY) ? 0
+                                          : static_cast<int64_t>(rlim.rlim_cur);
 #elif V8_OS_STARBOARD
   return 0;
 #endif

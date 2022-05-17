@@ -152,14 +152,11 @@ class V8_EXPORT_PRIVATE EhFrameWriter {
     WriteBytes(reinterpret_cast<const byte*>(&value), sizeof(value));
   }
   void PatchInt32(int base_offset, uint32_t value) {
-    DCHECK_EQ(
-        base::ReadUnalignedValue<uint32_t>(
-            reinterpret_cast<Address>(eh_frame_buffer_.data()) + base_offset),
-        kInt32Placeholder);
+    Address address = reinterpret_cast<Address>(eh_frame_buffer_.data()) +
+                      static_cast<Address>(base_offset);
+    DCHECK_EQ(base::ReadUnalignedValue<uint32_t>(address), kInt32Placeholder);
     DCHECK_LT(base_offset + kInt32Size, eh_frame_offset());
-    base::WriteUnalignedValue<uint32_t>(
-        reinterpret_cast<Address>(eh_frame_buffer_.data()) + base_offset,
-        value);
+    base::WriteUnalignedValue<uint32_t>(address, value);
   }
 
   // Write the common information entry, which includes encoding specifiers,

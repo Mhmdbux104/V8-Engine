@@ -985,8 +985,8 @@ void InstructionSelector::VisitWord32And(Node* node) {
   }
   if (m.right().HasResolvedValue()) {
     uint32_t const value = m.right().ResolvedValue();
-    uint32_t width = base::bits::CountPopulation(value);
-    uint32_t leading_zeros = base::bits::CountLeadingZeros32(value);
+    int width = base::bits::CountPopulation(value);
+    int leading_zeros = base::bits::CountLeadingZeros32(value);
 
     // Try to merge SHR operations on the left hand input into this AND.
     if (m.left().IsWord32Shr()) {
@@ -1051,7 +1051,7 @@ void InstructionSelector::VisitWord32And(Node* node) {
 
       width = 32 - width;
       leading_zeros = base::bits::CountLeadingZeros32(~value);
-      uint32_t lsb = base::bits::CountTrailingZeros32(~value);
+      int lsb = base::bits::CountTrailingZeros32(~value);
       if ((leading_zeros + width + lsb) == 32) {
         // This AND can be replaced with BFC.
         Emit(kArmBfc, g.DefineSameAsFirst(node), g.UseRegister(m.left().node()),

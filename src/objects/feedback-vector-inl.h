@@ -124,13 +124,14 @@ void FeedbackVector::clear_invocation_count(RelaxedStoreTag tag) {
 }
 
 int FeedbackVector::osr_urgency() const {
-  return OsrUrgencyBits::decode(osr_state());
+  return static_cast<int>(OsrUrgencyBits::decode(osr_state()));
 }
 
 void FeedbackVector::set_osr_urgency(int urgency) {
   DCHECK(0 <= urgency && urgency <= FeedbackVector::kMaxOsrUrgency);
   static_assert(FeedbackVector::kMaxOsrUrgency <= OsrUrgencyBits::kMax);
-  set_osr_state(OsrUrgencyBits::update(osr_state(), urgency));
+  set_osr_state(
+      OsrUrgencyBits::update(osr_state(), static_cast<uint32_t>(urgency)));
 }
 
 void FeedbackVector::reset_osr_urgency() { set_osr_urgency(0); }

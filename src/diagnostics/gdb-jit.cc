@@ -70,7 +70,9 @@ class Writer {
       base::WriteUnalignedValue(w_->AddressAt<T>(offset_), value);
     }
 
-    Slot<T> at(int i) { return Slot<T>(w_, offset_ + sizeof(T) * i); }
+    Slot<T> at(int i) {
+      return Slot<T>(w_, offset_ + sizeof(T) * static_cast<size_t>(i));
+    }
 
    private:
     Writer* w_;
@@ -234,7 +236,7 @@ class MachOSection : public DebugSectionBase<MachOSectionHeader> {
       : name_(name), segment_(segment), align_(align), flags_(flags) {
     if (align_ != 0) {
       DCHECK(base::bits::IsPowerOfTwo(align));
-      align_ = base::bits::WhichPowerOfTwo(align_);
+      align_ = static_cast<uint32_t>(base::bits::WhichPowerOfTwo(align_));
     }
   }
 
@@ -584,7 +586,7 @@ class MachO {
 class ELF {
  public:
   explicit ELF(Zone* zone) : sections_(zone) {
-    sections_.push_back(zone->New<ELFSection>("", ELFSection::TYPE_NULL, 0));
+    sections_.push_back(zone->New<ELFSection>("", ELFSection::TYPE_NULL, 0u));
     sections_.push_back(zone->New<ELFStringTable>(".shstrtab"));
   }
 
@@ -598,7 +600,7 @@ class ELF {
 
   size_t AddSection(ELFSection* section) {
     sections_.push_back(section);
-    section->set_index(sections_.size() - 1);
+    section->set_index(static_cast<uint16_t>(sections_.size() - 1));
     return sections_.size() - 1;
   }
 
@@ -680,7 +682,7 @@ class ELF {
     header->pht_entry_size = 0;
     header->pht_entry_num = 0;
     header->sht_entry_size = sizeof(ELFSection::Header);
-    header->sht_entry_num = sections_.size();
+    header->sht_entry_num = static_cast<uint16_t>(sections_.size());
     header->sht_strtab_index = 1;
   }
 
@@ -695,7 +697,7 @@ class ELF {
     // String table for section table is the first section.
     ELFStringTable* strtab = static_cast<ELFStringTable*>(SectionAt(1));
     strtab->AttachWriter(w);
-    uint32_t index = 0;
+    int index = 0;
     for (ELFSection* section : sections_) {
       section->PopulateHeader(headers.at(index), strtab);
       index++;
@@ -704,14 +706,15 @@ class ELF {
   }
 
   int SectionHeaderPosition(uint32_t section_index) {
-    return sizeof(ELFHeader) + sizeof(ELFSection::Header) * section_index;
+    return static_cast<int>(sizeof(ELFHeader) +
+                            sizeof(ELFSection::Header) * section_index);
   }
 
   void WriteSections(Writer* w) {
     Writer::Slot<ELFSection::Header> headers =
         w->SlotAt<ELFSection::Header>(sizeof(ELFHeader));
 
-    uint32_t index = 0;
+    int index = 0;
     for (ELFSection* section : sections_) {
       section->WriteBody(headers.at(index), w);
       index++;
@@ -746,7 +749,7 @@ class ELFSymbol {
       : name(name),
         value(value),
         size(size),
-        info((binding << 4) | type),
+        info(static_cast<uint8_t>((binding << 4) | type)),
         other(0),
         section(section) {}
 
@@ -776,7 +779,7 @@ class ELFSymbol {
     SerializedLayout(uint32_t name, uintptr_t value, uintptr_t size,
                      Binding binding, Type type, uint16_t section)
         : name(name),
-          info((binding << 4) | type),
+          info(static_cast<uint8_t>((binding << 4) | type)),
           other(0),
           section(section),
           value(value),
@@ -836,7 +839,7 @@ class ELFSymbolTable : public ELFSection {
         0, 0, 0, ELFSymbol::BIND_LOCAL, ELFSymbol::TYPE_NOTYPE, 0));
     WriteSymbolsList(&locals_, symbols.at(1), strtab);
     WriteSymbolsList(&globals_,
-                     symbols.at(static_cast<uint32_t>(locals_.size() + 1)),
+                     symbols.at(static_cast<int>(locals_.size() + 1)),
                      strtab);
     strtab->DetachWriter();
   }
@@ -1001,7 +1004,7 @@ static void CreateSymbolsTable(CodeDescription* desc, Zone* zone, ELF* elf,
 
   symtab->Add(ELFSymbol(desc->name(), 0, desc->CodeSize(),
                         ELFSymbol::BIND_GLOBAL, ELFSymbol::TYPE_FUNC,
-                        text_section_index));
+                        static_cast<uint16_t>(text_section_index)));
 }
 #endif  // defined(__ELF)
 
@@ -1066,8 +1069,8 @@ class DebugInfoSection : public DebugSection {
 
     w->WriteULEB128(1);  // Abbreviation code.
     w->WriteString(desc_->GetFilename().get());
-    w->Write<intptr_t>(desc_->CodeStart());
-    w->Write<intptr_t>(desc_->CodeStart() + desc_->CodeSize());
+    w->Write<uintptr_t>(desc_->CodeStart());
+    w->Write<uintptr_t>(desc_->CodeStart() + desc_->CodeSize());
     w->Write<uint32_t>(0);
 
     uint32_t ty_offset = static_cast<uint32_t>(w->position() - cu_start);
@@ -1079,8 +1082,8 @@ class DebugInfoSection : public DebugSection {
       ScopeInfo scope = desc_->scope_info();
       w->WriteULEB128(2);
       w->WriteString(desc_->name());
-      w->Write<intptr_t>(desc_->CodeStart());
-      w->Write<intptr_t>(desc_->CodeStart() + desc_->CodeSize());
+      w->Write<uintptr_t>(desc_->CodeStart());
+      w->Write<uintptr_t>(desc_->CodeStart() + desc_->CodeSize());
       Writer::Slot<uint32_t> fb_block_size = w->CreateSlotHere<uint32_t>();
       uintptr_t fb_block_start = w->position();
 #if V8_TARGET_ARCH_IA32
@@ -1108,7 +1111,7 @@ class DebugInfoSection : public DebugSection {
       int context_slots = scope.ContextLocalCount();
       // The real slot ID is internal_slots + context_slot_id.
       int internal_slots = scope.ContextHeaderLength();
-      int current_abbreviation = 4;
+      uintptr_t current_abbreviation = 4;
 
       for (int param = 0; param < params; ++param) {
         w->WriteULEB128(current_abbreviation++);
@@ -1230,7 +1233,7 @@ class DebugAbbrevSection : public DebugSection {
 
   void WriteVariableAbbreviation(Writer* w, int abbreviation_code,
                                  bool has_value, bool is_parameter) {
-    w->WriteULEB128(abbreviation_code);
+    w->WriteULEB128(static_cast<uintptr_t>(abbreviation_code));
     w->WriteULEB128(is_parameter ? DW_TAG_FORMAL_PARAMETER : DW_TAG_VARIABLE);
     w->Write<uint8_t>(DW_CHILDREN_NO);
     w->WriteULEB128(DW_AT_NAME);
@@ -1249,7 +1252,7 @@ class DebugAbbrevSection : public DebugSection {
     int current_abbreviation = 1;
     bool extra_info = desc_->has_scope_info();
     DCHECK(desc_->IsLineInfoAvailable());
-    w->WriteULEB128(current_abbreviation++);
+    w->WriteULEB128(static_cast<uintptr_t>(current_abbreviation++));
     w->WriteULEB128(DW_TAG_COMPILE_UNIT);
     w->Write<uint8_t>(extra_info ? DW_CHILDREN_YES : DW_CHILDREN_NO);
     w->WriteULEB128(DW_AT_NAME);
@@ -1274,7 +1277,7 @@ class DebugAbbrevSection : public DebugSection {
 
       // The extra duplication below seems to be necessary to keep
       // gdb from getting upset on OSX.
-      w->WriteULEB128(current_abbreviation++);  // Abbreviation code.
+      w->WriteULEB128(static_cast<uintptr_t>(current_abbreviation++));
       w->WriteULEB128(DW_TAG_SUBPROGRAM);
       w->Write<uint8_t>(DW_CHILDREN_YES);
       w->WriteULEB128(DW_AT_NAME);
@@ -1288,7 +1291,7 @@ class DebugAbbrevSection : public DebugSection {
       w->WriteULEB128(0);
       w->WriteULEB128(0);
 
-      w->WriteULEB128(current_abbreviation++);
+      w->WriteULEB128(static_cast<uintptr_t>(current_abbreviation++));
       w->WriteULEB128(DW_TAG_STRUCTURE_TYPE);
       w->Write<uint8_t>(DW_CHILDREN_NO);
       w->WriteULEB128(DW_AT_BYTE_SIZE);
@@ -1391,7 +1394,7 @@ class DebugLineSection : public DebugSection {
     prologue_length.set(static_cast<uint32_t>(w->position() - prologue_start));
 
     WriteExtendedOpcode(w, DW_LNE_SET_ADDRESS, sizeof(intptr_t));
-    w->Write<intptr_t>(desc_->CodeStart());
+    w->Write<uintptr_t>(desc_->CodeStart());
     w->Write<uint8_t>(DW_LNS_COPY);
 
     intptr_t pc = 0;
@@ -1428,7 +1431,7 @@ class DebugLineSection : public DebugSection {
       // Generate special opcodes, if possible.  This results in more compact
       // debug line tables.  See the DWARF 2.0 standard to learn more about
       // special opcodes.
-      uintptr_t pc_diff = info->pc_ - pc;
+      intptr_t pc_diff = info->pc_ - pc;
       intptr_t line_diff = new_line - line;
 
       // Compute special opcode (see DWARF 2.0 standard)
@@ -1442,7 +1445,7 @@ class DebugLineSection : public DebugSection {
       // special_opcode can't be used.
       if ((special_opcode >= opcode_base) && (special_opcode <= 255) &&
           (line_diff <= max_line_incr) && (line_diff >= line_base)) {
-        w->Write<uint8_t>(special_opcode);
+        w->Write<uint8_t>(static_cast<uint8_t>(special_opcode));
       } else {
         w->Write<uint8_t>(DW_LNS_ADVANCE_PC);
         w->WriteSLEB128(pc_diff);
@@ -1458,7 +1461,7 @@ class DebugLineSection : public DebugSection {
     // Advance the pc to the end of the routine, since the end sequence opcode
     // requires this.
     w->Write<uint8_t>(DW_LNS_ADVANCE_PC);
-    w->WriteSLEB128(desc_->CodeSize() - pc);
+    w->WriteSLEB128(static_cast<intptr_t>(desc_->CodeSize()) - pc);
     WriteExtendedOpcode(w, DW_LNE_END_SEQUENCE, 0);
     total_length.set(static_cast<uint32_t>(w->position() - start));
     return true;
@@ -1558,7 +1561,8 @@ class UnwindInfoSection : public DebugSection {
 void UnwindInfoSection::WriteLength(Writer* w,
                                     Writer::Slot<uint32_t>* length_slot,
                                     int initial_position) {
-  uint32_t align = (w->position() - initial_position) % kSystemPointerSize;
+  uint32_t align = (w->position() - static_cast<uint32_t>(initial_position)) %
+                   kSystemPointerSize;
 
   if (align != 0) {
     for (uint32_t i = 0; i < (kSystemPointerSize - align); i++) {
@@ -1566,8 +1570,11 @@ void UnwindInfoSection::WriteLength(Writer* w,
     }
   }
 
-  DCHECK_EQ((w->position() - initial_position) % kSystemPointerSize, 0);
-  length_slot->set(static_cast<uint32_t>(w->position() - initial_position));
+  DCHECK_EQ((w->position() - static_cast<uint32_t>(initial_position)) %
+                kSystemPointerSize,
+            0);
+  length_slot->set(static_cast<uint32_t>(
+      w->position() - static_cast<uint32_t>(initial_position)));
 }
 
 UnwindInfoSection::UnwindInfoSection(CodeDescription* desc)
@@ -1582,7 +1589,7 @@ UnwindInfoSection::UnwindInfoSection(CodeDescription* desc)
 
 int UnwindInfoSection::WriteCIE(Writer* w) {
   Writer::Slot<uint32_t> cie_length_slot = w->CreateSlotHere<uint32_t>();
-  uint32_t cie_position = static_cast<uint32_t>(w->position());
+  int cie_position = static_cast<int>(w->position());
 
   // Write out the CIE header. Currently no 'common instructions' are
   // emitted onto the CIE; every FDE has its own set of instructions.
@@ -1602,7 +1609,7 @@ int UnwindInfoSection::WriteCIE(Writer* w) {
 void UnwindInfoSection::WriteFDE(Writer* w, int cie_position) {
   // The only FDE for this function. The CFA is the current RBP.
   Writer::Slot<uint32_t> fde_length_slot = w->CreateSlotHere<uint32_t>();
-  int fde_position = static_cast<uint32_t>(w->position());
+  int fde_position = static_cast<int>(w->position());
   w->Write<int32_t>(fde_position - cie_position + 4);
 
   w->Write<uintptr_t>(desc_->CodeStart());
@@ -1696,7 +1703,7 @@ void UnwindInfoSection::WriteFDEStateAfterRBPPop(Writer* w) {
 }
 
 bool UnwindInfoSection::WriteBodyInternal(Writer* w) {
-  uint32_t cie_position = WriteCIE(w);
+  int cie_position = WriteCIE(w);
   WriteFDE(w, cie_position);
   return true;
 }
@@ -1818,8 +1825,9 @@ static JITCodeEntry* CreateELFObject(CodeDescription* desc, Isolate* isolate) {
   Writer w(&elf);
 
   size_t text_section_index = elf.AddSection(zone.New<FullHeaderELFSection>(
-      ".text", ELFSection::TYPE_NOBITS, kCodeAlignment, desc->CodeStart(), 0,
-      desc->CodeSize(), ELFSection::FLAG_ALLOC | ELFSection::FLAG_EXEC));
+      ".text", ELFSection::TYPE_NOBITS, static_cast<uintptr_t>(kCodeAlignment),
+      desc->CodeStart(), 0u, desc->CodeSize(),
+      static_cast<uintptr_t>(ELFSection::FLAG_ALLOC | ELFSection::FLAG_EXEC)));
 
   CreateSymbolsTable(desc, &zone, &elf, text_section_index);
 
@@ -1894,7 +1902,7 @@ static void AddUnwindInfo(CodeDescription* desc) {
         desc->CodeStart() + kFramePointerSetOffset;
 
     uintptr_t frame_pointer_pop_address =
-        desc->CodeEnd() + kFramePointerPopOffset;
+        desc->CodeEnd() + static_cast<uintptr_t>(kFramePointerPopOffset);
 
     desc->SetStackStateStartAddress(CodeDescription::POST_RBP_PUSH,
                                     frame_pointer_push_address);
@@ -2109,7 +2117,8 @@ void ClearCodeMapForTesting() { GetCodeMap()->clear(); }
 
 size_t NumOverlapEntriesForTesting(const base::AddressRegion region) {
   if (auto overlaps = GetOverlappingRegions(GetCodeMap(), region)) {
-    return std::distance(overlaps->first, overlaps->second);
+    return static_cast<size_t>(
+        std::distance(overlaps->first, overlaps->second));
   }
   return 0;
 }

@@ -70,7 +70,7 @@ class ConsoleHelper {
   void reportCall(ConsoleAPIType type) {
     if (!m_info.Length()) return;
     std::vector<v8::Local<v8::Value>> arguments;
-    arguments.reserve(m_info.Length());
+    arguments.reserve(static_cast<size_t>(m_info.Length()));
     for (int i = 0; i < m_info.Length(); ++i) arguments.push_back(m_info[i]);
     reportCall(type, arguments);
   }
@@ -78,7 +78,7 @@ class ConsoleHelper {
   void reportCallWithDefaultArgument(ConsoleAPIType type,
                                      const String16& message) {
     std::vector<v8::Local<v8::Value>> arguments;
-    arguments.reserve(m_info.Length());
+    arguments.reserve(static_cast<size_t>(m_info.Length()));
     for (int i = 0; i < m_info.Length(); ++i) arguments.push_back(m_info[i]);
     if (!m_info.Length()) arguments.push_back(toV8String(m_isolate, message));
     reportCall(type, arguments);
@@ -596,8 +596,9 @@ void V8Console::keysCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
   v8::Local<v8::Object> obj;
   if (!helper.firstArgAsObject().ToLocal(&obj)) return;
   v8::Local<v8::Array> names;
-  if (!obj->GetOwnPropertyNames(isolate->GetCurrentContext()).ToLocal(&names))
+  if (!obj->GetOwnPropertyNames(isolate->GetCurrentContext()).ToLocal(&names)) {
     return;
+  }
   info.GetReturnValue().Set(names);
 }
 
@@ -613,7 +614,8 @@ void V8Console::valuesCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
   v8::Local<v8::Array> names;
   v8::Local<v8::Context> context = isolate->GetCurrentContext();
   if (!obj->GetOwnPropertyNames(context).ToLocal(&names)) return;
-  v8::Local<v8::Array> values = v8::Array::New(isolate, names->Length());
+  v8::Local<v8::Array> values =
+      v8::Array::New(isolate, static_cast<int>(names->Length()));
   for (uint32_t i = 0; i < names->Length(); ++i) {
     v8::Local<v8::Value> key;
     if (!names->Get(context, i).ToLocal(&key)) continue;

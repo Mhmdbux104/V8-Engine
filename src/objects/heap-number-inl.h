@@ -37,12 +37,9 @@ void HeapNumber::set_value_as_bits(uint64_t bits, RelaxedStoreTag) {
 }
 
 int HeapNumber::get_exponent() {
-  return ((ReadField<int>(kExponentOffset) & kExponentMask) >> kExponentShift) -
+  return ((ReadField<uint32_t>(kExponentOffset) & kExponentMask) >>
+          kExponentShift) -
          kExponentBias;
-}
-
-int HeapNumber::get_sign() {
-  return ReadField<int>(kExponentOffset) & kSignMask;
 }
 
 }  // namespace internal

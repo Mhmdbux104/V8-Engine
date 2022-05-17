@@ -61,7 +61,7 @@ int Mapping<T, s>::CalculateValue(uchar c, uchar n, uchar* result) {
 
 bool Utf16::HasUnpairedSurrogate(const uint16_t* code_units, size_t length) {
   for (size_t i = 0; i < length; ++i) {
-    const int code_unit = code_units[i];
+    const uint16_t code_unit = code_units[i];
     if (IsLeadSurrogate(code_unit)) {
       // The current code unit is a leading surrogate. Check if it is followed
       // by a trailing surrogate.
@@ -129,11 +129,11 @@ uchar Utf8::ValueOfIncremental(const byte** cursor, State* state,
 unsigned Utf8::EncodeOneByte(char* str, uint8_t c) {
   static const int kMask = ~(1 << 6);
   if (c <= kMaxOneByteChar) {
-    str[0] = c;
+    str[0] = static_cast<char>(c);
     return 1;
   }
-  str[0] = 0xC0 | (c >> 6);
-  str[1] = 0x80 | (c & kMask);
+  str[0] = static_cast<char>(0xC0 | (c >> 6));
+  str[1] = static_cast<char>(0x80 | (c & kMask));
   return 2;
 }
 
@@ -141,14 +141,15 @@ unsigned Utf8::EncodeOneByte(char* str, uint8_t c) {
 // buffer, and combines surrogate code units into single code points. If
 // replace_invalid is set to true, orphan surrogate code units will be replaced
 // with kBadChar.
-unsigned Utf8::Encode(char* str, uchar c, int previous, bool replace_invalid) {
-  static const int kMask = ~(1 << 6);
+unsigned Utf8::Encode(char* str, uchar c, uchar previous,
+                      bool replace_invalid) {
+  static const uchar kMask = ~(1u << 6);
   if (c <= kMaxOneByteChar) {
-    str[0] = c;
+    str[0] = static_cast<char>(c);
     return 1;
   } else if (c <= kMaxTwoByteChar) {
-    str[0] = 0xC0 | (c >> 6);
-    str[1] = 0x80 | (c & kMask);
+    str[0] = static_cast<char>(0xC0 | (c >> 6));
+    str[1] = static_cast<char>(0x80 | (c & kMask));
     return 2;
   } else if (c <= kMaxThreeByteChar) {
     DCHECK(!Utf16::IsLeadSurrogate(Utf16::kNoPreviousCharacter));
@@ -162,15 +163,15 @@ unsigned Utf8::Encode(char* str, uchar c, int previous, bool replace_invalid) {
                (Utf16::IsLeadSurrogate(c) || Utf16::IsTrailSurrogate(c))) {
       c = kBadChar;
     }
-    str[0] = 0xE0 | (c >> 12);
-    str[1] = 0x80 | ((c >> 6) & kMask);
-    str[2] = 0x80 | (c & kMask);
+    str[0] = static_cast<char>(0xE0 | (c >> 12));
+    str[1] = static_cast<char>(0x80 | ((c >> 6) & kMask));
+    str[2] = static_cast<char>(0x80 | (c & kMask));
     return 3;
   } else {
-    str[0] = 0xF0 | (c >> 18);
-    str[1] = 0x80 | ((c >> 12) & kMask);
-    str[2] = 0x80 | ((c >> 6) & kMask);
-    str[3] = 0x80 | (c & kMask);
+    str[0] = static_cast<char>(0xF0 | (c >> 18));
+    str[1] = static_cast<char>(0x80 | ((c >> 12) & kMask));
+    str[2] = static_cast<char>(0x80 | ((c >> 6) & kMask));
+    str[3] = static_cast<char>(0x80 | (c & kMask));
     return 4;
   }
 }
@@ -186,7 +187,7 @@ uchar Utf8::ValueOf(const byte* bytes, size_t length, size_t* cursor) {
   return CalculateValue(bytes, length, cursor);
 }
 
-unsigned Utf8::Length(uchar c, int previous) {
+unsigned Utf8::Length(uchar c, uchar previous) {
   if (c <= kMaxOneByteChar) {
     return 1;
   } else if (c <= kMaxTwoByteChar) {

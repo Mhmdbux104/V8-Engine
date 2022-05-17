@@ -37,7 +37,7 @@ ACCESSORS(SourceTextModule, async_parent_modules, ArrayList,
 
 struct Module::Hash {
   V8_INLINE size_t operator()(Module const& module) const {
-    return module.hash();
+    return static_cast<size_t>(module.hash());
   }
 };
 
@@ -80,7 +80,7 @@ bool SourceTextModuleInfo::Equals(SourceTextModuleInfo other) const {
 
 struct ModuleHandleHash {
   V8_INLINE size_t operator()(Handle<Module> module) const {
-    return module->hash();
+    return static_cast<size_t>(module->hash());
   }
 };
 

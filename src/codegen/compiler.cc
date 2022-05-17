@@ -1581,7 +1581,7 @@ BackgroundCompileTask::BackgroundCompileTask(
       function_literal_id_(shared_info->function_literal_id()) {
   DCHECK(!shared_info->is_toplevel());
 
-  character_stream_->Seek(start_position_);
+  character_stream_->Seek(static_cast<size_t>(start_position_));
 
   // Get the script out of the outer ParseInfo and turn it into a persistent
   // handle we can transfer to the background thread.
@@ -1650,8 +1650,9 @@ void BackgroundCompileTask::Run(
 
   bool toplevel_script_compilation = flags_.is_toplevel();
 
-  ParseInfo info(isolate, flags_, &compile_state_, reusable_state,
-                 GetCurrentStackPosition() - stack_size_ * KB);
+  ParseInfo info(
+      isolate, flags_, &compile_state_, reusable_state,
+      GetCurrentStackPosition() - static_cast<size_t>(stack_size_ * KB));
   info.set_character_stream(std::move(character_stream_));
 
   if (toplevel_script_compilation) {
@@ -2877,7 +2878,7 @@ class StressBackgroundCompileThread : public base::Thread {
       *src = reinterpret_cast<uint8_t*>(source_buffer_.release());
       done_ = true;
 
-      return source_length_;
+      return static_cast<size_t>(source_length_);
     }
 
    private:

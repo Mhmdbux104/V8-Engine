@@ -658,7 +658,8 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   Handle<Map> map = lookup_start_object_map();
 
   std::vector<MapAndHandler> maps_and_handlers;
-  maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);
+  maps_and_handlers.reserve(
+      static_cast<size_t>(FLAG_max_valid_polymorphic_map_count));
   int deprecated_maps = 0;
   int handler_to_overwrite = -1;
 
@@ -717,10 +718,10 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   } else {
     if (is_keyed() && nexus()->GetName() != *name) return false;
     if (handler_to_overwrite >= 0) {
-      maps_and_handlers[handler_to_overwrite].second = handler;
-      if (!map.is_identical_to(
-              maps_and_handlers.at(handler_to_overwrite).first)) {
-        maps_and_handlers[handler_to_overwrite].first = map;
+      size_t i = static_cast<size_t>(handler_to_overwrite);
+      maps_and_handlers[i].second = handler;
+      if (!map.is_identical_to(maps_and_handlers.at(i).first)) {
+        maps_and_handlers[i].first = map;
       }
     } else {
       maps_and_handlers.push_back(MapAndHandler(map, handler));
@@ -907,10 +908,11 @@ Handle<Smi> MakeLoadWasmStructFieldHandler(Isolate* isolate,
     field_offset = WasmArray::kLengthOffset;
   } else {
     wasm::StructType* struct_type = Handle<WasmStruct>::cast(holder)->type();
-    int field_index = lookup->property_details().field_index();
+    uint32_t field_index =
+        static_cast<uint32_t>(lookup->property_details().field_index());
     type = GetWasmValueType(struct_type->field(field_index));
-    field_offset =
-        WasmStruct::kHeaderSize + struct_type->field_offset(field_index);
+    field_offset = WasmStruct::kHeaderSize +
+                   static_cast<int>(struct_type->field_offset(field_index));
 
     const size_t kMaxWasmFieldOffset =
         WasmStruct::kHeaderSize + wasm::StructType::kMaxFieldOffset;
@@ -1004,9 +1006,9 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
         Handle<ObjectHashTable> exports(
             Handle<JSModuleNamespace>::cast(holder)->module().exports(),
             isolate());
-        InternalIndex entry =
-            exports->FindEntry(isolate(), roots, lookup->name(),
-                               Smi::ToInt(lookup->name()->GetHash()));
+        InternalIndex entry = exports->FindEntry(
+            isolate(), roots, lookup->name(),
+            static_cast<uint32_t>(Smi::ToInt(lookup->name()->GetHash())));
         // We found the accessor, so the entry must exist.
         DCHECK(entry.is_found());
         int value_index = ObjectHashTable::EntryToValueIndex(entry);
@@ -1515,9 +1517,9 @@ bool IsOutOfBoundsAccess(Handle<Object> receiver, size_t index) {
   } else if (receiver->IsJSTypedArray()) {
     length = JSTypedArray::cast(*receiver).GetLength();
   } else if (receiver->IsJSObject()) {
-    length = JSObject::cast(*receiver).elements().length();
+    length = static_cast<size_t>(JSObject::cast(*receiver).elements().length());
   } else if (receiver->IsString()) {
-    length = String::cast(*receiver).length();
+    length = static_cast<size_t>(String::cast(*receiver).length());
   } else {
     return false;
   }
@@ -3431,7 +3433,7 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
   HandleScope scope(isolate);
   Handle<JSObject> receiver = args.at<JSObject>(0);
   DCHECK_GE(args.smi_value_at(1), 0);
-  uint32_t index = args.smi_value_at(1);
+  uint32_t index = static_cast<uint32_t>(args.smi_value_at(1));
 
   Handle<InterceptorInfo> interceptor(receiver->GetIndexedInterceptor(),
                                       isolate);
@@ -3476,7 +3478,7 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
   HandleScope scope(isolate);
   Handle<JSObject> receiver = args.at<JSObject>(0);
   DCHECK_GE(args.smi_value_at(1), 0);
-  uint32_t index = args.smi_value_at(1);
+  uint32_t index = static_cast<uint32_t>(args.smi_value_at(1));
 
   {
     Handle<InterceptorInfo> interceptor(receiver->GetIndexedInterceptor(),

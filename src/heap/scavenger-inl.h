@@ -141,7 +141,7 @@ CopyAndForwardResult Scavenger::SemiSpaceCopyObject(
     if (object_fields == ObjectFields::kMaybePointers) {
       copied_list_local_.Push(ObjectAndSize(target, object_size));
     }
-    copied_size_ += object_size;
+    copied_size_ += static_cast<size_t>(object_size);
     return CopyAndForwardResult::SUCCESS_YOUNG_GENERATION;
   }
   return CopyAndForwardResult::FAILURE;
@@ -194,7 +194,7 @@ CopyAndForwardResult Scavenger::PromoteObject(Map map, THeapObjectSlot slot,
         is_compacting_including_map_space_) {
       promotion_list_local_.PushRegularObject(target, object_size);
     }
-    promoted_size_ += object_size;
+    promoted_size_ += static_cast<size_t>(object_size);
     return CopyAndForwardResult::SUCCESS_OLD_GENERATION;
   }
   return CopyAndForwardResult::FAILURE;
@@ -218,7 +218,7 @@ bool Scavenger::HandleLargeObject(Map map, HeapObject object, int object_size,
     if (object.release_compare_and_swap_map_word(
             MapWord::FromMap(map), MapWord::FromForwardingAddress(object))) {
       surviving_new_large_objects_.insert({object, map});
-      promoted_size_ += object_size;
+      promoted_size_ += static_cast<size_t>(object_size);
       if (object_fields == ObjectFields::kMaybePointers) {
         promotion_list_local_.PushLargeObject(object, map, object_size);
       }

@@ -524,17 +524,17 @@ class Internals {
     ++(*reinterpret_cast<size_t*>(addr));
   }
 
-  V8_INLINE static internal::Address* GetRoot(v8::Isolate* isolate, int index) {
-    internal::Address addr = reinterpret_cast<internal::Address>(isolate) +
-                             kIsolateRootsOffset +
-                             index * kApiSystemPointerSize;
-    return reinterpret_cast<internal::Address*>(addr);
+  V8_INLINE static Address* GetRoot(v8::Isolate* isolate, int index) {
+    Address addr = reinterpret_cast<Address>(isolate) + kIsolateRootsOffset +
+                   static_cast<Address>(index * kApiSystemPointerSize);
+    return reinterpret_cast<Address*>(addr);
   }
 
   template <typename T>
-  V8_INLINE static T ReadRawField(internal::Address heap_object_ptr,
+  V8_INLINE static T ReadRawField(Address heap_object_ptr,
                                   int offset) {
-    internal::Address addr = heap_object_ptr + offset - kHeapObjectTag;
+    Address addr = heap_object_ptr + static_cast<Address>(offset) -
+                   static_cast<Address>(kHeapObjectTag);
 #ifdef V8_COMPRESS_POINTERS
     if (sizeof(T) > kApiTaggedSize) {
       // TODO(ishell, v8:8875): When pointer compression is enabled 8-byte size
@@ -606,9 +606,10 @@ class Internals {
   }
 
 #ifdef V8_COMPRESS_POINTERS
-  V8_INLINE static internal::Address GetPtrComprCageBaseFromOnHeapAddress(
-      internal::Address addr) {
-    return addr & -static_cast<intptr_t>(kPtrComprCageBaseAlignment);
+  V8_INLINE static Address GetPtrComprCageBaseFromOnHeapAddress(
+      Address addr) {
+    return addr & static_cast<Address>(
+                      -static_cast<intptr_t>(kPtrComprCageBaseAlignment));
   }
 
   V8_INLINE static internal::Address DecompressTaggedAnyField(

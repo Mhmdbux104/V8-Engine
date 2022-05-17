@@ -259,7 +259,7 @@ std::unique_ptr<char[]> FunctionLiteral::GetDebugName() const {
   for (const AstRawString* string : strings) {
     if (!string->is_one_byte()) break;
     for (int i = 0; i < string->length(); i++) {
-      result_vec.push_back(string->raw_data()[i]);
+      result_vec.push_back(static_cast<char>(string->raw_data()[i]));
     }
   }
   std::unique_ptr<char[]> result(new char[result_vec.size() + 1]);
@@ -407,7 +407,7 @@ void ObjectLiteralBoilerplateBuilder::InitDepthAndFlags() {
   bool has_seen_prototype = false;
   bool needs_initial_allocation_site = false;
   DepthKind depth_acc = kShallow;
-  uint32_t nof_properties = 0;
+  int nof_properties = 0;
   uint32_t elements = 0;
   uint32_t max_element_index = 0;
   for (int i = 0; i < properties()->length(); i++) {
@@ -497,7 +497,7 @@ void ObjectLiteralBoilerplateBuilder::BuildBoilerplateDescription(
     ObjectLiteral::Property* property = properties()->at(i);
     if (property->IsPrototype()) continue;
 
-    if (static_cast<uint32_t>(position) == boilerplate_properties_) {
+    if (position == boilerplate_properties_) {
       DCHECK(property->is_computed_name());
       break;
     }
@@ -1134,7 +1134,8 @@ Literal* AstNodeFactory::NewNumberLiteral(double number, int pos) {
 
 const char* CallRuntime::debug_name() {
 #ifdef DEBUG
-  return is_jsruntime() ? NameForNativeContextIntrinsicIndex(context_index_)
+  return is_jsruntime() ? NameForNativeContextIntrinsicIndex(
+                              static_cast<uint32_t>(context_index_))
                         : function_->name;
 #else
   return is_jsruntime() ? "(context function)" : function_->name;

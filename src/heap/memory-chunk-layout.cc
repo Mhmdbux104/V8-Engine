@@ -23,25 +23,24 @@ size_t MemoryChunkLayout::CodePageGuardSize() {
   return MemoryAllocator::GetCommitPageSize();
 }
 
-intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
+size_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
   // We are guarding code pages: the first OS page after the header
   // will be protected as non-writable.
   return CodePageGuardStartOffset() + CodePageGuardSize();
 }
 
-intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
+size_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
   // We are guarding code pages: the last OS page will be protected as
   // non-writable.
-  return MemoryChunk::kPageSize -
-         static_cast<int>(MemoryAllocator::GetCommitPageSize());
+  return static_cast<size_t>(MemoryChunk::kPageSize) -
+         MemoryAllocator::GetCommitPageSize();
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
-  size_t memory = ObjectEndOffsetInCodePage() - ObjectStartOffsetInCodePage();
-  return memory;
+  return ObjectEndOffsetInCodePage() - ObjectStartOffsetInCodePage();
 }
 
-intptr_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
+size_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
   return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize, kDoubleSize);
 }
 
@@ -54,8 +53,9 @@ size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInDataPage() {
-  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInDataPage();
-  DCHECK_LE(kMaxRegularHeapObjectSize, memory);
+  size_t memory = static_cast<size_t>(MemoryChunk::kPageSize) -
+                  ObjectStartOffsetInDataPage();
+  DCHECK_LE(size_t{kMaxRegularHeapObjectSize}, memory);
   return memory;
 }
 

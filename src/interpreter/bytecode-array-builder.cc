@@ -1468,8 +1468,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ConstructWithSpread(
 BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntime(
     Runtime::FunctionId function_id, RegisterList args) {
   DCHECK_EQ(1, Runtime::FunctionForId(function_id)->result_size);
-  DCHECK_LE(Bytecodes::SizeForUnsignedOperand(function_id),
-            OperandSize::kShort);
+  DCHECK_LE(
+      Bytecodes::SizeForUnsignedOperand(static_cast<uint32_t>(function_id)),
+      OperandSize::kShort);
   if (IntrinsicsHelper::IsSupported(function_id)) {
     IntrinsicsHelper::IntrinsicId intrinsic_id =
         IntrinsicsHelper::FromRuntimeId(function_id);
@@ -1496,8 +1497,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntimeForPair(
     Runtime::FunctionId function_id, RegisterList args,
     RegisterList return_pair) {
   DCHECK_EQ(2, Runtime::FunctionForId(function_id)->result_size);
-  DCHECK_LE(Bytecodes::SizeForUnsignedOperand(function_id),
-            OperandSize::kShort);
+  DCHECK_LE(
+      Bytecodes::SizeForUnsignedOperand(static_cast<uint32_t>(function_id)),
+      OperandSize::kShort);
   DCHECK_EQ(2, return_pair.register_count());
   OutputCallRuntimeForPair(static_cast<uint16_t>(function_id), args,
                            args.register_count(), return_pair);
@@ -1554,7 +1556,8 @@ BytecodeJumpTable* BytecodeArrayBuilder::AllocateJumpTable(
     int size, int case_value_base) {
   DCHECK_GT(size, 0);
 
-  size_t constant_pool_index = constant_array_builder()->InsertJumpTable(size);
+  size_t constant_pool_index =
+      constant_array_builder()->InsertJumpTable(static_cast<size_t>(size));
 
   return zone()->New<BytecodeJumpTable>(constant_pool_index, size,
                                         case_value_base, zone());

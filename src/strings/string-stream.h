@@ -172,7 +172,7 @@ class StringStream final {
   void Log(Isolate* isolate);
   Handle<String> ToString(Isolate* isolate);
   std::unique_ptr<char[]> ToCString() const;
-  int length() const { return length_; }
+  size_t length() const { return length_; }
 
   // Object printing support.
   void PrintName(Object o);
@@ -210,7 +210,7 @@ class StringStream final {
   char* buffer_;
 
   bool full() const { return (capacity_ - length_) == 1; }
-  int space() const { return capacity_ - length_; }
+  int space() const { return static_cast<int>(capacity_ - length_); }
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(StringStream);
 };

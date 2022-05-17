@@ -80,7 +80,7 @@ class String16 {
 
   std::size_t hash() const {
     if (!hash_code) {
-      for (char c : m_impl) hash_code = 31 * hash_code + c;
+      for (UChar c : m_impl) hash_code = 31 * hash_code + c;
       // Map hash code 0 to 1. This double the number of hash collisions for 1,
       // but avoids recomputing the hash code.
       if (!hash_code) ++hash_code;

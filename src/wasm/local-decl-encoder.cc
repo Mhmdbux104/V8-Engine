@@ -17,7 +17,7 @@ struct LocalDeclEncoderBuffer {};
 
 void LocalDeclEncoder::Prepend(Zone* zone, const byte** start,
                                const byte** end) const {
-  size_t size = (*end - *start);
+  size_t size = static_cast<size_t>(*end - *start);
   byte* buffer = zone->NewArray<byte, LocalDeclEncoderBuffer>(Size() + size);
   size_t pos = Emit(buffer);
   if (size > 0) {

@@ -421,7 +421,8 @@ TEST_F(EmbedderTracingTest, TracingInEphemerons) {
     Handle<JSObject> js_key =
         handle(JSObject::cast(*v8::Utils::OpenHandle(*key)), i_isolate());
     Handle<JSReceiver> js_api_object = v8::Utils::OpenHandle(*api_object);
-    int32_t hash = js_key->GetOrCreateHash(i_isolate()).value();
+    uint32_t hash =
+        static_cast<uint32_t>(js_key->GetOrCreateHash(i_isolate()).value());
     JSWeakCollection::Set(weak_map, js_key, js_api_object, hash);
   }
   i_isolate()->heap()->CollectGarbage(i::OLD_SPACE,

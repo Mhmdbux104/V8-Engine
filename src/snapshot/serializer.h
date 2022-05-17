@@ -89,7 +89,7 @@ class CodeAddressMap : public CodeEventLogger {
 
    private:
     static char* CopyName(const char* name, int name_size) {
-      char* result = NewArray<char>(name_size + 1);
+      char* result = NewArray<char>(static_cast<size_t>(name_size + 1));
       for (int i = 0; i < name_size; ++i) {
         char c = name[i];
         if (c == '\0') c = ' ';

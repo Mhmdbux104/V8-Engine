@@ -110,13 +110,13 @@ void SwitchBuilder::BindCaseTargetForJumpTable(int case_value,
 
 void SwitchBuilder::BindCaseTargetForCompareJump(int index,
                                                  CaseClause* clause) {
-  builder()->Bind(&case_sites_.at(index));
+  builder()->Bind(&case_sites_.at(static_cast<size_t>(index)));
   BuildBlockCoverage(clause);
 }
 
 void SwitchBuilder::JumpToCaseIfTrue(BytecodeArrayBuilder::ToBooleanMode mode,
                                      int index) {
-  builder()->JumpIfTrue(mode, &case_sites_.at(index));
+  builder()->JumpIfTrue(mode, &case_sites_.at(static_cast<size_t>(index)));
 }
 
 // Precondition: tag is in the accumulator

@@ -17,8 +17,8 @@ namespace internal {
 
 namespace {
 uint32_t BucketIndexForSize(uint32_t size) {
-  return v8::base::bits::WhichPowerOfTwo(
-      v8::base::bits::RoundDownToPowerOfTwo32(size));
+  return static_cast<uint32_t>(v8::base::bits::WhichPowerOfTwo(
+      v8::base::bits::RoundDownToPowerOfTwo32(size)));
 }
 }  // namespace
 

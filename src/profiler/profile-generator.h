@@ -267,7 +267,7 @@ class ContextFilter {
 
   bool Accept(Address native_context_address) const {
     if (native_context_address_ == kNullAddress) return true;
-    return (native_context_address & ~kHeapObjectTag) ==
+    return (native_context_address & ~Address{kHeapObjectTag}) ==
            native_context_address_;
   }
 
@@ -332,7 +332,8 @@ class V8_EXPORT_PRIVATE ProfileNode {
   };
   struct Hasher {
     std::size_t operator()(CodeEntryAndLineNumber pair) const {
-      return pair.code_entry->GetHash() ^ ComputeUnseededHash(pair.line_number);
+      return pair.code_entry->GetHash() ^
+             ComputeUnseededHash(static_cast<uint32_t>(pair.line_number));
     }
   };
 
@@ -431,7 +432,9 @@ class CpuProfile {
   const ProfileTree* top_down() const { return &top_down_; }
 
   int samples_count() const { return static_cast<int>(samples_.size()); }
-  const SampleInfo& sample(int index) const { return samples_[index]; }
+  const SampleInfo& sample(int index) const {
+    return samples_[static_cast<size_t>(index)];
+  }
 
   int64_t sampling_interval_us() const {
     return options_.sampling_interval_us();

@@ -74,7 +74,7 @@ bool SimdShuffle::TryMatch32x4Rotate(const uint8_t* shuffle,
 
   uint8_t offset_32 = offset / 4;
   for (int i = 0; i < 4; i++) {
-    shuffle32x4[i] = (offset_32 + i) % 4;
+    shuffle32x4[i] = static_cast<uint8_t>((offset_32 + i) % 4);
   }
   return true;
 }
@@ -128,38 +128,40 @@ bool SimdShuffle::TryMatchBlend(const uint8_t* shuffle) {
 }
 
 uint8_t SimdShuffle::PackShuffle4(uint8_t* shuffle) {
-  return (shuffle[0] & 3) | ((shuffle[1] & 3) << 2) | ((shuffle[2] & 3) << 4) |
-         ((shuffle[3] & 3) << 6);
+  return static_cast<uint8_t>((shuffle[0] & 3) | ((shuffle[1] & 3) << 2) |
+                              ((shuffle[2] & 3) << 4) |
+                              ((shuffle[3] & 3) << 6));
 }
 
 uint8_t SimdShuffle::PackBlend8(const uint8_t* shuffle16x8) {
-  int8_t result = 0;
+  uint8_t result = 0;
   for (int i = 0; i < 8; ++i) {
-    result |= (shuffle16x8[i] >= 8 ? 1 : 0) << i;
+    result |= (shuffle16x8[i] >= 8 ? 1u : 0u) << i;
   }
   return result;
 }
 
 uint8_t SimdShuffle::PackBlend4(const uint8_t* shuffle32x4) {
-  int8_t result = 0;
+  uint8_t result = 0;
   for (int i = 0; i < 4; ++i) {
-    result |= (shuffle32x4[i] >= 4 ? 0x3 : 0) << (i * 2);
+    result |= (shuffle32x4[i] >= 4 ? 0x3u : 0u) << (i * 2);
   }
   return result;
 }
 
 int32_t SimdShuffle::Pack4Lanes(const uint8_t* shuffle) {
-  int32_t result = 0;
+  uint32_t result = 0;
   for (int i = 3; i >= 0; --i) {
     result <<= 8;
     result |= shuffle[i];
   }
-  return result;
+  return static_cast<int32_t>(result);
 }
 
 void SimdShuffle::Pack16Lanes(uint32_t* dst, const uint8_t* shuffle) {
   for (int i = 0; i < 4; i++) {
-    dst[i] = wasm::SimdShuffle::Pack4Lanes(shuffle + (i * 4));
+    dst[i] =
+        static_cast<uint32_t>(wasm::SimdShuffle::Pack4Lanes(shuffle + (i * 4)));
   }
 }
 

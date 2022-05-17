@@ -119,7 +119,7 @@ class ElementsAccessor {
                                                 uint32_t new_capacity) = 0;
 
   static Handle<JSArray> Concat(Isolate* isolate, BuiltinArguments* args,
-                                uint32_t concat_size, uint32_t result_length);
+                                int concat_size, int result_length);
 
   V8_WARN_UNUSED_RESULT virtual Maybe<uint32_t> Push(Handle<JSArray> receiver,
                                                      BuiltinArguments* args,

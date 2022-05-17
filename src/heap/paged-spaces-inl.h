@@ -30,7 +30,7 @@ HeapObject PagedSpaceObjectIterator::FromCurrentPage() {
   while (cur_addr_ != cur_end_) {
     HeapObject obj = HeapObject::FromAddress(cur_addr_);
     const int obj_size = obj.Size(cage_base());
-    cur_addr_ += obj_size;
+    cur_addr_ += static_cast<size_t>(obj_size);
     DCHECK_LE(cur_addr_, cur_end_);
     if (!obj.IsFreeSpaceOrFiller(cage_base())) {
       if (obj.IsCode(cage_base())) {
@@ -80,8 +80,8 @@ size_t PagedSpaceBase::RelinkFreeListCategories(Page* page) {
 
 bool PagedSpaceBase::TryFreeLast(Address object_address, int object_size) {
   if (allocation_info_->top() != kNullAddress) {
-    return allocation_info_->DecrementTopIfAdjacent(object_address,
-                                                    object_size);
+    return allocation_info_->DecrementTopIfAdjacent(
+        object_address, static_cast<size_t>(object_size));
   }
   return false;
 }
@@ -105,7 +105,8 @@ V8_INLINE bool PagedSpaceBase::EnsureAllocation(int size_in_bytes,
   if (out_max_aligned_size) {
     *out_max_aligned_size = size_in_bytes;
   }
-  if (allocation_info_->top() + size_in_bytes <= allocation_info_->limit()) {
+  if (allocation_info_->top() + static_cast<size_t>(size_in_bytes) <=
+      allocation_info_->limit()) {
     return true;
   }
   return RefillLabMain(size_in_bytes, origin);

@@ -217,7 +217,7 @@ inline int FindFirstCharacter(base::Vector<const PatternChar> pattern,
     DCHECK_GE(max_n - pos, 0);
     const SubjectChar* char_pos = reinterpret_cast<const SubjectChar*>(
         memchr(subject.begin() + pos, search_byte,
-               (max_n - pos) * sizeof(SubjectChar)));
+               static_cast<size_t>(max_n - pos) * sizeof(SubjectChar)));
     if (char_pos == nullptr) return -1;
     char_pos = AlignDown(char_pos, sizeof(SubjectChar));
     pos = static_cast<int>(char_pos - subject.begin());
@@ -310,7 +310,7 @@ int StringSearch<PatternChar, SubjectChar>::BoyerMooreSearch(
   // Continue search from i.
   while (index <= subject_length - pattern_length) {
     int j = pattern_length - 1;
-    int c;
+    SubjectChar c;
     while (last_char != (c = subject[index + j])) {
       int shift = j - CharOccurrence(bad_char_occurence, c);
       index += shift;
@@ -430,7 +430,7 @@ int StringSearch<PatternChar, SubjectChar>::BoyerMooreHorspoolSearch(
   int index = start_index;  // No matches found prior to this index.
   while (index <= subject_length - pattern_length) {
     int j = pattern_length - 1;
-    int subject_char;
+    SubjectChar subject_char;
     while (last_char != (subject_char = subject[index + j])) {
       int bc_occ = CharOccurrence(char_occurrences, subject_char);
       int shift = j - bc_occ;
@@ -474,7 +474,8 @@ void StringSearch<PatternChar, SubjectChar>::PopulateBoyerMooreHorspoolTable() {
   // Notice: Doesn't include the last character.
   int table_size = AlphabetSize();
   if (start == 0) {  // All patterns less than kBMMaxShift in length.
-    memset(bad_char_occurrence, -1, table_size * sizeof(*bad_char_occurrence));
+    memset(bad_char_occurrence, -1,
+           static_cast<size_t>(table_size) * sizeof(*bad_char_occurrence));
   } else {
     for (int i = 0; i < table_size; i++) {
       bad_char_occurrence[i] = start - 1;
@@ -551,8 +552,10 @@ intptr_t SearchStringRaw(Isolate* isolate, const SubjectChar* subject_ptr,
                          int subject_length, const PatternChar* pattern_ptr,
                          int pattern_length, int start_index) {
   DisallowGarbageCollection no_gc;
-  base::Vector<const SubjectChar> subject(subject_ptr, subject_length);
-  base::Vector<const PatternChar> pattern(pattern_ptr, pattern_length);
+  base::Vector<const SubjectChar> subject(subject_ptr,
+                                          static_cast<size_t>(subject_length));
+  base::Vector<const PatternChar> pattern(pattern_ptr,
+                                          static_cast<size_t>(pattern_length));
   return SearchString(isolate, subject, pattern, start_index);
 }
 

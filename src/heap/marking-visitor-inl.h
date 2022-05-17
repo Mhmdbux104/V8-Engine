@@ -233,7 +233,8 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
   int end = std::min(size, start + kProgressBarScanningChunk);
   if (start < end) {
     VisitPointers(object, object.RawField(start), object.RawField(end));
-    bool success = progress_bar.TrySetNewValue(current_progress_bar, end);
+    bool success = progress_bar.TrySetNewValue(current_progress_bar,
+                                               static_cast<size_t>(end));
     CHECK(success);
     if (end < size) {
       // The object can be pushed back onto the marking worklist only after
