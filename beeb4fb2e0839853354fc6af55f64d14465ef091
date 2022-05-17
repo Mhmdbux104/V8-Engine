@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a822a1c_fa3b2c17",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-17T02:03:38Z",
+      "side": 1,
+      "message": "I got TSAN warnings if this was `release`. I don\u0027t actually understand why this needs to be `acq_rel`, since every use of this is preceded by an explicit acquire load on the same `state`.\n\nNot sure if it\u0027s a false positive in TSAN or I\u0027m misunderstanding.",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
