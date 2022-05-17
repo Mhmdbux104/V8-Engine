@@ -42,6 +42,12 @@ class V8_NODISCARD RwxMemoryWriteScope final {
   RwxMemoryWriteScope(const RwxMemoryWriteScope&) = delete;
   RwxMemoryWriteScope& operator=(const RwxMemoryWriteScope&) = delete;
 
+  // Returns true if the configuration of the binary allows using of MAP_JIT
+  // machinery.
+  // This method is intended to be used for checking that the state of --jitless
+  // flag does not contradict the allowance of the MAP_JIT feature.
+  V8_INLINE static bool IsAllowed();
+
  private:
   friend class CodePageCollectionMemoryModificationScope;
   friend class CodePageMemoryModificationScope;
