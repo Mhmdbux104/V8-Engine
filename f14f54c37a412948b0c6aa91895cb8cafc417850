@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb2539c_33ad9e53",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "Why is all this changing? Should it be in a separate CL? At least it deserves mention in the CL description.",
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0299fa21_6859bfdb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "\"inline\" seems like overkill here, I\u0027d remove it. Also naming nit: this should just be DecimalLength() (free functions are always CamelCased).",
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b21875_03732d90",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "When appending single characters, AppendCharacter(\u00270\u0027) is going to be more efficient. Same comment applies below.",
+      "range": {
+        "startLine": 2541,
+        "startChar": 13,
+        "endLine": 2541,
+        "endChar": 33
+      },
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637e3c2f_ba0030fd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "Please move this down to where it\u0027s actually used (step 4), and...",
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b235c9_cbc51b71",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "...just return `isolate-\u003efactory()-\u003eempty_string()` here and below",
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f8c0b6_2f7d4bf6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T19:36:58Z",
+      "side": 1,
+      "message": "Copying the spec text but doing so out of order is quite confusing. Why not just pass the PlainDate object to TemporalDateToString and follow the spec directly?",
+      "revId": "f14f54c37a412948b0c6aa91895cb8cafc417850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
