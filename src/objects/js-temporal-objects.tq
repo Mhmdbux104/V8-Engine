@@ -4,10 +4,6 @@
 
 #include 'src/objects/js-temporal-objects.h'
 
-bitfield struct JSTemporalCalendarFlags extends uint31 {
-  calendar_index: int32: 5 bit;
-}
-
 bitfield struct JSTemporalYearMonthDay extends uint31 {
   iso_year: int32: 20 bit;
   iso_month: int32: 4 bit;
@@ -35,7 +31,7 @@ bitfield struct JSTemporalTimeZoneSubMilliseconds extends uint31 {
 }
 
 extern class JSTemporalCalendar extends JSObject {
-  flags: SmiTagged<JSTemporalCalendarFlags>;
+  internal: Foreign|Undefined;  // Managed<CalendarInternal>
 }
 
 extern class JSTemporalDuration extends JSObject {
