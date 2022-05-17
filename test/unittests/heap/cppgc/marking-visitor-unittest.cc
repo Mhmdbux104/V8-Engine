@@ -317,5 +317,70 @@ TEST_F(MarkingVisitorTest, StrongTracingMarksWeakMember) {
   EXPECT_TRUE(header.IsMarked());
 }
 
+namespace {
+
+struct GCedWithDestructor : GarbageCollected<GCedWithDestructor> {
+  ~GCedWithDestructor() { ++g_finalized; }
+
+  static size_t g_finalized;
+
+  void Trace(Visitor* v) const {}
+};
+
+size_t GCedWithDestructor::g_finalized = 0;
+
+struct GCedWithInConstructionCallbackWithMember : GCedWithDestructor {
+  template <typename Callback>
+  explicit GCedWithInConstructionCallbackWithMember(Callback callback) {
+    callback(this);
+  }
+
+  void Trace(Visitor* v) const {
+    GCedWithDestructor::Trace(v);
+    v->Trace(member);
+  }
+  Member<GCed> member;
+};
+
+struct ConservativeTracerTest : public testing::TestWithHeap {
+  ConservativeTracerTest() { GCedWithDestructor::g_finalized = 0; }
+};
+
+}  // namespace
+
+TEST_F(ConservativeTracerTest, TraceConservativelyInConstructionObject) {
+  auto* volatile gced =
+      MakeGarbageCollected<GCedWithInConstructionCallbackWithMember>(
+          GetAllocationHandle(),
+          [this](GCedWithInConstructionCallbackWithMember* obj) V8_NOINLINE {
+            [](GCedWithInConstructionCallbackWithMember* obj,
+               AllocationHandle& handle) V8_NOINLINE {
+              obj->member = MakeGarbageCollected<GCed>(handle);
+            }(obj, GetAllocationHandle());
+            ConservativeGC();
+          });
+  USE(gced);
+
+  ConservativeGC();
+
+  EXPECT_EQ(0u, GCedWithDestructor::g_finalized);
+}
+
+TEST_F(ConservativeTracerTest, TraceConservativelyStack) {
+  volatile std::array<Member<GCedWithDestructor>, 16u> members =
+      [this]() V8_NOINLINE {
+        std::array<Member<GCedWithDestructor>, 16u> members;
+        for (auto& member : members)
+          member =
+              MakeGarbageCollected<GCedWithDestructor>(GetAllocationHandle());
+        return members;
+      }();
+  USE(members);
+
+  ConservativeGC();
+
+  EXPECT_EQ(0u, GCedWithDestructor::g_finalized);
+}
+
 }  // namespace internal
 }  // namespace cppgc
