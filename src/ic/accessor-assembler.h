@@ -449,6 +449,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void HandleStoreICSmiHandlerCase(TNode<Word32T> handler_word,
                                    TNode<JSObject> holder, TNode<Object> value,
                                    Label* miss);
+  void HandleStoreICSmiHandlerJSSharedArrayElementCase(
+      TNode<Context> context, TNode<Word32T> handler_word,
+      TNode<JSObject> holder, TNode<Object> value, TNode<IntPtrT> slot);
   void HandleStoreICSmiHandlerJSSharedStructFieldCase(
       TNode<Context> context, TNode<Word32T> handler_word,
       TNode<JSObject> holder, TNode<Object> value);
