@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7fdb28_0c4d8a7c",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-17T13:16:26Z",
+      "side": 0,
+      "message": "driveby cleanup",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "1debbe47a15c59971e47a6c1dd704c894059e6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

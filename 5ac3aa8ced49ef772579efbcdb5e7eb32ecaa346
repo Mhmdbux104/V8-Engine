@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1830346e_68367d82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-17T13:16:26Z",
+      "side": 1,
+      "message": "Done here https://crrev.com/c/3652296",
+      "parentUuid": "48b36947_25dee673",
+      "revId": "5ac3aa8ced49ef772579efbcdb5e7eb32ecaa346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ee8b4b_2aa2600c",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-17T12:33:41Z",
       "side": 1,
       "message": "Please use the minimum milestone feature here and only make this builder available from current milestone on. Otherwise you need to ensure it was green on current beta stable.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "5ac3aa8ced49ef772579efbcdb5e7eb32ecaa346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb003cd_bddc4054",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-17T13:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ee8b4b_2aa2600c",
       "range": {
         "startLine": 31,
         "startChar": 4,
