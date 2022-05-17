@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48826b0_6abe3255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T14:25:54Z",
+      "side": 1,
+      "message": "Dynamically",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae81990_60968bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T14:25:54Z",
+      "side": 1,
+      "message": "Looks good. I am curious about the test case since that has bitten us in the past.",
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b8bfdd_ee051a38",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T14:25:54Z",
+      "side": 1,
+      "message": "Should we DCHECK that we always have a `pointer` in the cage for the ptr compression case (assuming we filter null/sentinel in the caller)?",
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfe2f53_1bd3268f",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T14:25:54Z",
+      "side": 1,
+      "message": "Should we filter out sentinel as well?",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c10443_83fb349c",
+        "filename": "test/unittests/heap/cppgc/marking-visitor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T14:25:54Z",
+      "side": 1,
+      "message": "Instead of relying on volatile, I think we should better keep the reference around and check something on the HoH after doing the conservative GC.",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 16
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
