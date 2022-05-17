@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c46b4a9_ab40999d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-17T13:21:27Z",
+      "side": 1,
+      "message": "This CL is a bit completionist -- like, nobody really needs tables of stringrefs in the short term, though they do have their uses if you don\u0027t have --experimental-wasm-gc.  It\u0027s just that it was one last thing to do.\n\nI wasn\u0027t sure what to do about TableSet.  For TableGet, the torque code works out all right.  For TableSet, torque punts to the runtime for any table that\u0027s not an externref table.  I didn\u0027t know whether to add explicit checks for stringref types there -- it would likely just slow things down.  So therefore I left the callout and then removed the DCHECK in the callout.  LMK what you think.",
+      "revId": "2accb6873a755b9c8d1f8e51f1a1932d11ed0670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
