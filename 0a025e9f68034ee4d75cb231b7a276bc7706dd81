@@ -16,6 +16,24 @@
       "message": "Thibaud and Deepti, please check if these explanations make sense to you.",
       "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a26a4e_556c39c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-17T11:12:00Z",
+      "side": 1,
+      "message": "Ping",
+      "parentUuid": "ce475965_616ab6f9",
+      "revId": "0a025e9f68034ee4d75cb231b7a276bc7706dd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
