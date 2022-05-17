@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f3f9ad_d5f067b6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T00:24:26Z",
+      "side": 1,
+      "message": "No need for WARN_UNUSED_RESULT anymore.",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 21
+      },
+      "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5516f13c_ff6fc716",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T00:24:26Z",
+      "side": 1,
+      "message": "I\u0027d like confirmation from @leszeks that this is a safe way to swallow an exception.",
+      "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21d5493_0151e7f7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-17T00:24:26Z",
+      "side": 1,
+      "message": "DCHECK_GE(time_zone_index, 0);",
+      "range": {
+        "startLine": 1033,
+        "startChar": 4,
+        "endLine": 1033,
+        "endChar": 10
+      },
+      "revId": "dad218e631951b799bd40ac8dce22d191990dafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
