@@ -28,6 +28,12 @@ in_category(
         use_goma = GOMA.DEFAULT,
         close_tree = False,
     ),
+    main_multibranch_builder(
+        name = "V8 Linux64 - heap sandbox - debug",
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8"},
+        use_goma = GOMA.DEFAULT,
+    ),
     main_multibranch_builder_pair(
         name = "V8 Linux - shared",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
