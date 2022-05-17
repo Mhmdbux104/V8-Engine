@@ -16,6 +16,24 @@
       "message": "Spurious change? !un should be the same as optimized now right?",
       "revId": "d1a0a6ebc01d487ae570e74a953fc02a6205e92a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccaf3ea_3df3f19a",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-17T08:43:10Z",
+      "side": 1,
+      "message": "yeah, but this change is intentional nevertheless because this (and the below) effectively require unoptimized frame layout.",
+      "parentUuid": "08695c65_61567dda",
+      "revId": "d1a0a6ebc01d487ae570e74a953fc02a6205e92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
