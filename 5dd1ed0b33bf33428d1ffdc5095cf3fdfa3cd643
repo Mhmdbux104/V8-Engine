@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d617079_2716d485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-17T10:08:48Z",
+      "side": 1,
+      "message": "Patch adds support for stringref wasm globals.  Still on the fence regarding whether to allow null as a default value, though!",
+      "revId": "5dd1ed0b33bf33428d1ffdc5095cf3fdfa3cd643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
