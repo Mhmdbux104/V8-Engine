@@ -2443,6 +2443,13 @@ Handle<JSObject> Factory::NewJSObjectWithNullProto() {
   return NewJSObjectFromMap(map_with_null_proto);
 }
 
+Handle<JSObject> Factory::NewJSObjectWithNullProto(AllocationType allocation) {
+  Handle<Map> map(isolate()->object_function()->initial_map(), isolate());
+  Handle<Map> map_with_null_proto =
+      Map::TransitionToPrototype(isolate(), map, null_value());
+  return NewJSObjectFromMap(map_with_null_proto, allocation);
+}
+
 Handle<JSGlobalObject> Factory::NewJSGlobalObject(
     Handle<JSFunction> constructor) {
   DCHECK(constructor->has_initial_map());
@@ -2561,7 +2568,7 @@ Handle<JSObject> Factory::NewJSObjectFromMap(
 
   InitializeJSObjectFromMap(js_obj, *empty_fixed_array(), *map);
 
-  DCHECK(js_obj.HasFastElements() ||
+  DCHECK(js_obj.HasFastElements() || js_obj.HasSharedArrayElements() ||
          js_obj.HasTypedArrayOrRabGsabTypedArrayElements() ||
          js_obj.HasFastStringWrapperElements() ||
          js_obj.HasFastArgumentsElements() || js_obj.HasDictionaryElements());

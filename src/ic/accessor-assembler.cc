@@ -1192,6 +1192,26 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
                   holder, accessor_info, p->name(), p->value());
 }
 
+void AccessorAssembler::HandleStoreICSmiHandlerJSSharedArrayElementCase(
+    TNode<Context> context, TNode<Word32T> handler_word, TNode<JSObject> holder,
+    TNode<Object> value, TNode<IntPtrT> index) {
+  CSA_DCHECK(this,
+             Word32Equal(DecodeWord32<StoreHandler::KindBits>(handler_word),
+                         STORE_KIND(kSharedArrayElement)));
+  // CSA_DCHECK(
+  //     this,
+  //     Word32Equal(DecodeWord32<StoreHandler::RepresentationBits>(handler_word),
+  //                 Int32Constant(Representation::kTagged)));
+
+  TNode<FixedArrayBase> elements = LoadElements(holder);
+  TVARIABLE(Object, shared_value, value);
+  SharedValueBarrier(context, &shared_value);
+  UnsafeStoreFixedArrayElement(CAST(elements), index, shared_value.value(),
+                               UNSAFE_SKIP_WRITE_BARRIER);
+  // Return the original value.
+  Return(value);
+}
+
 void AccessorAssembler::HandleStoreICSmiHandlerJSSharedStructFieldCase(
     TNode<Context> context, TNode<Word32T> handler_word, TNode<JSObject> holder,
     TNode<Object> value) {
@@ -1310,10 +1330,12 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     BIND(&if_fast_smi);
     {
       Label data(this), accessor(this), shared_struct_field(this),
-          native_data_property(this);
+          native_data_property(this), shared_array_element(this);
       GotoIf(Word32Equal(handler_kind, STORE_KIND(kAccessor)), &accessor);
       GotoIf(Word32Equal(handler_kind, STORE_KIND(kNativeDataProperty)),
              &native_data_property);
+      GotoIf(Word32Equal(handler_kind, STORE_KIND(kSharedArrayElement)),
+             &shared_array_element);
       Branch(Word32Equal(handler_kind, STORE_KIND(kSharedStructField)),
              &shared_struct_field, &data);
 
@@ -1322,6 +1344,13 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
       BIND(&native_data_property);
       HandleStoreICNativeDataProperty(p, CAST(holder), handler_word);
+
+      BIND(&shared_array_element);
+      {
+        TNode<IntPtrT> index = TryToIntptr(p->name(), miss);
+        HandleStoreICSmiHandlerJSSharedArrayElementCase(
+            p->context(), handler_word, CAST(holder), p->value(), index);
+      }
 
       BIND(&shared_struct_field);
       HandleStoreICSmiHandlerJSSharedStructFieldCase(p->context(), handler_word,
@@ -1381,6 +1410,9 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     // |handler| is a heap object. Must be code, call it.
     BIND(&call_handler);
     {
+      // if (IsJSSharedArray(p->receiver())){
+      //   CSA_DCHECK(this, IsJSSharedStruct(p->receiver()));
+      // }
       TNode<CodeT> code_handler = CAST(strong_handler);
       TailCallStub(StoreWithVectorDescriptor{}, code_handler, p->context(),
                    p->receiver(), p->name(), p->value(), p->slot(),
@@ -3888,6 +3920,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
 
 void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   Label miss(this, Label::kDeferred);
+  Label if_shared_array(this, Label::kDeferred);
   {
     TVARIABLE(MaybeObject, var_handler);
 
@@ -3908,6 +3941,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
                            &if_handler, &var_handler, &try_polymorphic);
     BIND(&if_handler);
     {
+      // GotoIf(IsJSSharedArray(p->receiver()), &if_shared_array);
       Comment("KeyedStoreIC_if_handler");
       HandleStoreICHandlerCase(p, var_handler.value(), &miss,
                                ICMode::kNonGlobalIC, kSupportElements);
@@ -3952,6 +3986,12 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
                             &miss);
     }
   }
+  // BIND(&if_shared_array);
+  // {
+  //   CSA_DCHECK(this, IsJSSharedStruct(p->receiver()));
+  //   Goto(&miss);
+  // }
+
   BIND(&miss);
   {
     Comment("KeyedStoreIC_miss");
