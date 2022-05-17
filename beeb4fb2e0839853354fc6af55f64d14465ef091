@@ -22,6 +22,30 @@
       },
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb35ff7e_934384d0",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-17T07:49:23Z",
+      "side": 1,
+      "message": "Conceptually I think of the lock() as load acquire and the unlock() as store release. AFAIU this is required to keep the instructions in the critical section within it. So IIUC and when lock() would only have release semantics, we would allow instructions to move up and out of the critical section. Shouldn\u0027t we just need std::memory_order_acquire for locking? If we use acq_rel here, we wouldn\u0027t allow instructions from before the critical section moving into it. So I suspect acq_rel is too strong here.\n\ncppreference has this on Mutex (see https://en.cppreference.com/w/cpp/atomic/memory_order):\nThe lock() operation on a Mutex is also an acquire operation.\nThe unlock() operation on a Mutex is also a release operation.\n\n(I guess this applies to the other locks as well)\n\nIn any case I think we should add comments here to properly document why we chose that concrete memory ordering. In case the right memory order isn\u0027t totally obvious to us, I guess we could also land this CL with the more conservative seq_cst and relax this in a subsequent CL. That should make it easier to spot possible regressions and discussion could focus on that issue alone.",
+      "parentUuid": "3a822a1c_fa3b2c17",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
