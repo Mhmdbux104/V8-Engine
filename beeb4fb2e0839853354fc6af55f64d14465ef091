@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9328b5_f643fb6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "Still working through this :) ",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cf4816_2e953985",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5714,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "Can we use `WriteExternalPointerField()` instead?",
+      "range": {
+        "startLine": 5714,
+        "startChar": 10,
+        "endLine": 5714,
+        "endChar": 32
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b843e97b_a13e6cfd",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "I have mixed experiences with these early filters. Did you observe any improvement with this one?",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a822a1c_fa3b2c17",
@@ -43,6 +106,70 @@
         "startChar": 35,
         "endLine": 165,
         "endChar": 60
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f03f33e_6546ab1c",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "What was the stack trace? Hard to judge without seeing what TSAN complains about.\n\nWhat may be going on here:\n1. Locking a mutex is generally an acquire operation.\n2. You need the release here to get your algorithm correct.",
+      "parentUuid": "3a822a1c_fa3b2c17",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0de514_bc80310b",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "Let\u0027s add: This means that the lock can only be used with main thread isolates (including workers) but not with helper threads that have their own LocalHeap.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50f3c2c_0c0c914a",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-17T07:58:16Z",
+      "side": 1,
+      "message": "Can we make these APIs symmetric and make this an instance method as well?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 8
       },
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
