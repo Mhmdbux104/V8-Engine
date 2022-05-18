@@ -480,6 +480,10 @@ CompilationJob::Status TurbofanCompilationJob::RetryOptimization(
     BailoutReason reason) {
   DCHECK(compilation_info_->IsOptimizing());
   compilation_info_->RetryOptimization(reason);
+  if (reason == BailoutReason::kBailedOutDueToDependencyChange) {
+    printf("Trying to retry...\n");
+    return UpdateState(RETRY_IMMEDIATELY, State::kRetry);
+  }
   return UpdateState(FAILED, State::kFailed);
 }
 
@@ -795,6 +799,7 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
   DeclarationScope::AllocateScopeInfos(parse_info, isolate);
 
   std::vector<FunctionLiteral*> functions_to_compile;
+  std::vector<FunctionLiteral*> functions_to_retry;
   functions_to_compile.push_back(parse_info->literal());
 
   bool is_first = true;
@@ -822,6 +827,8 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
                                                isolate->AsLocalIsolate());
 
     if (!job) return false;
+
+    printf("Functions queue len: %lu\n", functions_to_compile.size());
 
     UpdateSharedFunctionFlagsAfterCompilation(literal, *shared_info);
 
@@ -853,6 +860,17 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         jobs_to_retry_finalization_on_main_thread->emplace_back(
             isolate, shared_info, std::move(job));
         break;
+
+      case CompilationJob::RETRY_IMMEDIATELY:
+        functions_to_retry.push_back(literal);
+        continue;
+    }
+
+    if (functions_to_compile.empty()) {
+      for (auto func : functions_to_retry) {
+        functions_to_compile.push_back(func);
+      }
+      functions_to_retry.clear();
     }
   }
 
@@ -3507,6 +3525,11 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
     }
   }
 
+  if (job->state() == CompilationJob::State::kRetry) {
+    printf(">>> Retry\n");
+    return CompilationJob::RETRY_IMMEDIATELY;
+  }
+
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
   if (V8_LIKELY(use_result)) {
@@ -3515,6 +3538,7 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
       function->set_code(shared->GetCode(), kReleaseStore);
     }
   }
+  printf("Terminal\n");
   return CompilationJob::FAILED;
 }
 

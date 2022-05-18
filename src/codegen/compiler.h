@@ -250,13 +250,14 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
 // thread. The current state of the job can be checked using {state()}.
 class V8_EXPORT_PRIVATE CompilationJob {
  public:
-  enum Status { SUCCEEDED, FAILED, RETRY_ON_MAIN_THREAD };
+  enum Status { SUCCEEDED, FAILED, RETRY_ON_MAIN_THREAD, RETRY_IMMEDIATELY };
   enum class State {
     kReadyToPrepare,
     kReadyToExecute,
     kReadyToFinalize,
     kSucceeded,
     kFailed,
+    kRetry
   };
 
   explicit CompilationJob(State initial_state) : state_(initial_state) {
@@ -281,6 +282,9 @@ class V8_EXPORT_PRIVATE CompilationJob {
         break;
       case RETRY_ON_MAIN_THREAD:
         // Don't change the state, we'll re-try on the main thread.
+        break;
+      case RETRY_IMMEDIATELY:
+        state_ = State::kRetry;
         break;
     }
     return status;
