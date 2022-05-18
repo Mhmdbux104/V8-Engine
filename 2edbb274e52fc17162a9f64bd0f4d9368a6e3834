@@ -46,6 +46,30 @@
       },
       "revId": "2edbb274e52fc17162a9f64bd0f4d9368a6e3834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac85ea6_89af4bf1",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-18T12:28:01Z",
+      "side": 1,
+      "message": "You shouldn\u0027t change definitions. I think this looks like a bug in the implementation of first_branch_version? It should work with pairs, but maybe it doesn\u0027t. Seems like it still adds one of the two builders for the branch. Can you check that the main_multibranch_builder_pair abstraction passes the *kwargs to both builders? If it doesn\u0027t it\u0027d need an explicit arg for first_branch_version and then pass that in.",
+      "parentUuid": "75646e4c_a19b6720",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "2edbb274e52fc17162a9f64bd0f4d9368a6e3834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
