@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e93096_b3303cb5",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-18T06:41:14Z",
+      "side": 1,
+      "message": "It looks like this comment subsumes the comment below and is clearer to understand, thanks for writing it out! Perhaps we can add the detail about prefixed opcode encoding here - i.e. the first sentence and get rid of the rest of it?",
+      "revId": "4d2173c763f8a040bd418c0a7edf9e4a539b955e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
