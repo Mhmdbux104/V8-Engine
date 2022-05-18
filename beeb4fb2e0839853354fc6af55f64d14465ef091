@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfb0b2e7_2900984a",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T14:40:17Z",
+      "side": 1,
+      "message": "Good point. For JS, spurious failures in `tryLock` probably shouldn\u0027t be allowed, just like in Java. Allowing spurious failures only really makes sense in `lock` where we\u0027ll loop anyways.",
+      "parentUuid": "d3d6b8ce_21d25b60",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8377e839_7e3dc75d",
         "filename": "src/objects/js-atomics-synchronization-inl.h",
         "patchSetId": 23
