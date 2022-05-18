@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be08e7a_f97d3899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2022-05-18T19:37:11Z",
+      "side": 1,
+      "message": "verwaest@ PTAL",
+      "revId": "d0c4f19d8ada3bf4a6fae1cc2ee4d249b1230e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
