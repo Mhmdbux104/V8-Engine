@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731a565a_60a3ab82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-18T22:38:16Z",
+      "side": 1,
+      "message": "lgtm with one comment",
+      "revId": "59c4579b4f5a9f544bca70d3aa2a66de4dc6cbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a753111_0238a221",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-18T22:38:16Z",
+      "side": 1,
+      "message": "Please add ToHandleChecked()",
+      "revId": "59c4579b4f5a9f544bca70d3aa2a66de4dc6cbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
