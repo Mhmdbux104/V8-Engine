@@ -2651,6 +2651,54 @@ MaybeHandle<String> TemporalDateToString(
   return builder.Finish();
 }
 
+// #sec-temporal-temporalyearmonthtostring
+MaybeHandle<String> TemporalYearMonthToString(
+    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
+    ShowCalendar show_calendar) {
+  // 1. Assert: Type(yearMonth) is Object.
+  // 2. Assert: yearMonth has an [[InitializedTemporalYearMonth]] internal slot.
+  IncrementalStringBuilder builder(isolate);
+  // 3. Let year be ! PadISOYear(yearMonth.[[ISOYear]]).
+  PadISOYear(&builder, year_month->iso_year());
+  // 4. Let month be ToZeroPaddedDecimalString(yearMonth.[[ISOMonth]], 2).
+  // 5. Let result be the string-concatenation of year, the code unit 0x002D
+  // (HYPHEN-MINUS), and month.
+  int32_t month = year_month->iso_month();
+  builder.AppendCharacter('-');
+  if (month < 10) {
+    builder.AppendCharacter('0');
+  }
+  builder.AppendInt(month);
+  // 6. Let calendarID be ? ToString(yearMonth.[[Calendar]]).
+  Handle<String> calendar_id;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_id,
+      Object::ToString(isolate, handle(year_month->calendar(), isolate)),
+      String);
+  // 7. If showCalendar is "always" or if *_calendarID_ is not *"iso8601", then
+  if (show_calendar == ShowCalendar::kAlways ||
+      !String::Equals(isolate, calendar_id,
+                      isolate->factory()->iso8601_string())) {
+    // a. Let day be ToZeroPaddedDecimalString(yearMonth.[[ISODay]], 2).
+    int32_t day = year_month->iso_day();
+    builder.AppendCharacter('-');
+    if (day < 10) {
+      builder.AppendCharacter('0');
+    }
+    builder.AppendInt(day);
+    // b. Set result to the string-concatenation of result, the code unit 0x002D
+    // (HYPHEN-MINUS), and day.
+  }
+  // 8. Let calendarString be ! FormatCalendarAnnotation(calendarID,
+  // showCalendar).
+  Handle<String> calendar_string =
+      FormatCalendarAnnotation(isolate, calendar_id, show_calendar);
+  // 9. Set result to the string-concatenation of result and calendarString.
+  builder.AppendString(calendar_string);
+  // 10. Return result.
+  return builder.Finish();
+}
+
 // #sec-temporal-builtintimezonegetoffsetstringfor
 MaybeHandle<String> BuiltinTimeZoneGetOffsetStringFor(
     Isolate* isolate, Handle<JSReceiver> time_zone,
@@ -7913,6 +7961,12 @@ MaybeHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
   DEFINE_INT_FIELD(fields, isoYear, iso_year, year_month)
   // 8. Return fields.
   return fields;
+}
+
+// #sec-temporal.plainyearmonth.prototype.tojson
+MaybeHandle<String> JSTemporalPlainYearMonth::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month) {
+  return TemporalYearMonthToString(isolate, year_month, ShowCalendar::kAuto);
 }
 
 // #sec-temporal-plaintime-constructor
