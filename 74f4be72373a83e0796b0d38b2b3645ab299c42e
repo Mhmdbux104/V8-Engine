@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ab640a_97fd0378",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-18T13:28:05Z",
+      "side": 1,
+      "message": "You could use https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/allow-deprecated.h for now. But really, I think it\u0027s probably a grey area how you want to handle this as it\u0027s already enabled now.",
+      "parentUuid": "34515518_35ff7dbc",
+      "range": {
+        "startLine": 326,
+        "startChar": 40,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "74f4be72373a83e0796b0d38b2b3645ab299c42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a6c38a0_0f7ecb3f",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 1
