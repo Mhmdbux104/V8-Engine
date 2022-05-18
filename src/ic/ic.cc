@@ -2358,10 +2358,15 @@ Handle<Object> KeyedStoreIC::StoreElementHandler(
 
   // TODO(ishell): move to StoreHandler::StoreElement().
   Handle<Object> code;
+  if (InstanceTypeChecker::IsJSSharedArray(receiver_map->instance_type())) {
+    return StoreHandler::StoreSharedArrayElement(isolate());
+  }
   if (receiver_map->has_sloppy_arguments_elements()) {
     // TODO(jgruber): Update counter name.
     TRACE_HANDLER_STATS(isolate(), KeyedStoreIC_KeyedStoreSloppyArgumentsStub);
     code = CodeHandler(StoreHandler::StoreSloppyArgumentsBuiltin(store_mode));
+    // } else if (receiver_map->has_shared_array_elements()) {
+    //   return StoreHandler::StoreSharedArrayElement(isolate());
   } else if (receiver_map->has_fast_elements() ||
              receiver_map->has_sealed_elements() ||
              receiver_map->has_nonextensible_elements() ||

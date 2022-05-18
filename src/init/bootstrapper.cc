@@ -60,6 +60,7 @@
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/codegen/script-details.h"
+#include "src/objects/js-shared-array.h"
 #include "src/objects/js-struct.h"
 #include "src/objects/js-temporal-objects-inl.h"
 #include "src/objects/js-weak-refs.h"
@@ -244,6 +245,8 @@ class Genesis {
   enum ArrayBufferKind { ARRAY_BUFFER, SHARED_ARRAY_BUFFER };
   Handle<JSFunction> CreateArrayBuffer(Handle<String> name,
                                        ArrayBufferKind array_buffer_kind);
+
+  Handle<JSFunction> CreateSharedArray();
 
   bool InstallABunchOfRandomThings();
   bool InstallExtrasBindings();
@@ -4561,6 +4564,15 @@ void Genesis::InitializeGlobal_harmony_shadow_realm() {
   }
 }
 
+void Genesis::InitializeGlobal_harmony_shared_array() {
+  if (!FLAG_harmony_shared_array) return;
+
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  Handle<JSFunction> shared_array_fun = CreateSharedArray();
+  JSObject::AddProperty(isolate(), global, "SharedArray", shared_array_fun,
+                        DONT_ENUM);
+}
+
 void Genesis::InitializeGlobal_harmony_struct() {
   if (!FLAG_harmony_struct) return;
 
@@ -5475,6 +5487,43 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
   }
 
   return array_buffer_fun;
+}
+
+Handle<JSFunction> Genesis::CreateSharedArray() {
+  auto* factory = isolate()->factory();
+
+  Handle<SharedFunctionInfo> info = factory->NewSharedFunctionInfoForBuiltin(
+      factory->empty_string(), Builtin::kSharedArrayConstructor,
+      FunctionKind::kNormalFunction);
+  info->set_internal_formal_parameter_count(JSParameterCount(0));
+  info->set_length(0);
+  Handle<JSFunction> constructor =
+      Factory::JSFunctionBuilder{isolate(), info, isolate()->native_context()}
+          .set_map(isolate()->strict_function_map())
+          .Build();
+
+  int instance_size;
+  int in_object_properties;
+  JSFunction::CalculateInstanceSizeHelper(
+      JS_SHARED_ARRAY_TYPE, false, 0, 1, &instance_size, &in_object_properties);
+  Handle<DescriptorArray> descriptors =
+      factory->NewDescriptorArray(1, 0, AllocationType::kSharedOld);
+  PropertyDetails details(PropertyKind::kData, ALL_ATTRIBUTES_MASK,
+                          PropertyLocation::kField, PropertyConstness::kConst,
+                          Representation::Tagged(), 0);
+  descriptors->Set(InternalIndex(0), *factory->length_string(),
+                   MaybeObject::FromObject(FieldType::Any()), details);
+  Handle<Map> instance_map = factory->NewMap(
+      JS_SHARED_ARRAY_TYPE, instance_size, LAST_SHARED_ARRAY_ELEMENTS_KIND,
+      in_object_properties, AllocationType::kSharedMap);
+  instance_map->InitializeDescriptors(isolate(), *descriptors);
+  instance_map->set_is_extensible(false);
+  instance_map->SetInObjectUnusedPropertyFields(0);
+  JSFunction::SetInitialMap(isolate(), constructor, instance_map,
+                            factory->null_value());
+  instance_map->set_constructor_or_back_pointer(*factory->null_value());
+
+  return constructor;
 }
 
 // TODO(jgruber): Refactor this into some kind of meaningful organization. There
