@@ -122,8 +122,9 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                                             bool restore_function_code);
 
   // Finalize and install Turbofan code from a previously run job.
-  static bool FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
-                                             Isolate* isolate);
+  // TODO(mslekova): Use the enum.
+  static int FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
+                                            Isolate* isolate);
 
   // Finalize and install Maglev code from a previously run job.
   static bool FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
@@ -250,13 +251,14 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
 // thread. The current state of the job can be checked using {state()}.
 class V8_EXPORT_PRIVATE CompilationJob {
  public:
-  enum Status { SUCCEEDED, FAILED, RETRY_ON_MAIN_THREAD };
+  enum Status { SUCCEEDED, FAILED, RETRY_ON_MAIN_THREAD, RETRY_IMMEDIATELY };
   enum class State {
     kReadyToPrepare,
     kReadyToExecute,
     kReadyToFinalize,
     kSucceeded,
     kFailed,
+    kRetry
   };
 
   explicit CompilationJob(State initial_state) : state_(initial_state) {
@@ -274,6 +276,9 @@ class V8_EXPORT_PRIVATE CompilationJob {
   V8_WARN_UNUSED_RESULT Status UpdateState(Status status, State next_state) {
     switch (status) {
       case SUCCEEDED:
+        state_ = next_state;
+        break;
+      case RETRY_IMMEDIATELY:
         state_ = next_state;
         break;
       case FAILED:
@@ -408,7 +413,8 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
   TurbofanCompilationJob(OptimizedCompilationInfo* compilation_info,
                          State initial_state)
       : OptimizedCompilationJob("Turbofan", initial_state),
-        compilation_info_(compilation_info) {}
+        compilation_info_(compilation_info),
+        initial_state_(initial_state) {}
 
   OptimizedCompilationInfo* compilation_info() const {
     return compilation_info_;
@@ -426,8 +432,13 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
   void RecordFunctionCompilation(LogEventListener::LogEventsAndTags tag,
                                  Isolate* isolate) const;
 
+  CompilationJob::Status ResetState() {
+    return UpdateState(CompilationJob::RETRY_IMMEDIATELY, initial_state_);
+  }
+
  private:
   OptimizedCompilationInfo* const compilation_info_;
+  CompilationJob::State initial_state_;
 };
 
 class FinalizeUnoptimizedCompilationData {
