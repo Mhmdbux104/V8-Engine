@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78f535fe_901cc83e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5714,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "No, because `WriteExternalPointerField` takes an `Address` and dereferences it to read the index, while we have an index cached directly in `waiter_queue_node_external_pointer_` as a `Maybe\u003cExternalPointer_t\u003e`. I thought about having a separate `waiter_queue_node_external_pointer_` field and `has_waiter_queue_node_external_pointer_` field and try to use `\u0026waiter_queue_node_external_pointer_` as the Address to pass in to `WriteExternalPointerField` but that didn\u0027t seem much cleaner to me.\n\nDo you see a cleaner way I\u0027m missing?",
+      "parentUuid": "c4cf4816_2e953985",
+      "range": {
+        "startLine": 5714,
+        "startChar": 10,
+        "endLine": 5714,
+        "endChar": 32
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8377e839_7e3dc75d",
         "filename": "src/objects/js-atomics-synchronization-inl.h",
         "patchSetId": 23
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76683a46_45bceda8",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "I tried this and think it\u0027s probably not a good idea.\n\nThe problem with using `fetch_and` is it makes unlocking the waiter queue in `UnlockSlowPath` another spin loop. Because we unconditionally release `kIsLockedBit` in the fast path, another thread might acquire the lock, so `UnlockSlowPath` has to take care to preserve the current value of `kIsLockedBit` to release the queue lock.\n\n`UnlockSlowPath` looks something like this:\n\n```\ncurrent_state \u003d state-\u003eload() \u0026 ~kIsWaiterQueueLockedBit;\nQLockLoop: while (!state-\u003ecmpxchg_weak(current_state,\n                            current_state | kIsWaiterQueueLockedBit)) {\n  YIELD;\n}\n\nwaiter_head \u003d Decode(current_state);\n// We\u0027re not guaranteed waiter_head is non-null, because racing calls to\n// Unlock now can mean more threads hit the slow path than there are waiters\n// on the queue.\nold_head \u003d waiter_head ? Dequeue(\u0026waiter_head) : nullptr;\n\nnew_state \u003d Encode(waiter_head);\n\n// We have to release the lock in a loop to preserve the current\n// value of kIsLockedBit.\nQUnlockLoop: do {\n  YIELD;\n} while (!state-\u003ecmpxchg_weak(current_state,\n                              new_state | (current_state \u0026 kIsLockedBit));\n\nif (old_head) old_head-\u003eNotify();\n```\n\nThe problem is that this introduces an extra point of spinlock contention. Before, under microcontention where the queue is non-empty, threads that themselves don\u0027t sleep and manage to `Lock`/`Unlock` sufficiently quickly dequeue waiters under lock, and were ordered by the contending only on `QLockLoop` above. Now they contend both on `QLockLoop` and `QUnlockLoop`, which is probably worse?\n\nPlus, IMO the main source of complexity before is probably \"hold on, how come the `waiter_head` can be null?\", which, with the `fetch_and` version, is still there.\n\n~~~\n\nWhat we can do instead is to keep with the `cmpxchg` algorithm, but use `compare_exchange_strong` here, which gets rid of spurious failures that cause us to hit the slow path with no waiters on unlock.",
+      "parentUuid": "8377e839_7e3dc75d",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d3b8dd9_6aef4372",
         "filename": "src/objects/js-atomics-synchronization-inl.h",
         "patchSetId": 23
@@ -71,6 +113,24 @@
       "writtenOn": "2022-05-17T09:09:33Z",
       "side": 1,
       "message": "Shouldn\u0027t we invoke `ClearOwnerThread()` before releasing the lock? Otherwise I suspect that `ClearOwnerThread()` could actually be invoked after another thread re-acquired that lock and set itself as the owner. We also set the new owner after acquiring the lock.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac0d611_293bd7bc",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "Oops, good catch! I had fixed this on the slow path but did not on the fast path.",
+      "parentUuid": "8d3b8dd9_6aef4372",
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c7e028_bb171b47",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "Good idea, I think relaxed is sufficient.",
+      "parentUuid": "781e7f77_a648df3c",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf177242_77a549e6",
@@ -129,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74888431_a3cfae02",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "The current owner thread is actually used for throwing in JS on recursive locks, since JS isn\u0027t going to have undefined behavior. Even so, I think relaxed is also good enough?\n\nOn the owning thread, the answer must always be correct. And this is the case with relaxed because the owning thread still holds the lock, we are guaranteed no other threads are mutating this field. So loads of the owner thread id field under lock, regardless of memory order, returns the correct answer.\n\nOn a non-owning thread, the answer must not be incorrectly `true`, else we\u0027ll throw on locks it should attempt. And that is also the case with relaxed because (ignoring out-of-thin-air nonsense) threads only store their own id into the field after acquiring the lock, i.e. a thread observing its own id follows single-threaded program order. It would be a contradiction to observe a thread\u0027s own id without owning the lock.",
+      "parentUuid": "cf177242_77a549e6",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b843e97b_a13e6cfd",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 23
@@ -140,6 +236,30 @@
       "writtenOn": "2022-05-17T07:58:16Z",
       "side": 1,
       "message": "I have mixed experiences with these early filters. Did you observe any improvement with this one?",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f697b7e_1e259026",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "This isn\u0027t for performance, the waiter queue might be owned by another thread. I\u0027ve replaced this with `expected \u0026\u003d ~kIsWaiterQueueLockedBit`.",
+      "parentUuid": "b843e97b_a13e6cfd",
       "range": {
         "startLine": 163,
         "startChar": 8,
@@ -221,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4ebc1c_b3a7ad3f",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "Indeed `lock` mechanisms are acquire while `unlock` mechanisms are release. In this case, my intention was that acquire load on `state` to load `expected` on L187 was sufficient, but dinfuehr@\u0027s suggestion is correct and also cleaner, so I\u0027ll adopt that.\n\nThe TSAN stack: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8813984560312855745/+/u/Check__flakes_/JSAtomicsMutexTest.Contention",
+      "parentUuid": "6f03f33e_6546ab1c",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd7bed3_01e23208",
@@ -234,6 +378,24 @@
       "writtenOn": "2022-05-17T09:09:33Z",
       "side": 1,
       "message": "Can we load the current state with atomic relaxed here? The load acquire operation will be performed by the following CAS operation anyways. We do something similar in a few locations in this CL. I think it would be nice to change that since we can then have our memory ordering in fewer places.",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd551f34_5fb2c16d",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd7bed3_01e23208",
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -255,6 +417,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab17426d_dbce76ab",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0de514_bc80310b",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50f3c2c_0c0c914a",
@@ -268,6 +448,30 @@
       "writtenOn": "2022-05-17T07:58:16Z",
       "side": 1,
       "message": "Can we make these APIs symmetric and make this an instance method as well?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7068aab_54aa4add",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-18T01:26:34Z",
+      "side": 1,
+      "message": "This was made static because `mutex` might be moved due to a shared GC while the thread is blocked. The symmetric thing would be to make `Unlock` static as well, but since that never blocks there was no need to have it be static. Do you want both to be static?",
+      "parentUuid": "f50f3c2c_0c0c914a",
       "range": {
         "startLine": 51,
         "startChar": 2,
