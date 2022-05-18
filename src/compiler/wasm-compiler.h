@@ -373,6 +373,8 @@ class WasmGraphBuilder {
                                         Node** success_control,
                                         Node** failure_control,
                                         bool is_last_case);
+  void TrapIfInternalFunctionAtIndexDoesntMatch(
+      Node* func_ref, uint32_t function_index, wasm::WasmCodePosition position);
 
   void BrOnNull(Node* ref_object, Node** non_null_node, Node** null_node);
 

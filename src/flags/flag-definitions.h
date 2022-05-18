@@ -1112,6 +1112,8 @@ DEFINE_SIZE_T(wasm_inlining_budget, 9000,
               "maximum graph size (in TF nodes) that allows inlining more")
 DEFINE_BOOL(wasm_speculative_inlining, false,
             "enable speculative inlining of call_ref targets (experimental)")
+DEFINE_BOOL(wasm_inlining_misspeculation_never_happens, false,
+            "trap on speculated call target mismatch (incorrect behavior!)")
 DEFINE_BOOL(trace_wasm_inlining, false, "trace wasm inlining")
 DEFINE_BOOL(trace_wasm_speculative_inlining, false,
             "trace wasm speculative inlining")

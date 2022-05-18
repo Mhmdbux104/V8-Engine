@@ -704,7 +704,7 @@ class WasmGraphBuildingInterface {
 
     // Check for equality against a function at a specific index, and if
     // successful, just emit a direct call.
-    int num_cases = feedback->num_cases();
+    const int num_cases = feedback->num_cases();
     std::vector<TFNode*> control_args;
     std::vector<TFNode*> effect_args;
     std::vector<Value*> returns_values;
@@ -720,6 +720,23 @@ class WasmGraphBuildingInterface {
                expected_function_index);
       }
 
+      Value* returns_direct =
+          decoder->zone()->NewArray<Value>(sig->return_count());
+
+      if (FLAG_wasm_inlining_misspeculation_never_happens &&
+          i == num_cases - 1) {
+        builder_->TrapIfInternalFunctionAtIndexDoesntMatch(
+            func_ref.node, expected_function_index, decoder->position());
+        DoCall(decoder,
+               CallInfo::CallDirect(expected_function_index,
+                                    feedback->call_count(i)),
+               decoder->module_->signature(sig_index), args, returns_direct);
+        control_args.push_back(control());
+        effect_args.push_back(effect());
+        returns_values.push_back(returns_direct);
+        continue;
+      }
+
       TFNode* success_control;
       TFNode* failure_control;
       builder_->CompareToInternalFunctionAtIndex(
@@ -729,8 +746,6 @@ class WasmGraphBuildingInterface {
 
       builder_->SetControl(success_control);
       ssa_env_->control = success_control;
-      Value* returns_direct =
-          decoder->zone()->NewArray<Value>(sig->return_count());
       DoCall(decoder,
              CallInfo::CallDirect(expected_function_index,
                                   feedback->call_count(i)),
@@ -743,16 +758,22 @@ class WasmGraphBuildingInterface {
       ssa_env_->effect = initial_effect;
       ssa_env_->control = failure_control;
     }
-    Value* returns_ref = decoder->zone()->NewArray<Value>(sig->return_count());
-    DoCall(decoder, CallInfo::CallRef(func_ref, NullCheckFor(func_ref.type)),
-           sig, args, returns_ref);
 
-    control_args.push_back(control());
-    TFNode* control = builder_->Merge(num_cases + 1, control_args.data());
+    Value* returns_ref = nullptr;
+    uint32_t num_merges = static_cast<uint32_t>(num_cases);
+    if (!FLAG_wasm_inlining_misspeculation_never_happens) {
+      num_merges++;
+      returns_ref = decoder->zone()->NewArray<Value>(sig->return_count());
+      DoCall(decoder, CallInfo::CallRef(func_ref, NullCheckFor(func_ref.type)),
+             sig, args, returns_ref);
+      control_args.push_back(control());
+      effect_args.push_back(effect());
+    }
 
-    effect_args.push_back(effect());
+    TFNode* control = builder_->Merge(num_merges, control_args.data());
+
     effect_args.push_back(control);
-    TFNode* effect = builder_->EffectPhi(num_cases + 1, effect_args.data());
+    TFNode* effect = builder_->EffectPhi(num_merges, effect_args.data());
 
     ssa_env_->control = control;
     ssa_env_->effect = effect;
@@ -760,13 +781,16 @@ class WasmGraphBuildingInterface {
 
     for (uint32_t i = 0; i < sig->return_count(); i++) {
       std::vector<TFNode*> phi_args;
+      phi_args.reserve(num_merges + 1);
       for (int j = 0; j < num_cases; j++) {
         phi_args.push_back(returns_values[j][i].node);
       }
-      phi_args.push_back(returns_ref[i].node);
+      if (!FLAG_wasm_inlining_misspeculation_never_happens) {
+        phi_args.push_back(returns_ref[i].node);
+      }
       phi_args.push_back(control);
       returns[i].node =
-          builder_->Phi(sig->GetReturn(i), num_cases + 1, phi_args.data());
+          builder_->Phi(sig->GetReturn(i), num_merges, phi_args.data());
     }
   }
 

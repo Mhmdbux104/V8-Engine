@@ -2981,6 +2981,19 @@ void WasmGraphBuilder::CompareToInternalFunctionAtIndex(Node* func_ref,
                 success_control, failure_control, hint);
 }
 
+void WasmGraphBuilder::TrapIfInternalFunctionAtIndexDoesntMatch(
+    Node* func_ref, uint32_t function_index, wasm::WasmCodePosition position) {
+  Node* internal_functions = gasm_->LoadImmutable(
+      MachineType::TaggedPointer(), GetInstance(),
+      wasm::ObjectAccess::ToTagged(
+          WasmInstanceObject::kWasmInternalFunctionsOffset));
+  Node* function_ref_at_index = gasm_->LoadFixedArrayElement(
+      internal_functions, gasm_->IntPtrConstant(function_index),
+      MachineType::AnyTagged());
+  TrapIfFalse(wasm::kTrapUnreachable,
+              gasm_->TaggedEqual(function_ref_at_index, func_ref), position);
+}
+
 Node* WasmGraphBuilder::CallRef(const wasm::FunctionSig* real_sig,
                                 base::Vector<Node*> args,
                                 base::Vector<Node*> rets,
