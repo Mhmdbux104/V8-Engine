@@ -16,6 +16,74 @@
       "message": "Hi Deepti, performance data is appended in commit message, PTAL, Thanks!",
       "revId": "a1b59eee7e47ded25885fce9ac1604a06352c023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f8af5e_2512452e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-18T06:59:18Z",
+      "side": 1,
+      "message": "Thanks for putting this together, a well as additional additional context on the microbenchmarks being evaluated (in the doc) as well as the updated performance data. ",
+      "revId": "a1b59eee7e47ded25885fce9ac1604a06352c023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4301dc_b0e50fda",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3615,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-18T06:59:18Z",
+      "side": 1,
+      "message": "As the input0/input1 aren\u0027t used anywhere else in this function, could you collapse this to IsV128ZeroConst(node-\u003eInputAt(0))? (And similarly for input1 as well)",
+      "revId": "a1b59eee7e47ded25885fce9ac1604a06352c023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a039fcfc_45926a3c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3633,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-18T06:59:18Z",
+      "side": 1,
+      "message": "Perhaps move the variable declaration into the if block below where it is being used?",
+      "revId": "a1b59eee7e47ded25885fce9ac1604a06352c023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e17541b_b4cee6ff",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-05-18T06:59:18Z",
+      "side": 1,
+      "message": "Please remove extra new lines to keep it consistent with the rest of the functions.",
+      "revId": "a1b59eee7e47ded25885fce9ac1604a06352c023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
