@@ -16,6 +16,46 @@
       "message": "Followup to the stringrefs/tables patch.  Thanks :)",
       "revId": "43149c1303389b80b48377b2ddad334375ac0e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d93adef_c8cd146b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-18T16:21:43Z",
+      "side": 1,
+      "message": "Thanks for going the extra mile and improving this! LGTM with a nit.\n\n+Tobias for src/compiler/loop-analysis.cc OWNERS (trivial change).",
+      "revId": "43149c1303389b80b48377b2ddad334375ac0e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe028e1_b209b98b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-18T16:21:43Z",
+      "side": 1,
+      "message": "Slightly more concise:\n\n  ValueType type \u003d env_-\u003emodule-\u003etables[imm.index].type;\n\nAnd then inline `type.kind()` where it\u0027s used.\n(Same for TableSet.)",
+      "range": {
+        "startLine": 2491,
+        "startChar": 4,
+        "endLine": 2492,
+        "endChar": 45
+      },
+      "revId": "43149c1303389b80b48377b2ddad334375ac0e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
