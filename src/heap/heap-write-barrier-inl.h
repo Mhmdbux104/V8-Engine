@@ -158,6 +158,52 @@ inline void WriteBarrierForCode(Code host) {
   Heap_WriteBarrierForCodeSlow(host);
 }
 
+inline void CombinedWriteBarrier(HeapObject host, ObjectSlot slot, Object value,
+                                 WriteBarrierMode mode) {
+  if (!value.IsHeapObject()) return;
+  CombinedWriteBarrier(host, HeapObjectSlot(slot), HeapObject::cast(value),
+                       mode);
+}
+
+inline void CombinedWriteBarrier(HeapObject host, MaybeObjectSlot slot,
+                                 MaybeObject value, WriteBarrierMode mode) {
+  HeapObject value_object;
+  if (!value->GetHeapObject(&value_object)) return;
+  CombinedWriteBarrier(host, HeapObjectSlot(slot), value_object, mode);
+}
+
+inline void CombinedWriteBarrier(HeapObject host, HeapObjectSlot slot,
+                                 HeapObject value, WriteBarrierMode mode) {
+  heap_internals::MemoryChunk* host_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(host);
+
+  heap_internals::MemoryChunk* value_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(value);
+
+  const bool host_in_young_gen = host_chunk->InYoungGeneration();
+  const bool host_in_shared = host_chunk->InSharedHeap();
+  const bool is_marking = host_chunk->IsMarking();
+
+  if (!host_in_young_gen) {
+    if (value_chunk->InYoungGeneration()) {
+      // Generational write barrier (old-to-new).
+      Heap_GenerationalBarrierSlow(host, slot.address(), value);
+
+    } else if (value_chunk->InSharedHeap()) {
+      // Shared heap write barrier (old-to-shared).
+      if (!host_in_shared) {
+        Heap_SharedHeapBarrierSlow(host, slot.address(), value);
+      }
+    }
+  }
+
+  // Marking barrier: mark value & record slots when marking is on.
+  if (mode == UPDATE_WRITE_BARRIER && is_marking) {
+    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, HeapObjectSlot(slot),
+                              value);
+  }
+}
+
 inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
                                 Object value) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
