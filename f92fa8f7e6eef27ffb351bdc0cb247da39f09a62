@@ -16,6 +16,23 @@
       "message": "Hello Jakob, would you please take a look at this change? Sorry to request a review on code you\u0027ve probably never seen before, but there aren\u0027t a lot of experts for this particular file. The context for this change is that the user is debugging using WinDbg and requesting to inspect a Torque-defined \"struct\" or \"bitfield struct\". The debugging extension (v8windbg) needs to generate a list of fields, including their names, types, and memory locations.\n\nAn example interaction using the WinDbg console, after this fix, is pasted below. The same information is visible in the \"Locals\" pane, but much harder to paste into a text box 😊.\n\n  0:000\u003e dx script_function.Value.shared_function_info.flags\n  script_function.Value.shared_function_info.flags                \n    function_kind    : kNormalFunction (0x0) [Type: v8::internal::FunctionKind]\n    is_native        : false [Type: bool]\n    is_strict        : false [Type: bool]\n    function_syntax_kind : kAnonymousExpression (0x0) [Type: v8::internal::FunctionSyntaxKind]\n    is_class_constructor : false [Type: bool]\n    has_duplicate_parameters : false [Type: bool]\n    allow_lazy_compilation : true [Type: bool]\n    is_asm_wasm_broken : false [Type: bool]\n    function_map_index : 0x0 [Type: uint32_t]\n    disabled_optimization_reason : kNoReason (0x0) [Type: v8::internal::BailoutReason]\n    requires_instance_members_initializer : false [Type: bool]\n    construct_as_builtin : false [Type: bool]\n    name_should_print_as_anonymous : false [Type: bool]\n    has_reported_binary_coverage : false [Type: bool]\n    is_top_level     : true [Type: bool]\n    properties_are_final : false [Type: bool]\n    private_name_lookup_skips_outer_class : false [Type: bool]\n",
       "revId": "f92fa8f7e6eef27ffb351bdc0cb247da39f09a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5a3e9a_e42f619f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-18T08:30:28Z",
+      "side": 1,
+      "message": "LGTM. Thanks for providing context!",
+      "revId": "f92fa8f7e6eef27ffb351bdc0cb247da39f09a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
