@@ -43,7 +43,7 @@ vars = {
   'reclient_version': 're_client_version:0.40.0.40ff5a5',
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:bf4e17dc67b2a2007475415e3f9e1d1cf32f6e35',
+  'gn_version': 'pPHp-2O5nNFPaUUacaTdl34vgJq7yjYKqlKC_baN03IC',
 
   # luci-go CIPD package version.
   'luci_go': 'git_revision:d3db74920e35147955be43f62b5f4ed0cf84c614',
@@ -51,7 +51,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
-  'fuchsia_version': 'version:8.20220516.3.1',
+  'fuchsia_version': 'version:8.20220517.2.1',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -84,14 +84,14 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_tools-lint_version
   # and whatever else without interference from each other.
-  'android_sdk_cmdline-tools_version': 'PGPmqJtSIQ84If155ba7iTU846h5WJ-bL5d_OoUWEWYC',
+  'android_sdk_cmdline-tools_version': 'WPMCeVMS3fC3IOYKAUA8ivfCCpdzl3Wi1neeNcdtkA0C',
 }
 
 deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + 'd115b033c4e53666b535cbd1985ffe60badad082',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5b615faee003a974d27e85f4f7b87f195360bd9b',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c8945d06e17e9441bd8be0257f640a233bcc5394',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '7208eddba161d85108097c3c5975264c04e3cad8',
   'buildtools/clang_format/script':
@@ -215,7 +215,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'ecd2da37113f570444d9d16af0e605f4fd994bde',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '811104909bad1a58c2f05332a9057a3dba347237',
     'condition': 'checkout_android',
   },
   'third_party/colorama/src': {
@@ -286,9 +286,9 @@ deps = {
       'condition': 'checkout_android',
   },
   'third_party/zlib':
-    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '7085d03b26610af4c62fe3128ab16983cce2a2c6',
+    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '2fe249ae5be151faddb9999c4714323497433e8e',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '56af55b3cb0862430133456e705c91c253c10684',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '6e492e7a5c4b7c7d8a59a5568d57d436e17c28e9',
   'tools/luci-go': {
       'packages': [
         {
