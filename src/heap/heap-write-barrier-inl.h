@@ -158,6 +158,32 @@ inline void WriteBarrierForCode(Code host) {
   Heap_WriteBarrierForCodeSlow(host);
 }
 
+inline void CombinedWriteBarrier(HeapObject host, ObjectSlot slot,
+                                 Object value) {
+  if (!value.IsHeapObject()) return;
+
+  // No write barrier on objects in new space.
+  heap_internals::MemoryChunk* host_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(host);
+  if (host_chunk->InYoungGeneration()) return;
+
+  HeapObject value_object = HeapObject::cast(value);
+  heap_internals::MemoryChunk* value_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(value_object);
+
+  DCHECK(!HasWeakHeapObjectTag(*slot));
+
+  if (value_chunk->InYoungGeneration()) {
+    Heap_GenerationalBarrierSlow(object, slot.address(), value_object);
+  } else if (value_chunk->InSharedHeap()) {
+    if (!host_chunk->InSharedHeap())
+      Heap_SharedHeapBarrierSlow(host, slot.address(), value_object);
+  } else if (host_chunk->IsMarking()) {
+    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, slot.address(),
+                              value_object);
+  }
+}
+
 inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
                                 Object value) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
