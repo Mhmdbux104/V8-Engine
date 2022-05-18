@@ -22,6 +22,30 @@
       },
       "revId": "2edbb274e52fc17162a9f64bd0f4d9368a6e3834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75646e4c_a19b6720",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-18T09:53:23Z",
+      "side": 1,
+      "message": "doing so gives this error:\n```\nError: luci.builder_ref(\"ci.br.extended/V8 Linux64 - heap sandbox - debug\") in \"triggered_by\" refers to undefined luci.triggerer(\"ci.br.extended/V8 Linux64 - heap sandbox - debug - builder\")\n```\n\nAm I allowed to modify `definitions.star` to not get this error?",
+      "parentUuid": "d63f95b1_09cde4cf",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "2edbb274e52fc17162a9f64bd0f4d9368a6e3834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
