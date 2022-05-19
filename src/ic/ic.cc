@@ -2356,12 +2356,18 @@ Handle<Object> KeyedStoreIC::StoreElementHandler(
     return StoreHandler::StoreProxy(isolate());
   }
 
+  if (V8_UNLIKELY(receiver_map->IsJSSharedArrayMap())) {
+    return StoreHandler::StoreSharedArrayElement(isolate());
+  }
+
   // TODO(ishell): move to StoreHandler::StoreElement().
   Handle<Object> code;
   if (receiver_map->has_sloppy_arguments_elements()) {
     // TODO(jgruber): Update counter name.
     TRACE_HANDLER_STATS(isolate(), KeyedStoreIC_KeyedStoreSloppyArgumentsStub);
     code = CodeHandler(StoreHandler::StoreSloppyArgumentsBuiltin(store_mode));
+    // } else if (receiver_map->has_shared_array_elements()) {
+    //   return StoreHandler::StoreSharedArrayElement(isolate());
   } else if (receiver_map->has_fast_elements() ||
              receiver_map->has_sealed_elements() ||
              receiver_map->has_nonextensible_elements() ||
