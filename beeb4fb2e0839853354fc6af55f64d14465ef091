@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "071fb81e_9d55b99f",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-19T23:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb0b2e7_2900984a",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8377e839_7e3dc75d",
