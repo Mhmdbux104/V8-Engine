@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af20a92_b2e94835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-19T20:23:19Z",
+      "side": 1,
+      "message": "Follow-up to https://chromium-review.googlesource.com/c/v8/v8/+/3642302. Turns out special-casing \"0\" in the parser is not enough. PTAL.",
+      "revId": "17da4df9d33fae58f401933ce7c85b1088096743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
