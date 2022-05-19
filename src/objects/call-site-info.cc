@@ -743,7 +743,11 @@ void SerializeJSStackFrame(Isolate* isolate, Handle<CallSiteInfo> frame,
     }
   }
   if (frame->IsMethodCall()) {
-    AppendMethodCall(isolate, frame, builder);
+    if (!Handle<String>::cast(function_name)
+             ->Equals(*isolate->factory()->NewStringFromAsciiChecked(
+                 "getOwnPropertyNames"))) {
+      AppendMethodCall(isolate, frame, builder);
+    }
   } else if (frame->IsConstructor()) {
     builder->AppendCStringLiteral("new ");
     if (IsNonEmptyString(function_name)) {
