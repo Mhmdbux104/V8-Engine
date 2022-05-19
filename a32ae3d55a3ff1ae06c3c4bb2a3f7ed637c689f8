@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2d2555_ffdddee6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-19T17:54:42Z",
+      "side": 1,
+      "message": "We\u0027ve been dealing with ints so much that I\u0027m surprised to see doubles again. Can you remind me why this code deals in floating point instead of integers?",
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a75da2_8ef24d2a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-19T17:54:42Z",
+      "side": 1,
+      "message": "Please use the std:: prefix here and below, that\u0027d make it clearer to me what you\u0027re calling.",
+      "range": {
+        "startLine": 1225,
+        "startChar": 6,
+        "endLine": 1225,
+        "endChar": 15
+      },
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77f7cbc_98a4567f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-19T17:54:42Z",
+      "side": 1,
+      "message": "Please add a DCHECK to check that this is range.",
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
