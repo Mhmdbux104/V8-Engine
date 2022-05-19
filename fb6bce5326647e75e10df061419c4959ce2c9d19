@@ -33,6 +33,24 @@
       "message": "As far as I understand, we shouldn\u0027t need that barrier here. The page flags were set during marking and all marking threads were joined here already at the end of marking. The other reason being that we need that fence only for page\ninitialization. But we shouldn\u0027t allocate pages during marking.\n\nSo I looked into the stacktrace with @mlippautz and he realized that the concurrent thread is another main thread of a worker isolate (see that WorkerThread::Run() at the bottom of the stack trace on T8). That\u0027s why we believe the race is caused by an actual bug. Could the StringForwardingTable contain a direct pointer into another worker thread\u0027s heap?",
       "revId": "fb6bce5326647e75e10df061419c4959ce2c9d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a58063_ca4a1f59",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-19T10:03:22Z",
+      "side": 1,
+      "message": "Looking into this further, I think this race exists because that execution used `--future` which turns `--always_use_string_forwarding_table` on. That causes StringForwardingTable::UpdateAfterEvacuation to be called in a \"client\" GC (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d4796;drc\u003de17cab450b43d602b1b59bf1bf37fc5260a824e3;bpv\u003d1;bpt\u003d1). I guess this means that `--always_use_string_forwarding_table` and `--shared-string-table` are incompatible? We would need both a \"client-local\" StringForwardingTable but also one for the shared heap afaiu.",
+      "parentUuid": "f95a6c71_caeb9a46",
+      "revId": "fb6bce5326647e75e10df061419c4959ce2c9d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
