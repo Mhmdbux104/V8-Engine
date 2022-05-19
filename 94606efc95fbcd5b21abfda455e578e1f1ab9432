@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cb7e6d_a3116eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-19T22:51:58Z",
+      "side": 1,
+      "message": "Given dinfuehr@\u0027s assessment of the bug from the review of my previous incorrect fix (https://chromium-review.googlesource.com/c/v8/v8/+/3654975), the right thing seems to be to skip strings not belonging to this Isolate.",
+      "revId": "94606efc95fbcd5b21abfda455e578e1f1ab9432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
