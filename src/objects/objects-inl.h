@@ -860,7 +860,7 @@ void HeapObject::set_map(Map value, MemoryOrder order, VerificationMode mode) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   if (!value.is_null()) {
     if (emit_write_barrier == EmitWriteBarrier::kYes) {
-      WriteBarrier::Marking(*this, map_slot(), value);
+      WriteBarrier::Marking(*this, HeapObjectSlot(map_slot()), value);
     } else {
       DCHECK_EQ(emit_write_barrier, EmitWriteBarrier::kNo);
       SLOW_DCHECK(!WriteBarrier::IsRequired(*this, value));
@@ -875,7 +875,7 @@ void HeapObject::set_map_after_allocation(Map value, WriteBarrierMode mode) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   if (mode != SKIP_WRITE_BARRIER) {
     DCHECK(!value.is_null());
-    WriteBarrier::Marking(*this, map_slot(), value);
+    WriteBarrier::Marking(*this, HeapObjectSlot(map_slot()), value);
   } else {
     SLOW_DCHECK(!WriteBarrier::IsRequired(*this, value));
   }

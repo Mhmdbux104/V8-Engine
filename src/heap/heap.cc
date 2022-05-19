@@ -90,6 +90,7 @@
 #include "src/objects/feedback-vector.h"
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/hash-table.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/shared-function-info.h"
@@ -163,9 +164,9 @@ void Heap_SharedHeapBarrierForCodeSlow(Code host, RelocInfo* rinfo,
   Heap::SharedHeapBarrierForCodeSlow(host, rinfo, object);
 }
 
-void Heap_GenerationalEphemeronKeyBarrierSlow(Heap* heap,
-                                              EphemeronHashTable table,
+void Heap_GenerationalEphemeronKeyBarrierSlow(Heap* heap, HeapObject host,
                                               Address slot) {
+  EphemeronHashTable table = EphemeronHashTable::cast(host);
   heap->RecordEphemeronKeyWrite(table, slot);
 }
 
