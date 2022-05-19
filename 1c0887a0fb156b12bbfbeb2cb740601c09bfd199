@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386c8cc7_e1ec0e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-19T14:56:34Z",
+      "side": 1,
+      "message": "Hi Paolo and Tobias, this CL is addressing a small TODO left from the addition of the Wasm entry. Could you PTAL? Thanks!",
+      "revId": "1c0887a0fb156b12bbfbeb2cb740601c09bfd199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
