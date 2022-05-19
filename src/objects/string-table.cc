@@ -922,6 +922,10 @@ void StringForwardingTable::Block::UpdateAfterEvacuation(Isolate* isolate,
     Object original = Get(isolate, IndexOfOriginalString(index));
     if (!original.IsHeapObject()) continue;
     HeapObject object = HeapObject::cast(original);
+    // Do not attempt to update objects belonging to other Isolate heaps, as
+    // they may be performing GC in parallel, making the Heap::InFromPage call
+    // below unsafe.
+    if (GetIsolateFromWritableObject(object) != isolate) continue;
     if (Heap::InFromPage(object)) {
       DCHECK(!object.InSharedWritableHeap());
       MapWord map_word = object.map_word(kRelaxedLoad);
