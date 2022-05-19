@@ -52,6 +52,24 @@
       "parentUuid": "09f96e6a_3f29841f",
       "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df32ee0b_0e90fb8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-19T09:23:41Z",
+      "side": 1,
+      "message": "jgruber also mentioned in the thread\n\n\u003e Unrelated to this though, I\u0027ve thought about prepopulating the cache, at least within ascii range, in the past. Never got around to it, but I do think it makes sense in order to avoid runtime calls from generated code.\n\nSo I think this idea still is worth a try, even not for mitigating the snapshot issue, though it happens to fix what is more likely to cause a crash for now.",
+      "parentUuid": "9fcb4936_86dc211d",
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
