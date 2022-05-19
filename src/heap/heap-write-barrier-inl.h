@@ -16,6 +16,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/maybe-object-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/slots-inl.h"
 
 namespace v8 {
@@ -41,7 +42,7 @@ V8_EXPORT_PRIVATE void Heap_SharedHeapBarrierForCodeSlow(Code host,
                                                          HeapObject object);
 
 V8_EXPORT_PRIVATE void Heap_GenerationalEphemeronKeyBarrierSlow(
-    Heap* heap, EphemeronHashTable table, Address slot);
+    Heap* heap, HeapObject table, Address slot);
 
 // Do not use these internal details anywhere outside of this file. These
 // internals are only intended to shortcut write barrier checks.
@@ -124,7 +125,7 @@ inline void SharedHeapBarrierInternal(HeapObject object, Address slot,
   Heap_SharedHeapBarrierSlow(object, slot, value);
 }
 
-inline void GenerationalEphemeronKeyBarrierInternal(EphemeronHashTable table,
+inline void GenerationalEphemeronKeyBarrierInternal(HeapObject table,
                                                     Address slot,
                                                     HeapObject value) {
   DCHECK(Heap::PageFlagsAreConsistent(table));
@@ -156,6 +157,107 @@ inline void WriteBarrierForCode(Code host, RelocInfo* rinfo, HeapObject value) {
 
 inline void WriteBarrierForCode(Code host) {
   Heap_WriteBarrierForCodeSlow(host);
+}
+
+inline void CombinedWriteBarrier(HeapObject host, ObjectSlot slot, Object value,
+                                 WriteBarrierMode mode) {
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  if (!value.IsHeapObject()) return;
+  CombinedWriteBarrierInternal(host, HeapObjectSlot(slot),
+                               HeapObject::cast(value), mode);
+}
+
+inline void CombinedWriteBarrier(HeapObject host, MaybeObjectSlot slot,
+                                 MaybeObject value, WriteBarrierMode mode) {
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  HeapObject value_object;
+  if (!value->GetHeapObject(&value_object)) return;
+  CombinedWriteBarrierInternal(host, HeapObjectSlot(slot), value_object, mode);
+}
+
+inline void CombinedWriteBarrierInternal(HeapObject host, HeapObjectSlot slot,
+                                         HeapObject value,
+                                         WriteBarrierMode mode) {
+  DCHECK(mode == UPDATE_WRITE_BARRIER || mode == UPDATE_WEAK_WRITE_BARRIER);
+
+  heap_internals::MemoryChunk* host_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(host);
+
+  heap_internals::MemoryChunk* value_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(value);
+
+  const bool host_in_young_gen = host_chunk->InYoungGeneration();
+  const bool host_in_shared = host_chunk->InSharedHeap();
+  const bool is_marking = host_chunk->IsMarking();
+
+  if (!host_in_young_gen) {
+    if (value_chunk->InYoungGeneration()) {
+      // Generational write barrier (old-to-new).
+      Heap_GenerationalBarrierSlow(host, slot.address(), value);
+
+    } else if (value_chunk->InSharedHeap()) {
+      // Shared heap write barrier (old-to-shared).
+      if (!host_in_shared) {
+        Heap_SharedHeapBarrierSlow(host, slot.address(), value);
+      }
+    }
+  }
+
+  // Marking barrier: mark value & record slots when marking is on.
+  if (mode == UPDATE_WRITE_BARRIER && is_marking) {
+    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, HeapObjectSlot(slot),
+                              value);
+  }
+}
+
+inline void CombinedEphemeronWriteBarrier(HeapObject host, ObjectSlot slot,
+                                          Object value, WriteBarrierMode mode) {
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  DCHECK_EQ(mode, UPDATE_WRITE_BARRIER);
+  if (!value.IsHeapObject()) return;
+
+  heap_internals::MemoryChunk* host_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(host);
+
+  HeapObject heap_object_value = HeapObject::cast(value);
+  heap_internals::MemoryChunk* value_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(heap_object_value);
+
+  const bool host_in_young_gen = host_chunk->InYoungGeneration();
+  const bool host_in_shared = host_chunk->InSharedHeap();
+  const bool is_marking = host_chunk->IsMarking();
+
+  if (!host_in_young_gen) {
+    if (value_chunk->InYoungGeneration()) {
+      // Generational write barrier (old-to-new).
+      Heap_GenerationalEphemeronKeyBarrierSlow(host_chunk->GetHeap(), host,
+                                               slot.address());
+
+    } else if (value_chunk->InSharedHeap()) {
+      // Shared heap write barrier (old-to-shared).
+      if (!host_in_shared) {
+        Heap_SharedHeapBarrierSlow(host, slot.address(), heap_object_value);
+      }
+    }
+  }
+
+  // Marking barrier: mark value & record slots when marking is on.
+  if (is_marking) {
+    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, HeapObjectSlot(slot),
+                              heap_object_value);
+  }
 }
 
 inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
