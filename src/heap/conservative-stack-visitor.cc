@@ -75,5 +75,26 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(
   }
 }
 
+void InnerPointerBenchmarkingVisitor::VisitRootPointers(Root root,
+                                                        const char* description,
+                                                        FullObjectSlot start,
+                                                        FullObjectSlot end) {
+  PtrComprCageBase cage_base =
+      GetPtrComprCageBaseFromOnHeapAddress(start.address());
+  for (FullObjectSlot slot = start; slot < end; ++slot) {
+    Object object = slot.load(cage_base);
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      // Skip objects in read-only space.
+      if (ReadOnlyHeap::Contains(heap_object)) continue;
+      // Find the page and use some inner-pointer resolution mechanism.
+      Page* page = Page::FromHeapObject(heap_object);
+      Address baseptr =
+          page->object_start_bitmap()->FindBasePtr(heap_object.address());
+      USE(baseptr);
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
