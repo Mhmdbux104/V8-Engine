@@ -39,6 +39,30 @@
       },
       "revId": "b79466ed40e3b77de655a2caa2b4ed6d7a47c420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2eb2597_7245fee4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-19T23:36:14Z",
+      "side": 1,
+      "message": "Good question, no idea. I\u0027ve removed it.",
+      "parentUuid": "15833a1b_84fe3adb",
+      "range": {
+        "startLine": 2692,
+        "startChar": 55,
+        "endLine": 2692,
+        "endChar": 56
+      },
+      "revId": "b79466ed40e3b77de655a2caa2b4ed6d7a47c420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
