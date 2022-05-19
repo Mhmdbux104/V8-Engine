@@ -34,6 +34,24 @@
       "parentUuid": "79ccdf38_524b097c",
       "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcb4936_86dc211d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-19T09:18:22Z",
+      "side": 1,
+      "message": "I need to familiarise myself more with the background of this patch, but last comment from jgruber I see in the linked bug is \"an ad-hoc single_character_string_cache fix is not the way to go\" -- did something change in the reasoning since then?",
+      "parentUuid": "09f96e6a_3f29841f",
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
