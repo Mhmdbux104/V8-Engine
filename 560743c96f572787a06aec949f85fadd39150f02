@@ -16,6 +16,23 @@
       "message": "I\u0027ve created this CL that will contain the code to be used for evaluating IPR.\nIt is not intended for landing or proper review, but you are welcome to comment,\nif you want.\n\n- Patchset 1 defines some utility timers.\n- Patchset 2 is where things start happening.",
       "revId": "560743c96f572787a06aec949f85fadd39150f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe14414_972d52d9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5064,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-19T11:04:59Z",
+      "side": 1,
+      "message": "This runs only if we\u0027re scanning the stack AND we have set the IPR option,\nwhich happens only in `Heap::MarkReachableObjects` (line 6649, below).\nI may have done something wrong, but it doesn\u0027t seem to be triggered for\nthe entire Octane suite, when run locally with something like:\n```\ntest/benchmarks/csuite/csuite.py -v octane baseline out/x64.release-css/d8\n```",
+      "revId": "560743c96f572787a06aec949f85fadd39150f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
