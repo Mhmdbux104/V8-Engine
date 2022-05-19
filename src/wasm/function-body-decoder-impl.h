@@ -867,6 +867,105 @@ struct Merge {
   }
 };
 
+// Keeps track of the non-defaultable locals that have been initialized on
+// every incoming path.
+// We assume that this is an empty set for most control merge points, so this
+// class is optimized to be as lean as possible in that common case (just one
+// intptr_t).
+// If the need arises, we could save memory for the case of a single local
+// by employing a tagging scheme on {ptr_}, making use of the fact that the
+// allocated {ool_storage()} will always be an aligned pointer.
+class InitializedLocals {
+ public:
+  void NotifyIncomingPath(const ZoneVector<uint32_t>& initialized_locals,
+                          size_t start) {
+    // If there are already no candidates left, there's nothing to do.
+    if (ptr_ == 0) return;
+    // If there are no initialized locals on this incoming path, remember that.
+    if (initialized_locals.size() == start) {
+      ptr_ = 0;
+      return;
+    }
+    if (is_uninitialized()) {
+      Initialize(initialized_locals, start);
+    } else {
+      Update(initialized_locals, start);
+    }
+  }
+  // Some blocks (function body, one-armed if) just shouldn't bother.
+  void Disable() { ptr_ = 0; }
+
+  uint32_t count() const {
+    // If a block's end is unreachable, {is_uninitialized()} may be true here.
+    if (ptr_ <= 0) return 0;
+    return ool_storage()[0];
+  }
+  uint32_t get(uint32_t index) const {
+    DCHECK(index < count());
+    return ool_storage()[index + 1];
+  }
+
+ private:
+  void Initialize(const ZoneVector<uint32_t>& initialized_locals,
+                  size_t start) {
+    DCHECK(is_uninitialized() && initialized_locals.size() != start);
+    // The set of locals that's initialized on the first encountered incoming
+    // path is an upper bound of all locals that are initialized on all paths.
+    // So remember this set; we'll shrink it later as needed.
+    size_t count = initialized_locals.size() - start;
+    Zone* zone = initialized_locals.get_allocator().zone();
+    uint16_t* storage = zone->NewArray<uint16_t>(count + 1);
+    storage[0] = static_cast<uint16_t>(count);
+    for (size_t i = 0; i < count; i++) {
+      storage[i + 1] = static_cast<uint16_t>(initialized_locals[start + i]);
+    }
+    ptr_ = reinterpret_cast<intptr_t>(storage);
+    DCHECK_GT(ptr_, 0);
+  }
+
+  void Update(const ZoneVector<uint32_t>& initialized_locals, size_t start) {
+    DCHECK(!is_uninitialized());
+    // For each local that's considered initialized so far, check if it's
+    // also initialized on the new incoming path. Forget it otherwise.
+    uint16_t* storage = ool_storage();
+    uint32_t count = storage[0];
+    for (uint32_t i = 0; i < count;) {
+      uint16_t candidate = storage[i + 1];
+      bool found = false;
+      for (size_t j = start; j < initialized_locals.size(); j++) {
+        if (initialized_locals[j] == candidate) {
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        i++;  // Move on to next candidate.
+        continue;
+      }
+      // Forget {candidate} by overwriting it with the last candidate and
+      // dropping the last storage slot.
+      storage[i + 1] = storage[count--];
+    }
+    storage[0] = count;
+    if (count == 0) ptr_ = 0;
+  }
+
+  bool is_uninitialized() const { return ptr_ == -1; }
+
+  static_assert(kV8MaxWasmFunctionLocals <=
+                std::numeric_limits<uint16_t>::max());
+  uint16_t* ool_storage() {
+    DCHECK_GT(ptr_, 0);
+    return reinterpret_cast<uint16_t*>(ptr_);
+  }
+  const uint16_t* ool_storage() const {
+    DCHECK_GT(ptr_, 0);
+    return reinterpret_cast<const uint16_t*>(ptr_);
+  }
+
+  intptr_t ptr_{-1};
+};
+
 enum ControlKind : uint8_t {
   kControlIf,
   kControlIfElse,
@@ -891,17 +990,18 @@ enum Reachability : uint8_t {
 template <typename Value, Decoder::ValidateFlag validate>
 struct ControlBase : public PcForErrors<validate> {
   ControlKind kind = kControlBlock;
+  Reachability reachability = kReachable;
   uint32_t locals_count = 0;  // Additional locals introduced in this 'let'.
   uint32_t stack_depth = 0;   // Stack height at the beginning of the construct.
   uint32_t init_stack_depth = 0;  // Height of "locals initialization" stack
                                   // at the beginning of the construct.
   int32_t previous_catch = -1;  // Depth of the innermost catch containing this
                                 // 'try'.
-  Reachability reachability = kReachable;
 
   // Values merged into the start or end of this control construct.
   Merge<Value> start_merge;
   Merge<Value> end_merge;
+  InitializedLocals end_initialized;
 
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(ControlBase);
 
@@ -910,10 +1010,10 @@ struct ControlBase : public PcForErrors<validate> {
               Reachability reachability)
       : PcForErrors<validate>(pc),
         kind(kind),
+        reachability(reachability),
         locals_count(locals_count),
         stack_depth(stack_depth),
         init_stack_depth(init_stack_depth),
-        reachability(reachability),
         start_merge(reachability == kReachable) {
     DCHECK(kind == kControlLet || locals_count == 0);
   }
@@ -1181,8 +1281,6 @@ class WasmDecoder : public Decoder {
               const byte* end, uint32_t buffer_offset = 0)
       : Decoder(start, end, buffer_offset),
         local_types_(zone),
-        initialized_locals_(zone),
-        locals_initializers_stack_(zone),
         module_(module),
         enabled_(enabled),
         detected_(detected),
@@ -2291,47 +2389,6 @@ class WasmDecoder : public Decoder {
     // clang-format on
   }
 
-  bool is_local_initialized(uint32_t local_index) {
-    return initialized_locals_[local_index];
-  }
-
-  void set_local_initialized(uint32_t local_index) {
-    if (!enabled_.has_nn_locals()) return;
-    // This implicitly covers defaultable locals too (which are always
-    // initialized).
-    if (is_local_initialized(local_index)) return;
-    initialized_locals_[local_index] = true;
-    locals_initializers_stack_.push_back(local_index);
-  }
-
-  uint32_t locals_initialization_stack_depth() const {
-    return static_cast<uint32_t>(locals_initializers_stack_.size());
-  }
-
-  void RollbackLocalsInitialization(uint32_t previous_stack_height) {
-    if (!enabled_.has_nn_locals()) return;
-    while (locals_initializers_stack_.size() > previous_stack_height) {
-      uint32_t local_index = locals_initializers_stack_.back();
-      locals_initializers_stack_.pop_back();
-      initialized_locals_[local_index] = false;
-    }
-  }
-
-  void InitializeInitializedLocalsTracking(int non_defaultable_locals) {
-    initialized_locals_.assign(num_locals_, false);
-    // Parameters count as initialized...
-    const uint32_t num_params = static_cast<uint32_t>(sig_->parameter_count());
-    for (uint32_t i = 0; i < num_params; i++) {
-      initialized_locals_[i] = true;
-    }
-    // ...and so do defaultable locals.
-    for (uint32_t i = num_params; i < num_locals_; i++) {
-      if (local_types_[i].is_defaultable()) initialized_locals_[i] = true;
-    }
-    if (non_defaultable_locals == 0) return;
-    locals_initializers_stack_.reserve(non_defaultable_locals);
-  }
-
   // The {Zone} is implicitly stored in the {ZoneAllocator} which is part of
   // this {ZoneVector}. Hence save one field and just get it from there if
   // needed (see {zone()} accessor below).
@@ -2340,17 +2397,6 @@ class WasmDecoder : public Decoder {
   // Cached value, for speed (yes, it's measurably faster to load this value
   // than to load the start and end pointer from a vector, subtract and shift).
   uint32_t num_locals_ = 0;
-
-  // Indicates whether the local with the given index is currently initialized.
-  // Entries for defaultable locals are meaningless; we have a bit for each
-  // local because we expect that the effort required to densify this bit
-  // vector would more than offset the memory savings.
-  ZoneVector<bool> initialized_locals_;
-  // Keeps track of initializing assignments to non-defaultable locals that
-  // happened, so they can be discarded at the end of the current block.
-  // Contains no duplicates, so the size of this stack is bounded (and pre-
-  // allocated) to the number of non-defaultable locals in the function.
-  ZoneVector<uint32_t> locals_initializers_stack_;
 
   const WasmModule* module_;
   const WasmFeatures enabled_;
@@ -2407,7 +2453,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
                                              body.sig, body.start, body.end,
                                              body.offset),
         interface_(std::forward<InterfaceArgs>(interface_args)...),
-        control_(zone) {}
+        control_(zone),
+        initialized_locals_(zone),
+        locals_initializers_stack_(zone) {}
 
   Interface& interface() { return interface_; }
 
@@ -2527,6 +2575,59 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return this->pc_offset() - locals_offset_;
   }
 
+  bool is_local_initialized(uint32_t local_index) {
+    return initialized_locals_[local_index];
+  }
+
+  void set_local_initialized(uint32_t local_index) {
+    if (!this->enabled_.has_nn_locals()) return;
+    // This implicitly covers defaultable locals too (which are always
+    // initialized).
+    if (is_local_initialized(local_index)) return;
+    initialized_locals_[local_index] = true;
+    locals_initializers_stack_.push_back(local_index);
+  }
+
+  uint32_t locals_initialization_stack_depth() const {
+    return static_cast<uint32_t>(locals_initializers_stack_.size());
+  }
+
+  void RollbackLocalsInitialization(Control* c) {
+    if (!this->enabled_.has_nn_locals()) return;
+    uint32_t previous_stack_height = c->init_stack_depth;
+    while (locals_initializers_stack_.size() > previous_stack_height) {
+      uint32_t local_index = locals_initializers_stack_.back();
+      locals_initializers_stack_.pop_back();
+      initialized_locals_[local_index] = false;
+    }
+  }
+
+  void PropagateInitializedLocals(Control* c) {
+    if (!this->enabled_.has_nn_locals()) return;
+    const InitializedLocals& newly_initialized = c->end_initialized;
+    for (uint32_t i = 0; i < newly_initialized.count(); i++) {
+      uint32_t local_index = newly_initialized.get(i);
+      DCHECK(!is_local_initialized(local_index));
+      initialized_locals_[local_index] = true;
+      locals_initializers_stack_.push_back(local_index);
+    }
+  }
+
+  void InitializeInitializedLocalsTracking(int non_defaultable_locals) {
+    initialized_locals_.assign(this->num_locals_, false);
+    // Parameters count as initialized...
+    const size_t num_params = this->sig_->parameter_count();
+    for (size_t i = 0; i < num_params; i++) {
+      initialized_locals_[i] = true;
+    }
+    // ...and so do defaultable locals.
+    for (size_t i = num_params; i < this->num_locals_; i++) {
+      if (this->local_types_[i].is_defaultable()) initialized_locals_[i] = true;
+    }
+    if (non_defaultable_locals == 0) return;
+    locals_initializers_stack_.reserve(non_defaultable_locals);
+  }
+
   void DecodeFunctionBody() {
     TRACE("wasm-decode %p...%p (module+%u, %d bytes)\n", this->start(),
           this->end(), this->pc_offset(),
@@ -2554,6 +2655,10 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
         c->start_merge.arity = 0;
         c->end_merge.arity = 1;
         c->end_merge.vals.first = Value{this->pc_, this->sig_->GetReturn(0)};
+      }
+      if (this->enabled_.has_nn_locals()) {
+        // Nothing comes after this branch, so don't waste time on tracking.
+        c->end_initialized.Disable();
       }
       CALL_INTERFACE_IF_OK_AND_REACHABLE(StartFunctionBody, c);
     }
@@ -2608,6 +2713,17 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
 
   // Depth of the current try block.
   int32_t current_catch_ = -1;
+
+  // Indicates whether the local with the given index is currently initialized.
+  // Entries for defaultable locals are meaningless; we have a bit for each
+  // local because we expect that the effort required to densify this bit
+  // vector would more than offset the memory savings.
+  ZoneVector<bool> initialized_locals_;
+  // Keeps track of initializing assignments to non-defaultable locals that
+  // happened, so they can be discarded at the end of the current block.
+  // Contains no duplicates, so the size of this stack is bounded (and pre-
+  // allocated) to the number of non-defaultable locals in the function.
+  ZoneVector<uint32_t> locals_initializers_stack_;
 
   static Value UnreachableValue(const uint8_t* pc) {
     return Value{pc, kWasmBottom};
@@ -2805,6 +2921,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     ArgVector args = PeekArgs(imm.sig);
     Control* try_block = PushControl(kControlTry, 0, args.length());
     SetBlockType(try_block, imm, args.begin());
+    if (this->enabled_.has_nn_locals()) {
+      try_block->end_initialized.Disable();
+    }
     try_block->previous_catch = current_catch_;
     current_catch_ = static_cast<int>(control_depth() - 1);
     CALL_INTERFACE_IF_OK_AND_REACHABLE(Try, try_block);
@@ -3047,6 +3166,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     c->kind = kControlIfElse;
     CALL_INTERFACE_IF_OK_AND_PARENT_REACHABLE(Else, c);
     if (c->reachable()) c->end_merge.reached = true;
+    RollbackLocalsInitialization(c);
     PushMergeValues(c, &c->start_merge);
     c->reachability = control_at(1)->innerReachability();
     current_code_reachable_and_ok_ = this->ok() && c->reachable();
@@ -3935,7 +4055,8 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     if (!c->is_loop() || c->unreachable()) {
       PushMergeValues(c, &c->end_merge);
     }
-    this->RollbackLocalsInitialization(c->init_stack_depth);
+    RollbackLocalsInitialization(c);
+    PropagateInitializedLocals(c);
 
     bool parent_reached =
         c->reachable() || c->end_merge.reached || c->is_onearmed_if();
@@ -5855,6 +5976,10 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   bool TypeCheckOneArmedIf(Control* c) {
     static_assert(validate, "Call this function only within VALIDATE");
     DCHECK(c->is_onearmed_if());
+    if (this->enabled_.has_nn_locals()) {
+      // The (virtual) empty else-branch doesn't initialize any locals.
+      c->end_initialized.Disable();
+    }
     if (c->end_merge.arity != c->start_merge.arity) {
       this->DecodeError(c->pc(),
                         "start-arity and end-arity of one-armed if must match");
@@ -5874,6 +5999,10 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
 
   bool TypeCheckFallThru() {
     static_assert(validate, "Call this function only within VALIDATE");
+    if (this->enabled_.has_nn_locals() && current_code_reachable_and_ok_) {
+      control_.back().end_initialized.NotifyIncomingPath(
+          locals_initializers_stack_, control_.back().init_stack_depth);
+    }
     return TypeCheckStackAgainstMerge<kStrictCounting, true, kFallthroughMerge>(
         0, &control_.back().end_merge);
   }
@@ -5891,6 +6020,10 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   template <bool push_branch_values>
   bool TypeCheckBranch(Control* c, uint32_t drop_values) {
     static_assert(validate, "Call this function only within VALIDATE");
+    if (this->enabled_.has_nn_locals()) {
+      c->end_initialized.NotifyIncomingPath(locals_initializers_stack_,
+                                            c->init_stack_depth);
+    }
     return TypeCheckStackAgainstMerge<kNonStrictCounting, push_branch_values,
                                       kBranchMerge>(drop_values, c->br_merge());
   }
