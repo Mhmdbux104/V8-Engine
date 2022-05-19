@@ -76,6 +76,14 @@ bool KeyIsMatch(IsolateT* isolate, StringTableKey* key, String string) {
   return key->IsMatch(isolate, string);
 }
 
+void SynchronizePageAccess(HeapObject heap_object) {
+#ifdef THREAD_SANITIZER
+  // This is needed because TSAN does not process the memory fence
+  // emitted after page initialization.
+  BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
+#endif
+}
+
 }  // namespace
 
 // Data holds the actual data of the string table, including capacity and number
@@ -922,6 +930,7 @@ void StringForwardingTable::Block::UpdateAfterEvacuation(Isolate* isolate,
     Object original = Get(isolate, IndexOfOriginalString(index));
     if (!original.IsHeapObject()) continue;
     HeapObject object = HeapObject::cast(original);
+    SynchronizePageAccess(object);
     if (Heap::InFromPage(object)) {
       DCHECK(!object.InSharedWritableHeap());
       MapWord map_word = object.map_word(kRelaxedLoad);
