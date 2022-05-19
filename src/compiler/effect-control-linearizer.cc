@@ -5175,14 +5175,15 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
            value_input_count);
 
   Node* stack_slot = nullptr;
-  int kAlign = alignof(v8::FastApiCallbackOptions);
-  int kSize = sizeof(v8::FastApiCallbackOptions);
-  // If this check fails, you've probably added new fields to
-  // v8::FastApiCallbackOptions, which means you'll need to write code
-  // that initializes and reads from them too.
-  CHECK_EQ(kSize, sizeof(uintptr_t) * 2);
-  stack_slot = __ StackSlot(kSize, kAlign);
   if (c_signature->HasOptions()) {
+    int kAlign = alignof(v8::FastApiCallbackOptions);
+    int kSize = sizeof(v8::FastApiCallbackOptions);
+    // If this check fails, you've probably added new fields to
+    // v8::FastApiCallbackOptions, which means you'll need to write code
+    // that initializes and reads from them too.
+    CHECK_EQ(kSize, sizeof(uintptr_t) * 2);
+    stack_slot = __ StackSlot(kSize, kAlign);
+
     __ Store(
         StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
         stack_slot,
@@ -5192,17 +5193,6 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
                                  kNoWriteBarrier),
              stack_slot,
              static_cast<int>(offsetof(v8::FastApiCallbackOptions, data)),
-             n.SlowCallArgument(FastApiCallNode::kSlowCallDataArgumentIndex));
-  } else {
-    __ Store(
-        StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
-        stack_slot,
-        0,  // fallback = false
-        __ Int32Constant(0));
-    __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                 kNoWriteBarrier),
-             stack_slot,
-             0,  // no data
              n.SlowCallArgument(FastApiCallNode::kSlowCallDataArgumentIndex));
   }
 
@@ -5231,7 +5221,6 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   auto if_error = __ MakeDeferredLabel();
 
   // Overload resolution
-
   bool generate_fast_call = false;
   int distinguishable_arg_index = INT_MIN;
   fast_api_call::OverloadsResolutionResult overloads_resolution_result =
@@ -5343,6 +5332,10 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
       break;
   }
 
+  if (!c_signature->HasOptions() && !overloads_resolution_result.is_valid()) {
+    return fast_call_result;
+  }
+
   auto merge = __ MakeLabel(MachineRepresentation::kTagged);
   if (c_signature->HasOptions()) {
     DCHECK_NOT_NULL(stack_slot);
@@ -5353,10 +5346,8 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     Node* is_zero = __ Word32Equal(load, __ Int32Constant(0));
     __ Branch(is_zero, &if_success, &if_error);
   } else {
-    Node* true_constant = __ TrueConstant();
-    __ Branch(true_constant, &if_success, &if_error);
+    __ Goto(&if_success);
   }
-
   __ Bind(&if_success);
   __ Goto(&merge, fast_call_result);
 
