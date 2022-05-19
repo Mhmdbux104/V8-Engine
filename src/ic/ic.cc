@@ -2356,6 +2356,10 @@ Handle<Object> KeyedStoreIC::StoreElementHandler(
     return StoreHandler::StoreProxy(isolate());
   }
 
+  if (V8_UNLIKELY(receiver_map->IsJSSharedArrayMap())) {
+    return StoreHandler::StoreSharedArrayElement(isolate());
+  }
+
   // TODO(ishell): move to StoreHandler::StoreElement().
   Handle<Object> code;
   if (receiver_map->has_sloppy_arguments_elements()) {
