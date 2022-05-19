@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979505a4_b3f0b754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-19T15:50:35Z",
+      "side": 1,
+      "message": "Early patch to enable  WTF-8 decoding -- actually just generalized UTF-8 (UTF-8 with surrogates).  Further patches with further functionality...",
+      "revId": "2c547873baf55513b48a2ce6dbe3a3c78fcb3109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
