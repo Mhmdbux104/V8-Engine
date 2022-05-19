@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f5dd87_8ea92513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-19T10:58:19Z",
+      "side": 1,
+      "message": "I\u0027ve created this CL that will contain the code to be used for evaluating IPR.\nIt is not intended for landing or proper review, but you are welcome to comment,\nif you want.\n\n- Patchset 1 defines some utility timers.\n- Patchset 2 is where things start happening.",
+      "revId": "560743c96f572787a06aec949f85fadd39150f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
