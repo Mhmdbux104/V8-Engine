@@ -128,11 +128,16 @@ void OptimizedCompilationInfo::AbortOptimization(BailoutReason reason) {
     bailout_reason_ = reason;
   }
   set_disable_future_optimization();
+  printf("AbortOptimization reason: %d\n", static_cast<int>(reason));
 }
 
 void OptimizedCompilationInfo::RetryOptimization(BailoutReason reason) {
   DCHECK_NE(reason, BailoutReason::kNoReason);
-  if (disable_future_optimization()) return;
+  if (disable_future_optimization()) {
+    printf("Actually abort\n");
+    return;
+  }
+  printf("RetryOptimization reason: %d\n", static_cast<int>(reason));
   bailout_reason_ = reason;
 }
 

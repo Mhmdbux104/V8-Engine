@@ -480,6 +480,10 @@ CompilationJob::Status TurbofanCompilationJob::RetryOptimization(
     BailoutReason reason) {
   DCHECK(compilation_info_->IsOptimizing());
   compilation_info_->RetryOptimization(reason);
+  if (reason == BailoutReason::kBailedOutDueToDependencyChange) {
+    printf("Trying to retry...\n");
+    return UpdateState(RETRY_IMMEDIATELY, State::kRetry);
+  }
   return UpdateState(FAILED, State::kFailed);
 }
 
@@ -853,6 +857,10 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         jobs_to_retry_finalization_on_main_thread->emplace_back(
             isolate, shared_info, std::move(job));
         break;
+
+      case CompilationJob::RETRY_IMMEDIATELY:
+        UNREACHABLE();
+        continue;
     }
   }
 
@@ -3455,8 +3463,8 @@ void Compiler::DisposeTurbofanCompilationJob(TurbofanCompilationJob* job,
 }
 
 // static
-bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
-                                              Isolate* isolate) {
+int Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
+                                             Isolate* isolate) {
   VMState<COMPILER> state(isolate);
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
@@ -3482,7 +3490,10 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   //    Except when OSR already disabled optimization for some reason.
   // 3) The code may have already been invalidated due to dependency change.
   // 4) Code generation may have failed.
-  if (job->state() == CompilationJob::State::kReadyToFinalize) {
+  if (job->state() == CompilationJob::State::kRetry) {
+    printf("Early return and retry\n");
+    return static_cast<int>(CompilationJob::RETRY_IMMEDIATELY);
+  } else if (job->state() == CompilationJob::State::kReadyToFinalize) {
     if (shared->optimization_disabled()) {
       job->RetryOptimization(BailoutReason::kOptimizationDisabled);
     } else if (job->FinalizeJob(isolate) == CompilationJob::SUCCEEDED) {
@@ -3503,7 +3514,7 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
           function->set_code(*compilation_info->code(), kReleaseStore);
         }
       }
-      return CompilationJob::SUCCEEDED;
+      return static_cast<int>(CompilationJob::SUCCEEDED);
     }
   }
 
@@ -3515,7 +3526,8 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
       function->set_code(shared->GetCode(), kReleaseStore);
     }
   }
-  return CompilationJob::FAILED;
+  printf("Terminal\n");
+  return static_cast<int>(CompilationJob::FAILED);
 }
 
 // static

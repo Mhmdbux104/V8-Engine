@@ -99,6 +99,7 @@ void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
   // The function may have already been optimized by OSR.  Simply continue.
   CompilationJob::Status status =
       job->ExecuteJob(local_isolate->runtime_call_stats(), local_isolate);
+  printf("---- Execute status: %d\n", static_cast<int>(status));
   USE(status);  // Prevent an unused-variable error.
 
   {
@@ -204,7 +205,21 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
       continue;
     }
 
-    Compiler::FinalizeTurbofanCompilationJob(job.get(), isolate_);
+    CompilationJob::Status compilation_status =
+        static_cast<CompilationJob::Status>(
+            Compiler::FinalizeTurbofanCompilationJob(job.get(), isolate_));
+    printf("Compilation status: %d\n", static_cast<int>(compilation_status));
+    printf("Job state after finalize: %d\n", static_cast<int>(job->state()));
+    if (compilation_status == CompilationJob::FAILED &&
+        job->state() == CompilationJob::State::kSucceeded) {
+      printf(">>> Queue again\n");
+      {
+        base::MutexGuard access_output_queue_(&output_queue_mutex_);
+        CompilationJob::Status initial = job->ResetState();
+        printf("Resetting to initial: %d\n", static_cast<int>(initial));
+        output_queue_.push(job.release());
+      }
+    }
   }
 }
 

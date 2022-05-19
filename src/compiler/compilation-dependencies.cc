@@ -1193,12 +1193,15 @@ bool CompilationDependencies::PrepareInstall() {
     return PrepareInstallPredictable();
   }
 
+  static int cnt = 0;
   for (auto dep : dependencies_) {
     if (!dep->IsValid()) {
       if (FLAG_trace_compilation_dependencies) {
         TraceInvalidCompilationDependency(dep);
       }
       dependencies_.clear();
+      ++cnt;
+      printf("%d\n", cnt);
       return false;
     }
     dep->PrepareInstall();
