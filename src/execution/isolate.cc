@@ -4007,6 +4007,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // LocalHeaps and not wait until this thread is ready for a GC.
   AttachToSharedIsolate();
 
+  // Ensure that RwxMemoryWriteScope and other dependent scopes are allowed
+  // to be used when jitless mode is not enabled.
+  CHECK_IMPLIES(!FLAG_jitless, RwxMemoryWriteScope::IsAllowed());
+
   // SetUp the object heap.
   DCHECK(!heap_.HasBeenSetUp());
   heap_.SetUp(main_thread_local_heap());
