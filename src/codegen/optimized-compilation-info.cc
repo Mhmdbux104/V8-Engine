@@ -132,7 +132,9 @@ void OptimizedCompilationInfo::AbortOptimization(BailoutReason reason) {
 
 void OptimizedCompilationInfo::RetryOptimization(BailoutReason reason) {
   DCHECK_NE(reason, BailoutReason::kNoReason);
-  if (disable_future_optimization()) return;
+  if (disable_future_optimization()) {
+    return;
+  }
   bailout_reason_ = reason;
 }
 

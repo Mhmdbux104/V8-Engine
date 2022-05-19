@@ -204,7 +204,17 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
       continue;
     }
 
-    Compiler::FinalizeTurbofanCompilationJob(job.get(), isolate_);
+    CompilationJob::Status compilation_status =
+        static_cast<CompilationJob::Status>(
+            Compiler::FinalizeTurbofanCompilationJob(job.get(), isolate_));
+    if (compilation_status == CompilationJob::FAILED &&
+        job->state() == CompilationJob::State::kSucceeded) {
+      {
+        base::MutexGuard access_output_queue_(&output_queue_mutex_);
+        job->ResetState();
+        output_queue_.push(job.release());
+      }
+    }
   }
 }
 
