@@ -30,7 +30,8 @@ class DebugEvaluate : public AllStatic {
 
   static V8_EXPORT_PRIVATE MaybeHandle<Object> Global(
       Isolate* isolate, Handle<JSFunction> function,
-      debug::EvaluateGlobalMode mode, REPLMode repl_mode = REPLMode::kNo);
+      debug::EvaluateGlobalMode mode, REPLMode repl_mode = REPLMode::kNo,
+      Handle<JSObject> context_extension = Handle<JSObject>::null());
 
   // Evaluate a piece of JavaScript in the context of a stack frame for
   // debugging.  Things that need special attention are:

@@ -4,6 +4,8 @@
 
 #include "src/debug/debug-evaluate.h"
 
+#include <iostream>
+
 #include "src/builtins/accessors.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compiler.h"
@@ -48,17 +50,28 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
     return MaybeHandle<Object>();
   }
 
-  Handle<NativeContext> context = isolate->native_context();
+  // Handle<NativeContext> context = isolate->native_context();
+  Handle<JSObject> context_extension =
+      isolate->factory()->NewSlowJSObjectWithNullProto();
+  JSObject::AddProperty(isolate, context_extension, "testfoo",
+                        isolate->factory()->NewStringFromStaticChars("abc"),
+                        FROZEN);
+  std::cerr << "creating context extension" << std::endl;
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
+  Handle<Context> context = isolate->factory()->NewWithContext(
+      isolate->native_context(), scope_info, context_extension);
   Handle<JSFunction> fun =
       Factory::JSFunctionBuilder{isolate, shared_info, context}.Build();
 
-  return Global(isolate, fun, mode, repl_mode);
+  return Global(isolate, fun, mode, repl_mode, context_extension);
 }
 
 MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
                                           Handle<JSFunction> function,
                                           debug::EvaluateGlobalMode mode,
-                                          REPLMode repl_mode) {
+                                          REPLMode repl_mode,
+                                          Handle<JSObject> context_extension) {
   // Disable breaks in side-effect free mode.
   DisableBreak disable_break_scope(
       isolate->debug(),
@@ -66,8 +79,8 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
           mode ==
               debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect);
 
-  Handle<NativeContext> context = isolate->native_context();
-  CHECK_EQ(function->native_context(), *context);
+  Handle<Context> context(function->context(), isolate);
+  // CHECK_EQ(function->native_context(), *context);
 
   if (mode == debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect) {
     isolate->debug()->StartSideEffectCheckMode();
@@ -77,7 +90,10 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
       Script::cast(function->shared().script()).host_defined_options(),
       isolate);
   MaybeHandle<Object> result = Execution::CallScript(
-      isolate, function, Handle<JSObject>(context->global_proxy(), isolate),
+      isolate, function,
+      !context_extension.is_null()
+          ? context_extension
+          : Handle<JSObject>(context->global_proxy(), isolate),
       host_defined_options);
   if (mode == debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect) {
     isolate->debug()->StopSideEffectCheckMode();
