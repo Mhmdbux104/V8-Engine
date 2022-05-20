@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a149db5d_1ca568d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T22:20:59Z",
+      "side": 1,
+      "message": "lgtm other than macro naming",
+      "revId": "f02c14391955ff5d33b390c20ab13ebeadef5896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3871162_82e17aa4",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T22:20:59Z",
+      "side": 1,
+      "message": "Can you help me parse this name (English grammar-wise, I mean)? Adding a comment might help.",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 70
+      },
+      "revId": "f02c14391955ff5d33b390c20ab13ebeadef5896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
