@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fb2dd8_1285a10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T23:02:48Z",
+      "side": 1,
+      "message": "lgtm with more handle initializer simplification",
+      "revId": "68e87879a53ad6622113211ec17b8336d2fa65c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a533d458_786cbba1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6246,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T23:02:48Z",
+      "side": 1,
+      "message": "This can be slightly simplified:\n\nHandle\u003cJSReceiver\u003e time_zone(zoned_date_time-\u003etime_zone(), isolate);",
+      "revId": "68e87879a53ad6622113211ec17b8336d2fa65c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512f8335_70cf3bb1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6255,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T23:02:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "68e87879a53ad6622113211ec17b8336d2fa65c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
