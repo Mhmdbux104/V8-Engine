@@ -16,6 +16,23 @@
       "message": "Thanks for review, addressed feedback.  And hello Marja :)",
       "revId": "2272547cdbe81a21e7655cbc327582b20aed4bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc13219_1821d027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-20T07:54:08Z",
+      "side": 1,
+      "message": "third party rubberstamp lgtm, as jkummerow@ has done the actual review",
+      "revId": "2272547cdbe81a21e7655cbc327582b20aed4bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
