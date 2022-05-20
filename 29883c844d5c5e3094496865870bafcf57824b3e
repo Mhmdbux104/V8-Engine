@@ -16,6 +16,23 @@
       "message": "clemensb - ptal - this should allow people to build chrome on newer Windows machines",
       "revId": "29883c844d5c5e3094496865870bafcf57824b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b2ceb2_7e722bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348395
+      },
+      "writtenOn": "2022-05-20T16:35:07Z",
+      "side": 1,
+      "message": "thanks (can I +2 we\u0027ll see!)",
+      "revId": "29883c844d5c5e3094496865870bafcf57824b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
