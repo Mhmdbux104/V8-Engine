@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c733386_3a60dac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-20T06:34:37Z",
+      "side": 1,
+      "message": "Thanks for review, addressed feedback.  And hello Marja :)",
+      "revId": "2272547cdbe81a21e7655cbc327582b20aed4bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

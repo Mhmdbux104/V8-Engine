@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3498b41b_cdd868db",
+        "filename": "src/third_party/utf8-decoder/generalized-utf8-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-20T06:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab774e4_9941b9df",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "2c547873baf55513b48a2ce6dbe3a3c78fcb3109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6593cad_7573fc6f",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143335b6_a154aa0d",
+        "filename": "test/cctest/wasm/test-wasm-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-20T06:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6593cad_7573fc6f",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "2c547873baf55513b48a2ce6dbe3a3c78fcb3109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e514a9_5814ece8",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-05-19T19:48:57Z",
       "side": 1,
       "message": "Copy/paste leftover?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "2c547873baf55513b48a2ce6dbe3a3c78fcb3109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86099c7e_95362b29",
+        "filename": "test/cctest/wasm/test-wasm-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-20T06:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e514a9_5814ece8",
       "range": {
         "startLine": 188,
         "startChar": 0,
