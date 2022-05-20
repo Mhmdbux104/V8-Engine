@@ -56,6 +56,30 @@
       },
       "revId": "d1fa25ea3e1788dd7c6d531deeb2ee2004b30f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b1a519_40966e98",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-20T06:39:33Z",
+      "side": 1,
+      "message": "I had troubles getting the EphemeronHashTable::cast to work in heap-write-barrier-inl.h with includes. I guess we could just keep that EphemeronHashTable::cast in object-macros.h though.",
+      "parentUuid": "817dd810_63c0d18a",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "d1fa25ea3e1788dd7c6d531deeb2ee2004b30f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
