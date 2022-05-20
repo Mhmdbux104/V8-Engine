@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1c2fd1_42ad38c5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7679,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:54:43Z",
+      "side": 1,
+      "message": "Please make this const for clarity (this is a long function).",
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83bde874_2e217b19",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7695,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:54:43Z",
+      "side": 1,
+      "message": "The duplication of this and step ii comments in each branch make this harder for me to scan. Can you just leave them once at the top?",
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fc9e00_05c43d67",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7696,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:54:43Z",
+      "side": 1,
+      "message": "Code can be slightly shortened with the handle() helper here and below.",
+      "range": {
+        "startLine": 7696,
+        "startChar": 17,
+        "endLine": 7696,
+        "endChar": 35
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fed067_c3fe02d6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7781,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:54:43Z",
+      "side": 1,
+      "message": "Rather than tracking this bool separately, you could just use the `is_null()` method of the `calendar` handle. That\u0027d be simpler and less error-prone.",
+      "range": {
+        "startLine": 7781,
+        "startChar": 8,
+        "endLine": 7781,
+        "endChar": 23
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c87e012_34f3b5fc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7781,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:54:43Z",
+      "side": 1,
+      "message": "Nit: unnecessary parentheses.",
+      "range": {
+        "startLine": 7781,
+        "startChar": 27,
+        "endLine": 7781,
+        "endChar": 28
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
