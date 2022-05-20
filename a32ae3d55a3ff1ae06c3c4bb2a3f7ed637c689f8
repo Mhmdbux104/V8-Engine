@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27617f04_abee5ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T04:24:58Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f2d2555_ffdddee6",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-05-19T17:54:42Z",
       "side": 1,
       "message": "We\u0027ve been dealing with ints so much that I\u0027m surprised to see doubles again. Can you remind me why this code deals in floating point instead of integers?",
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdd0556_8f7cfab9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T04:24:58Z",
+      "side": 1,
+      "message": "Duration in Temporal is used to denote a length of time, and in https://tc39.es/proposal-temporal/#sec-temporal-duration-abstract-ops \nit is stated \"a float64-representable integer\" for each value so we do not need to use BigInt but can use 64 bit double to represent it. They are indeed \"Integer\" in a sense but using \"double\" (or Number) to represent in v8 partially because there are no type I can put in .tq as 64 bit integer (64 bits int is not supported in tq). The current spec text of   \"a float64-representable integer\"  is changed from previous state after we syg and I talk to them to reduce the require size (otherwise, I have to use BigInt to store the theoretically unlimited big integer value)",
+      "parentUuid": "2f2d2555_ffdddee6",
       "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -41,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3de128e_88bc76af",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T04:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a75da2_8ef24d2a",
+      "range": {
+        "startLine": 1225,
+        "startChar": 6,
+        "endLine": 1225,
+        "endChar": 15
+      },
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77f7cbc_98a4567f",
@@ -54,6 +113,24 @@
       "writtenOn": "2022-05-19T17:54:42Z",
       "side": 1,
       "message": "Please add a DCHECK to check that this is range.",
+      "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733ef629_8bda1546",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T04:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77f7cbc_98a4567f",
       "revId": "a32ae3d55a3ff1ae06c3c4bb2a3f7ed637c689f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
