@@ -33,6 +33,24 @@
       "message": "Seeing this for the Nth time, how would you feel about creating a helper function called ToTemporalOverflowForSideEffects() which encapsulates this stuff and just returns a `Maybe\u003cbool\u003e`? The calling code could then be as simple as:\n\n```\nMAYBE_RETURN(ToTemporalOverflowForSideEffects(isolate, options, method_name),\n             Handle\u003cJSTemporalPlainYearMonth\u003e());\n```",
       "revId": "28324ee852f986b1d8a815a4b5d58613cdaeb746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cd05c3_88bdda7c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7861,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T20:42:39Z",
+      "side": 1,
+      "message": "make perfect sense",
+      "parentUuid": "f9d16bb7_9b14b0c6",
+      "revId": "28324ee852f986b1d8a815a4b5d58613cdaeb746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
