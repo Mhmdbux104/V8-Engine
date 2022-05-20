@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697a3611_a58f56b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T23:00:11Z",
+      "side": 1,
+      "message": "lgtm with a tiny suggestion",
+      "revId": "c0af6fbc7712520f478f7792750bc14086bf45aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2f71a3_56e28ab5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6371,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T23:00:11Z",
+      "side": 1,
+      "message": "When declaring a handle you can initialize it directly like so:\n\nHandle\u003cJSReceiver\u003e calendar(t-\u003ecalendar(), isolate);",
+      "revId": "c0af6fbc7712520f478f7792750bc14086bf45aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
