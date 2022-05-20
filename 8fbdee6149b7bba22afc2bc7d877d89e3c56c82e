@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b24ec3_6ae8c660",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7679,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T21:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1c2fd1_42ad38c5",
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83bde874_2e217b19",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c6d1ba_571dc47a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7695,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T21:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83bde874_2e217b19",
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91fc9e00_05c43d67",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-05-20T17:54:43Z",
       "side": 1,
       "message": "Code can be slightly shortened with the handle() helper here and below.",
+      "range": {
+        "startLine": 7696,
+        "startChar": 17,
+        "endLine": 7696,
+        "endChar": 35
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb5913e_85cc03b8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7696,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T21:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91fc9e00_05c43d67",
       "range": {
         "startLine": 7696,
         "startChar": 17,
@@ -94,6 +154,54 @@
       "writtenOn": "2022-05-20T17:54:43Z",
       "side": 1,
       "message": "Nit: unnecessary parentheses.",
+      "range": {
+        "startLine": 7781,
+        "startChar": 27,
+        "endLine": 7781,
+        "endChar": 28
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cb1113_1516bbe9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7781,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T21:40:49Z",
+      "side": 1,
+      "message": "I cannot do so, the step ToTemporalCalendarWithISODefault(undefined) will make is_null() return false",
+      "parentUuid": "97fed067_c3fe02d6",
+      "range": {
+        "startLine": 7781,
+        "startChar": 8,
+        "endLine": 7781,
+        "endChar": 23
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6923f8df_4d4e3130",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7781,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T21:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c87e012_34f3b5fc",
       "range": {
         "startLine": 7781,
         "startChar": 27,
