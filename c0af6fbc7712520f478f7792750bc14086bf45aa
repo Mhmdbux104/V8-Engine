@@ -33,6 +33,24 @@
       "message": "When declaring a handle you can initialize it directly like so:\n\nHandle\u003cJSReceiver\u003e calendar(t-\u003ecalendar(), isolate);",
       "revId": "c0af6fbc7712520f478f7792750bc14086bf45aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b73b266_85df1f0d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6371,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-20T23:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de2f71a3_56e28ab5",
+      "revId": "c0af6fbc7712520f478f7792750bc14086bf45aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
