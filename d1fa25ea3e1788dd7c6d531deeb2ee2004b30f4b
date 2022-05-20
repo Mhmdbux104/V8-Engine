@@ -104,6 +104,30 @@
       },
       "revId": "d1fa25ea3e1788dd7c6d531deeb2ee2004b30f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a47180b_1ffde604",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-20T07:09:17Z",
+      "side": 1,
+      "message": "Thanks, I think this is clearer now for the callsite.",
+      "parentUuid": "c89889f3_fac87535",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "d1fa25ea3e1788dd7c6d531deeb2ee2004b30f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
