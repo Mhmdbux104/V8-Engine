@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8485fd88_020db5e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T17:36:57Z",
+      "side": 1,
+      "message": "For clarification, was the pre-existing bootstrapper code ever exercised? Or was it set up with the expectation it\u0027d work to do the forwarding as for Date, but that approach was found to not be applicable before any of those functions were exercised?\n\nI ask because I\u0027m seeing the bootstrapper code for Temporal for the first time; it\u0027s a bit surprising that we have bootstrapper code for not-yet-implemented things. Though reflecting on all the code I\u0027ve reviewed it makes sense that it\u0027d have to be there already, otherwise these method implementations wouldn\u0027t have been able to do anything.",
+      "revId": "600f3819a95397654f2928749bd2b20e0265a558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
