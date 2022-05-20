@@ -210,6 +210,30 @@
       },
       "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914a8380_06c17a8c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7781,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-20T21:45:21Z",
+      "side": 1,
+      "message": "Ah, thanks, misread this last bit. Thanks for inverting the condition, I find it much easier to follow the actual logic.",
+      "parentUuid": "33cb1113_1516bbe9",
+      "range": {
+        "startLine": 7781,
+        "startChar": 8,
+        "endLine": 7781,
+        "endChar": 23
+      },
+      "revId": "8fbdee6149b7bba22afc2bc7d877d89e3c56c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
