@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822d8cc7_c2c1f3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-20T08:22:05Z",
+      "side": 1,
+      "message": "Last little bit of stringref syntax working :)  WTF-8 decoder will certainly need more tests, specifically for what it does with surrogates, but perhaps that can come as we add more WTF-8 functionality.",
+      "revId": "433dc95a0b8acb8d26540991cab598d601a5741a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
