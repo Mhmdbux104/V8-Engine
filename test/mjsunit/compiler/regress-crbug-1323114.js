@@ -16,4 +16,3 @@ assertFalse(f());
 assertFalse(f());
 %OptimizeFunctionOnNextCall(f);
 assertFalse(f());
-assertOptimized(f);
