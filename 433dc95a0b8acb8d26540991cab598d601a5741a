@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0cac30_5dd78d38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-20T15:32:17Z",
+      "side": 1,
+      "message": "nit: cc",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "433dc95a0b8acb8d26540991cab598d601a5741a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "822d8cc7_c2c1f3f2",
@@ -14,6 +37,46 @@
       "writtenOn": "2022-05-20T08:22:05Z",
       "side": 1,
       "message": "Last little bit of stringref syntax working :)  WTF-8 decoder will certainly need more tests, specifically for what it does with surrogates, but perhaps that can come as we add more WTF-8 functionality.",
+      "revId": "433dc95a0b8acb8d26540991cab598d601a5741a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbddedb_649411b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-20T15:32:17Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "433dc95a0b8acb8d26540991cab598d601a5741a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfa0db5_947611de",
+        "filename": "src/wasm/wtf8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-20T15:32:17Z",
+      "side": 1,
+      "message": "nit: {} around multi-line `if` please\n\n(Line 20 is OK, that\u0027s a \"one-line if\".)",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 21
+      },
       "revId": "433dc95a0b8acb8d26540991cab598d601a5741a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
