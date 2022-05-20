@@ -181,6 +181,15 @@ class V8_EXPORT_PRIVATE NodeProperties {
   // currently in a state that satisfies constraints of the new operator.
   static void ChangeOp(Node* node, const Operator* new_op);
 
+  // Update the hint of the closest branch to |control_node| to mark
+  // |control_node| as deferred.
+  static void MarkControlDeferred(Node* control_node,
+                                  CommonOperatorBuilder* common);
+  // Update the hint of the closest branch to |control_node| to mark
+  // |control_node| as not deferred.
+  static void MarkControlNotDeferred(Node* control_node,
+                                     CommonOperatorBuilder* common);
+
   // ---------------------------------------------------------------------------
   // Miscellaneous utilities.
 

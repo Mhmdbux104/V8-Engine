@@ -319,7 +319,9 @@ void RawMachineAssembler::MakeReschedulable() {
     for (Node* node : *block) {
       update_current_control_and_effect(node);
     }
-    if (block->deferred()) MarkControlDeferred(current_control);
+    if (block->deferred()) {
+      NodeProperties::MarkControlDeferred(current_control, common());
+    }
 
     if (Node* block_terminator = block->control_input()) {
       update_current_control_and_effect(block_terminator);
@@ -440,85 +442,6 @@ void RawMachineAssembler::MakePhiBinary(Node* phi, int split_point,
   phi->ReplaceInput(1, right_input);
   phi->ReplaceInput(2, control);
   NodeProperties::ChangeOp(phi, common()->Phi(rep, 2));
-}
-
-void RawMachineAssembler::MarkControlDeferred(Node* control_node) {
-  BranchHint new_branch_hint;
-  Node* responsible_branch = nullptr;
-  while (responsible_branch == nullptr) {
-    switch (control_node->opcode()) {
-      case IrOpcode::kIfException:
-        // IfException projections are deferred by default.
-        return;
-      case IrOpcode::kIfSuccess:
-        control_node = NodeProperties::GetControlInput(control_node);
-        continue;
-      case IrOpcode::kIfValue: {
-        IfValueParameters parameters = IfValueParametersOf(control_node->op());
-        if (parameters.hint() != BranchHint::kFalse) {
-          NodeProperties::ChangeOp(
-              control_node, common()->IfValue(parameters.value(),
-                                              parameters.comparison_order(),
-                                              BranchHint::kFalse));
-        }
-        return;
-      }
-      case IrOpcode::kIfDefault:
-        if (BranchHintOf(control_node->op()) != BranchHint::kFalse) {
-          NodeProperties::ChangeOp(control_node,
-                                   common()->IfDefault(BranchHint::kFalse));
-        }
-        return;
-      case IrOpcode::kIfTrue: {
-        Node* branch = NodeProperties::GetControlInput(control_node);
-        BranchHint hint = BranchHintOf(branch->op());
-        if (hint == BranchHint::kTrue) {
-          // The other possibility is also deferred, so the responsible branch
-          // has to be before.
-          control_node = NodeProperties::GetControlInput(branch);
-          continue;
-        }
-        new_branch_hint = BranchHint::kFalse;
-        responsible_branch = branch;
-        break;
-      }
-      case IrOpcode::kIfFalse: {
-        Node* branch = NodeProperties::GetControlInput(control_node);
-        BranchHint hint = BranchHintOf(branch->op());
-        if (hint == BranchHint::kFalse) {
-          // The other possibility is also deferred, so the responsible branch
-          // has to be before.
-          control_node = NodeProperties::GetControlInput(branch);
-          continue;
-        }
-        new_branch_hint = BranchHint::kTrue;
-        responsible_branch = branch;
-        break;
-      }
-      case IrOpcode::kMerge:
-        for (int i = 0; i < control_node->op()->ControlInputCount(); ++i) {
-          MarkControlDeferred(NodeProperties::GetControlInput(control_node, i));
-        }
-        return;
-      case IrOpcode::kLoop:
-        control_node = NodeProperties::GetControlInput(control_node, 0);
-        continue;
-      case IrOpcode::kBranch:
-      case IrOpcode::kSwitch:
-        UNREACHABLE();
-      case IrOpcode::kStart:
-        return;
-      default:
-        DCHECK_EQ(1, control_node->op()->ControlInputCount());
-        control_node = NodeProperties::GetControlInput(control_node);
-        continue;
-    }
-  }
-
-  BranchHint hint = BranchHintOf(responsible_branch->op());
-  if (hint == new_branch_hint) return;
-  NodeProperties::ChangeOp(responsible_branch,
-                           common()->Branch(new_branch_hint));
 }
 
 Node* RawMachineAssembler::TargetParameter() {
