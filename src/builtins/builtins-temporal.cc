@@ -114,10 +114,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToString)
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToJSON)
 /* Temporal #sec-temporal.plaindatetime.prototype.tozoneddatetime */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToZonedDateTime)
-/* Temporal #sec-temporal.plaindatetime.prototype.toplaindate */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToPlainDate)
-/* Temporal #sec-temporal.plaindatetime.prototype.toplaintime */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToPlainTime)
 
 /* Temporal.ZonedDateTime */
 /* Temporal #sec-temporal.zoneddatetime.from */
@@ -507,6 +503,8 @@ TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainYearMonth, toPlainYearMonth)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainMonthDay, toPlainMonthDay)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainDateTime)
+TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainDate, toPlainDate)
+TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainTime, toPlainTime)
 
 // PlainYearMonth
 BUILTIN(TemporalPlainYearMonthConstructor) {
