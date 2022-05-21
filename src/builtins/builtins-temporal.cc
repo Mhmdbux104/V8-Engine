@@ -60,10 +60,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeToZonedDateTime)
 /* Temporal.PlaneTime */
 /* Temporal #sec-temporal.plaintime.compare */
 TO_BE_IMPLEMENTED(TemporalPlainTimeCompare)
-/* Temporal #sec-temporal.plaintime.prototype.add */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeAdd)
-/* Temporal #sec-temporal.plaintime.prototype.subtract */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeSubtract)
 /* Temporal #sec-temporal.plaintime.prototype.with */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeWith)
 /* Temporal #sec-temporal.plaintime.prototype.until */
@@ -449,6 +445,8 @@ TEMPORAL_GET_SMI(PlainTime, Millisecond, iso_millisecond)
 TEMPORAL_GET_SMI(PlainTime, Microsecond, iso_microsecond)
 TEMPORAL_GET_SMI(PlainTime, Nanosecond, iso_nanosecond)
 TEMPORAL_METHOD2(PlainTime, From)
+TEMPORAL_PROTOTYPE_METHOD1(PlainTime, Add, add)
+TEMPORAL_PROTOTYPE_METHOD1(PlainTime, Subtract, subtract)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainTime)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, ToJSON, toJSON)
