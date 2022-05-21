@@ -7102,10 +7102,11 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
       JSTemporalPlainMonthDay);
   // 6. Let result be ? ISOMonthDayFromFields(fields, options).
   if (calendar->calendar_index() == 0) {
-    Maybe<DateRecordCommon> maybe_result =
-        ISOMonthDayFromFields(isolate, fields, options, method_name);
-    MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainMonthDay>());
-    DateRecordCommon result = maybe_result.FromJust();
+    DateRecordCommon result;
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result,
+        ISOMonthDayFromFields(isolate, fields, options, method_name),
+        Handle<JSTemporalPlainMonthDay>());
     // 7. Return ? CreateTemporalMonthDay(result.[[Month]], result.[[Day]],
     // calendar, result.[[ReferenceISOYear]]).
     return CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
@@ -9706,6 +9707,116 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTimeISO(
   return CreateTemporalZonedDateTime(
       isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
       calendar);
+}
+
+namespace {
+
+// #sec-temporal-tolimitedtemporalduration
+Maybe<DurationRecord> ToLimitedTemporalDuration(
+    Isolate* isolate, Handle<Object> temporal_duration_like,
+    std::set<Unit> disallowed_fields, const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Let duration be ? ToTemporalDurationRecord(temporalDurationLike).
+  DurationRecord duration;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, duration,
+      temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
+                                         method_name),
+      Nothing<DurationRecord>());
+  TimeDurationRecord& time_duration = duration.time_duration;
+
+  // 4. For each row of Table 7, except the header row, in table order, do
+  // a. Let prop be the Property Name value of the current row.
+  // b. Let value be duration's field whose name is the Field Name value of the
+  // current row. c. If value is not 0 and disallowedFields contains prop, then
+  // i. Throw a RangeError exception.
+  if ((time_duration.days != 0 &&
+       disallowed_fields.find(Unit::kDay) == disallowed_fields.end()) ||
+      (time_duration.hours != 0 &&
+       disallowed_fields.find(Unit::kHour) == disallowed_fields.end()) ||
+      (time_duration.microseconds != 0 &&
+       disallowed_fields.find(Unit::kMicrosecond) == disallowed_fields.end()) ||
+      (time_duration.milliseconds != 0 &&
+       disallowed_fields.find(Unit::kMillisecond) == disallowed_fields.end()) ||
+      (time_duration.minutes != 0 &&
+       disallowed_fields.find(Unit::kMinute) == disallowed_fields.end()) ||
+      (duration.months != 0 &&
+       disallowed_fields.find(Unit::kMonth) == disallowed_fields.end()) ||
+      (time_duration.nanoseconds != 0 &&
+       disallowed_fields.find(Unit::kNanosecond) == disallowed_fields.end()) ||
+      (time_duration.seconds != 0 &&
+       disallowed_fields.find(Unit::kSecond) == disallowed_fields.end()) ||
+      (duration.weeks != 0 &&
+       disallowed_fields.find(Unit::kWeek) == disallowed_fields.end()) ||
+      (duration.years != 0 &&
+       disallowed_fields.find(Unit::kYear) == disallowed_fields.end())) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  // 5. Return duration.
+  return Just(duration);
+}
+
+enum class Arithmetic { kAdd, kSubtract };
+
+// #sec-temporal-adddurationtoorsubtractdurationfrominstant
+MaybeHandle<JSTemporalInstant> AddDurationToOrSubtractDurationFromInstant(
+    Isolate* isolate, Arithmetic operation, Handle<JSTemporalInstant> handle,
+    Handle<Object> temporal_duration_like, const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
+  double sign = operation == Arithmetic::kSubtract ? -1.0 : 1.0;
+  // 2. Let duration be ? ToLimitedTemporalDuration(temporalDurationLike, «
+  // "years", "months", "weeks", "days" »).
+  DurationRecord duration;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, duration,
+      ToLimitedTemporalDuration(
+          isolate, temporal_duration_like,
+          std::set<Unit>({Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay}),
+          method_name),
+      Handle<JSTemporalInstant>());
+  TimeDurationRecord& time_duration = duration.time_duration;
+  // 3. Let ns be ? AddInstant(instant.[[EpochNanoseconds]], sign x
+  // duration.[[Hours]], sign x duration.[[Minutes]], sign x
+  // duration.[[Seconds]], sign x duration.[[Milliseconds]], sign x
+  // duration.[[Microseconds]], sign x duration.[[Nanoseconds]]).
+  Handle<BigInt> ns;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, ns,
+      AddInstant(
+          isolate, Handle<BigInt>(handle->nanoseconds(), isolate),
+          {0, sign * time_duration.hours, sign * time_duration.minutes,
+           sign * time_duration.seconds, sign * time_duration.milliseconds,
+           sign * time_duration.microseconds,
+           sign * time_duration.nanoseconds}),
+      JSTemporalInstant);
+  // 4. Return ! CreateTemporalInstant(ns).
+  return temporal::CreateTemporalInstant(isolate, ns);
+}
+
+}  // namespace
+
+// #sec-temporal.instant.prototype.add
+MaybeHandle<JSTemporalInstant> JSTemporalInstant::Add(
+    Isolate* isolate, Handle<JSTemporalInstant> handle,
+    Handle<Object> temporal_duration_like) {
+  TEMPORAL_ENTER_FUNC();
+  return AddDurationToOrSubtractDurationFromInstant(
+      isolate, Arithmetic::kAdd, handle, temporal_duration_like,
+      "Temporal.Instant.prototype.add");
+}
+
+// #sec-temporal.instant.prototype.subtract
+MaybeHandle<JSTemporalInstant> JSTemporalInstant::Subtract(
+    Isolate* isolate, Handle<JSTemporalInstant> handle,
+    Handle<Object> temporal_duration_like) {
+  TEMPORAL_ENTER_FUNC();
+  return AddDurationToOrSubtractDurationFromInstant(
+      isolate, Arithmetic::kSubtract, handle, temporal_duration_like,
+      "Temporal.Instant.prototype.subtract");
 }
 
 namespace temporal {
