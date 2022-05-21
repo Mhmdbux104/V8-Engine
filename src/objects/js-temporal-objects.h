@@ -594,6 +594,10 @@ class JSTemporalZonedDateTime
                Handle<JSTemporalZonedDateTime> zoned_date_time,
                Handle<Object> time_zone_like);
 
+  // #sec-get-temporal.zoneddatetime.prototype.hoursinday
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> HoursInDay(
+      Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time);
+
   // #sec-temporal.zoneddatetime.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time);
@@ -665,7 +669,7 @@ DECLARE_CALENDAR_ABSTRACT_OPERATION(EraYear)
 #undef DECLARE_CALENDAR_ABSTRACT_OPERATION
 
 // #sec-temporal-getiso8601calendar
-V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalCalendar> GetISO8601Calendar(
+V8_WARN_UNUSED_RESULT Handle<JSTemporalCalendar> GetISO8601Calendar(
     Isolate* isolate);
 
 // #sec-temporal-builtintimezonegetplaindatetimefor
