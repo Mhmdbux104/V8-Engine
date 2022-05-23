@@ -12,6 +12,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/turbofan-types.h"
 #include "src/utils/ostreams.h"
+#include "src/wasm/wasm-subtyping.h"
 
 namespace v8 {
 namespace internal {
@@ -572,6 +573,14 @@ bool Type::SlowIs(Type that) const {
   }
   if (this->IsRange()) return false;
 
+  if (this->IsWasm()) {
+    if (!that.IsWasm()) return false;
+    wasm::TypeInModule this_type = this->AsWasm();
+    wasm::TypeInModule that_type = that.AsWasm();
+    return wasm::IsSubtypeOf(this_type.type, that_type.type, this_type.module,
+                             that_type.module);
+  }
+
   return this->SimplyEquals(that);
 }
 
@@ -1062,6 +1071,8 @@ void Type::PrintTo(std::ostream& os) const {
       os << type_i;
     }
     os << ">";
+  } else if (this->IsWasm()) {
+    os << "Wasm:" << this->AsWasm().type.name();
   } else {
     UNREACHABLE();
   }
@@ -1121,6 +1132,17 @@ Type Type::Range(RangeType::Limits lims, Zone* zone) {
   return FromTypeBase(RangeType::New(lims, zone));
 }
 
+// static
+Type Type::Wasm(wasm::ValueType value_type, const wasm::WasmModule* module,
+                Zone* zone) {
+  return FromTypeBase(WasmType::New(value_type, module, zone));
+}
+
+// static
+Type Type::Wasm(wasm::TypeInModule type_in_module, Zone* zone) {
+  return Wasm(type_in_module.type, type_in_module.module, zone);
+}
+
 const HeapConstantType* Type::AsHeapConstant() const {
   DCHECK(IsKind(TypeBase::kHeapConstant));
   return static_cast<const HeapConstantType*>(ToTypeBase());
@@ -1139,6 +1161,12 @@ const RangeType* Type::AsRange() const {
 const TupleType* Type::AsTuple() const {
   DCHECK(IsKind(TypeBase::kTuple));
   return static_cast<const TupleType*>(ToTypeBase());
+}
+
+wasm::TypeInModule Type::AsWasm() const {
+  DCHECK(IsKind(TypeBase::kWasm));
+  auto wasm_type = static_cast<const WasmType*>(ToTypeBase());
+  return {wasm_type->value_type(), wasm_type->module()};
 }
 
 const UnionType* Type::AsUnion() const {
