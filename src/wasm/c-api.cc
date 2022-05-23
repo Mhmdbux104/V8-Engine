@@ -1189,12 +1189,12 @@ auto Module::exports() const -> ownvec<ExportType> {
 }
 
 auto Module::serialize() const -> vec<byte_t> {
+  // TODO(wasm): Should we trigger (and wait for) full tier-up? Or should that
+  // be a separate API?
   i::wasm::NativeModule* native_module =
       impl(this)->v8_object()->native_module();
   v8::base::Vector<const uint8_t> wire_bytes = native_module->wire_bytes();
   size_t binary_size = wire_bytes.size();
-  // We can only serialize after top-tier compilation (TurboFan) finished.
-  native_module->compilation_state()->WaitForTopTierFinished();
   i::wasm::WasmSerializer serializer(native_module);
   size_t serial_size = serializer.GetSerializedNativeModuleSize();
   size_t size_size = i::wasm::LEBHelper::sizeof_u64v(binary_size);
