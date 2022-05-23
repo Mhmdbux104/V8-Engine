@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7890ddec_14c74c07",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-23T16:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc4b35d2_f362ebe6",
+      "range": {
+        "startLine": 988,
+        "startChar": 10,
+        "endLine": 988,
+        "endChar": 15
+      },
+      "revId": "3b08ab04027d2500d7835c0f70fb6bea17568742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917281f1_73a6004b",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-23T13:31:33Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "3b08ab04027d2500d7835c0f70fb6bea17568742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf61252_5938c306",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-23T16:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917281f1_73a6004b",
       "range": {
         "startLine": 88,
         "startChar": 20,
