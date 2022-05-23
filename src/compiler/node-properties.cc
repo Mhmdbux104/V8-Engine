@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/compiler/node-properties.h"
+
+#include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/js-heap-broker.h"
@@ -207,6 +209,144 @@ void NodeProperties::ChangeOp(Node* node, const Operator* new_op) {
   Verifier::VerifyNode(node);
 }
 
+namespace {
+
+enum class BranchLikelyness { kLikely, kUnlikely };
+
+void UpdateControlHint(Node* control_node, CommonOperatorBuilder* common,
+                       BranchLikelyness likelyness) {
+  BranchHint new_branch_hint;
+  Node* responsible_branch = nullptr;
+  while (responsible_branch == nullptr) {
+    switch (control_node->opcode()) {
+      case IrOpcode::kIfException:
+        // IfException projections are deferred by default. Since throwing
+        // exceptions is slow, there is no point in setting the control hint to
+        // true, even if |likelyness| is kLikely.
+        return;
+      case IrOpcode::kIfSuccess:
+        control_node = NodeProperties::GetControlInput(control_node);
+        continue;
+      case IrOpcode::kIfValue: {
+        IfValueParameters parameters = IfValueParametersOf(control_node->op());
+        BranchHint hint = parameters.hint();
+        if ((hint == BranchHint::kTrue &&
+             likelyness == BranchLikelyness::kLikely) ||
+            (hint == BranchHint::kFalse &&
+             likelyness == BranchLikelyness::kUnlikely)) {
+          // The hint is already correct.
+          return;
+        }
+        new_branch_hint = likelyness == BranchLikelyness::kLikely
+                              ? BranchHint::kTrue
+                              : BranchHint::kFalse;
+        NodeProperties::ChangeOp(
+            control_node,
+            common->IfValue(parameters.value(), parameters.comparison_order(),
+                            new_branch_hint));
+        return;
+      }
+      case IrOpcode::kIfDefault: {
+        BranchHint hint = BranchHintOf(control_node->op());
+        if ((hint == BranchHint::kTrue &&
+             likelyness == BranchLikelyness::kLikely) ||
+            (hint == BranchHint::kFalse &&
+             likelyness == BranchLikelyness::kUnlikely)) {
+          // The hint is already correct.
+          return;
+        }
+        new_branch_hint = likelyness == BranchLikelyness::kLikely
+                              ? BranchHint::kTrue
+                              : BranchHint::kFalse;
+        NodeProperties::ChangeOp(control_node,
+                                 common->IfDefault(new_branch_hint));
+        return;
+      }
+      case IrOpcode::kIfTrue: {
+        Node* branch = NodeProperties::GetControlInput(control_node);
+        BranchHint hint = BranchHintOf(branch->op());
+        if ((hint == BranchHint::kTrue &&
+             likelyness == BranchLikelyness::kLikely) ||
+            (hint == BranchHint::kFalse &&
+             likelyness == BranchLikelyness::kUnlikely)) {
+          // The hint is already correct.
+          return;
+        }
+        if (hint != BranchHint::kNone) {
+          // There is a hint, but it's not the correct one, which means that
+          // both branches have the same hint, so the responsible branch has to
+          // be before.
+          control_node = NodeProperties::GetControlInput(branch);
+        }
+        new_branch_hint = likelyness == BranchLikelyness::kLikely
+                              ? BranchHint::kTrue
+                              : BranchHint::kFalse;
+        responsible_branch = branch;
+        break;
+      }
+      case IrOpcode::kIfFalse: {
+        Node* branch = NodeProperties::GetControlInput(control_node);
+        BranchHint hint = BranchHintOf(branch->op());
+        if ((hint == BranchHint::kFalse &&
+             likelyness == BranchLikelyness::kLikely) ||
+            (hint == BranchHint::kTrue &&
+             likelyness == BranchLikelyness::kUnlikely)) {
+          // The hint is already correct.
+          return;
+        }
+        if (hint != BranchHint::kNone) {
+          // There is a hint, but it's not the correct one, which means that
+          // both branches have the same hint, so the responsible branch has to
+          // be before.
+          control_node = NodeProperties::GetControlInput(branch);
+        }
+        new_branch_hint = likelyness == BranchLikelyness::kLikely
+                              ? BranchHint::kFalse
+                              : BranchHint::kTrue;
+        responsible_branch = branch;
+        break;
+      }
+      case IrOpcode::kMerge:
+        for (int i = 0; i < control_node->op()->ControlInputCount(); ++i) {
+          UpdateControlHint(NodeProperties::GetControlInput(control_node, i),
+                            common, likelyness);
+        }
+        return;
+      case IrOpcode::kLoop:
+        control_node = NodeProperties::GetControlInput(control_node, 0);
+        continue;
+      case IrOpcode::kLoopExit:
+        control_node = NodeProperties::GetControlInput(control_node, 0);
+        continue;
+      case IrOpcode::kBranch:
+      case IrOpcode::kSwitch:
+        UNREACHABLE();
+      case IrOpcode::kStart:
+        return;
+      default:
+        DCHECK_EQ(1, control_node->op()->ControlInputCount());
+        control_node = NodeProperties::GetControlInput(control_node);
+        continue;
+    }
+  }
+
+  BranchHint hint = BranchHintOf(responsible_branch->op());
+  if (hint == new_branch_hint) return;
+  NodeProperties::ChangeOp(responsible_branch, common->Branch(new_branch_hint));
+}
+}  // namespace
+
+// static
+void NodeProperties::MarkControlDeferred(Node* control_node,
+                                         CommonOperatorBuilder* common) {
+  UpdateControlHint(control_node, common, BranchLikelyness::kUnlikely);
+}
+
+// static
+void NodeProperties::MarkControlNotDeferred(Node* control_node,
+                                            CommonOperatorBuilder* common) {
+  UpdateControlHint(control_node, common, BranchLikelyness::kLikely);
+}
 
 // static
 Node* NodeProperties::FindFrameStateBefore(Node* node,
