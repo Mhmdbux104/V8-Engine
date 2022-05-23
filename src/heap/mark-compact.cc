@@ -985,6 +985,7 @@ void MarkCompactCollector::Prepare() {
 #endif
 
   DCHECK(!sweeping_in_progress());
+  DCHECK(!heap_->memory_allocator()->unmapper()->IsRunning());
 
   if (!heap()->incremental_marking()->IsMarking()) {
     const auto embedder_flags = heap_->flags_for_embedder_tracer();
