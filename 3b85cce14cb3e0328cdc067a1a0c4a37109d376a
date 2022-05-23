@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d970ef00_3af8adb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-23T12:06:47Z",
+      "side": 1,
+      "message": "Jakob: PTAL overall.\nMaya: PTAL at types.h and types.cc.",
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
