@@ -418,6 +418,9 @@ class WasmGraphBuilder {
     return effect_and_control;
   }
 
+  Node* SetType(Node* node, wasm::ValueType type,
+                const wasm::WasmModule* module);
+
   // Utilities to manipulate sets of instance cache nodes.
   void InitInstanceCache(WasmInstanceCacheNodes* instance_cache);
   void PrepareInstanceCacheForLoop(WasmInstanceCacheNodes* instance_cache,
@@ -536,6 +539,9 @@ class WasmGraphBuilder {
   void BrOnI31(Node* object, Node* rtt, WasmTypeCheckConfig config,
                Node** match_control, Node** match_effect,
                Node** no_match_control, Node** no_match_effect);
+  Node* IsNull(Node* object);
+  Node* TypeGuard(Node* object, const wasm::WasmModule* module,
+                  wasm::ValueType type);
 
   bool has_simd() const { return has_simd_; }
 
@@ -691,8 +697,6 @@ class WasmGraphBuilder {
 
   void MemTypeToUintPtrOrOOBTrap(std::initializer_list<Node**> nodes,
                                  wasm::WasmCodePosition position);
-
-  Node* IsNull(Node* object);
 
   Node* AssertNotNull(Node* object, wasm::WasmCodePosition position);
 
