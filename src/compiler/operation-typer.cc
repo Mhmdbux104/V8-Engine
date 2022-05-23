@@ -763,8 +763,13 @@ Type OperationTyper::NumberDivide(Type lhs, Type rhs) {
 
   // Take into account the -0 and NaN information computed earlier.
   Type type = Type::PlainNumber();
+  if (maybe_nan) {
+    type = Type::Union(type, Type::NaN(), zone());
+  } else if (lhs.Is(Type::Unsigned32()) && rhs.Is(Type::Unsigned32())) {
+    DCHECK(!maybe_minuszero);
+    return Type::Range(0, lhs.Max(), zone());
+  }
   if (maybe_minuszero) type = Type::Union(type, Type::MinusZero(), zone());
-  if (maybe_nan) type = Type::Union(type, Type::NaN(), zone());
   return type;
 }
 
