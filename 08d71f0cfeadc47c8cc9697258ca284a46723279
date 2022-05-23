@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c6a270_02c25d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-23T18:35:32Z",
+      "side": 1,
+      "message": "@mlippautz PTALA: There were two invocations of FreeQueuedChunks in mark-compact, so I removed one call site.",
+      "revId": "08d71f0cfeadc47c8cc9697258ca284a46723279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
