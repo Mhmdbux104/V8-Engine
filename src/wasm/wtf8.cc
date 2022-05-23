@@ -4,8 +4,10 @@
 
 #include "src/wasm/wtf8.h"
 
+#include "src/strings/unicode-decoder.h"
 #include "src/strings/unicode.h"
 #include "src/third_party/utf8-decoder/generalized-utf8-decoder.h"
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {
@@ -29,6 +31,81 @@ bool Wtf8::ValidateEncoding(const byte* bytes, size_t length) {
   }
   return state == GeneralizedUtf8DfaDecoder::kAccept;
 }
+
+Wtf8Decoder::Wtf8Decoder(const base::Vector<const uint8_t>& chars)
+    : encoding_(Encoding::kAscii),
+      non_ascii_start_(NonAsciiStart(chars.begin(), chars.length())),
+      utf16_length_(non_ascii_start_) {
+  if (non_ascii_start_ == chars.length()) return;
+
+  const uint8_t* cursor = chars.begin() + non_ascii_start_;
+  const uint8_t* end = chars.begin() + chars.length();
+
+  bool is_one_byte = true;
+  auto state = GeneralizedUtf8DfaDecoder::kAccept;
+  uint32_t current = 0;
+  uint32_t previous = 0;
+
+  for (; cursor < end; cursor++) {
+    GeneralizedUtf8DfaDecoder::Decode(*cursor, &state, &current);
+    if (state < GeneralizedUtf8DfaDecoder::kAccept) {
+      DCHECK_EQ(state, GeneralizedUtf8DfaDecoder::kReject);
+      encoding_ = Encoding::kInvalid;
+      return;
+    }
+    if (state == GeneralizedUtf8DfaDecoder::kAccept) {
+      if (unibrow::Utf16::IsTrailSurrogate(current) &&
+          unibrow::Utf16::IsLeadSurrogate(previous)) {
+        encoding_ = Encoding::kInvalid;
+        return;
+      }
+      is_one_byte = is_one_byte && current <= unibrow::Latin1::kMaxChar;
+      utf16_length_++;
+      if (current > unibrow::Utf16::kMaxNonSurrogateCharCode) utf16_length_++;
+      previous = current;
+      current = 0;
+    }
+  }
+
+  if (state == GeneralizedUtf8DfaDecoder::kAccept) {
+    encoding_ = is_one_byte ? Encoding::kLatin1 : Encoding::kUtf16;
+  } else {
+    encoding_ = Encoding::kInvalid;
+  }
+}
+
+template <typename Char>
+void Wtf8Decoder::Decode(Char* out, const base::Vector<const uint8_t>& data) {
+  DCHECK(is_valid());
+  CopyChars(out, data.begin(), non_ascii_start_);
+
+  out += non_ascii_start_;
+
+  auto state = GeneralizedUtf8DfaDecoder::kAccept;
+  uint32_t t = 0;
+  const uint8_t* cursor = data.begin() + non_ascii_start_;
+  const uint8_t* end = data.begin() + data.length();
+
+  for (; cursor < end; cursor++) {
+    GeneralizedUtf8DfaDecoder::Decode(*cursor, &state, &t);
+    if (state == GeneralizedUtf8DfaDecoder::kAccept) {
+      if (sizeof(Char) == 1 || t <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
+        *(out++) = static_cast<Char>(t);
+      } else {
+        *(out++) = unibrow::Utf16::LeadSurrogate(t);
+        *(out++) = unibrow::Utf16::TrailSurrogate(t);
+      }
+      t = 0;
+    }
+  }
+  DCHECK_EQ(state, GeneralizedUtf8DfaDecoder::kAccept);
+}
+
+template void Wtf8Decoder::Decode(uint8_t* out,
+                                  const base::Vector<const uint8_t>& data);
+
+template void Wtf8Decoder::Decode(uint16_t* out,
+                                  const base::Vector<const uint8_t>& data);
 
 }  // namespace wasm
 }  // namespace internal
