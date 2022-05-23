@@ -33,6 +33,24 @@
       "message": "There are more issues with having young generation strings (due to --always-use-forwarding-table) and parallel GCs from different client isolates.\nI think the easiest/best solution is to just don\u0027t use the forwarding table for all strings when we share the string table.\nGoing to create a CL for that.",
       "revId": "94606efc95fbcd5b21abfda455e578e1f1ab9432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f415f646_dd9c8558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-23T14:47:48Z",
+      "side": 1,
+      "message": "Is the Isolate check insufficient for the parallel GCs? Seems like it should be safe to only attempt to update the strings from your own Isolate.",
+      "parentUuid": "737c8436_4bf62e8f",
+      "revId": "94606efc95fbcd5b21abfda455e578e1f1ab9432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
