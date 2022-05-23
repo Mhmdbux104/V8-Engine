@@ -728,16 +728,46 @@ class RepresentationSelector {
     }
 
     // Perform the final replacements.
-    for (NodeVector::iterator i = replacements_.begin();
-         i != replacements_.end(); ++i) {
-      Node* node = *i;
-      Node* replacement = *(++i);
-      node->ReplaceUses(replacement);
-      node->Kill();
-      // We also need to replace the node in the rest of the vector.
-      for (NodeVector::iterator j = i + 1; j != replacements_.end(); ++j) {
-        ++j;
-        if (*j == node) *j = replacement;
+#if 0
+    if (verification_enabled()) {
+      count_ = graph()->NodeCount();
+      info_.resize(count_);
+      for (NodeVector::iterator i = replacements_.begin();
+           i != replacements_.end(); ++i) {
+        Node* node = *i;
+        Node* replacement = *(++i);
+        // Preserve feedback type.
+        if (replacement->opcode() != IrOpcode::kSLVerifierHint) {
+          Type feedback_type = GetInfo(node)->feedback_type();
+          Type replacement_type = GetInfo(replacement)->feedback_type();
+          if (replacement_type.IsInvalid() ||
+              !replacement_type.Equals(feedback_type)) {
+            replacement =
+                InsertTypeOverrideForVerifier(feedback_type, replacement);
+          }
+        }
+        node->ReplaceUses(replacement);
+        node->Kill();
+        // We also need to replace the node in the rest of the vector.
+        for (NodeVector::iterator j = i + 1; j != replacements_.end(); ++j) {
+          ++j;
+          if (*j == node) *j = replacement;
+        }
+      }
+    } else
+#endif
+    {
+      for (NodeVector::iterator i = replacements_.begin();
+           i != replacements_.end(); ++i) {
+        Node* node = *i;
+        Node* replacement = *(++i);
+        node->ReplaceUses(replacement);
+        node->Kill();
+        // We also need to replace the node in the rest of the vector.
+        for (NodeVector::iterator j = i + 1; j != replacements_.end(); ++j) {
+          ++j;
+          if (*j == node) *j = replacement;
+        }
       }
     }
   }
@@ -767,7 +797,7 @@ class RepresentationSelector {
       TurboJsonFile json_of(info, std::ios_base::app);
       JSONGraphWriter writer(json_of, graph(), source_positions_,
                              node_origins_);
-      writer.PrintPhase("V8.TFSimplifiedLowering [after retype]");
+      writer.PrintPhase("V8.TFSimplifiedLowering [after lower]");
     }
 
     // Verify all nodes.
@@ -797,7 +827,6 @@ class RepresentationSelector {
     RunPropagatePhase();
     RunRetypePhase();
     RunLowerPhase(lowering);
-
     if (verification_enabled()) {
       RunVerifyPhase(lowering->info_);
     }

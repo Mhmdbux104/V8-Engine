@@ -746,6 +746,10 @@ Type OperationTyper::NumberDivide(Type lhs, Type rhs) {
   if (lhs.IsNone() || rhs.IsNone()) return Type::None();
   if (lhs.Is(Type::NaN()) || rhs.Is(Type::NaN())) return Type::NaN();
 
+  if (lhs.Is(Type::Unsigned32()) && rhs.Is(Type::Unsigned32())) {
+    return Type::Range(0, lhs.Max(), zone());
+  }
+
   // Division is tricky, so all we do is try ruling out -0 and NaN.
   bool maybe_nan = lhs.Maybe(Type::NaN()) || rhs.Maybe(cache_->kZeroish) ||
                    ((lhs.Min() == -V8_INFINITY || lhs.Max() == +V8_INFINITY) &&

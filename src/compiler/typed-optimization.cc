@@ -334,9 +334,11 @@ Reduction TypedOptimization::ReduceNumberFloor(Node* node) {
       // as the truncated result must be lower than {lhs}'s maximum
       // value (note that {rhs} cannot be less than 1 due to the
       // plain-number type constraint on the {node}).
+      Type result_type = Type::Range(0, lhs_type.Max(), graph()->zone());
+      // The NumberDivide node should already be typed appropriately.
+      DCHECK(NodeProperties::GetType(input).Is(result_type));
       NodeProperties::ChangeOp(node, simplified()->NumberToUint32());
-      NodeProperties::SetType(node,
-                              Type::Range(0, lhs_type.Max(), graph()->zone()));
+      NodeProperties::SetType(node, result_type);
       return Changed(node);
     }
   }
