@@ -5422,9 +5422,7 @@ Node* WasmGraphBuilder::RefTest(Node* object, Node* rtt,
 Node* WasmGraphBuilder::RefCast(Node* object, Node* rtt,
                                 WasmTypeCheckConfig config,
                                 wasm::WasmCodePosition position) {
-  return FLAG_experimental_wasm_assume_ref_cast_succeeds
-             ? object
-             : gasm_->WasmTypeCast(object, rtt, config);
+  return gasm_->WasmTypeCast(object, rtt, config);
 }
 
 void WasmGraphBuilder::BrOnCast(Node* object, Node* rtt,
@@ -5553,6 +5551,13 @@ void WasmGraphBuilder::BrOnI31(Node* object, Node* /* rtt */,
   SetControl(*no_match_control);
   *match_effect = effect();
   *no_match_effect = effect();
+}
+
+Node* WasmGraphBuilder::TypeGuard(Node* object, const wasm::WasmModule* module,
+                                  wasm::ValueType type) {
+  return SetEffect(graph()->NewNode(
+      mcgraph()->common()->TypeGuard(Type::Wasm(type, module, graph()->zone())),
+      object, effect(), control()));
 }
 
 Node* WasmGraphBuilder::StructGet(Node* struct_object,
@@ -5708,6 +5713,17 @@ Node* WasmGraphBuilder::I31GetU(Node* input) {
   DCHECK(SmiValuesAre32Bits());
   return gasm_->BuildTruncateIntPtrToInt32(
       gasm_->WordShr(input, gasm_->IntPtrConstant(kI31To32BitSmiShift)));
+}
+
+Node* WasmGraphBuilder::SetType(Node* node, wasm::ValueType type,
+                                const wasm::WasmModule* module) {
+  // We might set the type twice since some nodes are cached in the graph
+  // assembler. Make sure to never change the type.
+  DCHECK(!compiler::NodeProperties::IsTyped(node) ||
+         compiler::NodeProperties::GetType(node).AsWasm().type == type);
+  compiler::NodeProperties::SetType(
+      node, compiler::Type::Wasm(type, module, graph_zone()));
+  return node;
 }
 
 class WasmDecorator final : public GraphDecorator {

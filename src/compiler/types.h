@@ -15,6 +15,9 @@
 
 namespace v8 {
 namespace internal {
+namespace wasm {
+struct TypeInModule;
+}
 namespace compiler {
 
 // SUMMARY
@@ -95,7 +98,7 @@ namespace compiler {
 
 // clang-format off
 
-#define INTERNAL_BITSET_TYPE_LIST(V)                                      \
+#define INTERNAL_BITSET_TYPE_LIST(V)    \
   V(OtherUnsigned31, uint64_t{1} << 1)  \
   V(OtherUnsigned32, uint64_t{1} << 2)  \
   V(OtherSigned32,   uint64_t{1} << 3)  \
@@ -305,7 +308,14 @@ class TypeBase {
  protected:
   friend class Type;
 
-  enum Kind { kHeapConstant, kOtherNumberConstant, kTuple, kUnion, kRange };
+  enum Kind {
+    kHeapConstant,
+    kOtherNumberConstant,
+    kTuple,
+    kUnion,
+    kRange,
+    kWasm
+  };
 
   Kind kind() const { return kind_; }
   explicit TypeBase(Kind kind) : kind_(kind) {}
@@ -367,6 +377,23 @@ class RangeType : public TypeBase {
   Limits limits_;
 };
 
+class WasmType : public TypeBase {
+ public:
+  static WasmType* New(wasm::ValueType value_type,
+                       const wasm::WasmModule* module, Zone* zone) {
+    return zone->New<WasmType>(value_type, module);
+  }
+  wasm::ValueType value_type() const { return value_type_; }
+  const wasm::WasmModule* module() const { return module_; }
+
+ private:
+  friend Zone;
+  explicit WasmType(wasm::ValueType value_type, const wasm::WasmModule* module)
+      : TypeBase(kWasm), value_type_(value_type), module_(module) {}
+  wasm::ValueType value_type_;
+  const wasm::WasmModule* module_;
+};
+
 // -----------------------------------------------------------------------------
 // The actual type.
 
@@ -393,6 +420,9 @@ class V8_EXPORT_PRIVATE Type {
 
   static Type Union(Type type1, Type type2, Zone* zone);
   static Type Intersect(Type type1, Type type2, Zone* zone);
+  static Type Wasm(wasm::ValueType value_type, const wasm::WasmModule* module,
+                   Zone* zone);
+  static Type Wasm(wasm::TypeInModule type_in_module, Zone* zone);
 
   static Type For(MapRef const& type) {
     return NewBitset(BitsetType::ExpandInternals(BitsetType::Lub(type)));
@@ -416,6 +446,7 @@ class V8_EXPORT_PRIVATE Type {
     return IsKind(TypeBase::kOtherNumberConstant);
   }
   bool IsTuple() const { return IsKind(TypeBase::kTuple); }
+  bool IsWasm() const { return IsKind(TypeBase::kWasm); }
 
   bool IsSingleton() const {
     if (IsNone()) return false;
@@ -431,6 +462,7 @@ class V8_EXPORT_PRIVATE Type {
   const OtherNumberConstantType* AsOtherNumberConstant() const;
   const RangeType* AsRange() const;
   const TupleType* AsTuple() const;
+  wasm::TypeInModule AsWasm() const;
 
   // Minimum and maximum of a numeric type.
   // These functions do not distinguish between -0 and +0.  NaN is ignored.
