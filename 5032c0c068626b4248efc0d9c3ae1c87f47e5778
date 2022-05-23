@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "5032c0c068626b4248efc0d9c3ae1c87f47e5778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51aaf70_a8411c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-23T10:59:26Z",
+      "side": 1,
+      "message": "LGTM if you address the comment below.",
+      "revId": "5032c0c068626b4248efc0d9c3ae1c87f47e5778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b28371_484d7921",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-23T10:59:26Z",
+      "side": 1,
+      "message": "This check is useless, because it\u0027s tautologically true. I think you mean:\n\n  size_t byte_length_size \u003d buffer.GetByteLength();\n  CHECK_LE(byte_length_size, size_t{std::numeric_limits\u003cint32_t\u003e::max()});\n  int32_t byte_length \u003d static_cast\u003cint32_t\u003e(byte_length_size);\n\n(Unrelated thought: would we want to fail gracefully, i.e. not crash when a large buffer comes along?)",
+      "range": {
+        "startLine": 522,
+        "startChar": 8,
+        "endLine": 522,
+        "endChar": 67
+      },
+      "revId": "5032c0c068626b4248efc0d9c3ae1c87f47e5778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
