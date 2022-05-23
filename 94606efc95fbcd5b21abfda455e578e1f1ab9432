@@ -51,6 +51,24 @@
       "parentUuid": "737c8436_4bf62e8f",
       "revId": "94606efc95fbcd5b21abfda455e578e1f1ab9432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4792bd6b_44c5cb6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-05-23T15:23:37Z",
+      "side": 1,
+      "message": "The issue I looked at today was different (OLD_TO_OLD vs OLD_TO_SHARED remembered set). But the root cause of all these issues is that we access the forwarding table from shared GCs in client isolates, and that was only introduced to \"support\" young generation strings in the forwarding table for the --always-use-string-forwarding-table flag.",
+      "parentUuid": "f415f646_dd9c8558",
+      "revId": "94606efc95fbcd5b21abfda455e578e1f1ab9432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
