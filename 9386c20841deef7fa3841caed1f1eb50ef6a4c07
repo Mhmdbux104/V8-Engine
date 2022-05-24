@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3865f57a_cfa5c682",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-24T14:08:24Z",
+      "side": 1,
+      "message": "Dead code?",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2499451a_e7d2e5d1",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-24T14:08:24Z",
+      "side": 1,
+      "message": "`Heap_CombinedGenerationalAndSharedBarrierSlow()`",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59df826c_bf32aeb5",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-24T14:08:24Z",
+      "side": 1,
+      "message": "`Heap_CombinedGenerationalAndSharedEphemeronBarrierSlow()`",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485ecf07_37739149",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-24T14:08:24Z",
+      "side": 1,
+      "message": "IsYoungOrSharedChunk()",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1cc426_3a46470d",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-24T14:08:24Z",
+      "side": 1,
+      "message": "This can be moved down.",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
