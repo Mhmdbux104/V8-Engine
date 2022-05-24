@@ -415,6 +415,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
   BuildGenericBinarySmiOperationNode<kOperation>();
 }
 
+template <typename CompareControlNode>
 bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
                                                         ValueNode* left,
                                                         ValueNode* right) {
@@ -442,6 +443,7 @@ bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
         return false;
       }
       false_offset = iterator_.GetJumpTargetOffset();
+      DCHECK(!GetInLivenessFor(false_offset)->AccumulatorIsLive());
       break;
     case interpreter::Bytecode::kJumpIfTrue:
     case interpreter::Bytecode::kJumpIfTrueConstant:
@@ -464,7 +466,7 @@ bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
       return false;
   }
 
-  BasicBlock* block = FinishBlock<BranchIfInt32Compare>(
+  BasicBlock* block = FinishBlock<CompareControlNode>(
       next_offset(), {left, right}, operation, &jump_targets_[true_offset],
       &jump_targets_[false_offset]);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
@@ -484,7 +486,8 @@ void MaglevGraphBuilder::VisitCompareOperation() {
           left = LoadRegisterInt32(0);
           right = GetAccumulatorInt32();
         }
-        if (TryBuildCompareOperationBranch(kOperation, left, right)) {
+        if (TryBuildCompareOperationBranch<BranchIfInt32Compare>(kOperation,
+                                                                 left, right)) {
           return;
         }
         SetAccumulator(
@@ -502,6 +505,28 @@ void MaglevGraphBuilder::VisitCompareOperation() {
         //   // for operations that deal with bits rather than numbers).
         //   BuildInt32BinaryOperationNode<kOperation>();
         //   return;
+      }
+      break;
+    case CompareOperationHint::kInternalizedString:
+      if (kOperation == Operation::kEqual ||
+          kOperation == Operation::kStrictEqual) {
+        ValueNode *left, *right;
+        if (IsRegisterEqualToAccumulator(0)) {
+          left = right = LoadRegisterTagged(0);
+        } else {
+          left = LoadRegisterTagged(0);
+          right = GetAccumulatorTagged();
+        }
+        // TODO(cbruni): add instance-type checks
+        compiler::MapRef internalized_string_map = compiler::MakeRef(
+            broker(),
+            ReadOnlyRoots(local_isolate()).one_byte_internalized_string_map());
+        AddNewNode<CheckMaps>({left}, internalized_string_map);
+        AddNewNode<CheckMaps>({right}, internalized_string_map);
+        if (TryBuildCompareOperationBranch<BranchIfReferenceCompare>(
+                kOperation, left, right)) {
+          return;
+        }
       }
       break;
     default:
