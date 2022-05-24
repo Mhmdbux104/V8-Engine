@@ -5696,6 +5696,12 @@ Node* WasmGraphBuilder::StringNewWtf8(uint32_t memory, Node* index,
                             gasm_->Uint32Constant(memory), index, length);
 }
 
+Node* WasmGraphBuilder::StringNewWtf16(uint32_t memory, Node* index,
+                                       Node* length) {
+  return gasm_->CallBuiltin(Builtin::kWasmStringNewWtf16, Operator::kNoDeopt,
+                            gasm_->Uint32Constant(memory), index, length);
+}
+
 // 1 bit V8 Smi tag, 31 bits V8 Smi shift, 1 bit i31ref high-bit truncation.
 constexpr int kI31To32BitSmiShift = 33;
 

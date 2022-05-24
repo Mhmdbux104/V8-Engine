@@ -40,6 +40,8 @@ extern runtime WasmArrayInitFromData(
     Context, WasmInstanceObject, Smi, Smi, Smi, Map): Object;
 extern runtime WasmStringNewWtf8(
     Context, WasmInstanceObject, Smi, Smi, Smi): Object;
+extern runtime WasmStringNewWtf16(
+    Context, WasmInstanceObject, Smi, Smi, Smi): Object;
 }
 
 namespace unsafe {
@@ -805,6 +807,13 @@ builtin WasmStringNewWtf8(
     memory: uint32, offset: uint32, length: uint32): Object {
   const instance = LoadInstanceFromFrame();
   tail runtime::WasmStringNewWtf8(
+      LoadContextFromInstance(instance), instance, SmiFromUint32(memory),
+      SmiFromUint32(offset), SmiFromUint32(length));
+}
+builtin WasmStringNewWtf16(
+    memory: uint32, offset: uint32, length: uint32): Object {
+  const instance = LoadInstanceFromFrame();
+  tail runtime::WasmStringNewWtf16(
       LoadContextFromInstance(instance), instance, SmiFromUint32(memory),
       SmiFromUint32(offset), SmiFromUint32(length));
 }
