@@ -29,11 +29,19 @@ TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate,
 Address TurboAssemblerBase::BuiltinEntry(Builtin builtin) {
   DCHECK(Builtins::IsBuiltinId(builtin));
   if (isolate_ != nullptr) {
-    Address entry =
-        isolate_->builtin_entry_table()[static_cast<int32_t>(builtin)];
-    DCHECK_EQ(entry, EmbeddedData::FromBlob(isolate_).InstructionStartOfBuiltin(
-                         builtin));
-    return entry;
+    if (V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL) {
+      Address entry =
+          reinterpret_cast<Address>(isolate_->builtins_jump_table()) +
+          Builtins::ToInt(builtin) * kBuiltinTrampolineSize;
+      return entry;
+    } else {
+      Address entry =
+          isolate_->builtin_entry_table()[static_cast<int32_t>(builtin)];
+      DCHECK_EQ(
+          entry,
+          EmbeddedData::FromBlob(isolate_).InstructionStartOfBuiltin(builtin));
+      return entry;
+    }
   }
   EmbeddedData d = EmbeddedData::FromBlob();
   return d.InstructionStartOfBuiltin(builtin);

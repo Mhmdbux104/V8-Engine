@@ -36,6 +36,12 @@ constexpr uint8_t kLoadLiteralScaleLog2 = 2;
 constexpr uint8_t kLoadLiteralScale = 1 << kLoadLiteralScaleLog2;
 constexpr int kMaxLoadLiteralRange = 1 * MB;
 
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+constexpr size_t kBuiltinTrampolineSize = 3 * kSystemPointerSize;
+#else
+constexpr size_t kBuiltinTrampolineSize = 2 * kSystemPointerSize;
+#endif
+
 const int kNumberOfRegisters = 32;
 const int kNumberOfVRegisters = 32;
 // Callee saved registers are x19-x28.

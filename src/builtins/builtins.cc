@@ -10,6 +10,7 @@
 #include "src/codegen/callable.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/common/globals.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/isolate.h"
 #include "src/interpreter/bytecodes.h"
@@ -373,7 +374,25 @@ class OffHeapTrampolineGenerator {
               CodeObjectRequired::kYes,
               ExternalAssemblerBuffer(buffer_, kBufferSize)) {}
 
-  CodeDesc Generate(Address off_heap_entry, TrampolineType type) {
+  explicit OffHeapTrampolineGenerator(Isolate* isolate, byte* buffer,
+                                      int buffer_size)
+      : isolate_(isolate),
+        masm_(isolate, JumpTableAssemblerOptions(), CodeObjectRequired::kNo,
+              ExternalAssemblerBuffer(buffer, buffer_size)) {}
+
+  void GenerateTrampolineTableEntry(Address off_heap_entry, Builtin builtin) {
+    // Generate replacement code that simply tail-calls the off-heap code.
+    DCHECK(!masm_.has_frame());
+    {
+      FrameScope scope(&masm_, StackFrame::NO_FRAME_TYPE);
+      masm_.CodeEntry();
+      masm_.JumpToOffHeapInstructionStream(off_heap_entry, RelocInfo::NO_INFO);
+      masm_.Align(kBuiltinTrampolineSize);
+    }
+  }
+
+  void GenerateTrampoline(Address off_heap_entry, TrampolineType type,
+                          Builtin builtin) {
     // Generate replacement code that simply tail-calls the off-heap code.
     DCHECK(!masm_.has_frame());
     {
@@ -385,16 +404,34 @@ class OffHeapTrampolineGenerator {
         DCHECK_EQ(type, TrampolineType::kAbort);
         masm_.Trap();
       }
+      masm_.Align(kBuiltinTrampolineSize);
     }
+  }
 
+  CodeDesc GetCode() {
     CodeDesc desc;
     masm_.GetCode(isolate_, &desc);
     return desc;
   }
 
+  CodeDesc Generate(Address off_heap_entry, TrampolineType type) {
+    GenerateTrampoline(off_heap_entry, type, Builtin::kNoBuiltinId);
+    return GetCode();
+  }
+
   Handle<HeapObject> CodeObject() { return masm_.CodeObject(); }
 
  private:
+  static AssemblerOptions JumpTableAssemblerOptions() {
+    AssemblerOptions options;
+    // AssemblerOptions options = AssemblerOptions::Default(isolate);
+    // Off-heap trampolines may not contain any metadata since their metadata
+    // offsets refer to the off-heap metadata area.
+    options.emit_code_comments = false;
+    options.disable_reloc_info_for_patching = true;
+    return options;
+  }
+
   Isolate* isolate_;
   // Enough to fit the single jmp.
   static constexpr int kBufferSize = 256;
@@ -426,6 +463,27 @@ Handle<Code> Builtins::GenerateOffHeapTrampolineFor(
       .set_self_reference(generator.CodeObject())
       .set_is_executable(generate_jump_to_instruction_stream)
       .Build();
+}
+
+// static
+void Builtins::GenerateOffHeapTrampolineJumpTable(Isolate* isolate,
+                                                  byte* buffer,
+                                                  int buffer_size) {
+  DCHECK_NOT_NULL(isolate->embedded_blob_code());
+  DCHECK_NE(0, isolate->embedded_blob_code_size());
+
+  OffHeapTrampolineGenerator generator(isolate, buffer, buffer_size);
+
+  EmbeddedData d = EmbeddedData::FromBlob();
+
+  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+       ++builtin) {
+    Address instruction_start = d.InstructionStartOfBuiltin(builtin);
+    generator.GenerateTrampolineTableEntry(instruction_start, builtin);
+  }
+
+  CodeDesc desc = generator.GetCode();
+  USE(desc);
 }
 
 // static

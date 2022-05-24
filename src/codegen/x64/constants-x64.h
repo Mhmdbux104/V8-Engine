@@ -16,6 +16,9 @@ namespace internal {
 constexpr int kRootRegisterBias = kSystemPointerSize == kTaggedSize ? 128 : 0;
 
 constexpr size_t kMaxPCRelativeCodeRangeInMB = 2048;
+
+constexpr size_t kBuiltinTrampolineSize = 2 * kSystemPointerSize;
+
 }  // namespace internal
 }  // namespace v8
 

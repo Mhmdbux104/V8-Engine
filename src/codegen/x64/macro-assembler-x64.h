@@ -789,7 +789,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void PopQuad(Operand dst);
 
   // Generates a trampoline to jump to the off-heap instruction stream.
-  void JumpToOffHeapInstructionStream(Address entry);
+  void JumpToOffHeapInstructionStream(
+      Address entry, RelocInfo::Mode rmode = RelocInfo::OFF_HEAP_TARGET);
 
   // Compare object type for heap object.
   // Always use unsigned comparisons: above and below, not less and greater.

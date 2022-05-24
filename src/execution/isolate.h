@@ -1736,6 +1736,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   uint32_t embedded_blob_code_size() const;
   const uint8_t* embedded_blob_data() const;
   uint32_t embedded_blob_data_size() const;
+  const uint8_t* builtins_jump_table() const;
+  uint32_t builtins_jump_table_size() const;
 
   // Returns true if short bultin calls optimization is enabled for the Isolate.
   bool is_short_builtin_calls_enabled() const {
@@ -2358,6 +2360,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   uint32_t embedded_blob_code_size_ = 0;
   const uint8_t* embedded_blob_data_ = nullptr;
   uint32_t embedded_blob_data_size_ = 0;
+  const uint8_t* builtins_jump_table_ = nullptr;
+  uint32_t builtins_jump_table_size_ = 0;
 
   v8::ArrayBuffer::Allocator* array_buffer_allocator_ = nullptr;
   std::shared_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator_shared_;

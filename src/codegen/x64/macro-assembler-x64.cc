@@ -16,6 +16,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/register-configuration.h"
 #include "src/codegen/string-constants.h"
+#include "src/codegen/x64/assembler-x64-inl.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/codegen/x64/register-x64.h"
 #include "src/common/globals.h"
@@ -1849,9 +1850,18 @@ void TurboAssembler::Jump(Handle<CodeT> code_object, RelocInfo::Mode rmode,
   j(cc, code_object, rmode);
 }
 
-void MacroAssembler::JumpToOffHeapInstructionStream(Address entry) {
-  Move(kOffHeapTrampolineRegister, entry, RelocInfo::OFF_HEAP_TARGET);
-  jmp(kOffHeapTrampolineRegister);
+void MacroAssembler::JumpToOffHeapInstructionStream(Address entry,
+                                                    RelocInfo::Mode rmode) {
+  if (V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL && rmode == RelocInfo::NO_INFO) {
+    Label target_value;
+    jmp(Operand(&target_value));
+    bind(&target_value);
+    emitq(entry);
+  } else {
+    DCHECK_EQ(rmode, RelocInfo::OFF_HEAP_TARGET);
+    Move(kOffHeapTrampolineRegister, entry, RelocInfo::OFF_HEAP_TARGET);
+    jmp(kOffHeapTrampolineRegister);
+  }
 }
 
 void TurboAssembler::Call(ExternalReference ext) {

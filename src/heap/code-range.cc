@@ -176,6 +176,74 @@ void CodeRange::Free() {
   }
 }
 
+uint8_t* CodeRange::CreateBuiltinsTrampolineJumpTable(Isolate* isolate) {
+  base::MutexGuard guard(&remap_embedded_builtins_mutex_);
+
+  // Remap embedded builtins into the end of the address range controlled by
+  // the BoundedPageAllocator.
+  const base::AddressRegion code_region(page_allocator()->begin(),
+                                        page_allocator()->size());
+  CHECK_NE(code_region.begin(), kNullAddress);
+  CHECK(!code_region.is_empty());
+
+  uint8_t* builtins_jump_table =
+      builtins_jump_table_.load(std::memory_order_acquire);
+  if (builtins_jump_table) {
+    return builtins_jump_table;
+  }
+
+  size_t builtins_jump_table_size =
+      Builtins::kBuiltinCount * kBuiltinTrampolineSize;
+
+  const size_t kAllocatePageSize = page_allocator()->AllocatePageSize();
+  const size_t kCommitPageSize = page_allocator()->CommitPageSize();
+  size_t allocate_code_size =
+      RoundUp(builtins_jump_table_size, kAllocatePageSize);
+
+  // Allocate the re-embedded code blob in the end.
+  void* hint = reinterpret_cast<void*>(code_region.end() - allocate_code_size);
+
+  builtins_jump_table =
+      reinterpret_cast<uint8_t*>(page_allocator()->AllocatePages(
+          hint, allocate_code_size, kAllocatePageSize,
+          PageAllocator::kNoAccess));
+
+  if (!builtins_jump_table) {
+    V8::FatalProcessOutOfMemory(
+        isolate, "Can't allocate space for re-embedded builtins");
+  }
+
+  size_t code_size = RoundUp(builtins_jump_table_size, kCommitPageSize);
+
+  if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT) {
+    if (!page_allocator()->RecommitPages(builtins_jump_table, code_size,
+                                         PageAllocator::kReadWriteExecute)) {
+      V8::FatalProcessOutOfMemory(isolate,
+                                  "Re-embedded builtins: recommit pages");
+    }
+    RwxMemoryWriteScope rwx_write_scope(
+        "Enable write access to copy the blob code into the code range");
+    Builtins::GenerateOffHeapTrampolineJumpTable(isolate, builtins_jump_table,
+                                                 static_cast<int>(code_size));
+  } else {
+    if (!page_allocator()->SetPermissions(builtins_jump_table, code_size,
+                                          PageAllocator::kReadWrite)) {
+      V8::FatalProcessOutOfMemory(isolate,
+                                  "Re-embedded builtins: set permissions");
+    }
+    Builtins::GenerateOffHeapTrampolineJumpTable(isolate, builtins_jump_table,
+                                                 static_cast<int>(code_size));
+
+    if (!page_allocator()->SetPermissions(builtins_jump_table, code_size,
+                                          PageAllocator::kReadExecute)) {
+      V8::FatalProcessOutOfMemory(isolate,
+                                  "Re-embedded builtins: set permissions");
+    }
+  }
+  builtins_jump_table_.store(builtins_jump_table, std::memory_order_release);
+  return builtins_jump_table;
+}
+
 uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
                                           const uint8_t* embedded_blob_code,
                                           size_t embedded_blob_code_size) {

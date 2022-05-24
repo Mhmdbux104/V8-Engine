@@ -120,9 +120,11 @@ static_assert(V8_DEFAULT_STACK_SIZE_KB * KB +
 // - short builtin calls feature is enabled while pointer compression is not.
 #if (defined(V8_SHORT_BUILTIN_CALLS) && !defined(V8_COMPRESS_POINTERS)) || \
     defined(V8_EXTERNAL_CODE_SPACE)
-#define V8_ENABLE_NEAR_CODE_RANGE_BOOL true
+#define V8_ENABLE_NEAR_CODE_RANGE_BOOL false /* true */
+#define V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL true
 #else
 #define V8_ENABLE_NEAR_CODE_RANGE_BOOL false
+#define V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL false
 #endif
 
 // This constant is used for detecting whether the machine has >= 4GB of

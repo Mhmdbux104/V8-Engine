@@ -241,6 +241,9 @@ class Builtins {
       Isolate* isolate, Address off_heap_entry, int32_t kind_specific_flags,
       bool generate_jump_to_instruction_stream);
 
+  static void GenerateOffHeapTrampolineJumpTable(Isolate* isolate, byte* buffer,
+                                                 int buffer_size);
+
   // Generate the RelocInfo ByteArray that would be generated for an offheap
   // trampoline.
   static Handle<ByteArray> GenerateOffHeapTrampolineRelocInfo(Isolate* isolate);

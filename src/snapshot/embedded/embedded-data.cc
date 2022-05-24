@@ -91,6 +91,19 @@ Builtin OffHeapInstructionStream::TryLookupCode(Isolate* isolate,
   if (isolate->embedded_blob_code() == nullptr) return Builtin::kNoBuiltinId;
   DCHECK_NOT_NULL(Isolate::CurrentEmbeddedBlobCode());
 
+  if (V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL) {
+    // Check if it's one of the builtins trapolines
+    Address builtins_jump_table =
+        reinterpret_cast<Address>(isolate->builtins_jump_table());
+    Address builtins_jump_table_end =
+        builtins_jump_table + Builtins::kBuiltinCount * kBuiltinTrampolineSize;
+    if (builtins_jump_table <= address && address < builtins_jump_table_end) {
+      Builtin builtin = static_cast<Builtin>((address - builtins_jump_table) /
+                                             kBuiltinTrampolineSize);
+      return builtin;
+    }
+  }
+
   Builtin builtin = i::TryLookupCode(EmbeddedData::FromBlob(isolate), address);
 
   if (isolate->is_short_builtin_calls_enabled() &&

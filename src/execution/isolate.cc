@@ -353,6 +353,12 @@ const uint8_t* Isolate::embedded_blob_data() const {
 uint32_t Isolate::embedded_blob_data_size() const {
   return embedded_blob_data_size_;
 }
+const uint8_t* Isolate::builtins_jump_table() const {
+  return builtins_jump_table_;
+}
+uint32_t Isolate::builtins_jump_table_size() const {
+  return builtins_jump_table_size_;
+}
 
 // static
 const uint8_t* Isolate::CurrentEmbeddedBlobCode() {
@@ -3766,9 +3772,20 @@ void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
   CHECK_NE(embedded_blob_code_size_, 0);
 
   DCHECK_NOT_NULL(heap_.code_range_);
-  embedded_blob_code_ = heap_.code_range_->RemapEmbeddedBuiltins(
-      this, embedded_blob_code_, embedded_blob_code_size_);
-  CHECK_NOT_NULL(embedded_blob_code_);
+
+  if (V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL) {
+    builtins_jump_table_size_ =
+        Builtins::kBuiltinCount * kBuiltinTrampolineSize;
+    builtins_jump_table_ =
+        heap_.code_range_->CreateBuiltinsTrampolineJumpTable(this);
+    CHECK_NOT_NULL(builtins_jump_table_);
+
+  } else {
+    embedded_blob_code_ = heap_.code_range_->RemapEmbeddedBuiltins(
+        this, embedded_blob_code_, embedded_blob_code_size_);
+    CHECK_NOT_NULL(embedded_blob_code_);
+  }
+
   // The un-embedded code blob is already a part of the registered code range
   // so it's not necessary to register it again.
 }
@@ -4012,16 +4029,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 
   if (V8_SHORT_BUILTIN_CALLS_BOOL && FLAG_short_builtin_calls) {
-#if defined(V8_OS_ANDROID)
-    // On Android, the check is not operative to detect memory, and re-embedded
-    // builtins don't have a memory cost.
     is_short_builtin_calls_enabled_ = true;
-#else
-    // Check if the system has more than 4GB of physical memory by comparing the
-    // old space size with respective threshold value.
-    is_short_builtin_calls_enabled_ = (heap_.MaxOldGenerationSize() >=
-                                       kShortBuiltinCallsOldSpaceSizeThreshold);
-#endif  // defined(V8_OS_ANDROID)
     // Additionally, enable if there is already a process-wide CodeRange that
     // has re-embedded builtins.
     if (COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) {

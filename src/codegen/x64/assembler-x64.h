@@ -2120,10 +2120,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // code emission
   void GrowBuffer();
 
+ public:
   void emit(byte x) { *pc_++ = x; }
   inline void emitl(uint32_t x);
   inline void emitq(uint64_t x);
   inline void emitw(uint16_t x);
+
+ private:
   inline void emit_runtime_entry(Address entry, RelocInfo::Mode rmode);
   inline void emit(Immediate x);
   inline void emit(Immediate64 x);

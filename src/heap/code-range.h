@@ -129,6 +129,8 @@ class CodeRange final : public VirtualMemoryCage {
                                  const uint8_t* embedded_blob_code,
                                  size_t embedded_blob_code_size);
 
+  uint8_t* CreateBuiltinsTrampolineJumpTable(Isolate* isolate);
+
   static std::shared_ptr<CodeRange> EnsureProcessWideCodeRange(
       v8::PageAllocator* page_allocator, size_t requested_size);
 
@@ -140,6 +142,8 @@ class CodeRange final : public VirtualMemoryCage {
   // Used when short builtin calls are enabled, where embedded builtins are
   // copied into the CodeRange so calls can be nearer.
   std::atomic<uint8_t*> embedded_blob_code_copy_{nullptr};
+
+  std::atomic<uint8_t*> builtins_jump_table_{nullptr};
 
   // When sharing a CodeRange among Isolates, calls to RemapEmbeddedBuiltins may
   // race during Isolate::Init.

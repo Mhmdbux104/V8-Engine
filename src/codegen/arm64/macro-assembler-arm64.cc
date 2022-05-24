@@ -1696,9 +1696,23 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& builtin,
   Jump(code, RelocInfo::CODE_TARGET);
 }
 
-void MacroAssembler::JumpToOffHeapInstructionStream(Address entry) {
-  Ldr(kOffHeapTrampolineRegister, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
-  Br(kOffHeapTrampolineRegister);
+void MacroAssembler::JumpToOffHeapInstructionStream(Address entry,
+                                                    RelocInfo::Mode rmode) {
+  if (V8_ENABLE_BUILTIN_TRAMPOLINES_BOOL && rmode == RelocInfo::NO_INFO) {
+    int kOffset = ENABLE_CONTROL_FLOW_INTEGRITY_BOOL ? 3 : 2;
+    // Load from [pc + kOffset * kInstrSize] to {kTmpReg}, then branch there.
+    ldr_pcrel(kOffHeapTrampolineRegister, kOffset);  // 1 instruction
+    br(kOffHeapTrampolineRegister);                  // 1 instruction
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+    nop();  // To keep the target below aligned to kSystemPointerSize.
+#endif
+    dq(entry);  // 8 bytes (== 2 instructions)
+
+  } else {
+    DCHECK_EQ(rmode, RelocInfo::OFF_HEAP_TARGET);
+    Ldr(kOffHeapTrampolineRegister, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
+    Br(kOffHeapTrampolineRegister);
+  }
 }
 
 void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {

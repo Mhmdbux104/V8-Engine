@@ -1902,7 +1902,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
                                bool builtin_exit_frame = false);
 
   // Generates a trampoline to jump to the off-heap instruction stream.
-  void JumpToOffHeapInstructionStream(Address entry);
+  void JumpToOffHeapInstructionStream(
+      Address entry, RelocInfo::Mode rmode = RelocInfo::OFF_HEAP_TARGET);
 
   // Registers used through the invocation chain are hard-coded.
   // We force passing the parameters to ensure the contracts are correctly
