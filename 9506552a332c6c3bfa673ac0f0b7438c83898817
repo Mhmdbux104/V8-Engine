@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14d56bff_8f47fe42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T10:42:58Z",
+      "side": 1,
+      "message": "As written in the CL description, we could add an API to explicitly \"warm up everything\", i.e. tier everything up to TurboFan.\nI would not think that this is blocking this CL though. It basically brings the C-API in line with the existing API in include/v8-wasm.h.",
+      "parentUuid": "bd9a2f52_e14ff070",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5789829d_ee0a05d9",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-24T09:54:26Z",
       "side": 1,
       "message": "You would also have to serialize the wirebytes now, don\u0027t you? Where would the code for functions come from that are not in the serialized module?",
+      "range": {
+        "startLine": 1188,
+        "startChar": 13,
+        "endLine": 1188,
+        "endChar": 22
+      },
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df145420_acab86de",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T10:42:58Z",
+      "side": 1,
+      "message": "That\u0027s already the case, see the memcpy below, and the \u0027binary_size\u0027 computation.",
+      "parentUuid": "5789829d_ee0a05d9",
       "range": {
         "startLine": 1188,
         "startChar": 13,
