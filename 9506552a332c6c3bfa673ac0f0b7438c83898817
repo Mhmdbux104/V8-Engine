@@ -53,6 +53,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fefd27_39f05a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-24T12:06:45Z",
+      "side": 1,
+      "message": "Technically this CL is fine. In my opinion we should implement something different, but this in general has low priority, so any approach is fine for me.",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f8ddd9_fd887348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-24T12:06:45Z",
+      "side": 1,
+      "message": "Sorry, I did not read the description well enough.\n\nI don\u0027t know what you mean by \"adding an API to explicitly warming up everything\". Do you mean we add an API that is then called within serialize(), or do you mean an API that the user of the C-API could call in addition to calling serialize()? I\u0027m not sure the second option is possible, as the C-API is standardized and not specified by us, and from an API point of few I don\u0027t see how it makes sense.\n\nTechnically this CL is fine. However, in my opinion this implementation of serialize()/deserialize() does not meet the expectations of a user. That\u0027s why I wrote that we should either optimize and serialize all functions, so that that the behavior seems like something a user may expect, or we communicate clearly that at the moment it\u0027s not worth the effort for us to provide a proper implementation (as that may also include figuring out what is actually the user expectation), and we just let serialize() return the wirebytes.",
+      "parentUuid": "14d56bff_8f47fe42",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5789829d_ee0a05d9",
