@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06e4457_ce210f96",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T16:52:38Z",
+      "side": 1,
+      "message": "FYI, the arm64 builtin kind of relies on this (or at least that the instance register is contained in kGpParamRegisters), so I thought it\u0027s nice to add the static_assert, event though it\u0027s not really related to the fix.",
+      "revId": "d61990a796be603e065cbce6a3a814d92dfedad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
