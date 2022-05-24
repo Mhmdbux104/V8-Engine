@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8325c2a_d4cb75a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-05-24T11:10:35Z",
+      "side": 1,
+      "message": "Follow-up for last weeks (or was it two weeks ago?) cleanup CL",
+      "revId": "97e4cd4f5430430e160ab99d324f583de8e80916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
