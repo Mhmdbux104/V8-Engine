@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5e15a8_3374b13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-24T07:28:49Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\n\nYou may have to teach fuzzers about those conflicts as well when that flag is used for fuzzing as well. In that case it might be easier to just let --shared-string-table take precedence and only check --always-use-string-forwarding-table with FLAG_shared_string_table was false. I would argue that this even makes some sense, because the intention of --always-use-string-forwarding-table is to go through the string forwarding table and that is already the case with --shared-string-table. In any case, that\u0027s up to you to decide what\u0027s better.\n\n",
+      "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8925ba5b_3111e551",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-24T07:28:49Z",
+      "side": 1,
+      "message": "Nit: updates",
+      "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
