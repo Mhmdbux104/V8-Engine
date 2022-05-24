@@ -33,6 +33,29 @@
       "message": "src/compiler, src/wasm lgtm.",
       "revId": "a7cbb15d7df2c69d166bd075a6b4119a5f6fddf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38caabb9_ada27713",
+        "filename": "src/codegen/arm/constants-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-24T08:31:22Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about the loss of static typing here (particularly for overload resolution). Could we make this, and the other enums, classes with implicit conversion to/from int?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "a7cbb15d7df2c69d166bd075a6b4119a5f6fddf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
