@@ -117,6 +117,30 @@
       },
       "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f087e8_d8983391",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-05-24T08:46:52Z",
+      "side": 1,
+      "message": "Ok thanks, yeah that\u0027d be EACCESS, i.e. \"The requested protection conflicts with the access permissions of the process on the specified address range.\". In that case it\u0027s probably a bug that existed before but so far went unnoticed. Feel free to file a new issue at https://bugs.chromium.org/p/v8/issues/entry. You could also try enabling the external code space (https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d202 - i.e. set V8_EXTERNAL_CODE_SPACE). There are a couple of issues with the more restricted memory permissions on the M1 (or generally on \"hardened\" macOS), because you can no longer perform certain page access transitions, but the external code space should solve these problems (because it causes all code pages to be allocated from a separate memory allocator).",
+      "parentUuid": "79e3f78f_1130086f",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 40
+      },
+      "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
