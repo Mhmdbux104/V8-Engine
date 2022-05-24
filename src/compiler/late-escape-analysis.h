@@ -2,12 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#if !V8_ENABLE_WEBASSEMBLY
-#error This header should only be included if WebAssembly is enabled.
-#endif  // !V8_ENABLE_WEBASSEMBLY
-
-#ifndef V8_COMPILER_WASM_ESCAPE_ANALYSIS_H_
-#define V8_COMPILER_WASM_ESCAPE_ANALYSIS_H_
+#ifndef V8_COMPILER_LATE_ESCAPE_ANALYSIS_H_
+#define V8_COMPILER_LATE_ESCAPE_ANALYSIS_H_
 
 #include "src/compiler/graph-reducer.h"
 
@@ -16,26 +12,28 @@ namespace internal {
 namespace compiler {
 
 class MachineGraph;
+class CommonOperatorBuilder;
 
 // Eliminate allocated objects which are only assigned to.
 // Current restrictions: Does not work for arrays (until they are also allocated
 // with AllocateRaw). Does not work if the allocated object is passed to a phi.
-class WasmEscapeAnalysis final : public AdvancedReducer {
+class LateEscapeAnalysis final : public AdvancedReducer {
  public:
-  WasmEscapeAnalysis(Editor* editor, MachineGraph* mcgraph)
-      : AdvancedReducer(editor), mcgraph_(mcgraph) {}
+  LateEscapeAnalysis(Editor* editor, MachineGraph* mcgraph);
+  LateEscapeAnalysis(Editor* editor, Graph* graph,
+                     CommonOperatorBuilder* common);
 
-  const char* reducer_name() const override { return "WasmEscapeAnalysis"; }
+  const char* reducer_name() const override { return "LateEscapeAnalysis"; }
 
   Reduction Reduce(Node* node) final;
 
  private:
   Reduction ReduceAllocateRaw(Node* call);
-  MachineGraph* const mcgraph_;
+  Node* dead_node_;
 };
 
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_COMPILER_WASM_ESCAPE_ANALYSIS_H_
+#endif  // V8_COMPILER_LATE_ESCAPE_ANALYSIS_H_
