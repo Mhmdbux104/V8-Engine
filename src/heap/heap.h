@@ -492,9 +492,17 @@ class Heap {
 
   V8_EXPORT_PRIVATE static void WriteBarrierForCodeSlow(Code host);
 
+  // Implements slow path of both generational & shared heap barrier.
+  V8_EXPORT_PRIVATE static void AlwaysOnBarrierSlow(HeapObject object,
+                                                    Address slot,
+                                                    HeapObject value);
+  V8_EXPORT_PRIVATE static void AlwaysOnEphemeronBarrierSlow(
+      EphemeronHashTable table, Address slot, HeapObject value);
+
   V8_EXPORT_PRIVATE static void GenerationalBarrierSlow(HeapObject object,
                                                         Address slot,
                                                         HeapObject value);
+
   V8_EXPORT_PRIVATE static void SharedHeapBarrierSlow(HeapObject object,
                                                       Address slot,
                                                       HeapObject value);
