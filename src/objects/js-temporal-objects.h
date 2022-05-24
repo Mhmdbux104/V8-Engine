@@ -369,6 +369,11 @@ class JSTemporalPlainDateTime
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time);
 
+  // #sec-temporal.plaindatetime.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime> With(
+      Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+      Handle<Object> temporal_date_time_like, Handle<Object> options);
+
   // #sec-temporal.now.plaindatetime
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime> Now(
       Isolate* isolate, Handle<Object> calendar_like,
@@ -454,6 +459,11 @@ class JSTemporalPlainTime
   // #sec-temporal.plaintime.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalPlainTime> plain_time);
+
+  // #sec-temporal.plaintime.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainTime> With(
+      Isolate* isolate, Handle<JSTemporalPlainTime> plain_time,
+      Handle<Object> temporal_time_like, Handle<Object> options);
 
   // #sec-temporal.now.plaintimeiso
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainTime> NowISO(
@@ -605,6 +615,11 @@ class JSTemporalZonedDateTime
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> epoch_nanoseconds,
       Handle<Object> time_zone_like, Handle<Object> calendar_like);
+
+  // #sec-temporal.zoneddatetime.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime> With(
+      Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+      Handle<Object> temporal_zoned_date_time_like, Handle<Object> options);
 
   // #sec-temporal.zoneddatetime.prototype.withcalendar
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
