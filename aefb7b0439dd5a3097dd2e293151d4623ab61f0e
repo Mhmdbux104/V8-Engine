@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae905f13_0741156c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "As discussed offline, IteratingArrayBuiltinHelper reduces the kinds of the maps to a single kind (with UnionElementsKindUptoSize), and will prevent inlining if the kinds in the feedback are \"not compatible\" (ie, if UnionElementsKindUptoSize returns false).\nInstead, here, it\u0027s OK if there are multiple different incompatible kinds in the feedback.",
+      "parentUuid": "0910b6a9_487b9e56",
+      "range": {
+        "startLine": 1333,
+        "startChar": 29,
+        "endLine": 1333,
+        "endChar": 34
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69df487f_30d54be9",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-05-24T12:33:44Z",
       "side": 1,
       "message": "nit: below we\u0027re subtracting the index *from* length (I\u0027m just being picky about the wording).",
+      "range": {
+        "startLine": 1352,
+        "startChar": 37,
+        "endLine": 1352,
+        "endChar": 45
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6b8c08_234e2d7e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69df487f_30d54be9",
       "range": {
         "startLine": 1352,
         "startChar": 37,
@@ -144,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8880e3_2d5501ec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve added 2 tests: one that checks that we deoptimized when accessing a hole in a HOLEY_DOUBLE array, and the other one that checks that we do not deoptimized when accessing a hole in a HOLEY_SMI array.",
+      "parentUuid": "5c746426_2fa501d4",
+      "range": {
+        "startLine": 1371,
+        "startChar": 9,
+        "endLine": 1371,
+        "endChar": 31
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c92c3352_c1e4df7b",
@@ -157,6 +229,30 @@
       "writtenOn": "2022-05-24T12:33:44Z",
       "side": 1,
       "message": "Simplification idea - you could reuse the existing `IteratingArrayBuiltinHelper` class as well, it already seems to do this check with a call to `CanInlineArrayIteratingBuiltin`, as well as taking the dependencies. Doesn\u0027t save any work at compile time, but will make the code shorter.",
+      "range": {
+        "startLine": 5641,
+        "startChar": 5,
+        "endLine": 5641,
+        "endChar": 21
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85472276_d27fc074",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5641,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Discussed offline: this won\u0027t really work without modifying IteratingArrayBuiltinHelper, see earlier reply about that.",
+      "parentUuid": "c92c3352_c1e4df7b",
       "range": {
         "startLine": 5641,
         "startChar": 5,
@@ -190,6 +286,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4462501c_ac75901b",
+        "filename": "test/js-perf-test/Array/at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28991905_92cf10ea",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c71b7cc_1584f558",
@@ -203,6 +323,30 @@
       "writtenOn": "2022-05-24T12:33:44Z",
       "side": 1,
       "message": "An idea to add more variety to the test (not sure if it\u0027s relevant to what we\u0027re benchmarking) might be to create objects with different shapes here, e.g. with a single property with name composed by `i` and some string.",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da83d01_08f9d917",
+        "filename": "test/js-perf-test/Array/at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c71b7cc_1584f558",
       "range": {
         "startLine": 78,
         "startChar": 11,
@@ -230,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1823a7f_f8783583",
+        "filename": "test/mjsunit/optimized-array-at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04cff421_d251aca6",
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8c75a25_281c4e2f",
@@ -243,6 +405,30 @@
       "writtenOn": "2022-05-24T12:33:44Z",
       "side": 1,
       "message": "As we discussed offline, a comment would be nice, explaining that we explicitly want to test fallback to the builtin (thus the `assertOptimized` calls).",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544cdf45_a30e4d4f",
+        "filename": "test/mjsunit/optimized-array-at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-24T16:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8c75a25_281c4e2f",
       "range": {
         "startLine": 104,
         "startChar": 8,
