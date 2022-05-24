@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3249e210_b7895cc9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-24T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f6caa0_13ffa2dd",
+      "range": {
+        "startLine": 4058,
+        "startChar": 0,
+        "endLine": 4063,
+        "endChar": 24
+      },
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "895d7a58_d95d71da",
@@ -125,6 +149,30 @@
       "writtenOn": "2022-05-19T09:36:50Z",
       "side": 1,
       "message": "all accesses are hits -\u003e no need for this check",
+      "range": {
+        "startLine": 4161,
+        "startChar": 0,
+        "endLine": 4166,
+        "endChar": 26
+      },
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed71747_4eca684c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-24T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "895d7a58_d95d71da",
       "range": {
         "startLine": 4161,
         "startChar": 0,
@@ -158,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3886c2d9_75813bab",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-24T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b49220d_555d4be5",
+      "range": {
+        "startLine": 951,
+        "startChar": 4,
+        "endLine": 951,
+        "endChar": 5
+      },
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c01b7b1_9a0b0d13",
@@ -171,6 +243,30 @@
       "writtenOn": "2022-05-19T09:36:50Z",
       "side": 1,
       "message": "this (and Runtime_StringToArray) seems like they can be simplified now that we guarantee that the cache is pre-populated?",
+      "range": {
+        "startLine": 275,
+        "startChar": 11,
+        "endLine": 275,
+        "endChar": 40
+      },
+      "revId": "3743f0483924a4cb9bccd140430124404e1a43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453a905f_17ef3b44",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-24T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c01b7b1_9a0b0d13",
       "range": {
         "startLine": 275,
         "startChar": 11,

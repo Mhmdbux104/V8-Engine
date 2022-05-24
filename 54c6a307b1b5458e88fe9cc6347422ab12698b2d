@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee51fd99_c0c8a772",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-24T16:48:00Z",
+      "side": 0,
+      "message": "It seems this is no longer necessary, this was done because a long time ago the array was created with NewUninitializedFixedArray(), but this was replaced by NewFixedArray() at some point so it\u0027s now always initialized, therefore I\u0027ve removed this bit.",
+      "revId": "54c6a307b1b5458e88fe9cc6347422ab12698b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
