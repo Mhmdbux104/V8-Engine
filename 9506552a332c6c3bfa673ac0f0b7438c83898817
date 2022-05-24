@@ -88,6 +88,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd25213_8b196884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T13:37:03Z",
+      "side": 1,
+      "message": "LGTM with a nit.\n\nI think this behavior is the best we can do given the current spec, and considering the resolution of https://github.com/WebAssembly/wasm-c-api/issues/172. I\u0027ve just left another comment there.\n\nAdding a `warmUp` (or `serializeOptimized`, or whatever) function to the C-API may or may not make sense. With type feedback it seems difficult to get that right, so fully custom warmup by just calling what\u0027s relevant a couple of times may be the best path forward. I suppose any such discussion should be driven by prospective users of such an API.",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8d3307_94671e1d",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T13:37:03Z",
+      "side": 1,
+      "message": "nit: those",
+      "range": {
+        "startLine": 1185,
+        "startChar": 62,
+        "endLine": 1185,
+        "endChar": 68
+      },
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5789829d_ee0a05d9",
