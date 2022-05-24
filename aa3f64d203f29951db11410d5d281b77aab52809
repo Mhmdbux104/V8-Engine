@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2fe29a_d4562140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-24T23:55:16Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "aa3f64d203f29951db11410d5d281b77aab52809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ab9d1e_0e7ebb8f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6053,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-24T23:55:16Z",
+      "side": 1,
+      "message": "No need to pass an isolate to this helper.",
+      "range": {
+        "startLine": 6053,
+        "startChar": 37,
+        "endLine": 6053,
+        "endChar": 44
+      },
+      "revId": "aa3f64d203f29951db11410d5d281b77aab52809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
