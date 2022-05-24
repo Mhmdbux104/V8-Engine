@@ -16,6 +16,224 @@
       "message": "Happy reviewing! :)",
       "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a91937c_948a69c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "Overall LGTM, thanks! Suggestions are mostly for more tests and one possible simplification.",
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0910b6a9_487b9e56",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "If you decide to use the IteratingArrayBuiltinHelper, you could extend it to also remember the ElementsKind\u0027s union it has collected.",
+      "range": {
+        "startLine": 1333,
+        "startChar": 29,
+        "endLine": 1333,
+        "endChar": 34
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69df487f_30d54be9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "nit: below we\u0027re subtracting the index *from* length (I\u0027m just being picky about the wording).",
+      "range": {
+        "startLine": 1352,
+        "startChar": 37,
+        "endLine": 1352,
+        "endChar": 45
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaff5979_c4e4d43b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "This is a brave assumption. 😄 I agree though.",
+      "range": {
+        "startLine": 1358,
+        "startChar": 30,
+        "endLine": 1358,
+        "endChar": 65
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c746426_2fa501d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "Great that you\u0027re adding this explanation, thanks! You could add a small test case, that after accessing the hole in a HOLEY_DOUBLE array, the function gets deoptimized.",
+      "range": {
+        "startLine": 1371,
+        "startChar": 9,
+        "endLine": 1371,
+        "endChar": 31
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92c3352_c1e4df7b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5641,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "Simplification idea - you could reuse the existing `IteratingArrayBuiltinHelper` class as well, it already seems to do this check with a call to `CanInlineArrayIteratingBuiltin`, as well as taking the dependencies. Doesn\u0027t save any work at compile time, but will make the code shorter.",
+      "range": {
+        "startLine": 5641,
+        "startChar": 5,
+        "endLine": 5641,
+        "endChar": 21
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28991905_92cf10ea",
+        "filename": "test/js-perf-test/Array/at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "nit: in JS we don\u0027t mark constants with \u0027k\u0027, something like `array_size` would be more consistent with other benchmarks I see for Array.",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c71b7cc_1584f558",
+        "filename": "test/js-perf-test/Array/at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "An idea to add more variety to the test (not sure if it\u0027s relevant to what we\u0027re benchmarking) might be to create objects with different shapes here, e.g. with a single property with name composed by `i` and some string.",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cff421_d251aca6",
+        "filename": "test/mjsunit/optimized-array-at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "This test looks like a good candidate for test/mjsunit/compiler.\n\nAs a side idea (and possibly an opportunity for a follow-up CL), the only other tests I found for .at are https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/harmony/relative-indexing-methods.js, which don\u0027t have much variety. We could add more tests, for instance a call .at on non-Array objects or passing non-integer indices. Those are some of the possible failure points from https://tc39.es/ecma262/#sec-array.prototype.at that we might handle (or fail to do so) from Turbofan.",
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c75a25_281c4e2f",
+        "filename": "test/mjsunit/optimized-array-at.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-24T12:33:44Z",
+      "side": 1,
+      "message": "As we discussed offline, a comment would be nice, explaining that we explicitly want to test fallback to the builtin (thus the `assertOptimized` calls).",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "aefb7b0439dd5a3097dd2e293151d4623ab61f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
