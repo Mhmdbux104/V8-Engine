@@ -16,6 +16,24 @@
       "message": "Just saw that this caused a 351kB binary size regression on x64, and 271kB on ia32 (go/v8-binary-size).\nThought I make you aware of this, in case the performance improvements are not worth this.",
       "revId": "7c369ec82136ac0afc559aaa0b31614840fcc0a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d372d8_00f35961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-24T12:27:19Z",
+      "side": 1,
+      "message": "I was aware it would have a binary size impact, I don\u0027t know if we have a good way of reasoning about \"worth it\"...",
+      "parentUuid": "3c4126fa_2497e6b8",
+      "revId": "7c369ec82136ac0afc559aaa0b31614840fcc0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
