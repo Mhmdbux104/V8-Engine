@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b92cab_9f085832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "LGTM with a couple of comments.",
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae238dbb_293e7e32",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "How about typing this as `String`? (Probably doesn\u0027t make a difference for now, except as documentation.)\n\nSame for line 805 below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d4ef1f_4b75dc45",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "This should use `WasmUint32ToNumber(offset)`, and pass on the value as `Number` (not `Smi`), and then use `NumberToUint32(args[...])` on the C++ side. Memories can be bigger than Smi::kMaxValue.",
+      "range": {
+        "startLine": 809,
+        "startChar": 6,
+        "endLine": 809,
+        "endChar": 27
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aca371b_6beb3897",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "A DCHECK is enough. You can also skip this check entirely.\n(Rule of thumb: use CHECKs for cases where a failure would likely constitute a security bug.)",
+      "range": {
+        "startLine": 835,
+        "startChar": 2,
+        "endLine": 835,
+        "endChar": 7
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e73e1b5_e598ebb2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5997,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "nit: please be consistent about naming this thing. Right now it\u0027s \"index\" in wasm-compiler.cc (and line 5986), \"addr\" here, \"src\" in the runtime function, \"offset\" in the TQ builtin. Pick one name and stick with it 😊",
+      "range": {
+        "startLine": 5997,
+        "startChar": 69,
+        "endLine": 5997,
+        "endChar": 73
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad9929b_cdf48d58",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6003,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "Before pushing results, you also need to drop the inputs from the stack. And runtime functions that can throw also need to register a debug side table entry for proper stack traces (if DevTools are set to break on exceptions):\n\n    // Pop parameters from the value stack.\n    __ cache_state()-\u003estack_state.pop_back(2);\n    \n    RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);",
+      "range": {
+        "startLine": 6003,
+        "startChar": 7,
+        "endLine": 6003,
+        "endChar": 19
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460610f7_1373bff5",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-24T15:48:56Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
