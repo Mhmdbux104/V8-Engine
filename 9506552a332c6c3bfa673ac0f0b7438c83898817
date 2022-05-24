@@ -105,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a98d278_28b4df79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T16:35:59Z",
+      "side": 1,
+      "message": "Ah, great, I was not aware of that issue. I agree that the new behaviour matches what was discussed there, so we should be good. It also matches what CompiledWasmModule::Serialize does, except that it does not fail.\n\nI\u0027ll go ahead and land this then, so that I can continue ripping out more calls to WaitForTopTierFinished.",
+      "parentUuid": "ddd25213_8b196884",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701652ef_ee163e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T16:35:59Z",
+      "side": 1,
+      "message": "I don\u0027t know about user expectation, but I think the implementation is consistent and correct, so at least we tick those boxes. I would not say that it\u0027s not a \"proper\" implementation, or that we are not willing to provide one.\nAlso, it\u0027s consistent with CompiledWasmModule::Serialize.",
+      "parentUuid": "09f8ddd9_fd887348",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd8d3307_94671e1d",
@@ -118,6 +154,30 @@
       "writtenOn": "2022-05-24T13:37:03Z",
       "side": 1,
       "message": "nit: those",
+      "range": {
+        "startLine": 1185,
+        "startChar": 62,
+        "endLine": 1185,
+        "endChar": 68
+      },
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd91d76_aa4841df",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-24T16:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8d3307_94671e1d",
       "range": {
         "startLine": 1185,
         "startChar": 62,
