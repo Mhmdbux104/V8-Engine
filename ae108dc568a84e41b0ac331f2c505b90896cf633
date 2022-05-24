@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d054ea_b72c038f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-05-24T07:54:45Z",
+      "side": 1,
+      "message": "Thanks for the quick review!\n\nThe flag is never used directly (only implied by --future) so it should be fine for fuzzers. For other cases the contradicting flags due to the neg implication should enforce the behaviour you are suggesting.",
+      "parentUuid": "3b5e15a8_3374b13e",
+      "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8925ba5b_3111e551",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-24T07:28:49Z",
       "side": 1,
       "message": "Nit: updates",
+      "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45932456_bcef5158",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-05-24T07:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8925ba5b_3111e551",
       "revId": "ae108dc568a84e41b0ac331f2c505b90896cf633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
