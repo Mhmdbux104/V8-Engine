@@ -1026,7 +1026,11 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
   DCHECK_EQ(id, arrays_->Length());
   arrays_ = ArrayList::Add(isolate_, arrays_, array);
 
-  auto elements_kind = array->GetElementsKind();
+  DiscoverElements(array);
+}
+
+void WebSnapshotSerializer::DiscoverElements(Handle<JSObject> object) {
+  auto elements_kind = object->GetElementsKind();
 
   DisallowGarbageCollection no_gc;
 
@@ -1041,7 +1045,7 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
     case PACKED_FROZEN_ELEMENTS:
     case HOLEY_SEALED_ELEMENTS:
     case HOLEY_FROZEN_ELEMENTS: {
-      FixedArray elements = FixedArray::cast(array->elements());
+      FixedArray elements = FixedArray::cast(object->elements());
       for (int i = 0; i < elements.length(); ++i) {
         Object object = elements.get(i);
         if (!object.IsHeapObject()) continue;
@@ -1050,7 +1054,7 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
       break;
     }
     case DICTIONARY_ELEMENTS: {
-      Handle<NumberDictionary> dict(array->element_dictionary(), isolate_);
+      Handle<NumberDictionary> dict(object->element_dictionary(), isolate_);
       ReadOnlyRoots roots(isolate_);
       for (InternalIndex index : dict->IterateEntries()) {
         Handle<Object> key = handle(dict->KeyAt(index), isolate_);
@@ -1069,7 +1073,7 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
       break;
     }
     default: {
-      Throw("Unsupported array");
+      Throw("Unsupported elements");
       return;
     }
   }
@@ -1151,14 +1155,7 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
     }
   }
 
-  // Discover elements.
-  Handle<FixedArray> elements =
-      handle(FixedArray::cast(object->elements()), isolate_);
-  for (int i = 0; i < elements->length(); ++i) {
-    Object object = elements->get(i);
-    if (!object.IsHeapObject()) continue;
-    discovery_queue_.push(handle(HeapObject::cast(object), isolate_));
-  }
+  DiscoverElements(object);
 }
 
 bool WebSnapshotSerializer::DiscoverIfBuiltinObject(Handle<HeapObject> object) {
@@ -1340,10 +1337,12 @@ void WebSnapshotSerializer::SerializeObjectPropertiesWithDictionaryMap(T dict) {
 //     - Serialized value
 //     - If the PropertyAttributesType is CUSTOM: attributes
 //   - __proto__: serialized value
-// - Max element index + 1 (or 0 if there are no elements)
-// - For each element:
-//   - Index
-//   - Serialized value
+// - Elements length
+// - If elements length > 0
+//   - Max element index
+//   - For each element:
+//     - Index
+//     - Serialized value
 // TODO(v8:11525): Support packed elements with a denser format.
 void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
   Handle<Map> map(object->map(), isolate_);
@@ -1378,30 +1377,31 @@ void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
   }
 
   // Elements.
-  ReadOnlyRoots roots(isolate_);
-  Handle<FixedArray> elements =
-      handle(FixedArray::cast(object->elements()), isolate_);
-  uint32_t max_element_index = 0;
-  for (int i = 0; i < elements->length(); ++i) {
-    DisallowGarbageCollection no_gc;
-    Object value = elements->get(i);
-    if (value != roots.the_hole_value()) {
-      if (i > static_cast<int>(max_element_index)) {
-        max_element_index = i;
-      }
+  if (object->map().elements_kind() == DICTIONARY_ELEMENTS) {
+    auto dict = object->element_dictionary();
+    object_serializer_.WriteUint32(dict.NumberOfElements());
+    if (dict.NumberOfElements() == 0) {
+      return;
     }
-  }
-  if (max_element_index == 0) {
-    object_serializer_.WriteUint32(0);
+    object_serializer_.WriteUint32(MaxElementIndex(dict));
+    SerializeNumberDictionary(dict, object_serializer_);
   } else {
-    object_serializer_.WriteUint32(max_element_index + 1);
-  }
-  for (int i = 0; i < elements->length(); ++i) {
-    Handle<Object> value = handle(elements->get(i), isolate_);
-    if (*value != roots.the_hole_value()) {
-      DCHECK_LE(i, max_element_index);
-      object_serializer_.WriteUint32(i);
-      WriteValue(value, object_serializer_);
+    ReadOnlyRoots roots(isolate_);
+    Handle<FixedArray> elements =
+        handle(FixedArray::cast(object->elements()), isolate_);
+    object_serializer_.WriteUint32(elements->length());
+    if (elements->length() == 0) {
+      return;
+    }
+    uint32_t max_element_index = MaxElementIndex(*elements);
+    object_serializer_.WriteUint32(max_element_index);
+    for (int i = 0; i < elements->length(); ++i) {
+      Handle<Object> value = handle(elements->get(i), isolate_);
+      if (*value != roots.the_hole_value()) {
+        DCHECK_LE(i, max_element_index);
+        object_serializer_.WriteUint32(i);
+        WriteValue(value, object_serializer_);
+      }
     }
   }
 }
@@ -1461,26 +1461,68 @@ void WebSnapshotSerializer::SerializeArray(Handle<JSArray> array) {
       break;
     }
     case DICTIONARY_ELEMENTS: {
-      DisallowGarbageCollection no_gc;
-      ReadOnlyRoots roots(isolate_);
       array_serializer_.WriteUint32(ArrayType::kSparse);
-      Handle<NumberDictionary> dict =
-          handle(array->element_dictionary(), isolate_);
-      array_serializer_.WriteUint32(dict->NumberOfElements());
-      for (InternalIndex index : dict->IterateEntries()) {
-        Handle<Object> key = handle(dict->KeyAt(index), isolate_);
-        if (!dict->IsKey(roots, *key)) continue;
-        DCHECK(key->IsNumber());
-        uint32_t element_index = static_cast<uint32_t>(key->Number());
-        array_serializer_.WriteUint32(element_index);
-        WriteValue(handle(dict->ValueAt(index), isolate_), array_serializer_);
-      }
+      auto dict = array->element_dictionary();
+      array_serializer_.WriteUint32(dict.NumberOfElements());
+      SerializeNumberDictionary(dict, array_serializer_);
       break;
     }
     default: {
       Throw("Unsupported array");
       return;
     }
+  }
+}
+
+uint32_t WebSnapshotSerializer::MaxElementIndex(NumberDictionary dict) {
+  if (!dict.requires_slow_elements()) {
+    return dict.max_number_key();
+  }
+  DisallowGarbageCollection no_gc;
+  ReadOnlyRoots roots(isolate_);
+  uint32_t max_element_index = 0;
+  for (InternalIndex index : dict.IterateEntries()) {
+    Object key = dict.KeyAt(index);
+    if (!dict.IsKey(roots, key)) {
+      continue;
+    }
+    DCHECK(key.IsNumber());
+    uint32_t element_index = static_cast<uint32_t>(key.Number());
+    if (element_index > max_element_index) {
+      max_element_index = element_index;
+    }
+  }
+  return max_element_index;
+}
+
+uint32_t WebSnapshotSerializer::MaxElementIndex(FixedArray elements) {
+  DisallowGarbageCollection no_gc;
+  ReadOnlyRoots roots(isolate_);
+  uint32_t max_element_index = 0;
+  for (int i = 0; i < elements.length(); ++i) {
+    Object value = elements.get(i);
+    if (value != roots.the_hole_value()) {
+      if (i > static_cast<int>(max_element_index)) {
+        max_element_index = i;
+      }
+    }
+  }
+  return max_element_index;
+}
+
+void WebSnapshotSerializer::SerializeNumberDictionary(
+    NumberDictionary dict, ValueSerializer& serializer) {
+  DisallowGarbageCollection no_gc;
+  ReadOnlyRoots roots(isolate_);
+  for (InternalIndex index : dict.IterateEntries()) {
+    Object key = dict.KeyAt(index);
+    if (!dict.IsKey(roots, key)) {
+      continue;
+    }
+    DCHECK(key.IsNumber());
+    uint32_t element_index = static_cast<uint32_t>(key.Number());
+    serializer.WriteUint32(element_index);
+    WriteValue(handle(dict.ValueAt(index), isolate_), serializer);
   }
 }
 
@@ -2655,6 +2697,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
   static_assert(kMaxItemCount <= FixedArray::kMaxLength);
   objects_handle_ = factory()->NewFixedArray(object_count_);
   objects_ = *objects_handle_;
+  bool map_from_snapshot = false;
   for (; current_object_count_ < object_count_; ++current_object_count_) {
     uint32_t map_id;
     if (!deserializer_.ReadUint32(&map_id) || map_id >= map_count_ + 1) {
@@ -2665,6 +2708,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
     if (map_id > 0) {
       map_id--;  // Subtract 1 to get the real map_id.
       Map raw_map = Map::cast(maps_.get(map_id));
+      map_from_snapshot = true;
       Handle<DescriptorArray> descriptors =
           handle(raw_map.instance_descriptors(kRelaxedLoad), isolate_);
       int no_properties = raw_map.NumberOfOwnDescriptors();
@@ -2731,38 +2775,68 @@ void WebSnapshotDeserializer::DeserializeObjects() {
       DeserializeObjectPrototype(map);
     }
     DCHECK(!object->is_null());
-    uint32_t max_element_index = 0;
-    if (!deserializer_.ReadUint32(&max_element_index) ||
-        max_element_index > kMaxItemCount + 1) {
+
+    DeserializeElements(object, map_from_snapshot);
+    objects_.set(static_cast<int>(current_object_count_), *object);
+  }
+}
+
+void WebSnapshotDeserializer::DeserializeElements(Handle<JSObject> object,
+                                                  bool map_from_snapshot) {
+  uint32_t elements_length = 0;
+  if (!deserializer_.ReadUint32(&elements_length) ||
+      elements_length > kMaxItemCount) {
+    Throw("Malformed object");
+    return;
+  }
+  if (elements_length == 0) {
+    return;
+  }
+  uint32_t max_element_index = 0;
+  if (!deserializer_.ReadUint32(&max_element_index) ||
+      max_element_index > kMaxItemCount) {
+    Throw("Malformed object");
+    return;
+  }
+  if (max_element_index > JSObject::kMaxUncheckedFastElementsLength) {
+    // Create dictionary mode elements.
+    object->set_elements(*std::get<0>(ReadNumberDictionary(elements_length)));
+    Handle<Map> map(object->map(), isolate_);
+    if (map_from_snapshot) {
+      // Copy the map so that we don't end up modifying the maps coming from
+      // the web snapshot, since they might get reused.
+      // TODO(v8:11525): Is it reasonable to encode the elements kind to the
+      // map? Investigate what other JS engines do.
+      // TODO(v8:11525): Add a test where two objects share the map but have
+      // different elements kinds.
+      map = Map::Copy(isolate_, map, "Web Snapshot");
+      object->set_map(*map, kReleaseStore);
+    }
+    map->set_elements_kind(DICTIONARY_ELEMENTS);
+    return;
+  }
+
+  // Create non-dictionary mode elements.
+  Handle<FixedArray> elements = factory()->NewFixedArray(max_element_index + 1);
+  // Read (index, value) pairs until we encounter one where index ==
+  // max_element_index.
+  while (true) {
+    uint32_t index;
+    if (!deserializer_.ReadUint32(&index) || index > max_element_index) {
       Throw("Malformed object");
       return;
     }
-    if (max_element_index > 0) {
-      --max_element_index;  // Subtract 1 to get the real max_element_index.
-      Handle<FixedArray> elements =
-          factory()->NewFixedArray(max_element_index + 1);
-      // Read (index, value) pairs until we encounter one where index ==
-      // max_element_index.
-      while (true) {
-        uint32_t index;
-        if (!deserializer_.ReadUint32(&index) || index > max_element_index) {
-          Throw("Malformed object");
-          return;
-        }
-        Object value = std::get<0>(ReadValue(elements, index));
-        elements->set(index, value);
-        if (index == max_element_index) {
-          break;
-        }
-      }
-      object->set_elements(*elements);
-      // Objects always get HOLEY_ELEMENTS.
-      DCHECK(!IsSmiElementsKind(object->map().elements_kind()));
-      DCHECK(!IsDoubleElementsKind(object->map().elements_kind()));
-      DCHECK(IsHoleyElementsKind(object->map().elements_kind()));
+    Object value = std::get<0>(ReadValue(elements, index));
+    elements->set(index, value);
+    if (index == max_element_index) {
+      break;
     }
-    objects_.set(static_cast<int>(current_object_count_), *object);
   }
+  object->set_elements(*elements);
+  // Objects always get HOLEY_ELEMENTS.
+  DCHECK(!IsSmiElementsKind(object->map().elements_kind()));
+  DCHECK(!IsDoubleElementsKind(object->map().elements_kind()));
+  DCHECK(IsHoleyElementsKind(object->map().elements_kind()));
 }
 
 WebSnapshotDeserializer::ArrayType WebSnapshotDeserializer::ReadArrayType() {
@@ -2823,13 +2897,31 @@ Handle<JSArray> WebSnapshotDeserializer::ReadDenseArrayElements(
 
 Handle<JSArray> WebSnapshotDeserializer::ReadSparseArrayElements(
     uint32_t length) {
+  auto result = ReadNumberDictionary(length);
+  Handle<NumberDictionary> dict = std::get<0>(result);
+  uint32_t max_element_index = std::get<1>(result);
+  Handle<JSArray> array = isolate_->factory()->NewJSArray(0);
+
+  Handle<Object> array_length =
+      isolate_->factory()->NewNumberFromUint(max_element_index + 1);
+  Handle<Map> map =
+      JSObject::GetElementsTransitionMap(array, DICTIONARY_ELEMENTS);
+  DisallowGarbageCollection no_gc;
+  array->set_length(*array_length);
+  array->set_elements(*dict);
+  array->set_map(*map, kReleaseStore);
+  return array;
+}
+
+std::pair<Handle<NumberDictionary>, int>
+WebSnapshotDeserializer::ReadNumberDictionary(uint32_t length) {
   Handle<NumberDictionary> dict = NumberDictionary::New(isolate_, length);
   uint32_t max_element_index = 0;
   for (uint32_t i = 0; i < length; ++i) {
     uint32_t element_index;
     if (!deserializer_.ReadUint32(&element_index)) {
       Throw("Malformed element index in sparse array");
-      return isolate_->factory()->NewJSArray(0);
+      return std::make_pair(dict, 0);
     }
     Object value = std::get<0>(ReadValue(dict, element_index));
     Handle<NumberDictionary> new_dict =
@@ -2842,17 +2934,10 @@ Handle<JSArray> WebSnapshotDeserializer::ReadSparseArrayElements(
       max_element_index = element_index;
     }
   }
-  Handle<JSArray> array = isolate_->factory()->NewJSArray(0);
-
-  Handle<Object> array_length =
-      isolate_->factory()->NewNumberFromUint(max_element_index + 1);
-  Handle<Map> map =
-      JSObject::GetElementsTransitionMap(array, DICTIONARY_ELEMENTS);
-  DisallowGarbageCollection no_gc;
-  array->set_length(*array_length);
-  array->set_elements(*dict);
-  array->set_map(*map, kReleaseStore);
-  return array;
+  // Bypasses JSObject::RequireSlowElements which is fine when we're setting up
+  // objects from the web snapshot.
+  dict->UpdateMaxNumberKey(max_element_index, Handle<JSObject>());
+  return std::make_pair(dict, max_element_index);
 }
 
 void WebSnapshotDeserializer::DeserializeArrays() {
