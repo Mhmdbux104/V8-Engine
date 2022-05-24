@@ -1341,7 +1341,7 @@ class WasmGraphBuildingInterface {
   void StringNewWtf8(FullDecoder* decoder,
                      const MemoryIndexImmediate<validate>& imm,
                      const Value& index, const Value& bytes, Value* result) {
-    UNIMPLEMENTED();
+    result->node = builder_->StringNewWtf8(imm.index, index.node, bytes.node);
   }
 
   void StringNewWtf16(FullDecoder* decoder,
