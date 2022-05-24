@@ -422,6 +422,7 @@ bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
   if (IsOffsetAMergePoint(next_offset())) return false;
 
   interpreter::Bytecode next_bytecode = iterator_.next_bytecode();
+  int current_offset = iterator_.current_offset();
   int true_offset;
   int false_offset;
   switch (next_bytecode) {
@@ -429,33 +430,36 @@ bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
     case interpreter::Bytecode::kJumpIfFalseConstant:
     case interpreter::Bytecode::kJumpIfToBooleanFalse:
     case interpreter::Bytecode::kJumpIfToBooleanFalseConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLiveness()->AccumulatorIsLive()) return false;
-
       // Advance the iterator past the test to the jump, skipping
       // emitting the test.
       iterator_.Advance();
-
       true_offset = next_offset();
+      // This jump must kill the accumulator, otherwise we need to
+      // materialize the actual boolean value.
+      if (GetInLivenessFor(true_offset)->AccumulatorIsLive()) {
+        iterator_.SetOffset(current_offset);
+        return false;
+      }
       false_offset = iterator_.GetJumpTargetOffset();
+      DCHECK(!GetInLivenessFor(false_offset)->AccumulatorIsLive());
       break;
     case interpreter::Bytecode::kJumpIfTrue:
     case interpreter::Bytecode::kJumpIfTrueConstant:
     case interpreter::Bytecode::kJumpIfToBooleanTrue:
     case interpreter::Bytecode::kJumpIfToBooleanTrueConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLiveness()->AccumulatorIsLive()) return false;
-
       // Advance the iterator past the test to the jump, skipping
       // emitting the test.
       iterator_.Advance();
-
-      true_offset = iterator_.GetJumpTargetOffset();
       false_offset = next_offset();
+      // This jump must kill the accumulator, otherwise we need to
+      // materialize the actual boolean value.
+      if (GetInLivenessFor(false_offset)->AccumulatorIsLive()) {
+        iterator_.SetOffset(current_offset);
+        return false;
+      }
+      true_offset = iterator_.GetJumpTargetOffset();
+      DCHECK(!GetInLivenessFor(true_offset)->AccumulatorIsLive());
       break;
-
     default:
       return false;
   }
