@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9a2f52_e14ff070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-24T09:54:26Z",
+      "side": 1,
+      "message": "This is not behavior I would expect from serialize/deserialize. I think the work flow to warm up a module seems complicated to me, and not user-friendly. I see two options:\n1) We can admit openly that we don\u0027t want to take care of serialize/deserialize right now, and just return the wirebytes in serialize, and do sync-compilation in deserialize; or\n2) Compile everything with TurboFan and then serialize all functions; Then you can write a small wrapper that compiles and serializes the module and uses the serialized module for later uses.",
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5789829d_ee0a05d9",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-05-24T09:54:26Z",
+      "side": 1,
+      "message": "You would also have to serialize the wirebytes now, don\u0027t you? Where would the code for functions come from that are not in the serialized module?",
+      "range": {
+        "startLine": 1188,
+        "startChar": 13,
+        "endLine": 1188,
+        "endChar": 22
+      },
+      "revId": "9506552a332c6c3bfa673ac0f0b7438c83898817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
