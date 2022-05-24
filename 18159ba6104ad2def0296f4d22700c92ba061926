@@ -46,6 +46,29 @@
       },
       "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6294ada3_a3cab643",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2022-05-24T07:21:12Z",
+      "side": 1,
+      "message": "I\u0027m hitting this check while building Node.js on my M1 Mac. See https://github.com/nodejs/node-v8/issues/226",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 40
+      },
+      "revId": "18159ba6104ad2def0296f4d22700c92ba061926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
