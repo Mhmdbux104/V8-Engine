@@ -26,6 +26,7 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // Flags: --max-semi-space-size=1 --allow-natives-syntax
+// Flags: --no-stress-flush-code
 
 function zero() {
   var x = 0.5;
