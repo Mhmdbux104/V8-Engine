@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc9b04f_715c19a0",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-25T11:45:07Z",
+      "side": 1,
+      "message": "Actually, after running tests it occured to me that doesn\u0027t hold - we are not guaranteed to get on-cage pointer from garbage. This is due to the new decompression scheme that relies on MSB being set for normal pointers. If we get 32-bit garbage with MSB cleared, then decompression wouldn\u0027t give us on-cage pointer.\n\n(returned the code back).",
+      "parentUuid": "994c7db6_f6ca84ca",
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbfe2f53_1bd3268f",
