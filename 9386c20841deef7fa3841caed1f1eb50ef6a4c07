@@ -275,6 +275,30 @@
       },
       "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17626c36_6ebda341",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-25T13:42:55Z",
+      "side": 1,
+      "message": "Ok, I will leave this as-is for now, mainly because I want to avoid adding those methods.",
+      "parentUuid": "7f2c0887_45804825",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
