@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d83286a_fd16eaf9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-25T13:49:29Z",
+      "side": 0,
+      "message": "alternative to Advancing, then rewinding the offset: `GetOutLiveness(next_offset())`",
+      "range": {
+        "startLine": 449,
+        "startChar": 10,
+        "endLine": 449,
+        "endChar": 26
+      },
+      "revId": "1b67bf5184afd6635fac8980767e6c0a41ac08ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
