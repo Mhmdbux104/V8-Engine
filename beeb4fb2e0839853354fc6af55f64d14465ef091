@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d241c778_fdc114da",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-25T13:10:55Z",
+      "side": 1,
+      "message": "Makes sense, thanks for thinking this through though!",
+      "parentUuid": "76683a46_45bceda8",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d3b8dd9_6aef4372",
         "filename": "src/objects/js-atomics-synchronization-inl.h",
         "patchSetId": 23
