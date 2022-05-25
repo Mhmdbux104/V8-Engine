@@ -251,6 +251,30 @@
       },
       "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2c0887_45804825",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-25T13:11:28Z",
+      "side": 1,
+      "message": "What made me trip actually is that I initially didn\u0027t see that you clustered them there to avoid the load as this is implicit.\n\nHow about?\n\n```\nconst uintptr_t flags \u003d host_chunk-\u003eGetFlags();\n\nconst bool host_in_young_gen \u003d \n    heap_internals::MemoryChunk::InYoungGeneration(flags);\nif (host_in_young_gen \u0026\u0026 ...) {}\n\nconst bool is_marking \u003d heap_internals::MemoryChunk::IsMarking(flags);\nif (is_marking) {}\n```\n\nThis makes the fact that you want 1 load explicit but it regresses a little in readability. \n\nYou can also leave it as is. Either way is fine for me.",
+      "parentUuid": "491400f7_653ea59d",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "9386c20841deef7fa3841caed1f1eb50ef6a4c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
