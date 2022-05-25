@@ -16,6 +16,144 @@
       "message": "ptal",
       "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee263982_ff855812",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "nit: object-\u003eHasDictionaryElements()",
+      "range": {
+        "startLine": 1380,
+        "startChar": 6,
+        "endLine": 1380,
+        "endChar": 58
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c45f4fd_64e7821f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "performance-nit: max_element_index \u003d\u003d length for packed elements",
+      "range": {
+        "startLine": 1396,
+        "startChar": 33,
+        "endLine": 1396,
+        "endChar": 48
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6ff5ab_fe02fa74",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "performance-nit: this seems pretty wasteful to have to iterate twice. We could write out a dummy fix-width 32-bit value and backfill it once we\u0027re done writing all items.",
+      "range": {
+        "startLine": 1477,
+        "startChar": 9,
+        "endLine": 1477,
+        "endChar": 47
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3546c0_8c14aece",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this make more sense to iterate from the back until you hit the first non-hole element?",
+      "range": {
+        "startLine": 1502,
+        "startChar": 7,
+        "endLine": 1502,
+        "endChar": 44
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccf0358_efa5df83",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "i is always \u003e max_element_index",
+      "range": {
+        "startLine": 1505,
+        "startChar": 0,
+        "endLine": 1505,
+        "endChar": 52
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a88b11b_b7de2dee",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T13:25:51Z",
+      "side": 1,
+      "message": "nit: \u003c std::numeric_limits\u003cuint32_t\u003e::max",
+      "range": {
+        "startLine": 1522,
+        "startChar": 0,
+        "endLine": 1522,
+        "endChar": 27
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
