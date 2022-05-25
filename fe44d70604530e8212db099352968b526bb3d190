@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de054a49_af93264b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-25T18:06:50Z",
+      "side": 1,
+      "message": "could you clarify why we need this CL and which bot is broken without it? I cannot spot the breakage from https://ci.chromium.org/p/v8/g/main/console https://ci.chromium.org/p/v8/g/memory/console or https://ci.chromium.org/p/v8/g/ports/console.",
+      "revId": "fe44d70604530e8212db099352968b526bb3d190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
