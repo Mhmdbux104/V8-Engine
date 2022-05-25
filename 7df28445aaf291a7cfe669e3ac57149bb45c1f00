@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cee16e_272c4f0c",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae238dbb_293e7e32",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32d4ef1f_4b75dc45",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-24T15:48:56Z",
       "side": 1,
       "message": "This should use `WasmUint32ToNumber(offset)`, and pass on the value as `Number` (not `Smi`), and then use `NumberToUint32(args[...])` on the C++ side. Memories can be bigger than Smi::kMaxValue.",
+      "range": {
+        "startLine": 809,
+        "startChar": 6,
+        "endLine": 809,
+        "endChar": 27
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d473ecb6_20787321",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d4ef1f_4b75dc45",
       "range": {
         "startLine": 809,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab4bf46_77db55e5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "Skipped it instead.",
+      "parentUuid": "3aca371b_6beb3897",
+      "range": {
+        "startLine": 835,
+        "startChar": 2,
+        "endLine": 835,
+        "endChar": 7
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e73e1b5_e598ebb2",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-24T15:48:56Z",
       "side": 1,
       "message": "nit: please be consistent about naming this thing. Right now it\u0027s \"index\" in wasm-compiler.cc (and line 5986), \"addr\" here, \"src\" in the runtime function, \"offset\" in the TQ builtin. Pick one name and stick with it 😊",
+      "range": {
+        "startLine": 5997,
+        "startChar": 69,
+        "endLine": 5997,
+        "endChar": 73
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25487b73_0ae4a032",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5997,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "OMG the struggle is real.  Switched over everything to offset+size.  Will do the same for other instructions as I implement them.",
+      "parentUuid": "3e73e1b5_e598ebb2",
       "range": {
         "startLine": 5997,
         "startChar": 69,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08715d58_2de02f2e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6003,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad9929b_cdf48d58",
+      "range": {
+        "startLine": 6003,
+        "startChar": 7,
+        "endLine": 6003,
+        "endChar": 19
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "460610f7_1373bff5",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-24T15:48:56Z",
       "side": 1,
       "message": "unused",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "7df28445aaf291a7cfe669e3ac57149bb45c1f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b082223e_805e1acb",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-25T11:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460610f7_1373bff5",
       "range": {
         "startLine": 9,
         "startChar": 0,
