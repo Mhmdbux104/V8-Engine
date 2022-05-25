@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67934efa_e77b30a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-25T18:07:49Z",
+      "side": 1,
+      "message": "+ adamk@ for reviewing src/builtins/ and other OWNER-related stamps",
+      "revId": "272b5a924dc5f807138b9f7841a57654510127ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
