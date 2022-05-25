@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc548ce8_b6c18606",
+        "filename": "notify.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-25T11:14:18Z",
+      "side": 1,
+      "message": "nit: Sheriff",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "9b514a1d00e3f6bf5e7184c5458c2f377a979264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a035940e_372d3f2e",
+        "filename": "notify.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-25T11:14:18Z",
+      "side": 1,
+      "message": "I\u0027d add it to main and memory console. On ports only to the arm/arm64 builders.\n\nAlso I\u0027d only add this to main branch, not beta/stable.",
+      "parentUuid": "828650d7_41c036e8",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "9b514a1d00e3f6bf5e7184c5458c2f377a979264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67816841_711eca38",
         "filename": "notify.star",
         "patchSetId": 1
@@ -37,6 +84,30 @@
       "writtenOn": "2022-05-25T10:34:26Z",
       "side": 1,
       "message": "is this enough to catch all flakes?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "9b514a1d00e3f6bf5e7184c5458c2f377a979264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ac64e4_b61859d7",
+        "filename": "notify.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-25T11:14:18Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "67816841_711eca38",
       "range": {
         "startLine": 47,
         "startChar": 8,
