@@ -600,6 +600,7 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   void VisitBinarySmiOperation();
 
+  template <typename CompareControlNode>
   bool TryBuildCompareOperationBranch(Operation operation, ValueNode* left,
                                       ValueNode* right);
   template <Operation kOperation>
