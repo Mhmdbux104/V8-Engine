@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881d4df1_4dc03bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-25T15:35:07Z",
+      "side": 1,
+      "message": "Thanks for the tests! LGTM still.",
+      "revId": "702f0ff11142cbfeee1a1e7f3f79751888f7b946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
