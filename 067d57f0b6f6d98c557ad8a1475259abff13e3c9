@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d93af6_743c631d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8542,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-25T21:31:49Z",
+      "side": 1,
+      "message": "For JSReceivers, Object::Equals simplifies to a pointer comparison. So all you need to satisfy this line of spec is:\n\nif (one.is_identical_to(two)) return two;",
+      "revId": "067d57f0b6f6d98c557ad8a1475259abff13e3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
