@@ -16,6 +16,75 @@
       "message": "Thanks for the review, PTAL again, thanks",
       "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91a6320_57e908fd",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-25T09:34:19Z",
+      "side": 1,
+      "message": "hm, this isn\u0027t really a cache anymore, maybe rename to \"single_character_strings\"?",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 35
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d41ad6_ea8e0b5c",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-25T09:34:19Z",
+      "side": 1,
+      "message": "update this comment, since we\u0027re not landing this for the out-of-order serialization but just for the simplification.",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 22
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5b845c_281878b5",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-25T09:34:19Z",
+      "side": 1,
+      "message": "is this ever not the case?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 28
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
