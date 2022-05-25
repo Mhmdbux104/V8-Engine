@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a82a69_893fcca0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9813,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-25T23:26:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this relates to the code below. Is this supposed to be in the caller?",
+      "revId": "f8cace28db369bd4da025062e534415439b88e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67fca77_2ab15fb7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9890,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-25T23:26:21Z",
+      "side": 1,
+      "message": "Prefer String::Equals with the interned auto_string",
+      "range": {
+        "startLine": 9890,
+        "startChar": 8,
+        "endLine": 9890,
+        "endChar": 19
+      },
+      "revId": "f8cace28db369bd4da025062e534415439b88e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da66eccc_7b033195",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9912,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-25T23:26:21Z",
+      "side": 1,
+      "message": "Rather than constructing the result up-front, why not construct it directly at the return site using brace syntax? That\u0027d also avoid the potential bug of failing to set one of the fields.",
+      "revId": "f8cace28db369bd4da025062e534415439b88e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7d8534_74f03243",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9974,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-25T23:26:21Z",
+      "side": 1,
+      "message": "If you take my suggestion above, then precision could become a local variable you pass to all the returns below.",
+      "revId": "f8cace28db369bd4da025062e534415439b88e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
