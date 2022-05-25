@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927b10b9_56f3c89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-25T16:59:17Z",
+      "side": 1,
+      "message": "LGTM for src/compiler/types.*, thanks!",
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd212049_adfb0281",
@@ -53,6 +70,29 @@
         "startChar": 8,
         "endLine": 393,
         "endChar": 17
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69505373_ba3c3bfd",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-25T16:59:17Z",
+      "side": 1,
+      "message": "nit: `module` will be a keyword in C++20: https://en.cppreference.com/w/cpp/language/modules",
+      "range": {
+        "startLine": 423,
+        "startChar": 71,
+        "endLine": 423,
+        "endChar": 77
       },
       "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
