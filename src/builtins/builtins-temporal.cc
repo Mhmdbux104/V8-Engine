@@ -70,10 +70,6 @@ TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeRound)
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeEquals)
 /* Temporal #sec-temporal.plaintime.prototype.toplaindatetime */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToPlainDateTime)
-/* Temporal #sec-temporal.plaintime.prototype.tolocalestring */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToLocaleString)
-/* Temporal #sec-temporal.plaintime.prototype.tostring */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToString)
 
 /* Temporal.PlaneDateTime */
 /* Temporal #sec-temporal.plaindatetime.compare */
@@ -438,6 +434,8 @@ TEMPORAL_PROTOTYPE_METHOD1(PlainTime, ToZonedDateTime, toZonedDateTime)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainTime)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, ToJSON, toJSON)
+TEMPORAL_PROTOTYPE_METHOD2(PlainTime, ToLocaleString, toLocaleString)
+TEMPORAL_PROTOTYPE_METHOD1(PlainTime, ToString, toString)
 
 // PlainDateTime
 BUILTIN(TemporalPlainDateTimeConstructor) {
