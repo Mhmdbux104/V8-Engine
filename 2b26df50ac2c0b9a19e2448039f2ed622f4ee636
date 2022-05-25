@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4591f48f_8dde5744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-25T11:56:59Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ve addressed all the feedback, PTALA.",
+      "revId": "2b26df50ac2c0b9a19e2448039f2ed622f4ee636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
