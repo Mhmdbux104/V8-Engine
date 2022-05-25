@@ -16,6 +16,184 @@
       "message": "Jakob: PTAL overall.\nMaya: PTAL at types.h and types.cc.",
       "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5bf37a_1940f528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "LGTM with comments. Happy to take another look if you end up making significant changes.\n\nIs there a way to (automatically) ensure that we didn\u0027t forget any node, or that the next CL that lands won\u0027t introduce one?",
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd212049_adfb0281",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "This needs `#ifdef V8_ENABLE_WEBASSEMBLY` and `#include \"src/wasm/value-type.h\"`.",
+      "range": {
+        "startLine": 393,
+        "startChar": 8,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4422a8_d435f38f",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "Maya\u0027s question on the earlier CL applies here too: is it actually relevant to replace the inputs of replaced nodes?",
+      "range": {
+        "startLine": 231,
+        "startChar": 10,
+        "endLine": 231,
+        "endChar": 22
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb442c2_197fc587",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "Idea: if we let the `WasmGraphBuilder` have a `const wasm::WasmModule* module_` field (hoisted up from its subclass `WasmWrapperGraphBuilder`, which already has it), then this CL would be a lot less verbose. WDYT?",
+      "range": {
+        "startLine": 162,
+        "startChar": 60,
+        "endLine": 162,
+        "endChar": 76
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e90691_80e3344c",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "Storing this type annotation is a waste of memory, because this value is unreachable. But I guess for uniformity we should store a type anyway? Would it make sense to use `Type::None()`?",
+      "range": {
+        "startLine": 173,
+        "startChar": 25,
+        "endLine": 173,
+        "endChar": 32
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f80e7c_4c7eed47",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "In some cases like Phis and Constants, the `builder_` could immediately take care of the proper typing... \nBut I suppose the current design is more uniform, and the `builder_` in general doesn\u0027t have any knowledge that we don\u0027t have here in the interface.",
+      "range": {
+        "startLine": 275,
+        "startChar": 38,
+        "endLine": 275,
+        "endChar": 41
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627466aa_2053383b",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "The infrastructure being added here isn\u0027t quite powerful enough yet to remember that a Struct (or Array) node is non-null after the first `.get`/`.set` operation, right? In the future, we should find a way to use TypeGuards to accomplish that.",
+      "range": {
+        "startLine": 1136,
+        "startChar": 52,
+        "endLine": 1136,
+        "endChar": 65
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8721e046_3342ea36",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-25T09:00:51Z",
+      "side": 1,
+      "message": "Do these not need to be typed? Why not?",
+      "range": {
+        "startLine": 2116,
+        "startChar": 10,
+        "endLine": 2116,
+        "endChar": 20
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
