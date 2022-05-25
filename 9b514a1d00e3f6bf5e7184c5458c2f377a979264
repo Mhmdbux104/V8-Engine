@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828650d7_41c036e8",
+        "filename": "notify.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-25T10:34:26Z",
+      "side": 1,
+      "message": "Which builders should I add this to?",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "9b514a1d00e3f6bf5e7184c5458c2f377a979264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67816841_711eca38",
+        "filename": "notify.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-25T10:34:26Z",
+      "side": 1,
+      "message": "is this enough to catch all flakes?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "9b514a1d00e3f6bf5e7184c5458c2f377a979264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
