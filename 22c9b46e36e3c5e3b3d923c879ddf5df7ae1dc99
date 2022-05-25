@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0352eea_947beae0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-25T18:36:26Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to \"single_character_string_table\", following the example of \"builtins_constants_table\"",
+      "parentUuid": "a91a6320_57e908fd",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 35
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43d41ad6_ea8e0b5c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f9b944_9f6ce887",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-25T18:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d41ad6_ea8e0b5c",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 22
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f5b845c_281878b5",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-25T09:34:19Z",
       "side": 1,
       "message": "is this ever not the case?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 28
+      },
+      "revId": "22c9b46e36e3c5e3b3d923c879ddf5df7ae1dc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a29a75_f0f75b32",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-05-25T18:36:26Z",
+      "side": 1,
+      "message": "From my reading this should now be unnecessary. I\u0027ve removed this condition. This also allows putting any other slower cases into one branch so NewJSArrayWithElements will only be called outside of the DisallowGarbageCollection scope (that was previously causing test failures).",
+      "parentUuid": "4f5b845c_281878b5",
       "range": {
         "startLine": 299,
         "startChar": 4,
