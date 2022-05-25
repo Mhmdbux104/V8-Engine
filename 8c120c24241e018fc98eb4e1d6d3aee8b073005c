@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e38478_82254437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-05-25T16:54:34Z",
+      "side": 1,
+      "message": "PTAL first version (probably needs some more refactoring)",
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
