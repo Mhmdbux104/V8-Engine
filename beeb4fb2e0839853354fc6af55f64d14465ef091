@@ -569,6 +569,30 @@
       },
       "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313493ed_df0f2d38",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-05-25T13:29:38Z",
+      "side": 1,
+      "message": "Ack.\n\nAsymetry is abit unfortunate but seems unavoidable because of the blocking call.\n\n(All other methods static is an option but I am unsure whether it actually improves readability.)",
+      "parentUuid": "b7068aab_54aa4add",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
