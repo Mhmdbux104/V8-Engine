@@ -296,6 +296,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60a51039_c6676c77",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-25T13:14:40Z",
+      "side": 1,
+      "message": "Yep, relaxed should be good enough. But since we store/load the owner only within the lock and the recursive locks have to happen on the same thread, couldn\u0027t the owner also be non-atomic? That has the advantage that TSAN works on it again. Not sure how hard this would be to introduce though.",
+      "parentUuid": "74888431_a3cfae02",
+      "revId": "beeb4fb2e0839853354fc6af55f64d14465ef091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b843e97b_a13e6cfd",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 23
