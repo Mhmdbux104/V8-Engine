@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd5ce6d7_b3502410",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-25T11:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48826b0_6abe3255",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ae81990_60968bbb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "994c7db6_f6ca84ca",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-25T11:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b8bfdd_ee051a38",
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbfe2f53_1bd3268f",
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d107ab0_e3184a85",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-25T11:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbfe2f53_1bd3268f",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c10443_83fb349c",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-05-17T14:25:54Z",
       "side": 1,
       "message": "Instead of relying on volatile, I think we should better keep the reference around and check something on the HoH after doing the conservative GC.",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 16
+      },
+      "revId": "bc6423174fe37246beb50832e49c396c7b69d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cea53f_2f795ab7",
+        "filename": "test/unittests/heap/cppgc/marking-visitor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-05-25T11:25:45Z",
+      "side": 1,
+      "message": "Done (left volatile just in case).",
+      "parentUuid": "45c10443_83fb349c",
       "range": {
         "startLine": 352,
         "startChar": 8,
