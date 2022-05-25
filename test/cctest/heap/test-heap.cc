@@ -727,7 +727,7 @@ static const char* not_so_random_string_table[] = {
     "transient",  "true",         "try",        "typeof",  "var",
     "void",       "volatile",     "while",      "with",    nullptr};
 
-static void CheckInternalizedStrings(const char** strings) {
+static void CheckedInternalizedStrings(const char** strings) {
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   for (const char* string = *strings; *strings != nullptr;
@@ -746,13 +746,12 @@ static void CheckInternalizedStrings(const char** strings) {
   }
 }
 
-
 TEST(StringTable) {
   CcTest::InitializeVM();
 
   v8::HandleScope sc(CcTest::isolate());
-  CheckInternalizedStrings(not_so_random_string_table);
-  CheckInternalizedStrings(not_so_random_string_table);
+  CheckedInternalizedStrings(not_so_random_string_table);
+  CheckedInternalizedStrings(not_so_random_string_table);
 }
 
 

@@ -60,7 +60,8 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
     // being the offset one past the end of the bytecode.
     DCHECK_EQ(inline_exit_offset(), bytecode().length());
     merge_states_[inline_exit_offset()] = nullptr;
-    new (&jump_targets_[inline_exit_offset()]) BasicBlockRef();
+    new (&jump_targets_[inline_exit_offset()]) BasicBlockRef() /**/
+        ;
   }
 
   CalculatePredecessorCounts();
@@ -415,13 +416,15 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
   BuildGenericBinarySmiOperationNode<kOperation>();
 }
 
-bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
-                                                        ValueNode* left,
-                                                        ValueNode* right) {
+template <typename CompareControlNode>
+bool MaglevGraphBuilder::TryBuildCompareOperation(Operation operation,
+                                                  ValueNode* left,
+                                                  ValueNode* right) {
   // Don't emit the shortcut branch if the next bytecode is a merge target.
   if (IsOffsetAMergePoint(next_offset())) return false;
 
   interpreter::Bytecode next_bytecode = iterator_.next_bytecode();
+  int current_offset;
   int true_offset;
   int false_offset;
   switch (next_bytecode) {
@@ -429,33 +432,41 @@ bool MaglevGraphBuilder::TryBuildCompareOperationBranch(Operation operation,
     case interpreter::Bytecode::kJumpIfFalseConstant:
     case interpreter::Bytecode::kJumpIfToBooleanFalse:
     case interpreter::Bytecode::kJumpIfToBooleanFalseConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLivenessFor(next_offset())->AccumulatorIsLive()) return false;
+      current_offset = iterator_.current_offset();
       // Advance the iterator past the test to the jump, skipping
       // emitting the test.
       iterator_.Advance();
       true_offset = next_offset();
+      // This jump must kill the accumulator, otherwise we need to
+      // materialize the actual boolean value.
+      if (GetOutLiveness()->AccumulatorIsLive()) {
+        iterator_.SetOffset(current_offset);
+        return false;
+      }
       false_offset = iterator_.GetJumpTargetOffset();
       break;
     case interpreter::Bytecode::kJumpIfTrue:
     case interpreter::Bytecode::kJumpIfTrueConstant:
     case interpreter::Bytecode::kJumpIfToBooleanTrue:
     case interpreter::Bytecode::kJumpIfToBooleanTrueConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLivenessFor(next_offset())->AccumulatorIsLive()) return false;
+      current_offset = iterator_.current_offset();
       // Advance the iterator past the test to the jump, skipping
       // emitting the test.
       iterator_.Advance();
-      true_offset = iterator_.GetJumpTargetOffset();
       false_offset = next_offset();
+      // This jump must kill the accumulator, otherwise we need to
+      // materialize the actual boolean value.
+      if (GetOutLiveness()->AccumulatorIsLive()) {
+        iterator_.SetOffset(current_offset);
+        return false;
+      }
+      true_offset = iterator_.GetJumpTargetOffset();
       break;
     default:
       return false;
   }
 
-  BasicBlock* block = FinishBlock<BranchIfInt32Compare>(
+  BasicBlock* block = FinishBlock<CompareControlNode>(
       next_offset(), {left, right}, operation, &jump_targets_[true_offset],
       &jump_targets_[false_offset]);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
@@ -475,7 +486,8 @@ void MaglevGraphBuilder::VisitCompareOperation() {
           left = LoadRegisterInt32(0);
           right = GetAccumulatorInt32();
         }
-        if (TryBuildCompareOperationBranch(kOperation, left, right)) {
+        if (TryBuildCompareOperation<BranchIfInt32Compare>(kOperation, left,
+                                                           right)) {
           return;
         }
         SetAccumulator(
@@ -493,6 +505,22 @@ void MaglevGraphBuilder::VisitCompareOperation() {
         //   // for operations that deal with bits rather than numbers).
         //   BuildInt32BinaryOperationNode<kOperation>();
         //   return;
+      }
+      break;
+    case CompareOperationHint::kInternalizedString:
+      if (kOperation == Operation::kEqual ||
+          kOperation == Operation::kStrictEqual) {
+        ValueNode *left, *right;
+        if (IsRegisterEqualToAccumulator(0)) {
+          left = right = LoadRegister<CheckedInternalizedString>(0);
+        } else {
+          left = LoadRegister<CheckedInternalizedString>(0);
+          right = GetAccumulator<CheckedInternalizedString>();
+        }
+        if (TryBuildCompareOperation<BranchIfReferenceCompare>(kOperation, left,
+                                                               right)) {
+          return;
+        }
       }
       break;
     default:
@@ -1029,7 +1057,7 @@ void MaglevGraphBuilder::InlineCallFromRegisters(
       end_block, inner_graph_builder.inline_exit_offset());
 
   // Pull the returned accumulator value out of the inlined function's final
-  // merged return state.
+  // merged return CheckedInternalizedString.
   current_interpreter_frame_.set_accumulator(
       inner_graph_builder.current_interpreter_frame_.accumulator());
 
