@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c76862c_2d679b0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-25T08:04:23Z",
+      "side": 1,
+      "message": "Thank you everyone for the reviews!",
+      "revId": "69de9d784029fac6f618db5bd025b36b00f0ac50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a762a947_8a6f935d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 36
