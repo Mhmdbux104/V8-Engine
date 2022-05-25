@@ -15,6 +15,18 @@
 #include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+// TODO(chromium:1325007): Don't hardcode tls models.
+#if defined(CPPGC_POINTER_COMPRESSION) && !defined(BUILDING_V8_SHARED)
+#if V8_OS_LINUX
+#define CPPGC_CAGE_BASE_GLOBAL_TLS_MODEL \
+  __attribute__((tls_model("local-exec")))
+#endif  // V8_OS_LINUX
+#endif  // defined(CPPGC_POINTER_COMPRESSION) && !defined(BUILDING_V8_SHARED)
+
+#if !defined(CPPGC_CAGE_BASE_GLOBAL_TLS_MODEL)
+#define CPPGC_CAGE_BASE_GLOBAL_TLS_MODEL
+#endif  // !defined(CPPGC_CAGE_BASE_GLOBAL_TLS_MODEL)
+
 namespace cppgc {
 
 class Visitor;
@@ -43,6 +55,7 @@ class CageBaseGlobal final {
   static thread_local V8_EXPORT uintptr_t g_base_
 #if !V8_CC_MSVC
       __attribute__((require_constant_initialization))
+      CPPGC_CAGE_BASE_GLOBAL_TLS_MODEL
 #endif  // !V8_CC_MSVC
       ;
 
