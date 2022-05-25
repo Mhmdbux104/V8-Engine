@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81578dc8_d0baa36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-05-25T08:27:00Z",
+      "side": 1,
+      "message": "The cl itself looks good; but I\u0027m surprised we\u0027re using Define for simple object literal creation. That doesn\u0027t sound right.",
+      "revId": "f413b8dca77551a9567ee01097dcce66af88cb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
