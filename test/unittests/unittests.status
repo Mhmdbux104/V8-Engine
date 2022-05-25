@@ -52,6 +52,13 @@
 }],  # not has_webassembly or variant == jitless
 
 ##############################################################################
+['variant == jitless', {
+  # --interpreted-frames-native-stack tests
+  'InterpreterTest.InterpreterWithNativeStack': [SKIP],
+
+}], # variant == jitless
+
+##############################################################################
 ['system == aix', {
   # PASE does not support detecting physical memory size
   'SysInfoTest.AmountOfPhysicalMemory': [SKIP],
@@ -68,6 +75,9 @@
   'HeapStatisticsCollectorTest.BriefStatisticsWithDiscardingOnNormalPage': [SKIP],
   'HeapStatisticsCollectorTest.DetailedStatisticsWithDiscardingOnNormalPage': [SKIP],
   'SweeperTest.DiscardingNormalPageMemory': [SKIP],
+
+  # https://crbug.com/v8/8766
+  'BytecodeGeneratorTest.WideRegisters': [SKIP],
 }],  # arch == ppc64
 
 ##############################################################################
