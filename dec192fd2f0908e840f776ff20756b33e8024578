@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThis is not compiling with gcc and throws this error:\n```\nerror: \u0027nodiscard\u0027 attribute applied to \u0027v8_crdtp::Status::Status(v8_crdtp::Error, size_t)\u0027 with void return type\n```\n\nWould it be ok to remove it?",
       "revId": "dec192fd2f0908e840f776ff20756b33e8024578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040d2f7f_c57fbb52",
+        "filename": "third_party/inspector_protocol/crdtp/status.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-05-26T17:55:06Z",
+      "side": 1,
+      "message": "It would be ok to remove it, but considering it\u0027s a roll of a third-party component, I guess we better fix this upstream!",
+      "parentUuid": "160bb43b_924241bc",
+      "revId": "dec192fd2f0908e840f776ff20756b33e8024578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
