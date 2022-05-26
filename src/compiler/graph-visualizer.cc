@@ -404,7 +404,6 @@ std::ostream& operator<<(std::ostream& os, const GraphAsJSON& ad) {
   return os;
 }
 
-
 class GraphC1Visualizer {
  public:
   GraphC1Visualizer(std::ostream& os, Zone* zone);
