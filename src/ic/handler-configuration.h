@@ -250,6 +250,7 @@ class StoreHandler final : public DataHandler {
     kConstField,
     kAccessor,
     kNativeDataProperty,
+    kSharedArrayElement,
     kSharedStructField,
     kApiSetter,
     kApiSetterHolderIsPrototype,
@@ -301,6 +302,9 @@ class StoreHandler final : public DataHandler {
                                        FieldIndex field_index,
                                        PropertyConstness constness,
                                        Representation representation);
+
+  // Creates a Smi-handler for storing an element to a JSSharedArray.
+  static inline Handle<Smi> StoreSharedArrayElement(Isolate* isolate);
 
   // Creates a Smi-handler for storing a field to a JSSharedStruct.
   static inline Handle<Smi> StoreSharedStructField(
