@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9b410b_b56be77c",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd212049_adfb0281",
+      "range": {
+        "startLine": 393,
+        "startChar": 8,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69505373_ba3c3bfd",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-05-25T16:59:17Z",
       "side": 1,
       "message": "nit: `module` will be a keyword in C++20: https://en.cppreference.com/w/cpp/language/modules",
+      "range": {
+        "startLine": 423,
+        "startChar": 71,
+        "endLine": 423,
+        "endChar": 77
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a4b90e_1bca77b1",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "Thanks, that is good to know. We use \"module\" all over wasm, so I think we can keep it for now and I can take up a cleanup project to rename it.",
+      "parentUuid": "69505373_ba3c3bfd",
       "range": {
         "startLine": 423,
         "startChar": 71,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3e9fd4_8b61eae3",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "It can be, as some passes misbehave when nodes have dead uses. However, I am moving to the simpler pattern of the last CL.",
+      "parentUuid": "9d4422a8_d435f38f",
+      "range": {
+        "startLine": 231,
+        "startChar": 10,
+        "endLine": 231,
+        "endChar": 22
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deb442c2_197fc587",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b737380_d20c4e3a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "Good idea. Turns out it is even easier, as we are already passing a module in CompilationEnv.",
+      "parentUuid": "deb442c2_197fc587",
+      "range": {
+        "startLine": 162,
+        "startChar": 60,
+        "endLine": 162,
+        "endChar": 76
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e90691_80e3344c",
@@ -157,6 +253,30 @@
       "writtenOn": "2022-05-25T09:00:51Z",
       "side": 1,
       "message": "Storing this type annotation is a waste of memory, because this value is unreachable. But I guess for uniformity we should store a type anyway? Would it make sense to use `Type::None()`?",
+      "range": {
+        "startLine": 173,
+        "startChar": 25,
+        "endLine": 173,
+        "endChar": 32
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d25934_4bc6c90e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "This would be a non-wasm type and also break uniformity.",
+      "parentUuid": "56e90691_80e3344c",
       "range": {
         "startLine": 173,
         "startChar": 25,
@@ -213,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fd450a_5041f906",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "Eliminating multiple null checks is something we should already be able to do with branch elimination. Besides, I am planning to introduce control-path-dependent type tracking later.",
+      "parentUuid": "627466aa_2053383b",
+      "range": {
+        "startLine": 1136,
+        "startChar": 52,
+        "endLine": 1136,
+        "endChar": 65
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8721e046_3342ea36",
@@ -226,6 +370,30 @@
       "writtenOn": "2022-05-25T09:00:51Z",
       "side": 1,
       "message": "Do these not need to be typed? Why not?",
+      "range": {
+        "startLine": 2116,
+        "startChar": 10,
+        "endLine": 2116,
+        "endChar": 20
+      },
+      "revId": "3b85cce14cb3e0328cdc067a1a0c4a37109d376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ac82f5_1064b80a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-05-26T08:39:43Z",
+      "side": 1,
+      "message": "Technically they do not need to because they get removed early in the pipeline, before any type-based passes will be run. That said, we should definitely type them for robustness.",
+      "parentUuid": "8721e046_3342ea36",
       "range": {
         "startLine": 2116,
         "startChar": 10,
