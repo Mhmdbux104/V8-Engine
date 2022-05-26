@@ -404,6 +404,11 @@ std::ostream& operator<<(std::ostream& os, const GraphAsJSON& ad) {
   return os;
 }
 
+std::ostream& operator<<(std::ostream& os, const TurboshaftGraphAsJSON& ad) {
+  // TODO(danyloboiko) Emit turboshaft graph to JSON
+  os << "\"\"";
+  return os;
+}
 
 class GraphC1Visualizer {
  public:
