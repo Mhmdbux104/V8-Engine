@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503caaef_25bbf043",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4244,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-26T02:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d45f0cc_f1e2c123",
+      "range": {
+        "startLine": 4244,
+        "startChar": 39,
+        "endLine": 4244,
+        "endChar": 54
+      },
+      "revId": "9cf767972b17eac9af53bd1b9c22efb9223da59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c5c9811_d3503561",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-25T22:06:27Z",
       "side": 1,
       "message": "This is now Table 4",
+      "range": {
+        "startLine": 4257,
+        "startChar": 24,
+        "endLine": 4257,
+        "endChar": 32
+      },
+      "revId": "9cf767972b17eac9af53bd1b9c22efb9223da59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e306b524_83282f66",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4257,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-26T02:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5c9811_d3503561",
       "range": {
         "startLine": 4257,
         "startChar": 24,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14693358_ecc82c73",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4279,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-26T02:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228a63bb_0adad59d",
+      "revId": "9cf767972b17eac9af53bd1b9c22efb9223da59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d47db42_81af72fb",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-05-25T22:06:27Z",
       "side": 1,
       "message": "These spec comments are now very hard to read, since they don\u0027t perfectly match up. I don\u0027t know what exactly to suggest, maybe include both step #s, e.g.:\n\n// d. / ii. Set value to [...]",
+      "revId": "9cf767972b17eac9af53bd1b9c22efb9223da59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b81430_558c138f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4281,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-05-26T02:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d47db42_81af72fb",
       "revId": "9cf767972b17eac9af53bd1b9c22efb9223da59f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
