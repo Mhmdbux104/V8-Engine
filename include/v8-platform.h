@@ -1068,6 +1068,15 @@ class Platform {
   virtual std::unique_ptr<JobHandle> PostJob(
       TaskPriority priority, std::unique_ptr<JobTask> job_task) = 0;
 
+  // Creates and returns a JobHandle associated with a Job. Unlike PostJob(),
+  // this doesn't immediately schedules |worker_task| to run; the Job is then
+  // scheduled by calling either NotifyConcurrencyIncrease() or Join().
+  // TODO(etiennep): Make pure virtual once custom embedders implement it.
+  virtual std::unique_ptr<JobHandle> CreateJob(
+      TaskPriority priority, std::unique_ptr<JobTask> job_task) {
+    return nullptr;
+  }
+
   /**
    * Monotonically increasing time in seconds from an arbitrary fixed point in
    * the past. This function is expected to return at least
