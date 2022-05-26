@@ -12,9 +12,12 @@
 #include "src/api/api-inl.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
+#include "src/base/platform/platform.h"
 #include "src/diagnostics/system-jit-metadata-win.h"
 #include "src/libplatform/tracing/recorder.h"
 #include "src/objects/shared-function-info.h"
+#include "src/tasks/cancelable-task.h"
+#include "src/tasks/task-utils.h"
 
 #if !defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
 #error "This file is only compiled if v8_enable_system_instrumentation"
@@ -35,6 +38,13 @@ TRACELOGGING_DEFINE_PROVIDER(g_v8Provider, "V8.js", (V8_ETW_GUID));
 using ScriptMapType = std::unordered_set<int>;
 static base::LazyInstance<ScriptMapType>::type script_map =
     LAZY_INSTANCE_INITIALIZER;
+
+using IsolateMapType = std::unordered_map<Isolate*, CancelableTaskManager::Id>;
+static base::LazyInstance<IsolateMapType>::type isolate_map =
+    LAZY_INSTANCE_INITIALIZER;
+static base::LazyMutex isolates_mutex = LAZY_MUTEX_INITIALIZER;
+
+bool kIsTracing = false;
 
 // TODO(v8/11911): UnboundScript::GetLineNumber should be replaced
 SharedFunctionInfo GetSharedFunctionInfo(const JitCodeEvent* event) {
@@ -58,18 +68,81 @@ int GetScriptColumnNumber(const JitCodeEvent* event) {
                    1;
 }
 
+void MaybeSetHandlerNow(Isolate* isolate) {
+  CancelableTaskManager::Id task_id;
+  {
+    base::MutexGuard guard(isolates_mutex.Pointer());
+    task_id = isolate_map.Pointer()->at(isolate);
+  }
+  if (task_id != CancelableTaskManager::kInvalidTaskId &&
+      isolate->cancelable_task_manager()->TryAbort(task_id) ==
+          TryAbortResult::kTaskAborted) {
+    auto v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    v8_isolate->SetJitCodeEventHandler(kJitCodeEventEnumExisting, EventHandler);
+  }
+}
+
+void WINAPI RegisterEnabledCallback(LPCGUID /* source_id */, ULONG is_enabled,
+                                    UCHAR level, ULONGLONG match_any_keyword,
+                                    ULONGLONG match_all_keyword,
+                                    PEVENT_FILTER_DESCRIPTOR /* filter_data */,
+                                    PVOID /* callback_context */) {
+  bool is_tracing =
+      is_enabled && level >= kTraceLevel &&
+      (match_any_keyword & kJScriptRuntimeKeyword) &&
+      ((match_all_keyword & kJScriptRuntimeKeyword) == match_all_keyword);
+
+  if (is_tracing == kIsTracing) return;
+  kIsTracing = is_tracing;
+
+  if (is_tracing) {
+    base::MutexGuard guard(isolates_mutex.Pointer());
+    std::for_each(
+        isolate_map.Pointer()->begin(), isolate_map.Pointer()->end(),
+        [](auto& pair) {
+          auto v8_isolate = reinterpret_cast<v8::Isolate*>(pair.first);
+          auto taskrunner =
+              V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+          auto task = MakeCancelableTask(pair.first, [v8_isolate] {
+            v8::base::OS::PrintError(" %s isolate %x\n", __func__, v8_isolate);
+            v8_isolate->SetJitCodeEventHandler(kJitCodeEventEnumExisting,
+                                               EventHandler);
+          });
+          pair.second = task->id();
+          taskrunner->PostTask(std::move(task));
+        });
+  } else {
+    script_map.Pointer()->clear();
+  }
+}
+
 void Register() {
   DCHECK(!TraceLoggingProviderEnabled(g_v8Provider, 0, 0));
-  TraceLoggingRegister(g_v8Provider);
+  TraceLoggingRegisterEx(g_v8Provider, RegisterEnabledCallback, nullptr);
+  kIsTracing = TraceLoggingProviderEnabled(g_v8Provider, kTraceLevel,
+                                           kJScriptRuntimeKeyword);
 }
 
 void Unregister() {
   if (g_v8Provider) {
     TraceLoggingUnregister(g_v8Provider);
   }
+  kIsTracing = false;
+}
+
+void AddIsolate(Isolate* isolate) {
+  base::MutexGuard guard(isolates_mutex.Pointer());
+  isolate_map.Pointer()->emplace(isolate,
+                                 CancelableTaskManager::kInvalidTaskId);
+}
+
+void RemoveIsolate(Isolate* isolate) {
+  base::MutexGuard guard(isolates_mutex.Pointer());
+  isolate_map.Pointer()->erase(isolate);
 }
 
 void EventHandler(const JitCodeEvent* event) {
+  if (!kIsTracing) return;
   if (event->code_type != v8::JitCodeEvent::CodeType::JIT_CODE) return;
   if (event->type != v8::JitCodeEvent::EventType::CODE_ADDED) return;
 
