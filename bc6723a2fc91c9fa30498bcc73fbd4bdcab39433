@@ -33,6 +33,24 @@
       "message": "Thanks! Please also update BUILD.bazel.",
       "revId": "bc6723a2fc91c9fa30498bcc73fbd4bdcab39433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d509dd7_a00c814e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535487
+      },
+      "writtenOn": "2022-05-26T16:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ddd9a9_194f85c8",
+      "revId": "bc6723a2fc91c9fa30498bcc73fbd4bdcab39433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
