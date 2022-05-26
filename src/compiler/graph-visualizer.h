@@ -13,6 +13,7 @@
 
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
+#include "src/compiler/turboshaft/graph.h"
 
 namespace v8 {
 namespace internal {
@@ -141,6 +142,18 @@ V8_INLINE V8_EXPORT_PRIVATE GraphAsJSON AsJSON(const Graph& g,
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            const GraphAsJSON& ad);
+
+struct TurboshaftGraphAsJSON {
+  TurboshaftGraphAsJSON(const turboshaft::Graph& tg): turboshaft_graph(tg) {}
+  const turboshaft::Graph& turboshaft_graph;
+};
+
+V8_INLINE V8_EXPORT_PRIVATE TurboshaftGraphAsJSON AsJSON(const turboshaft::Graph& tg) {
+  return TurboshaftGraphAsJSON(tg);
+}
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
+                                           const TurboshaftGraphAsJSON& ad);
 
 struct AsRPO {
   explicit AsRPO(const Graph& g) : graph(g) {}

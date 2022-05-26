@@ -15,6 +15,7 @@
 #include "src/compiler/all-nodes.h"
 #include "src/compiler/backend/register-allocation.h"
 #include "src/compiler/backend/register-allocator.h"
+#include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/node-origin-table.h"
@@ -404,6 +405,23 @@ std::ostream& operator<<(std::ostream& os, const GraphAsJSON& ad) {
   return os;
 }
 
+std::ostream& operator<<(std::ostream& os, const TurboshaftGraphAsJSON& ad) {
+  // TODO (danyloboiko) Extend JSON output fot turboshaft graph
+  bool first_node = true;
+  os << "{\n\"nodes\":[";
+  for (const turboshaft::Block& block : ad.turboshaft_graph.blocks()) {
+    for (const turboshaft::Operation& op : ad.turboshaft_graph.operations(block)) {
+      if (first_node) {
+        first_node = false;
+      } else {
+        os << ",\n";
+      }
+      os << "{\"id\":\"" << ad.turboshaft_graph.Index(op).id() << "\"}";
+    }
+  }
+  os << "]\n}";
+  return os;
+}
 
 class GraphC1Visualizer {
  public:
