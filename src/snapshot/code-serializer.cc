@@ -359,9 +359,12 @@ void FinalizeDeserialization(Isolate* isolate,
       isolate->logger()->is_listening_to_code_events();
 
 #ifndef V8_TARGET_ARCH_ARM
-  if (V8_UNLIKELY(FLAG_interpreted_frames_native_stack))
+  if (V8_UNLIKELY(FLAG_interpreted_frames_native_stack)) {
+    Handle<Script> script(Script::cast(result->script()), isolate);
+    Script::InitLineEnds(isolate, script);
     CreateInterpreterDataForDeserializedCode(isolate, result,
                                              log_code_creation);
+  }
 #endif  // V8_TARGET_ARCH_ARM
 
   bool needs_source_positions = isolate->NeedsSourcePositionsForProfiling();
