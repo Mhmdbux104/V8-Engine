@@ -740,6 +740,12 @@ class TestPlatform : public v8::Platform {
     return old_platform_->PostJob(priority, std::move(job_task));
   }
 
+  std::unique_ptr<v8::JobHandle> CreateJob(
+      v8::TaskPriority priority,
+      std::unique_ptr<v8::JobTask> job_task) override {
+    return old_platform_->CreateJob(priority, std::move(job_task));
+  }
+
   double MonotonicallyIncreasingTime() override {
     return old_platform_->MonotonicallyIncreasingTime();
   }

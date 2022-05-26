@@ -160,6 +160,11 @@ class MockPlatform : public v8::Platform {
     UNREACHABLE();
   }
 
+  std::unique_ptr<JobHandle> CreateJob(
+      TaskPriority priority, std::unique_ptr<JobTask> job_state) override {
+    UNREACHABLE();
+  }
+
   double MonotonicallyIncreasingTime() override {
     time_ += time_step_;
     return time_;
