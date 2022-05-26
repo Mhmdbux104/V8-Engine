@@ -2822,7 +2822,8 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
   } else  // NOLINT(readability/braces)
 #endif    // V8_ENABLE_WEBASSEMBLY
           // clang-format off
-  if (V8_UNLIKELY(receiver->IsJSSharedStruct(isolate))) {
+  if (V8_UNLIKELY(receiver->IsJSSharedStruct(isolate) ||
+                  receiver->IsJSSharedArray(isolate))) {
     // clang-format on
 
     // Shared structs can only point to primitives or shared values.
