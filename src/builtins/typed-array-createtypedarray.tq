@@ -483,11 +483,7 @@ transitioning macro TypedArrayCreateSameType(implicit context: Context)(
       context, constructor, constructor, Convert<Number>(newLength), Undefined,
       Undefined);
   dcheck(!IsDetachedBuffer(typedArray.buffer));
-  // The elements kind are equal up to resizability / growability. The newly
-  // created TypedArray is never backed by a resizable / growable buffer.
-  dcheck(
-      ElementsKindWithoutRabGsab(exemplar.elements_kind) ==
-      typedArray.elements_kind);
+  dcheck(exemplar.elements_kind == typedArray.elements_kind);
   return typedArray;
 }
 }
