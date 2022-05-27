@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e86f4b3_07d6b38d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "I\u0027m not seeing how Set can call user code, am I confused?",
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165ae2c9_96da22b2",
+        "filename": "src/builtins/typed-array-with.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "Is there a reason for doing this so inefficiently? As opposed to copying the backing buffer and setting the element in the requested index?\n\nIn this code we\u0027re handling only TypedArrays so it should work.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db59bd93_9e78843b",
+        "filename": "src/builtins/typed-array-with.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "How is this possible, since we\u0027re only handling TypedArrays, not Arrays, here?\n\nAfaict you also don\u0027t have a test where Set would resize, only the parameter conversion.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf0bff7_f9eda627",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "Coding style nit: as per https://google.github.io/styleguide/jsguide.html#naming-parameter-names variable names and parameter names should be camel case.",
+      "range": {
+        "startLine": 17,
+        "startChar": 51,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4735b02_1db1c747",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "Maybe the RAB / GSAB spec should spec it to be less funny - this is quite surprising!",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146ce044_56584dff",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T07:14:46Z",
+      "side": 1,
+      "message": "Nit: indenting\n\n(We badly need autoformatting for JS!)",
+      "range": {
+        "startLine": 228,
+        "startChar": 43,
+        "endLine": 228,
+        "endChar": 69
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
