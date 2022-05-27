@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a14e28_c8e629be",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T19:42:40Z",
+      "side": 1,
+      "message": "I think this function would read better as a switch statement. That\u0027d also let you handle kUndefined with UNREACHABLE().",
+      "revId": "fd4eb77ad6e5d8fe2fff55a4cff63042c31d1d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a21e8a_72ffc8de",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10099,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T19:42:40Z",
+      "side": 1,
+      "message": "handle(",
+      "range": {
+        "startLine": 10099,
+        "startChar": 9,
+        "endLine": 10099,
+        "endChar": 21
+      },
+      "revId": "fd4eb77ad6e5d8fe2fff55a4cff63042c31d1d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc30728_bcabba4c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10716,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T19:42:40Z",
+      "side": 1,
+      "message": "BigInt::EqualToBigInt() is more straightforward than using Compare",
+      "revId": "fd4eb77ad6e5d8fe2fff55a4cff63042c31d1d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d50213_a97279b9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10720,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T19:42:40Z",
+      "side": 1,
+      "message": "Instead of this ternary operator, use\n\nfactory-\u003eToBoolean(...",
+      "revId": "fd4eb77ad6e5d8fe2fff55a4cff63042c31d1d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
