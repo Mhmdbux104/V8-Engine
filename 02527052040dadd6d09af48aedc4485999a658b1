@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349581ba_2b9915c7",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T00:57:35Z",
+      "side": 1,
+      "message": "ExtractFastJSArray should work, but I\u0027m curious why you didn\u0027t use CloneFastJSArray here? I\u0027ll admit that reading the two, I can immediately grok that Extract does the right thing, while I can\u0027t say the same as Clone, but that strikes me as unfortunate given what you\u0027re actually trying to do.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6e6e12_69c686f7",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T00:57:35Z",
+      "side": 1,
+      "message": "I\u0027ve convinced myself that FastCreateDataProperty does the right thing in this case, but if we somehow hit the slow path \"CreateDataProperty\" sounds like the wrong operation here since we know a property already exists and the runtime might throw. Most other uses of it in array torque builtins seem to be in place of CreateDataPropertyOrThrow, too.\n\nAny thoughts on this? Is it overkill to create a builtin that\u0027s purpose-built for this unobservable operation?",
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
