@@ -234,7 +234,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
 V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
     Isolate* isolate, Handle<BigInt> eopch_nanoseconds,
     Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
-    const DurationRecord& addend, Handle<JSReceiver> options,
+    const DurationRecord& addend, Handle<Object> options,
     const char* method_name);
 
 // #sec-temporal-isvalidepochnanoseconds
@@ -3719,6 +3719,29 @@ MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
   return id;
 }
 
+// #sec-temporal-calendarequals
+MaybeHandle<Oddball> CalendarEquals(Isolate* isolate, Handle<JSReceiver> one,
+                                    Handle<JSReceiver> two) {
+  // 1. If one and two are the same Object value, return true.
+  if (one.is_identical_to(two)) {
+    return isolate->factory()->true_value();
+  }
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), Oddball);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), Oddball);
+  // 4. If calendarOne is calendarTwo, return true.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return isolate->factory()->true_value();
+  }
+  // 5. Return false.
+  return isolate->factory()->false_value();
+}
+
 // #sec-temporal-calendarfields
 MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
                                        Handle<JSReceiver> calendar,
@@ -4355,14 +4378,22 @@ Maybe<TimeRecordCommon> ToTemporalTimeRecord(
 
 // #sec-temporal-mergelargestunitoption
 MaybeHandle<JSObject> MergeLargestUnitOption(Isolate* isolate,
-                                             Handle<JSReceiver> options,
+                                             Handle<Object> options_obj,
                                              Unit largest_unit) {
   TEMPORAL_ENTER_FUNC();
-  // 1. Let merged be ! OrdinaryObjectCreate(%Object.prototype%).
+  DCHECK(options_obj->IsUndefined() || options_obj->IsJSReceiver());
+  // 1. If options is undefined, set options to OrdinaryObjectCreate(null).
+  Handle<Object> options;
+  if (options_obj->IsUndefined()) {
+    options = isolate->factory()->NewJSObjectWithNullProto();
+  } else {
+    options = Handle<JSReceiver>::cast(options_obj);
+  }
+  // 2. Let merged be ! OrdinaryObjectCreate(%Object.prototype%).
   Handle<JSObject> merged =
       isolate->factory()->NewJSObject(isolate->object_function());
-  // 2. Let keys be ? EnumerableOwnPropertyNames(options, key).
-  // 3. For each element nextKey of keys, do
+  // 3. Let keys be ? EnumerableOwnPropertyNames(options, key).
+  // 4. For each element nextKey of keys, do
   // a. Let propValue be ? Get(options, nextKey).
   // b. Perform ! CreateDataPropertyOrThrow(merged, nextKey, propValue).
   JSReceiver::SetOrCopyDataProperties(
@@ -4370,7 +4401,7 @@ MaybeHandle<JSObject> MergeLargestUnitOption(Isolate* isolate,
       nullptr, false)
       .Check();
 
-  // 4. Perform ! CreateDataPropertyOrThrow(merged, "largestUnit", largestUnit).
+  // 5. Perform ! CreateDataPropertyOrThrow(merged, "largestUnit", largestUnit).
   CHECK(JSReceiver::CreateDataProperty(
             isolate, merged, isolate->factory()->largestUnit_string(),
             UnitToString(isolate, largest_unit), Just(kThrowOnError))
@@ -4810,7 +4841,7 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
       duration.microseconds * sign, duration.nanoseconds * sign);
 }
 
-// #sec-temporal-addinstant
+// #sec-temporal-addzoneddatetime
 MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
                                      Handle<BigInt> epoch_nanoseconds,
                                      Handle<JSReceiver> time_zone,
@@ -4819,10 +4850,10 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
                                      const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
-  // 1. If options is not present, set options to ! OrdinaryObjectCreate(null).
-  Handle<JSReceiver> options = isolate->factory()->NewJSObjectWithNullProto();
+  // 1. If options is not present, set options to undefined.
   return AddZonedDateTime(isolate, epoch_nanoseconds, time_zone, calendar,
-                          duration, options, method_name);
+                          duration, isolate->factory()->undefined_value(),
+                          method_name);
 }
 
 // #sec-temporal-addzoneddatetime
@@ -4831,7 +4862,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
                                      Handle<JSReceiver> time_zone,
                                      Handle<JSReceiver> calendar,
                                      const DurationRecord& duration,
-                                     Handle<JSReceiver> options,
+                                     Handle<Object> options,
                                      const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -5142,24 +5173,15 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
   return Just(result);
 }
 
+// #sec-temporal-differenceisodatetime
 Maybe<DurationRecord> DifferenceISODateTime(
     Isolate* isolate, const DateTimeRecordCommon& date_time1,
     const DateTimeRecordCommon& date_time2, Handle<JSReceiver> calendar,
-    Unit largest_unit, Handle<Object> options_obj, const char* method_name) {
+    Unit largest_unit, Handle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
-
-  Factory* factory = isolate->factory();
   DurationRecord result;
-  // 1. Assert: y1, mon1, d1, h1, min1, s1, ms1, mus1, ns1, y2, mon2, d2, h2,
-  // min2, s2, ms2, mus2, and ns2 are integers.
-  // 2. If options is not present, set options to ! OrdinaryObjectCreate(null).
-  Handle<JSReceiver> options;
-  if (options_obj->IsUndefined()) {
-    options = factory->NewJSObjectWithNullProto();
-  } else {
-    DCHECK(options_obj->IsJSReceiver());
-    options = Handle<JSReceiver>::cast(options_obj);
-  }
+  // 2. Assert: Type(options) is Object or Undefined.
+  DCHECK(options->IsJSReceiver() || options->IsUndefined());
   // 3. Let timeDifference be ! DifferenceTime(h1, min1, s1, ms1, mus1, ns1, h2,
   // min2, s2, ms2, mus2, ns2).
   TimeDurationRecord time_difference;
@@ -7843,6 +7865,59 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
   // 9. Return ? CreateTemporalDate(y, m, d, calendar, NewTarget).
   return CreateTemporalDate(isolate, target, new_target,
                             {iso_year, iso_month, iso_day}, calendar);
+}
+
+// #sec-temporal.plaindate.compare
+MaybeHandle<Smi> JSTemporalPlainDate::Compare(Isolate* isolate,
+                                              Handle<Object> one_obj,
+                                              Handle<Object> two_obj) {
+  const char* method_name = "Temporal.PlainDate.compare";
+  // 1. Set one to ? ToTemporalDate(one).
+  Handle<JSTemporalPlainDate> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one, ToTemporalDate(isolate, one_obj, method_name), Smi);
+  // 2. Set two to ? ToTemporalDate(two).
+  Handle<JSTemporalPlainDate> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two, ToTemporalDate(isolate, two_obj, method_name), Smi);
+  // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
+  // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
+  return Handle<Smi>(
+      Smi::FromInt(CompareISODate(
+          isolate, {one->iso_year(), one->iso_month(), one->iso_day()},
+          {two->iso_year(), two->iso_month(), two->iso_day()})),
+      isolate);
+}
+
+// #sec-temporal.plaindate.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainDate::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
+    Handle<Object> other_obj) {
+  Factory* factory = isolate->factory();
+  // 1. Let temporalDate be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDate,
+  // [[InitializedTemporalDate]]).
+  // 3. Set other to ? ToTemporalDate(other).
+  Handle<JSTemporalPlainDate> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      ToTemporalDate(isolate, other_obj, "Temporal.PlainDate.prototype.equals"),
+      Oddball);
+  // 4. If temporalDate.[[ISOYear]] ≠ other.[[ISOYear]], return false.
+  if (temporal_date->iso_year() != other->iso_year()) {
+    return factory->false_value();
+  }
+  // 5. If temporalDate.[[ISOMonth]] ≠ other.[[ISOMonth]], return false.
+  if (temporal_date->iso_month() != other->iso_month()) {
+    return factory->false_value();
+  }
+  // 6. If temporalDate.[[ISODay]] ≠ other.[[ISODay]], return false.
+  if (temporal_date->iso_day() != other->iso_day()) {
+    return factory->false_value();
+  }
+  // 7. Return ? CalendarEquals(temporalDate.[[Calendar]], other.[[Calendar]]).
+  return CalendarEquals(isolate, handle(temporal_date->calendar(), isolate),
+                        handle(other->calendar(), isolate));
 }
 
 // #sec-temporal.plaindate.prototype.withcalendar

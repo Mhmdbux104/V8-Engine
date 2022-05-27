@@ -60,8 +60,6 @@
   'temporal/instant-to-json': [FAIL],
   'temporal/instant-toJSON': [FAIL],
   'temporal/plain-date-add': [FAIL],
-  'temporal/plain-date-compare': [FAIL],
-  'temporal/plain-date-equals': [FAIL],
   'temporal/plain-date-time-add': [FAIL],
   'temporal/plain-date-time-compare': [FAIL],
   'temporal/plain-date-time-equals': [FAIL],
