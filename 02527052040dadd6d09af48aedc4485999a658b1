@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a851ac45_bf148815",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T22:17:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71a9a758_a782cd66",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6e6e12_69c686f7",
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "Not sure I follow. `FastCreateDataProperty` here is called on `copy`, not the original. Even in the slow path, how would a property already exist on the copy?",
       "parentUuid": "6f6e6e12_69c686f7",
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fb5d7c_4df8c2e0",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T22:17:56Z",
+      "side": 1,
+      "message": "`copy` already has properties, given to it by the `ExtractFastJSArray` above. My admittedly-paranoid worry is that something downstream from FastCreateDataProperty (which looks like it already falls into a runtime case if it\u0027s given a Smi array and a non-Smi value) balks at creating a data property where one exists already.\n\nAre there other uses of `FastCreateDataProperty` like this? The ones I see in a quick scan of other Array implementations are all on empty objects.",
+      "parentUuid": "4a60daec_c1ffad0f",
       "revId": "02527052040dadd6d09af48aedc4485999a658b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
