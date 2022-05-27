@@ -147,6 +147,24 @@
       "parentUuid": "4a60daec_c1ffad0f",
       "revId": "02527052040dadd6d09af48aedc4485999a658b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79f9d97_4574cc1e",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T22:52:35Z",
+      "side": 1,
+      "message": "I understand now, thanks for explanation.\n\nNot sure if there are other uses of `FastCreateDataProperty` on obviously existent properties in Torque. A quick survey confirms what you see, that it\u0027s mostly on empty objects.\n\nThat said, `CreateDataProperty` is a bad name and this valid worry probably stems from that name. What it actually does is \"[[Define]] an own property\" as opposed to \"[[Set]] a property, possibly trigger setters\". The slow paths in runtime will either attempt to [[Define]] in their own fast paths, or go to the Proxy trap, etc.\n\nIn the case of this method, the copied array is guaranteed to have a redefineable own property that is also not a hole at `actualIndex`, making [[Define]] semantics okay.",
+      "parentUuid": "59fb5d7c_4df8c2e0",
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
