@@ -2910,6 +2910,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/deopt-data.h",
     "src/compiler/turboshaft/graph-builder.h",
     "src/compiler/turboshaft/graph.h",
+    "src/compiler/turboshaft/graph-visualizer.h",
     "src/compiler/turboshaft/operations.h",
     "src/compiler/turboshaft/optimization-phase.h",
     "src/compiler/turboshaft/recreate-schedule.h",
@@ -4118,6 +4119,7 @@ v8_source_set("v8_turboshaft") {
   sources = [
     "src/compiler/turboshaft/graph-builder.cc",
     "src/compiler/turboshaft/graph.cc",
+    "src/compiler/turboshaft/graph-visualizer.cc",
     "src/compiler/turboshaft/operations.cc",
     "src/compiler/turboshaft/optimization-phase.cc",
     "src/compiler/turboshaft/recreate-schedule.cc",
