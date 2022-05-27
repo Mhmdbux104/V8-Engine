@@ -10,9 +10,7 @@ namespace v8::internal::compiler::turboshaft {
 
 std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block_header) {
   const Block& block = block_header.block;
-  const char* block_type =
-      block.IsLoop() ? "LOOP" : block.IsMerge() ? "MERGE" : "BLOCK";
-  os << "\n" << block_type << " " << block.index();
+  os << "\n" << block.type() << " " << block.index();
   if (block.IsDeferred()) os << " (deferred)";
   if (!block.Predecessors().empty()) {
     os << " <- ";

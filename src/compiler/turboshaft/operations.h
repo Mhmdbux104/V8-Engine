@@ -268,6 +268,9 @@ struct alignas(OpIndex) Operation {
 
   std::string ToString() const;
 
+ public:
+  void PrintOptions(std::ostream& os) const;
+
  protected:
   // Operation objects store their inputs behind the object. Therefore, they can
   // only be constructed as part of a Graph.
