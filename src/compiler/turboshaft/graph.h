@@ -192,6 +192,7 @@ class Block {
   Kind kind() const { return kind_; }
 
   BlockIndex index() const { return index_; }
+  const char* type() const { return IsLoop() ? "LOOP" : IsMerge() ? "MERGE" : "BLOCK"; }
 
   bool IsDeferred() const { return deferred_; }
   void SetDeferred(bool deferred) { deferred_ = deferred; }
