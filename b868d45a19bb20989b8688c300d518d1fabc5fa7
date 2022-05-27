@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3959de22_d9304d30",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T07:47:44Z",
+      "side": 1,
+      "message": "can this be moved into CreateInterpreterDataForDeserializedCode, at the location where it is needed (just before script-\u003eGetLineNumber)?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 42
+      },
+      "revId": "b868d45a19bb20989b8688c300d518d1fabc5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb08bbd_d3cf923e",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T07:47:44Z",
+      "side": 1,
+      "message": "alternatively, we already do this here, could move this InitLineEnds to just after the `const bool log_code_creation \u003d ...`",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 44
+      },
+      "revId": "b868d45a19bb20989b8688c300d518d1fabc5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
