@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56ea98ce_aa05401d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-05-27T11:10:16Z",
+      "side": 1,
+      "message": "Yes, it makes sense. We could also move the call on bottom here, but this way we only anticipate the call when it is needed. I will take this approach.",
+      "parentUuid": "3959de22_d9304d30",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 42
+      },
+      "revId": "b868d45a19bb20989b8688c300d518d1fabc5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb08bbd_d3cf923e",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 2
