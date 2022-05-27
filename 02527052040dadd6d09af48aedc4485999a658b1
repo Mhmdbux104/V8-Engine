@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71a9a758_a782cd66",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T21:28:16Z",
+      "side": 1,
+      "message": "So I think `ExtractFastJSArray` remains the correct choice here. `CloneFastJSArray`, like `ExtractFastJSArray`, delegate to `ExtractFixedArray` to do the actual copying. The difference is `CloneFastJSArray` is more generic: it has extra logic to deal with converting holes to undefined or leaving as-is as well as being able to deal with non-extensible elements. Since this method needs to look up holes on the proto chain, it can only do the fast path for packed elements where hole conversion is never needed. If no hole conversion is needed, `ExtractFastJSArray` is simpler to use.",
+      "parentUuid": "0546eed6_b664cea6",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f6e6e12_69c686f7",
         "filename": "src/builtins/array-with.tq",
         "patchSetId": 2
@@ -61,6 +85,24 @@
       "writtenOn": "2022-05-27T00:57:35Z",
       "side": 1,
       "message": "I\u0027ve convinced myself that FastCreateDataProperty does the right thing in this case, but if we somehow hit the slow path \"CreateDataProperty\" sounds like the wrong operation here since we know a property already exists and the runtime might throw. Most other uses of it in array torque builtins seem to be in place of CreateDataPropertyOrThrow, too.\n\nAny thoughts on this? Is it overkill to create a builtin that\u0027s purpose-built for this unobservable operation?",
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a60daec_c1ffad0f",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T21:28:16Z",
+      "side": 1,
+      "message": "Not sure I follow. `FastCreateDataProperty` here is called on `copy`, not the original. Even in the slow path, how would a property already exist on the copy?",
+      "parentUuid": "6f6e6e12_69c686f7",
       "revId": "02527052040dadd6d09af48aedc4485999a658b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
