@@ -16,6 +16,24 @@
       "message": "Is this a stray change?",
       "revId": "978506c3e23e2ac00f569fcfbc05e39aae9bd284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c97aa35_d97ec5ef",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T23:02:52Z",
+      "side": 0,
+      "message": "I moved this extern declaration to `base.tq` since I use it in the `with` implementation. I guess it could stay here since Torque seems to be compiled by first concatenating everything into one giant file?",
+      "parentUuid": "a7e8cdf3_f20dffb6",
+      "revId": "978506c3e23e2ac00f569fcfbc05e39aae9bd284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
