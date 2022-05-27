@@ -16,6 +16,92 @@
       "message": "PTAL :)",
       "revId": "de3aec769041f0d3232c1cd01f288e6dfb4b21bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde574c6_db2feafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T06:47:40Z",
+      "side": 1,
+      "message": "Looks good so far! I guess the exact structure of the JSON depends on how you consume it on the Turbolizer side, but you can always adapt that later depending on your needs.",
+      "revId": "de3aec769041f0d3232c1cd01f288e6dfb4b21bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6769631b_4b88573f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2922,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T06:47:40Z",
+      "side": 1,
+      "message": "Thanks! I should have done that already :)",
+      "range": {
+        "startLine": 2920,
+        "startChar": 4,
+        "endLine": 2922,
+        "endChar": 0
+      },
+      "revId": "de3aec769041f0d3232c1cd01f288e6dfb4b21bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3166ea8_f935b7bc",
+        "filename": "src/compiler/turboshaft/graph-visualizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T06:47:40Z",
+      "side": 1,
+      "message": "We could move this code into a method `Operation::PrintOptions`, which could also be used by `std::ostream\u0026 operator\u003c\u003c(std::ostream\u0026 os, OperationPrintStyle styled_op)`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "de3aec769041f0d3232c1cd01f288e6dfb4b21bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec9fea5_d38af6ab",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T06:47:40Z",
+      "side": 1,
+      "message": "I think it would be nicer to add an `operator\u003c\u003c` overload for `Block::Kind` instead. Wdyt? And maybe we should use a `switch` instead of my nested `?:` code.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 88
+      },
+      "revId": "de3aec769041f0d3232c1cd01f288e6dfb4b21bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
