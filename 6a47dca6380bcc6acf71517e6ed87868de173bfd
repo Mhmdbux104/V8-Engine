@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1122b64_1a58b530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T12:48:00Z",
+      "side": 1,
+      "message": "PTAL, it looks big, but it\u0027s mostly really mechanical translation from/to TF.",
+      "revId": "6a47dca6380bcc6acf71517e6ed87868de173bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
