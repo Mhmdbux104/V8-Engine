@@ -254,7 +254,7 @@ class NonCopyablePersistentTraits {
  * This will clone the contents of storage cell, but not any of the flags, etc.
  */
 template <class T>
-struct CopyablePersistentTraits {
+struct V8_DEPRECATED("Use v8::Global instead") CopyablePersistentTraits {
   using CopyablePersistent = Persistent<T, CopyablePersistentTraits<T>>;
   static const bool kResetInDestructor = true;
   template <class S, class M>
@@ -415,6 +415,13 @@ class Global : public PersistentBase<T> {
    * Pass allows returning uniques from functions, etc.
    */
   Global Pass() { return static_cast<Global&&>(*this); }
+
+  /**
+   * Copy allows explicitly returning a copy of this Global. When this Global is
+   * non-empty, a new storage cell is created pointing to the same object, and
+   * no flags are set.
+   */
+  Global Copy() const;
 
   /*
    * For compatibility with Chromium's base::Bind (base::Passed).
@@ -583,6 +590,16 @@ Global<T>& Global<T>::operator=(Global<S>&& rhs) {
     }
   }
   return *this;
+}
+
+template <class T>
+Global<T> Global<T>::Copy() const {
+  Global copy;
+  if (!this->IsEmpty()) {
+    internal::Address* p = reinterpret_cast<internal::Address*>(this->val_);
+    copy->val_ = reinterpret_cast<T*>(api_internal::CopyGlobalReference(p));
+  }
+  return copy;
 }
 
 }  // namespace v8
