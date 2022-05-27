@@ -33,6 +33,80 @@
       "message": "LGTM, thanks! :)",
       "revId": "6333501d3f034640e38bf8772292425baf0fb2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca320039_0f76a5d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-27T08:29:16Z",
+      "side": 1,
+      "message": "I think my LGTM is not even needed, but providing it anyway, together with some nits.",
+      "revId": "6333501d3f034640e38bf8772292425baf0fb2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d811a2fb_01034515",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-27T08:29:16Z",
+      "side": 1,
+      "message": "nit: I think the separate TryReuseDestination actually increases complexity here, instead of reducing it. You could avoid the base::Optional by using something like:\n  if (move_mode \u003d\u003d kParallelModes \u0026\u0026 !destinations.empty()) {\n    // Try reusing a destination.\n    source \u003d *destinations[rng-\u003e...];\n  } else {\n    source \u003d CreateRandomOperand(...);\n  }",
+      "range": {
+        "startLine": 871,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 7
+      },
+      "revId": "6333501d3f034640e38bf8772292425baf0fb2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb1f664_0f3cb878",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-27T08:29:16Z",
+      "side": 1,
+      "message": "nit: If you want to avoid all the early exits, you can rewrite this using std::any_of (nested). Something like (untested):\n  bool conflict \u003d std::any_of(destinations.begin(), destinations.end(),\n    [\u0026mo](auto\u0026 p) {\n      return std::any_of(p.second.begin(), p.second.end(),\n        [\u0026mo](auto\u0026 dest) { return dest-\u003eInterferesWith(mo.destination()); }\n    });",
+      "revId": "6333501d3f034640e38bf8772292425baf0fb2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ab3302_f9578811",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-27T08:29:16Z",
+      "side": 1,
+      "message": "If you still to this version, then at least use \"auto\u0026\" (or \"const auto\u0026\") to avoid a copy of the std::vector.",
+      "revId": "6333501d3f034640e38bf8772292425baf0fb2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
