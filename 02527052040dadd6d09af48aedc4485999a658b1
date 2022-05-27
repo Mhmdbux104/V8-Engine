@@ -165,6 +165,24 @@
       "parentUuid": "59fb5d7c_4df8c2e0",
       "revId": "02527052040dadd6d09af48aedc4485999a658b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc66e8e_497d3734",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T23:01:05Z",
+      "side": 1,
+      "message": "Thanks for the explanation of what Create actually means here; given that I\u0027m fine with this.",
+      "parentUuid": "f79f9d97_4574cc1e",
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

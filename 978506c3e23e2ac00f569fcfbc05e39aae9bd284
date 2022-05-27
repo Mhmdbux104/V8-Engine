@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e8cdf3_f20dffb6",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-05-27T23:01:05Z",
+      "side": 0,
+      "message": "Is this a stray change?",
+      "revId": "978506c3e23e2ac00f569fcfbc05e39aae9bd284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
