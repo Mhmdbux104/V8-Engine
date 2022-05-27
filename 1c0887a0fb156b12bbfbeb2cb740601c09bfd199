@@ -16,6 +16,29 @@
       "message": "Hi Paolo and Tobias, this CL is addressing a small TODO left from the addition of the Wasm entry. Could you PTAL? Thanks!",
       "revId": "1c0887a0fb156b12bbfbeb2cb740601c09bfd199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482529bb_cfafce36",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T07:08:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand this condition. If `c_signature-\u003eHasOptions()` is `false` and `overloads_resolution_result.is_valid()` is true, then we still unconditionally return `fast_call_result`, no?",
+      "range": {
+        "startLine": 5335,
+        "startChar": 33,
+        "endLine": 5335,
+        "endChar": 75
+      },
+      "revId": "1c0887a0fb156b12bbfbeb2cb740601c09bfd199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
