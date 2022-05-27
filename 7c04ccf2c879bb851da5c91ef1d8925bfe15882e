@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93908b2c_6d81d3fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "thanks, ptal again! i rewrote this quite heavily to share code between array elements and object elements handling.",
+      "revId": "7c04ccf2c879bb851da5c91ef1d8925bfe15882e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

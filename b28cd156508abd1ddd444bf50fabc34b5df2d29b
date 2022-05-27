@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28753c3b_54d77063",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee263982_ff855812",
+      "range": {
+        "startLine": 1380,
+        "startChar": 6,
+        "endLine": 1380,
+        "endChar": 58
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c45f4fd_64e7821f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-25T13:25:51Z",
       "side": 1,
       "message": "performance-nit: max_element_index \u003d\u003d length for packed elements",
+      "range": {
+        "startLine": 1396,
+        "startChar": 33,
+        "endLine": 1396,
+        "endChar": 48
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d14f6fa_b8790611",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "This part of the code is gone",
+      "parentUuid": "3c45f4fd_64e7821f",
       "range": {
         "startLine": 1396,
         "startChar": 33,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96213b84_69c9e2f7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "This part of the code is gone",
+      "parentUuid": "9b6ff5ab_fe02fa74",
+      "range": {
+        "startLine": 1477,
+        "startChar": 9,
+        "endLine": 1477,
+        "endChar": 47
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3546c0_8c14aece",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-25T13:25:51Z",
       "side": 1,
       "message": "Wouldn\u0027t this make more sense to iterate from the back until you hit the first non-hole element?",
+      "range": {
+        "startLine": 1502,
+        "startChar": 7,
+        "endLine": 1502,
+        "endChar": 44
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c2de4a_0edc37b5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "This part of the code is gone.",
+      "parentUuid": "bc3546c0_8c14aece",
       "range": {
         "startLine": 1502,
         "startChar": 7,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070a9a65_8596f9f5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "This part of the code is gone",
+      "parentUuid": "eccf0358_efa5df83",
+      "range": {
+        "startLine": 1505,
+        "startChar": 0,
+        "endLine": 1505,
+        "endChar": 52
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a88b11b_b7de2dee",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-25T13:25:51Z",
       "side": 1,
       "message": "nit: \u003c std::numeric_limits\u003cuint32_t\u003e::max",
+      "range": {
+        "startLine": 1522,
+        "startChar": 0,
+        "endLine": 1522,
+        "endChar": 27
+      },
+      "revId": "b28cd156508abd1ddd444bf50fabc34b5df2d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41bb37c_054b2b82",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T11:57:48Z",
+      "side": 1,
+      "message": "Oops, this was actually not true, thanks for pointing out the bug. Added a TODO + Throw here for now.",
+      "parentUuid": "0a88b11b_b7de2dee",
       "range": {
         "startLine": 1522,
         "startChar": 0,
