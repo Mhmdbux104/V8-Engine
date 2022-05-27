@@ -16,6 +16,144 @@
       "message": "PTAL first version (probably needs some more refactoring)",
       "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf1a384_b666d634",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "I think we can DCHECK this?",
+      "range": {
+        "startLine": 501,
+        "startChar": 6,
+        "endLine": 502,
+        "endChar": 48
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783584f7_8d197372",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "you could fast path this even harder by checking for `kIsNotStringMask | kNotInternalizedTag`, and going to a deferred code is-a-thin-string check immediately here.",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 44
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a7c9e3_b86253a5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "you can just testb for kThinStringTag, without needing to And",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 40
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0624cc_41e5f734",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "this is already guaranteed, no?",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 69
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c73500_b181ec53",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "cmp_tagged",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1850,
+        "endChar": 6
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7be328_17549650",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:41:57Z",
+      "side": 1,
+      "message": "is this an unrelated fix?",
+      "range": {
+        "startLine": 488,
+        "startChar": 39,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
