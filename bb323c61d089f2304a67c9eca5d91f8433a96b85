@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c010d55_9546a313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T06:20:54Z",
+      "side": 1,
+      "message": "lgtm modulo comment",
+      "revId": "bb323c61d089f2304a67c9eca5d91f8433a96b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295ccc0c_6b85e448",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T06:20:54Z",
+      "side": 1,
+      "message": "This exists already in CSA, it\u0027s called GetNonRabGsabElementsKind. It\u0027s not necessary to add a Torque version, no? (But if it\u0027s for some reason necessary, we can do this by a subtraction, without branches.)",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "bb323c61d089f2304a67c9eca5d91f8433a96b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
