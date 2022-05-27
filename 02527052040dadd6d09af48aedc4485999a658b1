@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0546eed6_b664cea6",
+        "filename": "src/builtins/array-with.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T14:51:50Z",
+      "side": 1,
+      "message": "I did not know Clone existed, I\u0027ll take a look at that.",
+      "parentUuid": "349581ba_2b9915c7",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "02527052040dadd6d09af48aedc4485999a658b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f6e6e12_69c686f7",
         "filename": "src/builtins/array-with.tq",
         "patchSetId": 2

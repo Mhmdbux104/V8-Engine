@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d8fc62_c68c927e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T14:51:50Z",
+      "side": 1,
+      "message": "Will address other comments, answering some questions ",
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "165ae2c9_96da22b2",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f552e1d_afecb4ea",
+        "filename": "src/builtins/typed-array-with.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T14:51:50Z",
+      "side": 1,
+      "message": "You mean calling memcpy? Yeah, we could do that up to `actualIndex`, Set the replacement value at `actualIndex`, then either memcpy the rest if not detached. Do you think that\u0027s simpler?",
+      "parentUuid": "165ae2c9_96da22b2",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db59bd93_9e78843b",
         "filename": "src/builtins/typed-array-with.tq",
         "patchSetId": 3
@@ -54,6 +95,30 @@
       "writtenOn": "2022-05-27T07:14:46Z",
       "side": 1,
       "message": "How is this possible, since we\u0027re only handling TypedArrays, not Arrays, here?\n\nAfaict you also don\u0027t have a test where Set would resize, only the parameter conversion.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017455a4_313f5d7f",
+        "filename": "src/builtins/typed-array-with.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T14:51:50Z",
+      "side": 1,
+      "message": "The tests for this are the ones with `evil_v`. Set calls user code if the value being set needs to be converted to a primitive, which can call `valueOf`.",
+      "parentUuid": "db59bd93_9e78843b",
       "range": {
         "startLine": 58,
         "startChar": 8,
@@ -100,6 +165,30 @@
       "writtenOn": "2022-05-27T07:14:46Z",
       "side": 1,
       "message": "Maybe the RAB / GSAB spec should spec it to be less funny - this is quite surprising!",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "2894f8330c2e9d187d7054a15a409a1a5e96008b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe81d6b_2f1177a4",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T14:51:50Z",
+      "side": 1,
+      "message": "This behavior change would be in the \"change array by copy\" proposal for the behavior of the `with` method, depending on what to do if there\u0027s a mid-iteration shrink. You have a choice of A) doing the equivalent of `Set(copy, k, undefined)` for the remainder of the copied TA, or B) doing nothing. A) gets us this throwing behavior (and NaNs in float TAs) and B) gets us 0s.\n\nIt might also help to keep in mind that I doubt this method will be used very much, unlike the Array version. So even though B) produces fewer funny results, A) is the maximally consistent thing if you were to implement this in userland.",
+      "parentUuid": "c4735b02_1db1c747",
       "range": {
         "startLine": 38,
         "startChar": 15,
