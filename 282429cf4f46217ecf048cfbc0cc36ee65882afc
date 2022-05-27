@@ -56,6 +56,30 @@
       },
       "revId": "282429cf4f46217ecf048cfbc0cc36ee65882afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c01337_e5f991bb",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-05-27T12:01:34Z",
+      "side": 1,
+      "message": "The problem is that I\u0027d need to transmit the \"buffer owned\" boolean somehow too.\n\nI could have made WebSnapshotDeserializer::ExtractScriptBuffer() (which is called from the variable initialization part of the ctor: value_serializer_(ExtractScriptBuffer...)) to set owned_data_, but that\u0027s so ugly and fragile, and requires detailed knowledge of C++ member variable initialization order to get right -\u003e decided to not do that.\n\nIs there any other option I\u0027m missing...?\n\nThe UAF issue is WebSnapshotDeserializer::ExtractScriptBuffer returning a ptr to memory it\u0027s about to free (via the unique_ptr dtor).",
+      "parentUuid": "b95a4ab5_60737de6",
+      "range": {
+        "startLine": 1776,
+        "startChar": 0,
+        "endLine": 1782,
+        "endChar": 3
+      },
+      "revId": "282429cf4f46217ecf048cfbc0cc36ee65882afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
