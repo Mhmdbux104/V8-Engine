@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee6c8dd_d1689a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:24:04Z",
+      "side": 1,
+      "message": "+Dominik for src/heap and to confirm my comment about skipping the write barrier.",
+      "revId": "2ee3cf5d2abdf3022811fc43d32c4513c9a565c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18edd55d_b62b31f0",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:24:04Z",
+      "side": 1,
+      "message": "the strings are now in RO space -\u003e we can unconditionally skip the write barrier.",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 62
+      },
+      "revId": "2ee3cf5d2abdf3022811fc43d32c4513c9a565c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcefa1f2_1529caf0",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-27T08:24:04Z",
+      "side": 1,
+      "message": "we can probably just inline this function now, it has a nice symmetry with the for loop in the else block.",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 27
+      },
+      "revId": "2ee3cf5d2abdf3022811fc43d32c4513c9a565c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
