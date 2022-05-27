@@ -39,6 +39,30 @@
       },
       "revId": "bb323c61d089f2304a67c9eca5d91f8433a96b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d168691_66b75c75",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-05-27T20:18:12Z",
+      "side": 1,
+      "message": "Ah that\u0027s what it\u0027s called! I forgot about it, thanks for pointing it out.",
+      "parentUuid": "295ccc0c_6b85e448",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "bb323c61d089f2304a67c9eca5d91f8433a96b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
