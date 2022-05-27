@@ -331,6 +331,22 @@ class V8_EXPORT CpuProfilingOptions {
       unsigned max_samples = kNoSampleLimit, int sampling_interval_us = 0,
       MaybeLocal<Context> filter_context = MaybeLocal<Context>());
 
+  CpuProfilingOptions(CpuProfilingOptions&&) = default;
+  CpuProfilingOptions& operator=(CpuProfilingOptions&&) = default;
+
+  V8_DEPRECATED("Avoid the copy constructor, use the move constructor instead")
+  CpuProfilingOptions(const CpuProfilingOptions& other) { *this = other; }
+  V8_DEPRECATED("Avoid copy assignment, use move assignment instead")
+  CpuProfilingOptions& operator=(const CpuProfilingOptions& other) {
+    // Global is non-copyable without calling the explicit Copy method, so add
+    // a copy constructor/assignment that calls the method explicitly.
+    mode_ = other.mode_;
+    max_samples_ = other.max_samples_;
+    sampling_interval_us_ = other.sampling_interval_us_;
+    filter_context_ = other.filter_context_.Copy();
+    return *this;
+  }
+
   CpuProfilingMode mode() const { return mode_; }
   unsigned max_samples() const { return max_samples_; }
   int sampling_interval_us() const { return sampling_interval_us_; }
@@ -344,7 +360,7 @@ class V8_EXPORT CpuProfilingOptions {
   CpuProfilingMode mode_;
   unsigned max_samples_;
   int sampling_interval_us_;
-  CopyablePersistentTraits<Context>::CopyablePersistent filter_context_;
+  Global<Context> filter_context_;
 };
 
 /**
