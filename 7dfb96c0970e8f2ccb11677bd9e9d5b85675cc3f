@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fff6150_cf268009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-27T16:33:42Z",
+      "side": 1,
+      "message": "src/roots/ LGTM.\n\n(Didn\u0027t look at the rest, but I do like the line count summary of this simplification!)",
+      "revId": "7dfb96c0970e8f2ccb11677bd9e9d5b85675cc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
