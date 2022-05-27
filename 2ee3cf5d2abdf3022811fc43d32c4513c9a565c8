@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff7af53f_8f8d6e71",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-27T08:34:42Z",
+      "side": 1,
+      "message": "Agreed. You can use SKIP_WRITE_BARRIER as WriteBarrierMode. Internally this also DCHECKs that SKIP_WRITE_BARRIER is actually allowed.",
+      "parentUuid": "18edd55d_b62b31f0",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 62
+      },
+      "revId": "2ee3cf5d2abdf3022811fc43d32c4513c9a565c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcefa1f2_1529caf0",
         "filename": "src/runtime/runtime-strings.cc",
         "patchSetId": 11
