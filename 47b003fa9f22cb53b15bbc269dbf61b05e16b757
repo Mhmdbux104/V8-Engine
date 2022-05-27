@@ -16,6 +16,46 @@
       "message": "+jkummerow for src/roots, +tebbi for src/compiler",
       "revId": "47b003fa9f22cb53b15bbc269dbf61b05e16b757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451838cd_71491d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T12:51:16Z",
+      "side": 1,
+      "message": "src/compiler LGTM modulo one comment",
+      "revId": "47b003fa9f22cb53b15bbc269dbf61b05e16b757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c12fbc_84c1b456",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-27T12:51:16Z",
+      "side": 1,
+      "message": "Looks like this label is no longer used, so we can remove it? Also below.",
+      "range": {
+        "startLine": 4039,
+        "startChar": 2,
+        "endLine": 4039,
+        "endChar": 42
+      },
+      "revId": "47b003fa9f22cb53b15bbc269dbf61b05e16b757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
