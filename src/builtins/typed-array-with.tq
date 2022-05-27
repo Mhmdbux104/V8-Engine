@@ -1,0 +1,100 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace typed_array {
+const kBuiltinNameWith: constexpr string = '%TypedArray%.prototype.with';
+
+// https://tc39.es/proposal-change-array-by-copy/#sec-%typedarray%.prototype.with
+transitioning javascript builtin TypedArrayPrototypeWith(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  const index = arguments[0];
+  const value = arguments[1];
+
+  try {
+    // 1. Let O be the this value.
+    // 2. Perform ? ValidateTypedArray(O).
+    // 3. Let len be O.[[ArrayLength]].
+    const array: JSTypedArray =
+        Cast<JSTypedArray>(receiver) otherwise NotTypedArray;
+    let attachedArrayAndLength = EnsureAttachedAndReadLength(array)
+        otherwise IsDetachedOrOutOfBounds;
+    let copyableLength = attachedArrayAndLength.length;
+
+    // 4. Let relativeIndex be ? ToIntegerOrInfinity(index).
+    const relativeIndex = ToInteger_Inline(index);
+
+    // 5. If relativeIndex ≥ 0, let actualIndex be relativeIndex.
+    // 6. Else, let actualIndex be len + relativeIndex.
+    const actualIndex: uintptr = ConvertRelativeIndex(
+        relativeIndex, copyableLength) otherwise IndexOutOfBounds,
+                       IndexOutOfBounds;
+
+    // 7. If ! IsValidIntegerIndex(O, 𝔽(actualIndex)) is false, throw a
+    // RangeError exception.
+    attachedArrayAndLength = EnsureAttachedAndReadLength(array)
+        otherwise IndexOutOfBounds;
+    if (actualIndex >= attachedArrayAndLength.length) goto IndexOutOfBounds;
+
+    // 8. Let A be ? TypedArrayCreateSameType(O, « 𝔽(len) »).
+    const copy = TypedArrayCreateSameType(array, copyableLength);
+    const accessor: TypedArrayAccessor =
+        GetTypedArrayAccessor(copy.elements_kind);
+
+    // 9. Let k be 0.
+    let k: uintptr = 0;
+
+    // 10. Repeat, while k < len,
+    while (k < copyableLength) {
+      // a. Let Pk be ! ToString(𝔽(k)).
+      // b. If k is actualIndex, then
+      if (k == actualIndex) {
+        // i. Perform ? Set(A, Pk, value, true).
+        accessor.StoreJSAny(context, copy, k, value) otherwise unreachable;
+
+        // d. Set k to k + 1.
+        ++k;
+
+        // The Set could have called user code, so reload the copyableLength and
+        // check for detached. If the source array shrunk or had its buffer
+        // detached, break out of the copy loop and fill the remainder of the
+        // copy with undefineds.
+        attachedArrayAndLength =
+            EnsureAttachedAndReadLength(array) otherwise break;
+        if (attachedArrayAndLength.length < copyableLength) {
+          copyableLength = attachedArrayAndLength.length;
+        }
+      } else {
+        // c. Else,
+        //   i. Let fromValue be ! Get(O, Pk).
+        const fromValue = accessor.LoadNumeric(array, k);
+
+        //   ii. Perform ! Set(A, Pk, fromValue, true).
+        accessor.StoreNumeric(context, copy, k, fromValue);
+
+        // d. Set k to k + 1.
+        ++k;
+      }
+    }
+
+    // Fill the remainder with undefined, in case of resize. This is not the
+    // same as doing nothing because:
+    // - Undefined convert to NaN, which is observable when stored into
+    //   Float32 and Float64Arrays
+    // - Undefined cannot convert to BigInt and throws
+    while (k < copy.length) {
+      accessor.StoreJSAny(context, copy, k, Undefined) otherwise unreachable;
+      ++k;
+    }
+
+    // 11. Return A.
+    return copy;
+  } label IndexOutOfBounds deferred {
+    ThrowRangeError(MessageTemplate::kInvalidTypedArrayIndex);
+  } label NotTypedArray deferred {
+    ThrowTypeError(MessageTemplate::kNotTypedArray, kBuiltinNameWith);
+  } label IsDetachedOrOutOfBounds deferred {
+    ThrowTypeError(MessageTemplate::kDetachedOperation, kBuiltinNameWith);
+  }
+}
+}
