@@ -339,7 +339,7 @@ HeapObject Factory::AllocateRaw(int size, AllocationType allocation,
 
 HeapObject Factory::AllocateRawWithAllocationSite(
     Handle<Map> map, AllocationType allocation,
-    Handle<AllocationSite> allocation_site) {
+    Handle<AllocationSite> allocation_site, AllocationAlignment alignment) {
   DCHECK(map->instance_type() != MAP_TYPE);
   int size = map->instance_size();
   if (!allocation_site.is_null()) {
@@ -347,7 +347,7 @@ HeapObject Factory::AllocateRawWithAllocationSite(
     size += AllocationMemento::kSize;
   }
   HeapObject result = allocator()->AllocateRawWith<HeapAllocator::kRetryOrFail>(
-      size, allocation);
+      size, allocation, AllocationOrigin::kRuntime, alignment);
   WriteBarrierMode write_barrier_mode = allocation == AllocationType::kYoung
                                             ? SKIP_WRITE_BARRIER
                                             : UPDATE_WRITE_BARRIER;
@@ -2545,9 +2545,9 @@ void Factory::InitializeJSObjectBody(JSObject obj, Map map, int start_offset) {
   }
 }
 
-Handle<JSObject> Factory::NewJSObjectFromMap(
+Handle<JSObject> Factory::NewJSObjectFromMapInternal(
     Handle<Map> map, AllocationType allocation,
-    Handle<AllocationSite> allocation_site) {
+    Handle<AllocationSite> allocation_site, AllocationAlignment alignment) {
   // JSFunctions should be allocated using AllocateFunction to be
   // properly initialized.
   DCHECK(!InstanceTypeChecker::IsJSFunction((map->instance_type())));
@@ -2556,8 +2556,8 @@ Handle<JSObject> Factory::NewJSObjectFromMap(
   // AllocateGlobalObject to be properly initialized.
   DCHECK(map->instance_type() != JS_GLOBAL_OBJECT_TYPE);
 
-  JSObject js_obj = JSObject::cast(
-      AllocateRawWithAllocationSite(map, allocation, allocation_site));
+  JSObject js_obj = JSObject::cast(AllocateRawWithAllocationSite(
+      map, allocation, allocation_site, alignment));
 
   InitializeJSObjectFromMap(js_obj, *empty_fixed_array(), *map);
 
@@ -2566,6 +2566,13 @@ Handle<JSObject> Factory::NewJSObjectFromMap(
          js_obj.HasFastStringWrapperElements() ||
          js_obj.HasFastArgumentsElements() || js_obj.HasDictionaryElements());
   return handle(js_obj, isolate());
+}
+
+Handle<JSObject> Factory::NewJSObjectFromMap(
+    Handle<Map> map, AllocationType allocation,
+    Handle<AllocationSite> allocation_site) {
+  return NewJSObjectFromMapInternal(map, allocation, allocation_site,
+                                    kTaggedAligned);
 }
 
 Handle<JSObject> Factory::NewSlowJSObjectFromMap(
@@ -4011,6 +4018,20 @@ void Factory::JSFunctionBuilder::PrepareFeedbackCell() {
     // Fall back to the many_closures_cell.
     maybe_feedback_cell_ = isolate_->factory()->many_closures_cell();
   }
+}
+
+Handle<JSObject> Factory::NewSystemPointerAlignedJSObjectFromMap(
+    Handle<Map> map, AllocationType allocation,
+    Handle<AllocationSite> allocation_site) {
+  AllocationAlignment alignment;
+  if (kTaggedSize == kSystemPointerSize) {
+    alignment = kTaggedAligned;
+  } else {
+    DCHECK_EQ(kDoubleSize, kSystemPointerSize);
+    alignment = kDoubleAligned;
+  }
+  return NewJSObjectFromMapInternal(map, allocation, allocation_site,
+                                    alignment);
 }
 
 }  // namespace internal
