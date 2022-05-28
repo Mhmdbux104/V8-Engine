@@ -907,7 +907,7 @@ filegroup(
         "src/objects/heap-object.tq",
         "src/objects/js-array-buffer.tq",
         "src/objects/js-array.tq",
-        "src/objects/js-atomics-mutex.tq",
+        "src/objects/js-atomics-synchronization.tq",
         "src/objects/js-collection-iterator.tq",
         "src/objects/js-collection.tq",
         "src/objects/js-function.tq",
