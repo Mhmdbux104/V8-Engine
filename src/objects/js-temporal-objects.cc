@@ -25,6 +25,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/option-utils.h"
 #include "src/objects/property-descriptor.h"
+#include "src/objects/string-set.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/temporal/temporal-parser.h"
 #ifdef V8_INTL_SUPPORT
@@ -303,9 +304,9 @@ double TotalDurationNanoseconds(Isolate* isolate,
                                 double offset_shift);
 
 // #sec-temporal-totemporaltimerecord
-Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
-                                       Handle<JSReceiver> temporal_time_like,
-                                       const char* method_name);
+Maybe<TimeRecordCommon> ToTemporalTimeRecord(
+    Isolate* isolate, Handle<JSReceiver> temporal_time_like,
+    const char* method_name);
 // Calendar Operations
 
 // #sec-temporal-calendardateadd
@@ -2148,6 +2149,23 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
                                       method_name);
 }
 
+// Create «  "day", "hour", "microsecond", "millisecond", "minute", "month",
+// "monthCode", "nanosecond", "second", "year" » in several AOs.
+Handle<FixedArray> All10UnitsInFixedArray(Isolate* isolate) {
+  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(10);
+  field_names->set(0, ReadOnlyRoots(isolate).day_string());
+  field_names->set(1, ReadOnlyRoots(isolate).hour_string());
+  field_names->set(2, ReadOnlyRoots(isolate).microsecond_string());
+  field_names->set(3, ReadOnlyRoots(isolate).millisecond_string());
+  field_names->set(4, ReadOnlyRoots(isolate).minute_string());
+  field_names->set(5, ReadOnlyRoots(isolate).month_string());
+  field_names->set(6, ReadOnlyRoots(isolate).monthCode_string());
+  field_names->set(7, ReadOnlyRoots(isolate).nanosecond_string());
+  field_names->set(8, ReadOnlyRoots(isolate).second_string());
+  field_names->set(9, ReadOnlyRoots(isolate).year_string());
+  return field_names;
+}
+
 // Create « "day", "month", "monthCode", "year" » in several AOs.
 Handle<FixedArray> DayMonthMonthCodeYearInFixedArray(Isolate* isolate) {
   Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(4);
@@ -2334,8 +2352,9 @@ Maybe<double> ToIntegerWithoutRounding(Isolate* isolate,
 namespace temporal {
 
 // #sec-temporal-regulatetime
-Maybe<TimeRecord> RegulateTime(Isolate* isolate, const TimeRecord& time,
-                               ShowOverflow overflow) {
+Maybe<TimeRecordCommon> RegulateTime(Isolate* isolate,
+                                     const TimeRecordCommon& time,
+                                     ShowOverflow overflow) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: hour, minute, second, millisecond, microsecond and nanosecond
@@ -2343,29 +2362,26 @@ Maybe<TimeRecord> RegulateTime(Isolate* isolate, const TimeRecord& time,
   // 2. Assert: overflow is either "constrain" or "reject".
   switch (overflow) {
     case ShowOverflow::kConstrain: {
-      TimeRecord result(time);
+      TimeRecordCommon result(time);
       // 3. If overflow is "constrain", then
       // a. Return ! ConstrainTime(hour, minute, second, millisecond,
       // microsecond, nanosecond).
-      result.time.hour = std::max(std::min(result.time.hour, 23), 0);
-      result.time.minute = std::max(std::min(result.time.minute, 59), 0);
-      result.time.second = std::max(std::min(result.time.second, 59), 0);
-      result.time.millisecond =
-          std::max(std::min(result.time.millisecond, 999), 0);
-      result.time.microsecond =
-          std::max(std::min(result.time.microsecond, 999), 0);
-      result.time.nanosecond =
-          std::max(std::min(result.time.nanosecond, 999), 0);
+      result.hour = std::max(std::min(result.hour, 23), 0);
+      result.minute = std::max(std::min(result.minute, 59), 0);
+      result.second = std::max(std::min(result.second, 59), 0);
+      result.millisecond = std::max(std::min(result.millisecond, 999), 0);
+      result.microsecond = std::max(std::min(result.microsecond, 999), 0);
+      result.nanosecond = std::max(std::min(result.nanosecond, 999), 0);
       return Just(result);
     }
     case ShowOverflow::kReject:
       // 4. If overflow is "reject", then
       // a. If ! IsValidTime(hour, minute, second, millisecond, microsecond,
       // nanosecond) is false, throw a RangeError exception.
-      if (!IsValidTime(isolate, time.time)) {
+      if (!IsValidTime(isolate, time)) {
         THROW_NEW_ERROR_RETURN_VALUE(isolate,
                                      NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
-                                     Nothing<TimeRecord>());
+                                     Nothing<TimeRecordCommon>());
       }
       // b. Return the new Record { [[Hour]]: hour, [[Minute]]: minute,
       // [[Second]]: second, [[Millisecond]]: millisecond, [[Microsecond]]:
@@ -2456,13 +2472,13 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(Isolate* isolate,
     }
     // f. Let result be ? ToTemporalTimeRecord(item).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, result, ToTemporalTimeRecord(isolate, item, method_name),
+        isolate, result.time, ToTemporalTimeRecord(isolate, item, method_name),
         Handle<JSTemporalPlainTime>());
     // g. Set result to ? RegulateTime(result.[[Hour]], result.[[Minute]],
     // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
     // result.[[Nanosecond]], overflow).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, result, RegulateTime(isolate, result, overflow),
+        isolate, result.time, RegulateTime(isolate, result.time, overflow),
         Handle<JSTemporalPlainTime>());
   } else {
     // 4. Else,
@@ -2492,6 +2508,47 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(Isolate* isolate,
   // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
   // result.[[Nanosecond]]).
   return CreateTemporalTime(isolate, result.time);
+}
+
+// Helper function to loop through Table 8 Duration Record Fields
+// This function implement
+// "For each row of Table 8, except the header row, in table order, do"
+// loop. It is designed to be used to implement the common part of
+// ToPartialDuration, ToLimitedTemporalDuration, ToTemporalDurationRecord
+Maybe<bool> IterateDurationRecordFieldsTable(
+    Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
+    Maybe<bool> (*RowFunction)(Isolate*,
+                               Handle<JSReceiver> temporal_duration_like,
+                               Handle<String>, double*),
+    DurationRecord* record) {
+  Factory* factory = isolate->factory();
+  std::array<std::pair<Handle<String>, double*>, 10> table8 = {
+      {{factory->days_string(), &record->time_duration.days},
+       {factory->hours_string(), &record->time_duration.hours},
+       {factory->microseconds_string(), &record->time_duration.microseconds},
+       {factory->milliseconds_string(), &record->time_duration.milliseconds},
+       {factory->minutes_string(), &record->time_duration.minutes},
+       {factory->months_string(), &record->months},
+       {factory->nanoseconds_string(), &record->time_duration.nanoseconds},
+       {factory->seconds_string(), &record->time_duration.seconds},
+       {factory->weeks_string(), &record->weeks},
+       {factory->years_string(), &record->years}}};
+
+  // x. Let any be false.
+  bool any = false;
+  // x+1. For each row of Table 8, except the header row, in table order, do
+  for (const auto& row : table8) {
+    bool result;
+    // row.first is prop: the Property Name value of the current row
+    // row.second is the address of result's field whose name is the Field Name
+    // value of the current row
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result,
+        RowFunction(isolate, temporal_duration_like, row.first, row.second),
+        Nothing<bool>());
+    any |= result;
+  }
+  return Just(any);
 }
 
 // #sec-temporal-totemporaldurationrecord
@@ -2532,50 +2589,46 @@ Maybe<DurationRecord> ToTemporalDurationRecord(
         duration->microseconds().Number(), duration->nanoseconds().Number());
   }
   // 3. Let result be a new Record with all the internal slots given in the
-  // Internal Slot column in Table 7.
+  // Internal Slot column in Table 8.
+  DurationRecord result;
   // 4. Let any be false.
   bool any = false;
 
-  // 5. For each row of Table 7, except the header row, in table order, do
-  DurationRecord record;
-  Factory* factory = isolate->factory();
-  std::array<std::pair<Handle<String>, double*>, 10> table7 = {
-      {{factory->days_string(), &record.time_duration.days},
-       {factory->hours_string(), &record.time_duration.hours},
-       {factory->microseconds_string(), &record.time_duration.microseconds},
-       {factory->milliseconds_string(), &record.time_duration.milliseconds},
-       {factory->minutes_string(), &record.time_duration.minutes},
-       {factory->months_string(), &record.months},
-       {factory->nanoseconds_string(), &record.time_duration.nanoseconds},
-       {factory->seconds_string(), &record.time_duration.seconds},
-       {factory->weeks_string(), &record.weeks},
-       {factory->years_string(), &record.years}}};
-
-  for (const auto& row : table7) {
-    Handle<Object> val;
-    // a. Let prop be the Property value of the current row.
-    // b. Let val be ? Get(temporalDurationLike, prop).
-    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, val,
-        JSReceiver::GetProperty(isolate, temporal_duration_like, row.first),
-        Nothing<DurationRecord>());
-    // c. If val is undefined, then
-    if (val->IsUndefined()) {
-      // i. Set result's internal slot whose name is the Internal Slot
-      // value of the current row to 0.
-      *(row.second) = 0;
-      // d. Else,
-    } else {
-      // i. Set any to true.
-      any = true;
-      // ii. Let val be 𝔽(? ToIntegerWithoutRounding(val)).
-      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-          isolate, *(row.second), ToIntegerWithoutRounding(isolate, val),
-          Nothing<DurationRecord>());
-      // iii. Set result's field whose name is the Field Name value of the
-      // current row to val.
-    }
-  }
+  // 5. For each row of Table 8, except the header row, in table order, do
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, any,
+      IterateDurationRecordFieldsTable(
+          isolate, temporal_duration_like,
+          [](Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
+             Handle<String> prop, double* field) -> Maybe<bool> {
+            bool not_undefined = false;
+            // a. Let prop be the Property value of the current row.
+            Handle<Object> val;
+            // b. Let val be ? Get(temporalDurationLike, prop).
+            ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                isolate, val,
+                JSReceiver::GetProperty(isolate, temporal_duration_like, prop),
+                Nothing<bool>());
+            // c. If val is undefined, then
+            if (val->IsUndefined()) {
+              // i. Set result's internal slot whose name is the Internal Slot
+              // value of the current row to 0.
+              *field = 0;
+              // d. Else,
+            } else {
+              // i. Set any to true.
+              not_undefined = true;
+              // ii. Let val be 𝔽(? ToIntegerWithoutRounding(val)).
+              // iii. Set result's field whose name is the Field Name value of
+              // the current row to val.
+              MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                  isolate, *field, ToIntegerWithoutRounding(isolate, val),
+                  Nothing<bool>());
+            }
+            return Just(not_undefined);
+          },
+          &result),
+      Nothing<DurationRecord>());
 
   // 6. If any is false, then
   if (!any) {
@@ -2587,14 +2640,14 @@ Maybe<DurationRecord> ToTemporalDurationRecord(
   // result.[[Weeks]] result.[[Days]], result.[[Hours]], result.[[Minutes]],
   // result.[[Seconds]], result.[[Milliseconds]], result.[[Microseconds]],
   // result.[[Nanoseconds]]) is false, then
-  if (!IsValidDuration(isolate, record)) {
+  if (!IsValidDuration(isolate, result)) {
     // a. Throw a RangeError exception.
     THROW_NEW_ERROR_RETURN_VALUE(isolate,
                                  NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                                  Nothing<DurationRecord>());
   }
   // 8. Return result.
-  return Just(record);
+  return Just(result);
 }
 
 // #sec-temporal-totemporalduration
@@ -4221,13 +4274,16 @@ Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
 }
 #endif  // V8_INTL_SUPPORT
 
+// Common routine shared by ToTemporalTimeRecord and ToPartialTime
+// #sec-temporal-topartialtime
 // #sec-temporal-totemporaltimerecord
-Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
-                                       Handle<JSReceiver> temporal_time_like,
-                                       const char* method_name) {
+Maybe<TimeRecordCommon> ToTemporalTimeRecordOrPartialTime(
+    Isolate* isolate, Handle<JSReceiver> temporal_time_like,
+    const TimeRecordCommon& time, bool skip_undefined,
+    const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
-  TimeRecord result;
+  TimeRecordCommon result(time);
   Factory* factory = isolate->factory();
   // 1. Assert: Type(temporalTimeLike) is Object.
   // 2. Let result be the new Record { [[Hour]]: undefined, [[Minute]]:
@@ -4236,33 +4292,36 @@ Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
   // See https://github.com/tc39/proposal-temporal/pull/1862
   // 3. Let _any_ be *false*.
   bool any = false;
-  // 4. For each row of Table 3, except the header row, in table order, do
-  std::array<std::pair<Handle<String>, int32_t*>, 6> table3 = {
-      {{factory->hour_string(), &result.time.hour},
-       {factory->microsecond_string(), &result.time.microsecond},
-       {factory->millisecond_string(), &result.time.millisecond},
-       {factory->minute_string(), &result.time.minute},
-       {factory->nanosecond_string(), &result.time.nanosecond},
-       {factory->second_string(), &result.time.second}}};
-  for (const auto& row : table3) {
+  // 4. For each row of Table 4, except the header row, in table order, do
+  std::array<std::pair<Handle<String>, int32_t*>, 6> table4 = {
+      {{factory->hour_string(), &result.hour},
+       {factory->microsecond_string(), &result.microsecond},
+       {factory->millisecond_string(), &result.millisecond},
+       {factory->minute_string(), &result.minute},
+       {factory->nanosecond_string(), &result.nanosecond},
+       {factory->second_string(), &result.second}}};
+  for (const auto& row : table4) {
     Handle<Object> value;
     // a. Let property be the Property value of the current row.
     // b. Let value be ? Get(temporalTimeLike, property).
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, value,
         JSReceiver::GetProperty(isolate, temporal_time_like, row.first),
-        Nothing<TimeRecord>());
+        Nothing<TimeRecordCommon>());
     // c. If value is not undefined, then
     if (!value->IsUndefined()) {
       // i. Set _any_ to *true*.
       any = true;
+      // If it is inside ToPartialTime, we only continue if it is not undefined.
+    } else if (skip_undefined) {
+      continue;
     }
-    // d. Set value to ? ToIntegerThrowOnOInfinity(value).
+    // d. / ii. Set value to ? ToIntegerThrowOnOInfinity(value).
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, value,
                                      ToIntegerThrowOnInfinity(isolate, value),
-                                     Nothing<TimeRecord>());
-    // e. Set result's internal slot whose name is the Internal Slot value of
-    // the current row to value.
+                                     Nothing<TimeRecordCommon>());
+    // e. / iii. Set result's internal slot whose name is the Internal Slot
+    // value of the current row to value.
     *(row.second) = value->Number();
   }
 
@@ -4270,10 +4329,29 @@ Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
   if (!any) {
     // a. Throw a *TypeError* exception.
     THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
-                                 Nothing<TimeRecord>());
+                                 Nothing<TimeRecordCommon>());
   }
   // 4. Return result.
   return Just(result);
+}
+
+// #sec-temporal-topartialtime
+Maybe<TimeRecordCommon> ToPartialTime(Isolate* isolate,
+                                      Handle<JSReceiver> temporal_time_like,
+                                      const TimeRecordCommon& time,
+                                      const char* method_name) {
+  return ToTemporalTimeRecordOrPartialTime(isolate, temporal_time_like, time,
+                                           true, method_name);
+}
+
+// #sec-temporal-totemporaltimerecord
+Maybe<TimeRecordCommon> ToTemporalTimeRecord(
+    Isolate* isolate, Handle<JSReceiver> temporal_time_like,
+    const char* method_name) {
+  return ToTemporalTimeRecordOrPartialTime(
+      isolate, temporal_time_like,
+      {kMinInt31, kMinInt31, kMinInt31, kMinInt31, kMinInt31, kMinInt31}, false,
+      method_name);
 }
 
 // #sec-temporal-mergelargestunitoption
@@ -5839,6 +5917,96 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::From(Isolate* isolate,
   }
   // 2. Return ? ToTemporalDuration(item).
   return temporal::ToTemporalDuration(isolate, item, "Temporal.Duration.from");
+}
+
+namespace temporal {
+// #sec-temporal-topartialduration
+Maybe<DurationRecord> ToPartialDuration(
+    Isolate* isolate, Handle<Object> temporal_duration_like_obj,
+    const DurationRecord& input) {
+  // 1. If Type(temporalDurationLike) is not Object, then
+  if (!temporal_duration_like_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  Handle<JSReceiver> temporal_duration_like =
+      Handle<JSReceiver>::cast(temporal_duration_like_obj);
+
+  // 2. Let result be a new partial Duration Record with each field set to
+  // undefined.
+  DurationRecord result = input;
+
+  // 3. Let any be false.
+  bool any = false;
+
+  // Table 8: Duration Record Fields
+  // #table-temporal-duration-record-fields
+  // 4. For each row of Table 8, except the header row, in table order, do
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, any,
+      IterateDurationRecordFieldsTable(
+          isolate, temporal_duration_like,
+          [](Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
+             Handle<String> prop, double* field) -> Maybe<bool> {
+            bool not_undefined = false;
+            // a. Let prop be the Property value of the current row.
+            Handle<Object> val;
+            // b. Let val be ? Get(temporalDurationLike, prop).
+            ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                isolate, val,
+                JSReceiver::GetProperty(isolate, temporal_duration_like, prop),
+                Nothing<bool>());
+            // c. If val is not undefined, then
+            if (!val->IsUndefined()) {
+              // i. Set any to true.
+              not_undefined = true;
+              // ii. Let val be 𝔽(? ToIntegerWithoutRounding(val)).
+              // iii. Set result's field whose name is the Field Name value of
+              // the current row to val.
+              MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                  isolate, *field, ToIntegerWithoutRounding(isolate, val),
+                  Nothing<bool>());
+            }
+            return Just(not_undefined);
+          },
+          &result),
+      Nothing<DurationRecord>());
+
+  // 5. If any is false, then
+  if (!any) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  // 6. Return result.
+  return Just(result);
+}
+
+}  // namespace temporal
+
+// #sec-temporal.duration.prototype.with
+MaybeHandle<JSTemporalDuration> JSTemporalDuration::With(
+    Isolate* isolate, Handle<JSTemporalDuration> duration,
+    Handle<Object> temporal_duration_like) {
+  DurationRecord partial;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, partial,
+      temporal::ToPartialDuration(
+          isolate, temporal_duration_like,
+          {duration->years().Number(),
+           duration->months().Number(),
+           duration->weeks().Number(),
+           {duration->days().Number(), duration->hours().Number(),
+            duration->minutes().Number(), duration->seconds().Number(),
+            duration->milliseconds().Number(),
+            duration->microseconds().Number(),
+            duration->nanoseconds().Number()}}),
+      Handle<JSTemporalDuration>());
+
+  // 24. Return ? CreateTemporalDuration(years, months, weeks, days, hours,
+  // minutes, seconds, milliseconds, microseconds, nanoseconds).
+  return CreateTemporalDuration(isolate, partial);
 }
 
 // #sec-get-temporal.duration.prototype.sign
@@ -7871,8 +8039,6 @@ MaybeHandle<JSReceiver> CalendarMergeFields(
   return Handle<JSReceiver>::cast(result);
 }
 
-}  // namespace
-
 // Common code shared by Temporal.Plain(Date|YearMonth|MonthDay).prototype.with
 template <typename T,
           MaybeHandle<T> (*from_fields_func)(
@@ -7931,6 +8097,8 @@ MaybeHandle<T> PlainDateOrYearMonthOrMonthDayWith(
   // 12. Return ? XxxFromFields(calendar, fields, options).
   return from_fields_func(isolate, calendar, fields, options);
 }
+
+}  // namespace
 
 // #sec-temporal.plaindate.prototype.with
 MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::With(
@@ -8279,7 +8447,7 @@ Maybe<DateTimeRecord> InterpretTemporalDateTimeFields(
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let timeResult be ? ToTemporalTimeRecord(fields).
-  TimeRecord time_result;
+  TimeRecordCommon time_result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, time_result, ToTemporalTimeRecord(isolate, fields, method_name),
       Nothing<DateTimeRecord>());
@@ -8314,7 +8482,7 @@ Maybe<DateTimeRecord> InterpretTemporalDateTimeFields(
   DateTimeRecord result = {
       {temporal_date->iso_year(), temporal_date->iso_month(),
        temporal_date->iso_day()},
-      time_result.time,
+      time_result,
       Handle<String>()};
   return Just(result);
 }
@@ -8514,6 +8682,91 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
   return ToTemporalDateTime(isolate, item, options, method_name);
 }
 
+// #sec-temporal.plaindatetime.prototype.with
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_date_time_like_obj, Handle<Object> options_obj) {
+  const char* method_name = "Temporal.PlainDateTime.prototype.with";
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. If Type(temporalDateTimeLike) is not Object, then
+  if (!temporal_date_time_like_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                    JSTemporalPlainDateTime);
+  }
+  Handle<JSReceiver> temporal_date_time_like =
+      Handle<JSReceiver>::cast(temporal_date_time_like_obj);
+  // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalTimeLike).
+  MAYBE_RETURN(
+      RejectObjectWithCalendarOrTimeZone(isolate, temporal_date_time_like),
+      Handle<JSTemporalPlainDateTime>());
+  // 5. Let calendar be dateTime.[[Calendar]].
+  Handle<JSReceiver> calendar =
+      Handle<JSReceiver>(date_time->calendar(), isolate);
+  // 6. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
+  // "microsecond", "millisecond", "minute", "month", "monthCode", "nanosecond",
+  // "second", "year" »).
+  Handle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
+                             CalendarFields(isolate, calendar, field_names),
+                             JSTemporalPlainDateTime);
+
+  // 7. Let partialDateTime be ?
+  // PreparePartialTemporalFields(temporalDateTimeLike, fieldNames).
+  Handle<JSReceiver> partial_date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, partial_date_time,
+                             PreparePartialTemporalFields(
+                                 isolate, temporal_date_time_like, field_names),
+                             JSTemporalPlainDateTime);
+
+  // 8. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      JSTemporalPlainDateTime);
+  // 9. Let fields be ? PrepareTemporalFields(dateTime, fieldNames, «»).
+  Handle<JSReceiver> fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, date_time, field_names,
+                            RequiredFields::kNone),
+      JSTemporalPlainDateTime);
+
+  // 10. Set fields to ? CalendarMergeFields(calendar, fields, partialDateTime).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      CalendarMergeFields(isolate, calendar, fields, partial_date_time),
+      JSTemporalPlainDateTime);
+  // 11. Set fields to ? PrepareTemporalFields(fields, fieldNames, «»).
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
+                             PrepareTemporalFields(isolate, fields, field_names,
+                                                   RequiredFields::kNone),
+                             JSTemporalPlainDateTime);
+  // 12. Let result be ? InterpretTemporalDateTimeFields(calendar, fields,
+  // options).
+  DateTimeRecord result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result,
+      InterpretTemporalDateTimeFields(isolate, calendar, fields, options,
+                                      method_name),
+      Handle<JSTemporalPlainDateTime>());
+  // 13. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
+  // result.[[Day]]) is true.
+  DCHECK(IsValidISODate(isolate, result.date));
+  // 14. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  DCHECK(IsValidTime(isolate, result.time));
+  // 15. Return ? CreateTemporalDateTime(result.[[Year]], result.[[Month]],
+  // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
+  // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]],
+  // calendar).
+  return temporal::CreateTemporalDateTime(isolate, {result.date, result.time},
+                                          calendar);
+}
+
 // #sec-temporal.plaindatetime.prototype.withplaintime
 MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
     Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
@@ -8558,7 +8811,6 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
 MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
     Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
     Handle<Object> calendar_like) {
-  const char* method_name = "Temporal.PlainDateTime.prototype.withCalendar";
   // 1. Let temporalDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDateTime,
   // [[InitializedTemporalDateTime]]).
@@ -8566,7 +8818,9 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
   Handle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
-      temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
+      temporal::ToTemporalCalendar(
+          isolate, calendar_like,
+          "Temporal.PlainDateTime.prototype.withCalendar"),
       JSTemporalPlainDateTime);
   // 4. Return ? CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
   // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]],
@@ -8641,6 +8895,78 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
   return CreateTemporalZonedDateTime(
       isolate, Handle<BigInt>(instant->nanoseconds(), isolate), time_zone,
       Handle<JSReceiver>(date_time->calendar(), isolate));
+}
+
+namespace {
+
+// #sec-temporal-consolidatecalendars
+MaybeHandle<JSReceiver> ConsolidateCalendars(Isolate* isolate,
+                                             Handle<JSReceiver> one,
+                                             Handle<JSReceiver> two) {
+  Factory* factory = isolate->factory();
+  // 1. If one and two are the same Object value, return two.
+  if (one.is_identical_to(two)) return two;
+
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), JSReceiver);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), JSReceiver);
+  // 4. If calendarOne is calendarTwo, return two.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return two;
+  }
+  // 5. If calendarOne is "iso8601", return two.
+  if (String::Equals(isolate, calendar_one, factory->iso8601_string())) {
+    return two;
+  }
+  // 6. If calendarTwo is "iso8601", return one.
+  if (String::Equals(isolate, calendar_two, factory->iso8601_string())) {
+    return one;
+  }
+  // 7. Throw a RangeError exception.
+  THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), JSReceiver);
+}
+
+}  // namespace
+
+// #sec-temporal.plaindatetime.prototype.withplaindate
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_date_like) {
+  // 1. Let temporalDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let plainDate be ? ToTemporalDate(plainDateLike).
+  Handle<JSTemporalPlainDate> plain_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, plain_date,
+      ToTemporalDate(isolate, temporal_date_like,
+                     "Temporal.PlainDateTime.prototype.withPlainDate"),
+      JSTemporalPlainDateTime);
+  // 4. Let calendar be ? ConsolidateCalendars(temporalDateTime.[[Calendar]],
+  // plainDate.[[Calendar]]).
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ConsolidateCalendars(isolate, handle(date_time->calendar(), isolate),
+                           handle(plain_date->calendar(), isolate)),
+      JSTemporalPlainDateTime);
+  // 5. Return ? CreateTemporalDateTime(plainDate.[[ISOYear]],
+  // plainDate.[[ISOMonth]], plainDate.[[ISODay]], temporalDateTime.[[ISOHour]],
+  // temporalDateTime.[[ISOMinute]], temporalDateTime.[[ISOSecond]],
+  // temporalDateTime.[[ISOMillisecond]], temporalDateTime.[[ISOMicrosecond]],
+  // temporalDateTime.[[ISONanosecond]], calendar).
+  return temporal::CreateTemporalDateTime(
+      isolate,
+      {{plain_date->iso_year(), plain_date->iso_month(), plain_date->iso_day()},
+       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
+        date_time->iso_millisecond(), date_time->iso_microsecond(),
+        date_time->iso_nanosecond()}},
+      calendar);
 }
 
 // #sec-temporal.now.plaindatetime
@@ -9035,6 +9361,124 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::With(
       field_names, "Temporal.PlainMonthDay.prototype.with");
 }
 
+namespace {
+
+// Common code shared by PlainMonthDay and PlainYearMonth.prototype.toPlainDate
+template <typename T>
+MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
+    Isolate* isolate, Handle<T> temporal, Handle<Object> item_obj,
+    Handle<String> receiver_field_name_1, Handle<String> receiver_field_name_2,
+    Handle<String> input_field_name) {
+  Factory* factory = isolate->factory();
+  // 1. Let monthDay be the this value.
+  // 2. Perform ? RequireInternalSlot(monthDay,
+  // [[InitializedTemporalXXX]]).
+  // 3. If Type(item) is not Object, then
+  if (!item_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                    JSTemporalPlainDate);
+  }
+  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  // 4. Let calendar be Xxx.[[Calendar]].
+  Handle<JSReceiver> calendar(temporal->calendar(), isolate);
+  // 5. Let receiverFieldNames be ? CalendarFields(calendar, «
+  // receiverFieldName1, receiverFieldName2 »).
+  Handle<FixedArray> receiver_field_names = factory->NewFixedArray(2);
+  receiver_field_names->set(0, *receiver_field_name_1);
+  receiver_field_names->set(1, *receiver_field_name_2);
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, receiver_field_names,
+      CalendarFields(isolate, calendar, receiver_field_names),
+      JSTemporalPlainDate);
+  // 6. Let fields be ? PrepareTemporalFields(temporal, receiverFieldNames, «»).
+  Handle<JSReceiver> fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, temporal, receiver_field_names,
+                            RequiredFields::kNone),
+      JSTemporalPlainDate);
+  // 7. Let inputFieldNames be ? CalendarFields(calendar, « inputFieldName »).
+  Handle<FixedArray> input_field_names = factory->NewFixedArray(1);
+  input_field_names->set(0, *input_field_name);
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, input_field_names,
+      CalendarFields(isolate, calendar, input_field_names),
+      JSTemporalPlainDate);
+  // 8. Let inputFields be ? PrepareTemporalFields(item, inputFieldNames, «»).
+  Handle<JSReceiver> input_fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, input_fields,
+      PrepareTemporalFields(isolate, item, input_field_names,
+                            RequiredFields::kNone),
+      JSTemporalPlainDate);
+  // 9. Let mergedFields be ? CalendarMergeFields(calendar, fields,
+  // inputFields).
+  Handle<JSReceiver> merged_fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, merged_fields,
+      CalendarMergeFields(isolate, calendar, fields, input_fields),
+      JSTemporalPlainDate);
+  // 10. Let mergedFieldNames be the List containing all the elements of
+  // receiverFieldNames followed by all the elements of inputFieldNames, with
+  // duplicate elements removed.
+  Handle<FixedArray> merged_field_names = factory->NewFixedArray(
+      receiver_field_names->length() + input_field_names->length());
+  Handle<StringSet> added = StringSet::New(isolate);
+  for (int i = 0; i < receiver_field_names->length(); i++) {
+    Handle<Object> item(receiver_field_names->get(i), isolate);
+    DCHECK(item->IsString());
+    Handle<String> string = Handle<String>::cast(item);
+    if (!added->Has(isolate, string)) {
+      merged_field_names->set(added->NumberOfElements(), *item);
+      added = StringSet::Add(isolate, added, string);
+    }
+  }
+  for (int i = 0; i < input_field_names->length(); i++) {
+    Handle<Object> item(input_field_names->get(i), isolate);
+    DCHECK(item->IsString());
+    Handle<String> string = Handle<String>::cast(item);
+    if (!added->Has(isolate, string)) {
+      merged_field_names->set(added->NumberOfElements(), *item);
+      added = StringSet::Add(isolate, added, string);
+    }
+  }
+  merged_field_names = FixedArray::ShrinkOrEmpty(isolate, merged_field_names,
+                                                 added->NumberOfElements());
+
+  // 11. Set mergedFields to ? PrepareTemporalFields(mergedFields,
+  // mergedFieldNames, «»).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, merged_fields,
+      PrepareTemporalFields(isolate, merged_fields, merged_field_names,
+                            RequiredFields::kNone),
+      JSTemporalPlainDate);
+  // 12. Let options be ! OrdinaryObjectCreate(null).
+  Handle<JSObject> options = factory->NewJSObjectWithNullProto();
+  // 13. Perform ! CreateDataPropertyOrThrow(options, "overflow", "reject").
+  CHECK(JSReceiver::CreateDataProperty(
+            isolate, options, factory->overflow_string(),
+            factory->reject_string(), Just(kThrowOnError))
+            .FromJust());
+  // 14. Return ? DateFromFields(calendar, mergedFields, options).
+  return DateFromFields(isolate, calendar, merged_fields, options);
+}
+
+}  // namespace
+
+// #sec-temporal.plainmonthday.prototype.toplaindate
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainMonthDay::ToPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
+    Handle<Object> item_obj) {
+  Factory* factory = isolate->factory();
+  // 5. Let receiverFieldNames be ? CalendarFields(calendar, « "day",
+  // "monthCode" »).
+  // 7. Let inputFieldNames be ? CalendarFields(calendar, « "year" »).
+  return PlainMonthDayOrYearMonthToPlainDate<JSTemporalPlainMonthDay>(
+      isolate, month_day, item_obj, factory->day_string(),
+      factory->monthCode_string(), factory->year_string());
+}
+
 // #sec-temporal.plainmonthday.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainMonthDay::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day) {
@@ -9289,6 +9733,19 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::With(
                                             YearMonthFromFields>(
       isolate, temporal_year_month, temporal_year_month_like_obj, options_obj,
       field_names, "Temporal.PlainYearMonth.prototype.with");
+}
+
+// #sec-temporal.plainyearmonth.prototype.toplaindate
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainYearMonth::ToPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
+    Handle<Object> item_obj) {
+  Factory* factory = isolate->factory();
+  // 5. Let receiverFieldNames be ? CalendarFields(calendar, « "monthCode",
+  // "year" »).
+  // 7. Let inputFieldNames be ? CalendarFields(calendar, « "day" »).
+  return PlainMonthDayOrYearMonthToPlainDate<JSTemporalPlainYearMonth>(
+      isolate, year_month, item_obj, factory->monthCode_string(),
+      factory->year_string(), factory->day_string());
 }
 
 // #sec-temporal.plainyearmonth.prototype.getisofields
@@ -9572,6 +10029,59 @@ MaybeHandle<Oddball> JSTemporalPlainTime::Equals(
   return isolate->factory()->true_value();
 }
 
+// #sec-temporal.plaintime.prototype.with
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_time_like_obj, Handle<Object> options_obj) {
+  const char* method_name = "Temporal.PlainTime.prototype.with";
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. If Type(temporalTimeLike) is not Object, then
+  if (!temporal_time_like_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                    JSTemporalPlainTime);
+  }
+  Handle<JSReceiver> temporal_time_like =
+      Handle<JSReceiver>::cast(temporal_time_like_obj);
+  // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalTimeLike).
+  MAYBE_RETURN(RejectObjectWithCalendarOrTimeZone(isolate, temporal_time_like),
+               Handle<JSTemporalPlainTime>());
+  // 5. Let partialTime be ? ToPartialTime(temporalTimeLike).
+  TimeRecordCommon result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result,
+      ToPartialTime(
+          isolate, temporal_time_like,
+          {temporal_time->iso_hour(), temporal_time->iso_minute(),
+           temporal_time->iso_second(), temporal_time->iso_millisecond(),
+           temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
+          method_name),
+      Handle<JSTemporalPlainTime>());
+
+  // 6. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      JSTemporalPlainTime);
+  // 7. Let overflow be ? ToTemporalOverflow(options).
+  ShowOverflow overflow;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
+      Handle<JSTemporalPlainTime>());
+
+  // 20. Let result be ? RegulateTime(hour, minute, second, millisecond,
+  // microsecond, nanosecond, overflow).
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result, temporal::RegulateTime(isolate, result, overflow),
+      Handle<JSTemporalPlainTime>());
+  // 25. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]).
+  return CreateTemporalTime(isolate, result);
+}
+
 // #sec-temporal.now.plaintimeiso
 MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
     Isolate* isolate, Handle<Object> temporal_time_zone_like) {
@@ -9626,6 +10136,36 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
   }
   // 4. Return ? ToTemporalTime(item, overflow).
   return temporal::ToTemporalTime(isolate, item_obj, overflow, method_name);
+}
+
+// #sec-temporal.plaintime.prototype.toplaindatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_date_like) {
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Set temporalDate to ? ToTemporalDate(temporalDate).
+  Handle<JSTemporalPlainDate> temporal_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date,
+      ToTemporalDate(isolate, temporal_date_like,
+                     "Temporal.PlainTime.prototype.toPlainDateTime"),
+      JSTemporalPlainDateTime);
+  // 4. Return ? CreateTemporalDateTime(temporalDate.[[ISOYear]],
+  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]],
+  // temporalTime.[[ISOHour]], temporalTime.[[ISOMinute]],
+  // temporalTime.[[ISOSecond]], temporalTime.[[ISOMillisecond]],
+  // temporalTime.[[ISOMicrosecond]], temporalTime.[[ISONanosecond]],
+  // temporalDate.[[Calendar]]).
+  return temporal::CreateTemporalDateTime(
+      isolate,
+      {{temporal_date->iso_year(), temporal_date->iso_month(),
+        temporal_date->iso_day()},
+       {temporal_time->iso_hour(), temporal_time->iso_minute(),
+        temporal_time->iso_second(), temporal_time->iso_millisecond(),
+        temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
+      handle(temporal_date->calendar(), isolate));
 }
 
 // #sec-temporal.plaintime.prototype.getisofields

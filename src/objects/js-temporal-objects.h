@@ -197,6 +197,11 @@ class JSTemporalDuration
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> ToJSON(
       Isolate* isolate, Handle<JSTemporalDuration> duration);
 
+  // #sec-temporal.duration.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalDuration> With(
+      Isolate* isolate, Handle<JSTemporalDuration> duration,
+      Handle<Object> temporal_duration_like);
+
   DECL_PRINTER(JSTemporalDuration)
 
   TQ_OBJECT_CONSTRUCTORS(JSTemporalDuration)
@@ -365,9 +370,19 @@ class JSTemporalPlainDateTime
                   Handle<Object> temporal_time_zone_like,
                   Handle<Object> options_obj);
 
+  // #sec-temporal.plaindatetime.prototype.withplaindate
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime>
+  WithPlainDate(Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+                Handle<Object> temporal_date_date_like);
+
   // #sec-temporal.plaindatetime.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time);
+
+  // #sec-temporal.plaindatetime.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime> With(
+      Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+      Handle<Object> temporal_date_time_like, Handle<Object> options);
 
   // #sec-temporal.now.plaindatetime
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime> Now(
@@ -417,6 +432,11 @@ class JSTemporalPlainMonthDay
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainMonthDay> With(
       Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
       Handle<Object> temporal_month_day_like, Handle<Object> options);
+
+  // #sec-temporal.plainmonthday.prototype.toplaindate
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDate> ToPlainDate(
+      Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
+      Handle<Object> item);
 
   // #sec-temporal.plainmonthday.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
@@ -478,6 +498,16 @@ class JSTemporalPlainTime
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalPlainTime> plain_time);
 
+  // #sec-temporal.plaintime.prototype.toplaindatetime
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime>
+  ToPlainDateTime(Isolate* isolate, Handle<JSTemporalPlainTime> plain_time,
+                  Handle<Object> temporal_date);
+
+  // #sec-temporal.plaintime.prototype.with
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainTime> With(
+      Isolate* isolate, Handle<JSTemporalPlainTime> plain_time,
+      Handle<Object> temporal_time_like, Handle<Object> options);
+
   // #sec-temporal.now.plaintimeiso
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainTime> NowISO(
       Isolate* isolate, Handle<Object> temporal_time_zone_like);
@@ -515,6 +545,11 @@ class JSTemporalPlainYearMonth
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainYearMonth> With(
       Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
       Handle<Object> temporal_year_month_like, Handle<Object> options);
+
+  // #sec-temporal.plainyearmonth.prototype.toplaindate
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDate> ToPlainDate(
+      Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
+      Handle<Object> item);
 
   // #sec-temporal.plainyearmonth.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(

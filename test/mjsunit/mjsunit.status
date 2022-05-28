@@ -48,7 +48,6 @@
   'temporal/calendar-week-of-year': [FAIL],
   'temporal/duration-add': [FAIL],
   'temporal/duration-to-json': [FAIL],
-  'temporal/duration-with': [FAIL],
   'temporal/instant-add': [FAIL],
   'temporal/instant-compare': [FAIL],
   'temporal/instant-constructor': [FAIL],
@@ -68,8 +67,6 @@
   'temporal/plain-date-time-equals': [FAIL],
   'temporal/plain-date-time-subtract': [FAIL],
   'temporal/plain-date-time-to-json': [FAIL],
-  'temporal/plain-date-time-with': [FAIL],
-  'temporal/plain-date-time-with-plain-date': [FAIL],
   'temporal/plain-date-to-plain-date-time': [FAIL],
   'temporal/plain-date-with': [FAIL],
 
@@ -90,9 +87,6 @@
 
   # BUG(v8:8169)
   'external-backing-store-gc': [SKIP],
-
-  # Issue 9380: Memory leaks of shared WebAssembly.Memory objects
-  'wasm/shared-memory-worker-gc': [SKIP],
 
   # BUG(v8:10197)
   'regress/regress-748069': [SKIP],
@@ -399,9 +393,6 @@
 
   # BUG(v8:12561)
   'spread-large-map': [SKIP],
-
-  # BUG(v8:12907)
-  'temporal/plain-date-time-to-plain-time': [SKIP],
 
   # Flaky tests due to GC interferring with optimization.
   'compiler/regress-crbug-1323114': [SKIP],
