@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed22c11e_78eba042",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-28T12:04:00Z",
+      "side": 1,
+      "message": "Ack. Thanks!",
+      "parentUuid": "13dbcd76_6c51d4b1",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "3b302c35fd793b284a2519277098af4a36fe498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ded7b8b7_f7ddbfe9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-17T12:12:50Z",
       "side": 1,
       "message": "I don\u0027t understand this comment... Maybe: \"If there are non-field properties in a map that doesn\u0027t allow them, i.e., a non-function map, DiscoverMap has already thrown.\"",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 550,
+        "endChar": 30
+      },
+      "revId": "3b302c35fd793b284a2519277098af4a36fe498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bceb3d5d_e0ed7197",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-28T12:04:00Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "ded7b8b7_f7ddbfe9",
       "range": {
         "startLine": 549,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26b0d4b_9a8d603b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-28T12:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d65db1c_2867cc5c",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 31
+      },
+      "revId": "3b302c35fd793b284a2519277098af4a36fe498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9596d5ed_d3bcc0e1",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-17T12:12:50Z",
       "side": 1,
       "message": "Is there a way to do this in a way that is not adding the properties one by one? I also don\u0027t know, I didn\u0027t look it up yet :) Seems wasteful to create a PropertyArray and then throw it away. If it\u0027s not possible, a comment would clarify that. Is it possible to make it possible?",
+      "range": {
+        "startLine": 2446,
+        "startChar": 8,
+        "endLine": 2448,
+        "endChar": 52
+      },
+      "revId": "3b302c35fd793b284a2519277098af4a36fe498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aace867d_d6de6aeb",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-28T12:04:00Z",
+      "side": 1,
+      "message": "I updated this to copy the canonical map and append descriptors directly only when deserializing the map for the first time, and after we could directly use the map. Marja, WDYT? Thanks!",
+      "parentUuid": "9596d5ed_d3bcc0e1",
       "range": {
         "startLine": 2446,
         "startChar": 8,
