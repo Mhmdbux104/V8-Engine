@@ -63,6 +63,30 @@
       },
       "revId": "1b8240057e96da9cb8f795ae15f0ee3661d41309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27bb09a_17374238",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1543933
+      },
+      "writtenOn": "2022-05-29T17:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "784a815f_07ec2547",
+      "range": {
+        "startLine": 145,
+        "startChar": 43,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "1b8240057e96da9cb8f795ae15f0ee3661d41309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
