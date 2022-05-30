@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf4fcbf_7458d1c5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-30T15:40:03Z",
+      "side": 1,
+      "message": "That\u0027s a leftover from an incomplete refactoring ... at some point I switched away from the TF node name because I found it too unclear :)\nThanks for catching it!",
+      "parentUuid": "82765a7d_9dfe9439",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 80
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc49f67e_9b6c2b3a",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 11
@@ -158,6 +182,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "403142cb_a215da99",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-30T15:40:03Z",
+      "side": 1,
+      "message": "It is! Thanks :)",
+      "parentUuid": "09a00c61_24dcca47",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9861d841_9c211359",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -181,6 +229,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4695f38_adfbd3c6",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-30T15:40:03Z",
+      "side": 1,
+      "message": "Yeah, I agree, it\u0027s the better option.",
+      "parentUuid": "9861d841_9c211359",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 40
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "752e18ce_1464606c",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -192,6 +264,30 @@
       "writtenOn": "2022-05-30T15:27:49Z",
       "side": 1,
       "message": "You create the kIfException node when processing the CatchExceptionOp, right? Could you add a comment stating that?",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 20
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c93f639_7741b93a",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-30T15:40:03Z",
+      "side": 1,
+      "message": "Yes, good point.",
+      "parentUuid": "752e18ce_1464606c",
       "range": {
         "startLine": 966,
         "startChar": 0,
