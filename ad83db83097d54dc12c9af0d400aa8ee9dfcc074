@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce53206_7f4420c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-30T10:32:20Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ad83db83097d54dc12c9af0d400aa8ee9dfcc074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a186f8_5e3d469a",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-05-30T10:32:20Z",
+      "side": 1,
+      "message": "this was done to add the notifier to main and memory consoles by default. If you want I can also add it to each builder individually instead.",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 63
+      },
+      "revId": "ad83db83097d54dc12c9af0d400aa8ee9dfcc074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
