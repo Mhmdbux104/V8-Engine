@@ -2070,7 +2070,12 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   // Mark the heap roots including global variables, stack variables,
   // etc., and all objects reachable from them.
   heap()->IterateRootsIncludingClients(
-      root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
+      root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kWeak
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+                                            ,
+                                            SkipRoot::kInnerPointerResolution
+#endif
+                    });
 
   // Custom marking for top optimized frame.
   ProcessTopOptimizedFrame(custom_root_body_visitor, isolate());

@@ -227,7 +227,7 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
 }
 
 HEAP_TEST(ObjectStartBitmap) {
-#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   v8::HandleScope sc(CcTest::isolate());

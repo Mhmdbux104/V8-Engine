@@ -8,12 +8,9 @@
 #include <limits.h>
 #include <stdint.h>
 
-#include <array>
-
 #include "include/v8-internal.h"
 #include "src/base/bits.h"
 #include "src/base/macros.h"
-#include "src/common/globals.h"
 #include "src/heap/object-start-bitmap.h"
 #include "src/heap/paged-spaces-inl.h"
 #include "src/heap/paged-spaces.h"
@@ -21,7 +18,8 @@
 namespace v8 {
 namespace internal {
 
-ObjectStartBitmap::ObjectStartBitmap(size_t offset) : offset_(offset) {
+ObjectStartBitmap::ObjectStartBitmap(PtrComprCageBase cage_base, size_t offset)
+    : cage_base_(cage_base), offset_(offset) {
   Clear();
 }
 
@@ -58,17 +56,25 @@ Address ObjectStartBitmap::FindBasePtr(Address maybe_inner_ptr) {
   // TODO(v8:12851): If the ObjectStartBitmap implementation stays, this part of
   // code involving Page and the PagedSpaceObjectIterator is its only connection
   // with V8 internals. It should be moved to some different abstraction.
-  Page* page = Page::FromAddress(offset_);
+  const Page* page = Page::FromAddress(offset_);
   DCHECK_EQ(page->area_start(), offset_);
+
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    Verify();
+  }
+#endif  // VERIFY_HEAP
+
   if (baseptr == kNullAddress) baseptr = offset_;
   DCHECK_LE(baseptr, maybe_inner_ptr);
+
   PagedSpaceObjectIterator it(
       page->heap(), static_cast<PagedSpace*>(page->owner()), page, baseptr);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
     Address start = obj.address();
     SetBit(start);
     if (maybe_inner_ptr < start) break;
-    if (maybe_inner_ptr < start + obj.Size()) return start;
+    if (maybe_inner_ptr < start + obj.Size(cage_base())) return start;
   }
   return kNullAddress;
 }
@@ -99,6 +105,8 @@ void ObjectStartBitmap::store(size_t cell_index, uint32_t value) {
 uint32_t ObjectStartBitmap::load(size_t cell_index) const {
   return object_start_bit_map_[cell_index];
 }
+
+PtrComprCageBase ObjectStartBitmap::cage_base() const { return cage_base_; }
 
 Address ObjectStartBitmap::offset() const { return offset_; }
 
@@ -139,6 +147,32 @@ inline void ObjectStartBitmap::Iterate(Callback callback) const {
 void ObjectStartBitmap::Clear() {
   std::fill(object_start_bit_map_.begin(), object_start_bit_map_.end(), 0);
 }
+
+#ifdef VERIFY_HEAP
+void ObjectStartBitmap::Verify() const {
+  Page* page = Page::FromAddress(offset_);
+  DCHECK_EQ(page->area_start(), offset_);
+  PagedSpaceObjectIterator it(page->heap(),
+                              static_cast<PagedSpace*>(page->owner()), page);
+  Address ptr = offset_;
+  for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    // Bits corresponding to addresses before this object must be zero.
+    Address start = obj.address();
+    while (ptr < start) {
+      CHECK(!CheckBit(ptr));
+      ptr += Granularity();
+    }
+    // The bit corresponding to this object may or may not be zero.
+    if (ptr == start) ptr += Granularity();
+  }
+  // Bits corresponding to addresses after the last object must be zero.
+  Address limit = offset_ + object_start_bit_map_.size() * Granularity();
+  while (ptr < limit) {
+    CHECK(!CheckBit(ptr));
+    ptr += Granularity();
+  }
+}
+#endif  // VERIFY_HEAP
 
 }  // namespace internal
 }  // namespace v8
