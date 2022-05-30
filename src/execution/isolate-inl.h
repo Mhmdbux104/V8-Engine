@@ -108,17 +108,19 @@ bool Isolate::is_execution_terminating() {
 
 #ifdef DEBUG
 Object Isolate::VerifyBuiltinsResult(Object result) {
-  if (has_pending_exception()) {
-    CHECK_EQ(result, ReadOnlyRoots(this).exception());
-  }
+  DCHECK_EQ(has_pending_exception(), result == ReadOnlyRoots(this).exception());
+  DCHECK_EQ(result,
+            StrongTaggedValue::ToObject(this, StrongTaggedValue{result}));
   return result;
 }
 
 ObjectPair Isolate::VerifyBuiltinsResult(ObjectPair pair) {
 #ifdef V8_HOST_ARCH_64_BIT
-  if (has_pending_exception()) {
-    CHECK(pair.x == ReadOnlyRoots(this).exception().ptr());
-  }
+  DCHECK_EQ(has_pending_exception(),
+            pair.x == ReadOnlyRoots(this).exception().ptr());
+  DCHECK_EQ(pair.x, StrongTaggedValue::ToObject(
+                        this, StrongTaggedValue{static_cast<Tagged_t>(pair.x)})
+                        .ptr());
 #endif  // V8_HOST_ARCH_64_BIT
   return pair;
 }
