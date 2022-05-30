@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdd6611_f1e02238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-30T14:33:12Z",
+      "side": 1,
+      "message": "Hi Camillo, could you PTAL at this small hardening of the d8 test? Thanks!",
+      "revId": "fc12be0cd68b0240f25fb0fdc6d8e8e8ceb11f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
