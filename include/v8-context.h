@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include <vector>
+
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-snapshot.h"      // NOLINT(build/include_directory)
@@ -168,6 +170,12 @@ class V8_EXPORT Context : public Data {
 
   /** Returns the microtask queue associated with a current context. */
   MicrotaskQueue* GetMicrotaskQueue();
+
+  std::vector<std::pair<int, Local<Context>>> GetScriptContexts();
+
+  std::vector<std::pair<std::string, Local<Object>>> GetLocals();
+
+  void MakeLocalsConst();
 
   /**
    * The field at kDebugIdIndex used to be reserved for the inspector.

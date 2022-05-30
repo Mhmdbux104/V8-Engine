@@ -872,6 +872,12 @@ VariableMode ScopeInfo::ContextLocalMode(int var) const {
   return VariableModeBits::decode(value);
 }
 
+void ScopeInfo::SetContextLocalMode(int var, VariableMode mode) {
+  int value = context_local_infos(var);
+  int new_value = VariableModeBits::update(value, mode);
+  set_context_local_infos(var, new_value);
+}
+
 IsStaticFlag ScopeInfo::ContextLocalIsStaticFlag(int var) const {
   int value = context_local_infos(var);
   return IsStaticFlagBit::decode(value);
