@@ -6,6 +6,7 @@
 #define V8_HEAP_PAGED_SPACES_H_
 
 #include <atomic>
+#include <limits>
 #include <memory>
 #include <utility>
 
@@ -28,6 +29,7 @@ class Heap;
 class HeapObject;
 class Isolate;
 class ObjectVisitor;
+class PagedSpaceBase;
 
 // -----------------------------------------------------------------------------
 // Heap object iterator in paged spaces.
@@ -93,6 +95,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
       Heap* heap, AllocationSpace id, Executability executable,
       FreeList* free_list, LinearAllocationArea* allocation_info,
       LinearAreaOriginalData& linear_area_original_data,
+      size_t max_total_capacity,
       CompactionSpaceKind compaction_space_kind = CompactionSpaceKind::kNone);
 
   ~PagedSpaceBase() override { TearDown(); }
@@ -110,6 +113,8 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   // Current capacity without growing (Size() + Available()).
   size_t Capacity() const { return accounting_stats_.Capacity(); }
+
+  size_t TotalCapacity() const { return CountTotalPages() * Page::kPageSize; }
 
   // Approximate amount of physical memory committed for this space.
   size_t CommittedPhysicalMemory() const override;
@@ -293,6 +298,13 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
     return reinterpret_cast<const Page*>(memory_chunk_list_.front());
   }
 
+  Page* last_page() override {
+    return reinterpret_cast<Page*>(memory_chunk_list_.back());
+  }
+  const Page* last_page() const override {
+    return reinterpret_cast<const Page*>(memory_chunk_list_.back());
+  }
+
   iterator begin() { return iterator(first_page()); }
   iterator end() { return iterator(nullptr); }
 
@@ -330,12 +342,15 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // Set space linear allocation area.
   void SetTopAndLimit(Address top, Address limit);
   void DecreaseLimit(Address new_limit);
-  void UpdateInlineAllocationLimit(size_t min_size) override;
   bool SupportsAllocationObserver() const override {
     return !is_compaction_space();
   }
 
+  bool CanExpandSpace() const { return TotalCapacity() < max_total_capacity_; }
+
  protected:
+  void UpdateInlineAllocationLimit(size_t min_size) override;
+
   // PagedSpaces that should be included in snapshots have different, i.e.,
   // smaller, initial pages.
   virtual bool snapshotable() const { return true; }
@@ -363,7 +378,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin,
-                        int* out_max_aligned_size) final;
+                        int* out_max_aligned_size) override;
 
   V8_WARN_UNUSED_RESULT bool TryAllocationFromFreeListMain(
       size_t size_in_bytes, AllocationOrigin origin);
@@ -397,6 +412,8 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
     return committed_physical_memory_.load(std::memory_order_relaxed);
   }
 
+  size_t max_total_capacity() const { return max_total_capacity_; }
+
   Executability executable_;
 
   CompactionSpaceKind compaction_space_kind_;
@@ -410,6 +427,8 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   mutable base::Mutex space_mutex_;
 
   std::atomic<size_t> committed_physical_memory_{0};
+
+  const size_t max_total_capacity_;
 
   friend class IncrementalMarking;
   friend class MarkCompactCollector;
@@ -426,7 +445,9 @@ class V8_EXPORT_PRIVATE PagedSpace : public PagedSpaceBase {
       FreeList* free_list, LinearAllocationArea* allocation_info,
       CompactionSpaceKind compaction_space_kind = CompactionSpaceKind::kNone)
       : PagedSpaceBase(heap, id, executable, free_list, allocation_info,
-                       linear_area_original_data_, compaction_space_kind) {}
+                       linear_area_original_data_,
+                       std::numeric_limits<size_t>::max(),
+                       compaction_space_kind) {}
 
  private:
   LinearAreaOriginalData linear_area_original_data_;
