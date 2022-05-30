@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2695ea72_013ae986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-30T13:34:42Z",
+      "side": 1,
+      "message": "Very good observation, Tobias, thanks! PTAL again.",
+      "revId": "7a2afc8bf2d1d63ca0fda84bdd059f9c49504e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

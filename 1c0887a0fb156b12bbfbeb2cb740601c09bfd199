@@ -39,6 +39,30 @@
       },
       "revId": "1c0887a0fb156b12bbfbeb2cb740601c09bfd199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab071e8a_33b9f2ba",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-30T13:34:42Z",
+      "side": 1,
+      "message": "That\u0027s a good point, we actually might need the fallback (if_error label) also when AdaptOverloadedFastCallArgument or AdaptFastCallArgument have failed to convert an argument. Those are two separate cases, both of which can either be true or false. So I needed to make the code slightly more complicated to cover all possible combinations.",
+      "parentUuid": "482529bb_cfafce36",
+      "range": {
+        "startLine": 5335,
+        "startChar": 33,
+        "endLine": 5335,
+        "endChar": 75
+      },
+      "revId": "1c0887a0fb156b12bbfbeb2cb740601c09bfd199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
