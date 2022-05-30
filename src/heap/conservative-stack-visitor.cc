@@ -4,9 +4,9 @@
 
 #include "src/heap/conservative-stack-visitor.h"
 
-#include "src/execution/isolate-utils-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/paged-spaces.h"
 
 namespace v8 {
 namespace internal {
@@ -71,6 +71,34 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(
       delegate_->VisitRootPointer(Root::kHandleScope, nullptr, root);
       DCHECK(root == FullObjectSlot(&ptr));
       return;
+    }
+  }
+}
+
+InnerPointerBenchmarkingVisitor::InnerPointerBenchmarkingVisitor(Heap* heap)
+    : heap_(heap), is_shared_heap_(heap->IsShared()) {}
+
+void InnerPointerBenchmarkingVisitor::VisitRootPointers(Root root,
+                                                        const char* description,
+                                                        FullObjectSlot start,
+                                                        FullObjectSlot end) {
+  PtrComprCageBase cage_base =
+      GetPtrComprCageBaseFromOnHeapAddress(start.address());
+  for (FullObjectSlot slot = start; slot < end; ++slot) {
+    Object object = slot.load(cage_base);
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(heap_object);
+      // Skip objects in read-only space.
+      if (chunk->InReadOnlySpace()) continue;
+      // Skip objects in a different heap.
+      if (is_shared_heap_ != chunk->InSharedHeap()) continue;
+      // Find the page and use some inner-pointer resolution mechanism.
+      Page* page = static_cast<Page*>(chunk);
+      Address baseptr =
+          page->object_start_bitmap()->FindBasePtr(heap_object.address());
+      USE(baseptr);
+      USE(heap_);
     }
   }
 }

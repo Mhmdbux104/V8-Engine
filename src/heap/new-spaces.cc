@@ -774,6 +774,15 @@ void SemiSpaceNewSpace::Verify(Isolate* isolate) const {
 }
 #endif
 
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+void SemiSpaceNewSpace::ClearUnusedObjectStartBitmaps() {
+  if (!IsFromSpaceCommitted()) return;
+  for (Page* page : PageRange(from_space().first_page(), nullptr)) {
+    page->object_start_bitmap()->Clear();
+  }
+}
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
 bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
   Page* page = Page::FromAddress(address);
   Address current_age_mark = age_mark();
