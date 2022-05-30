@@ -1101,7 +1101,6 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
                                    const std::vector<Node*>& additional_inputs);
   void MakePhiBinary(Node* phi, int split_point, Node* left_control,
                      Node* right_control);
-  void MarkControlDeferred(Node* control_input);
 
   Schedule* schedule() { return schedule_; }
   size_t parameter_count() const { return call_descriptor_->ParameterCount(); }
