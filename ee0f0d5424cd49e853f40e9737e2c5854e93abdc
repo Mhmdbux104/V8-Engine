@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ff9da5_a048bf5b",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-30T12:15:24Z",
+      "side": 1,
+      "message": "Hi Manos, this is not compiling on gcc with the following error:\n```\nerror: inline declaration of \u0027Union(...)\u0027 follows declaration with attribute \u0027noinline\u0027\n```\nIs it possible to match them?",
+      "revId": "ee0f0d5424cd49e853f40e9737e2c5854e93abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
