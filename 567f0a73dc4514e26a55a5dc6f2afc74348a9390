@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414e1f61_628ca085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-30T11:40:31Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "567f0a73dc4514e26a55a5dc6f2afc74348a9390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cc9040_49c8f5f8",
+        "filename": "tools/release/common_includes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-05-30T11:40:31Z",
+      "side": 1,
+      "message": "FYI, this is the only added line. Everything else is forced \"git cl format\" changes.",
+      "revId": "567f0a73dc4514e26a55a5dc6f2afc74348a9390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
