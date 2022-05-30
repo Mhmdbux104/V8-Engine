@@ -61,6 +61,8 @@ class V8_EXPORT Function : public Object {
 
   MaybeLocal<UnboundScript> GetUnboundScript() const;
 
+  MaybeLocal<Context> GetContext();
+
   /**
    * Name inferred from variable or property assignment of this function.
    * Used to facilitate debugging and profiling of JavaScript code written

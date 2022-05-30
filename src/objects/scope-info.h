@@ -166,6 +166,10 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Return the mode of the given context local.
   VariableMode ContextLocalMode(int var) const;
 
+  // Change the variable mode of the given local. Do not use this unless you
+  // *really* know what you are doing.
+  void SetContextLocalMode(int var, VariableMode mode);
+
   // Return whether the given context local variable is static.
   IsStaticFlag ContextLocalIsStaticFlag(int var) const;
 

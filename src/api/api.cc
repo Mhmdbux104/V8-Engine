@@ -5360,6 +5360,15 @@ MaybeLocal<UnboundScript> Function::GetUnboundScript() const {
   return ToApiHandle<UnboundScript>(i::handle(sfi, i_isolate));
 }
 
+MaybeLocal<Context> Function::GetContext() {
+  i::Handle<i::Object> self = Utils::OpenHandle(this);
+  if (!self->IsJSFunction()) return MaybeLocal<Context>();
+  auto func = i::Handle<i::JSFunction>::cast(self);
+  if (!func->has_context()) return MaybeLocal<Context>();
+  i::Isolate* i_isolate = func->GetIsolate();
+  return Utils::ToLocal(i::handle(func->context(), i_isolate));
+}
+
 int Function::ScriptId() const {
   i::JSReceiver self = *Utils::OpenHandle(this);
   if (!self.IsJSFunction()) return v8::UnboundScript::kNoScriptId;
@@ -6471,6 +6480,56 @@ Local<Value> v8::Context::GetSecurityToken() {
   i::Object security_token = env->security_token();
   i::Handle<i::Object> token_handle(security_token, i_isolate);
   return Utils::ToLocal(token_handle);
+}
+
+std::vector<std::pair<int, Local<Context>>> Context::GetScriptContexts() {
+  std::vector<std::pair<int, Local<Context>>> result;
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env->GetIsolate();
+  if (!env->IsNativeContext()) {
+    std::cerr << "Could not get script contexts from non-native context"
+              << std::endl;
+    return {};
+  }
+  i::ScriptContextTable sct = env->script_context_table();
+  // We have to start at one.Otherwise we try to freeze the global proxy object
+  // and crash.
+  for (int idx = 0; idx < sct.used(kAcquireLoad); idx++) {
+    result.emplace_back(
+        idx, Utils::ToLocal(i::handle(sct.get_context(idx), i_isolate)));
+  }
+  return result;
+}
+
+std::vector<std::pair<std::string, Local<Object>>> Context::GetLocals() {
+  std::vector<std::pair<std::string, Local<Object>>> result;
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env->GetIsolate();
+  i::Handle<i::ScopeInfo> scope_info = i::handle(env->scope_info(), i_isolate);
+  for (auto it : i::ScopeInfo::IterateLocalNames(scope_info)) {
+    i::Object obj = env->get(scope_info->ContextHeaderLength() + it->index());
+    // std::cerr << "Getting object (" << it->name().ToCString().get() << ") at
+    // " << it->index() << std::endl;
+    if (!obj.IsJSReceiver()) continue;
+    result.emplace_back(
+        std::string(it->name().ToCString().get()),
+        Utils::ToLocal(i::handle(obj, i_isolate)).As<v8::Object>());
+  }
+  return result;
+}
+
+void Context::MakeLocalsConst() {
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env->GetIsolate();
+  i::Handle<i::ScopeInfo> scope_info = i::handle(env->scope_info(), i_isolate);
+  for (auto it : i::ScopeInfo::IterateLocalNames(scope_info)) {
+    i::Object obj = env->get(scope_info->ContextHeaderLength() + it->index());
+    // We can freeze objects, so don't make them const
+    if (obj.IsJSReceiver()) continue;
+    scope_info->SetContextLocalMode(it->index(), i::VariableMode::kConst);
+    // std::cerr << "Setting variable (" << it->name().ToCString().get() << ")
+    // at " << it->index() << std::endl;
+  }
 }
 
 v8::Isolate* Context::GetIsolate() {
