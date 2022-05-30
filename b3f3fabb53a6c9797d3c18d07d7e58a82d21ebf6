@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fddd9b4_9b6ce02c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-30T12:25:07Z",
+      "side": 1,
+      "message": "PTAL, this seems to be the cause of the redness on the fyi bots (wow, exactly one test failing in the whole suite....)",
+      "revId": "b3f3fabb53a6c9797d3c18d07d7e58a82d21ebf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
