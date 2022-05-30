@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f70f978_d1817d07",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-30T13:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31281815_9591e8c1",
+      "range": {
+        "startLine": 814,
+        "startChar": 51,
+        "endLine": 814,
+        "endChar": 57
+      },
+      "revId": "235fffd339f625314917697ea62b156904fb4a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0936bd_0ec169fc",
@@ -125,6 +149,30 @@
       "writtenOn": "2022-05-25T17:54:05Z",
       "side": 1,
       "message": "Come to think of it, both this and line 847/856 aren\u0027t quite enough: the \"invalid string length\" JS exception that the Factory may throw is catchable by Wasm, whereas we want an uncatchable trap instead. (Feel free to postpone that to a follow-up CL, it\u0027s low priority. Maybe just add a TODO for now.)",
+      "range": {
+        "startLine": 867,
+        "startChar": 2,
+        "endLine": 867,
+        "endChar": 26
+      },
+      "revId": "235fffd339f625314917697ea62b156904fb4a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3364b9_45d754da",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-30T13:54:05Z",
+      "side": 1,
+      "message": "Humm!  I suppose you are right, even if we did want it to be catchable we would have to specify an appropriate tag instead of leaving the trap-or-catchable-foreign-exception decision to the host.  Good point!  Adding a TODO.",
+      "parentUuid": "8d0936bd_0ec169fc",
       "range": {
         "startLine": 867,
         "startChar": 2,
@@ -158,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7090df4a_e1c129ee",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-30T13:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c1bc191_a8dcf9a6",
+      "range": {
+        "startLine": 870,
+        "startChar": 2,
+        "endLine": 871,
+        "endChar": 38
+      },
+      "revId": "235fffd339f625314917697ea62b156904fb4a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d914fd_5d4f1ff4",
@@ -181,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3918c5_318b4f50",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-30T13:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d914fd_5d4f1ff4",
+      "range": {
+        "startLine": 900,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 35
+      },
+      "revId": "235fffd339f625314917697ea62b156904fb4a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9f8253_514d3cee",
@@ -194,6 +290,30 @@
       "writtenOn": "2022-05-25T17:54:05Z",
       "side": 1,
       "message": "Unnecessary.",
+      "range": {
+        "startLine": 905,
+        "startChar": 2,
+        "endLine": 905,
+        "endChar": 42
+      },
+      "revId": "235fffd339f625314917697ea62b156904fb4a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdf3ca8_8bad05ed",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-05-30T13:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9f8253_514d3cee",
       "range": {
         "startLine": 905,
         "startChar": 2,
