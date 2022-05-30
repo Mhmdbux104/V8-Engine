@@ -1443,6 +1443,10 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     }
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE);
     ReduceNewSpaceSize();
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+    new_space()->ClearUnusedObjectStartBitmaps();
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
   }
 
   // Ensure that unmapper task isn't running during full GC. We need access to
@@ -3499,6 +3503,16 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
 
   FixedArrayBase new_object =
       FixedArrayBase::cast(HeapObject::FromAddress(new_start));
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  DCHECK_TAG_ALIGNED(object.address());
+  Page::FromHeapObject(object)->object_start_bitmap()->ClearBit(
+      object.address());
+  DCHECK_TAG_ALIGNED(new_object.address());
+  Page::FromHeapObject(new_object)
+      ->object_start_bitmap()
+      ->SetBit(new_object.address());
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   // Notify the heap profiler of change in object layout.
   OnMoveEvent(new_object, object, new_object.Size());
