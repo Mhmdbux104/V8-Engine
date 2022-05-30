@@ -33,6 +33,24 @@
       "message": "This runs only if we\u0027re scanning the stack AND we have set the IPR option,\nwhich happens only in `Heap::MarkReachableObjects` (line 6649, below).\nI may have done something wrong, but it doesn\u0027t seem to be triggered for\nthe entire Octane suite, when run locally with something like:\n```\ntest/benchmarks/csuite/csuite.py -v octane baseline out/x64.release-css/d8\n```",
       "revId": "560743c96f572787a06aec949f85fadd39150f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a115f02_dca4a287",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5064,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-30T15:53:34Z",
+      "side": 1,
+      "message": "Well, I think this was not the right point to introduce it.\nPatchset 3 (rebased in 4, cleaned up in 5) changes the following:\n\n- trigger IPR only in full GC, at the beginning of marking\n- skip visiting objects in different heap\n- clear bits when evacuating objects and reusing pages\n- update bits when left-trimming arrays\n- use the cage base to iterate correctly through code objects\n- verify the validity of OSB\n\nThe next patchset will be rebased upon crrev.com/c/3675099",
+      "parentUuid": "dbe14414_972d52d9",
+      "revId": "560743c96f572787a06aec949f85fadd39150f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
