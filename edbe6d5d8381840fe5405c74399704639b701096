@@ -51,6 +51,24 @@
       "parentUuid": "394872f4_42a5237a",
       "revId": "edbe6d5d8381840fe5405c74399704639b701096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb18d4df_011bb757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-05-30T14:15:27Z",
+      "side": 1,
+      "message": "Well, having different overloads with different `inline` specifiers should be perfectly valid...\n\nI tried to repro locally to play around with it, but I\u0027m getting (apparently unrelated) GCC segfaults with both 10.3.1 and 11.3.0 and I don\u0027t want to spend more time on it.\n\nManos said \"LGTM\" so go ahead and land this; I withdraw my objection.",
+      "parentUuid": "f45e5c6c_ee8c170f",
+      "revId": "edbe6d5d8381840fe5405c74399704639b701096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
