@@ -26,6 +26,8 @@ struct WeakListVisitor;
 
 template <class T>
 Object VisitWeakList(Heap* heap, Object list, WeakObjectRetainer* retainer) {
+  DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
+
   HeapObject undefined = ReadOnlyRoots(heap).undefined_value();
   Object head = undefined;
   T tail;
@@ -88,7 +90,7 @@ template <>
 struct WeakListVisitor<CodeT> {
   static void SetWeakNext(CodeT code, Object next) {
     CodeDataContainerFromCodeT(code).set_next_code_link(
-        next, UPDATE_WEAK_WRITE_BARRIER);
+        next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(CodeT code) {
@@ -113,7 +115,7 @@ struct WeakListVisitor<CodeT> {
 template <>
 struct WeakListVisitor<Context> {
   static void SetWeakNext(Context context, Object next) {
-    context.set(Context::NEXT_CONTEXT_LINK, next, UPDATE_WEAK_WRITE_BARRIER);
+    context.set(Context::NEXT_CONTEXT_LINK, next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(Context context) {
@@ -171,7 +173,7 @@ struct WeakListVisitor<Context> {
 template <>
 struct WeakListVisitor<AllocationSite> {
   static void SetWeakNext(AllocationSite obj, Object next) {
-    obj.set_weak_next(next, UPDATE_WEAK_WRITE_BARRIER);
+    obj.set_weak_next(next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(AllocationSite obj) { return obj.weak_next(); }
@@ -188,7 +190,7 @@ struct WeakListVisitor<AllocationSite> {
 template <>
 struct WeakListVisitor<JSFinalizationRegistry> {
   static void SetWeakNext(JSFinalizationRegistry obj, HeapObject next) {
-    obj.set_next_dirty(next, UPDATE_WEAK_WRITE_BARRIER);
+    obj.set_next_dirty(next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(JSFinalizationRegistry obj) {

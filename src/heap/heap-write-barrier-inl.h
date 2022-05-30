@@ -142,8 +142,9 @@ inline void WriteBarrierForCode(Code host) {
 
 inline void CombinedWriteBarrier(HeapObject host, ObjectSlot slot, Object value,
                                  WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode == SKIP_WRITE_BARRIER || mode == UNSAFE_SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK_IMPLIES(mode == SKIP_WRITE_BARRIER,
+                        !WriteBarrier::IsRequired(host, value));
     return;
   }
 
@@ -154,8 +155,9 @@ inline void CombinedWriteBarrier(HeapObject host, ObjectSlot slot, Object value,
 
 inline void CombinedWriteBarrier(HeapObject host, MaybeObjectSlot slot,
                                  MaybeObject value, WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode == SKIP_WRITE_BARRIER || mode == UNSAFE_SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK_IMPLIES(mode == SKIP_WRITE_BARRIER,
+                        !WriteBarrier::IsRequired(host, value));
     return;
   }
 
