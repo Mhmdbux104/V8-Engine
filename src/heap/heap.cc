@@ -105,6 +105,11 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils-inl.h"
 #include "src/utils/utils.h"
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#include "src/heap/conservative-stack-visitor.h"
+#endif
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -226,7 +231,12 @@ Heap::Heap()
       allocation_type_for_in_place_internalizable_strings_(
           isolate()->OwnsStringTables() ? AllocationType::kOld
                                         : AllocationType::kSharedOld),
-      collection_barrier_(new CollectionBarrier(this)) {
+      collection_barrier_(new CollectionBarrier(this))
+#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+      ,
+      tmp_benchmark_timer_("IPR", isolate(), "inner-pointer-resolution.log")
+#endif
+{
   // Ensure old_generation_size_ is a multiple of kPageSize.
   DCHECK_EQ(0, max_old_generation_size() & (Page::kPageSize - 1));
 
@@ -1455,6 +1465,10 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     }
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE);
     ReduceNewSpaceSize();
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+    new_space()->ClearUnusedObjectStartBitmaps();
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
   }
 
   // Remove CollectionRequested flag from main thread state, as the collection
@@ -2379,6 +2393,10 @@ size_t Heap::PerformGarbageCollection(
   GarbageCollectionEpilogueInSafepoint(collector);
 
   tracer()->StopInSafepoint();
+
+#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  tmp_benchmark_timer_.report();
+#endif
 
   return freed_global_handles;
 }
@@ -3498,6 +3516,16 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
 
   FixedArrayBase new_object =
       FixedArrayBase::cast(HeapObject::FromAddress(new_start));
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  DCHECK_TAG_ALIGNED(object.address());
+  Page::FromHeapObject(object)->object_start_bitmap()->ClearBit(
+      object.address());
+  DCHECK_TAG_ALIGNED(new_object.address());
+  Page::FromHeapObject(new_object)
+      ->object_start_bitmap()
+      ->SetBit(new_object.address());
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   // Notify the heap profiler of change in object layout.
   OnMoveEvent(new_object, object, new_object.Size());
@@ -5050,6 +5078,17 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
       isolate_->handle_scope_implementer()->Iterate(v);
     }
 
+#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+    if (!options.contains(SkipRoot::kStack) &&
+        options.contains(SkipRoot::kInnerPointerResolution)) {
+      // TODO(v8:12851): This is used for an experiment, evaluating the
+      // performance of various inner pointer resolution mechanisms.
+      tmp::ScopedTimer scope(get_benchmark_timer());
+      InnerPointerBenchmarkingVisitor inner_pointer_visitor(this);
+      isolate_->handle_scope_implementer()->Iterate(&inner_pointer_visitor);
+    }
+#endif
+
     // Iterate local handles for all local heaps.
     safepoint_->Iterate(v);
 
@@ -5112,6 +5151,12 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
   IterateRoots(v, options);
 
   if (isolate()->is_shared()) {
+#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+    // Do not run the inner pointer resolution visitor for client heaps,
+    // as they are not necessarily at a "full" safepoint.
+    options.Remove(SkipRoot::kInnerPointerResolution);
+#endif
+
     isolate()->global_safepoint()->IterateClientIsolates(
         [v, options](Isolate* client) {
           client->heap()->IterateRoots(v, options);
@@ -6624,7 +6669,13 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
   void MarkReachableObjects() {
     MarkingVisitor visitor(this);
-    heap_->IterateRoots(&visitor, {});
+    heap_->IterateRoots(&visitor,
+#if false && V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+                        base::EnumSet({SkipRoot::kInnerPointerResolution})
+#else
+                        {}
+#endif
+    );
     visitor.TransitiveClosure();
   }
 

@@ -2063,7 +2063,13 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   // Mark the heap roots including global variables, stack variables,
   // etc., and all objects reachable from them.
   heap()->IterateRootsIncludingClients(
-      root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
+      root_visitor, base::EnumSet<SkipRoot> {
+        SkipRoot::kWeak
+#if V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+            ,
+            SkipRoot::kInnerPointerResolution
+#endif
+      });
 
   // Custom marking for top optimized frame.
   ProcessTopOptimizedFrame(custom_root_body_visitor, isolate());
@@ -5449,9 +5455,14 @@ void MinorMarkCompactCollector::UpdatePointersAfterEvacuation() {
   {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS);
-    heap()->IterateRoots(&updating_visitor,
-                         base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable,
-                                                 SkipRoot::kOldGeneration});
+    heap()->IterateRoots(
+        &updating_visitor, base::EnumSet<SkipRoot> {
+          SkipRoot::kExternalStringTable, SkipRoot::kOldGeneration
+#if false && V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+              ,
+              SkipRoot::kInnerPointerResolution
+#endif
+        });
   }
   {
     TRACE_GC(heap()->tracer(),
@@ -5950,9 +5961,14 @@ void MinorMarkCompactCollector::MarkRootSetInParallel(
       // That is why we don't set skip_weak = true here and instead visit
       // global handles separately.
       heap()->IterateRoots(
-          root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable,
-                                                SkipRoot::kGlobalHandles,
-                                                SkipRoot::kOldGeneration});
+          root_visitor, base::EnumSet<SkipRoot> {
+            SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
+                SkipRoot::kOldGeneration
+#if false && V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+                ,
+                SkipRoot::kInnerPointerResolution
+#endif
+          });
       isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
           root_visitor);
       // Create items for each page.
