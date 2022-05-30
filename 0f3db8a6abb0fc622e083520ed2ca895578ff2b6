@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33d7a98_2f326774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nI\u0027ve left some small comments, but overall, LGTM!",
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82765a7d_9dfe9439",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "I don\u0027t like too much that some parts of the Turboshaft code use SignedMulHigh, which other use SignedMulOverflownBits to refer to the same thing. What do you think about just renaming this function to SignedMulOverflownBits?\n(same thing for UnsignedMulHigh/UnsignedMulOverflownBits)",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 80
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc49f67e_9b6c2b3a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ (same thing for the next 3 DCHECKs)",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4fbac8_11f1922e",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "nit: Sub",
+      "range": {
+        "startLine": 347,
+        "startChar": 13,
+        "endLine": 347,
+        "endChar": 14
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fd842f_5c306f0e",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "Maybe output `SignedMulOverflownBits` and `UnsignedMulOverflownBits` rather than `SignedMulHigh` and `UnsignedMulHigh`?\n(or not, depending on your thoughts about my comment in assembler.h related to SignedMulOverflownBits and UnsignedMulOverflownBits)",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 32
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73c0425_273c2fda",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "nit: I think that it\u0027s not completely intuitive what those operators do. Could you add a small comment?",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a00c61_24dcca47",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "Isn\u0027t this comment outdated?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9861d841_9c211359",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "nit: you could merge the kWord32 and kWord64 cases, as you did for kFloat32 and kFloat64 in `ProcessOperation(const FloatUnaryOp\u0026 op)`. Since all of the cases are identical except for the 32/64 part, I think that it would make sense.",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 40
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752e18ce_1464606c",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "You create the kIfException node when processing the CatchExceptionOp, right? Could you add a comment stating that?",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 20
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52a0929_9337f5e6",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-05-30T15:27:49Z",
+      "side": 1,
+      "message": "nit: Could you maybe add a small comment explaining what this class is? It\u0027s fairly easy to see that it\u0027s a resizable array that grows automatically, but I think that it would be a bit better to have a comment stating that, as well as (maybe) explaining why use this class rather than ZoneVector.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
