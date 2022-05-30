@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7677a267_e9e81920",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-30T07:35:04Z",
+      "side": 1,
+      "message": "It\u0027s better not to provide a default case, because then the compiler will warn us to update the switch when we add another case to the enum.",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "3ccfe1ed688e392fbd1994e21394cd3a5ce2a66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
