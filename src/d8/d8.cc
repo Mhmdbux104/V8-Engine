@@ -3256,13 +3256,16 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
     d8_template->Set(isolate, "log", log_template);
   }
   {
-    Local<ObjectTemplate> dom_template = ObjectTemplate::New(isolate);
-    Local<FunctionTemplate> event_target =
-        Shell::CreateEventTargetTemplate(isolate);
-    dom_template->Set(isolate, "EventTarget", event_target);
-    dom_template->Set(isolate, "Div",
-                      Shell::CreateNodeTemplates(isolate, event_target));
-    d8_template->Set(isolate, "dom", dom_template);
+    PerIsolateData* data = PerIsolateData::Get(isolate);
+    if (data->GetDomNodeCtor().IsEmpty()) {
+      Local<ObjectTemplate> dom_template = ObjectTemplate::New(isolate);
+      Local<FunctionTemplate> event_target =
+          Shell::CreateEventTargetTemplate(isolate);
+      dom_template->Set(isolate, "EventTarget", event_target);
+      dom_template->Set(isolate, "Div",
+                        Shell::CreateNodeTemplates(isolate, event_target));
+      d8_template->Set(isolate, "dom", dom_template);
+    }
   }
   {
     Local<ObjectTemplate> test_template = ObjectTemplate::New(isolate);
