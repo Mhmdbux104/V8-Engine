@@ -33,6 +33,24 @@
       "message": "Hang on, isn\u0027t that `V8_NOINLINE` very much intentional? Why is GCC unhappy with it?",
       "revId": "edbe6d5d8381840fe5405c74399704639b701096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45e5c6c_ee8c170f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-30T13:53:20Z",
+      "side": 1,
+      "message": "It seems like gcc doesn\u0027t like the two  different declarations, one being set as noinline here: https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/wasm/wasm-subtyping.h#129 \nVS line 135 being inline.\n\nSame applies to `Intersection`.",
+      "parentUuid": "394872f4_42a5237a",
+      "revId": "edbe6d5d8381840fe5405c74399704639b701096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
