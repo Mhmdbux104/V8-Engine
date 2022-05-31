@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d82ba2c_e8b1f4e8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T13:46:28Z",
+      "side": 1,
+      "message": "I guess this is because we only cleared the start bits of evacuated/promoted objects? But there might still be object start bits sets for other objects that died in that GC? We wouldn\u0027t reach those bits in the scavenger.",
+      "parentUuid": "27a59903_02b20917",
+      "range": {
+        "startLine": 1448,
+        "startChar": 17,
+        "endLine": 1448,
+        "endChar": 46
+      },
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3e9b82_9eed34e1",
