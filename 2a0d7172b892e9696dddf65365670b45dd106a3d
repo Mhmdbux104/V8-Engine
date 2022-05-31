@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a96be1e_fe541c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:34:38Z",
+      "side": 1,
+      "message": "Cool work. LGTM with comments",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3e9b82_9eed34e1",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:34:38Z",
+      "side": 1,
+      "message": "I guess the disadvantage of doing this here is that we only verify a page when there is a pointer on the stack into that page. Does it make sense to invoke Verify() on the whole heap instead? E.g. before scanning the roots. Maybe we could also add it to Heap::Verify().",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9abef4a_d53826bf",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:34:38Z",
+      "side": 1,
+      "message": "Nothing to change here, since I guess I am too late, but I wouldn\u0027t have used PagedSpaceObjectIterator here and in FindBasePtr(). Now I think I understand what you meant with invoking MakeHeapIterable all the time. Indeed this isn\u0027t super fair for benchmarking. IMHO the user of ObjectStartBitmap should invoke MakeHeapIterable once before iterating the stack.\n\nThe other thing I am wondering about is that PagedSpaceObjectIterator silently ignores fillers. Not sure whether this is what we want.",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1c3989_a058aa4d",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:34:38Z",
+      "side": 1,
+      "message": "Why does this hold? MakeHeapIterable doesn\u0027t release LABs but only makes them iterable, so afaiu top() could still point into that page.",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114ed390_8cb477ad",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:34:38Z",
+      "side": 1,
+      "message": "Is this still necessary? The scavenger should evacuate all objects on that page and you already clear the whole object_start_bitmap before reusing that page?",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
