@@ -2343,6 +2343,7 @@ void AsyncCompileJob::AsyncCompileSucceeded(Handle<WasmModuleObject> result) {
   // the module's start function calls out to Blink.
   Local<v8::Context> backup_incumbent_context =
       Utils::ToLocal(incumbent_context_);
+  CallDepthScope<true> call_depth_scope(isolate(), backup_incumbent_context);
   v8::Context::BackupIncumbentScope incumbent(backup_incumbent_context);
   resolver_->OnCompilationSucceeded(result);
 }
