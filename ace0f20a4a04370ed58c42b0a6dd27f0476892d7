@@ -16,6 +16,40 @@
       "message": "Ptal. These are temporary abstractions made to make migration to PagedNewSpace simpler.",
       "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cf1d7d_8e530b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:45:32Z",
+      "side": 1,
+      "message": "Cool, LGTM with comments",
+      "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c441a28_34e3dfc1",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T07:45:32Z",
+      "side": 1,
+      "message": "Nit: Should we make this more uniform and use *To* here as well: PromotePageToNewSpace (like we do for PromotePageToOldSpace)?",
+      "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
