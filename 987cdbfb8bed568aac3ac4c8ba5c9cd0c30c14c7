@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b325c610_b72b6949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T14:37:57Z",
+      "side": 1,
+      "message": "Hi Thibaud, thank you for reviewing this CL.\n\nAs you mentioned, our `UseScratchRegisterScope` is not mature enough at the moment. We don\u0027t have any of the `include` functions to add scratch regs to the list. We also don\u0027t have support for double registers yet. Currently it only returns `ip` as a scratch reg which isn\u0027t of much help here. `AssembleMove` should also make use of it to be in sync. We have it as a work item to improve UseScratchRegisterScope and once that is done we should be able mimic what arm does in this case.",
+      "parentUuid": "9dd1d2ac_d7d003b2",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f5cf74_1569520c",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4282,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T14:37:57Z",
+      "side": 1,
+      "message": "Is this check necessary? I noticed it only being present on x64.",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b4e0ad0_2249d9cb",
         "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
         "patchSetId": 6
@@ -43,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b03c5e6_880f302f",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T14:37:57Z",
+      "side": 1,
+      "message": "`r11 (kScratchReg)` is used as a scratch register only during code-gen, it is not considered a general scratch register (only r0 and ip are).\nSo `MoveToTempLocation` is using `r11 (kScratchReg)` to resolve a move cycle of its available. r0 and ip are being used as scratch during AssembleMove.",
+      "parentUuid": "0b4e0ad0_2249d9cb",
+      "range": {
+        "startLine": 4381,
+        "startChar": 22,
+        "endLine": 4381,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c6bb977_13ded129",
         "filename": "src/compiler/backend/s390/code-generator-s390.cc",
         "patchSetId": 6
@@ -54,6 +113,30 @@
       "writtenOn": "2022-05-31T14:06:40Z",
       "side": 1,
       "message": "Same comments and questions as above.",
+      "range": {
+        "startLine": 3686,
+        "startChar": 22,
+        "endLine": 3686,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2354c6bf_15b854b1",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T14:37:57Z",
+      "side": 1,
+      "message": "S390 uses `ip` as kScratchReg to potentially resolve a move cycle. r0 and r1 are being used as scratch during AssembleMove.",
+      "parentUuid": "2c6bb977_13ded129",
       "range": {
         "startLine": 3686,
         "startChar": 22,
