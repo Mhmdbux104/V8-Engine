@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20641a3_4c614d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-31T14:45:25Z",
+      "side": 1,
+      "message": "Just a few comments from my side, continuing with the turboshaft/ review later today...",
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32aba07_de8f0511",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-31T14:45:25Z",
+      "side": 1,
+      "message": "Isn\u0027t this default parameter making the constructor now serve the same purpose as `SourcePosition::Unknown`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9998f61_c6bd3db3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-31T14:45:25Z",
+      "side": 1,
+      "message": "I know our bailout reason passing is already somehow complicated, but if BuildGraph can only fail due to too many arguments, could we instead make it return a boolean (simply notifying success) and when calling it here, use the idiom that InstructionSelectionPhase is doing, e.g. `if (!BuildGraph(...)) { data-\u003eset_compilation_failed(); }` and then set the bailout reason after calling it in TFBlockBuilding? \n\nThis way we could avoid introducing the auto return type, unless we really want to let all phases return an optional BailoutReasons. This seems like a reasonable approach too, but then please add a TODO for us to unify both. I personally had a hard time recently reasoning about the relationship between PipelineCompilationJob::Status and BailoutReason, so I\u0027ll happily try to address such a TODO as a cleanup project. 😊",
+      "range": {
+        "startLine": 2029,
+        "startChar": 2,
+        "endLine": 2029,
+        "endChar": 31
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82765a7d_9dfe9439",
@@ -316,6 +379,29 @@
         "startChar": 0,
         "endLine": 23,
         "endChar": 22
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc96550_ad95c28b",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-05-31T14:45:25Z",
+      "side": 1,
+      "message": "nit: Constants for the minimal size and the growth factor might help in readability, as well as the comment that Darius suggested.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 34
       },
       "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
