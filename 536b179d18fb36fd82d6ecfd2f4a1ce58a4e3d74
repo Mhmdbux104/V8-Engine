@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7891b7a5_aa687099",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "I see here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/contexts.h;l\u003d285-306;drc\u003d8d6a246c9be4f6b731dc7f6e680b7d5e13a512b5. And `isolate_-\u003econtext().get(function-\u003eshared().function_map_index()))` will cover async_function_map and other maps?",
+      "parentUuid": "5e89724a_05836b88",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 951,
+        "endChar": 73
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b977581_d47f68cf",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 7
@@ -123,6 +147,30 @@
       "writtenOn": "2022-05-31T06:33:35Z",
       "side": 1,
       "message": "Now that you\u0027re removing the obsolete todo, shouldn\u0027t this be removed too?",
+      "range": {
+        "startLine": 1180,
+        "startChar": 2,
+        "endLine": 1180,
+        "endChar": 57
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ea99c6_3eac6663",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "I found that the prototype objects will have dictionary map with few properties by `OptimizeAsPrototype`. And because deserializing dictionary map will check the property count is bigger than `kMaxNumberOfDescriptors` https://source.chromium.org/chromium/chromium/src/+/main:v8/src/web-snapshot/web-snapshot.cc;l\u003d2709-2714;drc\u003d8d6a246c9be4f6b731dc7f6e680b7d5e13a512b5. Removing this will break deserializing the prototype objects. And I will remove this after resolving the `TODO: Allow \"non-map\" objects which are small enough to have a fast map` in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/web-snapshot/web-snapshot.cc;l\u003d2709-2710;drc\u003d8d6a246c9be4f6b731dc7f6e680b7d5e13a512b5. WDYT? Thanks!",
+      "parentUuid": "4b977581_d47f68cf",
       "range": {
         "startLine": 1180,
         "startChar": 2,
@@ -156,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1e9179_a92ae4b7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2549,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "cc1f7a7f_f1311ef1",
+      "range": {
+        "startLine": 2549,
+        "startChar": 10,
+        "endLine": 2549,
+        "endChar": 42
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20128857_bc678227",
@@ -169,6 +241,30 @@
       "writtenOn": "2022-05-31T06:33:35Z",
       "side": 1,
       "message": "Oops, I think I have the same bug here; that this is not the only prototype that should be checked against; could you fix that while you\u0027re at it? (I think we need a helper function for checking against a bunch of these.)",
+      "range": {
+        "startLine": 2661,
+        "startChar": 2,
+        "endLine": 2661,
+        "endChar": 62
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e056ad8_bd4bfe4d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20128857_bc678227",
       "range": {
         "startLine": 2661,
         "startChar": 2,
@@ -202,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b4e878_c4b82406",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7163f208_73e08ef4",
+      "range": {
+        "startLine": 2664,
+        "startChar": 4,
+        "endLine": 2664,
+        "endChar": 63
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aab63e4_9d441daf",
@@ -215,6 +335,30 @@
       "writtenOn": "2022-05-31T06:33:35Z",
       "side": 1,
       "message": "Could you add tests for other function types, like, async functions etc. with properties?",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 36
+      },
+      "revId": "536b179d18fb36fd82d6ecfd2f4a1ce58a4e3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f668faf3_9a1ed95b",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-function.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T09:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aab63e4_9d441daf",
       "range": {
         "startLine": 151,
         "startChar": 10,
