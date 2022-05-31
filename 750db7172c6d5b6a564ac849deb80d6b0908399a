@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5462c4_235cafd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-05-31T15:21:58Z",
+      "side": 1,
+      "message": "PTAL trivial change for reland https://chromium-review.googlesource.com/c/v8/v8/+/3680299/1..2",
+      "revId": "750db7172c6d5b6a564ac849deb80d6b0908399a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
