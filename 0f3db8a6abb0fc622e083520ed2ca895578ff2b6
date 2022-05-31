@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c7e7c05_78ae79ef",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-31T15:07:48Z",
+      "side": 1,
+      "message": "Yes, the purpose it to make `SourcePosition` default-constructible with `SourcePosition::Unknown()` as the default value.",
+      "parentUuid": "d32aba07_de8f0511",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9998f61_c6bd3db3",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 11
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-31T14:45:25Z",
       "side": 1,
       "message": "I know our bailout reason passing is already somehow complicated, but if BuildGraph can only fail due to too many arguments, could we instead make it return a boolean (simply notifying success) and when calling it here, use the idiom that InstructionSelectionPhase is doing, e.g. `if (!BuildGraph(...)) { data-\u003eset_compilation_failed(); }` and then set the bailout reason after calling it in TFBlockBuilding? \n\nThis way we could avoid introducing the auto return type, unless we really want to let all phases return an optional BailoutReasons. This seems like a reasonable approach too, but then please add a TODO for us to unify both. I personally had a hard time recently reasoning about the relationship between PipelineCompilationJob::Status and BailoutReason, so I\u0027ll happily try to address such a TODO as a cleanup project. 😊",
+      "range": {
+        "startLine": 2029,
+        "startChar": 2,
+        "endLine": 2029,
+        "endChar": 31
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada34bc8_0bc88635",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-31T15:07:48Z",
+      "side": 1,
+      "message": "I find this pattern of having the actual failure and the place where we decide the `BailoutReason` so far from each other hard to read and prone to becoming outdated in the future. Also, the signature of optimizations returning `base::Optional\u003cBailoutReason\u003e` is immediately clear, whereas a boolean would be less obvious. So I\u0027d vote for adding a TODO to use the new pattern. wdyt?",
+      "parentUuid": "a9998f61_c6bd3db3",
       "range": {
         "startLine": 2029,
         "startChar": 2,
