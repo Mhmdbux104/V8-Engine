@@ -475,6 +475,7 @@ template <Decoder::ValidateFlag validate>
 struct IndexImmediate {
   uint32_t index;
   uint32_t length;
+  explicit IndexImmediate(uint32_t i) : index(i), length(0) {}
 
   IndexImmediate(Decoder* decoder, const byte* pc, const char* name) {
     index = decoder->read_u32v<validate>(pc, &length, name);
@@ -618,6 +619,10 @@ struct CallIndirectImmediate {
   IndexImmediate<validate> table_imm;
   uint32_t length;
   const FunctionSig* sig = nullptr;
+
+  CallIndirectImmediate(uint32_t si, uint32_t table, const FunctionSig* s)
+      : sig_imm(si), table_imm(table), length(0), sig(s) {}
+
   CallIndirectImmediate(Decoder* decoder, const byte* pc)
       : sig_imm(decoder, pc, "singature index"),
         table_imm(decoder, pc + sig_imm.length, "table index"),
@@ -3490,6 +3495,27 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   DECODE(CallFunction) {
     CallFunctionImmediate<validate> imm(this, this->pc_ + 1);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
+    if (FLAG_wasm_use_indirect_calls) {
+      Value value = CreateValue(kWasmI32);
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(I32Const, &value, imm.index);
+      Push(value);
+      uint32_t sig_index = this->module_->functions[imm.index].sig_index;
+      const FunctionSig* sig = imm.sig;
+      uint32_t table_index =
+          static_cast<uint32_t>(this->module_->tables.size() - 1);
+      CallIndirectImmediate<validate> iimm(sig_index, table_index, sig);
+      Value index =
+          Peek(0, static_cast<int>(iimm.sig->parameter_count()), kWasmI32);
+      ArgVector args = PeekArgs(imm.sig, 1);
+      ReturnVector returns = CreateReturnValues(imm.sig);
+      const WasmTable* table = &this->module_->tables[table_index];
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(CallIndirect, index, iimm,
+                                         args.begin(), returns.begin());
+      Drop(index);
+      DropArgs(imm.sig);
+      PushReturns(returns);
+      return 1 + imm.length;
+    }
     ArgVector args = PeekArgs(imm.sig);
     ReturnVector returns = CreateReturnValues(imm.sig);
     CALL_INTERFACE_IF_OK_AND_REACHABLE(CallDirect, imm, args.begin(),

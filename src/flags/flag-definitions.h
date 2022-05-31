@@ -987,7 +987,8 @@ DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
 
 // Flags for WebAssembly.
 #if V8_ENABLE_WEBASSEMBLY
-
+DEFINE_BOOL(wasm_use_indirect_calls, true,
+            "use indirect calls instead of direct ones")
 DEFINE_BOOL(wasm_generic_wrapper, true,
             "allow use of the generic js-to-wasm wrapper instead of "
             "per-signature wrappers")

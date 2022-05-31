@@ -1165,6 +1165,27 @@ class ModuleDecoderImpl : public Decoder {
 
   void StartCodeSection() {
     if (ok()) {
+      // Add one more table for direct calls.
+      module_->tables.emplace_back();
+      WasmTable* table = &module_->tables.back();
+      table->type = kWasmFuncRef;
+      table->initial_size = static_cast<uint32_t>(module_->functions.size());
+      table->has_maximum_size = true;
+      table->maximum_size = table->initial_size;
+      table->initial_value =
+          ConstantExpression::RefNull(kWasmFuncRef.heap_representation());
+
+      WasmElemSegment segment(kWasmFuncRef,
+                              static_cast<uint32_t>(module_->tables.size() - 1),
+                              ConstantExpression::I32Const(0),
+                              WasmElemSegment::kFunctionIndexElements);
+      for (size_t j = 0; j < module_->functions.size(); ++j) {
+        ConstantExpression entry =
+            ConstantExpression::RefFunc(static_cast<uint32_t>(j));
+        segment.entries.push_back(entry);
+      }
+      module_->elem_segments.push_back(std::move(segment));
+
       // Make sure global offset were calculated before they get accessed during
       // function compilation.
       CalculateGlobalOffsets(module_.get());
