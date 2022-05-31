@@ -29,6 +29,7 @@ class WasmTyper final : public AdvancedReducer {
  private:
   uint32_t function_index_;
   Zone* graph_zone_;
+  Node* dead_;
 };
 
 }  // namespace compiler

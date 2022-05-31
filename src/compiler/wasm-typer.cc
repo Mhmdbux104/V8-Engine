@@ -26,7 +26,8 @@ WasmTyper::WasmTyper(Editor* editor, MachineGraph* mcgraph,
                      uint32_t function_index)
     : AdvancedReducer(editor),
       function_index_(function_index),
-      graph_zone_(mcgraph->graph()->zone()) {}
+      graph_zone_(mcgraph->graph()->zone()),
+      dead_(mcgraph->Dead()) {}
 
 namespace {
 bool AllInputsTyped(Node* node) {
@@ -88,6 +89,33 @@ Reduction WasmTyper::Reduce(Node* node) {
       break;
     }
     case IrOpcode::kAssertNotNull: {
+      {
+        Node* object = NodeProperties::GetValueInput(node, 0);
+        Node* effect = NodeProperties::GetEffectInput(node);
+        Node* control = NodeProperties::GetControlInput(node);
+
+        // Optimize the common pattern where a TypeCast is followed by an
+        // AssertNotNull: Reverse the order of these operations, as this will
+        // unlock more optimizations later.
+        // We are implementing this in the typer so we can retype the nodes.
+        if (control->opcode() == IrOpcode::kWasmTypeCast && effect == object &&
+            control == object) {
+          Node* initial_object = NodeProperties::GetValueInput(object, 0);
+          Node* previous_control = NodeProperties::GetControlInput(object);
+          Node* previous_effect = NodeProperties::GetEffectInput(object);
+          ReplaceWithValue(node, object, dead_, control);
+          node->ReplaceInput(NodeProperties::FirstValueIndex(node),
+                             initial_object);
+          node->ReplaceInput(NodeProperties::FirstEffectIndex(node),
+                             previous_effect);
+          node->ReplaceInput(NodeProperties::FirstControlIndex(node),
+                             previous_control);
+          object->ReplaceInput(NodeProperties::FirstValueIndex(object), node);
+          object->ReplaceInput(NodeProperties::FirstControlIndex(object), node);
+          Revisit(object);
+        }
+      }
+
       if (!AllInputsTyped(node)) return NoChange();
       TypeInModule object_type =
           NodeProperties::GetType(NodeProperties::GetValueInput(node, 0))
