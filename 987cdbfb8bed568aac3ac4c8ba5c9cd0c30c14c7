@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd1d2ac_d7d003b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T14:06:40Z",
+      "side": 1,
+      "message": "Hi,\n\nSince ppc and s390 provide a `UseScratchRegisterScope`, I would suggest using it in the `MoveCycleState` instead of a bool (see the arm/arm64 port for example). We should also use this class in `AssembleMove()` to acquire the scratch reg, which doesn\u0027t seem to be the case currently. Then, if a case is missing in `SetPendingMove()` we would get a failure instead of silently generating bad code.",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4e0ad0_2249d9cb",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T14:06:40Z",
+      "side": 1,
+      "message": "I was wondering about `kScratchReg` before this patch set. Something is still not clear to me: is `kScratchReg` (\u003dr11) available or not? It is not in the list of allocatable registers, so it should be free. But it is not in the assembler\u0027s `scratch_register_list_`.\n\nIf it is available, then there is potential for generating better code (by using `r11` to resolve the move cycle even if `ip` is blocked by a pending move). This is also another argument for using `UseScratchRegisterScope`, which would hide all the details about the specific registers and provide guarantees about available registers.",
+      "range": {
+        "startLine": 4381,
+        "startChar": 22,
+        "endLine": 4381,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6bb977_13ded129",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T14:06:40Z",
+      "side": 1,
+      "message": "Same comments and questions as above.",
+      "range": {
+        "startLine": 3686,
+        "startChar": 22,
+        "endLine": 3686,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
