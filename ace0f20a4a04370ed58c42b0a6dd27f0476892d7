@@ -68,6 +68,24 @@
       "parentUuid": "4c441a28_34e3dfc1",
       "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af800147_782cd59b",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T10:21:11Z",
+      "side": 1,
+      "message": "Let\u0027s at least then rename this to CopyInNewSpace. The term *Promote* is only used in V8 when copying into old gen.",
+      "parentUuid": "5a6a8ce9_2de33bdd",
+      "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
