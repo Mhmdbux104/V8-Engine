@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeccb7a_1b54a9d4",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4282,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T17:04:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ab43d17_8dc260b9",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4e0ad0_2249d9cb",
@@ -150,6 +168,30 @@
       "side": 1,
       "message": "Thanks for the clarification.\n\n\u003e So  MoveToTempLocation  is using  r11 (kScratchReg)  to resolve a move cycle [if] its available\n\nIsn\u0027t it always available for `MoveToTempLocation()` then? This is confirmed by the fact that `SetPendingMove()` never sets it. I think you can remove the field completely and simplify the code that uses it, same for s390.",
       "parentUuid": "0b03c5e6_880f302f",
+      "range": {
+        "startLine": 4381,
+        "startChar": 22,
+        "endLine": 4381,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b173f1_33f2bba9",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T17:04:13Z",
+      "side": 1,
+      "message": "Yes if `SetPendingMove` is always called initially and `MoveToTempLocation/MoveTempLocationTo` will never get used recursively (or more than once in between calls) then it should be safe to remove pending_scratch_register_use. I\u0027ve removed in in a new patch.",
+      "parentUuid": "99926a92_53a885b0",
       "range": {
         "startLine": 4381,
         "startChar": 22,
