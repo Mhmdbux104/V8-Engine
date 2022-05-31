@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d351c7e_82970630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-05-31T11:51:21Z",
+      "side": 1,
+      "message": "Hi, Marja, I am very sorry to bother you. My computer configuration is not very good and V8\u0027s compilation time is relatively long in my local environment, so I want to apply the Goma access to speed up V8\u0027s compilation time locally. Would you mind sponsoring my external access to Goma? I\u0027d appreciate it very much. Thanks!",
+      "revId": "d9e8f6ef473c7fc6a79b6d4184b20487c1d83564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
