@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb9a82c_219eed31",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T18:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a62847ee_de576025",
+      "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2ae6af4_0e8f57d9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-31T17:51:40Z",
       "side": 1,
       "message": "This can never happen, we would have entered the \"if\" block above since this is a non-FP operand. Same for `IsStackSlot()` below, same in `MoveTempLocationTo`, and same for s390. I suggest leaving some DCHECKs instead.",
+      "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394f3f9b_d3117601",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-05-31T18:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ae6af4_0e8f57d9",
       "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
