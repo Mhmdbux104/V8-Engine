@@ -104,6 +104,24 @@
       "parentUuid": "af800147_782cd59b",
       "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4886bf1c_1f7d3f5e",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-05-31T10:59:27Z",
+      "side": 1,
+      "message": "Ah right, indeed. Was thinking of \"object promotion\", for pages we seem to use promotion within the new space as well.",
+      "parentUuid": "46b821e5_95c3984e",
+      "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
