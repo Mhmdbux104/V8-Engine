@@ -1825,6 +1825,24 @@ class LiftoffCompiler {
     __ PushRegister(result_kind, dst);
   }
 
+  template <ValueKind result_lane_kind = kVoid, typename EmitFn>
+  void EmitSimdTernOp(EmitFn fn) {
+    static constexpr RegClass result_rc = reg_class_for(kS128);
+    LiftoffRegister c = __ PopToRegister();
+    LiftoffRegister b = __ PopToRegister(LiftoffRegList{c});
+    LiftoffRegister a = __ PopToRegister(LiftoffRegList{b, c});
+    LiftoffRegister dst = __ GetUnusedRegister(result_rc, {a, b, c}, {});
+
+    CallEmitFn(fn, dst, a, b, c);
+    if (V8_UNLIKELY(nondeterminism_)) {
+      LiftoffRegList pinned = {dst};
+      if (result_lane_kind == kF32 || result_lane_kind == kF64) {
+        CheckS128Nan(dst, pinned, result_lane_kind);
+      }
+    }
+    __ PushRegister(kS128, dst);
+  }
+
   void EmitDivOrRem64CCall(LiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs, ExternalReference ext_ref,
                            Label* trap_by_zero,
@@ -4102,6 +4120,12 @@ class LiftoffCompiler {
       case wasm::kExprI32x4RelaxedTruncF64x2UZero:
         return EmitUnOp<kS128, kS128>(
             &LiftoffAssembler::emit_i32x4_relaxed_trunc_f64x2_u_zero);
+      case wasm::kExprI16x8DotI8x16I7x16S:
+        return EmitBinOp<kS128, kS128>(
+            &LiftoffAssembler::emit_i16x8_dot_i8x16_i7x16_s);
+      case wasm::kExprI32x4DotI8x16I7x16AddS:
+        return EmitSimdTernOp(
+            &LiftoffAssembler::emit_i32x4_dot_i8x16_i7x16_add_s);
       default:
         unsupported(decoder, kSimd, "simd");
     }
