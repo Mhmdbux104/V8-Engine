@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2662857_f990f8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T15:48:07Z",
+      "side": 1,
+      "message": "Ack, I agree that we can leave it as future cleanup then.",
+      "parentUuid": "b325c610_b72b6949",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85f5cf74_1569520c",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-05-31T14:37:57Z",
       "side": 1,
       "message": "Is this check necessary? I noticed it only being present on x64.",
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab43d17_8dc260b9",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4282,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T15:48:07Z",
+      "side": 1,
+      "message": "If it fails, it indicates that the move is not part of a cycle, so something is wrong in the main algorithm. But this can probably be checked more precisely and in the platform-agnostic part of the algorithm. Feel free to skip it here, I\u0027ll look into it (with low priority).",
+      "parentUuid": "85f5cf74_1569520c",
       "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +126,30 @@
       "side": 1,
       "message": "`r11 (kScratchReg)` is used as a scratch register only during code-gen, it is not considered a general scratch register (only r0 and ip are).\nSo `MoveToTempLocation` is using `r11 (kScratchReg)` to resolve a move cycle of its available. r0 and ip are being used as scratch during AssembleMove.",
       "parentUuid": "0b4e0ad0_2249d9cb",
+      "range": {
+        "startLine": 4381,
+        "startChar": 22,
+        "endLine": 4381,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99926a92_53a885b0",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T15:48:07Z",
+      "side": 1,
+      "message": "Thanks for the clarification.\n\n\u003e So  MoveToTempLocation  is using  r11 (kScratchReg)  to resolve a move cycle [if] its available\n\nIsn\u0027t it always available for `MoveToTempLocation()` then? This is confirmed by the fact that `SetPendingMove()` never sets it. I think you can remove the field completely and simplify the code that uses it, same for s390.",
+      "parentUuid": "0b03c5e6_880f302f",
       "range": {
         "startLine": 4381,
         "startChar": 22,
