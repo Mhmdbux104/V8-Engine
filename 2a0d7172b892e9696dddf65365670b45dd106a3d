@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a59903_02b20917",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "That\u0027s what I expected too. But we must be missing something because without this, in some cases the bitmap is not clear when a page is reused.\n\nIf the OSB stays, we should look more into this and see why this is needed.\nFor now, I suggest that we leave it like this.",
+      "parentUuid": "c7fc2c2d_234e6497",
+      "range": {
+        "startLine": 1448,
+        "startChar": 17,
+        "endLine": 1448,
+        "endChar": 46
+      },
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3e9b82_9eed34e1",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27208827_681591d3",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c65581_e3953d0d",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bf033e3_2681053e",
@@ -89,6 +131,30 @@
       "writtenOn": "2022-05-31T08:16:41Z",
       "side": 1,
       "message": "Why can\u0027t we call `Size()` (without cage_base) and let it find the base by itself?",
+      "range": {
+        "startLine": 77,
+        "startChar": 34,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d17e989_19bce6c4",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "Because it doesn\u0027t work correctly for some case of code objects, whose maps are on a different cage. I spent one day of debugging on this and solved it with Dominik\u0027s help.",
+      "parentUuid": "2bf033e3_2681053e",
       "range": {
         "startLine": 77,
         "startChar": 34,
@@ -122,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "714f2f07_451fdb19",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc231934_1b94b75f",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109d6b42_781168bd",
@@ -145,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb26c7f_ca4ccc5e",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "Done, combined with Dominik\u0027s suggestion.",
+      "parentUuid": "109d6b42_781168bd",
+      "range": {
+        "startLine": 152,
+        "startChar": 24,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9abef4a_d53826bf",
@@ -158,6 +272,24 @@
       "writtenOn": "2022-05-31T07:34:38Z",
       "side": 1,
       "message": "Nothing to change here, since I guess I am too late, but I wouldn\u0027t have used PagedSpaceObjectIterator here and in FindBasePtr(). Now I think I understand what you meant with invoking MakeHeapIterable all the time. Indeed this isn\u0027t super fair for benchmarking. IMHO the user of ObjectStartBitmap should invoke MakeHeapIterable once before iterating the stack.\n\nThe other thing I am wondering about is that PagedSpaceObjectIterator silently ignores fillers. Not sure whether this is what we want.",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd62e8fe_d11f3e72",
+        "filename": "src/heap/object-start-bitmap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "The former is done, combined with Omer\u0027s suggestion.\nWe have talked offline about fillers, I\u0027m fixing that too.",
+      "parentUuid": "d9abef4a_d53826bf",
       "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -199,6 +331,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "141bf86c_31570111",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "We added this with Michael last week, while debugging. This constructor won\u0027t be used anymore, so I\u0027m OK both with removing the `DCHECK` and with leaving it.",
+      "parentUuid": "bbc9988c_b6675949",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "114ed390_8cb477ad",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 1
@@ -228,6 +378,24 @@
       "side": 1,
       "message": "If it is necessary, why do we need both clearing here and in the GC epilogue?",
       "parentUuid": "114ed390_8cb477ad",
+      "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92737112_6ee076f6",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-05-31T13:24:18Z",
+      "side": 1,
+      "message": "This does not seem to be necessary, after I added the clearing in the GC epilogue.\nI\u0027m removing it.",
+      "parentUuid": "b63d5896_7d770ca8",
       "revId": "2a0d7172b892e9696dddf65365670b45dd106a3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
