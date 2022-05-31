@@ -596,6 +596,13 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray bytecode) {
   DCHECK(function_data(kAcquireLoad) == Smi::FromEnum(Builtin::kCompileLazy) ||
          HasUncompiledData());
   set_function_data(bytecode, kReleaseStore);
+  if (0 < bytecode_age_after_flush()) {
+    uint16_t new_old_age =
+        std::min(static_cast<uint16_t>(1 + bytecode_age_after_flush()),
+                 BytecodeArray::kMaxBytecodeAge);
+    bytecode.set_bytecode_old_age(new_old_age);
+  }
+  set_bytecode_age_after_flush(0);
 }
 
 bool SharedFunctionInfo::ShouldFlushCode(

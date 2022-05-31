@@ -63,6 +63,8 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
   set_flags(ConstructAsBuiltinBit::encode(true), kRelaxedStore);
   set_flags2(0);
 
+  set_bytecode_age_after_flush(0);
+
   UpdateFunctionMapIndex();
 
   clear_padding();

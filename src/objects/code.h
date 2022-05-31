@@ -956,19 +956,22 @@ DEFINE_OPERATORS_FOR_FLAGS(DependentCode::DependencyGroups)
 class BytecodeArray
     : public TorqueGeneratedBytecodeArray<BytecodeArray, FixedArrayBase> {
  public:
-  enum Age {
-    kNoAgeBytecodeAge = 0,
-    kQuadragenarianBytecodeAge,
-    kQuinquagenarianBytecodeAge,
-    kSexagenarianBytecodeAge,
-    kSeptuagenarianBytecodeAge,
-    kOctogenarianBytecodeAge,
-    kAfterLastBytecodeAge,
-    kFirstBytecodeAge = kNoAgeBytecodeAge,
-    kLastBytecodeAge = kAfterLastBytecodeAge - 1,
-    kBytecodeAgeCount = kAfterLastBytecodeAge - kFirstBytecodeAge - 1,
-    kIsOldBytecodeAge = kSexagenarianBytecodeAge
-  };
+  // enum Age {
+  //   kNoAgeBytecodeAge = 0,
+  //   kQuadragenarianBytecodeAge,
+  //   kQuinquagenarianBytecodeAge,
+  //   kSexagenarianBytecodeAge,
+  //   kSeptuagenarianBytecodeAge,
+  //   kOctogenarianBytecodeAge,
+  //   kAfterLastBytecodeAge,
+  //   kFirstBytecodeAge = kNoAgeBytecodeAge,
+  //   kLastBytecodeAge = kAfterLastBytecodeAge - 1,
+  //   kIsOldBytecodeAge = kSexagenarianBytecodeAge
+  // };
+  static constexpr uint16_t kNoAgeBytecodeAge = 0;
+  static constexpr uint16_t kFirstBytecodeAge = kNoAgeBytecodeAge;
+  static constexpr uint16_t kInitialOldBytecodeAge = 3;
+  static constexpr uint16_t kMaxBytecodeAge = 32;
 
   static constexpr int SizeFor(int length) {
     return OBJECT_POINTER_ALIGN(kHeaderSize + length);
@@ -998,8 +1001,8 @@ class BytecodeArray
   static_assert(kBytecodeAgeOffset + kBytecodeAgeSize - 1 ==
                 kBytecodeAgeOffsetEnd);
 
-  inline Age bytecode_age() const;
-  inline void set_bytecode_age(Age age);
+  // inline Age bytecode_age() const;
+  // inline void set_bytecode_age(Age age);
 
   inline bool HasSourcePositionTable() const;
   inline bool DidSourcePositionGenerationFail() const;

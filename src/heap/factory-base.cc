@@ -248,6 +248,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   instance.set_incoming_new_target_or_generator_register(
       interpreter::Register::invalid_value());
   instance.set_bytecode_age(BytecodeArray::kNoAgeBytecodeAge);
+  instance.set_bytecode_old_age(BytecodeArray::kInitialOldBytecodeAge);
   instance.set_constant_pool(*constant_pool);
   instance.set_handler_table(read_only_roots().empty_byte_array(),
                              SKIP_WRITE_BARRIER);

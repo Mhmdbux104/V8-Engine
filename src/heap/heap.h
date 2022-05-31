@@ -1458,9 +1458,7 @@ class Heap {
 
   // Returns whether the currently in-progress GC should avoid increasing the
   // ages on any objects that live for a set number of collections.
-  bool ShouldCurrentGCKeepAgesUnchanged() const {
-    return is_current_gc_forced_ || is_current_gc_for_heap_profiler_;
-  }
+  bool ShouldCurrentGCKeepAgesUnchanged() const { return false; }
 
   // Returns the size of objects residing in non-new spaces.
   // Excludes external memory held by those objects.

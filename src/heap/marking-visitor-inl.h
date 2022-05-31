@@ -187,6 +187,12 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitSharedFunctionInfo(
   SharedFunctionInfo::BodyDescriptor::IterateBody(map, shared_info, size, this);
 
   if (!shared_info.ShouldFlushCode(code_flush_mode_)) {
+    if (IsByteCodeFlushingEnabled(code_flush_mode_) &&
+        !shared_info.is_compiled() &&
+        shared_info.bytecode_age_after_flush() > 0) {
+      shared_info.set_bytecode_age_after_flush(
+          1 + shared_info.bytecode_age_after_flush());
+    }
     // If the SharedFunctionInfo doesn't have old bytecode visit the function
     // data strongly.
     VisitPointer(shared_info,
@@ -207,6 +213,10 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitSharedFunctionInfo(
     // In other cases, record as a flushing candidate since we have old
     // bytecode.
     local_weak_objects_->code_flushing_candidates_local.Push(shared_info);
+
+    BytecodeArray bytecode =
+        BytecodeArray::cast(shared_info.function_data(kAcquireLoad));
+    shared_info.set_bytecode_age_after_flush(bytecode.bytecode_age());
   }
   return size;
 }
