@@ -50,6 +50,24 @@
       "message": "Nit: Should we make this more uniform and use *To* here as well: PromotePageToNewSpace (like we do for PromotePageToOldSpace)?",
       "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6a8ce9_2de33bdd",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-05-31T09:57:19Z",
+      "side": 1,
+      "message": "I\u0027d rather not because I think it doesn\u0027t make sense semantically.\nObjects start in new space so they can\u0027t be promoted *to* new space.",
+      "parentUuid": "4c441a28_34e3dfc1",
+      "revId": "ace0f20a4a04370ed58c42b0a6dd27f0476892d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
