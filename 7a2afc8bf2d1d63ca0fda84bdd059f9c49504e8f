@@ -16,6 +16,29 @@
       "message": "Very good observation, Tobias, thanks! PTAL again.",
       "revId": "7a2afc8bf2d1d63ca0fda84bdd059f9c49504e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6296e49_e6aa2fac",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5360,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-05-31T10:19:39Z",
+      "side": 1,
+      "message": "How about exposing `if_error-\u003emerged_count_ \u003e 0`, for example as a method `bool GraphAssemblerLabel::IsUsed()` and using this as a condition here? Then we don\u0027t need to keep track of `fallback_used`.",
+      "range": {
+        "startLine": 5360,
+        "startChar": 2,
+        "endLine": 5360,
+        "endChar": 51
+      },
+      "revId": "7a2afc8bf2d1d63ca0fda84bdd059f9c49504e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
