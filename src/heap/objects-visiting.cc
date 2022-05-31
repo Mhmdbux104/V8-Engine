@@ -11,13 +11,10 @@
 namespace v8 {
 namespace internal {
 
-// We don't record weak slots during marking or scavenges. Instead we do it
-// once when we complete mark-compact cycle.  Note that write barrier has no
-// effect if we are already in the middle of compacting mark-sweep cycle and we
-// have to record slots manually.
+// We need to record slots manually during a full GC. Slots only need to be
+// recorded when objects actually get relocated.
 static bool MustRecordSlots(Heap* heap) {
-  return heap->gc_state() == Heap::MARK_COMPACT &&
-         heap->mark_compact_collector()->is_compacting();
+  return heap->mark_compact_collector()->is_compacting();
 }
 
 
@@ -26,6 +23,8 @@ struct WeakListVisitor;
 
 template <class T>
 Object VisitWeakList(Heap* heap, Object list, WeakObjectRetainer* retainer) {
+  DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
+
   HeapObject undefined = ReadOnlyRoots(heap).undefined_value();
   Object head = undefined;
   T tail;
@@ -47,7 +46,7 @@ Object VisitWeakList(Heap* heap, Object list, WeakObjectRetainer* retainer) {
       } else {
         // Subsequent elements in the list.
         DCHECK(!tail.is_null());
-        WeakListVisitor<T>::SetWeakNext(tail, HeapObject::cast(retained));
+        WeakListVisitor<T>::SetWeakNext(heap, tail, HeapObject::cast(retained));
         if (record_slots) {
           HeapObject slot_holder = WeakListVisitor<T>::WeakNextHolder(tail);
           int slot_offset = WeakListVisitor<T>::WeakNextOffset();
@@ -70,7 +69,7 @@ Object VisitWeakList(Heap* heap, Object list, WeakObjectRetainer* retainer) {
   }
 
   // Terminate the list if there is one or more elements.
-  if (!tail.is_null()) WeakListVisitor<T>::SetWeakNext(tail, undefined);
+  if (!tail.is_null()) WeakListVisitor<T>::SetWeakNext(heap, tail, undefined);
   return head;
 }
 
@@ -80,15 +79,18 @@ static void ClearWeakList(Heap* heap, Object list) {
   while (list != undefined) {
     T candidate = T::cast(list);
     list = WeakListVisitor<T>::WeakNext(candidate);
-    WeakListVisitor<T>::SetWeakNext(candidate, undefined);
+    WeakListVisitor<T>::SetWeakNext(heap, candidate, undefined);
   }
 }
 
 template <>
 struct WeakListVisitor<CodeT> {
-  static void SetWeakNext(CodeT code, Object next) {
+  static void SetWeakNext(Heap* heap, CodeT code, Object next) {
+    // Write barrier not used here because this is only used during full GCs. We
+    // only store live objects here and record slots manually.
+    DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
     CodeDataContainerFromCodeT(code).set_next_code_link(
-        next, UPDATE_WEAK_WRITE_BARRIER);
+        next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(CodeT code) {
@@ -106,14 +108,17 @@ struct WeakListVisitor<CodeT> {
   static void VisitPhantomObject(Heap* heap, CodeT code) {
     // Even though the code is dying, its code_data_container can still be
     // alive. Clear the next_code_link slot to avoid a dangling pointer.
-    SetWeakNext(code, ReadOnlyRoots(heap).undefined_value());
+    SetWeakNext(heap, code, ReadOnlyRoots(heap).undefined_value());
   }
 };
 
 template <>
 struct WeakListVisitor<Context> {
-  static void SetWeakNext(Context context, Object next) {
-    context.set(Context::NEXT_CONTEXT_LINK, next, UPDATE_WEAK_WRITE_BARRIER);
+  static void SetWeakNext(Heap* heap, Context context, Object next) {
+    // Write barrier not used here because this is only used during full GCs. We
+    // only store live objects here and record slots manually.
+    DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
+    context.set(Context::NEXT_CONTEXT_LINK, next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(Context context) {
@@ -170,8 +175,11 @@ struct WeakListVisitor<Context> {
 
 template <>
 struct WeakListVisitor<AllocationSite> {
-  static void SetWeakNext(AllocationSite obj, Object next) {
-    obj.set_weak_next(next, UPDATE_WEAK_WRITE_BARRIER);
+  static void SetWeakNext(Heap* heap, AllocationSite obj, Object next) {
+    // Write barrier not used here because this is only used during full GCs. We
+    // only store live objects here and record slots manually.
+    DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
+    obj.set_weak_next(next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(AllocationSite obj) { return obj.weak_next(); }
@@ -187,8 +195,12 @@ struct WeakListVisitor<AllocationSite> {
 
 template <>
 struct WeakListVisitor<JSFinalizationRegistry> {
-  static void SetWeakNext(JSFinalizationRegistry obj, HeapObject next) {
-    obj.set_next_dirty(next, UPDATE_WEAK_WRITE_BARRIER);
+  static void SetWeakNext(Heap* heap, JSFinalizationRegistry obj,
+                          HeapObject next) {
+    // Write barrier not used here because this is only used during full GCs. We
+    // only store live objects here and record slots manually.
+    DCHECK_EQ(heap->gc_state(), Heap::MARK_COMPACT);
+    obj.set_next_dirty(next, UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Object WeakNext(JSFinalizationRegistry obj) {
