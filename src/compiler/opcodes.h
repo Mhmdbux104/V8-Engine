@@ -421,6 +421,7 @@
   V(ConvertTaggedHoleToUndefined)       \
   V(DateNow)                            \
   V(DelayedStringConstant)              \
+  V(DivideUnsigned32)                   \
   V(EnsureWritableFastElements)         \
   V(FastApiCall)                        \
   V(FindOrderedHashMapEntry)            \

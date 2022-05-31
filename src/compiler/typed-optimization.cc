@@ -334,10 +334,19 @@ Reduction TypedOptimization::ReduceNumberFloor(Node* node) {
       // as the truncated result must be lower than {lhs}'s maximum
       // value (note that {rhs} cannot be less than 1 due to the
       // plain-number type constraint on the {node}).
-      NodeProperties::ChangeOp(node, simplified()->NumberToUint32());
-      NodeProperties::SetType(node,
-                              Type::Range(0, lhs_type.Max(), graph()->zone()));
-      return Changed(node);
+      //      NodeProperties::ChangeOp(node, simplified()->NumberToUint32());
+      //      NodeProperties::SetType(node, Type::Unsigned32());
+      //      NodeProperties::SetType(node,
+      //      Node* const guard =
+      //      graph()->NewNode(jsgraph()->common()->TypeGuard(
+      //                              Type::Range(0, lhs_type.Max(),
+      //                              graph()->zone())), node, graph()->start(),
+      //                              graph()->start());
+      ////      ReplaceWithValue(node, guard, guard);
+      //      return Replace(guard);
+      //      return Changed(node);
+      node = graph()->NewNode(simplified()->DivideUnsigned32(), lhs, rhs);
+      return Replace(node);
     }
   }
   return NoChange();
