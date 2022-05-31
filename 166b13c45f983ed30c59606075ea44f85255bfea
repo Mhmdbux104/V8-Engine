@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19c439d_e710bbb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T17:51:40Z",
+      "side": 1,
+      "message": "Nice, LGTM with a couple of nits.",
+      "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62847ee_de576025",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T17:51:40Z",
+      "side": 1,
+      "message": "The comment should also be updated, same for s390.",
+      "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ae6af4_0e8f57d9",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T17:51:40Z",
+      "side": 1,
+      "message": "This can never happen, we would have entered the \"if\" block above since this is a non-FP operand. Same for `IsStackSlot()` below, same in `MoveTempLocationTo`, and same for s390. I suggest leaving some DCHECKs instead.",
+      "revId": "166b13c45f983ed30c59606075ea44f85255bfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

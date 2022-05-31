@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ca96a4_c134e615",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T17:51:40Z",
+      "side": 1,
+      "message": "Ack, these assumptions should always hold.",
+      "parentUuid": "41b173f1_33f2bba9",
+      "range": {
+        "startLine": 4381,
+        "startChar": 22,
+        "endLine": 4381,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6bb977_13ded129",
@@ -239,6 +263,30 @@
       "side": 1,
       "message": "S390 uses `ip` as kScratchReg to potentially resolve a move cycle. r0 and r1 are being used as scratch during AssembleMove.",
       "parentUuid": "2c6bb977_13ded129",
+      "range": {
+        "startLine": 3686,
+        "startChar": 22,
+        "endLine": 3686,
+        "endChar": 24
+      },
+      "revId": "987cdbfb8bed568aac3ac4c8ba5c9cd0c30c14c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8310cb_4e35a68c",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-05-31T17:51:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2354c6bf_15b854b1",
       "range": {
         "startLine": 3686,
         "startChar": 22,
