@@ -107,6 +107,8 @@ namespace internal {
      3)                                                                        \
   /* number of times a cache event is triggered for a wasm module */           \
   HR(wasm_cache_count, V8.WasmCacheCount, 0, 100, 101)                         \
+  HR(wasm_streaming_until_finished,                                            \
+     V8.WasmStreamingUntilCompilationFinishedMilliSeconds, -10000, 10000, 200) \
   SANDBOXED_HISTOGRAM_LIST(HR)
 
 #ifdef V8_ENABLE_SANDBOX
