@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b99fb4_9df00dbd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1525144
+      },
+      "writtenOn": "2022-06-01T10:40:52Z",
+      "side": 1,
+      "message": "With the introduction of this line, the local test seem to fail again. It passes without this particular line.",
+      "range": {
+        "startLine": 2332,
+        "startChar": 0,
+        "endLine": 2333,
+        "endChar": 68
+      },
+      "revId": "b1f896337d3f610e243494f55338aa13098caadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
