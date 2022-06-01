@@ -51,6 +51,23 @@
       "message": "PTAL (The blink-linux ",
       "revId": "12babe847776fd377af6cb1e8fcd75444f7cfa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f013d2_a154d63e",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-01T21:54:17Z",
+      "side": 1,
+      "message": "Is this guaranteed to be 0-initialized or should you do `last_id_{0}`?",
+      "revId": "12babe847776fd377af6cb1e8fcd75444f7cfa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
