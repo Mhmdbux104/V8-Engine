@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "e0d87d5b7ff13cd6ea84606c6736e8d88a8832a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a0635d_d5544758",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5353,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-01T12:31:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this part is still needed. If you think it\u0027s important for documentation, maybe we could add a `DCHECK_IMPLIES(c_signature-\u003eHasOptions(), if_error.IsUsed());`",
+      "range": {
+        "startLine": 5353,
+        "startChar": 24,
+        "endLine": 5353,
+        "endChar": 52
+      },
+      "revId": "e0d87d5b7ff13cd6ea84606c6736e8d88a8832a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
