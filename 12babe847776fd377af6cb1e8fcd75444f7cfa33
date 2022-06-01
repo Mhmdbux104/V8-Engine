@@ -68,6 +68,24 @@
       "message": "Is this guaranteed to be 0-initialized or should you do `last_id_{0}`?",
       "revId": "12babe847776fd377af6cb1e8fcd75444f7cfa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992a6072_c10fb06a",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-01T21:58:37Z",
+      "side": 1,
+      "message": "let me 0 init it, seems cleaner (the previous code got by without apparently)",
+      "parentUuid": "11f013d2_a154d63e",
+      "revId": "12babe847776fd377af6cb1e8fcd75444f7cfa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
