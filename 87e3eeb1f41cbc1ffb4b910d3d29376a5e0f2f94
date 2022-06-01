@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f81770_23aed292",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-01T06:19:37Z",
+      "side": 1,
+      "message": "Perhaps use i.InputSimd128Register(2).V4S(), as acc is only used once.",
+      "revId": "87e3eeb1f41cbc1ffb4b910d3d29376a5e0f2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74be8bb_08ce5bd2",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-01T06:19:37Z",
+      "side": 1,
+      "message": "As this CL adds an implementation on ARM64, and not ARM, this would need to be split out into a separate #if !V8_TARGET_ARCH_ARM64. (Fixing this, in addition to a similar issue in the tests should fix the tests on the trybots.)",
+      "revId": "87e3eeb1f41cbc1ffb4b910d3d29376a5e0f2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b51c73_8ce67ed5",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-01T06:19:37Z",
+      "side": 1,
+      "message": "To start with, we only want to run these tests on ARM64, so move them out into their own #if block for V8_TARGET_ARCH_ARM, and the tests can be enabled as they are implemented on other architectures.",
+      "revId": "87e3eeb1f41cbc1ffb4b910d3d29376a5e0f2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9444331f_78a96b1f",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-01T06:19:37Z",
+      "side": 1,
+      "message": "Empty statement",
+      "revId": "87e3eeb1f41cbc1ffb4b910d3d29376a5e0f2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
