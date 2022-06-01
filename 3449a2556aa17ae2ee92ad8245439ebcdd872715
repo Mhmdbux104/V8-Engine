@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce456244_dad21135",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ClassAndSuperClass.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2022-06-01T10:36:19Z",
+      "side": 1,
+      "message": "See CL description",
+      "parentUuid": "d01dbbe6_0185e011",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920014a8_c8f8c471",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-06-01T09:19:11Z",
       "side": 1,
       "message": "same es previous comment.",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7edfc21_0949b363",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ClassAndSuperClass.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2022-06-01T10:36:19Z",
+      "side": 1,
+      "message": "See CL description",
+      "parentUuid": "920014a8_c8f8c471",
       "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
