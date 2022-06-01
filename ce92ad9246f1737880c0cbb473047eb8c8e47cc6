@@ -33,6 +33,24 @@
       "message": "lgtm, and it looks like the C++ version in `builtins-sharedarraybuffer.cc` also needs updating. That one is used for `Atomics.notify` and `Atomics.wait`.",
       "revId": "ce92ad9246f1737880c0cbb473047eb8c8e47cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bd3036_444efa87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-01T12:01:11Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure what you mean; this CL is updating ValidateIntegerTypedArray in builtins-sharedarraybuffer.cc. Do you mean some other part needs updating too?\n\nNo test expectations change though, since GSAB-backed TAs can\u0027t be OOB.",
+      "parentUuid": "785f5a72_31b4d3b8",
+      "revId": "ce92ad9246f1737880c0cbb473047eb8c8e47cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
