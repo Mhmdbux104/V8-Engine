@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ad391c_b88a5e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-01T14:02:54Z",
+      "side": 1,
+      "message": "Jakob: PTAL overall.\nMaya: Please approve opcodes.h, pipelin.cc, simplified-operator.*, verifier.cc. Feel free to look at wasm-gc-operator-reducer.*.",
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
