@@ -16,6 +16,24 @@
       "message": "Can you provide some motivation for this, i.e. why does client want to know what the context _was_ at the point it doesn\u0027t exist?",
       "revId": "6572549758d48c97508f71763d08d1a50c176522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc66eaa4_4b5b3121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524704
+      },
+      "writtenOn": "2022-06-01T12:41:54Z",
+      "side": 1,
+      "message": "Hi Andrey.\nAs far as I understand the client is free to choose to use either contextId or uniqueContextId.\nHowever there is lack of symmetry: contextId is available during context creation and destruction while uniqueContextId is available only during context creation.\nThis lack of symmetry precludes FrameTracker (ChromeDriver) from switching from contextId to uniqueContextId because this class needs to identify the context in both cases.",
+      "parentUuid": "d6178dbb_43441b6c",
+      "revId": "6572549758d48c97508f71763d08d1a50c176522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
