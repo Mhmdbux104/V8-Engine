@@ -51,6 +51,24 @@
       "parentUuid": "3f626de6_d0d1fa3a",
       "revId": "e196a83a21732971edb1788dcb261d93c5110db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b30405_8a47199c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-01T13:21:49Z",
+      "side": 1,
+      "message": "Might be because this expects a SyntaxError but we\u0027re throwing a ReferenceError?",
+      "parentUuid": "e5b8719f_5ac12ada",
+      "revId": "e196a83a21732971edb1788dcb261d93c5110db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
