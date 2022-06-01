@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbcdf11_d3a76510",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2718,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-01T08:01:00Z",
+      "side": 0,
+      "message": "Sorry, late comment: What was breaking with this DCHECK?\n\nI\u0027ve been trying to be a bit more strict with these checks recently (especially on termination).\nAlternative: Keep this in DEBUG mode when running this from the main thread.",
+      "range": {
+        "startLine": 2718,
+        "startChar": 0,
+        "endLine": 2718,
+        "endChar": 43
+      },
+      "revId": "f22c7eb65c5fdaa9246d39ddf3a1ae2e602303d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
