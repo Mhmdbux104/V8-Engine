@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1937e654_51c4783a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-01T13:05:40Z",
+      "side": 1,
+      "message": "PTAL; this is a first small step only. A follow-up will protect actual flag updates (from within V8). Then we can try to enable the flag per embedder and fix any issues that are encountered.",
+      "revId": "0ccea47891ba6148851c8844857035c2a61b2b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
