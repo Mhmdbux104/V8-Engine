@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca99b878_91406252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2022-06-01T11:17:39Z",
+      "side": 1,
+      "message": "Hello Simon, Camillo and Toon Verwaest, we are merging this CL to the current LTS branch but we need Code-Owners approval for submitting it, could you please take a look?",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d01dbbe6_0185e011",
