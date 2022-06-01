@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41951c6f_f31685f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-01T13:26:37Z",
+      "side": 1,
+      "message": "Toon, PTAL again, looks like the branch move(?) lost the code review bit.",
+      "revId": "7c0510a421b9c6c579bab9c5da1dedce5185ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
