@@ -16,6 +16,57 @@
       "message": "Tests passing locally:\n\n$ tools/dev/gm.py x64.release.check\n# autoninja -C out/x64.release d8 wasm_api_tests bigint_shell cctest inspector-test unittests\nninja: Entering directory `out/x64.release\u0027\nninja: no work to do.\n# \"/usr/bin/python2\" tools/run-tests.py --outdir\u003dout/x64.release debugger intl mjsunit cctest message unittests \nBuild found: /usr/local/google/home/rzanoni/projects/v8/v8/out/x64.release\n\u003e\u003e\u003e Autodetected:\npointer_compression\npointer_compression_shared_cage\nwebassembly\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n[00:21|%  97|+ 17873|-   0]: Done                                             \n\u003e\u003e\u003e 18392 base tests produced 17873 (97%) non-filtered tests\n\u003e\u003e\u003e 17873 tests ran",
       "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62ed4b2_e9f5637a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526977
+      },
+      "writtenOn": "2022-06-01T09:19:11Z",
+      "side": 1,
+      "message": "LGTM execpt for 2 comments. i don\u0027t have permission for v8 though.",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01dbbe6_0185e011",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ClassAndSuperClass.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526977
+      },
+      "writtenOn": "2022-06-01T09:19:11Z",
+      "side": 1,
+      "message": "here is a difference to the original CL. intentional?",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920014a8_c8f8c471",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ClassAndSuperClass.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1526977
+      },
+      "writtenOn": "2022-06-01T09:19:11Z",
+      "side": 1,
+      "message": "same es previous comment.",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
