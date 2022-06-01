@@ -92,6 +92,30 @@
       },
       "revId": "a1c96c7b8ab7c81335f45adabc3ea8331fc057ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76aaf5ca_2748d154",
+        "filename": "tools/testrunner/utils/dump_build_config_gyp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-01T08:21:53Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "4a674587_07f1047e",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "a1c96c7b8ab7c81335f45adabc3ea8331fc057ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
