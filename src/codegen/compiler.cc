@@ -1867,6 +1867,18 @@ void BackgroundDeserializeTask::Run() {
       CodeSerializer::StartDeserializeOffThread(&isolate, &cached_data_);
 }
 
+bool BackgroundDeserializeTask::SourceTextAvailable(
+    Isolate* isolate, Handle<String> source_text,
+    const ScriptDetails& script_details) {
+  DCHECK_EQ(isolate, isolate_for_local_isolate_);
+  // TODO(v8:12808): Implement this.
+  return true;  // TEMP, testing embedder logic.
+}
+
+void BackgroundDeserializeTask::RunSecondPart() {
+  // TODO(v8:12808): Implement this.
+}
+
 MaybeHandle<SharedFunctionInfo> BackgroundDeserializeTask::Finish(
     Isolate* isolate, Handle<String> source,
     ScriptOriginOptions origin_options) {
