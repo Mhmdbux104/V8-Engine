@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8136bfd7_92013659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-01T08:03:16Z",
+      "side": 1,
+      "message": "Please add tracker bug. The fuchsia bug?",
+      "revId": "b0a5ad3162d3d3f8af16c1c12f0608c072e95995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124e1f70_b002e7e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-01T08:03:16Z",
+      "side": 1,
+      "message": "Thanks for this clean up!",
+      "revId": "b0a5ad3162d3d3f8af16c1c12f0608c072e95995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
