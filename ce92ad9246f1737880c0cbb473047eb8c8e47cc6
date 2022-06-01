@@ -51,6 +51,24 @@
       "parentUuid": "785f5a72_31b4d3b8",
       "revId": "ce92ad9246f1737880c0cbb473047eb8c8e47cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b2cb6a_1bf3d816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-01T14:33:04Z",
+      "side": 1,
+      "message": "Good point that the C++ version of ValidateIntegerTypedArray in builtins-sharedarraybuffer.cc is only used for (G)SABs since wait and notify don\u0027t work on ABs.\n\nI\u0027m a little bit worried about possible future uses forgetting about this fact since it\u0027s named the same as the spec AO that handles both cases. Maybe add a DCHECK that the backing buffer currently is always a SAB/GSAB in the C++ version?",
+      "parentUuid": "f0bd3036_444efa87",
+      "revId": "ce92ad9246f1737880c0cbb473047eb8c8e47cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
