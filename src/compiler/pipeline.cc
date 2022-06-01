@@ -30,6 +30,7 @@
 #include "src/compiler/basic-block-instrumentor.h"
 #include "src/compiler/branch-condition-duplicator.h"
 #include "src/compiler/branch-elimination.h"
+#include "src/compiler/branch-hint-inference.h"
 #include "src/compiler/bytecode-graph-builder.h"
 #include "src/compiler/checkpoint-elimination.h"
 #include "src/compiler/common-operator-reducer.h"
@@ -2022,6 +2023,17 @@ struct BranchConditionDuplicationPhase {
   }
 };
 
+struct BranchHintInferencePhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(BranchHintInference)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    BranchHintInference branch_inference_optimizer(
+        temp_zone, data->graph(), data->common(), &data->info()->tick_counter(),
+        data->profile_data());
+    branch_inference_optimizer.Reduce();
+  }
+};
+
 struct BuildTurboshaftPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(BuildTurboshaft)
 
@@ -2765,6 +2777,11 @@ bool PipelineImpl::CreateGraph() {
 
   Run<GraphBuilderPhase>();
   RunPrintAndVerify(GraphBuilderPhase::phase_name(), true);
+
+  // Perform branch hint inference based on function call frequencies. This
+  // needs to be done before inlining.
+  Run<BranchHintInferencePhase>();
+  RunPrintAndVerify(BranchHintInferencePhase::phase_name(), true);
 
   // Perform function context specialization and inlining (if enabled).
   Run<InliningPhase>();

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/node-properties.h"
+
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/js-heap-broker.h"
