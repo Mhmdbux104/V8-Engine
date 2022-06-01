@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab177d5_b64bed1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "LGTM, thanks! Comments are mostly nits and comment requests.",
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d32aba07_de8f0511",
@@ -82,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b623e5_076eb9a2",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c7e7c05_78ae79ef",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9998f61_c6bd3db3",
@@ -119,6 +160,30 @@
       "side": 1,
       "message": "I find this pattern of having the actual failure and the place where we decide the `BailoutReason` so far from each other hard to read and prone to becoming outdated in the future. Also, the signature of optimizations returning `base::Optional\u003cBailoutReason\u003e` is immediately clear, whereas a boolean would be less obvious. So I\u0027d vote for adding a TODO to use the new pattern. wdyt?",
       "parentUuid": "a9998f61_c6bd3db3",
+      "range": {
+        "startLine": 2029,
+        "startChar": 2,
+        "endLine": 2029,
+        "endChar": 31
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e93321_db008d5d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Sounds good, let\u0027s add a TODO to make the Optional the return value of all phases, and to remove the set_compilation_failed possibly.",
+      "parentUuid": "ada34bc8_0bc88635",
       "range": {
         "startLine": 2029,
         "startChar": 2,
@@ -270,6 +335,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79217959_5688bd9b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Could we use an enum with 3 values instead of the struct with 2 bools?",
+      "range": {
+        "startLine": 1047,
+        "startChar": 9,
+        "endLine": 1047,
+        "endChar": 13
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4743bcb4_c9dc7ff7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "nit: piece",
+      "range": {
+        "startLine": 1187,
+        "startChar": 14,
+        "endLine": 1187,
+        "endChar": 18
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd24f63_0078617f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Noob question - but consecutive executions, e.g. StackSlot {8, 4} and StackSlot {12, 4} would ultimately produce two stack slots, right?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 57,
+        "endLine": 1187,
+        "endChar": 75
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91c52e0_df87f8bd",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "nit: it\u0027s not immediately clear to me what pop_count means, could you add a comment?",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d28c7d0_17e807ec",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s add a V8_UNLIKELY here.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09a00c61_24dcca47",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -310,6 +490,98 @@
         "startChar": 2,
         "endLine": 118,
         "endChar": 11
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11be0385_b7a275aa",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Do we need a check that this access is in-bounds?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75c3ca7_7d7a64ac",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "nit: just inlining the condition might make the code below easier to read.",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 13
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ed3350_52ceb74d",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "I wonder if we could slightly refactor this code in a more declarative way, making use of the fact that `FloatUnaryOp::Kind` is an enum and that we cover all values here.",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 8
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5951686e_df4701c0",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Will it make the code shorter if we handle all those cases in an `if (op.rep \u003d\u003d MachineRepresentation::kFloat64)` below the previous switch?",
+      "range": {
+        "startLine": 412,
+        "startChar": 6,
+        "endLine": 412,
+        "endChar": 15
       },
       "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -364,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0deb24a9_fe78e271",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "Tbh I prefer this way of writing the switches 😊",
+      "parentUuid": "c4695f38_adfbd3c6",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 40
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "752e18ce_1464606c",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -404,6 +700,29 @@
         "startChar": 0,
         "endLine": 973,
         "endChar": 20
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9f5ad8_d2615b77",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-01T15:24:01Z",
+      "side": 1,
+      "message": "nit: again a comment request about why we\u0027re passing `call` as both inputs.",
+      "range": {
+        "startLine": 1143,
+        "startChar": 52,
+        "endLine": 1143,
+        "endChar": 62
       },
       "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
