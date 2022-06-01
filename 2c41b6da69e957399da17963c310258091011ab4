@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f108a87b_e294185a",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-01T00:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "728c8edd_7c8a5bb1",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "2c41b6da69e957399da17963c310258091011ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c96c88b_86710467",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-30T07:44:48Z",
       "side": 1,
       "message": "Mega-nit: can be const",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "2c41b6da69e957399da17963c310258091011ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd2f9a1_6547d064",
+        "filename": "test/mjsunit/harmony/typedarray-with.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-01T00:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c96c88b_86710467",
       "range": {
         "startLine": 46,
         "startChar": 2,
