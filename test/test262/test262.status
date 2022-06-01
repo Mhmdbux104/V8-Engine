@@ -2194,8 +2194,8 @@
 
   # Non-simple assignment targets are runtime errors instead of syntax errors
   # for web compat. https://crbug.com/358346
-  'language/expressions/assignmenttargettype/direct-callexpression-arguments': [FAIL],
-  'language/expressions/assignmenttargettype/parenthesized-callexpression-arguments': [FAIL],
+  'language/expressions/assignmenttargettype/direct-callexpression-arguments': [FAIL_PHASE_ONLY],
+  'language/expressions/assignmenttargettype/parenthesized-callexpression-arguments': [FAIL_PHASE_ONLY],
 
   ############################ INVALID TESTS #############################
 
