@@ -13,6 +13,7 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
     globalThis.Foo = class Foo { };
   }
   const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  %DebugPrint(Foo)
   const x = new Foo();
 })();
 
@@ -78,4 +79,25 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
   const x = new Foo();
   assertEquals(6, await x.g());
+})();
+
+(function TestClassWithProperties() {
+  function createObjects() {
+    globalThis.Foo = class Foo { };
+    Foo.key1 = "value1";
+    Foo.key2 = 1;
+    Foo.key3 = 2.2;
+    Foo.key4 = function key4() {
+      return "key4";
+    }
+    Foo.key5 = [1, 2];
+    Foo.key6 = {"key":"value"}
+  }
+  const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  assertEquals('value1', Foo.key1);
+  assertEquals(1, Foo.key2);
+  assertEquals(2.2, Foo.key3);
+  assertEquals('key4', Foo.key4());
+  assertEquals([1, 2], Foo.key5);
+  assertEquals({ "key": "value" }, Foo.key6 );
 })();
