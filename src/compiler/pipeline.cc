@@ -68,6 +68,7 @@
 #include "src/compiler/osr.h"
 #include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/redundancy-elimination.h"
+#include "src/compiler/revectorizer.h"
 #include "src/compiler/schedule.h"
 #include "src/compiler/scheduler.h"
 #include "src/compiler/select-lowering.h"
@@ -710,6 +711,8 @@ class PipelineImpl final {
   // Substep B.1. Produce a scheduled graph.
   void ComputeScheduledGraph();
 
+  void Revectorize();
+
   // Substep B.2. Select instructions from a scheduled graph.
   bool SelectInstructions(Linkage* linkage);
 
@@ -1044,13 +1047,14 @@ PipelineStatistics* CreatePipelineStatistics(Handle<Script> script,
 #if V8_ENABLE_WEBASSEMBLY
 PipelineStatistics* CreatePipelineStatistics(
     wasm::FunctionBody function_body, const wasm::WasmModule* wasm_module,
-    OptimizedCompilationInfo* info, ZoneStats* zone_stats) {
+    OptimizedCompilationInfo* info, ZoneStats* zone_stats,
+    bool collect = true) {
   PipelineStatistics* pipeline_statistics = nullptr;
 
   bool tracing_enabled;
   TRACE_EVENT_CATEGORY_GROUP_ENABLED(
       TRACE_DISABLED_BY_DEFAULT("v8.wasm.turbofan"), &tracing_enabled);
-  if (tracing_enabled || FLAG_turbo_stats_wasm) {
+  if (collect && (tracing_enabled || FLAG_turbo_stats_wasm)) {
     pipeline_statistics = new PipelineStatistics(
         info, wasm::GetWasmEngine()->GetOrCreateTurboStatistics(), zone_stats);
     pipeline_statistics->BeginPhaseKind("V8.WasmInitializing");
@@ -2214,6 +2218,15 @@ struct ComputeSchedulePhase {
   }
 };
 
+struct RevectorizePhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(Revectorizer)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    Revectorizer revec(temp_zone, data->graph(), data->mcgraph());
+    revec.TryRevectorize(data->info()->GetDebugName().get());
+  }
+};
+
 struct InstructionRangesAsJSON {
   const InstructionSequence* sequence;
   const ZoneVector<std::pair<int, int>>* instr_origins;
@@ -3222,8 +3235,18 @@ void Pipeline::GenerateCodeForWasmFunction(
     start_time = base::TimeTicks::Now();
   }
   ZoneStats zone_stats(wasm_engine->allocator());
+  char target[255];
+  snprintf(target, sizeof(target), "wasm-function#%d",
+           FLAG_wasm_slp_function_index);
+
+  bool collect = true;
+  if (FLAG_wasm_slp_function_index != -1 &&
+      strcmp(target, info->GetDebugName().get()) != 0)
+    collect = false;
+
   std::unique_ptr<PipelineStatistics> pipeline_statistics(
-      CreatePipelineStatistics(function_body, module, info, &zone_stats));
+      CreatePipelineStatistics(function_body, module, info, &zone_stats,
+                               collect));
   PipelineData data(&zone_stats, wasm_engine, info, mcgraph,
                     pipeline_statistics.get(), source_positions, node_origins,
                     WasmAssemblerOptions(), buffer_cache);
@@ -3239,6 +3262,11 @@ void Pipeline::GenerateCodeForWasmFunction(
   }
 
   pipeline.RunPrintAndVerify("V8.WasmMachineCode", true);
+
+  if (FLAG_experimental_wasm_slp_vectorize) {
+    pipeline.Revectorize();
+    pipeline.RunPrintAndVerify("V8.WasmRevec", true);
+  }
 
   data.BeginPhaseKind("V8.WasmOptimization");
   if (FLAG_wasm_inlining) {
@@ -3487,6 +3515,14 @@ void PipelineImpl::ComputeScheduledGraph() {
 
   Run<ComputeSchedulePhase>();
   TraceScheduleAndVerify(data->info(), data, data->schedule(), "schedule");
+}
+
+void PipelineImpl::Revectorize() {
+  // PipelineData* data = this->data_;
+
+  Run<RevectorizePhase>();
+  // ///// TraceScheduleAndVerify(data->info(), data, data->schedule(),
+  // "schedule");
 }
 
 bool PipelineImpl::SelectInstructions(Linkage* linkage) {

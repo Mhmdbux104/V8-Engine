@@ -65,6 +65,7 @@ class V8_EXPORT_PRIVATE SimdShuffle {
   // successful, it writes the 32x4 shuffle word indices. E.g.
   // [0 1 2 3 8 9 10 11 4 5 6 7 12 13 14 15] == [0 2 1 3]
   static bool TryMatch32x4Shuffle(const uint8_t* shuffle, uint8_t* shuffle32x4);
+  static bool TryMatch64x2Shuffle(const uint8_t* shuffle, uint8_t* shuffle64x2);
 
   // Tries to match an 8x16 byte shuffle to an equivalent 16x8 shuffle. If
   // successful, it writes the 16x8 shuffle word indices. E.g.

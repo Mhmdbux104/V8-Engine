@@ -1190,6 +1190,12 @@ DEFINE_BOOL(trace_wasm_gdb_remote, false, "trace Webassembly GDB-remote server")
 DEFINE_DEBUG_BOOL(trace_wasm_instances, false,
                   "trace creation and collection of wasm instances")
 
+DEFINE_BOOL(experimental_wasm_slp_vectorize, false,
+            "enable Webassembly simd slp vectorize")
+
+DEFINE_INT(wasm_slp_function_index, -1, "run slp for function at index")
+
+DEFINE_BOOL(trace_wasm_slp, false, "trace slp revectorization")
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 DEFINE_INT(stress_sampling_allocation_profiler, 0,

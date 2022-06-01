@@ -91,6 +91,18 @@ bool SimdShuffle::TryMatch32x4Shuffle(const uint8_t* shuffle,
   return true;
 }
 
+bool SimdShuffle::TryMatch64x2Shuffle(const uint8_t* shuffle,
+                                      uint8_t* shuffle64x2) {
+  for (int i = 0; i < 2; ++i) {
+    if (shuffle[i * 8] % 8 != 0) return false;
+    for (int j = 1; j < 8; ++j) {
+      if (shuffle[i * 8 + j] - shuffle[i * 8 + j - 1] != 1) return false;
+    }
+    shuffle64x2[i] = shuffle[i * 8] / 8;
+  }
+  return true;
+}
+
 bool SimdShuffle::TryMatch16x8Shuffle(const uint8_t* shuffle,
                                       uint8_t* shuffle16x8) {
   for (int i = 0; i < 8; ++i) {
