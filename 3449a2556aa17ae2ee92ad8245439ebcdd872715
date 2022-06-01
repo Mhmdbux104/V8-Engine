@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2878fe_0ed93286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-01T14:12:49Z",
+      "side": 1,
+      "message": "I\u0027m not 100% certain we should backmerge this.\n\nsuper_ic\u0027s are disabled on M96 prior to this CL (see changes in flag-definitions.h), so we\u0027re mostly dealing with a potential performance issue when using ES6 classes.",
+      "revId": "3449a2556aa17ae2ee92ad8245439ebcdd872715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d01dbbe6_0185e011",
