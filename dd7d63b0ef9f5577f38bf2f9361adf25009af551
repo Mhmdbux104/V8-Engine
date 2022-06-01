@@ -39,6 +39,30 @@
       },
       "revId": "dd7d63b0ef9f5577f38bf2f9361adf25009af551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b61e0e_d1c56252",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-01T15:30:33Z",
+      "side": 1,
+      "message": "Ack, I think it does not make it simpler overall, so sticking to the current version.",
+      "parentUuid": "001d3ead_84974b3e",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "dd7d63b0ef9f5577f38bf2f9361adf25009af551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
