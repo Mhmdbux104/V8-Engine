@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d9393d_463ea502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-01T15:22:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dd7d63b0ef9f5577f38bf2f9361adf25009af551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001d3ead_84974b3e",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-01T15:22:56Z",
+      "side": 1,
+      "message": "Alternatively we could pass `module_object` as the `module_ref` too for the interpreter case, so that we don\u0027t need this check. But then we would need some other way of indicating how to run the reference module, so it might not really be simpler, feel free to ignore.",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "dd7d63b0ef9f5577f38bf2f9361adf25009af551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
