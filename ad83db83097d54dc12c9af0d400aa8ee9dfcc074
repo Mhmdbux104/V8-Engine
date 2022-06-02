@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d06349d4_871fdd0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-06-02T08:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3415fe15_175dd1b7",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "ad83db83097d54dc12c9af0d400aa8ee9dfcc074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ce53206_7f4420c8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-30T10:32:20Z",
       "side": 1,
       "message": "this was done to add the notifier to main and memory consoles by default. If you want I can also add it to each builder individually instead.",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 63
+      },
+      "revId": "ad83db83097d54dc12c9af0d400aa8ee9dfcc074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9bb0e4_301a42e4",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-06-02T08:06:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09a186f8_5e3d469a",
       "range": {
         "startLine": 385,
         "startChar": 4,
