@@ -16,6 +16,69 @@
       "message": "I am open for name suggestions :) \nOtherwise, Jakob PTAL for wasm, Camillo for the API change.",
       "revId": "1f0789a461a8c8466e5d8668c55bb87968e7b251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e75c6d2_0cbf68d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T20:47:15Z",
+      "side": 1,
+      "message": "LGTM with nits.\n\nNaming ideas: \n- \"OnTierUpProgress\"\n- \"OnTierUpEvent\" (so what if it groups several events together)\n- \"TierUpNotification\" (is it confusing that there\u0027s more than one of them...)\n- \"PartialTierUpNotification\" (...or does this risk being read as \"a single function got partially tiered up\", also causing confusion?)\n- \"OnFunctionsHaveTieredUp\" (basically taking the comment you wrote in v8-wasm.h and CamelCasing it -- why not make the name so descriptive that it doesn\u0027t need a comment?)",
+      "revId": "1f0789a461a8c8466e5d8668c55bb87968e7b251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce19c5bb_d7194120",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T20:47:15Z",
+      "side": 1,
+      "message": "nit: functions. (Also, maybe \"batch of\" or \"set of\"?)",
+      "range": {
+        "startLine": 148,
+        "startChar": 47,
+        "endLine": 148,
+        "endChar": 55
+      },
+      "revId": "1f0789a461a8c8466e5d8668c55bb87968e7b251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e61fa1_3361c3aa",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T20:47:15Z",
+      "side": 1,
+      "message": "nit: implementation",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 52
+      },
+      "revId": "1f0789a461a8c8466e5d8668c55bb87968e7b251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
