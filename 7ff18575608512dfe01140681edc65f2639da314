@@ -52,6 +52,24 @@
       "parentUuid": "fc81e401_bd290bed",
       "revId": "7ff18575608512dfe01140681edc65f2639da314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d30002_ce81ec03",
+        "filename": "test/unittests/js-atomics/js-atomics-mutex-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T18:22:38Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll see if there\u0027s a good way to get this test skipped programmatically, which was the intention.",
+      "parentUuid": "df863ffc_3287f12c",
+      "revId": "7ff18575608512dfe01140681edc65f2639da314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
