@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a4f1e2_4da99de1",
+        "filename": "test/unittests/js-atomics/js-atomics-mutex-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-02T12:57:02Z",
+      "side": 1,
+      "message": "Hi Shu-yu,\n\nThis test is failing on PPC and S390 on this check:\n```\nDCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());  \n``` \nWe don\u0027t have shared cage implemented yet and was wondering if we should just skip the test or it needs more investigations?",
+      "revId": "7ff18575608512dfe01140681edc65f2639da314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
