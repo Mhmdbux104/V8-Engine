@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90619b24_6b5f6abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T17:39:16Z",
+      "side": 1,
+      "message": "LGTM, if you have a convincing answer for the question below.",
+      "revId": "f921b2bd7d1bebf5c6c88af5d8001984db516a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
