@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17f9486_63db6ddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-06-02T09:32:30Z",
+      "side": 1,
+      "message": "Hi Deepti, This patch implement the revectorize pass for WASM SIMD, PTAL. Thanks!",
+      "revId": "3e9f1d7bc938160d88bf4385411617f57694dfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
