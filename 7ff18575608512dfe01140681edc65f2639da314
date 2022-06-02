@@ -34,6 +34,24 @@
       "parentUuid": "16a4f1e2_4da99de1",
       "revId": "7ff18575608512dfe01140681edc65f2639da314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df863ffc_3287f12c",
+        "filename": "test/unittests/js-atomics/js-atomics-mutex-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-02T15:14:27Z",
+      "side": 1,
+      "message": "Looks like the check is failing before even hitting that line, happens during initializing the test under JSAtomicsMutexTest, here is a trace:\n```\nV8_Fatal\nIsolate::Isolate\nIsolate::Allocate\nIsolate::NewShared \nIsolateWrapper \nWithIsolateMixin\nJSAtomicsMutexTest_Contention_Test\n```",
+      "parentUuid": "fc81e401_bd290bed",
+      "revId": "7ff18575608512dfe01140681edc65f2639da314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
