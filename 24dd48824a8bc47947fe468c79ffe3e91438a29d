@@ -16,6 +16,115 @@
       "message": "Jakob: PTAL overall.\nMaya: Please approve opcodes.h, pipelin.cc, simplified-operator.*, verifier.cc. Feel free to look at wasm-gc-operator-reducer.*.",
       "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4236003_6db6c750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-02T10:38:26Z",
+      "side": 1,
+      "message": "LGTM, just a small suggestion, thanks!",
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2e919f_8f5d29a0",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-02T10:38:26Z",
+      "side": 1,
+      "message": "Nice shorthand.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39c06c6_d7cb6073",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-02T10:38:26Z",
+      "side": 1,
+      "message": "nit: I wonder if we could add another helper, e.g. ReplaceKill(node, replacement) that encapsulates ReplaceWithValue, the call to Kill and a call to `Reduction(replacement)` (no matter if the last replacement is relevant). We can either define it for WasmGCOperatorReducer only or directly in AdvancedReducer to be used by other passes too. If you find this idea helpful, a separate CL might be good for it.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1877875_9723bef2",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-02T10:38:26Z",
+      "side": 1,
+      "message": "nit: you could add a comment like /*object_can_be_null*/ directly after the boolean, although your comment above is very helpful.",
+      "range": {
+        "startLine": 141,
+        "startChar": 48,
+        "endLine": 141,
+        "endChar": 53
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2657c896_f4e99f9e",
+        "filename": "src/compiler/wasm-gc-operator-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-02T10:38:26Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
