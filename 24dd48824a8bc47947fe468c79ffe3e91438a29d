@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "362d702e_9f86a28d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T17:12:24Z",
+      "side": 1,
+      "message": "LGTM with nits. Good stuff!",
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be2e919f_8f5d29a0",
         "filename": "src/compiler/wasm-gc-operator-reducer.cc",
         "patchSetId": 4
@@ -122,6 +139,52 @@
         "startChar": 13,
         "endLine": 1,
         "endChar": 17
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06634496_34098a17",
+        "filename": "src/compiler/wasm-gc-operator-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T17:12:24Z",
+      "side": 1,
+      "message": "nit: this line should sit with the other includes in 13/14.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8757da09_e9216726",
+        "filename": "src/compiler/wasm-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T17:12:24Z",
+      "side": 1,
+      "message": "Is there a particular reason why `object`\u0027s `FirstEffectIndex` is not replaced? Is it just not necessary? Maybe add a brief comment, mostly to document that it\u0027s not an oversight.",
+      "range": {
+        "startLine": 128,
+        "startChar": 47,
+        "endLine": 128,
+        "endChar": 64
       },
       "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
