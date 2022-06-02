@@ -16,6 +16,205 @@
       "message": "syg@ PTAL, thanks!",
       "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c0eb0f_eed10ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Cool stuff! Mostly looks good, some specific questions below.\n\n+ @dinfuehr for the comments about write barriers.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f2ab09_3c3ffc13",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "`999` seems a bit low. Can this be higher?",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba0968a_5111582c",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Nit: `length_t` is a strange variable name with `_t` suffix which is usually for types. Can it be just `length`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d517145e_02469650",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "`ToIntegerIndex` is fallible, which means it can throw an exception, so you should check for the return value.\n\nIn this case, though, you should be using `Object::ToInteger` to convert the index which is what JS builtins use to convert their parameters, and then get the actual number value out:\n\n```\nHandle\u003cObject\u003e length_arg \u003d args.atOrUndefined(isolate, 1);\nHandle\u003cObject\u003e length_number;\nASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, length_number, Object::ToInteger(isolate, length_arg));\nif (!length_number-\u003eIsSmi()) {\n  // Throw RangeError for being too big\n}\nint length \u003d Handle\u003cSmi\u003e::cast(length_number)-\u003evalue();\n...\n```\n\nIn this case we can choose to limit the max size to be smaller than the max Smi value (either 2^30-1 on 32bit or 2^31-1 on 64bit) and ignore non-Smi numbers.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f361455a_4a9eb7a9",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Is it necessary to store the length twice?",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a0d126_dc1a453f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "@dinfuehr, I\u0027m not up-to-date on what to do about write barriers for objects in the shared heap currently. This shouldn\u0027t be skipping anymore, right?",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f9f209_f85fa075",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Let\u0027s keep keep number of flags down and gate shared arrays also behind `harmony_struct`.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d6b193_fc120d25",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Ditto here on the barrier. @dinfuehr please advise what the right barrier mode here should be.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59382421_5b3a2be8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "I landed something recently that added the `CreateSharedObjectConstructor` helper in this file. Is it possible to refactor this to use that function?",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfe4434_a2d6e382",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Is there a reason for `GetInternalImpl` to exist anymore instead of directly calling `GetImpl`?\n\nIf it\u0027s not too much trouble, could you factor out the refactoring CL to plumb `isolate` through in a separate CL that can land independently?",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f118d5b1_84c02361",
+        "filename": "src/objects/js-shared-array.tq",
+        "patchSetId": 42
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T00:54:24Z",
+      "side": 1,
+      "message": "Can we get the length from the elements directly? Unlike regular Arrays, these don\u0027t grow/shrink so the two values should always be the same.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
