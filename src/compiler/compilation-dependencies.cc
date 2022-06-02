@@ -1065,6 +1065,7 @@ bool CompilationDependencies::DependOnProtector(const PropertyCellRef& cell) {
 }
 
 bool CompilationDependencies::DependOnMegaDOMProtector() {
+  broker_->isolate()->SetMegaDOMProtectorUsed();
   return DependOnProtector(
       MakeRef(broker_, broker_->isolate()->factory()->mega_dom_protector()));
 }

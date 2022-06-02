@@ -4507,6 +4507,21 @@ void Isolate::UpdateNoElementsProtectorOnSetElement(Handle<JSObject> object) {
   Protectors::InvalidateNoElements(this);
 }
 
+void Isolate::UpdateMegaDOMProtectorOnSetPrototype() {
+  DisallowGarbageCollection no_gc;
+  if (!Protectors::IsMegaDOMIntact(this)) return;
+  Protectors::InvalidateMegaDOM(this);
+}
+
+bool Isolate::IsMegaDOMProtectorUsed() {
+  base::MutexGuard mutex(&megadom_protector_mutex_);
+  return is_megadom_protector_used_;
+}
+void Isolate::SetMegaDOMProtectorUsed() {
+  base::MutexGuard mutex(&megadom_protector_mutex_);
+  is_megadom_protector_used_ = true;
+}
+
 static base::RandomNumberGenerator* ensure_rng_exists(
     base::RandomNumberGenerator** rng, int seed) {
   if (*rng == nullptr) {
