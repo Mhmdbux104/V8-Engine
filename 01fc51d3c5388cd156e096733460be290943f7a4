@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a2f748_ce3981f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-02T08:27:23Z",
+      "side": 1,
+      "message": "liftoff LGTM, with one comment.",
+      "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23c091a5_8da77014",
@@ -31,6 +48,23 @@
       "writtenOn": "2022-06-02T01:45:49Z",
       "side": 1,
       "message": "As this is the only ternary op and we don\u0027t expect to add more SIMD ops, this doesn\u0027t need to be in a macro. This could be simplified to VisitI16x8DotI8x16I7x16S(Node* node){...}.",
+      "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e420dc5_7b3ca578",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-02T08:27:23Z",
+      "side": 1,
+      "message": "This seems to be dead code. Can we remove the whole result_lane_kind, as long as we don\u0027t use it? Or just inline the whole function below, as Deepti proposed.",
       "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
