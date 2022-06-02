@@ -16,6 +16,23 @@
       "message": "Could you please help to review?",
       "revId": "2c6e9619513e9876ec54db61f42b6a5937e41c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72a6f88_731bf953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-06-02T09:56:57Z",
+      "side": 1,
+      "message": "Thanks Leszek for the review!",
+      "revId": "2c6e9619513e9876ec54db61f42b6a5937e41c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
