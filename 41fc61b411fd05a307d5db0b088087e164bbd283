@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0381dcf_9db2c656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-02T18:25:23Z",
+      "side": 1,
+      "message": "Hello again Camillo, would you please take a look at the small fix in patchset 2? Thanks!",
+      "revId": "41fc61b411fd05a307d5db0b088087e164bbd283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
