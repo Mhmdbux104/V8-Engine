@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f032605d_aee7cd21",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T18:24:12Z",
+      "side": 1,
+      "message": "You can use the `no_js_shared_memory` variant here, which checks among other things if the RO heap is shared.",
+      "revId": "4b34352138a8707062b084a5692b99b3c084fbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
