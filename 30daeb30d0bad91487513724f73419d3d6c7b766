@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0187624_3f52eba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T11:45:16Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad3959d_efba10cd",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T11:45:16Z",
+      "side": 1,
+      "message": "nit: these two, and `lengthTrackingWithOffset`, don\u0027t actually exist.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184933ea_a1d4a56b",
@@ -100,6 +140,75 @@
         "startChar": 0,
         "endLine": 124,
         "endChar": 77
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ab8cec_18fd30b4",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T11:45:16Z",
+      "side": 1,
+      "message": "So, for a TypedArray `ta`, the following two are equivalent:\n`(ta) \u003d\u003e { ta[Symbol.isConcatSpreadable] \u003d true; return [].concat(ta); }`\n`(ta) \u003d\u003e { let a \u003d []; a.length \u003d ta.length; a.__proto__\u003d ta; return [].concat(a); }`\n\n🤯",
+      "range": {
+        "startLine": 132,
+        "startChar": 26,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e69c67_0011d610",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T11:45:16Z",
+      "side": 1,
+      "message": "nit: these don\u0027t exist",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16115154_38682326",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-02T11:45:16Z",
+      "side": 1,
+      "message": "here, too, `...params` is never used by the callers",
+      "range": {
+        "startLine": 163,
+        "startChar": 13,
+        "endLine": 163,
+        "endChar": 19
       },
       "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
