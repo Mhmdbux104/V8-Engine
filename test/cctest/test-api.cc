@@ -24183,7 +24183,7 @@ TEST(CreateSyntheticModule) {
 TEST(CreateSyntheticModuleGC) {
   // Try to make sure that CreateSyntheticModule() deals well with a GC
   // happening during its execution.
-  i::FLAG_gc_interval = 10;
+  i::HeapAllocator::SetAllocationGcInterval(10);
   i::FLAG_inline_new = false;
 
   LocalContext env;
