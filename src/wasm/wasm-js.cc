@@ -15,6 +15,7 @@
 #include "src/base/logging.h"
 #include "src/base/overflowing-math.h"
 #include "src/base/platform/wrappers.h"
+#include "src/common/allow-deprecated.h"
 #include "src/common/assert-scope.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
@@ -89,13 +90,19 @@ class WasmStreaming::WasmStreamingImpl {
   }
 
   void SetClient(std::shared_ptr<Client> client) {
-    streaming_decoder_->SetModuleCompiledCallback(
+    streaming_decoder_->SetChunkTieredUpCallback(
         [client, streaming_decoder = streaming_decoder_](
             const std::shared_ptr<i::wasm::NativeModule>& native_module) {
           base::Vector<const char> url = streaming_decoder->url();
-          auto compiled_wasm_module =
-              CompiledWasmModule(native_module, url.begin(), url.size());
+          CompiledWasmModule compiled_wasm_module{native_module, url.begin(),
+                                                  url.size()};
+          // TODO(v8:12899): Remove {OnModuleCompiled}.
+          // Clients are expected to override one of {OnModuleCompiled} /
+          // {OnChunkTieredUp}. Thus we call both here.
+          START_ALLOW_USE_DEPRECATED();
           client->OnModuleCompiled(compiled_wasm_module);
+          END_ALLOW_USE_DEPRECATED();
+          client->OnChunkTieredUp(compiled_wasm_module);
         });
   }
 

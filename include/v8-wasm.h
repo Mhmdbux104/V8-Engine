@@ -136,11 +136,21 @@ class V8_EXPORT WasmStreaming final {
   class Client {
    public:
     virtual ~Client() = default;
+
     /**
      * Passes the fully compiled module to the client. This can be used to
      * implement code caching.
      */
-    virtual void OnModuleCompiled(CompiledWasmModule compiled_module) = 0;
+    V8_DEPRECATE_SOON("Use OnChunkTieredUp")
+    virtual void OnModuleCompiled(CompiledWasmModule) {}
+
+    /**
+     * Notifies the client that a new chunk of function has tiered up, and can
+     * now be cached.
+     * TODO(v8:12899): Remove default implementaiton to force clients to
+     * implement this.
+     */
+    virtual void OnChunkTieredUp(CompiledWasmModule) {}
   };
 
   explicit WasmStreaming(std::unique_ptr<WasmStreamingImpl> impl);
