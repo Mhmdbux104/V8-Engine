@@ -20,6 +20,7 @@
 namespace v8 {
 
 class Function;
+class Message;
 class Object;
 class PrimitiveArray;
 class Script;
@@ -291,6 +292,16 @@ class V8_EXPORT Module : public Data {
    */
   V8_WARN_UNUSED_RESULT Maybe<bool> SetSyntheticModuleExport(
       Isolate* isolate, Local<String> export_name, Local<Value> export_value);
+
+  /**
+   * Search the modules requested directly or indirectly by the specified
+   * module for any top-level await that has not yet resolved. If there is
+   * one, return an error message with the location of the stalled
+   * top-level await, otherwise return empty. An embedder may call this
+   * before exiting to improve error messages.
+   */
+  static MaybeLocal<Message> GetStalledTopLevelAwaitMessage(
+      Isolate* isolate, Local<Module> module);
 
   V8_INLINE static Module* Cast(Data* data);
 

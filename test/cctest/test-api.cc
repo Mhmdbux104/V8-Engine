@@ -24447,6 +24447,58 @@ TEST(ImportFromSyntheticModuleThrow) {
   CHECK(try_catch.HasCaught());
 }
 
+namespace {
+
+v8::MaybeLocal<Module> ResolveToStalledTLA(Local<Context>, Local<String>,
+                                           Local<FixedArray> assertions,
+                                           Local<Module>) {
+  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+  v8::ScriptOrigin origin(isolate, v8_str("stalled_tla.mjs"), 0, 0, false, -1,
+                          Local<Value>(), false, false, true);
+  v8::ScriptCompiler::Source source(v8_str("await new Promise(() => {});\n"),
+                                    origin);
+  return v8::ScriptCompiler::CompileModule(isolate, &source);
+}
+
+}  // namespace
+
+TEST(GetStalledTopLevelAwaitMessage) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::Isolate::Scope iscope(isolate);
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Context> context = v8::Context::New(isolate);
+  v8::Context::Scope cscope(context);
+
+  v8::ScriptOrigin origin(isolate, v8_str("root.mjs"), 0, 0, false, -1,
+                          Local<Value>(), false, false, true);
+  v8::ScriptCompiler::Source source(v8_str("import 'stalled_tla';"), origin);
+  Local<Module> root =
+      v8::ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+
+  CHECK(root->InstantiateModule(context, ResolveToStalledTLA).FromMaybe(false));
+
+  Local<v8::Promise> promise =
+      root->Evaluate(context).ToLocalChecked().As<v8::Promise>();
+  CHECK_EQ(promise->State(), v8::Promise::PromiseState::kPending);
+  isolate->PerformMicrotaskCheckpoint();
+  CHECK_EQ(promise->State(), v8::Promise::PromiseState::kPending);
+
+  v8::Local<v8::Message> message =
+      v8::Module::GetStalledTopLevelAwaitMessage(isolate, root)
+          .ToLocalChecked();
+
+  CHECK(message->Get()->StrictEquals(
+      v8_str("Top-level await promise never resolved")));
+  CHECK(message->GetScriptResourceName()->StrictEquals(
+      v8_str("stalled_tla.mjs")));
+  CHECK(message->GetSourceLine(context).ToLocalChecked()->StrictEquals(
+      v8_str("await new Promise(() => {});")));
+  CHECK_EQ(message->GetLineNumber(context).ToChecked(), 1);
+  CHECK_EQ(message->GetStartColumn(context).ToChecked(), 0);
+  CHECK_EQ(message->GetEndColumn(context).ToChecked(), 1);
+}
+
 // Tests that the code cache does not confuse the same source code compiled as a
 // script and as a module.
 TEST(CodeCacheModuleScriptMismatch) {

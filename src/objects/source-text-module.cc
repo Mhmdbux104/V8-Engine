@@ -1186,5 +1186,63 @@ void SourceTextModule::Reset(Isolate* isolate,
   module->set_dfs_ancestor_index(-1);
 }
 
+MaybeHandle<JSMessageObject> SourceTextModule::GetStalledTopLevelAwaitMessage(
+    Isolate* isolate, Handle<SourceTextModule> module) {
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  UnorderedModuleSet visited(&zone);
+  Handle<SourceTextModule> found;
+  if (!InnerGetStalledTopLevelAwaitModule(isolate, module, &visited)
+           .ToHandle(&found)) {
+    return {};
+  }
+  CHECK(found->code().IsJSGeneratorObject());
+  Handle<JSGeneratorObject> code(JSGeneratorObject::cast(found->code()),
+                                 isolate);
+  CHECK(code->input_or_debug_pos().IsSmi());
+  int code_offset = Smi::ToInt(code->input_or_debug_pos());
+  Handle<SharedFunctionInfo> shared(found->GetSharedFunctionInfo(), isolate);
+  // The stored bytecode offset is relative to a different base than what
+  // is used in the source position table, hence the subtraction.
+  code_offset -= BytecodeArray::kHeaderSize - kHeapObjectTag;
+
+  Handle<Object> script(shared->script(), isolate);
+  MessageLocation location =
+      MessageLocation(Handle<Script>::cast(script), shared, code_offset);
+  return MessageHandler::MakeMessageObject(
+      isolate, MessageTemplate::kTopLevelAwaitStalled, &location,
+      isolate->factory()->null_value(), Handle<FixedArray>());
+}
+
+// static
+MaybeHandle<SourceTextModule>
+SourceTextModule::InnerGetStalledTopLevelAwaitModule(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    UnorderedModuleSet* visited) {
+  // If it's a module that is waiting for no other modules but itself,
+  // it's what we are looking for. Return it.
+  if (!module->HasPendingAsyncDependencies() && module->IsAsyncEvaluating()) {
+    return module;
+  }
+  // The module isn't what we are looking for, continue looking in the graph.
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  int length = requested_modules->length();
+  for (int i = 0; i < length; ++i) {
+    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+                                    isolate);
+    if (requested_module->IsSourceTextModule() &&
+        visited->insert(requested_module).second) {
+      Handle<SourceTextModule> source_text_module(
+          SourceTextModule::cast(*requested_module), isolate);
+      Handle<SourceTextModule> found;
+      if (InnerGetStalledTopLevelAwaitModule(isolate, source_text_module,
+                                             visited)
+              .ToHandle(&found)) {
+        return found;
+      }
+    }
+  }
+  return {};
+}
+
 }  // namespace internal
 }  // namespace v8
