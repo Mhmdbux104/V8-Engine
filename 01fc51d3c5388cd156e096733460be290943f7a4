@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268545a3_40476127",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-02T15:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c091a5_8da77014",
+      "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e420dc5_7b3ca578",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4a7b0a_4c885aac",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-02T15:53:35Z",
+      "side": 1,
+      "message": "Fixed by inlining, thanks!",
+      "parentUuid": "6e420dc5_7b3ca578",
+      "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b9edea3_7d45221d",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-06-02T01:45:49Z",
       "side": 1,
       "message": "Similar comment here as well, that we probably don\u0027t need an extra helper here as we don\u0027t expect to add more SIMD ops that would use it.",
+      "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7c4cea_1cf891a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-02T15:53:35Z",
+      "side": 1,
+      "message": "Inlined with a comment",
+      "parentUuid": "3b9edea3_7d45221d",
       "revId": "01fc51d3c5388cd156e096733460be290943f7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

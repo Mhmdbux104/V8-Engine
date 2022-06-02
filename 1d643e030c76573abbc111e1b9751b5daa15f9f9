@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7a476b_8f534eb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-02T15:53:35Z",
+      "side": 1,
+      "message": "Generic code for handling 3-dot vector ops was removed and inlined for I32x4DotI8x16I7x16AddS use-case",
+      "revId": "1d643e030c76573abbc111e1b9751b5daa15f9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
