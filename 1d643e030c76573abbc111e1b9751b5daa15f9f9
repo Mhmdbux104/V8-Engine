@@ -16,6 +16,46 @@
       "message": "Generic code for handling 3-dot vector ops was removed and inlined for I32x4DotI8x16I7x16AddS use-case",
       "revId": "1d643e030c76573abbc111e1b9751b5daa15f9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e67298d_c0694f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-02T16:01:35Z",
+      "side": 1,
+      "message": "Thanks, LGTM, one last comment.",
+      "revId": "1d643e030c76573abbc111e1b9751b5daa15f9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406e7423_1cc5ead2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-02T16:01:35Z",
+      "side": 1,
+      "message": "Please generally format comments as prose, see style guide: https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar\n\nIn this case, it means capitalizing the first character, and adding punctuation at the end.",
+      "range": {
+        "startLine": 4109,
+        "startChar": 0,
+        "endLine": 4110,
+        "endChar": 68
+      },
+      "revId": "1d643e030c76573abbc111e1b9751b5daa15f9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
