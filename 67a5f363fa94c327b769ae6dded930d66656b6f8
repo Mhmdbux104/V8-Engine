@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a74603e_e73c2c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-02T08:03:20Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "67a5f363fa94c327b769ae6dded930d66656b6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0830ba0_5d146c3f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-02T08:03:20Z",
+      "side": 1,
+      "message": "This occurs so frequently that I think there should be a helper function for it (also maybe there will be other similar symbols elsewhere which we don\u0027t want to serialize).\n\nLike\nif (!ShouldBeSerialized(key)) or\nif (MapKeyShouldBeIgnored(key)) or something like that.",
+      "range": {
+        "startLine": 605,
+        "startChar": 8,
+        "endLine": 605,
+        "endChar": 58
+      },
+      "revId": "67a5f363fa94c327b769ae6dded930d66656b6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a90645_5de79633",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-class.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-02T08:03:20Z",
+      "side": 1,
+      "message": "This CL should also make static properties in the class work, doesn\u0027t it? If yes, could you add tests for that too? Do static methods also work now? If these 2 don\u0027t work yet, why not? :)",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 35
+      },
+      "revId": "67a5f363fa94c327b769ae6dded930d66656b6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
