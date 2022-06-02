@@ -16,6 +16,24 @@
       "message": "Hi Shu-yu,\n\nThis test is failing on PPC and S390 on this check:\n```\nDCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());  \n``` \nWe don\u0027t have shared cage implemented yet and was wondering if we should just skip the test or it needs more investigations?",
       "revId": "7ff18575608512dfe01140681edc65f2639da314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc81e401_bd290bed",
+        "filename": "test/unittests/js-atomics/js-atomics-mutex-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-02T14:58:15Z",
+      "side": 1,
+      "message": "Skipping sgtm, though L80 of that test has `if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;` How come it\u0027s running on PPC if that DCHECK is failing?",
+      "parentUuid": "16a4f1e2_4da99de1",
+      "revId": "7ff18575608512dfe01140681edc65f2639da314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
