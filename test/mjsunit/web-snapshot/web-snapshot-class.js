@@ -118,3 +118,60 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   assertEquals([1, 2], Foo.key4);
   assertEquals({ "key": "value" }, Foo.key5 );
 })();
+
+(function TestClassWithStaticMethods() {
+  function createObjects() {
+    globalThis.Foo = class Foo {
+      static foo() {
+        return "foo"
+      }
+    };
+  }
+  const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  assertEquals('foo', Foo.foo());
+})();
+
+(async function TestClassWithStaticAsyncMethods() {
+  function createObjects() {
+    globalThis.Foo = class Foo {
+      static async foo() {
+        await Promise.resolve(1);
+        return "foo"
+      }
+    };
+  }
+  const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  assertEquals("foo", await Foo.foo());
+})();
+
+(function TestClassWithStaticGeneratorMethods() {
+  function createObjects() {
+    globalThis.Foo = class Foo {
+      static *foo() {
+        yield "foo1"
+        return "foo2"
+      }
+    };
+  }
+  const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  const foo = Foo.foo()
+  assertEquals("foo1", foo.next().value);
+  assertEquals("foo2", foo.next().value);
+  assertEquals(true, foo.next().done);
+})();
+
+(async function TestClassWithStaticAsyncGeneratorMethods() {
+  function createObjects() {
+    globalThis.Foo = class Foo {
+      static async *foo() {
+        yield "foo1"
+        return "foo2"
+      }
+    };
+  }
+  const { Foo } = takeAndUseWebSnapshot(createObjects, ['Foo']);
+  const foo = Foo.foo()
+  assertEquals("foo1", (await foo.next()).value);
+  assertEquals("foo2", (await foo.next()).value);
+  assertEquals(true, (await foo.next()).done);
+})();
