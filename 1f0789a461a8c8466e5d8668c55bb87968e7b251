@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54309bc9_b54fee4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-03T13:19:43Z",
+      "side": 1,
+      "message": "I like the last one best, but I don\u0027t feel strongly about it.\n\n(I\u0027m not so happy with the term \"Chunk\" here because to me that sounds like \"we\u0027re processing the module one chunk at a time, here\u0027s one of the chunks\", whereas \"OnFunctionsHaveTieredUp\" more clearly says \"here are some functions that have tiered up recently, there may or may not be more later\".)",
+      "parentUuid": "7e4fc760_94a5e963",
+      "revId": "1f0789a461a8c8466e5d8668c55bb87968e7b251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce19c5bb_d7194120",
