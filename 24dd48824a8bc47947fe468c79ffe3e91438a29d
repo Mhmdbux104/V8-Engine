@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3e5c95_6f5ac6fa",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-03T04:42:04Z",
+      "side": 1,
+      "message": "Yes, this might be useful to have in AdvancedReducer.",
+      "parentUuid": "b39c06c6_d7cb6073",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1877875_9723bef2",
@@ -111,6 +135,30 @@
       "writtenOn": "2022-06-02T10:38:26Z",
       "side": 1,
       "message": "nit: you could add a comment like /*object_can_be_null*/ directly after the boolean, although your comment above is very helpful.",
+      "range": {
+        "startLine": 141,
+        "startChar": 48,
+        "endLine": 141,
+        "endChar": 53
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edd5fba_9d3a1c8b",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-03T04:42:04Z",
+      "side": 1,
+      "message": "Other languages allow you to do name function parameters, in C++ we need comments...",
+      "parentUuid": "e1877875_9723bef2",
       "range": {
         "startLine": 141,
         "startChar": 48,
@@ -144,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8e6f54_9caced69",
+        "filename": "src/compiler/wasm-gc-operator-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-03T04:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2657c896_f4e99f9e",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06634496_34098a17",
@@ -167,6 +239,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c72262a_5b4c9371",
+        "filename": "src/compiler/wasm-gc-operator-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-03T04:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06634496_34098a17",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8757da09_e9216726",
@@ -180,6 +276,30 @@
       "writtenOn": "2022-06-02T17:12:24Z",
       "side": 1,
       "message": "Is there a particular reason why `object`\u0027s `FirstEffectIndex` is not replaced? Is it just not necessary? Maybe add a brief comment, mostly to document that it\u0027s not an oversight.",
+      "range": {
+        "startLine": 128,
+        "startChar": 47,
+        "endLine": 128,
+        "endChar": 64
+      },
+      "revId": "24dd48824a8bc47947fe468c79ffe3e91438a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c6b459_403bcedf",
+        "filename": "src/compiler/wasm-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-03T04:42:04Z",
+      "side": 1,
+      "message": "The reason is that `node` has no effect output, therefore `object` already has the correct effect input (`previous effect`). This is because AssertNotNull gets lowered to a trap conditional, which also has no effect output. This is probably not correct and I have fixing it in my long list of TODOs.",
+      "parentUuid": "8757da09_e9216726",
       "range": {
         "startLine": 128,
         "startChar": 47,
