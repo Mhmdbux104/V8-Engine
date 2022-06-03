@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1449b791_10fa21e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-03T18:12:52Z",
+      "side": 1,
+      "message": "Hi Marja,\n\nThe newly added test `typedarray-resizablearraybuffer-array-methods.js` is taking about 45 seconds to execute on ppc simulator and timesout (runs normally on ppc native). Before skipping it I wanted to ask if this is expected?",
+      "revId": "efadd2d0a22c5b46059127512135eccfc29e5a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
