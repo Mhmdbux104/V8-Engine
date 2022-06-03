@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88d09fb_1dab750d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T12:47:45Z",
+      "side": 1,
+      "message": "lgtm\n\nThere won\u0027t be code reviews in the next 2 weeks, if you write some CLs, I\u0027ll have a look at them after I\u0027m back",
+      "revId": "263fc2812cfe3f0478836711ab3f37e844d9a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff04e92a_47ad72f2",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-class.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T12:47:45Z",
+      "side": 1,
+      "message": "Nit: here and elsewhere: only \u0027 as per coding style https://google.github.io/styleguide/jsguide.html#features-strings-use-single-quotes",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "263fc2812cfe3f0478836711ab3f37e844d9a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49b3f01_db76baea",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-class.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T12:47:45Z",
+      "side": 1,
+      "message": "Does this work, as in, if it returns something different, does the test fail? We\u0027ve had quite a many problems with async tests.",
+      "range": {
+        "startLine": 144,
+        "startChar": 22,
+        "endLine": 144,
+        "endChar": 38
+      },
+      "revId": "263fc2812cfe3f0478836711ab3f37e844d9a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
