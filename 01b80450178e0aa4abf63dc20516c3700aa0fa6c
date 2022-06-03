@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a89aa4_99f4a05b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9717,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-03T18:33:38Z",
+      "side": 1,
+      "message": "const std:set\u003cUnit\u003e\u0026 ...",
+      "range": {
+        "startLine": 9717,
+        "startChar": 4,
+        "endLine": 9717,
+        "endChar": 36
+      },
+      "revId": "01b80450178e0aa4abf63dc20516c3700aa0fa6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982284af_850e7135",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9778,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-03T18:33:38Z",
+      "side": 1,
+      "message": "This seems to be the only call to ToLimitedTemporalDuration in the spec. Is there any reason that AO is more general than just handling this specific set of disallowed fields?",
+      "revId": "01b80450178e0aa4abf63dc20516c3700aa0fa6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
