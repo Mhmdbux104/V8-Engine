@@ -7,7 +7,9 @@
 #include <cstdio>
 #include <cstring>
 
+#include "include/v8-function.h"
 #include "src/base/build_config.h"
+#include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #ifdef V8_TARGET_OS_LINUX
@@ -237,4 +239,45 @@ TEST(StackTest, StackVariableInBounds) {
 #endif  // !V8_OS_FUCHSIA
 
 }  // namespace base
+
+namespace internal {
+
+using PlatformTest = TestWithContext;
+
+#ifdef V8_CC_GNU
+
+static uintptr_t sp_addr = 0;
+
+void GetStackPointerCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  GET_STACK_POINTER_TO(sp_addr);
+  args.GetReturnValue().Set(v8::Integer::NewFromUnsigned(
+      args.GetIsolate(), static_cast<uint32_t>(sp_addr)));
+}
+
+TEST_F(PlatformTest, StackAlignment) {
+  v8::Local<v8::ObjectTemplate> global_template =
+      v8::ObjectTemplate::New(isolate());
+  global_template->Set(
+      isolate(), "get_stack_pointer",
+      v8::FunctionTemplate::New(isolate(), GetStackPointerCallback));
+
+  TryRunJS(
+      "function foo() {"
+      "  return get_stack_pointer();"
+      "}");
+
+  v8::Local<v8::Object> global_object = context()->Global();
+  v8::Local<v8::Function> foo = v8::Local<v8::Function>::Cast(
+      global_object->Get(isolate()->GetCurrentContext(), NewString("foo"))
+          .ToLocalChecked());
+
+  v8::Local<v8::Value> result =
+      foo->Call(isolate()->GetCurrentContext(), global_object, 0, nullptr)
+          .ToLocalChecked();
+  CHECK_EQ(0u, result->Uint32Value(isolate()->GetCurrentContext()).FromJust() %
+                   base::OS::ActivationFrameAlignment());
+}
+#endif  // V8_CC_GNU
+
+}  // namespace internal
 }  // namespace v8
