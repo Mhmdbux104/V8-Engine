@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a55476c_a66fa1c2",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T08:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad3959d_efba10cd",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184933ea_a1d4a56b",
@@ -122,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1c9b3f_c431d112",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T08:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd08653_e1853d86",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9cfa44_65bf7529",
@@ -135,6 +183,30 @@
       "writtenOn": "2022-06-01T23:55:37Z",
       "side": 1,
       "message": "clown smiley emoji",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 77
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440c9bae_60577115",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T08:58:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c9cfa44_65bf7529",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -191,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20298a54_bf913b80",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T08:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e69c67_0011d610",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16115154_38682326",
@@ -204,6 +300,30 @@
       "writtenOn": "2022-06-02T11:45:16Z",
       "side": 1,
       "message": "here, too, `...params` is never used by the callers",
+      "range": {
+        "startLine": 163,
+        "startChar": 13,
+        "endLine": 163,
+        "endChar": 19
+      },
+      "revId": "30daeb30d0bad91487513724f73419d3d6c7b766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50e0d42_8e7dae47",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-array-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-03T08:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16115154_38682326",
       "range": {
         "startLine": 163,
         "startChar": 13,
