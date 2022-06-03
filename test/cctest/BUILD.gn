@@ -18,6 +18,16 @@ v8_executable("cctest") {
 
   deps = [ ":cctest_sources" ]
 
+  public_deps = [
+    ":cctest_headers",
+    "..:common_test_headers",
+    "../..:v8_for_testing",
+    "../..:v8_libbase",
+    "../..:v8_libplatform",
+    "../../tools/debug_helper:v8_debug_helper",
+    "//build/win:default_exe_manifest",
+  ]
+
   data_deps = [ "../../tools:v8_testrunner" ]
 
   data = [
@@ -337,15 +347,7 @@ v8_source_set("cctest_sources") {
     ":cctest_sources_config",
   ]
 
-  public_deps = [
-    ":cctest_headers",
-    "..:common_test_headers",
-    "../..:v8_for_testing",
-    "../..:v8_libbase",
-    "../..:v8_libplatform",
-    "../../tools/debug_helper:v8_debug_helper",
-    "//build/win:default_exe_manifest",
-  ]
+  public_deps = []
 
   if (v8_enable_webassembly) {
     sources += [
