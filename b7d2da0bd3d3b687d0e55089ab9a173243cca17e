@@ -121,6 +121,24 @@
       "parentUuid": "5b3997df_08476fa0",
       "revId": "b7d2da0bd3d3b687d0e55089ab9a173243cca17e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e71eae3_7563ac9e",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-06-03T10:53:16Z",
+      "side": 1,
+      "message": "Sure that\u0027s fine too, won\u0027t make a huge diff.",
+      "parentUuid": "e72d03dd_d90f8598",
+      "revId": "b7d2da0bd3d3b687d0e55089ab9a173243cca17e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
