@@ -52,6 +52,24 @@
       "parentUuid": "039bcdc0_f056a6f5",
       "revId": "efadd2d0a22c5b46059127512135eccfc29e5a8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f4c42c_197d73a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-04T12:17:34Z",
+      "side": 1,
+      "message": "On arm64 sim debug it takes 20-45 mins to complete these new tests: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8812381091722751665/+/u/Check/durations\n\nI\u0027ll disable the tests on debug sim builds: https://chromium-review.googlesource.com/c/v8/v8/+/3689570",
+      "parentUuid": "ba7e71c1_574d1ee5",
+      "revId": "efadd2d0a22c5b46059127512135eccfc29e5a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
