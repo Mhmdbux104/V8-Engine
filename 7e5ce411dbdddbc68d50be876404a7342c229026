@@ -16,6 +16,40 @@
       "message": "Hi Deepti, Could you please help take a look at this change? Thanks!",
       "revId": "7e5ce411dbdddbc68d50be876404a7342c229026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c5000b_8f88e13a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3787,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-04T05:34:09Z",
+      "side": 1,
+      "message": "Extra new line.",
+      "revId": "7e5ce411dbdddbc68d50be876404a7342c229026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62d0c0a_7b6b8b33",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-04T05:34:09Z",
+      "side": 1,
+      "message": "Remove new line here as well.",
+      "revId": "7e5ce411dbdddbc68d50be876404a7342c229026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
