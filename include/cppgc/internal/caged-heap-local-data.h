@@ -83,11 +83,8 @@ static_assert(sizeof(AgeTable) == 1 * api_constants::kMB,
 #endif  // CPPGC_YOUNG_GENERATION
 
 struct CagedHeapLocalData final {
-  CagedHeapLocalData(HeapBase&, PageAllocator&);
+  explicit CagedHeapLocalData(PageAllocator&);
 
-  bool is_incremental_marking_in_progress = false;
-  bool is_young_generation_enabled = false;
-  HeapBase& heap_base;
 #if defined(CPPGC_YOUNG_GENERATION)
   AgeTable age_table;
 #endif

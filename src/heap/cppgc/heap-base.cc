@@ -128,7 +128,7 @@ void HeapBase::EnableGenerationalGC() {
   // Notify the global flag that the write barrier must always be enabled.
   YoungGenerationEnabler::Enable();
   // Enable young generation for the current heap.
-  caged_heap().EnableGenerationalGC();
+  is_young_generation_enabled_ = true;
   generation_support_ = GenerationSupport::kYoungAndOldGenerations;
 }
 
@@ -174,10 +174,9 @@ void HeapBase::Terminate() {
 
 #if defined(CPPGC_YOUNG_GENERATION)
   if (generational_gc_supported()) {
-    DCHECK(caged_heap().local_data().is_young_generation_enabled);
     DCHECK_EQ(GenerationSupport::kYoungAndOldGenerations, generation_support_);
-
-    caged_heap().local_data().is_young_generation_enabled = false;
+    DCHECK(IsYoungGenerationEnabled());
+    is_young_generation_enabled_ = false;
     generation_support_ = GenerationSupport::kSingleGeneration;
     YoungGenerationEnabler::Disable();
   }
