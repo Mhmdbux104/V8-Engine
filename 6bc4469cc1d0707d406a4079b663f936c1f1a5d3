@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ae81d5_f031376b",
+        "filename": "include/cppgc/internal/base-page-handle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-05T19:15:27Z",
+      "side": 1,
+      "message": "This could be better named though..",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "6bc4469cc1d0707d406a4079b663f936c1f1a5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6eb574_fcf226a9",
+        "filename": "include/cppgc/internal/caged-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-05T19:15:27Z",
+      "side": 1,
+      "message": "And maybe this one. In the followup CL this class will have the static variable that points to the cage base.",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "6bc4469cc1d0707d406a4079b663f936c1f1a5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
