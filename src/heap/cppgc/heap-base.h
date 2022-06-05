@@ -8,6 +8,7 @@
 #include <memory>
 #include <set>
 
+#include "include/cppgc/heap-handle.h"
 #include "include/cppgc/heap-statistics.h"
 #include "include/cppgc/heap.h"
 #include "include/cppgc/internal/persistent-node.h"
@@ -59,12 +60,6 @@ class OverrideEmbedderStackStateScope;
 }  // namespace testing
 
 class Platform;
-
-class V8_EXPORT HeapHandle {
- private:
-  HeapHandle() = default;
-  friend class internal::HeapBase;
-};
 
 namespace internal {
 
@@ -234,6 +229,12 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   void set_name_of_unnamed_object(HeapObjectNameForUnnamedObject value) {
     name_for_unnamed_object_ = value;
   }
+
+  void set_incremental_marking_in_progress(bool value) {
+    is_incremental_marking_in_progress_ = value;
+  }
+
+  using HeapHandle::is_incremental_marking_in_progress;
 
  protected:
   enum class GenerationSupport : uint8_t {
