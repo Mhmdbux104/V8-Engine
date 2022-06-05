@@ -9,8 +9,10 @@
 #include <memory>
 #include <set>
 
+#include "include/cppgc/internal/caged-heap.h"
 #include "include/cppgc/platform.h"
 #include "src/base/bounded-page-allocator.h"
+#include "src/base/lazy-instance.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/virtual-memory.h"
 
@@ -18,7 +20,6 @@ namespace cppgc {
 namespace internal {
 
 struct CagedHeapLocalData;
-class HeapBase;
 class BasePage;
 class LargePage;
 
@@ -40,12 +41,7 @@ class CagedHeap final {
            ~(kCagedHeapReservationAlignment - 1);
   }
 
-  static bool IsWithinNormalPageReservation(const void* address) {
-    return OffsetFromAddress(address) < kCagedHeapNormalPageReservationSize;
-  }
-
-  CagedHeap(HeapBase& heap, PageAllocator& platform_allocator);
-  ~CagedHeap();
+  static CagedHeap& Instance();
 
   CagedHeap(const CagedHeap&) = delete;
   CagedHeap& operator=(const CagedHeap&) = delete;
@@ -78,6 +74,8 @@ class CagedHeap final {
   }
 
   bool IsOnHeap(const void* address) const {
+    DCHECK_EQ(reserved_area_.address(),
+              reinterpret_cast<void*>(CagedHeapBase::GetBase()));
     return reinterpret_cast<void*>(BaseFromAddress(address)) ==
            reserved_area_.address();
   }
@@ -85,6 +83,15 @@ class CagedHeap final {
   void* base() const { return reserved_area_.address(); }
 
  private:
+  friend class v8::base::LeakyObject<CagedHeap>;
+  friend class HeapBase;
+
+  static void InitializeIfNeeded(PageAllocator&);
+
+  explicit CagedHeap(PageAllocator& platform_allocator);
+
+  static CagedHeap* instance_;
+
   const VirtualMemory reserved_area_;
   std::unique_ptr<AllocatorType> normal_page_bounded_allocator_;
   std::unique_ptr<AllocatorType> large_page_bounded_allocator_;

@@ -195,7 +195,8 @@ bool WriteBarrierTypeForCagedHeapPolicy::IsMarking(
   // Also set caged heap start here to avoid another call immediately after
   // checking IsMarking().
 #if defined(CPPGC_YOUNG_GENERATION)
-  params.start = reinterpret_cast<uintptr_t>(heap_base.caged_heap().base());
+  // TODO: Remove.
+  params.start = CagedHeapBase::GetBase();
 #endif  // !CPPGC_YOUNG_GENERATION
   return is_marking;
 }

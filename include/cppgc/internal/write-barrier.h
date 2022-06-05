@@ -169,12 +169,11 @@ class V8_EXPORT WriteBarrierTypeForCagedHeapPolicy final {
   static V8_INLINE WriteBarrier::Type GetNoSlot(const void* value,
                                                 WriteBarrier::Params& params,
                                                 HeapHandleCallback) {
-    if (!TryGetCagedHeap(value, value, params)) {
-      return WriteBarrier::Type::kNone;
-    }
+    const bool within_cage = CagedHeapBase::IsWithinCage(value);
+    if (!within_cage) return WriteBarrier::Type::kNone;
 
-    BasePageHandle* page = CagedHeapBase::LookupPageFromInnerPointer(
-        params.start, const_cast<void*>(value));
+    BasePageHandle* page =
+        CagedHeapBase::LookupPageFromInnerPointer(const_cast<void*>(value));
 
     HeapHandle& heap_handle = page->heap_handle();
     if (V8_UNLIKELY(heap_handle.is_incremental_marking_in_progress())) {
@@ -186,29 +185,6 @@ class V8_EXPORT WriteBarrierTypeForCagedHeapPolicy final {
 
   template <WriteBarrier::ValueMode value_mode>
   struct ValueModeDispatch;
-
-  static V8_INLINE bool TryGetCagedHeap(const void* slot, const void* value,
-                                        WriteBarrier::Params& params) {
-    // The compiler must fold these checks into a single one.
-    if (!value || value == kSentinelPointer) return false;
-
-    // Now we are certain that |value| points within the cage.
-    const uintptr_t real_cage_base =
-        reinterpret_cast<uintptr_t>(value) &
-        ~(api_constants::kCagedHeapReservationAlignment - 1);
-
-    const uintptr_t cage_base_from_slot =
-        reinterpret_cast<uintptr_t>(slot) &
-        ~(api_constants::kCagedHeapReservationAlignment - 1);
-
-    // If |cage_base_from_slot| is different from |real_cage_base|, the slot
-    // must be on stack, bail out.
-    if (V8_UNLIKELY(real_cage_base != cage_base_from_slot)) return false;
-
-    // Otherwise, set params.start and return.
-    params.start = real_cage_base;
-    return true;
-  }
 
   // Returns whether marking is in progress. If marking is not in progress
   // sets the start of the cage accordingly.
@@ -227,11 +203,14 @@ struct WriteBarrierTypeForCagedHeapPolicy::ValueModeDispatch<
     if (V8_LIKELY(!WriteBarrier::IsEnabled()))
       return SetAndReturnType<WriteBarrier::Type::kNone>(params);
 
-    const bool within_cage = TryGetCagedHeap(slot, value, params);
+    const bool within_cage = CagedHeapBase::AreWithinCage(slot, value);
     if (!within_cage) return WriteBarrier::Type::kNone;
 
-    BasePageHandle* page = CagedHeapBase::LookupPageFromInnerPointer(
-        params.start, const_cast<void*>(value));
+    // TODO: Remove.
+    params.start = CagedHeapBase::GetBase();
+
+    BasePageHandle* page =
+        CagedHeapBase::LookupPageFromInnerPointer(const_cast<void*>(value));
 
     HeapHandle& heap_handle = page->heap_handle();
     if (V8_LIKELY(!heap_handle.is_incremental_marking_in_progress())) {
@@ -266,6 +245,7 @@ struct WriteBarrierTypeForCagedHeapPolicy::ValueModeDispatch<
 #if defined(CPPGC_YOUNG_GENERATION)
     HeapHandle& handle = callback();
     if (V8_LIKELY(!IsMarking(handle, params))) {
+      // TODO: Rework.
       // params.start is populated by IsMarking().
       if (!handle.is_young_generation_enabled()) {
         return WriteBarrier::Type::kNone;
