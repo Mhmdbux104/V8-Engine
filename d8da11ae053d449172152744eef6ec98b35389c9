@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80657fd9_464c491d",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-05T22:24:50Z",
+      "side": 0,
+      "message": "With state variables in API we can now address this and similar TODOs. I\u0027ll do it in one of the followups.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 53
+      },
+      "revId": "d8da11ae053d449172152744eef6ec98b35389c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25f33c54_d694fb03",
         "filename": "src/heap/cppgc/heap-base.h",
         "patchSetId": 6
