@@ -2746,17 +2746,13 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
     DCHECK(destination->IsFPStackSlot());
     UseScratchRegisterScope temps(tasm());
     Register scratch = temps.Acquire();
-    MemOperand src0 = g.ToMemOperand(source);
-    MemOperand src1(src0.base(), src0.offset() + kIntSize);
-    MemOperand dst0 = g.ToMemOperand(destination);
-    MemOperand dst1(dst0.base(), dst0.offset() + kIntSize);
     FPURegister scratch_d = kScratchDoubleReg;
-    __ Fld_d(scratch_d, dst0);  // Save destination in temp_1.
-    __ Ld_w(scratch, src0);  // Then use scratch to copy source to destination.
-    __ St_w(scratch, dst0);
-    __ Ld_w(scratch, src1);
-    __ St_w(scratch, dst1);
-    __ Fst_d(scratch_d, src0);
+    MemOperand src = g.ToMemOperand(source);
+    MemOperand dst = g.ToMemOperand(destination);
+    __ Fld_d(scratch_d, src);
+    __ Ld_d(scratch, dst);
+    __ Fst_d(scratch_d, dst);
+    __ St_d(scratch, src);
   } else {
     // No other combinations are possible.
     UNREACHABLE();
