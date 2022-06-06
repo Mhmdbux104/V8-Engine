@@ -10612,8 +10612,6 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
 
 namespace {
 
-enum class Arithmetic { kAdd, kSubtract };
-
 // #sec-temporal-adddurationtoorsubtractdurationfromplaintime
 MaybeHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
     Isolate* isolate, Arithmetic operation,
