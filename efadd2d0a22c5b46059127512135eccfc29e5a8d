@@ -70,6 +70,24 @@
       "parentUuid": "ba7e71c1_574d1ee5",
       "revId": "efadd2d0a22c5b46059127512135eccfc29e5a8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6555ce57_b578fd91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-06T12:29:41Z",
+      "side": 1,
+      "message": "Thanks Igor. We are also seeing the issue on the simulator release build (45 seconds) tho only on ppc sim, will skip them for now.",
+      "parentUuid": "90f4c42c_197d73a0",
+      "revId": "efadd2d0a22c5b46059127512135eccfc29e5a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
