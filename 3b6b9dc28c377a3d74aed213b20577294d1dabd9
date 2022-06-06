@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c913d87_a64c9559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-06T15:39:00Z",
+      "side": 1,
+      "message": "Thanks for the feedback!",
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3058a594_c695bd2c",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3771d681_9942d49c",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-06T15:39:00Z",
+      "side": 1,
+      "message": "Okay, that makes sense. Thanks!",
+      "parentUuid": "3058a594_c695bd2c",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 64
+      },
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2ecd5b2_6aa65b0c",
         "filename": "include/v8-script.h",
         "patchSetId": 1
@@ -37,6 +78,30 @@
       "writtenOn": "2022-06-02T07:55:52Z",
       "side": 1,
       "message": "definitely have to come up with better naming for this 😊",
+      "range": {
+        "startLine": 527,
+        "startChar": 9,
+        "endLine": 527,
+        "endChar": 22
+      },
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0636d32_dab71074",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-06T15:39:00Z",
+      "side": 1,
+      "message": "Agreed 😊. All of the names I\u0027ve come up with are terrible. I like the word \"finalize\", but it already means some other things. I also considered names based on when it must be called (RunFollowUpWorkAfterSourceTextIsProvided), but they\u0027re quite a mouthful.\n\nPerhaps the problem is that I was deliberately trying to be unspecific about what happens internally in this step. If we get rid of that requirement, MergeWithExistingScript sounds okay to me. Comments would need to be adjusted so that the API here explains what merging is and why we should do it, but that\u0027s probably clearer anyway than \"please run this mystery extra step on a background thread\".\n\nWhat do you think? Any other suggestions?",
+      "parentUuid": "a2ecd5b2_6aa65b0c",
       "range": {
         "startLine": 527,
         "startChar": 9,
