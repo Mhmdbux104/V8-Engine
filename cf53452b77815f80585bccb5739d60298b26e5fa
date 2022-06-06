@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b1f1d9_8618051a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-06-06T03:10:14Z",
+      "side": 1,
+      "message": "Thanks Deepti for reviewing this patch! Change has been made in patchset 4 based on the comments.",
+      "revId": "cf53452b77815f80585bccb5739d60298b26e5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
