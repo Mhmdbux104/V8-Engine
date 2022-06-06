@@ -16,6 +16,23 @@
       "message": "ptal - even if we unify the lengths, we should keep both checks here anyway, to protect from future problems if they diverge again. (This protects against diverging in both directions.)",
       "revId": "b63aa73362759c01d0108a348e5ee9068e517318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5a0ea7_10c8884f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-06T22:54:16Z",
+      "side": 1,
+      "message": "lgtm for now. I\u0027d still like to equalize the max lengths in the longer term. WDYT about _lowering_ `JSArrayBuffer::kMaxByteLength` to 2^32 on 64bit archs instead of raising `JSTypedArray::kMaxLength`?",
+      "revId": "b63aa73362759c01d0108a348e5ee9068e517318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
