@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea2585d_d048b685",
+        "filename": "test/unittests/base/platform/platform-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T08:58:16Z",
+      "side": 1,
+      "message": "This can probably be \"StackTest\" like the others.",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 19
+      },
+      "revId": "960f72feb1eaaf3076189b7048b3d34967bc556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44c1a95_b052b2f6",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T08:58:16Z",
+      "side": 1,
+      "message": "I think you can now remove the cctest version of this?",
+      "range": {
+        "startLine": 464,
+        "startChar": 8,
+        "endLine": 464,
+        "endChar": 28
+      },
+      "revId": "960f72feb1eaaf3076189b7048b3d34967bc556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
