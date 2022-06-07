@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "871195f8_e5b19357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-07T10:16:39Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "a990224e5b13da487e7ea11720933a858420383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "436ba9b0_594f4594",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-06-07T10:01:09Z",
       "side": 1,
       "message": "nit: Does it make sense to have a helper for `graph()-\u003eNewNode(common()-\u003eInt32Constant(n))` and sets the type on the return value?",
+      "range": {
+        "startLine": 851,
+        "startChar": 18,
+        "endLine": 851,
+        "endChar": 30
+      },
+      "revId": "a990224e5b13da487e7ea11720933a858420383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6c4386_b3c427d4",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-07T10:16:39Z",
+      "side": 1,
+      "message": "It would be used 5 times by my count, so it\u0027s fine either way. I would like to submit this soon because it has been marked as a release blocker.",
+      "parentUuid": "436ba9b0_594f4594",
       "range": {
         "startLine": 851,
         "startChar": 18,
