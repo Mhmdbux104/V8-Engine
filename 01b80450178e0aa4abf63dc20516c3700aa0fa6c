@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ba11f6_e1080f21",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9717,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-07T01:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a89aa4_99f4a05b",
+      "range": {
+        "startLine": 9717,
+        "startChar": 4,
+        "endLine": 9717,
+        "endChar": 36
+      },
+      "revId": "01b80450178e0aa4abf63dc20516c3700aa0fa6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982284af_850e7135",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "good point. I recently proposed Editorial change the spec to refactor the common algorithm of Temporal.Instant.prototype.add and Temporal.Instant.prototype.subtract  into AddDurationToOrSubtractDurationFromInstant so not a while ago the  ToLimitedTemporalDuration is called by Temporal.Instant.prototype.add and Temporal.Instant.prototype.subtract. I probably could suggest another editorial PR to just move the logic of ToLimitedTemporalDuration into AddDurationToOrSubtractDurationFromInstant instead.\n\nsee https://github.com/tc39/proposal-temporal/pull/2253",
       "parentUuid": "982284af_850e7135",
+      "revId": "01b80450178e0aa4abf63dc20516c3700aa0fa6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ef5ded_577374ce",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9778,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-07T01:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46f5ed9_138cbbb1",
       "revId": "01b80450178e0aa4abf63dc20516c3700aa0fa6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
