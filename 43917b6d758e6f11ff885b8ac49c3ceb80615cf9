@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a82596_0df9d91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T19:20:59Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at the BigInt math stuff yet, want to get clear on the int64 stuff first.",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb01eb2_f10508b4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 11948,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T19:20:59Z",
+      "side": 1,
+      "message": "This isn\u0027t the same thing as infinity at all. My read of the spec is that it\u0027s valid for ToTemporalRoundingIncrement to return something out of int64_t range. But I\u0027m not sure if that makes any sense in the domain. Can you shed more light here?\n\nDepending on the answer here I think it might make more sense to create a separate GetNumberOptionAsDouble() helper instead of switching the existing int one to use int64. I might like that more anyway, as it avoids all those static_casts to int which are hard to audit for safety.",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3f7437_b95d0e98",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12074,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T19:20:59Z",
+      "side": 1,
+      "message": "As below, I think a switch() is better here than having to have all these DCHECKs to make the enum indexing safe.",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fe9a4f_93282773",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12167,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T19:20:59Z",
+      "side": 1,
+      "message": "Rather than all these DCHECKs, using a switch seems like a much more straightforward way to safely convert an enum to a maximum:\n\n```\nint64_t maximum;\nswitch (smallest_unit) {\n  case Unit::kHour:\n    maximum \u003d 24;\n    break;\n  ...\n  default:\n    UNREACHABLE();\n}\n```\n\nAlso happens to match the spec text.",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cf162f_72723a30",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T19:20:59Z",
+      "side": 1,
+      "message": "Please explain that (and why) this is changing in the CL description (if you do keep this change, that is).",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
