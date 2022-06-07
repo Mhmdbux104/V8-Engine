@@ -115,7 +115,8 @@ class BasicMarkingState : public MarkingStateBase {
 
   inline void RegisterWeakReferenceIfNeeded(const void*, TraceDescriptor,
                                             WeakCallback, const void*);
-  inline void RegisterWeakCallback(WeakCallback, const void*);
+  inline void RegisterWeakCallback(WeakCallback, const void*,
+                                   bool can_parallelize = false);
 
   void RegisterMovableReference(const void** slot) {
     if (!movable_slots_worklist_) return;
@@ -139,7 +140,8 @@ class BasicMarkingState : public MarkingStateBase {
   void Publish() {
     MarkingStateBase::Publish();
     previously_not_fully_constructed_worklist_.Publish();
-    weak_callback_worklist_.Publish();
+    main_thread_weak_callback_worklist_.Publish();
+    parallel_weak_callback_worklist_.Publish();
     write_barrier_worklist_.Publish();
     concurrent_marking_bailout_worklist_.Publish();
     discovered_ephemeron_pairs_worklist_.Publish();
@@ -151,8 +153,13 @@ class BasicMarkingState : public MarkingStateBase {
   previously_not_fully_constructed_worklist() {
     return previously_not_fully_constructed_worklist_;
   }
-  MarkingWorklists::WeakCallbackWorklist::Local& weak_callback_worklist() {
-    return weak_callback_worklist_;
+  MarkingWorklists::WeakCallbackWorklist::Local&
+  main_thread_weak_callback_worklist() {
+    return main_thread_weak_callback_worklist_;
+  }
+  MarkingWorklists::WeakCallbackWorklist::Local&
+  parallel_weak_callback_worklist() {
+    return parallel_weak_callback_worklist_;
   }
   MarkingWorklists::WriteBarrierWorklist::Local& write_barrier_worklist() {
     return write_barrier_worklist_;
@@ -201,7 +208,10 @@ class BasicMarkingState : public MarkingStateBase {
 
   MarkingWorklists::PreviouslyNotFullyConstructedWorklist::Local
       previously_not_fully_constructed_worklist_;
-  MarkingWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
+  MarkingWorklists::WeakCallbackWorklist::Local
+      main_thread_weak_callback_worklist_;
+  MarkingWorklists::WeakCallbackWorklist::Local
+      parallel_weak_callback_worklist_;
   MarkingWorklists::WriteBarrierWorklist::Local write_barrier_worklist_;
   MarkingWorklists::ConcurrentMarkingBailoutWorklist::Local
       concurrent_marking_bailout_worklist_;
@@ -229,7 +239,10 @@ BasicMarkingState::BasicMarkingState(HeapBase& heap,
     : MarkingStateBase(heap, marking_worklists),
       previously_not_fully_constructed_worklist_(
           marking_worklists.previously_not_fully_constructed_worklist()),
-      weak_callback_worklist_(marking_worklists.weak_callback_worklist()),
+      main_thread_weak_callback_worklist_(
+          marking_worklists.main_thread_weak_callback_worklist()),
+      parallel_weak_callback_worklist_(
+          marking_worklists.parallel_weak_callback_worklist()),
       write_barrier_worklist_(marking_worklists.write_barrier_worklist()),
       concurrent_marking_bailout_worklist_(
           marking_worklists.concurrent_marking_bailout_worklist()),
@@ -258,13 +271,18 @@ void BasicMarkingState::RegisterWeakReferenceIfNeeded(
   if (!header.IsInConstruction<AccessMode::kAtomic>() &&
       header.IsMarked<AccessMode::kAtomic>())
     return;
-  RegisterWeakCallback(weak_callback, parameter);
+  RegisterWeakCallback(weak_callback, parameter, true);
 }
 
 void BasicMarkingState::RegisterWeakCallback(WeakCallback callback,
-                                             const void* object) {
+                                             const void* object,
+                                             bool can_parallelize) {
   DCHECK_NOT_NULL(callback);
-  weak_callback_worklist_.Push({callback, object});
+  if (can_parallelize) {
+    parallel_weak_callback_worklist_.Push({callback, object});
+  } else {
+    main_thread_weak_callback_worklist_.Push({callback, object});
+  }
 }
 
 void BasicMarkingState::RegisterWeakContainer(HeapObjectHeader& header) {
