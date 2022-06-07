@@ -329,6 +329,47 @@ void MarkerBase::FinishMarking(MarkingConfig::StackState stack_state) {
   LeaveAtomicPause();
 }
 
+void MarkerBase::DrainoutWeakCallbackList(
+    MarkingWorklists::WeakCallbackWorklist::Local& local,
+    LivenessBroker& broker) {
+  MarkingWorklists::WeakCallbackItem item;
+  while (local.Pop(&item)) {
+    item.callback(broker, item.parameter);
+#if defined(CPPGC_YOUNG_GENERATION)
+    if (heap().generational_gc_supported())
+      heap().remembered_set().AddWeakCallback(item);
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+  }
+}
+
+class WeakCallbackJobTask : public cppgc::JobTask {
+ public:
+  static constexpr size_t kMaxNumTasks = 8;
+  WeakCallbackJobTask(MarkerBase* marker,
+                      MarkingWorklists::WeakCallbackWorklist* callback_worklist,
+                      LivenessBroker& broker)
+      : marker_(marker),
+        callback_worklist_(callback_worklist),
+        broker_(broker) {}
+
+  void Run(JobDelegate* delegate) override {
+    StatsCollector::EnabledConcurrentScope stats_scope(
+        marker_->heap().stats_collector(),
+        StatsCollector::kConcurrentWeakCallback);
+    MarkingWorklists::WeakCallbackWorklist::Local local(callback_worklist_);
+    marker_->DrainoutWeakCallbackList(local, broker_);
+  }
+
+  size_t GetMaxConcurrency(size_t worker_count) const override {
+    return std::min(kMaxNumTasks, callback_worklist_->Size());
+  }
+
+ private:
+  MarkerBase* marker_;
+  MarkingWorklists::WeakCallbackWorklist* callback_worklist_;
+  LivenessBroker& broker_;
+};
+
 void MarkerBase::ProcessWeakness() {
   DCHECK_EQ(MarkingConfig::MarkingType::kAtomic, config_.marking_type);
 
@@ -362,15 +403,20 @@ void MarkerBase::ProcessWeakness() {
   }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
-  MarkingWorklists::WeakCallbackItem item;
-  MarkingWorklists::WeakCallbackWorklist::Local& local =
-      mutator_marking_state_.weak_callback_worklist();
-  while (local.Pop(&item)) {
-    item.callback(broker, item.parameter);
-#if defined(CPPGC_YOUNG_GENERATION)
-    if (heap().generational_gc_supported())
-      heap().remembered_set().AddWeakCallback(item);
-#endif  // defined(CPPGC_YOUNG_GENERATION)
+  std::unique_ptr<cppgc::JobHandle> job_handle = platform_->PostJob(
+      cppgc::TaskPriority::kUserBlocking,
+      std::make_unique<WeakCallbackJobTask>(
+          this, marking_worklists_.parallel_weak_callback_worklist(), broker));
+
+  DrainoutWeakCallbackList(
+      mutator_marking_state_.main_thread_weak_callback_worklist(), broker);
+
+  // Concurrent may be disallowed in some test.
+  if (job_handle) {
+    job_handle->Join();
+  } else {
+    DrainoutWeakCallbackList(
+        mutator_marking_state_.parallel_weak_callback_worklist(), broker);
   }
 
   // Weak callbacks should not add any new objects for marking.

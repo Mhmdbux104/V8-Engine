@@ -110,6 +110,9 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // - LeaveAtomicPause()
   void FinishMarking(MarkingConfig::StackState);
 
+  void DrainoutWeakCallbackList(
+      MarkingWorklists::WeakCallbackWorklist::Local& local,
+      LivenessBroker& broker);
   void ProcessWeakness();
 
   bool JoinConcurrentMarkingIfNeeded();
