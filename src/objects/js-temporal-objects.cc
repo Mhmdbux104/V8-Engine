@@ -11479,6 +11479,156 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalZonedDateTime::ToPlainMonthDay(
       "Temporal.ZonedDateTime.prototype.toPlainMonthDay");
 }
 
+namespace {
+
+// #sec-temporal-temporalzoneddatetimetostring
+MaybeHandle<String> TemporalZonedDateTimeToString(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+    Precision precision, ShowCalendar show_calendar,
+    ShowTimeZone show_time_zone, ShowOffset show_offset, double increment,
+    Unit unit, RoundingMode rounding_mode, const char* method) {
+  // 5. Let ns be ? RoundTemporalInstant(zonedDateTime.[[Nanoseconds]],
+  // increment, unit, roundingMode).
+  Handle<BigInt> ns;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, ns,
+      RoundTemporalInstant(isolate,
+                           handle(zoned_date_time->nanoseconds(), isolate),
+                           increment, unit, rounding_mode),
+      String);
+
+  // 6. Let timeZone be zonedDateTime.[[TimeZone]].
+  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  // 7. Let instant be ! CreateTemporalInstant(ns).
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, instant, temporal::CreateTemporalInstant(isolate, ns), String);
+
+  // 8. Let isoCalendar be ! GetISO8601Calendar().
+  Handle<JSTemporalCalendar> iso_calendar =
+      temporal::GetISO8601Calendar(isolate);
+
+  // 9. Let temporalDateTime be ?
+  // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
+  // isoCalendar).
+  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date_time,
+      temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
+                                                   iso_calendar, method),
+      String);
+  // 10. Let dateTimeString be ?
+  // TemporalDateTimeToString(temporalDateTime.[[ISOYear]],
+  // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]],
+  // temporalDateTime.[[ISOHour]], temporalDateTime.[[ISOMinute]],
+  // temporalDateTime.[[ISOSecond]], temporalDateTime.[[ISOMillisecond]],
+  // temporalDateTime.[[ISOMicrosecond]], temporalDateTime.[[ISONanosecond]],
+  // isoCalendar, precision, "never").
+  Handle<String> calendar_str;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_str,
+                             Object::ToString(isolate, iso_calendar), String);
+  Handle<String> date_time_string;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time_string,
+      TemporalDateTimeToString(
+          isolate, temporal_date_time->iso_year(),
+          temporal_date_time->iso_month(), temporal_date_time->iso_day(),
+          temporal_date_time->iso_hour(), temporal_date_time->iso_minute(),
+          temporal_date_time->iso_second(),
+          temporal_date_time->iso_millisecond(),
+          temporal_date_time->iso_microsecond(),
+          temporal_date_time->iso_nanosecond(), calendar_str, precision,
+          ShowCalendar::kNever),
+      String);
+
+  IncrementalStringBuilder builder(isolate);
+  builder.AppendString(date_time_string);
+
+  // 11. If showOffset is "never", then
+  if (show_offset == ShowOffset::kNever) {
+    // a. Let offsetString be the empty String.
+    // 12. Else,
+  } else {
+    // a. Let offsetNs be ? GetOffsetNanosecondsFor(timeZone, instant).
+    Maybe<int64_t> maybe_offset_ns =
+        GetOffsetNanosecondsFor(isolate, time_zone, instant, method);
+    MAYBE_RETURN(maybe_offset_ns, Handle<String>());
+    int64_t offset_ns = maybe_offset_ns.FromJust();
+    // b. Let offsetString be ! FormatISOTimeZoneOffsetString(offsetNs).
+    Handle<String> time_zone_string;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, time_zone_string,
+        FormatISOTimeZoneOffsetString(isolate, offset_ns), String);
+    builder.AppendString(time_zone_string);
+  }
+
+  // 13. If showTimeZone is "never", then
+  if (show_time_zone == ShowTimeZone::kNever) {
+    // a. Let timeZoneString be the empty String.
+    // 14. Else,
+  } else {
+    // a. Let timeZoneID be ? ToString(timeZone).
+    Handle<String> time_zone_id;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone_id,
+                               Object::ToString(isolate, time_zone), String);
+    // b. Let timeZoneString be the string-concatenation of the code unit 0x005B
+    // (LEFT SQUARE BRACKET), timeZoneID, and the code unit 0x005D (RIGHT SQUARE
+    // BRACKET).
+    builder.AppendCStringLiteral("[");
+    builder.AppendString(time_zone_id);
+    builder.AppendCStringLiteral("]");
+  }
+  // 15. Let calendarID be ? ToString(zonedDateTime.[[Calendar]]).
+  Handle<String> calendar_id;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_id,
+      Object::ToString(
+          isolate, Handle<JSReceiver>(zoned_date_time->calendar(), isolate)),
+      String);
+
+  // 16. Let calendarString be ! FormatCalendarAnnotation(calendarID,
+  // showCalendar).
+  Handle<String> calendar_string;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_string,
+      FormatCalendarAnnotation(isolate, calendar_id, show_calendar), String);
+  builder.AppendString(calendar_string);
+  // 17. Return the string-concatenation of dateTimeString, offsetString,
+  // timeZoneString, and calendarString.
+  return builder.Finish();
+}
+
+// #sec-temporal-temporalzoneddatetimetostring
+MaybeHandle<String> TemporalZonedDateTimeToString(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+    Precision precision, ShowCalendar show_calendar,
+    ShowTimeZone show_time_zone, ShowOffset show_offset, const char* method) {
+  // 1. Assert: Type(zonedDateTime) is Object and zonedDateTime has an
+  // [[InitializedTemporalZonedDateTime]] internal slot.
+  // 2. If increment is not present, set it to 1.
+  // 3. If unit is not present, set it to "nanosecond".
+  // 4. If roundingMode is not present, set it to "trunc".
+  return TemporalZonedDateTimeToString(
+      isolate, zoned_date_time, precision, show_calendar, show_time_zone,
+      show_offset, 1, Unit::kNanosecond, RoundingMode::kTrunc, method);
+}
+
+}  // namespace
+// #sec-temporal.zoneddatetime.prototype.tojson
+MaybeHandle<String> JSTemporalZonedDateTime::ToJSON(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Let zonedDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(zonedDateTime,
+  // [[InitializedTemporalZonedDateTime]]).
+  // 3. Return ? TemporalZonedDateTimeToString(zonedDateTime, "auto", "auto",
+  // "auto", "auto").
+  return TemporalZonedDateTimeToString(
+      isolate, zoned_date_time, Precision::kAuto, ShowCalendar::kAuto,
+      ShowTimeZone::kAuto, ShowOffset::kAuto,
+      "Temporal.ZonedDateTime.prototype.toJSON");
+}
+
 // #sec-temporal.now.zoneddatetime
 MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Now(
     Isolate* isolate, Handle<Object> calendar_like,
