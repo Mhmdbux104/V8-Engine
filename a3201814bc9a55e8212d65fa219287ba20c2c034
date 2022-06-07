@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c514d0_e6f2d1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-07T15:55:17Z",
+      "side": 1,
+      "message": "At lunch today we decided for the beautiful new name \"MoreFunctionsCanBeSerializedCallback\". Also it was brought up that the whole Client is not needed if all we need is the single callback.\nHence I updated this CL to use the new name, and just deprecate the whole WasmStreaming::Client.\n\nFYI, this is the chromium-side change: https://crrev.com/c/3692107\n\nI won\u0027t land this before the branch cut, as we are in an API-freeze period, so take your time with reviewing :) ",
+      "revId": "a3201814bc9a55e8212d65fa219287ba20c2c034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
