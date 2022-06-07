@@ -217,7 +217,6 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
   constexpr BasicMember(std::nullptr_t) {}           // NOLINT
   BasicMember(SentinelPointer s) : MemberBase(s) {}  // NOLINT
   BasicMember(T* raw) : MemberBase(raw) {            // NOLINT
-    InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
   BasicMember(T& raw) : BasicMember(&raw) {}  // NOLINT
@@ -230,13 +229,18 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
   BasicMember(SentinelPointer s, AtomicInitializerTag atomic)
       : MemberBase(s, atomic) {}
   BasicMember(T* raw, AtomicInitializerTag atomic) : MemberBase(raw, atomic) {
-    InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
   BasicMember(T& raw, AtomicInitializerTag atomic)
       : BasicMember(&raw, atomic) {}
   // Copy ctor.
+#if defined(DEBUG)
   BasicMember(const BasicMember& other) : BasicMember(other.GetRawStorage()) {}
+#else   // !defined(DEBUG)
+  // Make sure Member is trivially-copy-constructible so that the ABI can treat
+  // Member as a pointer.
+  BasicMember(const BasicMember& other) = default;
+#endif  // // !defined(DEBUG)
   // Allow heterogeneous construction.
   template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
             typename OtherCheckingPolicy,
@@ -246,10 +250,14 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
                         OtherCheckingPolicy>& other)
       : BasicMember(other.GetRawStorage()) {}
   // Move ctor.
+#if defined(DEBUG)
   BasicMember(BasicMember&& other) noexcept
-      : BasicMember(other.GetRawStorage()) {
-    other.Clear();
-  }
+      : BasicMember(other.GetRawStorage()) {}
+#else   // !defined(DEBUG)
+  // Make sure Member is trivially-move-constructible so that the ABI can treat
+  // Member as a pointer.
+  BasicMember(BasicMember&& other) noexcept = default;
+#endif  // // !defined(DEBUG)
   // Allow heterogeneous move construction.
   template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
             typename OtherCheckingPolicy,
@@ -364,7 +372,6 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
 
  private:
   explicit BasicMember(RawStorage raw) : MemberBase(raw) {
-    InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
 
@@ -379,9 +386,6 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
     return static_cast<const T*>(MemberBase::GetRawAtomic());
   }
 
-  void InitializingWriteBarrier() const {
-    WriteBarrierPolicy::InitializingBarrier(GetRawSlot(), GetRaw());
-  }
   void AssigningWriteBarrier() const {
     WriteBarrierPolicy::AssigningBarrier(GetRawSlot(), GetRaw());
   }

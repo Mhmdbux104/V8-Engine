@@ -27,10 +27,6 @@ class WeakMemberTag;
 class UntracedMemberTag;
 
 struct DijkstraWriteBarrierPolicy {
-  static void InitializingBarrier(const void*, const void*) {
-    // Since in initializing writes the source object is always white, having no
-    // barrier doesn't break the tri-color invariant.
-  }
   static void AssigningBarrier(const void* slot, const void* value) {
     WriteBarrier::Params params;
     switch (WriteBarrier::GetWriteBarrierType(slot, value, params)) {
@@ -47,7 +43,6 @@ struct DijkstraWriteBarrierPolicy {
 };
 
 struct NoWriteBarrierPolicy {
-  static void InitializingBarrier(const void*, const void*) {}
   static void AssigningBarrier(const void*, const void*) {}
 };
 

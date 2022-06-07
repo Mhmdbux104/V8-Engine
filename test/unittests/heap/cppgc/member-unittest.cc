@@ -53,16 +53,11 @@ static_assert(IsUntracedMemberTypeV<UntracedMember<GCed>>,
 static_assert(!IsUntracedMemberTypeV<int>, "int must not be UntracedMember.");
 
 struct CustomWriteBarrierPolicy {
-  static size_t InitializingWriteBarriersTriggered;
   static size_t AssigningWriteBarriersTriggered;
-  static void InitializingBarrier(const void* slot, const void* value) {
-    ++InitializingWriteBarriersTriggered;
-  }
   static void AssigningBarrier(const void* slot, const void* value) {
     ++AssigningWriteBarriersTriggered;
   }
 };
-size_t CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered = 0;
 size_t CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered = 0;
 
 using MemberWithCustomBarrier =
@@ -364,27 +359,21 @@ TEST_F(MemberTest, EqualityTest) {
 }
 
 TEST_F(MemberTest, WriteBarrierTriggered) {
-  CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered = 0;
   CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered = 0;
   GCed* gced = MakeGarbageCollected<GCed>(GetAllocationHandle());
   MemberWithCustomBarrier member1 = gced;
-  EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(0u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member1 = gced;
-  EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member1 = nullptr;
-  EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   MemberWithCustomBarrier member2 = nullptr;
   // No initializing barriers for std::nullptr_t.
-  EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member2 = kSentinelPointer;
   EXPECT_EQ(kSentinelPointer, member2.Get());
   EXPECT_EQ(kSentinelPointer, member2);
   // No initializing barriers for pointer sentinel.
-  EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member2.Swap(member1);
   EXPECT_EQ(3u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
