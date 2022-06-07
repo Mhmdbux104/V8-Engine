@@ -10480,6 +10480,158 @@ MaybeHandle<Oddball> JSTemporalPlainTime::Equals(
   return isolate->factory()->true_value();
 }
 
+namespace {
+
+// #sec-temporal-totemporalroundingincrement
+Maybe<int64_t> ToTemporalRoundingIncrement(
+    Isolate* isolate, Handle<JSReceiver> normalized_options, int64_t dividend,
+    bool dividend_is_defined, bool inclusive) {
+  int64_t maximum;
+  // 1. If dividend is undefined, then
+  if (!dividend_is_defined) {
+    // a. Let maximum be +∞.
+    maximum = std::numeric_limits<int64_t>::max();
+    // 2. Else if inclusive is true, then
+  } else if (inclusive) {
+    // a. Let maximum be 𝔽(dividend).
+    maximum = dividend;
+    // 3. Else if dividend is more than 1, then
+  } else if (dividend > 1) {
+    // a. Let maximum be 𝔽(dividend-1).
+    maximum = dividend - 1;
+    // 4. Else,
+  } else {
+    // a. Let maximum be 1.
+    maximum = 1;
+  }
+  // 5. Let increment be ? GetOption(normalizedOptions, "roundingIncrement", «
+  // Number », empty, 1).
+  // 6. If increment < 1 or increment > maximum, throw a RangeError exception.
+  // 7. Set increment to floor(ℝ(increment)).
+  int64_t increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, increment,
+      GetNumberOption(isolate, normalized_options,
+                      isolate->factory()->roundingIncrement_string(), 1L,
+                      maximum, 1L),
+      Nothing<int64_t>());
+
+  // 8. If dividend is not undefined and dividend modulo increment is not zero,
+  // then
+  if ((dividend_is_defined) && ((dividend % increment) != 0)) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), Nothing<int64_t>());
+  }
+  // 9. Return increment.
+  return Just(increment);
+}
+
+}  // namespace
+
+// #sec-temporal.plaintime.prototype.round
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> round_to_obj) {
+  const char* method_name = "Temporal.PlainTime.prototype.round";
+  Factory* factory = isolate->factory();
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. If roundTo is undefined, then
+  if (round_to_obj->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalPlainTime);
+  }
+
+  Handle<JSReceiver> round_to;
+  // 4. If Type(roundTo) is String, then
+  if (round_to_obj->IsString()) {
+    // a. Let paramString be roundTo.
+    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. Perform ! CreateDataPropertyOrThrow(roundTo, "_smallestUnit_",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+  } else {
+    // 5. Set roundTo to ? GetOptionsObject(roundTo).
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, round_to,
+                               GetOptionsObject(isolate, round_to_obj, method),
+                               JSTemporalPlainTime);
+  }
+
+  // 5. Let smallestUnit be ? ToSmallestTemporalUnit(roundTo, « "year", "month",
+  // "week", "day" », undefined).
+  Unit smallest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, smallest_unit,
+      ToSmallestTemporalUnit(
+          isolate, round_to,
+          std::set<Unit>({Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay}),
+          Unit::kNotPresent, method_name),
+      Handle<JSTemporalPlainTime>());
+
+  // 6. If smallestUnit is undefined, throw a RangeError exception.
+  if (smallest_unit == Unit::kNotPresent) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                    JSTemporalPlainTime);
+  }
+  // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
+                             method_name),
+      Handle<JSTemporalPlainTime>());
+
+  double maximum;
+  switch (smallest_unit) {
+    // 8. If smallestUnit is "hour", then
+    case Unit::kHour:
+      // a. Let maximum be 24.
+      maximum = 24;
+      break;
+    // 9. Else if smallestUnit is "minute" or "second", then
+    case Unit::kMinute:
+    case Unit::kSecond:
+      // a. Let maximum be 60.
+      maximum = 60;
+      break;
+    // 10. Else,
+    default:
+      // a. Let maximum be 1000.
+      maximum = 1000;
+      break;
+  }
+  // 11. Let roundingIncrement be ? ToTemporalRoundingIncrement(roundTo,
+  // maximum, false).
+  int64_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      ToTemporalRoundingIncrement(isolate, round_to, maximum, true, false),
+      Handle<JSTemporalInstant>());
+
+  // 12. Let result be ! RoundTime(temporalTime.[[ISOHour]],
+  // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
+  // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
+  // temporalTime.[[ISONanosecond]], roundingIncrement, smallestUnit,
+  // roundingMode).
+  DateTimeRecordCommon result = RoundTime(
+      isolate, {temporal_time->iso_hour(), temporal_time->iso_minute(),
+      temporal_time->iso_second(), temporal_time->iso_millisecond(),
+      temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
+      rounding_increment, smallest_unit, rounding_mode);
+  // 13. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]).
+  return CreateTemporalTime(isolate, result.time);
+}
+
 // #sec-temporal.plaintime.prototype.with
 MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
     Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
