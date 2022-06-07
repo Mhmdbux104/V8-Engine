@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "92a40d5ac91becaf06aa95cd309d026ee77a1072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d7a9f7_90c92b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T17:52:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "92a40d5ac91becaf06aa95cd309d026ee77a1072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce10e2f2_c5fe84aa",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12082,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-07T17:52:57Z",
+      "side": 1,
+      "message": "Nit: no need for these extra parens here around the `!\u003d` comparisons.",
+      "range": {
+        "startLine": 12082,
+        "startChar": 6,
+        "endLine": 12082,
+        "endChar": 7
+      },
+      "revId": "92a40d5ac91becaf06aa95cd309d026ee77a1072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
