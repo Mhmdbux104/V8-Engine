@@ -593,7 +593,7 @@ class WasmGraphBuilder {
                                                      wasm::WasmCodePosition,
                                                      EnforceBoundsCheck);
 
-  Node* CheckBoundsAndAlignment(int8_t access_size, Node* index,
+  std::pair<Node*, BoundsCheckResult> CheckBoundsAndAlignment(int8_t access_size, Node* index,
                                 uint64_t offset, wasm::WasmCodePosition);
 
   const Operator* GetSafeLoadOperator(int offset, wasm::ValueType type);

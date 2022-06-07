@@ -1067,32 +1067,42 @@ struct MachineOperatorGlobalCache {
   MACHINE_REPRESENTATION_LIST(STORE)
 #undef STORE
 
-#define ATOMIC_LOAD(Type)                                           \
-  struct Word32SeqCstLoad##Type##Operator                           \
+#define ATOMIC_LOAD_WITH_KIND(Type, Kind)                           \
+  struct Word32SeqCstLoad##Type##Kind##Operator                     \
       : public Operator1<AtomicLoadParameters> {                    \
-    Word32SeqCstLoad##Type##Operator()                              \
+    Word32SeqCstLoad##Type##Kind##Operator()                        \
         : Operator1<AtomicLoadParameters>(                          \
               IrOpcode::kWord32AtomicLoad, Operator::kEliminatable, \
               "Word32AtomicLoad", 2, 1, 1, 1, 1, 0,                 \
               AtomicLoadParameters(MachineType::Type(),             \
-                                   AtomicMemoryOrder::kSeqCst)) {}  \
+                                   AtomicMemoryOrder::kSeqCst,      \
+                                   MemoryAccessKind::k##Kind)) {}   \
   };                                                                \
-  Word32SeqCstLoad##Type##Operator kWord32SeqCstLoad##Type;
+  Word32SeqCstLoad##Type##Kind##Operator kWord32SeqCstLoad##Type##Kind;
+#define ATOMIC_LOAD(Type)             \
+  ATOMIC_LOAD_WITH_KIND(Type, Normal) \
+  ATOMIC_LOAD_WITH_KIND(Type, Protected)
   ATOMIC_TYPE_LIST(ATOMIC_LOAD)
+#undef ATOMIC_LOAD_WITH_KIND
 #undef ATOMIC_LOAD
 
-#define ATOMIC_LOAD(Type)                                           \
-  struct Word64SeqCstLoad##Type##Operator                           \
+#define ATOMIC_LOAD_WITH_KIND(Type, Kind)                           \
+  struct Word64SeqCstLoad##Type##Kind##Operator                     \
       : public Operator1<AtomicLoadParameters> {                    \
-    Word64SeqCstLoad##Type##Operator()                              \
+    Word64SeqCstLoad##Type##Kind##Operator()                        \
         : Operator1<AtomicLoadParameters>(                          \
               IrOpcode::kWord64AtomicLoad, Operator::kEliminatable, \
               "Word64AtomicLoad", 2, 1, 1, 1, 1, 0,                 \
               AtomicLoadParameters(MachineType::Type(),             \
-                                   AtomicMemoryOrder::kSeqCst)) {}  \
+                                   AtomicMemoryOrder::kSeqCst,      \
+                                   MemoryAccessKind::k##Kind)) {}   \
   };                                                                \
-  Word64SeqCstLoad##Type##Operator kWord64SeqCstLoad##Type;
+  Word64SeqCstLoad##Type##Kind##Operator kWord64SeqCstLoad##Type##Kind;
+#define ATOMIC_LOAD(Type)             \
+  ATOMIC_LOAD_WITH_KIND(Type, Normal) \
+  ATOMIC_LOAD_WITH_KIND(Type, Protected)
   ATOMIC_U64_TYPE_LIST(ATOMIC_LOAD)
+#undef ATOMIC_LOAD_WITH_KIND
 #undef ATOMIC_LOAD
 
 #define ATOMIC_STORE(Type)                                                 \
@@ -1662,12 +1672,17 @@ const Operator* MachineOperatorBuilder::MemBarrier() {
 
 const Operator* MachineOperatorBuilder::Word32AtomicLoad(
     AtomicLoadParameters params) {
-#define CACHED_LOAD(Type)                               \
+#define CACHED_LOAD_WITH_KIND(Type, Kind)               \
   if (params.representation() == MachineType::Type() && \
-      params.order() == AtomicMemoryOrder::kSeqCst) {   \
-    return &cache_.kWord32SeqCstLoad##Type;             \
+      params.order() == AtomicMemoryOrder::kSeqCst &&   \
+      params.kind() == MemoryAccessKind::k##Kind) {     \
+    return &cache_.kWord32SeqCstLoad##Type##Kind;       \
   }
+#define CACHED_LOAD(Type) \
+  CACHED_LOAD_WITH_KIND(Type, Normal) \
+  CACHED_LOAD_WITH_KIND(Type, Protected)
   ATOMIC_TYPE_LIST(CACHED_LOAD)
+#undef CACHED_LOAD_WITH_KIND
 #undef CACHED_LOAD
 
 #define LOAD(Type)                                            \
@@ -1779,12 +1794,17 @@ const Operator* MachineOperatorBuilder::Word32AtomicXor(MachineType type) {
 
 const Operator* MachineOperatorBuilder::Word64AtomicLoad(
     AtomicLoadParameters params) {
-#define CACHED_LOAD(Type)                               \
+#define CACHED_LOAD_WITH_KIND(Type, Kind)               \
   if (params.representation() == MachineType::Type() && \
-      params.order() == AtomicMemoryOrder::kSeqCst) {   \
-    return &cache_.kWord64SeqCstLoad##Type;             \
+      params.order() == AtomicMemoryOrder::kSeqCst &&   \
+      params.kind() == MemoryAccessKind::k##Kind) {     \
+    return &cache_.kWord64SeqCstLoad##Type##Kind;       \
   }
+#define CACHED_LOAD(Type)             \
+  CACHED_LOAD_WITH_KIND(Type, Normal) \
+  CACHED_LOAD_WITH_KIND(Type, Protected)
   ATOMIC_U64_TYPE_LIST(CACHED_LOAD)
+#undef CACHED_LOAD_WITH_KIND
 #undef CACHED_LOAD
 
 #define LOAD(Type)                                            \
