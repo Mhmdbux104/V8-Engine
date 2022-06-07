@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053da64c_5c6bbfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-07T06:46:29Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "7c54919030a70a5bbc768b93d21c32cabd763e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be34b4ad_f7c49609",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-06-04T11:18:37Z",
       "side": 1,
       "message": "Here and below: WDYT about making this a template\u003cbool IsCodeSpaceAllocator\u003e parameter of the class? \nAre these methods performance critical? We might as well make fast paths of these methods inlinable.",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "7c54919030a70a5bbc768b93d21c32cabd763e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22692962_04b780f7",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-07T06:46:29Z",
+      "side": 1,
+      "message": "I think it\u0027s fine. These are only called quite infrequently, e.g. on GC or when starting incremental marking.",
+      "parentUuid": "be34b4ad_f7c49609",
       "range": {
         "startLine": 84,
         "startChar": 24,
