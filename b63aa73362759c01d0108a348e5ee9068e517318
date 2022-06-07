@@ -33,6 +33,24 @@
       "message": "lgtm for now. I\u0027d still like to equalize the max lengths in the longer term. WDYT about _lowering_ `JSArrayBuffer::kMaxByteLength` to 2^32 on 64bit archs instead of raising `JSTypedArray::kMaxLength`?",
       "revId": "b63aa73362759c01d0108a348e5ee9068e517318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0e6a8b_a364ec42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-07T12:18:14Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that just require checks in other places? We\u0027d then have to refuse `new Int16Array(kMaxLength)` because it would require an underlying buffer beyond `JSArrayBuffer::kMaxByteLength`.",
+      "parentUuid": "3a5a0ea7_10c8884f",
+      "revId": "b63aa73362759c01d0108a348e5ee9068e517318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
