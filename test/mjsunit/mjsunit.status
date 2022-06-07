@@ -1196,6 +1196,13 @@
   'whitespaces': [PASS, SLOW],
   'generated-transition-stub': [PASS, SLOW],
 }],  # 'simulator_run and (arch in [ppc64, s390x])'
+##############################################################################
+['simulator_run and (arch in [ppc64])', {
+
+  # take too long with the simulator only on ppc64.
+  'typedarray-growablesharedarraybuffer-array-methods': [SKIP],
+  'typedarray-resizablearraybuffer-array-methods': [SKIP],
+}],  # 'simulator_run and (arch in [ppc64])'
 
 ##############################################################################
 ['arch == ppc64', {
