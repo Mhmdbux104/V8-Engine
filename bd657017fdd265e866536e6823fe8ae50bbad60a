@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057cf4c6_8fbd0be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T12:24:56Z",
+      "side": 1,
+      "message": "Nice optimisation, just some comments (really the same comment multiple times)",
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b28bbe3_68a7f672",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T12:24:56Z",
+      "side": 1,
+      "message": "Why not a new register scope?",
+      "range": {
+        "startLine": 2100,
+        "startChar": 26,
+        "endLine": 2100,
+        "endChar": 41
+      },
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b916ef_59463d17",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T12:24:56Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 2592,
+        "startChar": 26,
+        "endLine": 2592,
+        "endChar": 41
+      },
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7968fec5_4bb80204",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6875,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-07T12:24:56Z",
+      "side": 1,
+      "message": "and here and the others.",
+      "range": {
+        "startLine": 6875,
+        "startChar": 26,
+        "endLine": 6875,
+        "endChar": 41
+      },
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
