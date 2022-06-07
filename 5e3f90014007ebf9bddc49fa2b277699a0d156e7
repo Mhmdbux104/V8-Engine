@@ -16,6 +16,23 @@
       "message": "Hi Shu, would you mind taking a look at this? Thank you!",
       "revId": "5e3f90014007ebf9bddc49fa2b277699a0d156e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c537de5_7b0e24db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-07T21:56:29Z",
+      "side": 1,
+      "message": "lgtm, thanks for doing the rename.",
+      "revId": "5e3f90014007ebf9bddc49fa2b277699a0d156e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
