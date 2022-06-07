@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd4571c_b546eac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "thanks! First round of reviews 😊",
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c07f78_67d48b11",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "nit: let\u0027s stick with size_t here",
+      "range": {
+        "startLine": 1650,
+        "startChar": 2,
+        "endLine": 1650,
+        "endChar": 8
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7885c1b_35ee2ec6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "much like the JSArrayBuffer, we should range check these",
+      "range": {
+        "startLine": 1679,
+        "startChar": 0,
+        "endLine": 1682,
+        "endChar": 57
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154f671e_7ab70d2c",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "Please also add a range check for the length \u003c JSTypedArray::kMaxLength",
+      "range": {
+        "startLine": 3316,
+        "startChar": 8,
+        "endLine": 3316,
+        "endChar": 34
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0f2166_4640449a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "I haven\u0027t fully double checked, but add a TODO to strictly verify that the bits are correct",
+      "range": {
+        "startLine": 3317,
+        "startChar": 0,
+        "endLine": 3317,
+        "endChar": 38
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4866972_e67c3885",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s fine if we just relay on the default initialisation here",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1cc16f_ffb40409",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-typed-array.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "nit: Can you also add a documenting checks for all variants:\n\n  assertNotSame(globalThis.int8Array, int8Array);\n  assertEquals(int8Array.length, 3);",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b97c42_84f10070",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-typed-array.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-07T08:50:43Z",
+      "side": 1,
+      "message": "Here and below, this should be reference equality (\u003d\u003d\u003d):\n\n  assertSame(array.buffer, array2.buffer);",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
