@@ -16,6 +16,23 @@
       "message": "Hi, I have rebased and updated this CL to address the previous reviews, as suggested in https://github.com/nodejs/node/issues/42868 - would you mind taking a look again? Thanks! (I noticed that it seems neis is no longer working on V8, though Gerrit doesn\u0027t allow me to remove reviewers who were already there).",
       "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120097a7_fd5a3dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-06-07T13:42:46Z",
+      "side": 1,
+      "message": "(Looks like I need to put myself on the reviewers list otherwise I don\u0027t get notifications)",
+      "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
