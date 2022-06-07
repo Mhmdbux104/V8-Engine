@@ -68,6 +68,8 @@ namespace internal {
   T(CannotFreeze, "Cannot freeze")                                             \
   T(CannotFreezeArrayBufferView,                                               \
     "Cannot freeze array buffer views with elements")                          \
+  T(CannotDeepFreezeObject, "Cannot DeepFreeze object of type % at %")         \
+  T(CannotDeepFreezeValue, "Cannot DeepFreeze non-const value at %")           \
   T(CannotSeal, "Cannot seal")                                                 \
   T(CannotWrap, "Cannot wrap target callable")                                 \
   T(CircularStructure, "Converting circular structure to JSON%")               \

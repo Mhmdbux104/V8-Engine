@@ -29405,3 +29405,153 @@ TEST(EmbedderInstanceTypes) {
       env->Global()->Get(env.local(), v8_str("x")).ToLocalChecked();
   CHECK_EQ(1, res->ToInt32(env.local()).ToLocalChecked()->Value());
 }
+
+TEST(DeepFreezeIncompatibleTypes) {
+  const int numCases = 4;
+  struct {
+    const char* script;
+    const char* exception;
+  } test_cases[numCases] = {{
+                                R"(
+      "use strict"
+      let foo = 1;
+    )",
+                                "TypeError: Cannot DeepFreeze non-const value "
+                                "at scriptcontext[1].foo"},
+                            {
+                                R"(
+      "use strict"
+      const foo = 1;
+      const generator = function*() {
+        yield 1;
+        yield 2;
+      }
+      const gen = generator();
+    )",
+                                "TypeError: Cannot DeepFreeze object of type "
+                                "Generator at scriptcontext[1].gen"},
+                            {
+                                R"(
+        "use strict"
+        const incrementer = (function() {
+        let a = 1;
+        return function() { a += 1; return a; };
+      })();
+      )",
+                                "TypeError: Cannot DeepFreeze non-const value "
+                                "at scriptcontext[1].incrementer[context].a"},
+                            {
+                                R"(
+      let a = new Number();
+      )",
+                                "TypeError: Cannot DeepFreeze non-const value "
+                                "at scriptcontext[1].a"}};
+
+  for (int idx = 0; idx < numCases; idx++) {
+    LocalContext env;
+    v8::Isolate* isolate = env->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = env.local();
+    context->DeepFreeze({});
+    CompileRun(context, test_cases[idx].script);
+    v8::TryCatch tc(isolate);
+    context->DeepFreeze({context->Global()});
+    CHECK(tc.HasCaught());
+    v8::String::Utf8Value uS(isolate, tc.Exception());
+    std::string exception(*uS, uS.length());
+    CHECK_EQ(std::string(test_cases[idx].exception), exception);
+  }
+}
+
+TEST(DeepFreezeIsFrozen) {
+  const int numCases = 6;
+  struct {
+    const char* script;
+    const char* exception;
+    int32_t expected;
+  } test_cases[numCases] = {{// Closure
+                             R"(
+      const incrementer = (function() {
+        const a = {b: 1};
+        return function() { a.b += 1; return a.b; };
+      })();
+      const foo = function() { return incrementer(); }
+      foo();
+      )",
+                             nullptr, 2},
+                            {
+                                R"(
+      const incrementer = (function() {
+        const a = {b: 1};
+        return function() { a.b += 1; return a.b; };
+      })();
+      const foo = function() { return incrementer(); }
+      foo();
+      )",
+                                nullptr, 2},
+                            {// Array
+                             R"(
+      const a = [0, -1, -2];
+      const foo = function() { a[0] += 1; return a[0]; }
+    )",
+                             nullptr, 0},
+                            {
+                                R"(
+      const a = [0, -1, -2];
+      const foo = function() { a[0] += 1; return a[0]; }
+    )",
+                                nullptr, 0},
+                            {// Wrapper Objects
+                             /*// TODO: Why do these cases crash on IsInt32()
+                             R"(
+                               const a = {b: new Number()};
+                               const foo = function() {a.b += 1; return a.b; }
+                             )",
+                             0
+                             }, {
+                             R"(
+                               const a = new Number();
+                               const foo = function() { a += 1; return a; }
+                             )",
+                             2
+                             }, {*/
+                             // Functions
+                             // Assignment to constant doesn't work.
+                             R"(
+      const foo = function() {
+        foo = function() { return 2;}
+        return 1;
+      }
+    )",
+                             "TypeError: Assignment to constant variable.", 0},
+                            {
+                                R"(
+      const a = {b: {c: {d: {e: {f: 1}}}}};
+      const foo = function() {
+        a.b.c.d.e.f += 1;
+        return a.b.c.d.e.f;
+      }
+    )",
+                                nullptr, 1}};
+  for (int idx = 0; idx < numCases; idx++) {
+    LocalContext env;
+    v8::Isolate* isolate = env->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = env.local();
+    context->DeepFreeze({});
+    CompileRun(context, test_cases[idx].script);
+    v8::TryCatch tc(isolate);
+    context->DeepFreeze({context->Global()});
+    CHECK(!tc.HasCaught());
+    CompileRun(context, "foo()");
+    if (test_cases[idx].exception) {
+      CHECK(tc.HasCaught());
+      v8::String::Utf8Value uS(isolate, tc.Exception());
+      std::string exception(*uS, uS.length());
+      CHECK_EQ(std::string(test_cases[idx].exception), exception);
+    } else {
+      CHECK(!tc.HasCaught());
+      ExpectInt32("foo()", test_cases[idx].expected);
+    }
+  }
+}
