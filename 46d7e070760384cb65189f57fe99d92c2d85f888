@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6225121f_b9005bab",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-07T22:03:16Z",
+      "side": 1,
+      "message": "I would like to move it outside of macro(because it catches several variables), but EmitOOLTrapIfNeeded should be called right before memory-accessing instruction or pc offset should be tuned otherwise.",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300078b5_e30710a1",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-07T22:03:16Z",
+      "side": 1,
+      "message": "Template housekeeping to handle added MemoryAccessKind. I hope there is a better way to do it.",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d7347f_d5d87c5a",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-07T22:03:16Z",
+      "side": 1,
+      "message": "I swapped MemoryAccessKind and AtomicLoadParameters to use MemoryAccessKind inside. It seemed silly to use forward-declaration here.",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a726fe8_72ca6852",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-07T22:03:16Z",
+      "side": 1,
+      "message": "AtomicLoadParameters is used not only with WASM, but also with SharedBuffer API, it is not obvious for me how to properly handle the case without MemoryAccessKind available at call-site. A fallback constructor was added to make it compile, but it should be improved.",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
