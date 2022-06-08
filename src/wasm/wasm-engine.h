@@ -177,7 +177,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // should be used as the memory of the instance.
   MaybeHandle<WasmInstanceObject> SyncInstantiate(
       Isolate* isolate, ErrorThrower* thrower,
-      Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
+      Handle<WasmModuleObject> module_object, Handle<Object> imports,
       MaybeHandle<JSArrayBuffer> memory);
 
   // Begin an asynchronous compilation of the given bytes that represent an
@@ -193,7 +193,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   void AsyncInstantiate(Isolate* isolate,
                         std::unique_ptr<InstantiationResultResolver> resolver,
                         Handle<WasmModuleObject> module_object,
-                        MaybeHandle<JSReceiver> imports);
+                        Handle<Object> imports);
 
   std::shared_ptr<StreamingDecoder> StartStreamingCompilation(
       Isolate* isolate, const WasmFeatures& enabled, Handle<Context> context,

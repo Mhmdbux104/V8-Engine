@@ -62,7 +62,8 @@ class SharedEngineIsolate {
         GetWasmEngine()->ImportNativeModule(isolate(), shared_module, {});
     ErrorThrower thrower(isolate(), "ImportInstance");
     MaybeHandle<WasmInstanceObject> instance = GetWasmEngine()->SyncInstantiate(
-        isolate(), &thrower, module_object, {}, {});
+        isolate(), &thrower, module_object,
+        ReadOnlyRoots{isolate()}.undefined_value_handle(), {});
     return instance.ToHandleChecked();
   }
 
@@ -135,7 +136,8 @@ class MockCompilationResolver : public CompilationResultResolver {
   void OnCompilationSucceeded(Handle<WasmModuleObject> result) override {
     GetWasmEngine()->AsyncInstantiate(
         isolate_->isolate(),
-        std::make_unique<MockInstantiationResolver>(out_instance_), result, {});
+        std::make_unique<MockInstantiationResolver>(out_instance_), result,
+        ReadOnlyRoots{isolate_->isolate()}.undefined_value_handle());
   }
   void OnCompilationFailed(Handle<Object> error_reason) override {
     UNREACHABLE();

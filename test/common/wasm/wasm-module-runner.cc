@@ -38,8 +38,9 @@ MaybeHandle<WasmInstanceObject> CompileAndInstantiateForTesting(
   MaybeHandle<WasmModuleObject> module =
       CompileForTesting(isolate, thrower, bytes);
   if (module.is_null()) return {};
-  return GetWasmEngine()->SyncInstantiate(isolate, thrower,
-                                          module.ToHandleChecked(), {}, {});
+  return GetWasmEngine()->SyncInstantiate(
+      isolate, thrower, module.ToHandleChecked(),
+      ReadOnlyRoots{isolate}.undefined_value_handle(), {});
 }
 
 base::OwnedVector<WasmValue> MakeDefaultInterpreterArguments(

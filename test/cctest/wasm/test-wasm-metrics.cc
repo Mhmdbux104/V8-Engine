@@ -186,7 +186,7 @@ class TestCompileResolver : public CompilationResultResolver {
           isolate_,
           std::make_unique<TestInstantiateResolver>(isolate_, status_,
                                                     error_message_),
-          module, MaybeHandle<JSReceiver>());
+          module, ReadOnlyRoots{isolate_}.undefined_value_handle());
     }
   }
 

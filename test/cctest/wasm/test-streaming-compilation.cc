@@ -298,7 +298,9 @@ ZoneBuffer GetValidCompiledModuleBytes(v8::Isolate* isolate, Zone* zone,
   ErrorThrower thrower{i_isolate, "GetValidCompiledModuleBytes"};
   Handle<WasmInstanceObject> instance =
       GetWasmEngine()
-          ->SyncInstantiate(i_isolate, &thrower, tester.module_object(), {}, {})
+          ->SyncInstantiate(i_isolate, &thrower, tester.module_object(),
+                            ReadOnlyRoots{i_isolate}.undefined_value_handle(),
+                            {})
           .ToHandleChecked();
   CHECK(!thrower.error());
 
@@ -1195,7 +1197,9 @@ STREAM_TEST(TestIncrementalCaching) {
   // We instantiated before, so the second instantiation must also succeed:
   Handle<WasmInstanceObject> instance =
       GetWasmEngine()
-          ->SyncInstantiate(i_isolate, &thrower, module_object, {}, {})
+          ->SyncInstantiate(i_isolate, &thrower, module_object,
+                            ReadOnlyRoots{i_isolate}.undefined_value_handle(),
+                            {})
           .ToHandleChecked();
   CHECK(!thrower.error());
 
@@ -1373,7 +1377,9 @@ STREAM_TEST(TestSetModuleCompiledCallback) {
   ErrorThrower thrower{i_isolate, "TestSetModuleCompiledCallback"};
   Handle<WasmInstanceObject> instance =
       GetWasmEngine()
-          ->SyncInstantiate(i_isolate, &thrower, tester.module_object(), {}, {})
+          ->SyncInstantiate(i_isolate, &thrower, tester.module_object(),
+                            ReadOnlyRoots{i_isolate}.undefined_value_handle(),
+                            {})
           .ToHandleChecked();
   CHECK(!thrower.error());
 

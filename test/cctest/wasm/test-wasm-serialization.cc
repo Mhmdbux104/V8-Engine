@@ -82,9 +82,10 @@ class WasmSerializationTest {
     }
     Handle<WasmInstanceObject> instance =
         GetWasmEngine()
-            ->SyncInstantiate(CcTest::i_isolate(), &thrower, module_object,
-                              Handle<JSReceiver>::null(),
-                              MaybeHandle<JSArrayBuffer>())
+            ->SyncInstantiate(
+                CcTest::i_isolate(), &thrower, module_object,
+                ReadOnlyRoots{CcTest::i_isolate()}.undefined_value_handle(),
+                MaybeHandle<JSArrayBuffer>())
             .ToHandleChecked();
     Handle<Object> params[1] = {
         Handle<Object>(Smi::FromInt(41), CcTest::i_isolate())};
@@ -153,8 +154,10 @@ class WasmSerializationTest {
       // Run the code until tier-up (of the single function) was observed.
       Handle<WasmInstanceObject> instance =
           GetWasmEngine()
-              ->SyncInstantiate(serialization_isolate, &thrower, module_object,
-                                {}, {})
+              ->SyncInstantiate(
+                  serialization_isolate, &thrower, module_object,
+                  ReadOnlyRoots{CcTest::i_isolate()}.undefined_value_handle(),
+                  {})
               .ToHandleChecked();
       CHECK_EQ(0, data_.size);
       while (data_.size == 0) {

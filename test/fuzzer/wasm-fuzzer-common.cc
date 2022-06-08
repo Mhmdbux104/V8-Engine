@@ -107,7 +107,8 @@ void InterpretAndExecuteModule(i::Isolate* isolate,
     if (!GetWasmEngine()
              ->SyncInstantiate(
                  isolate, &thrower,
-                 module_ref.is_null() ? module_object : module_ref, {},
+                 module_ref.is_null() ? module_object : module_ref,
+                 ReadOnlyRoots{isolate}.undefined_value_handle(),
                  {})  // no imports & memory
              .ToHandle(&instance_ref)) {
       isolate->clear_pending_exception();
@@ -171,7 +172,8 @@ void InterpretAndExecuteModule(i::Isolate* isolate,
     ErrorThrower thrower(isolate, "InterpretAndExecuteModule (second)");
     // We instantiated before, so the second instantiation must also succeed.
     if (!GetWasmEngine()
-             ->SyncInstantiate(isolate, &thrower, module_object, {},
+             ->SyncInstantiate(isolate, &thrower, module_object,
+                               ReadOnlyRoots{isolate}.undefined_value_handle(),
                                {})  // no imports & memory
              .ToHandle(&instance)) {
       DCHECK(thrower.error());

@@ -135,7 +135,8 @@ TEST(Run_WasmModule_CompilationHintsLazy) {
 
     // Instantiate and invoke function.
     MaybeHandle<WasmInstanceObject> instance = GetWasmEngine()->SyncInstantiate(
-        isolate, &thrower, module.ToHandleChecked(), {}, {});
+        isolate, &thrower, module.ToHandleChecked(),
+        ReadOnlyRoots{isolate}.undefined_value_handle(), {});
     CHECK(!instance.is_null());
     int32_t result = testing::CallWasmFunctionForTesting(
         isolate, instance.ToHandleChecked(), "main", 0, nullptr);
