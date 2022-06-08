@@ -33,6 +33,23 @@
       "message": "Great cleanup, thank you!",
       "revId": "59a8e1520c214ee851f3e651c9f95f4aa453292e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce48cb57_4210e58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-08T15:27:28Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "59a8e1520c214ee851f3e651c9f95f4aa453292e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
