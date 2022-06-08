@@ -8,6 +8,8 @@
 #include <cstring>
 
 #include "include/v8-function.h"
+#include "include/v8-persistent-handle.h"
+#include "include/v8-promise.h"
 #include "include/v8-wasm.h"
 #include "src/api/api-inl.h"
 #include "src/api/api-natives.h"
@@ -262,39 +264,43 @@ namespace {
 // compilation result in the supplied {promise}.
 class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
  public:
-  AsyncCompilationResolver(i::Isolate* isolate, i::Handle<i::JSPromise> promise)
-      : promise_(isolate->global_handles()->Create(*promise)) {
-    i::GlobalHandles::AnnotateStrongRetainer(promise_.location(),
-                                             kGlobalPromiseHandle);
-  }
-
-  ~AsyncCompilationResolver() override {
-    i::GlobalHandles::Destroy(promise_.location());
+  AsyncCompilationResolver(Isolate* isolate, Local<Context> context,
+                           Local<Promise::Resolver> promise_resolver)
+      : isolate_(isolate),
+        context_(isolate, context),
+        promise_resolver_(isolate, promise_resolver) {
+    context_.SetWeak();
+    promise_resolver_.AnnotateStrongRetainer(kGlobalPromiseHandle);
   }
 
   void OnCompilationSucceeded(i::Handle<i::WasmModuleObject> result) override {
     if (finished_) return;
     finished_ = true;
-    i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Resolve(promise_, result);
-    CHECK_EQ(promise_result.is_null(),
-             promise_->GetIsolate()->has_pending_exception());
+    if (context_.IsEmpty()) return;
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
+    if (i_isolate->wasm_async_compilation_finished_callback()) {
+      i_isolate->wasm_async_compilation_finished_callback()(
+          isolate_, context_.Get(isolate_), promise_resolver_.Get(isolate_),
+          Utils::ToLocal(i::Handle<i::Object>::cast(result)));
+    }
   }
 
   void OnCompilationFailed(i::Handle<i::Object> error_reason) override {
     if (finished_) return;
     finished_ = true;
-    i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
-    CHECK_EQ(promise_result.is_null(),
-             promise_->GetIsolate()->has_pending_exception());
+    if (context_.IsEmpty()) return;
+    CHECK(promise_resolver_.Get(isolate_)
+              ->Reject(context_.Get(isolate_), Utils::ToLocal(error_reason))
+              .FromJust());
   }
 
  private:
   static constexpr char kGlobalPromiseHandle[] =
       "AsyncCompilationResolver::promise_";
   bool finished_ = false;
-  i::Handle<i::JSPromise> promise_;
+  Isolate* isolate_;
+  Global<Context> context_;
+  Global<Promise::Resolver> promise_resolver_;
 };
 
 constexpr char AsyncCompilationResolver::kGlobalPromiseHandle[];
@@ -524,7 +530,7 @@ void WebAssemblyCompile(const v8::FunctionCallbackInfo<v8::Value>& args) {
   return_value.Set(promise);
 
   std::shared_ptr<i::wasm::CompilationResultResolver> resolver(
-      new AsyncCompilationResolver(i_isolate, Utils::OpenHandle(*promise)));
+      new AsyncCompilationResolver(isolate, context, promise_resolver));
 
   bool is_shared = false;
   auto bytes = GetFirstArgumentAsBytes(args, &thrower, &is_shared);
@@ -581,14 +587,14 @@ void WebAssemblyCompileStreaming(
   Local<Context> context = isolate->GetCurrentContext();
 
   // Create and assign the return value of this function.
-  ASSIGN(Promise::Resolver, result_resolver, Promise::Resolver::New(context));
-  Local<Promise> promise = result_resolver->GetPromise();
+  ASSIGN(Promise::Resolver, promise_resolver, Promise::Resolver::New(context));
+  Local<Promise> promise = promise_resolver->GetPromise();
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
   return_value.Set(promise);
 
   // Prepare the CompilationResultResolver for the compilation.
-  auto resolver = std::make_shared<AsyncCompilationResolver>(
-      i_isolate, Utils::OpenHandle(*promise));
+  auto resolver = std::make_shared<AsyncCompilationResolver>(isolate, context,
+                                                             promise_resolver);
 
   if (!i::wasm::IsWasmCodegenAllowed(i_isolate, i_isolate->native_context())) {
     thrower.CompileError("Wasm code generation disallowed by embedder");
