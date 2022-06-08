@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d453ff_507e5dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-08T11:57:04Z",
+      "side": 1,
+      "message": "Since you are editing around the same lines in multiple CLs, some get merge conflicts. Consider adding this to the same CL next time.",
+      "revId": "5b61064618392d8272dcbe94048a49c5c65d83ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
