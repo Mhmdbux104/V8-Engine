@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d074d93_d7e5059e",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-08T08:37:04Z",
+      "side": 0,
+      "message": "This optimization was introduced to optimize null checks after type checks, which is now covered in WasmTyper. It could in theory be useful elsewhere, but it seems a bit too complex to maintain for no obvious gains. WDYT?",
+      "range": {
+        "startLine": 183,
+        "startChar": 24,
+        "endLine": 183,
+        "endChar": 44
+      },
+      "revId": "edc2af0af48a8416f79ee54c34a87ab7022b7889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
