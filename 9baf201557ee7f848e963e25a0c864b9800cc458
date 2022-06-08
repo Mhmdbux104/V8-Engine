@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d25674_51fa481a",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-06-08T10:57:01Z",
+      "side": 1,
+      "message": "Benedikt was not happy with this name, maybe there is a better one?",
+      "range": {
+        "startLine": 333,
+        "startChar": 42,
+        "endLine": 333,
+        "endChar": 60
+      },
+      "revId": "9baf201557ee7f848e963e25a0c864b9800cc458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053ba98f_f58b38a0",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-06-08T10:57:01Z",
+      "side": 1,
+      "message": "Also open to suggestions for a better name here.",
+      "range": {
+        "startLine": 801,
+        "startChar": 47,
+        "endLine": 801,
+        "endChar": 58
+      },
+      "revId": "9baf201557ee7f848e963e25a0c864b9800cc458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
