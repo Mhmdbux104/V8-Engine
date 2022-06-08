@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23da443a_97a592ab",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "What specifically does this help with in this CL? It\u0027s not immediately clear to me. I\u0027m not opposed, but I do tend to prefer composition over inheritance when it works.",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254e0c93_256e310c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11347,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "Probably should be a DCHECK?",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f65e86_f57ead19",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11349,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ae2b50_2f9bd2dd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11358,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "Rather than creating this local, I\u0027d prefer the shorter:\n\n```\nDCHECK(possible_instants.get(i)-\u003eIsJSTemporalInstant());\nHandle\u003cJSTemporalInstant\u003e candidate(\n    JSTemporalInstant::cast(possible_instants-\u003eget(i)), isolate);\n```",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42797bd6_d1c5b916",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11517,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f7800e_6a3c2493",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-08T00:15:06Z",
+      "side": 1,
+      "message": "Given how complex this method is, it worries me a bit that not all the tests are passing. Do you have insight into why this is?",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
