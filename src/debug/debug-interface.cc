@@ -668,14 +668,15 @@ Location Script::GetSourceLocation(int offset) const {
 }
 
 bool Script::SetScriptSource(Local<String> newSource, bool preview,
+                             bool allow_stack_change,
                              LiveEditResult* result) const {
   i::Handle<i::Script> script = Utils::OpenHandle(this);
   i::Isolate* isolate = script->GetIsolate();
   // TODO(crbug.com/1334484): Pass `allow_stack_change` through from the
   //                          inspector.
-  return isolate->debug()->SetScriptSource(
-      script, Utils::OpenHandle(*newSource), preview,
-      /* allow_stack_change */ false, result);
+  return isolate->debug()->SetScriptSource(script,
+                                           Utils::OpenHandle(*newSource),
+                                           preview, allow_stack_change, result);
 }
 
 bool Script::SetBreakpoint(Local<String> condition, Location* location,
