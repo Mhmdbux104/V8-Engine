@@ -15,6 +15,7 @@
 #include "src/numbers/conversions.h"
 #include "src/objects/objects-inl.h"
 #include "src/runtime/runtime-utils.h"
+#include "src/strings/unicode-inl.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/stacks.h"
@@ -911,6 +912,62 @@ RUNTIME_FUNCTION(Runtime_WasmStringConst) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result, isolate->factory()->NewStringFromWtf8(string_bytes));
   return *result;
+}
+
+namespace {
+template <typename T>
+Smi MeasureWtf8(base::Vector<const T> wtf16) {
+  int previous = unibrow::Utf16::kNoPreviousCharacter;
+  int length = 0;
+  DCHECK(wtf16.size() <= String::kMaxLength);
+  // static_assert(base::IsInRange(size_t(String::kMaxLength) *
+  // size_t(unibrow::Utf8::kMaxEncodedSize), 0, Smi::kMaxValue));
+  for (size_t i = 0; i < wtf16.size(); i++) {
+    int current = wtf16[i];
+    length += unibrow::Utf8::Length(current, previous);
+    previous = current;
+  }
+  return Smi::FromInt(length);
+}
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_WasmStringMeasureUtf8) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(1, args.length());
+  HandleScope scope(isolate);
+  Handle<String> string = args.at<String>(0);
+
+  string = String::Flatten(isolate, string);
+  DisallowGarbageCollection no_gc;
+  String::FlatContent content = string->GetFlatContent(no_gc);
+  DCHECK(content.IsFlat());
+  if (content.IsOneByte()) {
+    return MeasureWtf8(content.ToOneByteVector());
+  } else {
+    base::Vector<const base::uc16> code_units = content.ToUC16Vector();
+    if (unibrow::Utf16::HasUnpairedSurrogate(code_units.begin(),
+                                             code_units.size())) {
+      return Smi::FromInt(-1);
+    }
+    return MeasureWtf8(code_units);
+  }
+}
+
+RUNTIME_FUNCTION(Runtime_WasmStringMeasureWtf8) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(1, args.length());
+  HandleScope scope(isolate);
+  Handle<String> string = args.at<String>(0);
+
+  string = String::Flatten(isolate, string);
+  DisallowGarbageCollection no_gc;
+  String::FlatContent content = string->GetFlatContent(no_gc);
+  DCHECK(content.IsFlat());
+  if (content.IsOneByte()) {
+    return MeasureWtf8(content.ToOneByteVector());
+  } else {
+    return MeasureWtf8(content.ToUC16Vector());
+  }
 }
 
 }  // namespace internal

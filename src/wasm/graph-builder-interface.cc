@@ -1413,12 +1413,12 @@ class WasmGraphBuildingInterface {
 
   void StringMeasureUtf8(FullDecoder* decoder, const Value& str,
                          Value* result) {
-    UNIMPLEMENTED();
+    result->node = builder_->StringMeasureUtf8(str.node);
   }
 
   void StringMeasureWtf8(FullDecoder* decoder, const Value& str,
                          Value* result) {
-    UNIMPLEMENTED();
+    result->node = builder_->StringMeasureWtf8(str.node);
   }
 
   void StringMeasureWtf16(FullDecoder* decoder, const Value& str,
