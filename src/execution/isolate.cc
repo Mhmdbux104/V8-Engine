@@ -1900,9 +1900,55 @@ Object Isolate::UnwindAndFindHandler() {
   bool catchable_by_js = is_catchable_by_javascript(exception);
   int visited_frames = 0;
 
+  // Iterate the chain of stack segments for wasm stack switching.
+  base::Optional<HandleScope> handle_scope;
+  Handle<WasmContinuationObject> current_stack;
+  if (FLAG_experimental_wasm_stack_switching) {
+    handle_scope.emplace(this);
+    current_stack = handle(WasmContinuationObject::cast(
+                               this->root(RootIndex::kActiveContinuation)),
+                           this);
+  }
+
   // Compute handler and stack unwinding information by performing a full walk
   // over the stack and dispatching according to the frame type.
   for (StackFrameIterator iter(this);; iter.Advance(), visited_frames++) {
+    if (FLAG_experimental_wasm_stack_switching && iter.done()) {
+      // Iterate the stack of stacks.
+      Handle<HeapObject> parent = handle(current_stack->parent(), this);
+      DCHECK(!parent->IsUndefined());
+      current_stack = Handle<WasmContinuationObject>::cast(parent);
+      std::shared_ptr<wasm::StackMemory> stack =
+          Managed<wasm::StackMemory>::cast(current_stack->stack()).get();
+      iter.Reset(thread_local_top(), stack.get());
+
+      // Update the continuation and suspender state.
+      roots_table().slot(RootIndex::kActiveContinuation).store(*current_stack);
+      Handle<WasmSuspenderObject> suspender = Handle<WasmSuspenderObject>(
+          WasmSuspenderObject::cast(root(RootIndex::kActiveSuspender)), this);
+      Handle<Object> parent_suspender_object =
+          handle(suspender->parent(), this);
+      Handle<WasmSuspenderObject> parent_suspender;
+      if (!parent_suspender_object->IsUndefined()) {
+        suspender->set_state(WasmSuspenderObject::State::kInactive);
+        parent_suspender =
+            Handle<WasmSuspenderObject>::cast(parent_suspender_object);
+        parent_suspender->set_state(WasmSuspenderObject::State::kActive);
+        // TODO(thibaudm): We temporarily assume that a suspender contains a
+        // single continuation. When core stack-switching is added, only move to
+        // the parent suspender when we exit its outermost stack.
+        DCHECK_EQ(*current_stack, parent_suspender->continuation());
+      }
+      roots_table()
+          .slot(RootIndex::kActiveSuspender)
+          .store(suspender->parent());
+      if (FLAG_trace_wasm_stack_switching) {
+        PrintF("Switch to stack #%d (unwind)\n", stack->id());
+      }
+      uintptr_t limit =
+          reinterpret_cast<uintptr_t>(stack->jmpbuf()->stack_limit);
+      stack_guard()->SetStackLimit(limit);
+    }
     // Handler must exist.
     DCHECK(!iter.done());
 
