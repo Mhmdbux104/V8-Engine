@@ -1515,7 +1515,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
 
   // 5. Let mnid be ? GetNumberOption(options, "minimumIntegerDigits,", 1, 21,
   // 1).
-  int mnid = 1;
+  int64_t mnid = 1;
   if (!GetNumberOption(isolate, options, factory->minimumIntegerDigits_string(),
                        1, 21, 1)
            .To(&mnid)) {
@@ -1559,7 +1559,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
   digit_options.maximum_significant_digits = 0;
 
   // 10. Set intlObj.[[MinimumIntegerDigits]] to mnid.
-  digit_options.minimum_integer_digits = mnid;
+  digit_options.minimum_integer_digits = static_cast<int>(mnid);
 
   if (FLAG_harmony_intl_number_format_v3) {
     // 11. Let roundingPriority be ? GetOption(options, "roundingPriority",
@@ -1607,23 +1607,23 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
     // 20.b If hasSd, then
     if (has_sd) {
       // 20.b.i Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
-      int mnsd;
+      int64_t mnsd;
       if (!DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1,
                                factory->minimumSignificantDigits_string())
                .To(&mnsd)) {
         return Nothing<NumberFormatDigitOptions>();
       }
       // 20.b.ii Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
-      int mxsd;
+      int64_t mxsd;
       if (!DefaultNumberOption(isolate, mxsd_obj, mnsd, 21, 21,
                                factory->maximumSignificantDigits_string())
                .To(&mxsd)) {
         return Nothing<NumberFormatDigitOptions>();
       }
       // 20.b.iii Set intlObj.[[MinimumSignificantDigits]] to mnsd.
-      digit_options.minimum_significant_digits = mnsd;
+      digit_options.minimum_significant_digits = static_cast<int>(mnsd);
       // 20.b.iv Set intlObj.[[MaximumSignificantDigits]] to mxsd.
-      digit_options.maximum_significant_digits = mxsd;
+      digit_options.maximum_significant_digits = static_cast<int>(mxsd);
     } else {
       // 20.c Else
       // 20.c.i Set intlObj.[[MinimumSignificantDigits]] to 1.
@@ -1640,24 +1640,24 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
       Handle<String> mnfd_str = factory->minimumFractionDigits_string();
       Handle<String> mxfd_str = factory->maximumFractionDigits_string();
       // 21.a.i Let mnfd be ? DefaultNumberOption(mnfd, 0, 20, undefined).
-      int mnfd;
+      int64_t mnfd;
       if (!DefaultNumberOption(isolate, mnfd_obj, 0, 20, -1, mnfd_str)
                .To(&mnfd)) {
         return Nothing<NumberFormatDigitOptions>();
       }
       // 21.a.ii Let mxfd be ? DefaultNumberOption(mxfd, 0, 20, undefined).
-      int mxfd;
+      int64_t mxfd;
       if (!DefaultNumberOption(isolate, mxfd_obj, 0, 20, -1, mxfd_str)
                .To(&mxfd)) {
         return Nothing<NumberFormatDigitOptions>();
       }
       // 21.a.iii If mnfd is undefined, set mnfd to min(mnfdDefault, mxfd).
       if (mnfd_obj->IsUndefined(isolate)) {
-        mnfd = std::min(mnfd_default, mxfd);
+        mnfd = std::min(mnfd_default, static_cast<int>(mxfd));
       } else if (mxfd_obj->IsUndefined(isolate)) {
         // 21.a.iv Else if mxfd is undefined, set mxfd to max(mxfdDefault,
         // mnfd).
-        mxfd = std::max(mxfd_default, mnfd);
+        mxfd = std::max(mxfd_default, static_cast<int>(mnfd));
       } else if (mnfd > mxfd) {
         // 21.a.v Else if mnfd is greater than mxfd, throw a RangeError
         // exception.
@@ -1667,9 +1667,9 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
             Nothing<NumberFormatDigitOptions>());
       }
       // 21.a.vi Set intlObj.[[MinimumFractionDigits]] to mnfd.
-      digit_options.minimum_fraction_digits = mnfd;
+      digit_options.minimum_fraction_digits = static_cast<int>(mnfd);
       // 21.a.vii Set intlObj.[[MaximumFractionDigits]] to mxfd.
-      digit_options.maximum_fraction_digits = mxfd;
+      digit_options.maximum_fraction_digits = static_cast<int>(mxfd);
     } else {  // 17.b Else
       // 21.b.i Set intlObj.[[MinimumFractionDigits]] to mnfdDefault.
       digit_options.minimum_fraction_digits = mnfd_default;
