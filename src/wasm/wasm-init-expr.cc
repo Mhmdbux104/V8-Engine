@@ -44,6 +44,7 @@ ValueType WasmInitExpr::type(const WasmModule* module,
     case kStructNewDefault:
     case kArrayInit:
     case kArrayInitStatic:
+    case kStringConst:
       return ValueType::Ref(immediate().index, kNonNullable);
     case kRttCanon:
       return ValueType::Rtt(immediate().heap_type);
