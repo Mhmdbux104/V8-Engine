@@ -22,14 +22,14 @@ struct CompilationResult {
   MOVE_ONLY_WITH_DEFAULT_CONSTRUCTORS(CompilationResult);
 
   bool failed = false;
-  base::OwnedVector<const char> error_message;
+  std::string error_message;
 
   // If successful:
   uint32_t imported_functions = 0;
   uint32_t declared_functions = 0;
 
   static CompilationResult ForFailure(base::Vector<const char> error_message) {
-    return {true, base::OwnedVector<const char>::Of(error_message)};
+    return {true, std::string{error_message.begin(), error_message.size()}};
   }
 
   static CompilationResult ForSuccess(const WasmModule* module) {
@@ -173,8 +173,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 
   if (streaming_result.failed != sync_result.failed) {
     const char* error_msg = streaming_result.failed
-                                ? streaming_result.error_message.begin()
-                                : sync_result.error_message.begin();
+                                ? streaming_result.error_message.c_str()
+                                : sync_result.error_message.c_str();
     FATAL(
         "Streaming compilation did%s fail, sync compilation did%s. "
         "Error message: %s\n",
