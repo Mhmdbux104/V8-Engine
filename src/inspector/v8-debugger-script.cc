@@ -123,11 +123,12 @@ class ActualScript : public V8DebuggerScript {
     m_sourceMappingURL = sourceMappingURL;
   }
 
-  void setSource(const String16& newSource, bool preview,
+  void setSource(const String16& newSource, bool preview, bool allowStackChange,
                  v8::debug::LiveEditResult* result) override {
     v8::EscapableHandleScope scope(m_isolate);
     v8::Local<v8::String> v8Source = toV8String(m_isolate, newSource);
-    if (!m_script.Get(m_isolate)->SetScriptSource(v8Source, preview, result)) {
+    if (!m_script.Get(m_isolate)->SetScriptSource(v8Source, preview,
+                                                  allowStackChange, result)) {
       result->message = scope.Escape(result->message);
       return;
     }
