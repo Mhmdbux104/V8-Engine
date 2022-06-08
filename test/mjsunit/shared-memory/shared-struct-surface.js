@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// Flags: --shared-string-table --harmony-struct
+// Flags: --shared-string-table --harmony-struct --harmony-shared-array
 
 "use strict";
 
@@ -33,6 +33,9 @@ let S = new SharedStructType(['field']);
   assertThrows(() => { s.field = {}; });
   // Shared objects can point to other shared objects.
   let shared_rhs = new S();
+  s.field = shared_rhs;
+  assertEquals(s.field, shared_rhs);
+  shared_rhs = new SharedArray(10);
   s.field = shared_rhs;
   assertEquals(s.field, shared_rhs);
 })();
