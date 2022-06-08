@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd45e1ad_9d535ed6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "cppgc: Parallelize weakness processing for WeakMember",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf36f86a_3708ae42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Please also add a description of what the change does.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d5ee8c_c7394583",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Did you check how much work you could offload using this approach on a local Chromium build?",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60761c10_e9c3d67b",
@@ -31,6 +94,207 @@
       "writtenOn": "2022-06-08T06:59:33Z",
       "side": 1,
       "message": "Omer is out, let me take this",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99595497_b9a23408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Thank your for your contribution! ",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8bd5685_bfa90866",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "We only need need to do this part for the custom weak callbacks and not for the ones from WeakMember (which are parallelizable).\n\n(Also, this is not concurrency safe, so it wouldn\u0027t work here anyways.)",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be090f1a_3d58cf6f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 345,
+        "startChar": 26,
+        "endLine": 345,
+        "endChar": 27
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bdc276_8609420f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "We should guard this with something that disabled tasks as needed, you can check `config_.marking_type` for whether concurrency is supported.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 5
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa1c8f9_c538ea2b",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "You can move this block on L378, after the scope for `kAtomicWeak`.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 409,
+        "endChar": 79
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cacc696_e4bb7a92",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Remove this comment as it may not just be tests.",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 47
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556147eb_179d68ba",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "I\u0027d suggest\n\n`weak_reference_worklist_.Push(...)`\n\nhere",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 22
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a473aa2_4f0df442",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Let\u0027s keep this one for the general callbacks and inline the parallizable references above.",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 277,
+        "endChar": 44
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa6dc51_8f42ba0a",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T11:31:00Z",
+      "side": 1,
+      "message": "Let\u0027s keep this as `weak_callback_worklist_`.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 284,
+        "endChar": 39
+      },
       "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
