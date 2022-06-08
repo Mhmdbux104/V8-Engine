@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ded32d_33f95a92",
+        "filename": "include/cppgc/heap-handle.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-08T15:06:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b620971_2b7d26d4",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aded7c38_fa91a64c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7594ad_3823e38c",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-08T15:06:47Z",
+      "side": 1,
+      "message": "Thanks, missed it. Done.",
+      "parentUuid": "aded7c38_fa91a64c",
+      "range": {
+        "startLine": 176,
+        "startChar": 42,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f7b39c1_78ad899e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-08T13:41:35Z",
       "side": 1,
       "message": "I thought this is the most expensive barrier actually.",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 33
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a70dd61_cf0ef61b",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-08T15:06:47Z",
+      "side": 1,
+      "message": "I mentioned earlier that I\u0027m planning to remove these IsMarking() boundary calls and use HeapHandle::is_marking_in_progress in a followup.",
+      "parentUuid": "2f7b39c1_78ad899e",
       "range": {
         "startLine": 269,
         "startChar": 25,
