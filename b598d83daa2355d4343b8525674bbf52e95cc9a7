@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65591e4d_3044cd92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "I think that is reasonable.\nDo you expect that to replace this DeepFreeze method or as a supplement? If it\u0027s a supplement, do you think we\u0027d want to run it every time or would it be sufficient to use it for testing or random spot-checks in released Chrome? Also, do you expect the GC-like approach to be more or less performant than this approach?\nI did try to implement this through GC-style object visitors, but I\u0027m not sure how well that API works if you try to freeze objects during iteration.\n\nOne concern I have with the GC-like approach is that I\u0027m not sure how to easily ensure that all context-locals are const (which seems to be something we will need to require in addition to freezing everything).",
+      "parentUuid": "f186aff0_f9baa213",
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5a07aa_932388d6",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-06-08T08:55:14Z",
       "side": 1,
       "message": "instance_type makes this pretty verbose, maybe you can simplify it with IsJSReceiver / IsJSTypedArray?",
+      "range": {
+        "startLine": 6490,
+        "startChar": 2,
+        "endLine": 6490,
+        "endChar": 39
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9d6f70_5e1ebcca",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "I think using type ranges would be better, like testing if an object is between (inclusive) i::FIRST_JS_FUNCTION_TYPE and i::LAST_JS_FUNCTION_TYPE.\nFor now I\u0027m just adding every type explicitly as I verify they can\u0027t store state, and I\u0027ll consolidate later.",
+      "parentUuid": "fe5a07aa_932388d6",
       "range": {
         "startLine": 6490,
         "startChar": 2,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef8f4bec_39120661",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "Primitives are not internally mutable per the spec, so it is sufficient for them to either be properties of frozen objects or be defined as const in all of their contexts (which is checked by RecursiveFreezeContext).",
+      "parentUuid": "f8f166b8_3e207dd5",
+      "range": {
+        "startLine": 6547,
+        "startChar": 4,
+        "endLine": 6547,
+        "endChar": 11
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c46a3cf9_667c7009",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b43646c_10c15bb6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6589,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "From my experience debugging this implementation, this also visits the prototype. Otherwise there\u0027s no way I would have gotten stuck recursing into Object.constructor.prototype.constructor.prototype.constructor.prototype... when I was hashing Handle addresses instead of Object addresses.",
+      "parentUuid": "c46a3cf9_667c7009",
+      "range": {
+        "startLine": 6589,
+        "startChar": 22,
+        "endLine": 6589,
+        "endChar": 29
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd931d51_ae712e52",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -117,6 +207,30 @@
       "writtenOn": "2022-06-08T08:55:14Z",
       "side": 1,
       "message": "yes, which means also freezing those functions",
+      "range": {
+        "startLine": 6620,
+        "startChar": 3,
+        "endLine": 6621,
+        "endChar": 15
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637f95cb_c9f9be0f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6621,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "dd931d51_ae712e52",
       "range": {
         "startLine": 6620,
         "startChar": 3,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa686525_bf59b3db",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6624,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "Are there any internally mutable types that are not JSReceivers but can be created and manipulated through Javascript?\nI know primitives are immutable so it is sufficient to require them to be properties of frozen objects or be declared as const.",
+      "parentUuid": "298098ed_57c31387",
+      "range": {
+        "startLine": 6624,
+        "startChar": 4,
+        "endLine": 6624,
+        "endChar": 41
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acfcdd35_ee7311f3",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -163,6 +301,30 @@
       "writtenOn": "2022-06-08T08:55:14Z",
       "side": 1,
       "message": "you also need to walk up to the parent scope",
+      "range": {
+        "startLine": 6642,
+        "startChar": 0,
+        "endLine": 6642,
+        "endChar": 38
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23782da_52d2c29e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6642,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "So recurse through the context\u0027s previous context slot? I\u0027ll try that.",
+      "parentUuid": "acfcdd35_ee7311f3",
       "range": {
         "startLine": 6642,
         "startChar": 0,
@@ -186,6 +348,30 @@
       "writtenOn": "2022-06-08T08:55:14Z",
       "side": 1,
       "message": "accidental?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645992ad_adfafbd0",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-08T16:18:06Z",
+      "side": 1,
+      "message": "I was going through this inheritance tree to make sure it was up-to-date. So far that is the only element missing/misplaced from this hierarchy. I could move it to a separate CL if you want.",
+      "parentUuid": "58df5525_9dfa8c78",
       "range": {
         "startLine": 43,
         "startChar": 0,
