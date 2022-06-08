@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48242fcc_a0bab9a1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11347,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T07:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254e0c93_256e310c",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f65e86_f57ead19",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-08T00:15:06Z",
       "side": 1,
       "message": "DCHECK",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7042c821_93857a43",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11349,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T07:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f65e86_f57ead19",
       "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56edb9a_0c3d5bc8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11358,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T07:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ae2b50_2f9bd2dd",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42797bd6_d1c5b916",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d04746_3d6d3b81",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11517,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T07:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42797bd6_d1c5b916",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f7800e_6a3c2493",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-06-08T00:15:06Z",
       "side": 1,
       "message": "Given how complex this method is, it worries me a bit that not all the tests are passing. Do you have insight into why this is?",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2b4cca_6852490c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T07:18:10Z",
+      "side": 1,
+      "message": "not 100% sure. a little bit hard to debug now until all the toString() implementation got check in. Right now when I use d8 to debug, I often got into unimplemented fatal while d8 try to eval and print out the object since not all the toString methods of all Temporal objects are landed yet. I prefer we first land all the toString methods before trying to debug all the broken tests. Another possibility are due to some recent change to the spec, in particular to the grammar of the TimeZone syntax. I put some of the changes into https://chromium-review.googlesource.com/c/v8/v8/+/3636361 which may be related to some of the issues. Sometime the tests are ill written to and we have to change the test but it is hard to debug until I land all the toString(). Also, it is easier to first debug some Temporal object before the other. ZonedDateTime is probably one of the last object I will debug. I will debug broken test on Calendar/ TimeZone / PlainDate / PlainTime / PlainDateTime / Duration first and only start to debug ZonedDateTime test after those are fixed since it is much easier to understand the issues on those objects first and methods of ZoneDateTime often has dependency on some of them.",
+      "parentUuid": "50f7800e_6a3c2493",
       "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
