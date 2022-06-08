@@ -34,6 +34,24 @@
       "parentUuid": "e44c5b29_69ca598a",
       "revId": "27e5de49d1a183fbc845097b8785113a445b923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2308611_de5fd817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-08T12:45:06Z",
+      "side": 1,
+      "message": "So this seems to be the test hat is taking up most of the time (45 secs on ppc sim): https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/test/mjsunit/typedarray-resizablearraybuffer-array-methods.js#139\n\nWould it be worth it to still split the tests and only skip this one test?",
+      "parentUuid": "a8fc8337_1afb9ed2",
+      "revId": "27e5de49d1a183fbc845097b8785113a445b923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
