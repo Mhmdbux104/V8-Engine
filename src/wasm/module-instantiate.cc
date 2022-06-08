@@ -270,8 +270,7 @@ class InstanceBuilder {
  public:
   InstanceBuilder(Isolate* isolate, v8::metrics::Recorder::ContextId context_id,
                   ErrorThrower* thrower, Handle<WasmModuleObject> module_object,
-                  MaybeHandle<JSReceiver> ffi,
-                  MaybeHandle<JSArrayBuffer> memory_buffer);
+                  Handle<Object> ffi, MaybeHandle<JSArrayBuffer> memory_buffer);
 
   // Build an instance, in all of its glory.
   MaybeHandle<WasmInstanceObject> Build();
@@ -292,7 +291,7 @@ class InstanceBuilder {
   const WasmModule* const module_;
   ErrorThrower* thrower_;
   Handle<WasmModuleObject> module_object_;
-  MaybeHandle<JSReceiver> ffi_;
+  Handle<Object> ffi_;
   MaybeHandle<JSArrayBuffer> memory_buffer_;
   Handle<WasmMemoryObject> memory_object_;
   Handle<JSArrayBuffer> untagged_globals_;
@@ -417,7 +416,7 @@ class InstanceBuilder {
 
 MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     Isolate* isolate, ErrorThrower* thrower,
-    Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
+    Handle<WasmModuleObject> module_object, Handle<Object> imports,
     MaybeHandle<JSArrayBuffer> memory_buffer) {
   v8::metrics::Recorder::ContextId context_id =
       isolate->GetOrRegisterRecorderContextId(isolate->native_context());
@@ -435,7 +434,7 @@ InstanceBuilder::InstanceBuilder(Isolate* isolate,
                                  v8::metrics::Recorder::ContextId context_id,
                                  ErrorThrower* thrower,
                                  Handle<WasmModuleObject> module_object,
-                                 MaybeHandle<JSReceiver> ffi,
+                                 Handle<Object> ffi,
                                  MaybeHandle<JSArrayBuffer> memory_buffer)
     : isolate_(isolate),
       context_id_(context_id),
@@ -455,7 +454,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
                "wasm.InstanceBuilder.Build");
   // Check that an imports argument was provided, if the module requires it.
   // No point in continuing otherwise.
-  if (!module_->import_table.empty() && ffi_.is_null()) {
+  if (!module_->import_table.empty() && ffi_->IsUndefined()) {
     thrower_->TypeError(
         "Imports argument must be present and must be an object");
     return {};
@@ -840,10 +839,10 @@ MaybeHandle<Object> InstanceBuilder::LookupImport(uint32_t index,
                                                   Handle<String> import_name) {
   // We pre-validated in the js-api layer that the ffi object is present, and
   // a JSObject, if the module has imports.
-  DCHECK(!ffi_.is_null());
+  DCHECK(!ffi_->IsUndefined());
   // Look up the module first.
   MaybeHandle<Object> result = Object::GetPropertyOrElement(
-      isolate_, ffi_.ToHandleChecked(), module_name);
+      isolate_, Handle<JSReceiver>::cast(ffi_), module_name);
   if (result.is_null()) {
     return ReportTypeError("module not found", index, module_name);
   }
@@ -956,7 +955,7 @@ V8_INLINE WasmValue EvaluateInitExpression(Zone* zone, ConstantExpression expr,
 MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
     uint32_t index, Handle<String> import_name) {
   // Check that a foreign function interface object was provided.
-  if (ffi_.is_null()) {
+  if (ffi_->IsUndefined()) {
     return ReportLinkError("missing imports object", index, import_name);
   }
 
@@ -964,7 +963,7 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
   // side-effect. We only accept accesses that resolve to data properties,
   // which is indicated by the asm.js spec in section 7 ("Linking") as well.
   PropertyKey key(isolate_, Handle<Name>::cast(import_name));
-  LookupIterator it(isolate_, ffi_.ToHandleChecked(), key);
+  LookupIterator it(isolate_, Handle<JSReceiver>::cast(ffi_), key);
   switch (it.state()) {
     case LookupIterator::ACCESS_CHECK:
     case LookupIterator::INTEGER_INDEXED_EXOTIC:

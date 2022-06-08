@@ -18,7 +18,7 @@ namespace internal {
 
 class Isolate;
 class JSArrayBuffer;
-class JSReceiver;
+class Object;
 class WasmModuleObject;
 class WasmInstanceObject;
 class Zone;
@@ -34,7 +34,7 @@ class ErrorThrower;
 
 MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     Isolate* isolate, ErrorThrower* thrower,
-    Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
+    Handle<WasmModuleObject> module_object, Handle<Object> imports,
     MaybeHandle<JSArrayBuffer> memory);
 
 bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
