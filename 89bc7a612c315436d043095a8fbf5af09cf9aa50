@@ -16,6 +16,24 @@
       "message": "PTAL Milad, that test should be self-skipping now. Could you double check? I don\u0027t see any try bots for ppc/s390.",
       "revId": "89bc7a612c315436d043095a8fbf5af09cf9aa50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e586980a_6a1a1427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-06-08T03:03:14Z",
+      "side": 1,
+      "message": "Thank you for your help on this, yes test is now self skipped on both ppc and s390.",
+      "parentUuid": "29117ed5_240154e9",
+      "revId": "89bc7a612c315436d043095a8fbf5af09cf9aa50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
