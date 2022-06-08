@@ -16,6 +16,184 @@
       "message": "What do you think about this approach?",
       "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f186aff0_f9baa213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "I think this will need some sort of verifier that walks reachable objects in a more naive way (e.g. using GC-style object visitors) and checks that everything reachable is also frozen.",
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5a07aa_932388d6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "instance_type makes this pretty verbose, maybe you can simplify it with IsJSReceiver / IsJSTypedArray?",
+      "range": {
+        "startLine": 6490,
+        "startChar": 2,
+        "endLine": 6490,
+        "endChar": 39
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f166b8_3e207dd5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "what about primitives (strings, numbers etc)?",
+      "range": {
+        "startLine": 6547,
+        "startChar": 4,
+        "endLine": 6547,
+        "endChar": 11
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46a3cf9_667c7009",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6589,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "you also need to visit the prototype",
+      "range": {
+        "startLine": 6589,
+        "startChar": 22,
+        "endLine": 6589,
+        "endChar": 29
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd931d51_ae712e52",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6621,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "yes, which means also freezing those functions",
+      "range": {
+        "startLine": 6620,
+        "startChar": 3,
+        "endLine": 6621,
+        "endChar": 15
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298098ed_57c31387",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "what happens if the value is not a receiver, but something non-freezeable?",
+      "range": {
+        "startLine": 6624,
+        "startChar": 4,
+        "endLine": 6624,
+        "endChar": 41
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfcdd35_ee7311f3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6642,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "you also need to walk up to the parent scope",
+      "range": {
+        "startLine": 6642,
+        "startChar": 0,
+        "endLine": 6642,
+        "endChar": 38
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df5525_9dfa8c78",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:55:14Z",
+      "side": 1,
+      "message": "accidental?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
