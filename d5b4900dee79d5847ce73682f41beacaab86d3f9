@@ -134,6 +134,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "653a430b_5118b411",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-08T15:15:43Z",
+      "side": 1,
+      "message": "If I understand correct, we are allowed to remove the barrier here because we know that we are writing into a shared object, right? And right\nnow we don\u0027t have generations or incremental marking in shared GCs. I would still default to use a write barrier here - we would need it in the future with incremental marking anyways.",
+      "parentUuid": "44a0d126_dc1a453f",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5f9f209_f85fa075",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 42
