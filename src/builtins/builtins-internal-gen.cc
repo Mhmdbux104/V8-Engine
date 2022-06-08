@@ -680,6 +680,7 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
   {
     Comment("key is unique name");
     CheckForAssociatedProtector(var_unique.value(), &slow);
+    CheckForMegadomProtector(receiver, var_unique.value(), &slow);
 
     Label dictionary(this), dont_delete(this);
     GotoIf(IsDictionaryMap(receiver_map), &dictionary);

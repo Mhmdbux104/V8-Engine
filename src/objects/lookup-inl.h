@@ -223,6 +223,7 @@ bool LookupIterator::IsCacheableTransition() {
 void LookupIterator::UpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                      Handle<Name> name) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kUpdateProtector);
+  UpdateMegadomProtector(isolate, receiver, name);
 
   // This list must be kept in sync with
   // CodeStubAssembler::CheckForAssociatedProtector!

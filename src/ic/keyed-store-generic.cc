@@ -870,6 +870,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
           Label shared(this);
           GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
 
+          GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
           CheckForAssociatedProtector(name, slow);
           OverwriteExistingFastDataProperty(receiver, receiver_map, descriptors,
                                             name_index, details, p->value(),
@@ -890,6 +891,8 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     BIND(&lookup_transition);
     {
       Comment("lookup transition");
+      // TODO(mslekova): Check if this can happen for API objects.
+      GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
       CheckForAssociatedProtector(name, slow);
       TNode<Map> transition_map =
           FindCandidateStoreICTransitionMapHandler(receiver_map, name, slow);
@@ -957,6 +960,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
         BIND(&overwrite);
         {
+          GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
           CheckForAssociatedProtector(name, slow);
           StoreValueByKeyIndex<PropertyDictionary>(
               properties, var_name_index.value(), p->value());

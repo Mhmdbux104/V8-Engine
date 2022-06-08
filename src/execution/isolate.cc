@@ -4509,6 +4509,12 @@ void Isolate::UpdateNoElementsProtectorOnSetElement(Handle<JSObject> object) {
   Protectors::InvalidateNoElements(this);
 }
 
+void Isolate::UpdateMegaDOMProtector() {
+  DisallowGarbageCollection no_gc;
+  if (!Protectors::IsMegaDOMIntact(this)) return;
+  Protectors::InvalidateMegaDOM(this);
+}
+
 static base::RandomNumberGenerator* ensure_rng_exists(
     base::RandomNumberGenerator** rng, int seed) {
   if (*rng == nullptr) {

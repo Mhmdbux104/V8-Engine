@@ -183,6 +183,20 @@ void LookupIterator::ReloadPropertyInformation() {
 }
 
 // static
+void LookupIterator::UpdateMegadomProtector(Isolate* isolate,
+                                            Handle<Object> receiver_generic,
+                                            Handle<Name> name) {
+  if (isolate->bootstrapper()->IsActive()) return;
+  if (!receiver_generic->IsHeapObject()) return;
+  Handle<HeapObject> receiver = Handle<HeapObject>::cast(receiver_generic);
+
+  // TODO(v8:11321): Filter based only on 'prototype' and properties we've
+  // optimized for.
+  if (receiver->IsJSApiObject()) {
+    isolate->UpdateMegaDOMProtector();
+  }
+}
+// static
 void LookupIterator::InternalUpdateProtector(Isolate* isolate,
                                              Handle<Object> receiver_generic,
                                              Handle<Name> name) {

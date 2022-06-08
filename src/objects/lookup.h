@@ -223,6 +223,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                  Handle<Map> transition_map, PropertyDetails details,
                  bool has_property);
 
+  static void UpdateMegadomProtector(Isolate* isolate,
+                                     Handle<Object> receiver_generic,
+                                     Handle<Name> name);
   static void InternalUpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                       Handle<Name> name);
 
