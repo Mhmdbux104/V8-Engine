@@ -658,6 +658,10 @@ bool Map::CanBeDeprecated() const {
 
 void Map::NotifyLeafMapLayoutChange(Isolate* isolate) {
   if (is_stable()) {
+    if (InstanceTypeChecker::IsJSApiObject(instance_type()) &&
+        isolate->IsMegaDOMProtectorUsed()) {
+      isolate->UpdateMegaDOMProtectorOnSetPrototype();
+    }
     mark_unstable();
     dependent_code().DeoptimizeDependentCodeGroup(
         isolate, DependentCode::kPrototypeCheckGroup);

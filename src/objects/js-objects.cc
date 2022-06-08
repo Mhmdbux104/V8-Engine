@@ -5067,6 +5067,10 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
 
   isolate->UpdateNoElementsProtectorOnSetPrototype(real_receiver);
 
+  if (object->IsJSApiObject()) {
+    isolate->UpdateMegaDOMProtectorOnSetPrototype();
+  }
+
   Handle<Map> new_map =
       Map::TransitionToPrototype(isolate, map, Handle<HeapObject>::cast(value));
   DCHECK(new_map->prototype() == *value);
