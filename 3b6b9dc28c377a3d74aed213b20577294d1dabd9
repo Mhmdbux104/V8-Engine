@@ -110,6 +110,30 @@
       },
       "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b09da4_3a3fa7c8",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T08:43:29Z",
+      "side": 1,
+      "message": "Yeah I quite like that -- alternatively, SourceTextAvailable could take a callback, and you move the synchronisation / task posting logic into Run.",
+      "parentUuid": "f0636d32_dab71074",
+      "range": {
+        "startLine": 527,
+        "startChar": 9,
+        "endLine": 527,
+        "endChar": 22
+      },
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
