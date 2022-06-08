@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d1f045_c44cfdd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-08T13:11:11Z",
+      "side": 1,
+      "message": "Camillo, PTAL d8 and profiler\nIgor, PTAL execution",
+      "revId": "1bad4f88e0bd04313605d0fe3e062490f04cbdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
