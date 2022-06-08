@@ -40,6 +40,7 @@
 // - Object
 //   - Smi          (immediate small integer)
 //   - TaggedIndex  (properly sign-extended immediate small integer)
+//   - FieldType
 //   - HeapObject   (superclass for everything allocated in the heap)
 //     - JSReceiver  (suitable for property access)
 //       - JSObject
