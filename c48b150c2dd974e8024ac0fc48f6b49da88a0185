@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b620971_2b7d26d4",
+        "filename": "include/cppgc/heap-handle.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T13:41:35Z",
+      "side": 1,
+      "message": "This feels a little weird but is probably the right thing for now and I cannot come up with anything better.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aded7c38_fa91a64c",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T13:41:35Z",
+      "side": 1,
+      "message": "Since we have a `value`, this should always point into the normal page region (we don\u0027t support large object mixins). I think you can save a branch in the lookup here.",
+      "range": {
+        "startLine": 176,
+        "startChar": 42,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7b39c1_78ad899e",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T13:41:35Z",
+      "side": 1,
+      "message": "I thought this is the most expensive barrier actually.",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 33
+      },
+      "revId": "c48b150c2dd974e8024ac0fc48f6b49da88a0185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
