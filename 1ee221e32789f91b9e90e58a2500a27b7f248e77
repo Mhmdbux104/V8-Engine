@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888ecce5_c95768c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-08T16:19:50Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1ee221e32789f91b9e90e58a2500a27b7f248e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d980324_65bf7f8e",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-08T16:19:50Z",
+      "side": 1,
+      "message": "This is the main fix.",
+      "revId": "1ee221e32789f91b9e90e58a2500a27b7f248e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a2a855_061527d1",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-08T16:19:50Z",
+      "side": 1,
+      "message": "This is the drive-by.",
+      "revId": "1ee221e32789f91b9e90e58a2500a27b7f248e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
