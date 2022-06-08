@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e39c9d9_3e7283ab",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12074,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T06:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3f7437_b95d0e98",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20fef28_3b13a9a4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12074,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T06:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3f7437_b95d0e98",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fe9a4f_93282773",
@@ -65,6 +101,42 @@
       "writtenOn": "2022-06-07T19:20:59Z",
       "side": 1,
       "message": "Rather than all these DCHECKs, using a switch seems like a much more straightforward way to safely convert an enum to a maximum:\n\n```\nint64_t maximum;\nswitch (smallest_unit) {\n  case Unit::kHour:\n    maximum \u003d 24;\n    break;\n  ...\n  default:\n    UNREACHABLE();\n}\n```\n\nAlso happens to match the spec text.",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23be0e0e_3d473a3f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12167,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T06:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fe9a4f_93282773",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0639edc4_e03633cb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12167,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-08T06:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fe9a4f_93282773",
       "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
