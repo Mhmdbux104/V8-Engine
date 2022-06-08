@@ -16,6 +16,23 @@
       "message": "Hi Omer, please take a look.",
       "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59086e13_b8b34191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-08T06:59:33Z",
+      "side": 1,
+      "message": "Omer is out, let me take this",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
