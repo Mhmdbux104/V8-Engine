@@ -1002,11 +1002,18 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneFromIndex(
   return object;
 }
 
-MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(
+Handle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(
     Isolate* isolate, Handle<JSFunction> target,
     Handle<HeapObject> new_target) {
   TEMPORAL_ENTER_FUNC();
-  return CreateTemporalTimeZoneFromIndex(isolate, target, new_target, 0);
+  return CreateTemporalTimeZoneFromIndex(isolate, target, new_target, 0)
+      .ToHandleChecked();
+}
+
+Handle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  return CreateTemporalTimeZoneUTC(isolate, CONSTRUCTOR(time_zone),
+                                   CONSTRUCTOR(time_zone));
 }
 
 bool IsUTC(Isolate* isolate, Handle<String> time_zone);
@@ -12383,6 +12390,136 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
   return CreateTemporalZonedDateTime(
       isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
       calendar);
+}
+
+namespace {
+
+// #sec-temporal-formatisotimezoneoffsetstring
+V8_WARN_UNUSED_RESULT Handle<String> FormatISOTimeZoneOffsetString(
+    Isolate* isolate, int64_t offset_nanoseconds) {
+  IncrementalStringBuilder builder(isolate);
+  // 1. Assert: offsetNanoseconds is an integer.
+  // 2. Set offsetNanoseconds to ! RoundNumberToIncrement(offsetNanoseconds, 60
+  // × 10^9, "halfExpand").
+  offset_nanoseconds = RoundNumberToIncrement(isolate, offset_nanoseconds, 6e10,
+                                              RoundingMode::kHalfExpand);
+  // 3. If offsetNanoseconds ≥ 0, let sign be "+"; otherwise, let sign be "-".
+  builder.AppendCString((offset_nanoseconds >= 0) ? "+" : "-");
+  // 4. Set offsetNanoseconds to abs(offsetNanoseconds).
+  offset_nanoseconds = abs(offset_nanoseconds);
+  // 5. Let minutes be offsetNanoseconds / (60 × 10^9) modulo 60.
+  int32_t minutes = (offset_nanoseconds / 60000000000) % 60;
+  // 6. Let hours be floor(offsetNanoseconds / (3600 × 10^9)).
+  int32_t hours = offset_nanoseconds / 3600000000000;
+  // 7. Let h be ToZeroPaddedDecimalString(hours, 2).
+  ToZeroPaddedDecimalString(&builder, hours, 2);
+  // 8. Let m be ToZeroPaddedDecimalString(minutes, 2).
+  ToZeroPaddedDecimalString(&builder, minutes, 2);
+  // 9. Return the string-concatenation of sign, h, the code unit 0x003A
+  // (COLON), and m.
+  return builder.Finish().ToHandleChecked();
+}
+
+// #sec-temporal-temporalinstanttostring
+MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
+                                            Handle<JSTemporalInstant> instant,
+                                            Handle<Object> time_zone_obj,
+                                            Precision precision,
+                                            const char* method_name) {
+  IncrementalStringBuilder builder(isolate);
+  // 1. Assert: Type(instant) is Object.
+  // 2. Assert: instant has an [[InitializedTemporalInstant]] internal slot.
+  // 3. Let outputTimeZone be timeZone.
+  Handle<JSReceiver> output_time_zone;
+
+  // 4. If outputTimeZone is undefined, then
+  if (time_zone_obj->IsUndefined()) {
+    // a. Set outputTimeZone to ! CreateTemporalTimeZone("UTC").
+    output_time_zone = CreateTemporalTimeZoneUTC(isolate);
+  } else {
+    CHECK(time_zone_obj->IsJSReceiver());
+    output_time_zone = Handle<JSReceiver>::cast(time_zone_obj);
+  }
+
+  // 5. Let isoCalendar be ! GetISO8601Calendar().
+  Handle<JSTemporalCalendar> iso_calendar =
+      temporal::GetISO8601Calendar(isolate);
+  // 6. Let dateTime be ?
+  // BuiltinTimeZoneGetPlainDateTimeFor(outputTimeZone, instant,
+  // isoCalendar).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      temporal::BuiltinTimeZoneGetPlainDateTimeFor(
+          isolate, output_time_zone, instant, iso_calendar, method_name),
+      String);
+  // 7. Let dateTimeString be ? TemporalDateTimeToString(dateTime.[[ISOYear]],
+  // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]], undefined, precision, "never").
+
+  Handle<String> date_time_string;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time_string,
+      TemporalDateTimeToString(
+          isolate,
+          {{date_time->iso_year(), date_time->iso_month(),
+            date_time->iso_day()},
+           {date_time->iso_hour(), date_time->iso_minute(),
+            date_time->iso_second(), date_time->iso_millisecond(),
+            date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+          iso_calendar,  // Unimportant due to ShowCalendar::kNever
+          precision, ShowCalendar::kNever),
+      String);
+  builder.AppendString(date_time_string);
+
+  // 8. If timeZone is undefined, then
+  if (time_zone_obj->IsUndefined()) {
+    // a. Let timeZoneString be "Z".
+    builder.AppendCStringLiteral("Z");
+  } else {
+    // 9. Else,
+    CHECK(time_zone_obj->IsJSReceiver());
+    Handle<JSReceiver> time_zone = Handle<JSReceiver>::cast(time_zone_obj);
+
+    // a. Let offsetNs be ? GetOffsetNanosecondsFor(timeZone, instant).
+    Maybe<int64_t> maybe_offset_ns =
+        GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name);
+    MAYBE_RETURN(maybe_offset_ns, Handle<String>());
+    int64_t offset_ns = maybe_offset_ns.FromJust();
+    // b. Let timeZoneString be ! FormatISOTimeZoneOffsetString(offsetNs).
+    Handle<String> time_zone_string =
+        FormatISOTimeZoneOffsetString(isolate, offset_ns);
+    builder.AppendString(time_zone_string);
+  }
+
+  // 10. Return the string-concatenation of dateTimeString and timeZoneString.
+  return builder.Finish();
+}
+
+}  // namespace
+
+// #sec-temporal.instant.prototype.tojson
+MaybeHandle<String> JSTemporalInstant::ToJSON(
+    Isolate* isolate, Handle<JSTemporalInstant> instant) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. Return ? TemporalInstantToString(instant, undefined, "auto").
+  return TemporalInstantToString(
+      isolate, instant, isolate->factory()->undefined_value(), Precision::kAuto,
+      "Temporal.Instant.prototype.toJSON");
+}
+
+// #sec-temporal.instant.prototype.tolocalestring
+MaybeHandle<String> JSTemporalInstant::ToLocaleString(
+    Isolate* isolate, Handle<JSTemporalInstant> instant, Handle<Object> locales,
+    Handle<Object> options) {
+  // TODO(ftang) Implement #sup-temporal.instant.prototype.tolocalestring
+  return TemporalInstantToString(
+      isolate, instant, isolate->factory()->undefined_value(), Precision::kAuto,
+      "Temporal.Instant.prototype.toLocaleString");
 }
 
 // #sec-temporal.instant.prototype.tozoneddatetimeiso

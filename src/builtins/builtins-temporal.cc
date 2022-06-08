@@ -102,12 +102,8 @@ TO_BE_IMPLEMENTED(TemporalInstantPrototypeUntil)
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeSince)
 /* Temporal #sec-temporal.instant.prototype.round */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeRound)
-/* Temporal #sec-temporal.instant.prototype.tolocalestring */
-TO_BE_IMPLEMENTED(TemporalInstantPrototypeToLocaleString)
 /* Temporal #sec-temporal.instant.prototype.tostring */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeToString)
-/* Temporal #sec-temporal.instant.tojson */
-TO_BE_IMPLEMENTED(TemporalInstantPrototypeToJSON)
 
 /* Temporal.PlainYearMonth */
 /* Temporal #sec-temporal.plainyearmonth.prototype.add */
@@ -649,6 +645,8 @@ TEMPORAL_PROTOTYPE_METHOD1(Instant, ToZonedDateTime, toZonedDateTime)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, ToZonedDateTimeISO, toZonedDateTimeISO)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, Add, add)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, Subtract, subtract)
+TEMPORAL_PROTOTYPE_METHOD0(Instant, ToJSON, toJSON)
+TEMPORAL_PROTOTYPE_METHOD2(Instant, ToLocaleString, toLocaleString)
 
 // Calendar
 TEMPORAL_CONSTRUCTOR1(Calendar)
