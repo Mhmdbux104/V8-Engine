@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87ab4d55_f6ab2389",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-06-08T12:14:35Z",
+      "side": 1,
+      "message": "This \"allow_stack_change\" is only used in context of live edit right? Maybe we can make it more explicit then, something along the lines of \"restart_top_frame_on_live_edit\"? Maybe a bit too long..",
+      "parentUuid": "66d25674_51fa481a",
+      "range": {
+        "startLine": 333,
+        "startChar": 42,
+        "endLine": 333,
+        "endChar": 60
+      },
+      "revId": "9baf201557ee7f848e963e25a0c864b9800cc458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "053ba98f_f58b38a0",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 1
