@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b643cd8_a89bca98",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-08T14:45:15Z",
+      "side": 1,
+      "message": "Probably? I was definitely just cargo-culting BinaryOperationHasFloat64FastPath here.",
+      "parentUuid": "9bf1a384_b666d634",
+      "range": {
+        "startLine": 501,
+        "startChar": 6,
+        "endLine": 502,
+        "endChar": 48
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "783584f7_8d197372",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83e5e1c_20b29b0e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-08T14:45:15Z",
+      "side": 1,
+      "message": "Turned into a debug_code check",
+      "parentUuid": "5d0624cc_41e5f734",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 69
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3c73500_b181ec53",
@@ -146,6 +194,30 @@
       "writtenOn": "2022-05-27T08:41:57Z",
       "side": 1,
       "message": "is this an unrelated fix?",
+      "range": {
+        "startLine": 488,
+        "startChar": 39,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ea0b8b_9d15afb4",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-08T14:45:15Z",
+      "side": 1,
+      "message": "sorry, missed merging a CL that landed already.",
+      "parentUuid": "4a7be328_17549650",
       "range": {
         "startLine": 488,
         "startChar": 39,
