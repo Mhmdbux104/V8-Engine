@@ -67,6 +67,23 @@
       "message": "+clemensb@ for src/d8/d8-platforms.cc",
       "revId": "a9cc4eacd8f6741a8b06396445c716cb56416d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef3ee71_42ff2aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-08T14:38:53Z",
+      "side": 1,
+      "message": "src/d8 LGTM. Note that we are in an API freeze, and even though this CL should be unproblematic better wait until after the branch cut before landing.",
+      "revId": "a9cc4eacd8f6741a8b06396445c716cb56416d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
