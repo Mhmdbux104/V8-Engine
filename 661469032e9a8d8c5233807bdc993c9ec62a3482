@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7445ff9_91f8c88b",
+        "filename": "src/wasm/wasm-init-expr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-08T16:01:44Z",
+      "side": 1,
+      "message": "Oh, I see. Generally speaking, globals initializers use the WasmInitExpr interface as well, but this particular helper function doesn\u0027t seem to get exercised by them.",
+      "parentUuid": "3ad57f1b_adc7db8c",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "661469032e9a8d8c5233807bdc993c9ec62a3482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0512e706_7e1df8c7",
