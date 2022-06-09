@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ead112_816690b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T11:10:23Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean to introduce a new configuration option, see below.",
+      "revId": "68f311db0f132bf901df40f02ab9d2f9fcf70e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa3d024_3f71f699",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T11:10:23Z",
+      "side": 1,
+      "message": "Can we just refer to `heap().marking_support()` here and check against kIncrementalAndConcurrent.\n\nReason is simply that we would probably never switch them independently.",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 371,
+        "endChar": 48
+      },
+      "revId": "68f311db0f132bf901df40f02ab9d2f9fcf70e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
