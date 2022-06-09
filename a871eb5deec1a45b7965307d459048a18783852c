@@ -16,6 +16,46 @@
       "message": "Camillo, please take a look at the API changes,\nJakob, please take a look at the wasm changes.",
       "revId": "a871eb5deec1a45b7965307d459048a18783852c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d10cde_de0ed219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-09T14:12:22Z",
+      "side": 1,
+      "message": "One comment I already found during partial review, might affect the split version of the patch too.",
+      "revId": "a871eb5deec1a45b7965307d459048a18783852c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3b5e6a_748a50e0",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-09T14:12:22Z",
+      "side": 1,
+      "message": "Can you make .h and .cc match for this? I mean either putting both in isolate.* or both in api.*.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "a871eb5deec1a45b7965307d459048a18783852c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
