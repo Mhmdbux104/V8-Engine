@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8999aceb_f06f231e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:00:04Z",
+      "side": 1,
+      "message": "Almost there :) ",
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49c52ea_8bf53f24",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:00:04Z",
+      "side": 1,
+      "message": "Given the numbers you posted, I think it\u0027s fair to just return `1` here.",
+      "range": {
+        "startLine": 354,
+        "startChar": 11,
+        "endLine": 354,
+        "endChar": 62
+      },
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf34dc8_b9c8345c",
+        "filename": "src/heap/cppgc/marking-worklists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:00:04Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027",
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f76a37_e3ed43fe",
+        "filename": "src/heap/cppgc/marking-worklists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:00:04Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027",
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
