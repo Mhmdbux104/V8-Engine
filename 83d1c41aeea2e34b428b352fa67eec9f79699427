@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a22980_62cc2b2d",
+        "filename": "src/heap/cppgc/remembered-set.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T13:34:47Z",
+      "side": 1,
+      "message": "Here we runtime dispatch between compressed/decompressed pointers.",
+      "revId": "83d1c41aeea2e34b428b352fa67eec9f79699427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
