@@ -3427,6 +3427,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Check if a property name might require protector invalidation when it is
   // used for a property store or deletion.
   void CheckForAssociatedProtector(TNode<Name> name, Label* if_protector);
+  // Check if the receiver is a JS API object and might require invalidating
+  // the megadom protector. Eventually we'll narrow down the list of properties
+  // we invalidate it for.
+  void CheckForMegadomProtector(TNode<Object> receiver, TNode<Name> name,
+                                Label* if_protector);
 
   TNode<Map> LoadReceiverMap(TNode<Object> receiver);
 
