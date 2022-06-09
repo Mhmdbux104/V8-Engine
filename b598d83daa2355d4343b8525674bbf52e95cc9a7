@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca38b16_e54da21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-09T14:41:33Z",
+      "side": 1,
+      "message": "I think it would be a debug-only supplement.",
+      "parentUuid": "65591e4d_3044cd92",
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5a07aa_932388d6",
@@ -102,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43793c29_29a95fdc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-09T14:41:33Z",
+      "side": 1,
+      "message": "Any sort of way of making this a bit more future-proof I suppose.",
+      "parentUuid": "4f9d6f70_5e1ebcca",
+      "range": {
+        "startLine": 6490,
+        "startChar": 2,
+        "endLine": 6490,
+        "endChar": 39
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8f166b8_3e207dd5",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -137,6 +179,30 @@
       "side": 1,
       "message": "Primitives are not internally mutable per the spec, so it is sufficient for them to either be properties of frozen objects or be defined as const in all of their contexts (which is checked by RecursiveFreezeContext).",
       "parentUuid": "f8f166b8_3e207dd5",
+      "range": {
+        "startLine": 6547,
+        "startChar": 4,
+        "endLine": 6547,
+        "endChar": 11
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a1d598_b896f671",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-09T14:41:33Z",
+      "side": 1,
+      "message": "Right, my point is that they\u0027re not skipped in this switch statement, so don\u0027t they currently fail freezing?",
+      "parentUuid": "ef8f4bec_39120661",
       "range": {
         "startLine": 6547,
         "startChar": 4,
@@ -278,6 +344,30 @@
       "side": 1,
       "message": "Are there any internally mutable types that are not JSReceivers but can be created and manipulated through Javascript?\nI know primitives are immutable so it is sufficient to require them to be properties of frozen objects or be declared as const.",
       "parentUuid": "298098ed_57c31387",
+      "range": {
+        "startLine": 6624,
+        "startChar": 4,
+        "endLine": 6624,
+        "endChar": 41
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc7c4d8_60b1ab9a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-09T14:41:33Z",
+      "side": 1,
+      "message": "none that I can think of, but it\u0027d be better to allowlist by checking IsPrimitive and (D)CHECKing IsJSReceiver.",
+      "parentUuid": "aa686525_bf59b3db",
       "range": {
         "startLine": 6624,
         "startChar": 4,
