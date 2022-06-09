@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65cef88_bb7628cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:46:11Z",
+      "side": 1,
+      "message": "lgtm % `Split()` api",
+      "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409bbd82_67446673",
@@ -14,6 +31,41 @@
       "writtenOn": "2022-06-09T09:31:03Z",
       "side": 1,
       "message": "To reduce the probabilty of virtual space exhaustion, we could actually keep alignment as 4GB and check at runtime which half we need to keep, but I decided to keep it simple for now.",
+      "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca409df_1bf52cfe",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:46:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "409bbd82_67446673",
+      "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1878d08_dda21a9c",
+        "filename": "src/heap/cppgc/virtual-memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T09:46:11Z",
+      "side": 1,
+      "message": "It doesn\u0027t really split but merely carve out the parts we want and hope that the caller doesn\u0027t use the old object anymore?\n\nEven though it\u0027s not used, we should probably do what the API suggests and actually split the buffer. Or maybe implent a move-only API that makes it clear that the original should not be used?",
       "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
