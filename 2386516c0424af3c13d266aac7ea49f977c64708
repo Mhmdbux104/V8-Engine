@@ -68,6 +68,24 @@
       "message": "It doesn\u0027t really split but merely carve out the parts we want and hope that the caller doesn\u0027t use the old object anymore?\n\nEven though it\u0027s not used, we should probably do what the API suggests and actually split the buffer. Or maybe implent a move-only API that makes it clear that the original should not be used?",
       "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48dcdd0_e2c4f62f",
+        "filename": "src/heap/cppgc/virtual-memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T12:42:30Z",
+      "side": 1,
+      "message": "It does split according to my understanding of this word :)\n\nThe caller is free to use the old VirtualMemory, which is of smaller size. The function returns the new VirtualMemory which corresponds to the residual part.",
+      "parentUuid": "e1878d08_dda21a9c",
+      "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
