@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409bbd82_67446673",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T09:31:03Z",
+      "side": 1,
+      "message": "To reduce the probabilty of virtual space exhaustion, we could actually keep alignment as 4GB and check at runtime which half we need to keep, but I decided to keep it simple for now.",
+      "revId": "2386516c0424af3c13d266aac7ea49f977c64708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
