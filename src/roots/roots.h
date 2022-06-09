@@ -360,6 +360,13 @@ class Symbol;
 #define WELL_KNOWN_SYMBOL_ROOT_LIST(V) \
   WELL_KNOWN_SYMBOL_LIST_GENERATOR(SYMBOL_ROOT_LIST_ADAPTER, V)
 
+// Produces (Na,e, name, CamelCase) entries
+#define NAME_FOR_PROTECTOR_ROOT_LIST(V)                                   \
+  INTERNALIZED_STRING_FOR_PROTECTOR_LIST_GENERATOR(                       \
+      INTERNALIZED_STRING_LIST_ADAPTER, V)                                \
+  SYMBOL_STRING_FOR_PROTECTOR_LIST_GENERATOR(SYMBOL_ROOT_LIST_ADAPTER, V) \
+  WELL_KNOWN_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(SYMBOL_ROOT_LIST_ADAPTER, V)
+
 // Adapts one ACCESSOR_INFO_LIST_GENERATOR entry to the ROOT_LIST-compatible
 // entry
 #define ACCESSOR_INFO_ROOT_LIST_ADAPTER(V, name, CamelName, ...) \
@@ -378,6 +385,7 @@ class Symbol;
   STRUCT_MAPS_LIST(V)              \
   TORQUE_DEFINED_MAP_ROOT_LIST(V)  \
   ALLOCATION_SITE_MAPS_LIST(V)     \
+  NAME_FOR_PROTECTOR_ROOT_LIST(V)  \
   DATA_HANDLER_MAPS_LIST(V)
 
 #define MUTABLE_ROOT_LIST(V)                \
@@ -410,6 +418,10 @@ enum class RootIndex : uint16_t {
   kFirstReadOnlyRoot = kFirstRoot,
   kLastReadOnlyRoot = kFirstReadOnlyRoot + kReadOnlyRootsCount - 1,
 
+  // Use for fast protector update checks
+  kFirstNameWithProtector = kconstructor_string,
+  kLastNameWithProtector = kis_concat_spreadable_symbol,
+
   // The strong roots visited by the garbage collector (not including read-only
   // roots).
 #define ROOT(...) +1
@@ -429,10 +441,18 @@ enum class RootIndex : uint16_t {
   kLastImmortalImmovableRoot =
       kFirstImmortalImmovableRoot + kImmortalImmovableRootsCount - 1,
 
+
   kFirstSmiRoot = kLastStrongRoot + 1,
   kLastSmiRoot = kLastRoot
 };
 // clang-format on
+
+#define FOR_PROTECTOR_CHECK(type, name, CamelName)    \
+  static_assert(RootIndex::kFirstNameWithProtector <= \
+                RootIndex::k##CamelName);             \
+  static_assert(RootIndex::k##CamelName <= RootIndex::kLastNameWithProtector);
+NAME_FOR_PROTECTOR_ROOT_LIST(FOR_PROTECTOR_CHECK)
+#undef FOR_PROTECTOR_CHECK
 
 // Represents a storage of V8 heap roots.
 class RootsTable {
@@ -572,6 +592,9 @@ class ReadOnlyRoots {
 
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
+
+  V8_INLINE Address first_name_with_protector() const;
+  V8_INLINE Address last_name_with_protector() const;
 
   // Get the address of a given read-only root index, without type checks.
   V8_INLINE Address at(RootIndex root_index) const;

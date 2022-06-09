@@ -95,6 +95,12 @@ Address* ReadOnlyRoots::GetLocation(RootIndex root_index) const {
   DCHECK_LT(index, kEntriesCount);
   return &read_only_roots_[index];
 }
+Address ReadOnlyRoots::first_name_with_protector() const {
+  return at(RootIndex::kFirstNameWithProtector);
+}
+Address ReadOnlyRoots::last_name_with_protector() const {
+  return at(RootIndex::kLastNameWithProtector);
+}
 
 Address ReadOnlyRoots::at(RootIndex root_index) const {
   return *GetLocation(root_index);
