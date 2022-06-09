@@ -5,7 +5,6 @@
 #include "include/v8-function.h"
 #include "src/api/api-inl.h"
 #include "src/web-snapshot/web-snapshot.h"
-#include "test/cctest/cctest-utils.h"
 #include "test/cctest/cctest.h"
 
 namespace v8 {
