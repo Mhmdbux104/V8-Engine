@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c516313_7627a0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T09:25:39Z",
+      "side": 1,
+      "message": "Thanks!\n",
+      "revId": "b87bf71a797cf83930e5e15b84622b1dbeefc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8941203c_b00ccc30",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-06-09T07:58:58Z",
       "side": 1,
       "message": "Micro optimization: If we assume that most writes bail out, then we could reload CagedHeapLocalData in `GenerationalBarrierForSourceObjectSlow` and avoid occupying a register (?)",
+      "range": {
+        "startLine": 419,
+        "startChar": 41,
+        "endLine": 419,
+        "endChar": 51
+      },
+      "revId": "b87bf71a797cf83930e5e15b84622b1dbeefc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c268b422_c655a5f7",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T09:25:39Z",
+      "side": 1,
+      "message": "Interesting idea. I\u0027ll a TODO to try it out - to see the generated code and benchmark it with young gen.",
+      "parentUuid": "8941203c_b00ccc30",
       "range": {
         "startLine": 419,
         "startChar": 41,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771cc8ff_c0ba7c76",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T09:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42bf9d7_422565e9",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 8
+      },
+      "revId": "b87bf71a797cf83930e5e15b84622b1dbeefc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85a99d1_d8c90efd",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-06-09T07:58:58Z",
       "side": 1,
       "message": "Maybe `ResetForTesting()`?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "b87bf71a797cf83930e5e15b84622b1dbeefc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0d5ea6_4644e854",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T09:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85a99d1_d8c90efd",
       "range": {
         "startLine": 158,
         "startChar": 16,
