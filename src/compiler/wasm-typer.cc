@@ -285,7 +285,6 @@ Reduction WasmTyper::Reduce(Node* node) {
             ? NodeProperties::GetType(node).AsWasm().type.name().c_str()
             : "<untyped>",
         computed_type.type.name().c_str());
-
   NodeProperties::SetType(node, Type::Wasm(computed_type, graph_zone_));
   return Changed(node);
 }
