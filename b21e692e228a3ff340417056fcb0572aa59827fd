@@ -22,6 +22,30 @@
       },
       "revId": "b21e692e228a3ff340417056fcb0572aa59827fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0d99bb_58cf50b5",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T19:28:39Z",
+      "side": 1,
+      "message": "We don\u0027t have slots in the context of marking barriers, only the value, so no.",
+      "parentUuid": "dce7a52f_98459437",
+      "range": {
+        "startLine": 163,
+        "startChar": 24,
+        "endLine": 163,
+        "endChar": 62
+      },
+      "revId": "b21e692e228a3ff340417056fcb0572aa59827fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
