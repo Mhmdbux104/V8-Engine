@@ -51,12 +51,18 @@ class V8_EXPORT_PRIVATE MarkerBase {
       kForced,
     };
 
+    enum class WeakCallbackType : uint8_t {
+      kAtomic,
+      kParallel,
+    };
+
     static constexpr MarkingConfig Default() { return {}; }
 
     const CollectionType collection_type = CollectionType::kMajor;
     StackState stack_state = StackState::kMayContainHeapPointers;
     MarkingType marking_type = MarkingType::kIncremental;
     IsForcedGC is_forced_gc = IsForcedGC::kNotForced;
+    WeakCallbackType weak_callback_type = WeakCallbackType::kParallel;
   };
 
   enum class WriteBarrierType {
