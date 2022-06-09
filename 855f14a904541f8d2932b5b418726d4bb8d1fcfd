@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f17d46_5f42e516",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd45e1ad_9d535ed6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf36f86a_3708ae42",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cd78eb_c0d40c23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf36f86a_3708ae42",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d5ee8c_c7394583",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-06-08T11:31:00Z",
       "side": 1,
       "message": "Did you check how much work you could offload using this approach on a local Chromium build?",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7afa90_306b073d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "I have just tested this on nytimes.\n\nThe proportion for handle weakmember seems small.\n```\nCppGC.AtomicWeak\n4.628 ms\n\nCppGC.ConcurrentWeakCallback \n0.157 ms\n\n```\n\nI found most time was spent on weak container processing.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/marking-state.h;drc\u003d2e15a0e74d1dfcd7a8f6f71b2fc5eea6019cbe25;l\u003d295\n\nThe relevant callback seems defined in blink (Not 100% sure):\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/wtf/hash_table.h;l\u003d2155;drc\u003d2e15a0e74d1dfcd7a8f6f71b2fc5eea6019cbe25;bpv\u003d1;bpt\u003d1\n\nIs it possible to process them in parallel?",
+      "parentUuid": "53d5ee8c_c7394583",
       "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a819096_f5f008e3",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8bd5685_bfa90866",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be090f1a_3d58cf6f",
@@ -151,6 +241,30 @@
       "writtenOn": "2022-06-08T11:31:00Z",
       "side": 1,
       "message": "nit: final",
+      "range": {
+        "startLine": 345,
+        "startChar": 26,
+        "endLine": 345,
+        "endChar": 27
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4e8c3f_c74b87fe",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be090f1a_3d58cf6f",
       "range": {
         "startLine": 345,
         "startChar": 26,
@@ -186,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9e90a22_30ab023e",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Did you mean add a configuration like marking_type or just use marking_type to guard this? \n\nThere is a dcheck in ProcessWeakness to ensure the marking_type is kAtomic.\n```\nDCHECK_EQ(MarkingConfig::MarkingType::kAtomic, config_.marking_type);\n```",
+      "parentUuid": "d6bdc276_8609420f",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 5
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fa1c8f9_c538ea2b",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 2
@@ -197,6 +335,30 @@
       "writtenOn": "2022-06-08T11:31:00Z",
       "side": 1,
       "message": "You can move this block on L378, after the scope for `kAtomicWeak`.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 409,
+        "endChar": 79
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b95f95b_e3c8c245",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa1c8f9_c538ea2b",
       "range": {
         "startLine": 406,
         "startChar": 2,
@@ -230,6 +392,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517990d2_e96341d7",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cacc696_e4bb7a92",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 47
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556147eb_179d68ba",
@@ -243,6 +429,30 @@
       "writtenOn": "2022-06-08T11:31:00Z",
       "side": 1,
       "message": "I\u0027d suggest\n\n`weak_reference_worklist_.Push(...)`\n\nhere",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 22
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2672886b_640e8981",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556147eb_179d68ba",
       "range": {
         "startLine": 274,
         "startChar": 2,
@@ -276,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fe0997_36af554c",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a473aa2_4f0df442",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 277,
+        "endChar": 44
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa6dc51_8f42ba0a",
@@ -289,6 +523,30 @@
       "writtenOn": "2022-06-08T11:31:00Z",
       "side": 1,
       "message": "Let\u0027s keep this as `weak_callback_worklist_`.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 284,
+        "endChar": 39
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbee166_00f01f79",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T08:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa6dc51_8f42ba0a",
       "range": {
         "startLine": 284,
         "startChar": 4,
