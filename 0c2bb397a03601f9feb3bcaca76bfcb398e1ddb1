@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f047b6a7_e876660d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-09T14:30:48Z",
+      "side": 0,
+      "message": "Ah, yes, deleting is even better than implementing these by copy-pasting!",
+      "range": {
+        "startLine": 1157,
+        "startChar": 4,
+        "endLine": 1157,
+        "endChar": 25
+      },
+      "revId": "0c2bb397a03601f9feb3bcaca76bfcb398e1ddb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
