@@ -871,6 +871,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
           GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
 
           CheckForAssociatedProtector(name, slow);
+          GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
           OverwriteExistingFastDataProperty(receiver, receiver_map, descriptors,
                                             name_index, details, p->value(),
                                             slow, false);
@@ -891,6 +892,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     {
       Comment("lookup transition");
       CheckForAssociatedProtector(name, slow);
+      GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
       TNode<Map> transition_map =
           FindCandidateStoreICTransitionMapHandler(receiver_map, name, slow);
 
@@ -958,6 +960,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
         BIND(&overwrite);
         {
           CheckForAssociatedProtector(name, slow);
+          GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
           StoreValueByKeyIndex<PropertyDictionary>(
               properties, var_name_index.value(), p->value());
           Goto(&done);
@@ -974,6 +977,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       // cases for typed arrays and remove this check here.
       GotoIf(IsJSTypedArrayMap(receiver_map), slow);
       CheckForAssociatedProtector(name, slow);
+      GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
       Label extensible(this), is_private_symbol(this);
       GotoIf(IsPrivateSymbol(name), &is_private_symbol);
       Branch(IsSetWord32<Map::Bits3::IsExtensibleBit>(bitfield3), &extensible,

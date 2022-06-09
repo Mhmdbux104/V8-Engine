@@ -233,6 +233,7 @@ void LookupIterator::UpdateProtector(Isolate* isolate, Handle<Object> receiver,
       *name == roots.resolve_string() || *name == roots.then_string()) {
     InternalUpdateProtector(isolate, receiver, name);
   }
+  UpdateMegadomProtector(isolate, receiver, name);
 }
 
 void LookupIterator::UpdateProtector() {
