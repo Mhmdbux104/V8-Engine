@@ -16,77 +16,14 @@
 namespace cppgc {
 namespace internal {
 
-namespace {
-
-// Visit remembered set that was recorded in the generational barrier.
-void VisitRememberedSlots(const std::set<void*>& slots, const HeapBase& heap,
-                          MutatorMarkingState& mutator_marking_state) {
-  for (void* slot : slots) {
-    // Slot must always point to a valid, not freed object.
-    auto& slot_header = BasePage::FromInnerAddress(&heap, slot)
-                            ->ObjectHeaderFromInnerAddress(slot);
-    // The age checking in the generational barrier is imprecise, since a card
-    // may have mixed young/old objects. Check here precisely if the object is
-    // old.
-    if (slot_header.IsYoung()) continue;
-    // The design of young generation requires collections to be executed at the
-    // top level (with the guarantee that no objects are currently being in
-    // construction). This can be ensured by running young GCs from safe points
-    // or by reintroducing nested allocation scopes that avoid finalization.
-    DCHECK(!slot_header.template IsInConstruction<AccessMode::kNonAtomic>());
-
-#if defined(CPPGC_POINTER_COMPRESSION)
-    // Transform slot.
-    void* value =
-        CompressedPointer::Decompress(*reinterpret_cast<uint32_t*>(slot));
-#else   // !defined(CPPGC_POINTER_COMPRESSION)
-    void* value = *reinterpret_cast<void**>(slot);
-#endif  // !defined(CPPGC_POINTER_COMPRESSION)
-
-    // Slot could be updated to nullptr or kSentinelPointer by the mutator.
-    if (value == kSentinelPointer || value == nullptr) continue;
-
-#if DEBUG
-    // Check that the slot can not point to a freed object.
-    HeapObjectHeader& header =
-        BasePage::FromPayload(value)->ObjectHeaderFromInnerAddress(value);
-    DCHECK(!header.IsFree());
-#endif
-
-    mutator_marking_state.DynamicallyMarkAddress(static_cast<Address>(value));
-  }
-}
-
-// Visits source objects that were recorded in the generational barrier for
-// slots.
-void VisitRememberedSourceObjects(
-    const std::set<HeapObjectHeader*>& remembered_source_objects,
-    Visitor& visitor) {
-  for (HeapObjectHeader* source_hoh : remembered_source_objects) {
-    DCHECK(source_hoh);
-    // The age checking in the generational barrier is imprecise, since a card
-    // may have mixed young/old objects. Check here precisely if the object is
-    // old.
-    if (source_hoh->IsYoung()) continue;
-    // The design of young generation requires collections to be executed at the
-    // top level (with the guarantee that no objects are currently being in
-    // construction). This can be ensured by running young GCs from safe points
-    // or by reintroducing nested allocation scopes that avoid finalization.
-    DCHECK(!source_hoh->template IsInConstruction<AccessMode::kNonAtomic>());
-
-    const TraceCallback trace_callback =
-        GlobalGCInfoTable::GCInfoFromIndex(source_hoh->GetGCInfoIndex()).trace;
-
-    // Process eagerly to avoid reaccounting.
-    trace_callback(&visitor, source_hoh->ObjectStart());
-  }
-}
-
-}  // namespace
-
 void OldToNewRememberedSet::AddSlot(void* slot) {
   DCHECK(heap_.generational_gc_supported());
-  remembered_slots_.insert(slot);
+  remembered_slots_.insert(Slot{slot, false});
+}
+
+void OldToNewRememberedSet::AddUncompressedSlot(void* uncompressed_slot) {
+  DCHECK(heap_.generational_gc_supported());
+  remembered_slots_.insert(Slot{uncompressed_slot, true});
 }
 
 void OldToNewRememberedSet::AddSourceObject(HeapObjectHeader& hoh) {
@@ -106,14 +43,14 @@ void OldToNewRememberedSet::InvalidateRememberedSlotsInRange(void* begin,
                                                              void* end) {
   DCHECK(heap_.generational_gc_supported());
   // TODO(1029379): The 2 binary walks can be optimized with a custom algorithm.
-  auto from = remembered_slots_.lower_bound(begin),
-       to = remembered_slots_.lower_bound(end);
+  auto from = remembered_slots_.lower_bound(Slot{begin}),
+       to = remembered_slots_.lower_bound(Slot{end});
   remembered_slots_.erase(from, to);
 #if defined(ENABLE_SLOW_DCHECKS)
   // Check that no remembered slots are referring to the freed area.
   DCHECK(std::none_of(remembered_slots_.begin(), remembered_slots_.end(),
-                      [begin, end](void* slot) {
-                        void* value = *reinterpret_cast<void**>(slot);
+                      [begin, end](Slot slot) {
+                        void* value = *reinterpret_cast<void**>(slot.slot);
                         return begin <= value && value < end;
                       }));
 #endif  // defined(ENABLE_SLOW_DCHECKS)
@@ -128,8 +65,8 @@ void OldToNewRememberedSet::InvalidateRememberedSourceObject(
 void OldToNewRememberedSet::Visit(Visitor& visitor,
                                   MutatorMarkingState& marking_state) {
   DCHECK(heap_.generational_gc_supported());
-  VisitRememberedSlots(remembered_slots_, heap_, marking_state);
-  VisitRememberedSourceObjects(remembered_source_objects_, visitor);
+  VisitRememberedSlots(heap_, marking_state);
+  VisitRememberedSourceObjects(visitor);
 }
 
 void OldToNewRememberedSet::ExecuteCustomCallbacks(LivenessBroker broker) {
@@ -153,6 +90,73 @@ void OldToNewRememberedSet::Reset() {
 bool OldToNewRememberedSet::IsEmpty() const {
   return remembered_slots_.empty() && remembered_source_objects_.empty() &&
          remembered_weak_callbacks_.empty();
+}
+
+// Visit remembered set that was recorded in the generational barrier.
+void OldToNewRememberedSet::VisitRememberedSlots(
+    const HeapBase& heap, MutatorMarkingState& mutator_marking_state) {
+  for (Slot slot : remembered_slots_) {
+    void* slot_location = slot.location;
+    // Slot must always point to a valid, not freed object.
+    auto& slot_header = BasePage::FromInnerAddress(&heap, slot_location)
+                            ->ObjectHeaderFromInnerAddress(slot_location);
+    // The age checking in the generational barrier is imprecise, since a card
+    // may have mixed young/old objects. Check here precisely if the object is
+    // old.
+    if (slot_header.IsYoung()) continue;
+    // The design of young generation requires collections to be executed at the
+    // top level (with the guarantee that no objects are currently being in
+    // construction). This can be ensured by running young GCs from safe points
+    // or by reintroducing nested allocation scopes that avoid finalization.
+    DCHECK(!slot_header.template IsInConstruction<AccessMode::kNonAtomic>());
+
+#if defined(CPPGC_POINTER_COMPRESSION)
+    void* value = nullptr;
+    if (slot.uncompressed) {
+      value = *reinterpret_cast<void**>(slot_location);
+    } else {
+      value = CompressedPointer::Decompress(
+          *reinterpret_cast<uint32_t*>(slot_location));
+    }
+#else   // !defined(CPPGC_POINTER_COMPRESSION)
+    void* value = *reinterpret_cast<void**>(slot_location);
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+
+    // Slot could be updated to nullptr or kSentinelPointer by the mutator.
+    if (value == kSentinelPointer || value == nullptr) continue;
+
+#if DEBUG
+    // Check that the slot can not point to a freed object.
+    HeapObjectHeader& header =
+        BasePage::FromPayload(value)->ObjectHeaderFromInnerAddress(value);
+    DCHECK(!header.IsFree());
+#endif
+
+    mutator_marking_state.DynamicallyMarkAddress(static_cast<Address>(value));
+  }
+}
+
+// Visits source objects that were recorded in the generational barrier for
+// slots.
+void OldToNewRememberedSet::VisitRememberedSourceObjects(Visitor& visitor) {
+  for (HeapObjectHeader* source_hoh : remembered_source_objects_) {
+    DCHECK(source_hoh);
+    // The age checking in the generational barrier is imprecise, since a card
+    // may have mixed young/old objects. Check here precisely if the object is
+    // old.
+    if (source_hoh->IsYoung()) continue;
+    // The design of young generation requires collections to be executed at the
+    // top level (with the guarantee that no objects are currently being in
+    // construction). This can be ensured by running young GCs from safe points
+    // or by reintroducing nested allocation scopes that avoid finalization.
+    DCHECK(!source_hoh->template IsInConstruction<AccessMode::kNonAtomic>());
+
+    const TraceCallback trace_callback =
+        GlobalGCInfoTable::GCInfoFromIndex(source_hoh->GetGCInfoIndex()).trace;
+
+    // Process eagerly to avoid reaccounting.
+    trace_callback(&visitor, source_hoh->ObjectStart());
+  }
 }
 
 }  // namespace internal
