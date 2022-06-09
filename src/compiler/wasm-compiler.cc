@@ -295,10 +295,15 @@ Node* WasmGraphBuilder::EffectPhi(unsigned count, Node** effects_and_control) {
                           effects_and_control);
 }
 
+static bool RelocatableRefNull(WasmGraphBuilder::Parameter0Mode mode) {
+  if (FLAG_experimental_wasm_gc || FLAG_experimental_wasm_stringref)
+    return mode == WasmGraphBuilder::kInstanceMode;
+  return false;
+}
+
 Node* WasmGraphBuilder::RefNull() {
-  return (FLAG_experimental_wasm_gc && parameter_mode_ == kInstanceMode)
-             ? gasm_->Null()
-             : LOAD_ROOT(NullValue, null_value);
+  return RelocatableRefNull(parameter_mode_) ? gasm_->Null()
+                                             : LOAD_ROOT(NullValue, null_value);
 }
 
 Node* WasmGraphBuilder::RefFunc(uint32_t function_index) {
@@ -2602,7 +2607,7 @@ Node* WasmGraphBuilder::BuildDiv64Call(Node* left, Node* right,
 }
 
 Node* WasmGraphBuilder::IsNull(Node* object) {
-  return (FLAG_experimental_wasm_gc && parameter_mode_ == kInstanceMode)
+  return RelocatableRefNull(parameter_mode_)
              ? gasm_->IsNull(object)
              : gasm_->TaggedEqual(object, RefNull());
 }
@@ -5755,6 +5760,24 @@ Node* WasmGraphBuilder::StringNewWtf16(uint32_t memory, Node* offset,
 Node* WasmGraphBuilder::StringConst(uint32_t index) {
   return gasm_->CallBuiltin(Builtin::kWasmStringConst, Operator::kNoDeopt,
                             gasm_->Uint32Constant(index));
+}
+
+Node* WasmGraphBuilder::StringMeasureUtf8(Node* string, CheckForNull null_check,
+                                          wasm::WasmCodePosition position) {
+  if (null_check == kWithNullCheck) {
+    string = AssertNotNull(string, position);
+  }
+  return gasm_->CallBuiltin(Builtin::kWasmStringMeasureUtf8, Operator::kNoDeopt,
+                            string);
+}
+
+Node* WasmGraphBuilder::StringMeasureWtf8(Node* string, CheckForNull null_check,
+                                          wasm::WasmCodePosition position) {
+  if (null_check == kWithNullCheck) {
+    string = AssertNotNull(string, position);
+  }
+  return gasm_->CallBuiltin(Builtin::kWasmStringMeasureWtf8, Operator::kNoDeopt,
+                            string);
 }
 
 // 1 bit V8 Smi tag, 31 bits V8 Smi shift, 1 bit i31ref high-bit truncation.
