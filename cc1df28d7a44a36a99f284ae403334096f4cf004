@@ -16,6 +16,23 @@
       "message": "Hi Shu, would you mind taking a look at this CL? This CL fixes a crash on terminating Top-level-await async module execution. Thank you!",
       "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25256df_d1b4ac7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-09T23:01:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the right fix to me. The \"on fulfilled\" closure for async modules shouldn\u0027t ever throw -- it converts exceptions to rejections. The fact that a V8 API can cause it to throw seems Not Good. I\u0027m not sure what the right fix is yet.\n\n+ cbruni@ for a second opinion here.",
+      "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
