@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9c4f9638_d1d7b7f6",
+        "filename": "tools/turbolizer/rollup.config.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-09T15:31:32Z",
+      "side": 1,
+      "message": "To avoid circular dependency error messages in d3 library.\nconst node_modules \u003d path.normalize(\u0027node_modules/\u0027);\nconst error \u003d \"Circular dependency: node_modules/d3-voronoi/src/Diagram.js -\u003e node_modules/d3-voronoi/src/Beach.js -\u003e node_modules/d3-voronoi/src/Cell.js -\u003e node_modules/d3-voronoi/src/Diagram.js\"\n!error.indexOf(node_modules) \u003d\u003e false\ntrue \u0026\u0026 false \u003d\u003e false\nYou can try to build code with negation by yourself :)",
+      "parentUuid": "ca5816b9_ef3d136a",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6e4b261_34415fe5",
         "filename": "tools/turbolizer/src/common/util.ts",
         "patchSetId": 10
@@ -54,6 +78,24 @@
       "writtenOn": "2022-06-09T15:13:58Z",
       "side": 1,
       "message": "Gerrit doesn\u0027t produce proper diffs if the file is moved and modified at the same time. For the future, it\u0027s better if these two things are done in separate CLs. I managed by copy-pasting to another diff tool :)",
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73038c1_429b25b1",
+        "filename": "tools/turbolizer/src/common/util.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-09T15:31:32Z",
+      "side": 1,
+      "message": "Yeah, good idea :)",
+      "parentUuid": "d6e4b261_34415fe5",
       "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
