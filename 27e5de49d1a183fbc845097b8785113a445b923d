@@ -52,6 +52,24 @@
       "parentUuid": "a8fc8337_1afb9ed2",
       "revId": "27e5de49d1a183fbc845097b8785113a445b923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7688d2d0_d4d58d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-09T00:27:12Z",
+      "side": 1,
+      "message": "Up to you since ppc isn\u0027t a first-class supported platform for us, and splitting up instead of skipping will mean higher confidence of correctness.",
+      "parentUuid": "c2308611_de5fd817",
+      "revId": "27e5de49d1a183fbc845097b8785113a445b923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
