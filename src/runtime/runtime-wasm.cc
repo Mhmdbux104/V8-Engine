@@ -488,9 +488,11 @@ RUNTIME_FUNCTION(Runtime_WasmTableInit) {
 
   DCHECK(!isolate->context().is_null());
 
-  bool oob = !WasmInstanceObject::InitTableEntries(
+  base::Optional<MessageTemplate> result = WasmInstanceObject::InitTableEntries(
       isolate, instance, table_index, elem_segment_index, dst, src, count);
-  if (oob) return ThrowTableOutOfBounds(isolate, instance);
+  if (result.has_value()) {
+    return ThrowWasmError(isolate, result.value());
+  }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
