@@ -355,6 +355,7 @@ void IntRelaxedTruncFloatTest(TestExecutionTier execution_tier,
     if (ShouldSkipTestingConstant<IntType>(x)) continue;
     CHECK_EQ(1, r.Call(x));
     IntType expected = base::checked_cast<IntType>(x);
+    std::cout << "expected: " << expected << " x: " << x << std::endl;
     for (int i = 0; i < lanes; i++) {
       CHECK_EQ(expected, LANE(g0, i));
     }
