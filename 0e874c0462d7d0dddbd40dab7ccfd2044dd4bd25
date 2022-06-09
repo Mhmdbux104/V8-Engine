@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dbb621_0f309175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-09T16:03:45Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012ae75a_03beb568",
@@ -48,6 +65,23 @@
       "writtenOn": "2022-06-09T16:00:42Z",
       "side": 1,
       "message": "What about this check? Don\u0027t we need it also for {num_functions \u003d\u003d 0}?",
+      "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c8a5a3_d6c62718",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-09T16:03:45Z",
+      "side": 1,
+      "message": "If you look in the tests further up there are more structured ways to compose module bytes. Would it be possible to use a more structured way, or are these bytes here very special? From the CL description it seems like the sections can even be empty.",
       "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
