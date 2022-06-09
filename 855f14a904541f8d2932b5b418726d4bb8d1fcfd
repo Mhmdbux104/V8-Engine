@@ -150,6 +150,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "558bf433_b515ed0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T11:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e1b8f4b_f97611f5",
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60761c10_e9c3d67b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -354,6 +372,30 @@
       "side": 1,
       "message": "Sorry, I actually meant something like\n\n```\nif (heap().marking_support() \u003d\u003d  MarkingType::kIncrementalAndConcurrent) {\n  // PostJob\n}\n```",
       "parentUuid": "f9e90a22_30ab023e",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 5
+      },
+      "revId": "855f14a904541f8d2932b5b418726d4bb8d1fcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ac7c77_2edc391e",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T11:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c710d72_06276954",
       "range": {
         "startLine": 406,
         "startChar": 2,

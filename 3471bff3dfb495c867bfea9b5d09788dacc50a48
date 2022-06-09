@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc31c51d_b3686a8a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T11:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49c52ea_8bf53f24",
+      "range": {
+        "startLine": 354,
+        "startChar": 11,
+        "endLine": 354,
+        "endChar": 62
+      },
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bf34dc8_b9c8345c",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477ed2b3_cbe88b25",
+        "filename": "src/heap/cppgc/marking-worklists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T11:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf34dc8_b9c8345c",
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f76a37_e3ed43fe",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-06-09T09:00:04Z",
       "side": 1,
       "message": "nit: \u0027.\u0027",
+      "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc37ed9_5cdd6bbe",
+        "filename": "src/heap/cppgc/marking-worklists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-09T11:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f76a37_e3ed43fe",
       "revId": "3471bff3dfb495c867bfea9b5d09788dacc50a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
