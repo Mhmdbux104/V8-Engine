@@ -17,6 +17,10 @@
 #include "cppgc/trace-trait.h"
 #include "cppgc/type-traits.h"
 
+#if defined(CPPGC_CAGED_HEAP)
+#include "cppgc/internal/caged-heap.h"
+#endif  // defined(CPPGC_CAGED_HEAP)
+
 namespace cppgc {
 
 namespace internal {
@@ -258,6 +262,13 @@ class V8_EXPORT Visitor {
    */
   template <typename T>
   void RegisterMovableReference(const T** slot) {
+#if defined(CPPGC_CAGED_HEAP) && defined(DEBUG)
+    // Support compaction only for slots with uncompressed pointers.
+    CPPGC_DCHECK(slot);
+    const T* value = *slot;
+    CPPGC_DCHECK(!value || value == kSentinelPointer ||
+                 internal::CagedHeapBase::IsWithinCage(*slot));
+#endif  // defined(CPPGC_CAGED_HEAP) && defined(DEBUG)
     static_assert(internal::IsAllocatedOnCompactableSpace<T>::value,
                   "Only references to objects allocated on compactable spaces "
                   "should be registered as movable slots.");
