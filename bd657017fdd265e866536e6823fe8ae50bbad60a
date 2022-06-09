@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5b1938_e2aa4832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-06-09T07:17:35Z",
+      "side": 1,
+      "message": "Thanks Leszek for the comments!",
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b28bbe3_68a7f672",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-06-07T12:24:56Z",
       "side": 1,
       "message": "Why not a new register scope?",
+      "range": {
+        "startLine": 2100,
+        "startChar": 26,
+        "endLine": 2100,
+        "endChar": 41
+      },
+      "revId": "bd657017fdd265e866536e6823fe8ae50bbad60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d52b15_038f9018",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-06-09T07:17:35Z",
+      "side": 1,
+      "message": "I see using a register scope will always free/release registers as a list. I feel like maybe it\u0027s simpler to just call release if only one register is allocated. Does it make sense?",
+      "parentUuid": "1b28bbe3_68a7f672",
       "range": {
         "startLine": 2100,
         "startChar": 26,
