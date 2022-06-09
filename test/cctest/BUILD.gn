@@ -78,7 +78,6 @@ v8_source_set("cctest_sources") {
     ### gcmole(all) ###
     "../common/assembler-tester.h",
     "../common/flag-utils.h",
-    "cctest-utils.h",
     "collector.h",
     "compiler/c-signature.h",
     "compiler/call-tester.h",
@@ -213,7 +212,6 @@ v8_source_set("cctest_sources") {
     "test-orderedhashtable.cc",
     "test-parsing.cc",
     "test-persistent-handles.cc",
-    "test-platform.cc",
     "test-profile-generator.cc",
     "test-property-details.cc",
     "test-ptr-compr-cage.cc",
