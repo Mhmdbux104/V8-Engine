@@ -16,6 +16,24 @@
       "message": "Humm I see that this still needs fixing.  Will check.",
       "revId": "03ef926a7977771a997bc628c81cf72f5da6ff41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1dcaaa_50a6b58c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-09T07:48:33Z",
+      "side": 1,
+      "message": "Well.  Annoyingly it seems that String::kMaxLength is half of kSmiMaxValue, at least on this 64-bit system.  The maximum encoded length of a V8 string is 3 bytes per code unit -- you only get the 4-byte encodings with surrogate pairs.  That\u0027s more than the Smi range.\n\nIt would be nice to return an int32 directly from this function; is that possible?  Note that it could GC due to flattening.  Otherwise it will have to return an Object and the callers need to unpack it (ugh).",
+      "parentUuid": "72980663_d823c034",
+      "revId": "03ef926a7977771a997bc628c81cf72f5da6ff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
