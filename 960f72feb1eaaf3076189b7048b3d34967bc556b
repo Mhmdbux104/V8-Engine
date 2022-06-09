@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0570bcdb_999a7f02",
+        "filename": "test/unittests/base/platform/platform-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-09T12:05:44Z",
+      "side": 1,
+      "message": "StackAlignment needs some functions from TestWithIsolate, so I rename PlatformTest to StackTest here. WDYT? Thanks!",
+      "parentUuid": "6ea2585d_d048b685",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 19
+      },
+      "revId": "960f72feb1eaaf3076189b7048b3d34967bc556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e44c1a95_b052b2f6",
         "filename": "test/unittests/test-utils.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-07T08:58:16Z",
       "side": 1,
       "message": "I think you can now remove the cctest version of this?",
+      "range": {
+        "startLine": 464,
+        "startChar": 8,
+        "endLine": 464,
+        "endChar": 28
+      },
+      "revId": "960f72feb1eaaf3076189b7048b3d34967bc556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246694c7_b8bfa4c5",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-09T12:05:44Z",
+      "side": 1,
+      "message": "GET_STACK_POINTER_TO is also used in test/cctest/test-code-stub-assembler.cc. I\u0027ll remove this after moving test-code-stub-assembler to unittests.",
+      "parentUuid": "e44c1a95_b052b2f6",
       "range": {
         "startLine": 464,
         "startChar": 8,
