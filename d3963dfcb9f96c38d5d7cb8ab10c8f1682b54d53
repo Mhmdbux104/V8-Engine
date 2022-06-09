@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e80fc6_387c0a06",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-09T17:15:33Z",
+      "side": 1,
+      "message": "you are correct, there are nothing I cannot do w/o that change. I roll that part of changes back now.",
+      "parentUuid": "23da443a_97a592ab",
+      "revId": "d3963dfcb9f96c38d5d7cb8ab10c8f1682b54d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "254e0c93_256e310c",
