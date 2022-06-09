@@ -70,19 +70,26 @@ class InitExprInterface {
   INTERFACE_CONSTANT_FUNCTIONS(DECLARE_INTERFACE_FUNCTION)
 #undef DECLARE_INTERFACE_FUNCTION
 
-  WasmValue result() {
+  WasmValue computed_value() {
     DCHECK_NOT_NULL(isolate_);
+    // The value has to be initialized.
+    DCHECK_NE(computed_value_.type(), kWasmVoid);
+    DCHECK(!has_runtime_error());
     return computed_value_;
   }
   bool end_found() { return end_found_; }
-  bool runtime_error() { return error_ != nullptr; }
-  const char* runtime_error_msg() { return error_; }
+  bool has_runtime_error() { return error_ != MessageTemplate::kNone; }
+  MessageTemplate error() {
+    DCHECK(has_runtime_error());
+    DCHECK_EQ(computed_value_.type(), kWasmVoid);
+    return error_;
+  }
 
  private:
-  bool generate_value() { return isolate_ != nullptr && !runtime_error(); }
+  bool generate_value() { return isolate_ != nullptr && !has_runtime_error(); }
   bool end_found_ = false;
-  const char* error_ = nullptr;
   WasmValue computed_value_;
+  MessageTemplate error_ = MessageTemplate::kNone;
   const WasmModule* module_;
   WasmModule* outer_module_;
   Isolate* isolate_;
