@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65101610_fb4562e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-09T15:13:58Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5816b9_ef3d136a",
+        "filename": "tools/turbolizer/rollup.config.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-09T15:13:58Z",
+      "side": 1,
+      "message": "Why remove the negation?",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e4b261_34415fe5",
+        "filename": "tools/turbolizer/src/common/util.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-09T15:13:58Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t produce proper diffs if the file is moved and modified at the same time. For the future, it\u0027s better if these two things are done in separate CLs. I managed by copy-pasting to another diff tool :)",
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
