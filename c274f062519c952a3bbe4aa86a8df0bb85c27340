@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6254a9_e9e62468",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Good point. I went with `opt_error`.",
+      "parentUuid": "19d4628e_5594a4ba",
+      "range": {
+        "startLine": 491,
+        "startChar": 34,
+        "endLine": 491,
+        "endChar": 40
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f00172_d860dbd5",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ed13b5_8bf0735a",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f00172_d860dbd5",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c209fd19_585e503c",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-06-09T11:08:19Z",
       "side": 1,
       "message": "does \"runtime\" need to be in the name? Or would just \"has_error()\" be better, since the accessor below also just is \"error()\"?",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa0d6d8_0c34f69d",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c209fd19_585e503c",
       "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed8263e_284ee09b",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd691eb_88352c5c",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7cac82_68eee9bf",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-06-09T11:08:19Z",
       "side": 1,
       "message": "nit: make const, and add a newline to separate methods and fields.",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7a9c62_3270e470",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7cac82_68eee9bf",
       "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554dcaf8_faa80420",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebf4c02_4a8ac05a",
+      "range": {
+        "startLine": 2071,
+        "startChar": 36,
+        "endLine": 2071,
+        "endChar": 42
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d594fea_2e3b43e4",
@@ -151,6 +277,24 @@
       "writtenOn": "2022-06-09T11:08:19Z",
       "side": 1,
       "message": "As all this new stuff will also be used outside of \"module instantiation\", let\u0027s move it to another header. I can\u0027t find anything fitting, so called just introduce a new \"init-expr.h\".",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdf1534_73c29ab3",
+        "filename": "src/wasm/module-instantiate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "We should make a separate file for constant expressions, rename `EvaluateInitExpression` to `EvaluateConstantExpression`, and move the new stuff there.\nI think this would all fit better in another CL.",
+      "parentUuid": "1d594fea_2e3b43e4",
       "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd1fc0a_582631cc",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2251dc9_67ec5147",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62f12de_d22a5ae7",
@@ -185,6 +347,24 @@
       "writtenOn": "2022-06-09T11:08:19Z",
       "side": 1,
       "message": "This should undef MESSAGE_TO_TRAPREASON.",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dfdad4_139cd9d5",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62f12de_d22a5ae7",
       "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4938b106_6b69fa2c",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643b62cf_c0d3d493",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe83827_5017199d",
@@ -219,6 +417,30 @@
       "writtenOn": "2022-06-09T11:08:19Z",
       "side": 1,
       "message": "again: Please use a better name.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 40,
+        "endLine": 1904,
+        "endChar": 46
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54230346_37f4c17b",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe83827_5017199d",
       "range": {
         "startLine": 1904,
         "startChar": 40,
