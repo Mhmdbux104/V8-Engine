@@ -16,6 +16,46 @@
       "message": "Thanks for your comments. I also improved a couple of things for readability.",
       "revId": "2db20bc98a1311a77c86ef29534e300a46874651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49e1fcc_0d4c670c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-09T16:02:38Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "2db20bc98a1311a77c86ef29534e300a46874651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0b6502_8536ae91",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-09T16:02:38Z",
+      "side": 1,
+      "message": "nit: outdated. Just drop this part of the comment.",
+      "range": {
+        "startLine": 4834,
+        "startChar": 58,
+        "endLine": 4835,
+        "endChar": 71
+      },
+      "revId": "2db20bc98a1311a77c86ef29534e300a46874651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
