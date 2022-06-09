@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce7a52f_98459437",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-09T18:27:23Z",
+      "side": 1,
+      "message": "High-level question: Won\u0027t we also need a marking barrier for uncompressed slots?",
+      "range": {
+        "startLine": 163,
+        "startChar": 24,
+        "endLine": 163,
+        "endChar": 62
+      },
+      "revId": "b21e692e228a3ff340417056fcb0572aa59827fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
