@@ -15,7 +15,11 @@ BUILTIN(CallAsyncModuleFulfilled) {
       SourceTextModule::cast(isolate->context().get(
           SourceTextModule::ExecuteAsyncModuleContextSlots::kModule)),
       isolate);
-  SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module);
+  if (!SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module)
+           .IsJust()) {
+    DCHECK(isolate->has_pending_exception());
+    return ReadOnlyRoots(isolate).exception();
+  }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
