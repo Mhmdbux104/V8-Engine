@@ -56,6 +56,30 @@
       },
       "revId": "e1921abaeff78dc6b4ef44a7df9bbb5b84e742da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20af25e_10abba24",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4846,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-09T15:53:25Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "05d099f4_b2b099df",
+      "range": {
+        "startLine": 4846,
+        "startChar": 47,
+        "endLine": 4846,
+        "endChar": 64
+      },
+      "revId": "e1921abaeff78dc6b4ef44a7df9bbb5b84e742da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
