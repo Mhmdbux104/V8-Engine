@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b8037be8183e46c405c0d7a73c1c719b18d0409a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cb6440_d1c0d8bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-09T23:45:07Z",
+      "side": 1,
+      "message": "lgtm. Does having this as catchable JS exceptions make it easier to develop against than a `CHECK`?",
+      "revId": "b8037be8183e46c405c0d7a73c1c719b18d0409a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
