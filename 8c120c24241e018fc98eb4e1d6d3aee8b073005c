@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88803c2d_9b545ad6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-09T16:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "783584f7_8d197372",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 44
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a7c9e3_b86253a5",
@@ -101,6 +125,30 @@
       "writtenOn": "2022-05-27T08:41:57Z",
       "side": 1,
       "message": "you can just testb for kThinStringTag, without needing to And",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 40
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b155f72f_1dfb28f4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-09T16:36:55Z",
+      "side": 1,
+      "message": "the lower byte also includes the string encoding which would require two checks (unless we really just want to do this for one-byte strings).",
+      "parentUuid": "27a7c9e3_b86253a5",
       "range": {
         "startLine": 714,
         "startChar": 8,
@@ -171,6 +219,30 @@
       "writtenOn": "2022-05-27T08:41:57Z",
       "side": 1,
       "message": "cmp_tagged",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1850,
+        "endChar": 6
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696838a4_56009b16",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-09T16:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c73500_b181ec53",
       "range": {
         "startLine": 1846,
         "startChar": 0,
