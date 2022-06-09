@@ -4836,7 +4836,7 @@ bool Shell::SetOptions(int argc, char* argv[]) {
   current->End(argc);
 
   if (!logfile_per_isolate && options.num_isolates) {
-    V8::SetFlagsFromString("--no-logfile-per-isolate");
+    i::FLAG_logfile_per_isolate = false;
   }
 
   return true;
@@ -5327,14 +5327,11 @@ class D8Testing {
    * should be between 0 and one less than the result from GetStressRuns()
    */
   static void PrepareStressRun(int run) {
-    static const char* kLazyOptimizations =
-        "--prepare-always-turbofan "
-        "--max-inlined-bytecode-size=999999 "
-        "--max-inlined-bytecode-size-cumulative=999999 "
-        "--noalways-turbofan";
-
     if (run == 0) {
-      V8::SetFlagsFromString(kLazyOptimizations);
+      i::FLAG_prepare_always_turbofan = true;
+      i::FLAG_max_inlined_bytecode_size = 999999;
+      i::FLAG_max_inlined_bytecode_size_cumulative = 999999;
+      i::FLAG_always_turbofan = false;
     } else if (run == GetStressRuns() - 1) {
       i::FLAG_always_turbofan = true;
     }
@@ -5492,10 +5489,12 @@ int Shell::Main(int argc, char* argv[]) {
   }
 
   if (i::FLAG_trace_turbo_cfg_file == nullptr) {
-    V8::SetFlagsFromString("--trace-turbo-cfg-file=turbo.cfg");
+    // Just reference the static string; no need to copy it or free it later.
+    i::FLAG_trace_turbo_cfg_file = "turbo.cfg";
   }
   if (i::FLAG_redirect_code_traces_to == nullptr) {
-    V8::SetFlagsFromString("--redirect-code-traces-to=code.asm");
+    // Just reference the static string; no need to copy it or free it later.
+    i::FLAG_redirect_code_traces_to = "code.asm";
   }
   v8::V8::InitializePlatform(g_platform.get());
 #ifdef V8_ENABLE_SANDBOX
