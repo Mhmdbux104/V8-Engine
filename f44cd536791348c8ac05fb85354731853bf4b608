@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c3d950_04edb118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-09T13:27:01Z",
+      "side": 1,
+      "message": "Camillo, please take a look at the API changes.\nJakob, please do an owner review for isolate.h.",
+      "revId": "f44cd536791348c8ac05fb85354731853bf4b608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
