@@ -16,6 +16,217 @@
       "message": "Clemens, PTAL. For more context, look at the dependent CL, at factory.cc.",
       "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d4628e_5594a4ba",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "A better name would be \"error\" or \"error_message\".",
+      "range": {
+        "startLine": 491,
+        "startChar": 34,
+        "endLine": 491,
+        "endChar": 40
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f00172_d860dbd5",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "This is confusing, since we don\u0027t access the isolate here. It looks like the isolate_ field is used to communicate whether a value should be generated. If so, better change this to \"DCHECK(generate_value())\".",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c209fd19_585e503c",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "does \"runtime\" need to be in the name? Or would just \"has_error()\" be better, since the accessor below also just is \"error()\"?",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd691eb_88352c5c",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "nit: These three methods should be const.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7cac82_68eee9bf",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "nit: make const, and add a newline to separate methods and fields.",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebf4c02_4a8ac05a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "again, \"result\" is a confusing name as this is not actually holding the result, but the optional error message.",
+      "range": {
+        "startLine": 2071,
+        "startChar": 36,
+        "endLine": 2071,
+        "endChar": 42
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d594fea_2e3b43e4",
+        "filename": "src/wasm/module-instantiate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "As all this new stuff will also be used outside of \"module instantiation\", let\u0027s move it to another header. I can\u0027t find anything fitting, so called just introduce a new \"init-expr.h\".",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2251dc9_67ec5147",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "(not your code, I know)\nPlease switch this to \"case kTrapCount: UNREACHABLE();\", and remove the default.",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62f12de_d22a5ae7",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "This should undef MESSAGE_TO_TRAPREASON.",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643b62cf_c0d3d493",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "Can this actually happen? Should it be UNREACHABLE() instead?",
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe83827_5017199d",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-09T11:08:19Z",
+      "side": 1,
+      "message": "again: Please use a better name.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 40,
+        "endLine": 1904,
+        "endChar": 46
+      },
+      "revId": "c274f062519c952a3bbe4aa86a8df0bb85c27340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
