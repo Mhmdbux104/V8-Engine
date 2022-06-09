@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7b9570_1c53d1de",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f2ab09_3c3ffc13",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba0968a_5111582c",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-02T00:54:24Z",
       "side": 1,
       "message": "Nit: `length_t` is a strange variable name with `_t` suffix which is usually for types. Can it be just `length`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a505ad33_057451bb",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba0968a_5111582c",
       "range": {
         "startLine": 21,
         "startChar": 9,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e34f4f0_500643a9",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d517145e_02469650",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f361455a_4a9eb7a9",
@@ -111,6 +177,24 @@
       "writtenOn": "2022-06-02T00:54:24Z",
       "side": 1,
       "message": "Is it necessary to store the length twice?",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1915ca_b52e3435",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "No. Done",
+      "parentUuid": "f361455a_4a9eb7a9",
       "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecaa9baa_045d989e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Got it. Went back to the default value of the barrier.",
+      "parentUuid": "653a430b_5118b411",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f9f209_f85fa075",
@@ -167,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cd8094_44cac7a6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f9f209_f85fa075",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d6b193_fc120d25",
@@ -180,6 +300,24 @@
       "writtenOn": "2022-06-02T00:54:24Z",
       "side": 1,
       "message": "Ditto here on the barrier. @dinfuehr please advise what the right barrier mode here should be.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a11f5e4_103767ff",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d6b193_fc120d25",
       "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +341,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90cd7a07_d4b8c70c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "I let `CreateSharedObjectConstructor` accept a couple more parameters, WDYT?",
+      "parentUuid": "59382421_5b3a2be8",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adfe4434_a2d6e382",
         "filename": "src/objects/elements.cc",
         "patchSetId": 42
@@ -220,6 +376,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48adbb58_b0197814",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "\u003e Is there a reason for `GetInternalImpl` to exist anymore instead of directly calling `GetImpl`?\nThis `GetInternalImpl` is not calling this class `GetImpl` but the version in `Subclass`. It may be possible to remove `GetImpl` from all the child classes, but it would take a bigger and careful refactoring of the logic.",
+      "parentUuid": "adfe4434_a2d6e382",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f118d5b1_84c02361",
         "filename": "src/objects/js-shared-array.tq",
         "patchSetId": 42
@@ -231,6 +405,24 @@
       "writtenOn": "2022-06-02T00:54:24Z",
       "side": 1,
       "message": "Can we get the length from the elements directly? Unlike regular Arrays, these don\u0027t grow/shrink so the two values should always be the same.",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445ac64e_c886da1e",
+        "filename": "src/objects/js-shared-array.tq",
+        "patchSetId": 42
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-09T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f118d5b1_84c02361",
       "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
