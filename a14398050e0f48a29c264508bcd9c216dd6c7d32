@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eee0266_55c0ae70",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T20:18:02Z",
+      "side": 1,
+      "message": "I wanted to support the new precondition by dchecks (see PS1), but unfortunately it didn\u0027t work, because Blink can randomly encode the pointers:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/wtf/vector.h;l\u003d406;drc\u003df79bd610b70b201bd76db3b246053374f57faeeb;bpv\u003d1;bpt\u003d1?q\u003dvectorbufferbase\u0026ss\u003dchromium\n\nMaybe, we could fix it to be `kSentinel` instead of `-1`, but I was afraid it could break assumptions somewhere else.",
+      "revId": "a14398050e0f48a29c264508bcd9c216dd6c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
