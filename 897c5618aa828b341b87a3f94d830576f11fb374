@@ -16,6 +16,24 @@
       "message": "This broke a gcc build: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20gcc%20-%20builder/2275/overview",
       "revId": "897c5618aa828b341b87a3f94d830576f11fb374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfb1c06_54dbb244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-09T13:09:59Z",
+      "side": 1,
+      "message": "Thanks, I have a CL on the fly that fixes it: https://chromium-review.googlesource.com/c/v8/v8/+/3695586",
+      "parentUuid": "97474fa5_d2933c18",
+      "revId": "897c5618aa828b341b87a3f94d830576f11fb374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
