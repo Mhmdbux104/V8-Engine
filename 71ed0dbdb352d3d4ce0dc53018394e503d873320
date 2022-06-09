@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f21042d_26f62a73",
+        "filename": "tools/turbolizer/rollup.config.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-09T15:34:49Z",
+      "side": 1,
+      "message": "Oh, right, it makes more sense without the negation 😊\nThanks for explaining.",
+      "parentUuid": "9c4f9638_d1d7b7f6",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "71ed0dbdb352d3d4ce0dc53018394e503d873320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6e4b261_34415fe5",
         "filename": "tools/turbolizer/src/common/util.ts",
         "patchSetId": 10
