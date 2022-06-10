@@ -16,6 +16,24 @@
       "message": "I wanted to support the new precondition by dchecks (see PS1), but unfortunately it didn\u0027t work, because Blink can randomly encode the pointers:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/wtf/vector.h;l\u003d406;drc\u003df79bd610b70b201bd76db3b246053374f57faeeb;bpv\u003d1;bpt\u003d1?q\u003dvectorbufferbase\u0026ss\u003dchromium\n\nMaybe, we could fix it to be `kSentinel` instead of `-1`, but I was afraid it could break assumptions somewhere else.",
       "revId": "a14398050e0f48a29c264508bcd9c216dd6c7d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692b174c_353ca6d2",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-10T07:43:54Z",
+      "side": 1,
+      "message": "Sentinel was `-1` previously but we made it `+1` as it looked like we could generate faster write barrier code with the arithmetic around getting the cage address.\n\nBy now, I think we replaced all the implicit checks with explicit ones and we could use `-1` again.",
+      "parentUuid": "6eee0266_55c0ae70",
+      "revId": "a14398050e0f48a29c264508bcd9c216dd6c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
