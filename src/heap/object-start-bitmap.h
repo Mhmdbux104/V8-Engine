@@ -101,6 +101,8 @@ class V8_EXPORT_PRIVATE ObjectStartBitmap {
   FRIEND_TEST(V8ObjectStartBitmapTest, FindBasePtrIteratingWholeBitmap);
   FRIEND_TEST(V8ObjectStartBitmapTest, FindBasePtrNextCell);
   FRIEND_TEST(V8ObjectStartBitmapTest, FindBasePtrSameCell);
+
+  friend class InnerPointerBenchmarkingVisitor;
 };
 
 }  // namespace internal

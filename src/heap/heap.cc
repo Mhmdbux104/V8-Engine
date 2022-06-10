@@ -106,6 +106,11 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils-inl.h"
 #include "src/utils/utils.h"
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#include "src/heap/conservative-stack-visitor.h"
+#endif
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -214,7 +219,12 @@ Heap::Heap()
       allocation_type_for_in_place_internalizable_strings_(
           isolate()->OwnsStringTables() ? AllocationType::kOld
                                         : AllocationType::kSharedOld),
-      collection_barrier_(new CollectionBarrier(this)) {
+      collection_barrier_(new CollectionBarrier(this))
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+      ,
+      tmp_benchmark_timer_("IPR", isolate(), "inner-pointer-resolution.log")
+#endif
+{
   // Ensure old_generation_size_ is a multiple of kPageSize.
   DCHECK_EQ(0, max_old_generation_size() & (Page::kPageSize - 1));
 
@@ -2382,6 +2392,10 @@ size_t Heap::PerformGarbageCollection(
   GarbageCollectionEpilogueInSafepoint(collector);
 
   tracer()->StopInSafepoint();
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  tmp_benchmark_timer_.report();
+#endif
 
   return freed_global_handles;
 }
@@ -5045,6 +5059,16 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     if (!options.contains(SkipRoot::kStack)) {
       IterateStackRoots(v);
       v->Synchronize(VisitorSynchronization::kStackRoots);
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+      if (options.contains(SkipRoot::kInnerPointerResolution)) {
+        // TODO(v8:12851): This is used for an experiment, evaluating the
+        // performance of various inner pointer resolution mechanisms.
+        tmp::ScopedTimer scope(get_benchmark_timer());
+        InnerPointerBenchmarkingVisitor inner_pointer_visitor(
+            this, InnerPointerBenchmarkingVisitor::Mode::DISPLACE);
+        isolate_->handle_scope_implementer()->Iterate(&inner_pointer_visitor);
+      }
+#endif
     }
 
     // Iterate over main thread handles in handle scopes.
@@ -5119,6 +5143,12 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
   IterateRoots(v, options);
 
   if (isolate()->is_shared()) {
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+    // Do not run the inner pointer resolution visitor for client heaps,
+    // as they are not necessarily at a "full" safepoint.
+    options.Remove(SkipRoot::kInnerPointerResolution);
+#endif
+
     isolate()->global_safepoint()->IterateClientIsolates(
         [v, options](Isolate* client) {
           client->heap()->IterateRoots(v, options);

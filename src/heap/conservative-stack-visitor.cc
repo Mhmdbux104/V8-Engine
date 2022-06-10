@@ -75,5 +75,43 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(
   }
 }
 
+InnerPointerBenchmarkingVisitor::InnerPointerBenchmarkingVisitor(Heap* heap,
+                                                                 Mode mode)
+    : is_shared_heap_(heap->IsShared()), mode_(mode) {}
+
+void InnerPointerBenchmarkingVisitor::VisitRootPointers(Root root,
+                                                        const char* description,
+                                                        FullObjectSlot start,
+                                                        FullObjectSlot end) {
+  PtrComprCageBase cage_base =
+      GetPtrComprCageBaseFromOnHeapAddress(start.address());
+  for (FullObjectSlot slot = start; slot < end; ++slot) {
+    Object object = slot.load(cage_base);
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(heap_object);
+      // Skip objects in read-only space.
+      if (chunk->InReadOnlySpace()) continue;
+      // Skip objects in large pages.
+      if (chunk->IsLargePage()) continue;
+      // Skip objects in a different heap.
+      if (is_shared_heap_ != chunk->InSharedHeap()) continue;
+      // Find the page and use some inner-pointer resolution mechanism.
+      Page* page = static_cast<Page*>(chunk);
+      Address ptr = heap_object.address();
+      switch (mode_) {
+        case Mode::DISPLACE:
+          ptr += heap_object.Size(page->object_start_bitmap()->cage_base()) - 1;
+          V8_FALLTHROUGH;
+        case Mode::DIRECT:
+          ptr = page->object_start_bitmap()->FindBasePtr(ptr);
+          V8_FALLTHROUGH;
+        default:
+          USE(ptr);
+      }
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
