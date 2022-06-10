@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb95427_0953888b",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-10T09:28:48Z",
+      "side": 1,
+      "message": "Should we maybe start without CrOS for stability reasons? What about Mac?",
+      "range": {
+        "startLine": 813,
+        "startChar": 18,
+        "endLine": 813,
+        "endChar": 29
+      },
+      "revId": "0d7a1b186c67e2505bdded1ba9cfbc4a5d025c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
