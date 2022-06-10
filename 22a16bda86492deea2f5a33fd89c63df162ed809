@@ -52,6 +52,24 @@
       "parentUuid": "18095dfb_8b0336f3",
       "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dcf2de_8faefb7b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-10T13:22:30Z",
+      "side": 1,
+      "message": "One more note: according to a comment in register-arm64.h, x18 is \"reserved by the OS at least on Windows and iOS\", so using x18 here might cause problems on iOS too.",
+      "parentUuid": "692d1c9f_1e059942",
+      "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
