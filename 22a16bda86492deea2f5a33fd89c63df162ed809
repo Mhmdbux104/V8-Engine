@@ -34,6 +34,24 @@
       "parentUuid": "50a45184_c8b26be8",
       "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692d1c9f_1e059942",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-10T13:19:10Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m not aware of any problems with using x8 and x9.",
+      "parentUuid": "18095dfb_8b0336f3",
+      "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
