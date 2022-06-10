@@ -364,6 +364,10 @@ class NodeBase {
   Child* AsChild() { return reinterpret_cast<Child*>(this); }
   const Child* AsChild() const { return reinterpret_cast<const Child*>(this); }
 
+  GlobalHandles* global_handles() {
+    return GlobalHandles::NodeBlock<Child>::From(AsChild())->global_handles();
+  }
+
   void ClearFields() {
     // Zap the values for eager trapping.
     object_ = kGlobalHandleZapValue;
@@ -698,6 +702,18 @@ class GlobalHandles::TracedNode final
 
   friend class NodeBase<GlobalHandles::TracedNode>;
 };
+
+template <>
+void NodeBase<GlobalHandles::TracedNode>::Release(
+    GlobalHandles::TracedNode* free_list) {
+  DCHECK(AsChild()->IsInUse());
+  Free(free_list);
+  CHECK(
+      !free_list ||
+      !global_handles()->isolate()->heap()->incremental_marking() ||
+      global_handles()->isolate()->heap()->incremental_marking()->IsStopped());
+  DCHECK(!AsChild()->IsInUse());
+}
 
 // Space to keep track of on-stack handles (e.g. TracedReference). Such
 // references are treated as root for any V8 garbage collection. The data
@@ -1110,7 +1126,8 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
 
 void GlobalHandles::MarkTraced(Address* location) {
   TracedNode* node = TracedNode::FromLocation(location);
-  DCHECK(node->IsInUse());
+  CHECK(node->IsInUse());
+  CHECK(!node->is_on_stack<AccessMode::ATOMIC>());
   node->set_markbit<AccessMode::ATOMIC>();
 }
 

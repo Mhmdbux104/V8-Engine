@@ -171,6 +171,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   void Print();
 #endif  // DEBUG
 
+  class TracedNode;
+
  private:
   // Internal node structures.
   class Node;
@@ -179,7 +181,6 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   template <class NodeType>
   class NodeSpace;
   class PendingPhantomCallback;
-  class TracedNode;
   class OnStackTracedNodeSpace;
 
   static GlobalHandles* From(const TracedNode*);
