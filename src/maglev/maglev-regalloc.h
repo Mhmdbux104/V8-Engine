@@ -58,6 +58,7 @@ class RegisterFrameState {
   RegisterT TakeFirstFree() { return free_.PopFirst(); }
   void RemoveFromFree(RegisterT reg) { free_.clear(reg); }
   void AddToFree(RegisterT reg) { free_.set(reg); }
+  RegisterT FreeSomeRegister();
 
   void FreeRegistersUsedBy(ValueNode* node) {
     RegList list = node->ClearRegisters<RegisterT>();
