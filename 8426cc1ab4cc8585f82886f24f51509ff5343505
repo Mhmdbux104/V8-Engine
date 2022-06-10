@@ -16,6 +16,24 @@
       "message": "Jakob, PTAL.\nSeth and ARM folks, can you please double-check if the new registers avoid the problem? We don\u0027t have any CQ coverage for arm64 on Windows, so we rely on manual assessment here.",
       "revId": "8426cc1ab4cc8585f82886f24f51509ff5343505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fb1d79_3cb9e184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-06-10T15:01:10Z",
+      "side": 1,
+      "message": "The change looks good, I remember we had to do similar changes before for Windows. x18 is reserved as the \"platform register\" that OSes can choose to use, although linux doesn\u0027t touch it so we didn\u0027t notice initially.\n\nWe could consider removing the x18 global variable, or giving it another more explicit name to try and prevent accidental usage.",
+      "parentUuid": "0b0e6127_3ddcb912",
+      "revId": "8426cc1ab4cc8585f82886f24f51509ff5343505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
