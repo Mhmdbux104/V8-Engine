@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3318a5_045164bf",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "I just did the cleanup right away, it wasn\u0027t actually that much 😊\nTurns out most of the bailouts can\u0027t actually happen, and `set_compilation_failed` was only used in a single place.",
+      "parentUuid": "b7e93321_db008d5d",
+      "range": {
+        "startLine": 2029,
+        "startChar": 2,
+        "endLine": 2029,
+        "endChar": 31
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82765a7d_9dfe9439",
@@ -241,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9ed276_7df50af8",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf4fcbf_7458d1c5",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 80
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc49f67e_9b6c2b3a",
@@ -254,6 +302,30 @@
       "writtenOn": "2022-05-30T15:27:49Z",
       "side": 1,
       "message": "nit: DCHECK_EQ (same thing for the next 3 DCHECKs)",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedc7693_987529e4",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc49f67e_9b6c2b3a",
       "range": {
         "startLine": 96,
         "startChar": 4,
@@ -287,6 +359,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe23245_c8a47f7d",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4fbac8_11f1922e",
+      "range": {
+        "startLine": 347,
+        "startChar": 13,
+        "endLine": 347,
+        "endChar": 14
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47fd842f_5c306f0e",
@@ -300,6 +396,30 @@
       "writtenOn": "2022-05-30T15:27:49Z",
       "side": 1,
       "message": "Maybe output `SignedMulOverflownBits` and `UnsignedMulOverflownBits` rather than `SignedMulHigh` and `UnsignedMulHigh`?\n(or not, depending on your thoughts about my comment in assembler.h related to SignedMulOverflownBits and UnsignedMulOverflownBits)",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 32
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fe8bdb_17753368",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47fd842f_5c306f0e",
       "range": {
         "startLine": 352,
         "startChar": 0,
@@ -333,6 +453,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76cccfc5_2e5f429f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73c0425_273c2fda",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79217959_5688bd9b",
@@ -346,6 +490,30 @@
       "writtenOn": "2022-06-01T15:24:01Z",
       "side": 1,
       "message": "Could we use an enum with 3 values instead of the struct with 2 bools?",
+      "range": {
+        "startLine": 1047,
+        "startChar": 9,
+        "endLine": 1047,
+        "endChar": 13
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b2cacb_be633b0a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79217959_5688bd9b",
       "range": {
         "startLine": 1047,
         "startChar": 9,
@@ -402,6 +570,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e703794_78b0f267",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4743bcb4_c9dc7ff7",
+      "range": {
+        "startLine": 1187,
+        "startChar": 14,
+        "endLine": 1187,
+        "endChar": 18
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5afb5c_82d99ee9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Yes. Even two `StackSlot {8, 4}` operations right next to each other would be different stack slots. Just repeated execution of the same operation, that is, in a loop would refer to the same stack slots. It behaves roughly like local variables.\n\nI changed the comment, it should be more clear now.",
+      "parentUuid": "1cd24f63_0078617f",
+      "range": {
+        "startLine": 1187,
+        "startChar": 57,
+        "endLine": 1187,
+        "endChar": 75
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91c52e0_df87f8bd",
@@ -425,6 +641,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70c18db_1de5d7e6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "I added a comment.",
+      "parentUuid": "e91c52e0_df87f8bd",
+      "range": {
+        "startLine": 1337,
+        "startChar": 10,
+        "endLine": 1337,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d28c7d0_17e807ec",
@@ -438,6 +678,30 @@
       "writtenOn": "2022-06-01T15:24:01Z",
       "side": 1,
       "message": "As discussed offline, let\u0027s add a V8_UNLIKELY here.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab20bb5_06f2783a",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d28c7d0_17e807ec",
       "range": {
         "startLine": 151,
         "startChar": 8,
@@ -495,6 +759,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "473cd89a_f254239a",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403142cb_a215da99",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11be0385_b7a275aa",
@@ -508,6 +796,30 @@
       "writtenOn": "2022-06-01T15:24:01Z",
       "side": 1,
       "message": "Do we need a check that this access is in-bounds?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a032868_0174f2f6",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Can\u0027t harm :)",
+      "parentUuid": "11be0385_b7a275aa",
       "range": {
         "startLine": 159,
         "startChar": 2,
@@ -543,6 +855,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af85be4a_dacebd89",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "I would like to keep it this way for uniformity with the other cases, and because this way the DCHECK and the comparison are next to each other. What do you think?",
+      "parentUuid": "b75c3ca7_7d7a64ac",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 13
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20ed3350_52ceb74d",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -566,6 +902,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b9cfba9_6fb43385",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand the suggestion, what is more declarative than an exhaustive switch over all cases?",
+      "parentUuid": "20ed3350_52ceb74d",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 8
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5951686e_df4701c0",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -577,6 +937,30 @@
       "writtenOn": "2022-06-01T15:24:01Z",
       "side": 1,
       "message": "Will it make the code shorter if we handle all those cases in an `if (op.rep \u003d\u003d MachineRepresentation::kFloat64)` below the previous switch?",
+      "range": {
+        "startLine": 412,
+        "startChar": 6,
+        "endLine": 412,
+        "endChar": 15
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560d1c56_a4ad20c9",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "I think it is less uniform and things that belong together are no longer together. So I prefer the current structure.",
+      "parentUuid": "5951686e_df4701c0",
       "range": {
         "startLine": 412,
         "startChar": 6,
@@ -660,6 +1044,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b203479_60ff69c2",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "It becomes a lot shorter without the nested switches, and every kind is only mentioned in one place. We still get the same exhaustiveness checking from the DCHECK. So I really think it\u0027s an improvement.",
+      "parentUuid": "0deb24a9_fe78e271",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 40
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "752e18ce_1464606c",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 11
@@ -705,6 +1113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9ad081_ca562c55",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c93f639_7741b93a",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 20
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b9f5ad8_d2615b77",
@@ -718,6 +1150,30 @@
       "writtenOn": "2022-06-01T15:24:01Z",
       "side": 1,
       "message": "nit: again a comment request about why we\u0027re passing `call` as both inputs.",
+      "range": {
+        "startLine": 1143,
+        "startChar": 52,
+        "endLine": 1143,
+        "endChar": 62
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf5ec67_a41966af",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9f5ad8_d2615b77",
       "range": {
         "startLine": 1143,
         "startChar": 52,
@@ -764,6 +1220,30 @@
       "writtenOn": "2022-05-31T14:45:25Z",
       "side": 1,
       "message": "nit: Constants for the minimal size and the growth factor might help in readability, as well as the comment that Darius suggested.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2efb7c_8e9a0f90",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-10T13:55:28Z",
+      "side": 1,
+      "message": "It\u0027s just a growth formula, there is not much meaning to these constants beyond specifying the growth. I think using named constants makes it less readable rather than more. But to avoid the repetition, I will place the formula in a separate function, wdyt?",
+      "parentUuid": "8fc96550_ad95c28b",
       "range": {
         "startLine": 30,
         "startChar": 20,
