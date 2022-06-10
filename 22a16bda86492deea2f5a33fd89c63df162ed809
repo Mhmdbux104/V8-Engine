@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a45184_c8b26be8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-10T05:30:14Z",
+      "side": 1,
+      "message": "Hello Clemens, this change causes crashes on Windows arm64 builds because Windows expects x18 to always contain a pointer to the thread environment block. After this builtin executes, the next thing to attempt fetching a thread-local value will crash. Is there some other register you could use here?",
+      "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
