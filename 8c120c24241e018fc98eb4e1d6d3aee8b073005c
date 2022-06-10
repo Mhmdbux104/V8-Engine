@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c286adbf_60341119",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-10T09:37:56Z",
+      "side": 1,
+      "message": "sure, but we only care about the thin-string bit, so we can just test for that in that low byte",
+      "parentUuid": "b155f72f_1dfb28f4",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 40
+      },
+      "revId": "8c120c24241e018fc98eb4e1d6d3aee8b073005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d0624cc_41e5f734",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 13
