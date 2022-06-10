@@ -33,6 +33,46 @@
       "message": "This doesn\u0027t seem like the right fix to me. The \"on fulfilled\" closure for async modules shouldn\u0027t ever throw -- it converts exceptions to rejections. The fact that a V8 API can cause it to throw seems Not Good. I\u0027m not sure what the right fix is yet.\n\n+ cbruni@ for a second opinion here.",
       "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460f77bd_e14616f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-10T12:16:14Z",
+      "side": 1,
+      "message": "uh, nice, thanks for the fix!",
+      "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c259c2_62feec5d",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-10T12:16:14Z",
+      "side": 1,
+      "message": "nitL: you can \"simplify\" this \na bit:\n  \n  if (SourceTextModule::AsyncModuleExecutionFulfilled(...).IsNoting()) {",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
