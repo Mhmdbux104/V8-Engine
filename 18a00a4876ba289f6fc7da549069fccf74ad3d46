@@ -16,6 +16,24 @@
       "message": "Do you want to test the error message as well?",
       "revId": "18a00a4876ba289f6fc7da549069fccf74ad3d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe22e5c_bc4004f9",
+        "filename": "test/mjsunit/wasm/max-module-size-flag.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-10T14:28:49Z",
+      "side": 1,
+      "message": "Ah, good point. Done.",
+      "parentUuid": "9da09b02_7f9491e4",
+      "revId": "18a00a4876ba289f6fc7da549069fccf74ad3d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
