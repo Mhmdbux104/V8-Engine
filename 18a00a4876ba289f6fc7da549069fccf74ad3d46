@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da09b02_7f9491e4",
+        "filename": "test/mjsunit/wasm/max-module-size-flag.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-10T14:21:48Z",
+      "side": 1,
+      "message": "Do you want to test the error message as well?",
+      "revId": "18a00a4876ba289f6fc7da549069fccf74ad3d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
