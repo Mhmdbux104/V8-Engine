@@ -22,6 +22,30 @@
       },
       "revId": "0d7a1b186c67e2505bdded1ba9cfbc4a5d025c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9e5ff4_adf78470",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-10T11:14:03Z",
+      "side": 1,
+      "message": "Done (remove cros and added mac).",
+      "parentUuid": "4eb95427_0953888b",
+      "range": {
+        "startLine": 813,
+        "startChar": 18,
+        "endLine": 813,
+        "endChar": 29
+      },
+      "revId": "0d7a1b186c67e2505bdded1ba9cfbc4a5d025c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
