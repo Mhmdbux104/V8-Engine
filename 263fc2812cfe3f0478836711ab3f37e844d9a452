@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a766a7_8adf033f",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-class.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-10T08:31:28Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "ff04e92a_47ad72f2",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "263fc2812cfe3f0478836711ab3f37e844d9a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e49b3f01_db76baea",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-03T12:47:45Z",
       "side": 1,
       "message": "Does this work, as in, if it returns something different, does the test fail? We\u0027ve had quite a many problems with async tests.",
+      "range": {
+        "startLine": 144,
+        "startChar": 22,
+        "endLine": 144,
+        "endChar": 38
+      },
+      "revId": "263fc2812cfe3f0478836711ab3f37e844d9a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23067b0_8f9d1f9e",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-class.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-10T08:31:28Z",
+      "side": 1,
+      "message": "Ack. Thanks! I verified that the test will fail if Foo.foo() returns something different.",
+      "parentUuid": "e49b3f01_db76baea",
       "range": {
         "startLine": 144,
         "startChar": 22,
