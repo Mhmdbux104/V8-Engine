@@ -324,6 +324,13 @@ class NodeBase {
   void Release(Child* free_list) {
     DCHECK(AsChild()->IsInUse());
     Free(free_list);
+    CHECK(!free_list ||
+          !global_handles()->isolate()->heap()->incremental_marking() ||
+          global_handles()
+              ->isolate()
+              ->heap()
+              ->incremental_marking()
+              ->IsStopped());
     DCHECK(!AsChild()->IsInUse());
   }
 
@@ -363,6 +370,10 @@ class NodeBase {
  protected:
   Child* AsChild() { return reinterpret_cast<Child*>(this); }
   const Child* AsChild() const { return reinterpret_cast<const Child*>(this); }
+
+  GlobalHandles* global_handles() {
+    return GlobalHandles::NodeBlock<Child>::From(AsChild())->global_handles();
+  }
 
   void ClearFields() {
     // Zap the values for eager trapping.
@@ -1081,7 +1092,8 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
 
 void GlobalHandles::MarkTraced(Address* location) {
   TracedNode* node = TracedNode::FromLocation(location);
-  DCHECK(node->IsInUse());
+  CHECK(node->IsInUse());
+  CHECK(!node->is_on_stack<AccessMode::ATOMIC>());
   node->set_markbit<AccessMode::ATOMIC>();
 }
 
