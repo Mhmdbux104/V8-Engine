@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2917f3_9815f778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T15:04:38Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "f147541872594653da41075008d15e62b230e0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b13706_db4c16d4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T15:04:38Z",
+      "side": 1,
+      "message": "While you are here, I guess, you could also support kSmi and kHeapObject cases with a bit of extra checks.",
+      "revId": "f147541872594653da41075008d15e62b230e0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c60a32f_1ea57bce",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T15:04:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f147541872594653da41075008d15e62b230e0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
