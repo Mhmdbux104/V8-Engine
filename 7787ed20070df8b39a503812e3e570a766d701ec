@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78028d2f_7185cf45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-10T14:30:53Z",
+      "side": 1,
+      "message": "I already enjoyed the effect of this CL, and then I saw it getting reverted.\nThanks a lot for finding this simple way to improve compile time. I am very much looking forward to seeing this reland.",
+      "revId": "7787ed20070df8b39a503812e3e570a766d701ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
