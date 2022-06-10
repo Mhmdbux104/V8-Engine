@@ -2196,6 +2196,7 @@ bool MarkCompactCollector::ProcessEphemerons() {
 void MarkCompactCollector::MarkTransitiveClosureLinear() {
   TRACE_GC(heap()->tracer(),
            GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR);
+  DCHECK(heap()->concurrent_marking()->IsStopped());
   std::unordered_multimap<HeapObject, HeapObject, Object::Hasher> key_to_values;
   Ephemeron ephemeron;
 
@@ -2406,8 +2407,9 @@ void MarkCompactCollector::MarkTransitiveClosure() {
 
   if (!MarkTransitiveClosureUntilFixpoint()) {
     // Fixpoint iteration needed too many iterations and was cancelled. Use the
-    // guaranteed linear algorithm.
-    MarkTransitiveClosureLinear();
+    // guaranteed linear algorithm. But only in the final single-thread marking
+    // phase.
+    if (!parallel_marking_) MarkTransitiveClosureLinear();
   }
 }
 
