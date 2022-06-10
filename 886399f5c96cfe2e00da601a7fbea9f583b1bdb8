@@ -39,6 +39,30 @@
       },
       "revId": "886399f5c96cfe2e00da601a7fbea9f583b1bdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde38222_37656294",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-10T14:20:53Z",
+      "side": 1,
+      "message": "Yes, I was wondering the same. I\u0027ll upload another refactoring to do that.",
+      "parentUuid": "ddf9a19e_05093798",
+      "range": {
+        "startLine": 588,
+        "startChar": 37,
+        "endLine": 588,
+        "endChar": 55
+      },
+      "revId": "886399f5c96cfe2e00da601a7fbea9f583b1bdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
