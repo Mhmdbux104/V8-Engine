@@ -89,8 +89,8 @@ ConcurrentUnifiedHeapMarkingVisitor::ConcurrentUnifiedHeapMarkingVisitor(
           v8_heap ? std::make_unique<MarkingWorklists::Local>(
                         v8_heap->mark_compact_collector()->marking_worklists())
                   : nullptr),
-      concurrent_unified_heap_marking_state_(v8_heap,
-                                             local_marking_worklist_.get()) {}
+      concurrent_unified_heap_marking_state_(
+          v8_heap, local_marking_worklist_.get(), true) {}
 
 ConcurrentUnifiedHeapMarkingVisitor::~ConcurrentUnifiedHeapMarkingVisitor() {
   if (local_marking_worklist_) {
