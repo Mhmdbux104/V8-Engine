@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08fc54c4_9c303e9d",
+        "filename": "src/builtins/builtins-shared-array.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-10T04:02:17Z",
+      "side": 1,
+      "message": "You are right, I just got confused. Whatever we set as the max length should be bounded by `FixedArrayBase::kMaxLength` instead. One question, we do want this number to be the same on all platforms, right?",
+      "parentUuid": "86691e0d_4cbcdc8f",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "325bacfb474914f1e268227d1896f31fd627b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d45ea4_b94f4520",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 51
