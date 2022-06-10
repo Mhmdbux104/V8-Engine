@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "886399f5c96cfe2e00da601a7fbea9f583b1bdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf9a19e_05093798",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-10T14:14:55Z",
+      "side": 1,
+      "message": "I wonder if it is a mistake that IsValidSectionCode does not include kUnknownSectionCode. It makes kUnknownSectionCode sound like an invalid section, which is not true. Maybe we should just extend IsValidSectionCode to also include kUnknownSectionCode, which seems fine according to my quick code search.",
+      "range": {
+        "startLine": 588,
+        "startChar": 37,
+        "endLine": 588,
+        "endChar": 55
+      },
+      "revId": "886399f5c96cfe2e00da601a7fbea9f583b1bdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
