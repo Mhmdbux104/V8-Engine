@@ -364,6 +364,7 @@ class MainMarkingVisitor final
   void RecordSlot(HeapObject object, TSlot slot, HeapObject target);
 
   void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
+  void RecordEphemeron(HeapObject key, HeapObject value);
 
   void SynchronizePageAccess(HeapObject heap_object) {
     // Nothing to do on the main thread.
@@ -402,10 +403,7 @@ class MarkCompactCollector final {
     kClearMarkbits,
   };
 
-  enum class MarkingWorklistProcessingMode {
-    kDefault,
-    kTrackNewlyDiscoveredObjects
-  };
+  enum class MarkingWorklistProcessingMode { kDefault, kEphemeronKeyLookup };
 
   enum class StartCompactionMode {
     kIncremental,
@@ -471,6 +469,9 @@ class MarkCompactCollector final {
                                    HeapObject target);
   V8_INLINE static void RecordSlot(MemoryChunk* source_page,
                                    HeapObjectSlot slot, HeapObject target);
+
+  V8_INLINE void RecordEphemeron(HeapObject key, HeapObject value);
+
   void RecordLiveSlotsOnPage(Page* page);
 
   bool is_compacting() const { return compacting_; }
@@ -509,21 +510,7 @@ class MarkCompactCollector final {
 
   inline void AddTransitionArray(TransitionArray array);
 
-  void AddNewlyDiscovered(HeapObject object) {
-    if (ephemeron_marking_.newly_discovered_overflowed) return;
-
-    if (ephemeron_marking_.newly_discovered.size() <
-        ephemeron_marking_.newly_discovered_limit) {
-      ephemeron_marking_.newly_discovered.push_back(object);
-    } else {
-      ephemeron_marking_.newly_discovered_overflowed = true;
-    }
-  }
-
-  void ResetNewlyDiscovered() {
-    ephemeron_marking_.newly_discovered_overflowed = false;
-    ephemeron_marking_.newly_discovered.clear();
-  }
+  void EphemeronKeyLookup(HeapObject object);
 
   Sweeper* sweeper() { return sweeper_; }
 
@@ -752,7 +739,9 @@ class MarkCompactCollector final {
   MarkingWorklists marking_worklists_;
 
   WeakObjects weak_objects_;
-  EphemeronMarking ephemeron_marking_;
+
+  bool record_in_keys_to_values_ = false;
+  std::unordered_multimap<HeapObject, HeapObject, Object::Hasher> key_to_values;
 
   std::unique_ptr<MarkingVisitor> marking_visitor_;
   std::unique_ptr<MarkingWorklists::Local> local_marking_worklists_;

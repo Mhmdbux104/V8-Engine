@@ -337,6 +337,11 @@ class ConcurrentMarkingVisitor final
     data.typed_slots->Insert(info.slot_type, info.offset);
   }
 
+  void RecordEphemeron(HeapObject key, HeapObject value) {
+    local_weak_objects_->discovered_ephemerons_local.Push(
+        Ephemeron{key, value});
+  }
+
   void SynchronizePageAccess(HeapObject heap_object) {
 #ifdef THREAD_SANITIZER
     // This is needed because TSAN does not process the memory fence

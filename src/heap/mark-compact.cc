@@ -2198,7 +2198,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
            GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR);
   // This phase doesn't support parallel marking.
   DCHECK(heap()->concurrent_marking()->IsStopped());
-  std::unordered_multimap<HeapObject, HeapObject, Object::Hasher> key_to_values;
+  DCHECK(key_to_values.empty());
+  DCHECK(!record_in_keys_to_values_);
+  record_in_keys_to_values_ = true;
   Ephemeron ephemeron;
 
   DCHECK(
@@ -2212,14 +2214,10 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
     }
   }
 
-  ephemeron_marking_.newly_discovered_limit = key_to_values.size();
   bool work_to_do = true;
 
   while (work_to_do) {
     PerformWrapperTracing();
-
-    ResetNewlyDiscovered();
-    ephemeron_marking_.newly_discovered_limit = key_to_values.size();
 
     {
       TRACE_GC(heap()->tracer(),
@@ -2228,40 +2226,10 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       // newly_discovered.
       ProcessMarkingWorklist<
           MarkCompactCollector::MarkingWorklistProcessingMode::
-              kTrackNewlyDiscoveredObjects>(0);
+              kEphemeronKeyLookup>(0);
     }
 
-    while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
-      ProcessEphemeron(ephemeron.key, ephemeron.value);
-
-      if (non_atomic_marking_state()->IsWhite(ephemeron.value)) {
-        key_to_values.insert(std::make_pair(ephemeron.key, ephemeron.value));
-      }
-    }
-
-    if (ephemeron_marking_.newly_discovered_overflowed) {
-      // If newly_discovered was overflowed just visit all ephemerons in
-      // next_ephemerons.
-      local_weak_objects()->next_ephemerons_local.Publish();
-      weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
-        if (non_atomic_marking_state()->IsBlackOrGrey(ephemeron.key) &&
-            non_atomic_marking_state()->WhiteToGrey(ephemeron.value)) {
-          local_marking_worklists()->Push(ephemeron.value);
-        }
-      });
-
-    } else {
-      // This is the good case: newly_discovered stores all discovered
-      // objects. Now use key_to_values to see if discovered objects keep more
-      // objects alive due to ephemeron semantics.
-      for (HeapObject object : ephemeron_marking_.newly_discovered) {
-        auto range = key_to_values.equal_range(object);
-        for (auto it = range.first; it != range.second; ++it) {
-          HeapObject value = it->second;
-          MarkObject(object, value);
-        }
-      }
-    }
+    DCHECK(local_weak_objects()->discovered_ephemerons_local.IsEmpty());
 
     // Do NOT drain marking worklist here, otherwise the current checks
     // for work_to_do are not sufficient for determining if another iteration
@@ -2274,8 +2242,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
               ->discovered_ephemerons_local.IsLocalAndGlobalEmpty());
   }
 
-  ResetNewlyDiscovered();
-  ephemeron_marking_.newly_discovered.shrink_to_fit();
+  key_to_values.clear();
+  DCHECK(record_in_keys_to_values_);
+  record_in_keys_to_values_ = false;
 
   CHECK(local_marking_worklists()->IsEmpty());
 
@@ -2343,8 +2312,8 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     DCHECK(heap()->Contains(object));
     DCHECK(!(marking_state()->IsWhite(object)));
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
-                    kTrackNewlyDiscoveredObjects) {
-      AddNewlyDiscovered(object);
+                    kEphemeronKeyLookup) {
+      EphemeronKeyLookup(object);
     }
     Map map = object.map(cage_base);
     if (is_per_context_mode) {
@@ -2367,13 +2336,24 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   return std::make_pair(bytes_processed, objects_processed);
 }
 
+void MarkCompactCollector::EphemeronKeyLookup(HeapObject object) {
+  auto range = key_to_values.equal_range(object);
+  for (auto it = range.first; it != range.second;) {
+    HeapObject value = it->second;
+    MarkObject(object, value);
+
+    auto current = it++;
+    key_to_values.erase(current);
+  }
+}
+
 // Generate definitions for use in other files.
 template std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist<
     MarkCompactCollector::MarkingWorklistProcessingMode::kDefault>(
     size_t bytes_to_process);
 template std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist<
-    MarkCompactCollector::MarkingWorklistProcessingMode::
-        kTrackNewlyDiscoveredObjects>(size_t bytes_to_process);
+    MarkCompactCollector::MarkingWorklistProcessingMode::kEphemeronKeyLookup>(
+    size_t bytes_to_process);
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
   if (marking_state()->IsBlackOrGrey(key)) {

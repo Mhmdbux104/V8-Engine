@@ -16,12 +16,6 @@
 namespace v8 {
 namespace internal {
 
-struct EphemeronMarking {
-  std::vector<HeapObject> newly_discovered;
-  bool newly_discovered_overflowed;
-  size_t newly_discovered_limit;
-};
-
 template <typename ConcreteState, AccessMode access_mode>
 class MarkingStateBase {
  public:
@@ -133,6 +127,7 @@ class MarkingStateBase {
 // - ConcreteVisitor::SynchronizePageAccess method,
 // - ConcreteVisitor::VisitJSObjectSubclass method,
 // - ConcreteVisitor::VisitLeftTrimmableArray method.
+// - ConcreteVisitor::RecordEphemeron method.
 // These methods capture the difference between the concurrent and main thread
 // marking visitors. For example, the concurrent visitor has to use the
 // snapshotting protocol to visit JSObject and left-trimmable FixedArrays.

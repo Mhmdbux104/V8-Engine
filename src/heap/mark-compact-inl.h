@@ -84,6 +84,15 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
   }
 }
 
+void MarkCompactCollector::RecordEphemeron(HeapObject key, HeapObject value) {
+  if (record_in_keys_to_values_) {
+    key_to_values.insert(std::make_pair(key, value));
+  } else {
+    local_weak_objects_->discovered_ephemerons_local.Push(
+        Ephemeron{key, value});
+  }
+}
+
 void MarkCompactCollector::AddTransitionArray(TransitionArray array) {
   local_weak_objects()->transition_arrays_local.Push(array);
 }
@@ -121,6 +130,12 @@ void MainMarkingVisitor<MarkingState>::RecordRelocSlot(Code host,
                                                        RelocInfo* rinfo,
                                                        HeapObject target) {
   MarkCompactCollector::RecordRelocSlot(host, rinfo, target);
+}
+
+template <typename MarkingState>
+void MainMarkingVisitor<MarkingState>::RecordEphemeron(HeapObject key,
+                                                       HeapObject value) {
+  this->heap_->mark_compact_collector()->RecordEphemeron(key, value);
 }
 
 template <LiveObjectIterationMode mode>
