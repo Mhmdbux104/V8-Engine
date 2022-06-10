@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259082e1_f0c1df2d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-10T15:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ea98ce_aa05401d",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 42
+      },
+      "revId": "b868d45a19bb20989b8688c300d518d1fabc5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb08bbd_d3cf923e",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-05-27T07:47:44Z",
       "side": 1,
       "message": "alternatively, we already do this here, could move this InitLineEnds to just after the `const bool log_code_creation \u003d ...`",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 44
+      },
+      "revId": "b868d45a19bb20989b8688c300d518d1fabc5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5360d92e_b6195282",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-10T15:58:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbb08bbd_d3cf923e",
       "range": {
         "startLine": 385,
         "startChar": 0,
