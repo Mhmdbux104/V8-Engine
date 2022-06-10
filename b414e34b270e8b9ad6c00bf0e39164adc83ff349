@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7029172e_d54e8953",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:04:17Z",
+      "side": 1,
+      "message": "Maybe I misunderstand you, but the (C++) branch in CSA code is not executed at runtime. Maybe I missed something but the only users I found for this function are in the MicroQueueTask Builtin. So this branch only influences V8 compile time (and I would argue that the impact here is not measurable).",
+      "parentUuid": "62405b5d_53c81b52",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb31a4e7_00747b12",
         "filename": "src/sandbox/external-pointer-inl.h",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9c8de5b_54fbc73f",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:04:17Z",
+      "side": 1,
+      "message": "I would actually be very surprised, if this branch is not optimized away by the compiler.\nEspecially with `V8_INLINE`, which tells the compiler to always inline the function, the condition is a constexpr that the compiler should easily be able to eliminate.\n\nI am afraid that by splitting the functions we will either end up with lots of duplicated code, or not very easy to read code due to the #ifdef\u0027s for the sandbox when we try to factor out common code of the functions.\n\nI will run a pinpoint job as you suggested.",
+      "parentUuid": "eb31a4e7_00747b12",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7f06968_87168681",
         "filename": "src/sandbox/external-pointer.h",
         "patchSetId": 1
@@ -82,6 +118,24 @@
       "writtenOn": "2022-06-10T11:10:37Z",
       "side": 1,
       "message": "Instead of this, we could probably use a sub-region of the tags in https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-internal.h to express that entries are shared. See https://docs.google.com/document/d/1XscgGogwk3DtfaOLDNgZTa2NaiyAywW8aA05uDW_pyE/edit#heading\u003dh.hl13mslxhw5d for some background on these tags (the basic rule is that we must never have a situation where `TAG1 \u0026 (~TAG2) \u003d\u003d 0`, because that\u0027d allow creating a type confusion between two types), but basically, I think something like this could work for now:\n```\n  kFirstSharedExternalObjectTag \u003d         MAKE_TAG(0b1000000111111111),\n  kExternalStringResourceTag \u003d            MAKE_TAG(0b1000000111111111),\n  kExternalStringResourceDataTag \u003d        MAKE_TAG(0b1000001011111111),\n  kLastSharedExternalObjectTag \u003d          MAKE_TAG(0b1000001011111111),\n\n  kWaiterQueueNodeTag \u003d                   MAKE_TAG(0b1000001101111111),\n  ...\n\n```\nAnd then\n```\nV8_INLINE bool IsSharedExternalPointer(ExternalPointerTag tag) {\n    return tag \u003e\u003d kFirstSharedExternalObjectTag \u0026\u0026 tag \u003c\u003d kLastSharedExternalObjectTag;\n}\n```",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8aa3554_22a6a7fc",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:04:17Z",
+      "side": 1,
+      "message": "Thanks for pointing me to the doc!\nMay I ask why you think the range is better? Performance considerations?\nIf for performance: What about a bitmask that would work for the current case?\ne.g. \n```\nconstexpr uint64_t kSharedExternalObjectMask \u003d MAKE_TAG(0b1111111001111111);\nconstexpr uint64_t kSharedExternalObjectTag \u003d MAKE_TAG(0b1000001001111111);\n\nV8_INLINE bool IsSharedExternalPointer(ExternalPointerTag tag) {\n  return (tag \u0026 kSharedExternalObjectMask) \u003d\u003d kSharedExternalObjectTag;\n}\n```\nshould be even faster?\n\nI am just a little bit worried, that both versions are hard to maintain in the future when/if more and more tags are introduced. Do you expect that? Or do you expect that hardly any new tags will be added?",
+      "parentUuid": "e7f06968_87168681",
       "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
