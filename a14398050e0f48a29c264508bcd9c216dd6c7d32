@@ -34,6 +34,24 @@
       "parentUuid": "6eee0266_55c0ae70",
       "revId": "a14398050e0f48a29c264508bcd9c216dd6c7d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d7ffdd_1227978f",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-06-10T07:53:24Z",
+      "side": 1,
+      "message": "We made `kSentinel` `0x2` so that it would work for fast compression/decompression.\n\nThe pointer I sent link to is not a pointer that lives in backing stores (i.e. Member\u003c\u003e), but the one that points to backing stores, which is why I think this discrepancy worked so far. IIUC, if we use just `kSentinel` there that would still work, but I\u0027d leave it for another CL.",
+      "parentUuid": "692b174c_353ca6d2",
+      "revId": "a14398050e0f48a29c264508bcd9c216dd6c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
