@@ -22,6 +22,30 @@
       },
       "revId": "311172eb77d149dc84d70b0c947b7ebfb76f9ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ae91be_ed4dc7fc",
+        "filename": "test/unittests/flags/flag-definitions-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-10T13:00:34Z",
+      "side": 1,
+      "message": "Ack. Thanks! I verified locally that this works 😊.",
+      "parentUuid": "00438a04_cb32c807",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "311172eb77d149dc84d70b0c947b7ebfb76f9ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
