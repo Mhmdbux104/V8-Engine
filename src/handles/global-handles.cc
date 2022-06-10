@@ -1079,9 +1079,13 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
              : NodeBlock<TracedNode>::From(node)->global_handles();
 }
 
-void GlobalHandles::MarkTraced(Address* location) {
+void GlobalHandles::MarkTraced(Address* location, bool main_thread) {
   TracedNode* node = TracedNode::FromLocation(location);
-  DCHECK(node->IsInUse());
+  CHECK(node->IsInUse());
+  // An on-stack TracedNode may be marked in the case when a write barrier fires
+  // for types that contain a TracedReference. Such cases should only ever
+  // happen on the main thread.
+  CHECK_IMPLIES(!main_thread, node->is_on_stack<AccessMode::ATOMIC>());
   node->set_markbit<AccessMode::ATOMIC>();
 }
 
