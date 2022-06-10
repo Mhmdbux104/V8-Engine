@@ -16,6 +16,230 @@
       "message": "Jakob, PTAL.",
       "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ed4043_a64ad2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "LGTM with mostly minor comments.\n\nThe biggest issue is that I think we shouldn\u0027t implement the explicit-RTT variant of the instruction, as it\u0027s already deprecated.\n\nHappy to take another look if you end up making significant changes.",
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fac9b5e_0000e94a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "`WasmArray::type(map)`\n\nSame in line 1735.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 33,
+        "endLine": 1757,
+        "endChar": 77
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50230b0_67914bed",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "This is only needed in case we take the error bailout in line 1785, right?\nSuggestion: only default-initialize fields when needed, by structuring the code as follows:\n\n  int i \u003d 0;\n  MessageTemplate error \u003d MessageTemplate::kNone;\n  for (; static_cast\u003cuint32_t\u003e(i) \u003c length; i++) {\n    ...EvaluateInitExpression...\n    if (wasm::is_error(maybe_element)) {\n      error \u003d wasm::to_error(maybe_element);\n      break;\n    }\n    ...store...\n  }\n  for (; static_cast\u003cuint32_t\u003e(i) \u003c length; i++) {\n    int offset \u003d result.element_offset(i);\n    ...store(result, offset, *undefined_value());\n  }\n  if (error !\u003d MessageTemplate::kNone) {\n    return handle(Smi::FromEnum(error), isolate());\n  }\n  return result;",
+      "range": {
+        "startLine": 1771,
+        "startChar": 6,
+        "endLine": 1771,
+        "endChar": 69
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124b7982_8503c994",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "I think we should pull both of these out of the loop to save construction/destruction overhead. If you\u0027re worried about consuming excessive amount of memory in a single long-lived Zone, you can have a double loop: the outer layer creates a new Allocator+Zone, the inner layer handles, say, 1000 elements at a time.",
+      "range": {
+        "startLine": 1779,
+        "startChar": 4,
+        "endLine": 1780,
+        "endChar": 37
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7aec297_45b61e7a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "just `result`, it\u0027s a handle already.",
+      "range": {
+        "startLine": 1790,
+        "startChar": 9,
+        "endLine": 1790,
+        "endChar": 35
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abbfead_f9605b43",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "Considering that we have just [decided](https://github.com/WebAssembly/gc/issues/275) to postpone RTTs, it probably doesn\u0027t make sense to even implement the explicit-RTT version now. I\u0027d suggest to drop it from this CL, and only have the ...Static variant.",
+      "range": {
+        "startLine": 1978,
+        "startChar": 15,
+        "endLine": 1978,
+        "endChar": 37
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2a00c0_ea4fdd48",
+        "filename": "src/wasm/init-expr-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think the braces are necessary?\n\nAgain on line 263.",
+      "range": {
+        "startLine": 253,
+        "startChar": 15,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567e05bf_cbf9e97d",
+        "filename": "test/mjsunit/wasm/array-init-from-segment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "This is already out of Smi range, contrary to what the comment above suggests.",
+      "range": {
+        "startLine": 66,
+        "startChar": 53,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70abe7b2_c28151b7",
+        "filename": "test/mjsunit/wasm/array-init-from-segment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "slightly cleaner:\n\n  let table \u003d builder.addTable(...).index;",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d284a6_442768dd",
+        "filename": "test/mjsunit/wasm/array-init-from-segment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-10T14:11:55Z",
+      "side": 1,
+      "message": "nit: `active_segment`",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 21
+      },
+      "revId": "7db04b37185045d5cdcc2ffb55610becaf5786fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
