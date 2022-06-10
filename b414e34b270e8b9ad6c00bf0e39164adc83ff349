@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3bbfe6c_65f6bb71",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T15:21:48Z",
+      "side": 1,
+      "message": "Ah right, this is all compile-time checking, nevermind then, sorry!",
+      "parentUuid": "7029172e_d54e8953",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb31a4e7_00747b12",
         "filename": "src/sandbox/external-pointer-inl.h",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e13ba6b3_6eaea3c0",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T15:21:48Z",
+      "side": 1,
+      "message": "Right, that\u0027s fair. Currently they should all get inlined and the branch removed since the Tag is a constant in the caller. However, in the future these tags will come from blink binding code (and possibly other embedder code), so we\u0027d rely on the entire chain of calls `blink binding code -\u003e JS API -\u003e EmbedderDataSlots -\u003e LoadExternalPointer` to be inlined for that to work I think. I\u0027m not sure that\u0027ll be a reasonable assumption, but maybe it is. WDYT?",
+      "parentUuid": "d9c8de5b_54fbc73f",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7f06968_87168681",
         "filename": "src/sandbox/external-pointer.h",
         "patchSetId": 1
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Thanks for pointing me to the doc!\nMay I ask why you think the range is better? Performance considerations?\nIf for performance: What about a bitmask that would work for the current case?\ne.g. \n```\nconstexpr uint64_t kSharedExternalObjectMask \u003d MAKE_TAG(0b1111111001111111);\nconstexpr uint64_t kSharedExternalObjectTag \u003d MAKE_TAG(0b1000001001111111);\n\nV8_INLINE bool IsSharedExternalPointer(ExternalPointerTag tag) {\n  return (tag \u0026 kSharedExternalObjectMask) \u003d\u003d kSharedExternalObjectTag;\n}\n```\nshould be even faster?\n\nI am just a little bit worried, that both versions are hard to maintain in the future when/if more and more tags are introduced. Do you expect that? Or do you expect that hardly any new tags will be added?",
       "parentUuid": "e7f06968_87168681",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8232ccd7_9d9ddcb4",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T15:21:48Z",
+      "side": 1,
+      "message": "Yep, the mask is probably even better! :) \nWe definitely expect a lot more \"regular\" tags, but I\u0027m not sure if we\u0027ll have (m)any more shared tags. So yeah, if you prefer the more simple `\u003d\u003d kExternalStringResourceTag` approach then I\u0027m definitely happy to go with that instead. I\u0027d still slightly prefer this information about which tags are shared to be kept close to where the Tag values are defined though.",
+      "parentUuid": "d8aa3554_22a6a7fc",
       "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
