@@ -33,6 +33,24 @@
       "message": "lgtm. Does having this as catchable JS exceptions make it easier to develop against than a `CHECK`?",
       "revId": "b8037be8183e46c405c0d7a73c1c719b18d0409a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8342a884_cbeb505f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-10T12:08:13Z",
+      "side": 1,
+      "message": "I stumbled across this by using it in my benchmark script on a release build. \nHaving a clear error message would have saved me a few minutes debugging :P",
+      "parentUuid": "e2cb6440_d1c0d8bd",
+      "revId": "b8037be8183e46c405c0d7a73c1c719b18d0409a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
