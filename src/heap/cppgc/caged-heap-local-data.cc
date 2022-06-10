@@ -66,6 +66,11 @@ void AgeTable::Reset(PageAllocator* allocator) {
   allocator->DiscardSystemPages(reinterpret_cast<void*>(begin), end - begin);
 }
 
+bool AgeTable::IsReset() const {
+  return std::all_of(table_.begin(), table_.end(),
+                     [](Age age) { return age == Age::kOld; });
+}
+
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
 }  // namespace internal
