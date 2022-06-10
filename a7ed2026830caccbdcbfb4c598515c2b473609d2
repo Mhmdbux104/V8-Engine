@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74164b9_f58fa8aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "good idea!",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba8b1f1_cf641cc7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10634,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "I think the contiguous string check after deserialization should be enough.",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab11c1f_b1e43782",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "This constraint might break after deserialization if one of these strings is referenced from other places. Maybe it\u0027s worth adding a similar check after snapshot deserialization.\nAlso, these strings might be \"legally\" allocated in different pages. And it would be nice to have a comment about what to do if this check fail at some point.\n\nStrictly speaking I think it\u0027s fine for this fast check to produce false positives as long as all the necessary names fall into the memory region.",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e3ed8_0c175072",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "I think the contiguous string check after deserialization should be enough.",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd57da3_33d17f8a",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "It would be nice if we could use the macro lists to \"compute\" the first and last values statically. At least we could compute the number of them using the +1 trick as above.\n\nOr you could generate a list of static_asserts that all the elements from the protector list are within the range.",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59dcbf46_dd105e35",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-10T09:24:57Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "a7ed2026830caccbdcbfb4c598515c2b473609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
