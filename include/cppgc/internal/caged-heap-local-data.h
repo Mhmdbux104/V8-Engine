@@ -59,6 +59,7 @@ class V8_EXPORT AgeTable final {
   }
 
   void Reset(PageAllocator* allocator);
+  bool IsReset() const;
 
  private:
   V8_INLINE size_t card(uintptr_t offset) const {
