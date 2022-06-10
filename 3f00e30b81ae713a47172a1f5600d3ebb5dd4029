@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c56f55_17a680cb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-06-10T14:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5396b01_96ce6308",
+      "range": {
+        "startLine": 2493,
+        "startChar": 0,
+        "endLine": 2493,
+        "endChar": 77
+      },
+      "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9dee1f2_2e915bba",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-08T14:39:27Z",
       "side": 1,
       "message": "Let\u0027s reuse JSGeneratorObject::source_position() for this (or better add a JSGeneratorObject::code_offset that is also used by source_position())",
+      "range": {
+        "startLine": 1206,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 0
+      },
+      "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f750c7e6_3ce97fd0",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-06-10T14:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9dee1f2_2e915bba",
       "range": {
         "startLine": 1206,
         "startChar": 0,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8091c2e_798c96ae",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-06-10T14:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf425d51_99c6acd1",
+      "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17f6217_8d858d74",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-06-08T14:39:27Z",
       "side": 1,
       "message": "Given the no_gc, you can drop the handles in this method alltogether",
+      "range": {
+        "startLine": 1234,
+        "startChar": 0,
+        "endLine": 1234,
+        "endChar": 61
+      },
+      "revId": "3f00e30b81ae713a47172a1f5600d3ebb5dd4029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715c90c1_ae6d180b",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-06-10T14:17:27Z",
+      "side": 1,
+      "message": "Done. I keep the line for UnorderedModuleSet insertion though.",
+      "parentUuid": "c17f6217_8d858d74",
       "range": {
         "startLine": 1234,
         "startChar": 0,
