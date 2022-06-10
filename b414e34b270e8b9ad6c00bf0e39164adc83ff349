@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27ddbde_83a9d111",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:33:08Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "e3bbfe6c_65f6bb71",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb31a4e7_00747b12",
@@ -143,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "761e18b9_e217f05b",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:33:08Z",
+      "side": 1,
+      "message": "Ah I wasn\u0027t aware of the future plans. In that case it makes sense to separate the methods.",
+      "parentUuid": "e13ba6b3_6eaea3c0",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7f06968_87168681",
         "filename": "src/sandbox/external-pointer.h",
         "patchSetId": 1
@@ -190,6 +226,24 @@
       "side": 1,
       "message": "Yep, the mask is probably even better! :) \nWe definitely expect a lot more \"regular\" tags, but I\u0027m not sure if we\u0027ll have (m)any more shared tags. So yeah, if you prefer the more simple `\u003d\u003d kExternalStringResourceTag` approach then I\u0027m definitely happy to go with that instead. I\u0027d still slightly prefer this information about which tags are shared to be kept close to where the Tag values are defined though.",
       "parentUuid": "d8aa3554_22a6a7fc",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d88f82f_5e0cdac2",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-10T15:33:08Z",
+      "side": 1,
+      "message": "Keeping the information close to where the tags are defined is a fair point.\nWent with the bitmask for the shared tags.",
+      "parentUuid": "8232ccd7_9d9ddcb4",
       "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
