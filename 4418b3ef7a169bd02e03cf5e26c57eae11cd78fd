@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0b62ab_f3889057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-06-10T11:15:56Z",
+      "side": 1,
+      "message": "Hi Leszek, please take a look. Thanks!",
+      "revId": "4418b3ef7a169bd02e03cf5e26c57eae11cd78fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
