@@ -1067,27 +1067,30 @@ void Serializer::ObjectSerializer::VisitExternalReference(Code host,
                           kExternalPointerNullTag);
 }
 
-void Serializer::ObjectSerializer::VisitExternalPointer(HeapObject host,
-                                                        ExternalPointer_t ptr) {
+void Serializer::ObjectSerializer::VisitExternalPointer(
+    HeapObject host, ExternalPointer_t ptr, ExternalPointerTag tag) {
   // TODO(v8:12700) handle other external references here as well. This should
   // allow removing some of the other Visit* methods, should unify the sandbox
   // vs no-sandbox implementation, and should allow removing various
   // XYZForSerialization methods throughout the codebase.
-  if (host.IsJSExternalObject()) {
+  if (tag == kExternalObjectValueTag) {
+    DCHECK(host.IsJSExternalObject());
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
     // TODO(saelo) maybe add a helper method for this conversion if also needed
     // in other places? This might require a ExternalPointerTable::Get variant
     // that drops the pointer tag completely.
     uint32_t index = ptr >> kExternalPointerIndexShift;
-    Address value =
-        isolate()->external_pointer_table().Get(index, kExternalObjectValueTag);
+    ExternalPointerTable& table =
+        IsExternalPointerTagShareable(tag)
+            ? isolate()->shared_external_pointer_table()
+            : isolate()->external_pointer_table();
+    Address value = table.Get(index, tag);
 #else
     Address value = ptr;
 #endif
     // TODO(v8:12700) should we specify here whether we expect the references to
     // be internal or external (or either)?
-    OutputExternalReference(value, kSystemPointerSize, true,
-                            kExternalObjectValueTag);
+    OutputExternalReference(value, kSystemPointerSize, true, tag);
     bytes_processed_so_far_ += kExternalPointerSize;
   }
 }
