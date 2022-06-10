@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef8a6cd_e3c6ee51",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-10T09:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012ae75a_03beb568",
+      "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c8a5a3_d6c62718",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affcf536_38a34d73",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-10T09:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c8a5a3_d6c62718",
+      "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af46b092_6fb5751f",
@@ -99,6 +135,24 @@
       "writtenOn": "2022-06-09T16:00:42Z",
       "side": 1,
       "message": "See https://crbug.com/1334651#c10 for how to better generate these bytes.",
+      "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd977de7_b2353dab",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-10T09:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af46b092_6fb5751f",
       "revId": "0e874c0462d7d0dddbd40dab7ccfd2044dd4bd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
