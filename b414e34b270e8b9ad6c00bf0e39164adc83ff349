@@ -16,6 +16,74 @@
       "message": "Sam PTAL.\nWill add owners once you are satisfied with the changes.",
       "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cd52bd_5551ac6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T11:10:37Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62405b5d_53c81b52",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T11:10:37Z",
+      "side": 1,
+      "message": "Same comment as in external-pointer-inl.h: I suspect doing the check only here will be too costly (this happens e.g. on every access to a DOM object), so we should probably move it into the caller.",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb31a4e7_00747b12",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T11:10:37Z",
+      "side": 1,
+      "message": "(here and in the other functions in this file) So this code is quite performance sensitive. You could benchmark the cost of these conditional tests with a Chromium build (local or on pinpoint) by enabling `v8_enable_sandbox_future\u003dtrue`. But I think it\u0027d be better to move the logic deciding which table to use into the user of these functions (i.e. for example https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string-inl.h), so e.g. have a `ReadExternalPointerField` and `ReadSharedExternalPointerField` or so. WDYT?",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f06968_87168681",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-10T11:10:37Z",
+      "side": 1,
+      "message": "Instead of this, we could probably use a sub-region of the tags in https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-internal.h to express that entries are shared. See https://docs.google.com/document/d/1XscgGogwk3DtfaOLDNgZTa2NaiyAywW8aA05uDW_pyE/edit#heading\u003dh.hl13mslxhw5d for some background on these tags (the basic rule is that we must never have a situation where `TAG1 \u0026 (~TAG2) \u003d\u003d 0`, because that\u0027d allow creating a type confusion between two types), but basically, I think something like this could work for now:\n```\n  kFirstSharedExternalObjectTag \u003d         MAKE_TAG(0b1000000111111111),\n  kExternalStringResourceTag \u003d            MAKE_TAG(0b1000000111111111),\n  kExternalStringResourceDataTag \u003d        MAKE_TAG(0b1000001011111111),\n  kLastSharedExternalObjectTag \u003d          MAKE_TAG(0b1000001011111111),\n\n  kWaiterQueueNodeTag \u003d                   MAKE_TAG(0b1000001101111111),\n  ...\n\n```\nAnd then\n```\nV8_INLINE bool IsSharedExternalPointer(ExternalPointerTag tag) {\n    return tag \u003e\u003d kFirstSharedExternalObjectTag \u0026\u0026 tag \u003c\u003d kLastSharedExternalObjectTag;\n}\n```",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
