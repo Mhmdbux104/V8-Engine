@@ -10613,14 +10613,26 @@ void CodeStubAssembler::CombineFeedback(TVariable<Smi>* existing_feedback,
 void CodeStubAssembler::CheckForAssociatedProtector(TNode<Name> name,
                                                     Label* if_protector) {
   // This list must be kept in sync with LookupIterator::UpdateProtector!
-  // TODO(jkummerow): Would it be faster to have a bit in Symbol::flags()?
-  GotoIf(TaggedEqual(name, ConstructorStringConstant()), if_protector);
-  GotoIf(TaggedEqual(name, IteratorSymbolConstant()), if_protector);
-  GotoIf(TaggedEqual(name, NextStringConstant()), if_protector);
-  GotoIf(TaggedEqual(name, SpeciesSymbolConstant()), if_protector);
-  GotoIf(TaggedEqual(name, IsConcatSpreadableSymbolConstant()), if_protector);
-  GotoIf(TaggedEqual(name, ResolveStringConstant()), if_protector);
-  GotoIf(TaggedEqual(name, ThenStringConstant()), if_protector);
+  auto first_ptr = Unsigned(
+      BitcastTaggedToWord(LoadRoot(RootIndex::kFirstNameWithProtector)));
+  auto last_ptr = Unsigned(
+      BitcastTaggedToWord(LoadRoot(RootIndex::kLastNameWithProtector)));
+  auto name_ptr = Unsigned(BitcastTaggedToWord(name));
+  TNode<BoolT> maybe_update_protectors =
+      IsInRange(name_ptr, first_ptr, last_ptr);
+#ifdef DEBUG
+  TNode<BoolT> check = TaggedEqual(name, ConstructorStringConstant());
+  check = Word32Or(check, TaggedEqual(name, NextStringConstant()));
+  check = Word32Or(check, TaggedEqual(name, IteratorSymbolConstant()));
+  check = Word32Or(check, TaggedEqual(name, NextStringConstant()));
+  check = Word32Or(check, TaggedEqual(name, SpeciesSymbolConstant()));
+  check =
+      Word32Or(check, TaggedEqual(name, IsConcatSpreadableSymbolConstant()));
+  check = Word32Or(check, TaggedEqual(name, ResolveStringConstant()));
+  check = Word32Or(check, TaggedEqual(name, ThenStringConstant()));
+  CSA_DCHECK(this, Word32Equal(check, maybe_update_protectors));
+#endif  // DEBUG
+  GotoIf(maybe_update_protectors, if_protector);
   // Fall through if no case matched.
 }
 
