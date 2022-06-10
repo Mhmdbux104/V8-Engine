@@ -144,15 +144,11 @@ class BasicTracedReference : public TracedReferenceBase {
   }
 
   T* operator->() const {
-#ifdef V8_ENABLE_CHECKS
     CheckValue();
-#endif  // V8_ENABLE_CHECKS
     return reinterpret_cast<T*>(val_);
   }
   T* operator*() const {
-#ifdef V8_ENABLE_CHECKS
     CheckValue();
-#endif  // V8_ENABLE_CHECKS
     return reinterpret_cast<T*>(val_);
   }
 
