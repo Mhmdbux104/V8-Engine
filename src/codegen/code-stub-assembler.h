@@ -1120,6 +1120,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     StoreExternalPointerToObject(object, offset, pointer, tag);
   }
 
+  TNode<RawPtrT> ExternalPointerTableAddress(ExternalPointerTag tag);
+
   // Load an external pointer value from an object.
   TNode<RawPtrT> LoadExternalPointerFromObject(TNode<HeapObject> object,
                                                int offset,

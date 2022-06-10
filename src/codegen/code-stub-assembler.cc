@@ -1589,12 +1589,25 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
 #endif
 }
 
+TNode<RawPtrT> CodeStubAssembler::ExternalPointerTableAddress(
+    ExternalPointerTag external_pointer_tag) {
+  if (IsExternalPointerTagShareable(external_pointer_tag)) {
+    TNode<ExternalReference> table_address_address = ExternalConstant(
+        ExternalReference::shared_external_pointer_table_address_address(
+            isolate()));
+    return UncheckedCast<RawPtrT>(
+        Load(MachineType::Pointer(), table_address_address));
+  }
+  return ExternalConstant(
+      ExternalReference::external_pointer_table_address(isolate()));
+}
+
 TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
     TNode<HeapObject> object, TNode<IntPtrT> offset,
     ExternalPointerTag external_pointer_tag) {
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  TNode<ExternalReference> external_pointer_table_address = ExternalConstant(
-      ExternalReference::external_pointer_table_address(isolate()));
+  TNode<RawPtrT> external_pointer_table_address =
+      ExternalPointerTableAddress(external_pointer_tag);
   TNode<RawPtrT> table = UncheckedCast<RawPtrT>(
       Load(MachineType::Pointer(), external_pointer_table_address,
            UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
