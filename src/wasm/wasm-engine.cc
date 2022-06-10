@@ -1658,9 +1658,9 @@ uint32_t max_table_init_entries() {
 
 // {max_module_size} is declared in wasm-limits.h.
 size_t max_module_size() {
-  return FLAG_experimental_wasm_allow_huge_modules
-             ? RoundDown<kSystemPointerSize>(size_t{kMaxInt})
-             : kV8MaxWasmModuleSize;
+  // Clamp the value of --wasm-max-module-size between 16 and just below 2GB.
+  return std::clamp(FLAG_wasm_max_module_size.value(), size_t{16},
+                    RoundDown<kSystemPointerSize>(size_t{kMaxInt}));
 }
 
 #undef TRACE_CODE_GC
