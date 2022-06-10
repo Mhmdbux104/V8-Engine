@@ -16,6 +16,24 @@
       "message": "Hello Clemens, this change causes crashes on Windows arm64 builds because Windows expects x18 to always contain a pointer to the thread environment block. After this builtin executes, the next thing to attempt fetching a thread-local value will crash. Is there some other register you could use here?",
       "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18095dfb_8b0336f3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-10T09:14:36Z",
+      "side": 1,
+      "message": "Oh, thanks for bringing this up. Looks like this is not an officially supported combination of platform and CPU, but we should fix this anyway.\nWe can use any register which is not used for passing Wasm registers. Any concern about switching to x8 and x9 instead of x17 and x18?\n\nNote that this change was merged to the 10.2 and 10.3 branches, and 10.4 has also already branched. I\u0027ll talk to our TPM to figure out if we should fix this on all branches.",
+      "parentUuid": "50a45184_c8b26be8",
+      "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
