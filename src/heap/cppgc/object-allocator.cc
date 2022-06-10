@@ -43,6 +43,7 @@ void MarkRangeAsYoung(BasePage* page, Address begin, Address end) {
                            AgeTable::Age::kYoung,
                            new_page ? AgeTable::AdjacentCardsPolicy::kIgnore
                                     : AgeTable::AdjacentCardsPolicy::kConsider);
+  page->set_as_containing_young_objects(true);
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 }
 

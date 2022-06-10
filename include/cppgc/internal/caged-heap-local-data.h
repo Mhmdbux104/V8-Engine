@@ -58,6 +58,9 @@ class V8_EXPORT AgeTable final {
     return table_[card(cage_offset)];
   }
 
+  Age GetAgeForRange(uintptr_t cage_offset_begin,
+                     uintptr_t cage_offset_end) const;
+
   void Reset(PageAllocator* allocator);
 
  private:
