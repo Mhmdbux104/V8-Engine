@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a96a67_e7c54bf2",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-11T11:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d77441_3a38a70f",
+      "range": {
+        "startLine": 13,
+        "startChar": 80,
+        "endLine": 13,
+        "endChar": 81
+      },
+      "revId": "c6131810204ef62d7459f1037733deebeef40ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10181bec_963affb3",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-10T16:06:49Z",
       "side": 1,
       "message": "This is currently never called; I guess you\u0027re missing:\n\n  assertThrows(() \u003d\u003e instance.exports.string_view_wtf16_slice_null(),\n               WebAssembly.RuntimeError, \"dereferencing a null pointer\");",
+      "range": {
+        "startLine": 292,
+        "startChar": 23,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "c6131810204ef62d7459f1037733deebeef40ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93f5a4f_dbfd2378",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-11T11:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10181bec_963affb3",
       "range": {
         "startLine": 292,
         "startChar": 23,
