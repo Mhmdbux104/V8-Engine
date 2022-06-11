@@ -28,25 +28,21 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(InterceptorInfo)
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(CallHandlerInfo)
 
-ACCESSORS_CHECKED2(AccessorInfo, getter, Object, kGetterOffset, true,
-                   Foreign::IsNormalized(value))
-ACCESSORS_CHECKED2(AccessorInfo, setter, Object, kSetterOffset, true,
-                   Foreign::IsNormalized(value))
+EXTERNAL_POINTER_ACCESSORS(AccessorInfo, getter, Address, kGetterOffset,
+                           kAccessorInfoGetterTag)
+EXTERNAL_POINTER_ACCESSORS(AccessorInfo, js_getter, Address, kJsGetterOffset,
+                           kAccessorInfoJsGetterTag)
+EXTERNAL_POINTER_ACCESSORS(AccessorInfo, setter, Address, kSetterOffset,
+                           kAccessorInfoSetterTag)
 
-bool AccessorInfo::has_getter() {
-  bool result = getter() != Smi::zero();
-  DCHECK_EQ(result,
-            getter() != Smi::zero() &&
-                Foreign::cast(getter()).foreign_address() != kNullAddress);
-  return result;
-}
+bool AccessorInfo::has_getter() { return getter() != kNullAddress; }
 
-bool AccessorInfo::has_setter() {
-  bool result = setter() != Smi::zero();
-  DCHECK_EQ(result,
-            setter() != Smi::zero() &&
-                Foreign::cast(setter()).foreign_address() != kNullAddress);
-  return result;
+bool AccessorInfo::has_setter() { return setter() != kNullAddress; }
+
+void AccessorInfo::AllocateExternalPointerEntries(Isolate* isolate) {
+  InitExternalPointerField(kSetterOffset, isolate, kAccessorInfoSetterTag);
+  InitExternalPointerField(kGetterOffset, isolate, kAccessorInfoGetterTag);
+  InitExternalPointerField(kJsGetterOffset, isolate, kAccessorInfoJsGetterTag);
 }
 
 BIT_FIELD_ACCESSORS(AccessorInfo, flags, all_can_read,
