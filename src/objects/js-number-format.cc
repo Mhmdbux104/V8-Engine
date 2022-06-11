@@ -869,7 +869,8 @@ icu::number::UnlocalizedNumberFormatter SetDigitOptionsToFormatterV2(
 
 icu::number::UnlocalizedNumberFormatter SetDigitOptionsToFormatterV3(
     const icu::number::UnlocalizedNumberFormatter& settings,
-    const Intl::NumberFormatDigitOptions& digit_options, int rounding_increment,
+    const Intl::NumberFormatDigitOptions& digit_options,
+    int64_t rounding_increment,
     JSNumberFormat::ShowTrailingZeros trailing_zeros) {
   icu::number::UnlocalizedNumberFormatter result = settings;
   if (digit_options.minimum_integer_digits > 1) {
@@ -1138,7 +1139,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
 
 // 22. is in « 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500,
 // 5000 »
-bool IsValidRoundingIncrement(int value) {
+bool IsValidRoundingIncrement(int64_t value) {
   return value == 1 || value == 2 || value == 5 || value == 10 || value == 20 ||
          value == 25 || value == 50 || value == 100 || value == 200 ||
          value == 250 || value == 500 || value == 1000 || value == 2000 ||
@@ -1440,15 +1441,16 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   Notation notation = Notation::STANDARD;
   // 18. Let notation be ? GetOption(options, "notation", "string", «
   // "standard", "scientific",  "engineering", "compact" », "standard").
-  Maybe<Notation> maybe_notation = GetStringOption<Notation>(
-      isolate, options, "notation", service,
-      {"standard", "scientific", "engineering", "compact"},
-      {Notation::STANDARD, Notation::SCIENTIFIC, Notation::ENGINEERING,
-       Notation::COMPACT},
-      Notation::STANDARD);
-  MAYBE_RETURN(maybe_notation, MaybeHandle<JSNumberFormat>());
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, notation,
+      GetStringOption<Notation>(
+          isolate, options, "notation", service,
+          {"standard", "scientific", "engineering", "compact"},
+          {Notation::STANDARD, Notation::SCIENTIFIC, Notation::ENGINEERING,
+           Notation::COMPACT},
+          Notation::STANDARD),
+      Handle<JSNumberFormat>());
   // 19. Set numberFormat.[[Notation]] to notation.
-  notation = maybe_notation.FromJust();
 
   // 20. Perform ? SetNumberFormatDigitOptions(numberFormat, options,
   // mnfdDefault, mxfdDefault).
@@ -1462,8 +1464,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   if (FLAG_harmony_intl_number_format_v3) {
     // 21. Let roundingIncrement be ? GetNumberOption(options,
     // "roundingIncrement,", 1, 5000, 1).
-    int rounding_increment = 1;
-    Maybe<int> maybe_rounding_increment = GetNumberOption(
+    int64_t rounding_increment = 1;
+    Maybe<int64_t> maybe_rounding_increment = GetNumberOption(
         isolate, options, factory->roundingIncrement_string(), 1, 5000, 1);
     MAYBE_RETURN(maybe_rounding_increment, MaybeHandle<JSNumberFormat>());
     CHECK(maybe_rounding_increment.To(&rounding_increment));
