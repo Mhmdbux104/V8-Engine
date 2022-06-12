@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "a99605f5eb1af763f83c7f9915c44f0d02b48441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec3474b_5666cf77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-12T17:25:10Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "a99605f5eb1af763f83c7f9915c44f0d02b48441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577d4ecf_1c74cf7c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-12T17:25:10Z",
+      "side": 1,
+      "message": "Seems like MemoryAllocator has a isolate_ field as well, could we use that instead?",
+      "revId": "a99605f5eb1af763f83c7f9915c44f0d02b48441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f490a4_cb36662e",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-12T17:25:10Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "a99605f5eb1af763f83c7f9915c44f0d02b48441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
