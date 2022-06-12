@@ -25,7 +25,7 @@ class V8_EXPORT_PRIVATE OldToNewRememberedSet final {
  public:
   using WeakCallbackItem = MarkingWorklists::WeakCallbackItem;
 
-  explicit OldToNewRememberedSet(const HeapBase& heap)
+  explicit OldToNewRememberedSet(HeapBase& heap)
       : heap_(heap), remembered_weak_callbacks_(compare_parameter) {}
 
   OldToNewRememberedSet(const OldToNewRememberedSet&) = delete;
@@ -57,11 +57,13 @@ class V8_EXPORT_PRIVATE OldToNewRememberedSet final {
     }
   } compare_parameter{};
 
-  const HeapBase& heap_;
-  std::set<void*> remembered_slots_;
+  HeapBase& heap_;
   std::set<HeapObjectHeader*> remembered_source_objects_;
   std::set<WeakCallbackItem, decltype(compare_parameter)>
       remembered_weak_callbacks_;
+#if DEBUG
+  std::set<void*> remembered_slots_for_verification_;
+#endif  // DEBUG
 };
 
 }  // namespace internal

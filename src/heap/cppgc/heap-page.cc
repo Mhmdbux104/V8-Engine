@@ -89,6 +89,13 @@ ConstAddress BasePage::PayloadEnd() const {
   return const_cast<BasePage*>(this)->PayloadEnd();
 }
 
+size_t BasePage::AllocatedSize() const {
+  return is_large() ? LargePage::PageHeaderSize() +
+                          LargePage::From(this)->PayloadSize()
+                    : NormalPage::From(this)->PayloadSize() +
+                          RoundUp(sizeof(NormalPage), kAllocationGranularity);
+}
+
 size_t BasePage::AllocatedBytesAtLastGC() const {
   return is_large() ? LargePage::From(this)->AllocatedBytesAtLastGC()
                     : NormalPage::From(this)->AllocatedBytesAtLastGC();
@@ -122,6 +129,12 @@ const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
   if (header->IsFree()) return nullptr;
   DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex());
   return header;
+}
+
+void BasePage::DeallocateSlotSet() {
+  if (!slot_set_) return;
+  SlotSet::Delete(slot_set_, SlotSet::BucketsForSize(AllocatedSize()));
+  slot_set_ = nullptr;
 }
 
 BasePage::BasePage(HeapBase& heap, BaseSpace& space, PageType type)

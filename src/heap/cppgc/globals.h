@@ -81,6 +81,12 @@ constexpr size_t kCagedHeapReservationAlignment = kCagedHeapReservationSize;
 constexpr size_t kCagedHeapNormalPageReservationSize =
     kCagedHeapReservationSize / 2;
 
+#if defined(CPPGC_POINTER_COMPRESSION)
+constexpr size_t kSlotSize = sizeof(uint32_t);
+#else   // !defined(CPPGC_POINTER_COMPRESSION)
+constexpr size_t kSlotSize = sizeof(uintptr_t);
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+
 }  // namespace internal
 }  // namespace cppgc
 
