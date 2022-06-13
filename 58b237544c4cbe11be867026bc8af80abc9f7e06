@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd44e6be_3bc6b5a1",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:45:15Z",
+      "side": 1,
+      "message": "Yes this is preparing for `stringview_wtf16.encode`.  Takes an offset and a length.  Followup CL: https://chromium-review.googlesource.com/c/v8/v8/+/3702266/1",
+      "parentUuid": "098f63c9_31c7091d",
+      "range": {
+        "startLine": 830,
+        "startChar": 34,
+        "endLine": 830,
+        "endChar": 77
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c13bb10c_ce860aac",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-13T15:21:23Z",
       "side": 1,
       "message": "`std::numeric_limits\u003csize_t\u003e::max()`",
+      "range": {
+        "startLine": 1082,
+        "startChar": 39,
+        "endLine": 1082,
+        "endChar": 49
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795a81f6_9fa1b708",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13bb10c_ce860aac",
       "range": {
         "startLine": 1082,
         "startChar": 39,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce861815_4ecb1d62",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1f5260_bb3c13d5",
+      "range": {
+        "startLine": 1103,
+        "startChar": 9,
+        "endLine": 1103,
+        "endChar": 17
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683463cc_fce2f7c6",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-13T15:21:23Z",
       "side": 1,
       "message": "nit: 80col please",
+      "range": {
+        "startLine": 392,
+        "startChar": 80,
+        "endLine": 392,
+        "endChar": 81
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd1aefc_25918f6b",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683463cc_fce2f7c6",
       "range": {
         "startLine": 392,
         "startChar": 80,
