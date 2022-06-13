@@ -278,13 +278,13 @@ class BaseTestRunner(object):
 
       args = self._parse_test_args(args)
 
-      with command.command_context(self.target_os, self.options.device):
+      with command.testing_context(self.target_os, self.options.device) as ctx:
         names = self._args_to_suite_names(args)
         tests = self._load_testsuite_generators(names)
         self._setup_env()
         print(">>> Running tests for %s.%s" % (self.build_config.arch,
                                                self.mode_options.label))
-        exit_code = self._do_execute(tests, args)
+        exit_code = self._do_execute(tests, args, ctx)
         if exit_code == utils.EXIT_CODE_FAILURES and self.options.json_test_results:
           print("Force exit code 0 after failures. Json test results file "
                 "generated with failure information.")
