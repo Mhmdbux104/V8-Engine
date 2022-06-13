@@ -416,8 +416,15 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
     DCHECK_EQ(chunk->address() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
-    reservation->SetPermissions(chunk->area_end(), page_size,
-                                PageAllocator::kNoAccess);
+    bool jitless = unmapper_.heap_->isolate()->jitless();
+
+    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
+      DCHECK(unmapper_.heap_->isolate()->RequiresCodeRange());
+      reservation->DiscardSystemPages(chunk->area_end(), page_size);
+    } else {
+      reservation->SetPermissions(chunk->area_end(), page_size,
+                                  PageAllocator::kNoAccess);
+    }
   }
   // On e.g. Windows, a reservation may be larger than a page and releasing
   // partially starting at |start_free| will also release the potentially
