@@ -12,7 +12,7 @@ import threading
 import time
 
 from ..local.android import (
-    android_driver, CommandFailedException, TimeoutException)
+    Driver, CommandFailedException, TimeoutException)
 from ..objects import output
 
 BASE_DIR = os.path.normpath(
@@ -343,7 +343,7 @@ class AndroidContext():
   @contextmanager
   def context(self, device):
     try:
-      AndroidCommand.driver = android_driver(device)
+      AndroidCommand.driver = Driver.instance(device)
       yield
     finally:
       AndroidCommand.driver.tear_down()
@@ -365,7 +365,7 @@ def setup(target_os, device):
   """Set the Command class to the OS-specific version."""
   global Command
   if target_os == 'android':
-    AndroidCommand.driver = android_driver(device)
+    AndroidCommand.driver = Driver.instance(device)
     Command = AndroidCommand
   elif target_os == 'windows':
     Command = WindowsCommand
