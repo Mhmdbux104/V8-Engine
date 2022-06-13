@@ -34,6 +34,24 @@
       "parentUuid": "3ec2bc56_1cd825ca",
       "revId": "de56e529877da08fcbc1e6d025cbe1432f143d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd057056_e6e80477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2022-06-13T09:52:20Z",
+      "side": 1,
+      "message": "Indeed, if you\u0027re executing a BR to an entrypoint that only has a \"BTI c\" instruction (not \"BTI j\" or \"BTI jc\"), you need to use x16 or x17 as the target (this is meant to be used for tail calls).\n\nI thought that the CFI bot was in the precommits (so assumed this CL met the requirement), but that doesn\u0027t seem to be the case. Would it make sense to add it? Chromium is turning CFI on by default now: https://source.chromium.org/chromium/chromium/src/+/main:build/config/arm.gni;l\u003d132?q\u003dcontrol_flow_integrity\u0026ss\u003dchromium%2Fchromium%2Fsrc:build%2F. Perhaps it would be better to turn CFI on in standalone V8 too.",
+      "parentUuid": "e56f44fe_d0c4fcb4",
+      "revId": "de56e529877da08fcbc1e6d025cbe1432f143d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
