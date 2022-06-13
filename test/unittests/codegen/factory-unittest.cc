@@ -9,11 +9,13 @@
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
-#include "test/cctest/cctest.h"
+#include "test/unittests/test-utils.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
 namespace internal {
-namespace test_factory {
+
+using FactoryCodeBuilderTest = TestWithIsolate;
 
 namespace {
 
@@ -30,38 +32,27 @@ size_t NearHeapLimitCallback(void* raw_bool, size_t current_heap_limit,
   return kInstructionSize * 2;
 }
 
-class SetupIsolateWithSmallHeap {
+class FactoryCodeBuilderOOMTest : public TestWithIsolate {
  public:
-  SetupIsolateWithSmallHeap() {
+  static void SetUpTestSuite() {
     FLAG_max_old_space_size = kInstructionSize / MB / 2;  // In MB.
-    v8::Isolate::CreateParams create_params;
-    create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-    isolate_ = reinterpret_cast<Isolate*>(v8::Isolate::New(create_params));
-    isolate_->heap()->AddNearHeapLimitCallback(NearHeapLimitCallback,
-                                               &oom_triggered_);
   }
 
-  ~SetupIsolateWithSmallHeap() {
-    reinterpret_cast<v8::Isolate*>(isolate_)->Dispose();
+  void SetUp() override {
+    isolate()->heap()->AddNearHeapLimitCallback(NearHeapLimitCallback,
+                                                &oom_triggered_);
   }
 
-  Isolate* isolate() { return isolate_; }
   bool oom_triggered() const { return oom_triggered_; }
 
  private:
-  Isolate* isolate_;
   bool oom_triggered_ = false;
 };
 
-}  // namespace
-
-TEST(Factory_CodeBuilder) {
-  Isolate* isolate = CcTest::i_isolate();
-  HandleScope scope(isolate);
-
+TEST_F(FactoryCodeBuilderTest, Factory_CodeBuilder) {
   // Create a big function that ends up in CODE_LO_SPACE.
   const int instruction_size =
-      isolate->heap()->MaxRegularHeapObjectSize(AllocationType::kCode) + 1;
+      i_isolate()->heap()->MaxRegularHeapObjectSize(AllocationType::kCode) + 1;
   std::unique_ptr<byte[]> instructions(new byte[instruction_size]);
 
   CodeDesc desc;
@@ -74,47 +65,42 @@ TEST(Factory_CodeBuilder) {
   desc.unwinding_info_size = 0;
   desc.origin = nullptr;
   Handle<Code> code =
-      Factory::CodeBuilder(isolate, desc, CodeKind::WASM_FUNCTION).Build();
+      Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION).Build();
 
-  CHECK(isolate->heap()->InSpace(*code, CODE_LO_SPACE));
+  CHECK(i_isolate()->heap()->InSpace(*code, CODE_LO_SPACE));
 #if VERIFY_HEAP
-  code->ObjectVerify(isolate);
+  code->ObjectVerify(i_isolate());
 #endif
 }
 
-UNINITIALIZED_TEST(Factory_CodeBuilder_BuildOOM) {
-  SetupIsolateWithSmallHeap isolate_scope;
-  HandleScope scope(isolate_scope.isolate());
+TEST_F(FactoryCodeBuilderOOMTest, Factory_CodeBuilder_BuildOOM) {
   std::unique_ptr<byte[]> instructions(new byte[kInstructionSize]);
   CodeDesc desc;
   desc.instr_size = kInstructionSize;
   desc.buffer = instructions.get();
 
-  const Handle<Code> code = Factory::CodeBuilder(isolate_scope.isolate(), desc,
-                                                 CodeKind::WASM_FUNCTION)
-                                .Build();
+  const Handle<Code> code =
+      Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION).Build();
 
   CHECK(!code.is_null());
-  CHECK(isolate_scope.oom_triggered());
+  CHECK(oom_triggered());
 }
 
-UNINITIALIZED_TEST(Factory_CodeBuilder_TryBuildOOM) {
-  SetupIsolateWithSmallHeap isolate_scope;
-  HandleScope scope(isolate_scope.isolate());
+TEST_F(FactoryCodeBuilderOOMTest, Factory_CodeBuilder_TryBuildOOM) {
   std::unique_ptr<byte[]> instructions(new byte[kInstructionSize]);
   CodeDesc desc;
   desc.instr_size = kInstructionSize;
   desc.buffer = instructions.get();
 
   const MaybeHandle<Code> code =
-      Factory::CodeBuilder(isolate_scope.isolate(), desc,
-                           CodeKind::WASM_FUNCTION)
+      Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
           .TryBuild();
 
   CHECK(code.is_null());
-  CHECK(!isolate_scope.oom_triggered());
+  CHECK(!oom_triggered());
 }
 
-}  // namespace test_factory
+}  // namespace
+
 }  // namespace internal
 }  // namespace v8
