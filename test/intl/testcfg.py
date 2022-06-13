@@ -94,5 +94,5 @@ class TestCase(testcase.D8TestCase):
     return os.path.join(self.suite.root, self.path + self._get_suffix())
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+def GetSuite(ctx, *args, **kwargs):
+  return TestSuite(ctx, *args, **kwargs)

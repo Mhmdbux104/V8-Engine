@@ -27,5 +27,5 @@ class TestSuite(testsuite.TestSuite):
   def _test_class(self):
     return TestCase
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+def GetSuite(ctx, *args, **kwargs):
+  return TestSuite(ctx, *args, **kwargs)
