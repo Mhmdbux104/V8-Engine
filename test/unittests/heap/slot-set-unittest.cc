@@ -50,7 +50,7 @@ TEST(SlotSet, InsertAndLookup1) {
     EXPECT_FALSE(set->Lookup(i));
   }
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
-    set->Insert<AccessMode::ATOMIC>(i);
+    set->Insert<SlotSet::AccessMode::ATOMIC>(i);
   }
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
     EXPECT_TRUE(set->Lookup(i));
@@ -62,7 +62,7 @@ TEST(SlotSet, InsertAndLookup2) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
-      set->Insert<AccessMode::ATOMIC>(i);
+      set->Insert<SlotSet::AccessMode::ATOMIC>(i);
     }
   }
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
@@ -80,7 +80,7 @@ TEST(SlotSet, Iterate) {
 
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
-      set->Insert<AccessMode::ATOMIC>(i);
+      set->Insert<SlotSet::AccessMode::ATOMIC>(i);
     }
   }
 
@@ -111,7 +111,7 @@ TEST(SlotSet, IterateFromHalfway) {
 
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
-      set->Insert<AccessMode::ATOMIC>(i);
+      set->Insert<SlotSet::AccessMode::ATOMIC>(i);
     }
   }
 
@@ -145,7 +145,7 @@ TEST(SlotSet, Remove) {
 
   for (int i = 0; i < Page::kPageSize; i += kTaggedSize) {
     if (i % 7 == 0) {
-      set->Insert<AccessMode::ATOMIC>(i);
+      set->Insert<SlotSet::AccessMode::ATOMIC>(i);
     }
   }
 
@@ -187,7 +187,7 @@ void CheckRemoveRangeOn(uint32_t start, uint32_t end) {
   for (const auto mode :
        {SlotSet::FREE_EMPTY_BUCKETS, SlotSet::KEEP_EMPTY_BUCKETS}) {
     for (uint32_t i = first; i <= last; i += kTaggedSize) {
-      set->Insert<AccessMode::ATOMIC>(i);
+      set->Insert<SlotSet::AccessMode::ATOMIC>(i);
     }
     set->RemoveRange(start, end, SlotSet::kBucketsRegularPage, mode);
     if (first != start) {
@@ -222,7 +222,7 @@ TEST(SlotSet, RemoveRange) {
   SlotSet* set = SlotSet::Allocate(SlotSet::kBucketsRegularPage);
   for (const auto mode :
        {SlotSet::FREE_EMPTY_BUCKETS, SlotSet::KEEP_EMPTY_BUCKETS}) {
-    set->Insert<AccessMode::ATOMIC>(Page::kPageSize / 2);
+    set->Insert<SlotSet::AccessMode::ATOMIC>(Page::kPageSize / 2);
     set->RemoveRange(0, Page::kPageSize, SlotSet::kBucketsRegularPage, mode);
     for (uint32_t i = 0; i < Page::kPageSize; i += kTaggedSize) {
       EXPECT_FALSE(set->Lookup(i));
