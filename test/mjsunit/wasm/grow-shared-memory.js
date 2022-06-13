@@ -344,7 +344,7 @@ let workerHelpers = assertTrue.toString() + assertIsWasmSharedMemory.toString();
   assertEquals(0xACED, instance.exports.atomic_load(5 * kPageSize - 4));
   // Verify bounds.
   assertTraps(kTrapMemOutOfBounds,
-      () => instance.exports.atomic_load(5 * kPageSize - 3));
+      () => instance.exports.atomic_load(5 * kPageSize));
   let obj = {memory: memory, module: module};
   assertEquals(obj.memory.buffer.byteLength, 5 * kPageSize);
   // PostMessage
@@ -359,11 +359,11 @@ let workerHelpers = assertTrue.toString() + assertIsWasmSharedMemory.toString();
   assertTrue(0xACED === instance.exports.atomic_load(15 * kPageSize - 4));
   assertTrue(0xACED === instance.exports.atomic_load(17 * kPageSize - 4));
   assertTraps(kTrapMemOutOfBounds,
-      () => instance.exports.atomic_load(19 * kPageSize - 3));
+      () => instance.exports.atomic_load(19 * kPageSize));
   assertEquals(19, memory.grow(6));
   assertEquals(obj.memory.buffer.byteLength, 25 * kPageSize);
   assertTraps(kTrapMemOutOfBounds,
-      () => instance.exports.atomic_load(25 * kPageSize - 3));
+      () => instance.exports.atomic_load(25 * kPageSize));
 })();
 
 (function TestMemoryBufferTypeAfterGrow() {

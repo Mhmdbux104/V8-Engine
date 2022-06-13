@@ -502,7 +502,9 @@ void InstructionSelector::VisitLoad(Node* node, Node* value,
   AddressingMode mode =
       g.GetEffectiveAddressMemoryOperand(value, inputs, &input_count, reg_kind);
   InstructionCode code = opcode | AddressingModeField::encode(mode);
-  if (node->opcode() == IrOpcode::kProtectedLoad) {
+  if (node->opcode() == IrOpcode::kProtectedLoad ||
+      node->opcode() == IrOpcode::kWord32AtomicLoad ||
+      node->opcode() == IrOpcode::kWord64AtomicLoad) {
     code |= AccessModeField::encode(kMemoryAccessProtected);
   }
   Emit(code, 1, outputs, input_count, inputs, temp_count, temps);
@@ -553,6 +555,12 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
     write_barrier_kind = kFullWriteBarrier;
   }
 
+  const bool is_protected = node->opcode() == IrOpcode::kWord32AtomicStore
+                          || node->opcode() == IrOpcode::kWord64AtomicStore;
+  const auto access_mode = is_protected
+    ? AccessModeField::encode(kMemoryAccessProtected)
+    : 0;
+
   if (write_barrier_kind != kNoWriteBarrier && !FLAG_disable_write_barriers) {
     DCHECK(CanBeTaggedOrCompressedPointer(store_rep.representation()));
     AddressingMode addressing_mode;
@@ -567,6 +575,7 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
                                      : kArchStoreWithWriteBarrier;
     code |= AddressingModeField::encode(addressing_mode);
     code |= MiscField::encode(static_cast<int>(record_write_mode));
+    code |= access_mode;
     selector->Emit(code, 0, nullptr, arraysize(inputs), inputs,
                    arraysize(temps), temps);
   } else {
@@ -618,7 +627,7 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
     }
 
     InstructionCode code =
-        opcode | AddressingModeField::encode(addressing_mode);
+        opcode | AddressingModeField::encode(addressing_mode) | access_mode;
     selector->Emit(code, 0, static_cast<InstructionOperand*>(nullptr),
                    input_count, inputs, temp_count, temps);
   }
