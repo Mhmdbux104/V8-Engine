@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7525714c_46d1b4b9",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-06-13T08:30:11Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "981a1d11_3eb46922",
+      "range": {
+        "startLine": 333,
+        "startChar": 42,
+        "endLine": 333,
+        "endChar": 60
+      },
+      "revId": "9baf201557ee7f848e963e25a0c864b9800cc458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "053ba98f_f58b38a0",
