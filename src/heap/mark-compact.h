@@ -595,8 +595,11 @@ class MarkCompactCollector final {
   V8_INLINE void MarkRootObject(Root root, HeapObject obj);
 
   // Mark the heap roots and all objects reachable from them.
-  void MarkRoots(RootVisitor* root_visitor,
-                 ObjectVisitor* custom_root_body_visitor);
+  void MarkRoots(RootVisitor* root_visitor);
+
+  // Mark the stack roots and all objects reachable from them.
+  void MarkRootsFromStack(RootVisitor* root_visitor,
+                          ObjectVisitor* custom_root_body_visitor);
 
   // Mark all objects that are directly referenced from one of the clients
   // heaps.
