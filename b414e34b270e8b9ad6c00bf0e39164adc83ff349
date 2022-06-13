@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "171e82e8_8b233394",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-13T11:12:06Z",
+      "side": 1,
+      "message": "Separated the methods now, but I am not really a huge fan of it tbh.\nThe previous version were the decision was nicely bottlenecked looks better to me.\nWDYT?",
+      "parentUuid": "0d80bc90_727eef37",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7f06968_87168681",
         "filename": "src/sandbox/external-pointer.h",
         "patchSetId": 1
