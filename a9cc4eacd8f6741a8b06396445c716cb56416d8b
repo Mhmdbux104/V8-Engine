@@ -84,6 +84,24 @@
       "message": "src/d8 LGTM. Note that we are in an API freeze, and even though this CL should be unproblematic better wait until after the branch cut before landing.",
       "revId": "a9cc4eacd8f6741a8b06396445c716cb56416d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4269a1c6_b58b0075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-06-13T14:32:11Z",
+      "side": 1,
+      "message": "I think we\u0027re passed API freeze period as of today, green light to land?",
+      "parentUuid": "4ef3ee71_42ff2aaf",
+      "revId": "a9cc4eacd8f6741a8b06396445c716cb56416d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
