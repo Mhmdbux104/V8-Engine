@@ -3837,6 +3837,12 @@ i::Address i::DecodeExternalPointerImpl(const i::Isolate* i_isolate,
   return i::DecodeExternalPointer(i_isolate, encoded_pointer, tag);
 }
 
+i::Address i::DecodeSharedExternalPointerImpl(
+    const i::Isolate* i_isolate, i::ExternalPointer_t encoded_pointer,
+    ExternalPointerTag tag) {
+  return i::DecodeSharedExternalPointer(i_isolate, encoded_pointer, tag);
+}
+
 i::Isolate* i::IsolateFromNeverReadOnlySpaceObject(i::Address obj) {
   return i::GetIsolateFromWritableObject(i::HeapObject::cast(i::Object(obj)));
 }
@@ -5778,7 +5784,7 @@ String::ExternalStringResource* String::GetExternalStringResourceSlow() const {
 
   if (i::StringShape(str).IsExternalTwoByte()) {
     i::Isolate* i_isolate = i::Internals::GetIsolateForSandbox(str.ptr());
-    i::Address value = i::Internals::ReadExternalPointerField(
+    i::Address value = i::Internals::ReadSharedExternalPointerField(
         i_isolate, str.ptr(), i::Internals::kStringResourceOffset,
         i::kExternalStringResourceTag);
     return reinterpret_cast<String::ExternalStringResource*>(value);
@@ -5822,7 +5828,7 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
   if (i::StringShape(str).IsExternalOneByte() ||
       i::StringShape(str).IsExternalTwoByte()) {
     i::Isolate* i_isolate = i::Internals::GetIsolateForSandbox(string);
-    i::Address value = i::Internals::ReadExternalPointerField(
+    i::Address value = i::Internals::ReadSharedExternalPointerField(
         i_isolate, string, i::Internals::kStringResourceOffset,
         i::kExternalStringResourceTag);
     resource = reinterpret_cast<ExternalStringResourceBase*>(value);

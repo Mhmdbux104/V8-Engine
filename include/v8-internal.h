@@ -318,12 +318,22 @@ enum ExternalPointerTag : uint64_t {
   kExternalObjectValueTag =         MAKE_TAG(0b1000001111111011),
 };
 // clang-format on
+
+// Shared external pointers can be access from shared isolates. They are stored
+// in a shared external pointer table.
+constexpr uint64_t kSharedExternalObjectMask = MAKE_TAG(0b1111111001111111);
+constexpr uint64_t kSharedExternalObjectTag = MAKE_TAG(0b1000001001111111);
+
 #undef MAKE_TAG
 
 // Converts encoded external pointer to address.
 V8_EXPORT Address DecodeExternalPointerImpl(const Isolate* isolate,
                                             ExternalPointer_t pointer,
                                             ExternalPointerTag tag);
+// Converts encoded external pointer of shareable resources to address.
+V8_EXPORT Address DecodeSharedExternalPointerImpl(const Isolate* isolate,
+                                                  ExternalPointer_t pointer,
+                                                  ExternalPointerTag tag);
 
 // {obj} must be the raw tagged pointer representation of a HeapObject
 // that's guaranteed to never be in ReadOnlySpace.
@@ -609,6 +619,17 @@ class Internals {
 #endif
   }
 
+  V8_INLINE static Address DecodeSharedExternalPointer(
+      const Isolate* isolate, ExternalPointer_t encoded_pointer,
+      ExternalPointerTag tag) {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+    return internal::DecodeSharedExternalPointerImpl(isolate, encoded_pointer,
+                                                     tag);
+#else
+    return encoded_pointer;
+#endif
+  }
+
   V8_INLINE static internal::Address ReadExternalPointerField(
       internal::Isolate* isolate, internal::Address heap_object_ptr, int offset,
       ExternalPointerTag tag) {
@@ -618,6 +639,21 @@ class Internals {
     // We currently have to treat zero as nullptr in embedder slots.
     return encoded_value ? DecodeExternalPointer(isolate, encoded_value, tag)
                          : 0;
+#else
+    return ReadRawField<Address>(heap_object_ptr, offset);
+#endif
+  }
+
+  V8_INLINE static internal::Address ReadSharedExternalPointerField(
+      internal::Isolate* isolate, internal::Address heap_object_ptr, int offset,
+      ExternalPointerTag tag) {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+    internal::ExternalPointer_t encoded_value =
+        ReadRawField<uint32_t>(heap_object_ptr, offset);
+    // We currently have to treat zero as nullptr in embedder slots.
+    return encoded_value
+               ? DecodeSharedExternalPointer(isolate, encoded_value, tag)
+               : 0;
 #else
     return ReadRawField<Address>(heap_object_ptr, offset);
 #endif

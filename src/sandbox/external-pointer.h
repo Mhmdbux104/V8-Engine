@@ -16,6 +16,10 @@ V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
                                         ExternalPointer_t encoded_pointer,
                                         ExternalPointerTag tag);
 
+V8_INLINE Address DecodeSharedExternalPointer(const Isolate* isolate,
+                                              ExternalPointer_t encoded_pointer,
+                                              ExternalPointerTag tag);
+
 constexpr ExternalPointer_t kNullExternalPointer = 0;
 
 // Creates zero-initialized entry in external pointer table and writes the entry
@@ -23,12 +27,20 @@ constexpr ExternalPointer_t kNullExternalPointer = 0;
 V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
                                         ExternalPointerTag tag);
 
+V8_INLINE void InitSharedExternalPointerField(Address field_address,
+                                              Isolate* isolate,
+                                              ExternalPointerTag tag);
+
 // Creates and initializes entry in external pointer table and writes the entry
 // id to the field.
 // Basically, it's InitExternalPointerField() followed by
 // WriteExternalPointerField().
 V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
                                         Address value, ExternalPointerTag tag);
+
+V8_INLINE void InitSharedExternalPointerField(Address field_address,
+                                              Isolate* isolate, Address value,
+                                              ExternalPointerTag tag);
 
 // Reads and returns a raw external pointer value.
 V8_INLINE ExternalPointer_t ReadRawExternalPointerField(Address field_address);
@@ -43,10 +55,21 @@ V8_INLINE Address ReadExternalPointerField(Address field_address,
                                            const Isolate* isolate,
                                            ExternalPointerTag tag);
 
+V8_INLINE Address ReadSharedExternalPointerField(Address field_address,
+                                                 const Isolate* isolate,
+                                                 ExternalPointerTag tag);
+
 // Encodes value if the sandbox is enabled and writes it into the field.
 V8_INLINE void WriteExternalPointerField(Address field_address,
                                          Isolate* isolate, Address value,
                                          ExternalPointerTag tag);
+
+V8_INLINE void WriteSharedExternalPointerField(Address field_address,
+                                               Isolate* isolate, Address value,
+                                               ExternalPointerTag tag);
+
+// True if the external resource can be accessed from shared isolates.
+V8_INLINE bool IsExternalPointerTagShareable(ExternalPointerTag tag);
 
 }  // namespace internal
 }  // namespace v8

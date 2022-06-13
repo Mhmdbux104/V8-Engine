@@ -688,6 +688,29 @@ void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
   i::WriteExternalPointerField(field_address(offset), isolate, value, tag);
 }
 
+void Object::InitSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                            ExternalPointerTag tag) {
+  i::InitSharedExternalPointerField(field_address(offset), isolate, tag);
+}
+
+void Object::InitSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                            Address value,
+                                            ExternalPointerTag tag) {
+  i::InitSharedExternalPointerField(field_address(offset), isolate, value, tag);
+}
+
+Address Object::ReadSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                               ExternalPointerTag tag) const {
+  return i::ReadSharedExternalPointerField(field_address(offset), isolate, tag);
+}
+
+void Object::WriteSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                             Address value,
+                                             ExternalPointerTag tag) {
+  i::WriteSharedExternalPointerField(field_address(offset), isolate, value,
+                                     tag);
+}
+
 ObjectSlot HeapObject::RawField(int byte_offset) const {
   return ObjectSlot(field_address(byte_offset));
 }

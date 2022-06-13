@@ -352,8 +352,9 @@ class ReadStringVisitor : public TqObjectVisitor {
 #ifdef V8_COMPRESS_POINTERS
       Isolate* isolate = GetIsolateForSandbox(
           HeapObject::unchecked_cast(Object(heap_addresses_.any_heap_pointer)));
-      uintptr_t data_address = static_cast<uintptr_t>(DecodeExternalPointer(
-          isolate, resource_data, kExternalStringResourceDataTag));
+      uintptr_t data_address =
+          static_cast<uintptr_t>(DecodeSharedExternalPointer(
+              isolate, resource_data, kExternalStringResourceDataTag));
 #else
       uintptr_t data_address = static_cast<uintptr_t>(resource_data);
 #endif  // V8_COMPRESS_POINTERS

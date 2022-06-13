@@ -740,6 +740,17 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   inline void WriteExternalPointerField(size_t offset, Isolate* isolate,
                                         Address value, ExternalPointerTag tag);
 
+  inline void InitSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                             ExternalPointerTag tag);
+  inline void InitSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                             Address value,
+                                             ExternalPointerTag tag);
+  inline Address ReadSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                                ExternalPointerTag tag) const;
+  inline void WriteSharedExternalPointerField(size_t offset, Isolate* isolate,
+                                              Address value,
+                                              ExternalPointerTag tag);
+
   // If the receiver is the JSGlobalObject, the store was contextual. In case
   // the property did not exist yet on the global object itself, we have to
   // throw a reference error in strict mode.  In sloppy mode, we continue.

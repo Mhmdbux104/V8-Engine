@@ -13,16 +13,47 @@
 namespace v8 {
 namespace internal {
 
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+
+V8_INLINE Address DecodeSandboxedExternalPointer(
+    const Isolate* isolate, ExternalPointer_t encoded_pointer,
+    ExternalPointerTag tag, const ExternalPointerTable& external_table) {
+  static_assert(kExternalPointerSize == kInt32Size);
+  uint32_t index = encoded_pointer >> kExternalPointerIndexShift;
+  return external_table.Get(index, tag);
+}
+
+#else
+
+V8_INLINE Address
+DecodeDirectExternalPointer(ExternalPointer_t encoded_pointer) {
+  static_assert(kExternalPointerSize == kSystemPointerSize);
+  return encoded_pointer;
+}
+
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+
 V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
                                         ExternalPointer_t encoded_pointer,
                                         ExternalPointerTag tag) {
+  DCHECK(!IsExternalPointerTagShareable(tag));
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  static_assert(kExternalPointerSize == kInt32Size);
-  uint32_t index = encoded_pointer >> kExternalPointerIndexShift;
-  return isolate->external_pointer_table().Get(index, tag);
+  return DecodeSandboxedExternalPointer(isolate, encoded_pointer, tag,
+                                        isolate->external_pointer_table());
 #else
-  static_assert(kExternalPointerSize == kSystemPointerSize);
-  return encoded_pointer;
+  return DecodeDirectExternalPointer(encoded_pointer);
+#endif
+}
+
+V8_INLINE Address DecodeSharedExternalPointer(const Isolate* isolate,
+                                              ExternalPointer_t encoded_pointer,
+                                              ExternalPointerTag tag) {
+  DCHECK(IsExternalPointerTagShareable(tag));
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  return DecodeSandboxedExternalPointer(
+      isolate, encoded_pointer, tag, isolate->shared_external_pointer_table());
+#else
+  return DecodeDirectExternalPointer(encoded_pointer);
 #endif
 }
 
@@ -31,14 +62,28 @@ V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
   InitExternalPointerField(field_address, isolate, kNullExternalPointer, tag);
 }
 
-V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
-                                        Address value, ExternalPointerTag tag) {
+V8_INLINE void InitSharedExternalPointerField(Address field_address,
+                                              Isolate* isolate,
+                                              ExternalPointerTag tag) {
+  InitSharedExternalPointerField(field_address, isolate, kNullExternalPointer,
+                                 tag);
+}
+
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  ExternalPointer_t index = isolate->external_pointer_table().Allocate();
-  isolate->external_pointer_table().Set(index, value, tag);
+
+V8_INLINE void InitSandboxedExternalPointerField(
+    Address field_address, Isolate* isolate, Address value,
+    ExternalPointerTag tag, ExternalPointerTable* external_table) {
+  ExternalPointer_t index = external_table->Allocate();
+  external_table->Set(index, value, tag);
   index <<= kExternalPointerIndexShift;
   base::Memory<ExternalPointer_t>(field_address) = index;
+}
+
 #else
+
+V8_INLINE void InitDirectExternalPointerField(Address field_address,
+                                              Address value) {
   // Pointer compression causes types larger than kTaggedSize to be unaligned.
   constexpr bool v8_pointer_compression_unaligned =
       kExternalPointerSize > kTaggedSize;
@@ -48,6 +93,30 @@ V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
   } else {
     base::Memory<ExternalPointer_t>(field_address) = encoded_value;
   }
+}
+
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+
+V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
+                                        Address value, ExternalPointerTag tag) {
+  DCHECK(!IsExternalPointerTagShareable(tag));
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  InitSandboxedExternalPointerField(field_address, isolate, value, tag,
+                                    &isolate->external_pointer_table());
+#else
+  InitDirectExternalPointerField(field_address, value);
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+}
+
+V8_INLINE void InitSharedExternalPointerField(Address field_address,
+                                              Isolate* isolate, Address value,
+                                              ExternalPointerTag tag) {
+  DCHECK(IsExternalPointerTagShareable(tag));
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  InitSandboxedExternalPointerField(field_address, isolate, value, tag,
+                                    &isolate->shared_external_pointer_table());
+#else
+  InitDirectExternalPointerField(field_address, value);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 }
 
@@ -81,14 +150,27 @@ V8_INLINE Address ReadExternalPointerField(Address field_address,
   return DecodeExternalPointer(isolate, encoded_value, tag);
 }
 
-V8_INLINE void WriteExternalPointerField(Address field_address,
-                                         Isolate* isolate, Address value,
-                                         ExternalPointerTag tag) {
+V8_INLINE Address ReadSharedExternalPointerField(Address field_address,
+                                                 const Isolate* isolate,
+                                                 ExternalPointerTag tag) {
+  ExternalPointer_t encoded_value = ReadRawExternalPointerField(field_address);
+  return DecodeSharedExternalPointer(isolate, encoded_value, tag);
+}
+
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+
+V8_INLINE void WriteSandboxedExternalPointerField(
+    Address field_address, Isolate* isolate, Address value,
+    ExternalPointerTag tag, ExternalPointerTable* external_table) {
   ExternalPointer_t index = base::Memory<ExternalPointer_t>(field_address);
   index >>= kExternalPointerIndexShift;
-  isolate->external_pointer_table().Set(index, value, tag);
+  external_table->Set(index, value, tag);
+}
+
 #else
+
+V8_INLINE void WriteDirectExternalPointerField(Address field_address,
+                                               Address value) {
   // Pointer compression causes types larger than kTaggedSize to be unaligned.
   constexpr bool v8_pointer_compression_unaligned =
       kExternalPointerSize > kTaggedSize;
@@ -98,7 +180,36 @@ V8_INLINE void WriteExternalPointerField(Address field_address,
   } else {
     base::Memory<ExternalPointer_t>(field_address) = encoded_value;
   }
+}
+
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+
+V8_INLINE void WriteExternalPointerField(Address field_address,
+                                         Isolate* isolate, Address value,
+                                         ExternalPointerTag tag) {
+  DCHECK(!IsExternalPointerTagShareable(tag));
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  WriteSandboxedExternalPointerField(field_address, isolate, value, tag,
+                                     &isolate->external_pointer_table());
+#else
+  WriteDirectExternalPointerField(field_address, value);
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+}
+
+V8_INLINE void WriteSharedExternalPointerField(Address field_address,
+                                               Isolate* isolate, Address value,
+                                               ExternalPointerTag tag) {
+  DCHECK(IsExternalPointerTagShareable(tag));
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  WriteSandboxedExternalPointerField(field_address, isolate, value, tag,
+                                     &isolate->shared_external_pointer_table());
+#else
+  WriteDirectExternalPointerField(field_address, value);
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+}
+
+V8_INLINE bool IsExternalPointerTagShareable(ExternalPointerTag tag) {
+  return (tag & kSharedExternalObjectMask) == kSharedExternalObjectTag;
 }
 
 }  // namespace internal
