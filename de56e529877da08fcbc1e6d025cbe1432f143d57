@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec2bc56_1cd825ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-13T08:09:52Z",
+      "side": 1,
+      "message": "Too bad. Now I need to figure out what\u0027s so special about x8 and x9...",
+      "revId": "de56e529877da08fcbc1e6d025cbe1432f143d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
