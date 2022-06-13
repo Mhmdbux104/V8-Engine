@@ -52,16 +52,16 @@ class Isolate;
   /* Linear allocation areas for the heap's new and old space */              \
   V(kNewAllocationInfo, LinearAllocationArea::kSize, new_allocation_info)     \
   V(kOldAllocationInfo, LinearAllocationArea::kSize, old_allocation_info)     \
-  ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)                          \
+  ISOLATE_DATA_FIELDS_SANDBOX(V)                                              \
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)
 
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-#define ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)    \
+#ifdef V8_ENABLE_SANDBOX
+#define ISOLATE_DATA_FIELDS_SANDBOX(V)                        \
   V(kExternalPointerTableOffset, ExternalPointerTable::kSize, \
     external_pointer_table)
 #else
-#define ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)
-#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+#define ISOLATE_DATA_FIELDS_SANDBOX(V)
+#endif  // V8_ENABLE_SANDBOX
 
 // This class contains a collection of data accessible from both C++ runtime
 // and compiled code (including builtins, interpreter bytecode handlers and
@@ -210,7 +210,7 @@ class IsolateData final {
   LinearAllocationArea old_allocation_info_;
 
   // Table containing pointers to external objects.
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+#ifdef V8_ENABLE_SANDBOX
   ExternalPointerTable external_pointer_table_;
 #endif
 
@@ -251,7 +251,7 @@ void IsolateData::AssertPredictableLayout() {
   static_assert(sizeof(IsolateData) == IsolateData::kSize);
 }
 
-#undef ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS
+#undef ISOLATE_DATA_FIELDS_SANDBOX
 #undef ISOLATE_DATA_FIELDS
 
 }  // namespace internal
