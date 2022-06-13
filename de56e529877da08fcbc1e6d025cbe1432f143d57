@@ -52,6 +52,24 @@
       "parentUuid": "e56f44fe_d0c4fcb4",
       "revId": "de56e529877da08fcbc1e6d025cbe1432f143d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1c50b5_e869c856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-13T09:56:38Z",
+      "side": 1,
+      "message": "Thanks, Georgia and Leszek, for the help.\nIn the reland I switch back to x17 now, so only using x8 instead of x18 for the temporary value, but keeping x17 for the branch target: https://crrev.com/c/3702331\n\nI opened an issue about adding CFI to the CQ: https://crbug.com/v8/12963",
+      "parentUuid": "fd057056_e6e80477",
+      "revId": "de56e529877da08fcbc1e6d025cbe1432f143d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
