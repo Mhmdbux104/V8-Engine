@@ -1099,6 +1099,12 @@ void MarkCompactCollector::Finish() {
     SweepLargeSpace(heap()->new_lo_space());
   }
 
+  if (have_code_to_deoptimize_) {
+    // Some code objects were marked for deoptimization during the GC.
+    Deoptimizer::DeoptimizeMarkedCode(isolate());
+    have_code_to_deoptimize_ = false;
+  }
+
   sweeper()->StartSweeperTasks();
 
   // Ensure unmapper tasks are stopped such that queued pages aren't freed
@@ -1122,12 +1128,6 @@ void MarkCompactCollector::Finish() {
   // objects (empty string, illegal builtin).
   isolate()->load_stub_cache()->Clear();
   isolate()->store_stub_cache()->Clear();
-
-  if (have_code_to_deoptimize_) {
-    // Some code objects were marked for deoptimization during the GC.
-    Deoptimizer::DeoptimizeMarkedCode(isolate());
-    have_code_to_deoptimize_ = false;
-  }
 }
 
 void MarkCompactCollector::SweepArrayBufferExtensions() {
