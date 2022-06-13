@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2017 the V8 project authors. All rights reserved.
-# Use of this source code is governed by a BSD-style license that can be
-# found in the LICENSE file.
+
 
 """
 Global system tests for V8 test runners and fuzzers.
@@ -21,6 +19,7 @@ import os
 import sys
 import unittest
 from os.path import dirname as up
+from mock import patch
 
 TOOLS_ROOT = up(up(os.path.abspath(__file__)))
 sys.path.append(TOOLS_ROOT)
@@ -32,6 +31,8 @@ from testrunner.utils.test_utils import (
   TestRunnerTest,
   with_json_output,
 )
+from testrunner.objects import output
+from testrunner.local.command import BaseCommand, DefaultTestingContext
 
 class StandardRunnerTest(TestRunnerTest):
   def get_runner_class(self):
@@ -214,6 +215,49 @@ class StandardRunnerTest(TestRunnerTest):
     result.has_returncode(0)
     # TODO(machenbach): Test some more implications of the auto-detected
     # options, e.g. that the right env variables are set.
+
+  def testLimitedPreloading(self):
+    result = self.run_tests(
+        '--progress=verbose',
+        '--variants=default',
+        '-j1',
+        'sweet/*')
+    result.stdout_includes("sweet/mangoes default: PASS")
+    result.stdout_includes("sweet/cherries default: FAIL")
+    result.stdout_includes("sweet/apples default: FAIL")
+    result.stdout_includes("sweet/strawberries default: FAIL")
+    result.stdout_includes("sweet/bananas default: PASS")
+    result.stdout_includes("sweet/blackberries default: FAIL")
+    result.stdout_includes("sweet/raspberries default: PASS")
+
+  def testWithFakeContext(self):
+    class FakeCommand(BaseCommand):
+      counter = 0
+      def execute(self):
+        FakeCommand.counter += 1
+        return output.Output(
+            0, #return_code,
+            False,  # TODO: Figure out timeouts.
+            f'fake stdout {FakeCommand.counter}',
+            f'fake stderr {FakeCommand.counter}',
+            -1,  # No pid available.
+            99,
+        )
+    def mock_context_finder(target_os):
+      return DefaultTestingContext(FakeCommand)
+
+    with patch('testrunner.local.command.find_testing_context', side_effect=mock_context_finder):
+      result = self.run_tests(
+          '--progress=verbose',
+          '--variants=default',
+          'sweet',
+          runner_overrides=dict(
+            target_os='fake'
+          ),
+      )
+      for i in [1, 2, 7]:
+        result.stdout_includes(f'--- stdout ---\nfake stdout {i}')
+        result.stdout_includes(f'--- stderr ---\nfake stderr {i}')
 
   def testSkips(self):
     """Test skipping tests in status file for a specific variant."""
