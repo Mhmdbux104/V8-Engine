@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4393106_c4c1e104",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:46:50Z",
+      "side": 1,
+      "message": "Ah, OK then.",
+      "parentUuid": "cd44e6be_3bc6b5a1",
+      "range": {
+        "startLine": 830,
+        "startChar": 34,
+        "endLine": 830,
+        "endChar": 77
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c13bb10c_ce860aac",
