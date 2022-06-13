@@ -51,6 +51,42 @@
       "message": "I\u0027ve verified that I no longer reproduce the crash with this change. Thanks for the quick fix!",
       "revId": "8426cc1ab4cc8585f82886f24f51509ff5343505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a37264_4ba014f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-13T06:42:45Z",
+      "side": 1,
+      "message": "Thanks, Seth!",
+      "parentUuid": "1933fa1c_892f607c",
+      "revId": "8426cc1ab4cc8585f82886f24f51509ff5343505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f471d27_4a8d3ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-13T06:42:45Z",
+      "side": 1,
+      "message": "Thanks for confirming. Not sure what a proper mitigation strategy would be, or if it can even be achieved. We could also add debug code on Linux to check that no one changes the value of x18.\nI\u0027ll leave that as future work.",
+      "parentUuid": "05fb1d79_3cb9e184",
+      "revId": "8426cc1ab4cc8585f82886f24f51509ff5343505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
