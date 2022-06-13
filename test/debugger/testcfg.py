@@ -75,5 +75,5 @@ class TestCase(testcase.D8TestCase):
     return base_path + '.mjs'
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+def GetSuite(ctx, *args, **kwargs):
+  return TestSuite(ctx, *args, **kwargs)
