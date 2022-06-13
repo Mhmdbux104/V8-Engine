@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd467e7d_a05935cb",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:15:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16d25a3b_6d6aa5b9",
+      "range": {
+        "startLine": 936,
+        "startChar": 24,
+        "endLine": 936,
+        "endChar": 34
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3875735_98c09ea5",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-06-13T14:40:21Z",
       "side": 1,
       "message": "Have you seen `String::WriteUtf8` in api.cc, which looks like it knows a few performance tricks? It\u0027s also targeting a slightly different use case, so reusing it might be some work; how about a `// TODO(wingo): Consider unifying this with String::WriteUtf8 in api.cc.` for now?",
+      "range": {
+        "startLine": 948,
+        "startChar": 32,
+        "endLine": 948,
+        "endChar": 42
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb797263_5d1e0b45",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:15:16Z",
+      "side": 1,
+      "message": "Ah thanks for that pointer; will add a TODO.  If we did that, the different approach to trapping vs replacing isolated surrogates is a point to consider.\n\nFWIW I think the compiled code should be very similar to WriteUtf8; for the 1-byte case, the \"previous\" character is unused and should fold, the \"replace\" case is never hit, the Utf8::Encode should reduce to just the two cases, etc.  The only optimization we are missing is the memcpy for ASCII-only one-byte sequences, which it would indeed be good to do.  I could be missing something though!",
+      "parentUuid": "a3875735_98c09ea5",
       "range": {
         "startLine": 948,
         "startChar": 32,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830925f5_892b989a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab85c0c_610da8f7",
+      "range": {
+        "startLine": 952,
+        "startChar": 6,
+        "endLine": 952,
+        "endChar": 72
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "642c5154_947a56fe",
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d1befb_ecdca3d7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642c5154_947a56fe",
+      "range": {
+        "startLine": 979,
+        "startChar": 9,
+        "endLine": 979,
+        "endChar": 42
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63227cb_27040135",
@@ -146,6 +242,30 @@
       "writtenOn": "2022-06-13T14:40:21Z",
       "side": 1,
       "message": "Either `ReadOnlyRoots(isolate).undefined_value()` or `Smi::zero()`.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 9,
+        "endLine": 1063,
+        "endChar": 17
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1199ed_1504846c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-13T15:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63227cb_27040135",
       "range": {
         "startLine": 1063,
         "startChar": 9,
