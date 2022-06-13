@@ -738,13 +738,15 @@ void* Object::GetAlignedPointerFromInternalField(int index) {
   auto instance_type = I::GetInstanceType(obj);
   if (I::CanHaveInternalField(instance_type)) {
     int offset = I::kJSObjectHeaderSize + (I::kEmbedderDataSlotSize * index);
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+#ifdef V8_SANDBOXED_EMBEDDER_DATA_SLOTS
     offset += I::kEmbedderDataSlotRawPayloadOffset;
-#endif
     internal::Isolate* isolate = I::GetIsolateForSandbox(obj);
     A value = I::ReadExternalPointerField(
         isolate, obj, offset, internal::kEmbedderDataSlotPayloadTag);
     return reinterpret_cast<void*>(value);
+#else
+    return I::ReadRawField<void*>(obj, offset);
+#endif
   }
 #endif
   return SlowGetAlignedPointerFromInternalField(index);

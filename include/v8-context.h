@@ -376,13 +376,15 @@ void* Context::GetAlignedPointerFromEmbedderData(int index) {
       I::ReadTaggedPointerField(ctx, I::kNativeContextEmbedderDataOffset);
   int value_offset =
       I::kEmbedderDataArrayHeaderSize + (I::kEmbedderDataSlotSize * index);
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+#ifdef V8_SANDBOXED_EMBEDDER_DATA_SLOTS
   value_offset += I::kEmbedderDataSlotRawPayloadOffset;
-#endif
   internal::Isolate* isolate = I::GetIsolateForSandbox(ctx);
   return reinterpret_cast<void*>(
       I::ReadExternalPointerField(isolate, embedder_data, value_offset,
                                   internal::kEmbedderDataSlotPayloadTag));
+#else
+  return I::ReadRawField<void*>(embedder_data, value_offset);
+#endif
 #else
   return SlowGetAlignedPointerFromEmbedderData(index);
 #endif

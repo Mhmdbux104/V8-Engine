@@ -308,6 +308,10 @@ declare_args() {
   # Sets -DV8_SANDBOXED_EXTERNAL_POINTERS.
   v8_enable_sandboxed_external_pointers = false
 
+  # Enable sandboxed embedder data slots. Requires v8_enable_sandbox.
+  # Sets -DV8_SANDBOXED_EMBEDDER_DATA_SLOTS.
+  v8_enable_sandboxed_embedder_data_slots = false
+
   # Enable sandboxed pointers. Requires v8_enable_sandbox.
   # Sets -DV8_SANDBOXED_POINTERS.
   v8_enable_sandboxed_pointers = false
@@ -508,13 +512,15 @@ if (v8_enable_sandbox == "") {
 
 # Enable sandboxed pointers on desktop when the sandbox is enabled.
 if (v8_enable_sandbox) {
-  v8_enable_sandboxed_pointers = target_os != "android"
+  v8_enable_sandboxed_pointers = true
+  v8_enable_sandboxed_external_pointers = true
 }
 
 # Enable all available sandbox features if sandbox future is enabled.
 if (v8_enable_sandbox_future) {
   v8_enable_sandboxed_pointers = true
   v8_enable_sandboxed_external_pointers = true
+  v8_enable_sandboxed_embedder_data_slots = true
   v8_enable_sandbox = true
 }
 
