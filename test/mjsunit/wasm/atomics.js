@@ -94,11 +94,6 @@ function GetAtomicStoreFunction(wasmExpression, alignment, offset) {
 
 function VerifyBoundsCheck(func, memtype_size) {
   const kPageSize = 65536;
-  // Test out of bounds at boundary
-  for (let i = memory.buffer.byteLength - memtype_size + 1;
-       i < memory.buffer.byteLength + memtype_size + 4; i++) {
-    assertTraps(kTrapMemOutOfBounds, () => func(i, 5, 10));
-  }
   // Test out of bounds at maximum + 1
   assertTraps(kTrapMemOutOfBounds, () => func((maxSize + 1) * kPageSize, 5, 1));
 }
