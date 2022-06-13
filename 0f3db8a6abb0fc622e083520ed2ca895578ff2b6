@@ -618,6 +618,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea23073e_41c4aad4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "Thanks, I understand the new explanation better. 😊",
+      "parentUuid": "1f5afb5c_82d99ee9",
+      "range": {
+        "startLine": 1187,
+        "startChar": 57,
+        "endLine": 1187,
+        "endChar": 75
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91c52e0_df87f8bd",
@@ -877,6 +901,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0204c5fa_adf35864",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "Good point about the proximity with the DCHECK and re: uniformity - agreed. Let\u0027s keep it like that.",
+      "parentUuid": "af85be4a_dacebd89",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 13
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ed3350_52ceb74d",
@@ -924,6 +972,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575d3c07_81b36b6b",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "I was thinking of looping over some kind of array, which will map each value of the enum (used as an index) to the corresponding Operator*. But given that we\u0027re calling methods of `MachineOperatorBuilder` that return the Operator*, maybe this won\u0027t be much cleaner (e.g. the array will have to contain function pointers, which is uglier).",
+      "parentUuid": "5b9cfba9_6fb43385",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 8
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5951686e_df4701c0",
@@ -961,6 +1033,30 @@
       "side": 1,
       "message": "I think it is less uniform and things that belong together are no longer together. So I prefer the current structure.",
       "parentUuid": "5951686e_df4701c0",
+      "range": {
+        "startLine": 412,
+        "startChar": 6,
+        "endLine": 412,
+        "endChar": 15
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bc1c4a_e80c2dbb",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "Ack, let\u0027s stick to this structure.",
+      "parentUuid": "560d1c56_a4ad20c9",
       "range": {
         "startLine": 412,
         "startChar": 6,
@@ -1056,6 +1152,30 @@
       "side": 1,
       "message": "It becomes a lot shorter without the nested switches, and every kind is only mentioned in one place. We still get the same exhaustiveness checking from the DCHECK. So I really think it\u0027s an improvement.",
       "parentUuid": "0deb24a9_fe78e271",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 40
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ab35ee_0411e25f",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "Okay, I think I misunderstood Darius\u0027es suggestion. It really makes the code shorter, so +1 from my side too.",
+      "parentUuid": "0b203479_60ff69c2",
       "range": {
         "startLine": 472,
         "startChar": 0,
@@ -1244,6 +1364,30 @@
       "side": 1,
       "message": "It\u0027s just a growth formula, there is not much meaning to these constants beyond specifying the growth. I think using named constants makes it less readable rather than more. But to avoid the repetition, I will place the formula in a separate function, wdyt?",
       "parentUuid": "8fc96550_ad95c28b",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "0f3db8a6abb0fc622e083520ed2ca895578ff2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b985ea_ce1310ed",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-13T07:55:39Z",
+      "side": 1,
+      "message": "Cool, this approach makes it more readable (better than the constants suggestion) and we have an OOB check now too, thanks!",
+      "parentUuid": "fb2efb7c_8e9a0f90",
       "range": {
         "startLine": 30,
         "startChar": 20,
