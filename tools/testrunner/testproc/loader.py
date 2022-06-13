@@ -32,7 +32,8 @@ class LoadProc(base.TestProc):
         loaded_tests += 1
 
   def next_test(self, test):
-    assert False, 'Nothing can be connected to the LoadProc'
+    assert False, \
+        'Nothing can be connected to the LoadProc' # pragma: no cover
 
   def result_for(self, test, result):
     try:

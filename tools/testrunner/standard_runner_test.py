@@ -215,6 +215,20 @@ class StandardRunnerTest(TestRunnerTest):
     # TODO(machenbach): Test some more implications of the auto-detected
     # options, e.g. that the right env variables are set.
 
+  def testLimitedPreloading(self):
+    result = self.run_tests(
+        '--progress=verbose',
+        '--variants=default',
+        '-j1',
+        'sweet/*')
+    result.stdout_includes("sweet/mangoes default: PASS")
+    result.stdout_includes("sweet/cherries default: FAIL")
+    result.stdout_includes("sweet/apples default: FAIL")
+    result.stdout_includes("sweet/strawberries default: FAIL")
+    result.stdout_includes("sweet/bananas default: PASS")
+    result.stdout_includes("sweet/blackberries default: FAIL")
+    result.stdout_includes("sweet/raspberries default: PASS")
+
   def testSkips(self):
     """Test skipping tests in status file for a specific variant."""
     result = self.run_tests(
