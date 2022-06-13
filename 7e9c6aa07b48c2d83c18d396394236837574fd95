@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89da007_859c9e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-13T15:15:59Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee6194e_e709db21",
@@ -36,6 +53,53 @@
         "startChar": 2,
         "endLine": 1905,
         "endChar": 43
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a5ede1_0872a2ce",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-13T15:15:59Z",
+      "side": 1,
+      "message": "Should we check this with an unconditional `DisallowGarbageCollection`?",
+      "parentUuid": "6ee6194e_e709db21",
+      "range": {
+        "startLine": 1905,
+        "startChar": 2,
+        "endLine": 1905,
+        "endChar": 43
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b5d4a2_332de547",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-13T15:15:59Z",
+      "side": 1,
+      "message": "Is it even possible that `iter.done()` is true here? Doesn\u0027t the DCHECK below check that `!iter.done()` has to be true?\n\nUpdate: could you add a comment here that we reached the end of one stack segment, so we should try to switch to another stack segment if it exists. I\u0027m not sure if this is obvious if you read this code as a reader and not as a reviewer, but I struggled to understand this here.",
+      "range": {
+        "startLine": 1919,
+        "startChar": 50,
+        "endLine": 1919,
+        "endChar": 61
       },
       "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -82,6 +146,52 @@
         "startChar": 0,
         "endLine": 263,
         "endChar": 22
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f148174_aceae787",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-13T15:15:59Z",
+      "side": 1,
+      "message": "I think you could use `assertUnreachable`",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67314cfc_f4224501",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-13T15:15:59Z",
+      "side": 1,
+      "message": "It would be good to use assertThrowsAsync here. With promises it\u0027s quite easy to lose exceptions.",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 18
       },
       "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
