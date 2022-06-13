@@ -16,6 +16,24 @@
       "message": "Nit, while you are here: x17 is one of the scratch registers used by `UseScratchRegisterScope`, so although this should work now, for future proofing it\u0027d be better to open a `UseScratchRegisterScope` scope and explicitly exclude x17, like we do elsewhere: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/arm64/builtins-arm64.cc;l\u003d1844.",
       "revId": "26bb2c6f29a608de05af3c35150e639777428cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd7d524_cd2ec540",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-13T14:46:13Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "0c4e55bd_22ff7929",
+      "revId": "26bb2c6f29a608de05af3c35150e639777428cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
