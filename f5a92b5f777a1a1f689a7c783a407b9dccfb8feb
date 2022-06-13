@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ef90f2_a582a784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6fb641_a1493b65",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "If we moved `v8::String::Utf8Length` to `v8::internal::String`, we could use that here... separate project though. (Could add a TODO.)",
+      "range": {
+        "startLine": 922,
+        "startChar": 4,
+        "endLine": 922,
+        "endChar": 15
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d25a3b_6d6aa5b9",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "Please use `std::numeric_limits\u003csize_t\u003e::max()` (or, if you must, `~size_t{0}`).\nAgain below.",
+      "range": {
+        "startLine": 936,
+        "startChar": 24,
+        "endLine": 936,
+        "endChar": 34
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3875735_98c09ea5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "Have you seen `String::WriteUtf8` in api.cc, which looks like it knows a few performance tricks? It\u0027s also targeting a slightly different use case, so reusing it might be some work; how about a `// TODO(wingo): Consider unifying this with String::WriteUtf8 in api.cc.` for now?",
+      "range": {
+        "startLine": 948,
+        "startChar": 32,
+        "endLine": 948,
+        "endChar": 42
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab85c0c_610da8f7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "An explanatory comment would be nice, roughly:\n  // The first check is a quick estimate to decide whether the second check\n  // is worth the computation.",
+      "range": {
+        "startLine": 952,
+        "startChar": 6,
+        "endLine": 952,
+        "endChar": 72
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642c5154_947a56fe",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "nit: you can shorten this to just `{}` if you like. You could also drop the `base::Optional` and return `MessageTemplate::kNone` on success for simplicity.",
+      "range": {
+        "startLine": 979,
+        "startChar": 9,
+        "endLine": 979,
+        "endChar": 42
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63227cb_27040135",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "Either `ReadOnlyRoots(isolate).undefined_value()` or `Smi::zero()`.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 9,
+        "endLine": 1063,
+        "endChar": 17
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee886106_8d42df67",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "No need to `PopToRegister` just to create a `VarState` again; this can just be\n  LiftoffAssembler::VarState\u0026 offset_var \u003d __ cache_state()-\u003estack_state.back();\nHowever, then getting the string (which is no longer on top of the stack) into a register gets more unwieldy:\n  LiftoffRegister string_reg \u003d pinned.set(LoadToRegister(\n      __ cache_state()-\u003estack_state[__ cache_state()-\u003estack_height() - 2],\n      pinned));\nAnd you\u0027d have to manually `__ DropValues(2)` at the end.\nSo I\u0027m not sure I have a preference, pick what you prefer :-)",
+      "range": {
+        "startLine": 6139,
+        "startChar": 31,
+        "endLine": 6139,
+        "endChar": 41
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a854a0e2_3b60ee50",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:40:21Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 294,
+        "startChar": 80,
+        "endLine": 294,
+        "endChar": 81
+      },
+      "revId": "f5a92b5f777a1a1f689a7c783a407b9dccfb8feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
