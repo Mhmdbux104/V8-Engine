@@ -96,5 +96,5 @@ class TestSuite(testsuite.TestSuite):
     return TestCase
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+def GetSuite(ctx, *args, **kwargs):
+  return TestSuite(ctx, *args, **kwargs)
