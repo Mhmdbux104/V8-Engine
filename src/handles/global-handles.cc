@@ -843,12 +843,20 @@ void GlobalHandles::DisableMarkingBarrier(Isolate* isolate) {
 // static
 void GlobalHandles::TracedNode::Verify(GlobalHandles* global_handles,
                                        const Address* const* slot) {
-#ifdef DEBUG
   const TracedNode* node = FromLocation(*slot);
-  DCHECK(node->IsInUse());
-  bool slot_on_stack = global_handles->on_stack_nodes_->IsOnStack(
+  CHECK(node->IsInUse());
+  const bool slot_on_stack = global_handles->on_stack_nodes_->IsOnStack(
       reinterpret_cast<uintptr_t>(slot));
-  DCHECK_EQ(slot_on_stack, node->is_on_stack<AccessMode::ATOMIC>());
+  CHECK_EQ(slot_on_stack, node->is_on_stack<AccessMode::ATOMIC>());
+  if (!slot_on_stack) {
+    auto* im = global_handles->isolate()->heap()->incremental_marking();
+    Object obj = node->object();
+    if (im && im->IsMarking() && obj.IsHeapObject()) {
+      CHECK_IMPLIES(!im->marking_state()->IsWhite(HeapObject::cast(obj)),
+                    node->markbit());
+    }
+  }
+#ifdef DEBUG
   if (!node->is_on_stack<AccessMode::ATOMIC>()) {
     // On-heap nodes have seprate lists for young generation processing.
     bool is_young_gen_object = ObjectInYoungGeneration(node->object());
