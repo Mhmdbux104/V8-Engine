@@ -15,6 +15,7 @@ TOOLS_PATH = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(TOOLS_PATH)
 
+from testrunner.local.command import DefaultTestingContext, PosixCommand
 from testrunner.testproc import base
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.sequence import SequenceProc
@@ -64,7 +65,7 @@ class TestSequenceProc(unittest.TestCase):
   def _test(self, tests, batch_size, max_heavy):
     # Set up a simple processing pipeline:
     # Loader -> observe results -> sequencer -> execution.
-    loader = LoadProc(iter(tests), initial_batch_size=batch_size)
+    loader = LoadProc(DefaultTestingContext(PosixCommand),iter(tests), initial_batch_size=batch_size)
     results = FakeResultObserver()
     sequence_proc = SequenceProc(max_heavy)
     execution = FakeExecutionProc()
