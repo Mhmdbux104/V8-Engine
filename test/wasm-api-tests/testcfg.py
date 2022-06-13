@@ -79,5 +79,5 @@ class TestCase(testcase.TestCase):
     return "wasm_api_tests"
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+def GetSuite(ctx, *args, **kwargs):
+  return TestSuite(ctx, *args, **kwargs)
