@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8a6ba4_969bd874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:21:23Z",
+      "side": 1,
+      "message": "LGTM with minor comments.\n\nFor the failing try bot, just try again.",
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098f63c9_31c7091d",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:21:23Z",
+      "side": 1,
+      "message": "Is this preparing for a future instruction that only encodes substrings? I don\u0027t see one in the proposal. So I\u0027d suggest to drop these parameters (until they\u0027re actually needed), and read the string\u0027s length in the runtime function.",
+      "range": {
+        "startLine": 830,
+        "startChar": 34,
+        "endLine": 830,
+        "endChar": 77
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13bb10c_ce860aac",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:21:23Z",
+      "side": 1,
+      "message": "`std::numeric_limits\u003csize_t\u003e::max()`",
+      "range": {
+        "startLine": 1082,
+        "startChar": 39,
+        "endLine": 1082,
+        "endChar": 49
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1f5260_bb3c13d5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:21:23Z",
+      "side": 1,
+      "message": "`Smi::zero()` or `ReadOnlyRoots(isolate).undefined_value()`.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 9,
+        "endLine": 1103,
+        "endChar": 17
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683463cc_fce2f7c6",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T15:21:23Z",
+      "side": 1,
+      "message": "nit: 80col please",
+      "range": {
+        "startLine": 392,
+        "startChar": 80,
+        "endLine": 392,
+        "endChar": 81
+      },
+      "revId": "58b237544c4cbe11be867026bc8af80abc9f7e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
