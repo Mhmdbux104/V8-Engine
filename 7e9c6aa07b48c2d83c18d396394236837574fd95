@@ -18,6 +18,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee6194e_e709db21",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:53:52Z",
+      "side": 1,
+      "message": "Why do you need a HandleScope? This entire function is clearly not GC-safe, and AFAICT nothing in the code below allocates, so you should get by with raw (unhandlified) objects?",
+      "range": {
+        "startLine": 1905,
+        "startChar": 2,
+        "endLine": 1905,
+        "endChar": 43
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d3c0fd_3dc1df2c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-13T14:53:52Z",
+      "side": 1,
+      "message": "nit: this is only used inside the `if`-block below, so the variable can get declared right at its first assignment on line 1940.",
+      "range": {
+        "startLine": 1937,
+        "startChar": 34,
+        "endLine": 1937,
+        "endChar": 50
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7a709d1_e0969edf",
