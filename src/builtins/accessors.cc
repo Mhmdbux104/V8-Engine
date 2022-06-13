@@ -26,9 +26,9 @@ namespace internal {
 
 Handle<AccessorInfo> Accessors::MakeAccessor(
     Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter,
-    AccessorNameBooleanSetterCallback setter) {
+    AccessorNameBooleanSetterCallback setter, AllocationType allocation_type) {
   Factory* factory = isolate->factory();
-  Handle<AccessorInfo> info = factory->NewAccessorInfo();
+  Handle<AccessorInfo> info = factory->NewAccessorInfo(allocation_type);
   info->set_all_can_read(false);
   info->set_all_can_write(false);
   info->set_is_special_data_property(true);
@@ -38,14 +38,17 @@ Handle<AccessorInfo> Accessors::MakeAccessor(
   info->set_setter_side_effect_type(SideEffectType::kHasSideEffect);
   name = factory->InternalizeName(name);
   info->set_name(*name);
-  Handle<Object> get = v8::FromCData(isolate, getter);
+  AllocationType get_allocation_type = allocation_type == AllocationType::kOld
+                                           ? AllocationType::kYoung
+                                           : AllocationType::kSharedOld;
+  Handle<Object> get = v8::FromCData(isolate, getter, get_allocation_type);
   if (setter == nullptr) setter = &ReconfigureToDataProperty;
-  Handle<Object> set = v8::FromCData(isolate, setter);
+  Handle<Object> set = v8::FromCData(isolate, setter, get_allocation_type);
   info->set_getter(*get);
   info->set_setter(*set);
   Address redirected = info->redirected_getter();
   if (redirected != kNullAddress) {
-    Handle<Object> js_get = v8::FromCData(isolate, redirected);
+    Handle<Object> js_get = v8::FromCData(isolate, redirected, allocation_type);
     info->set_js_getter(*js_get);
   }
   return info;
@@ -230,6 +233,28 @@ void Accessors::ArrayLengthSetter(
 Handle<AccessorInfo> Accessors::MakeArrayLengthInfo(Isolate* isolate) {
   return MakeAccessor(isolate, isolate->factory()->length_string(),
                       &ArrayLengthGetter, &ArrayLengthSetter);
+}
+
+//
+// Accessors::SharedArrayLength
+//
+
+void SharedArrayLengthGetter(v8::Local<v8::Name> name,
+                             const v8::PropertyCallbackInfo<v8::Value>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  DisallowGarbageCollection no_gc;
+  HandleScope scope(isolate);
+
+  Object value = *Utils::OpenHandle(*v8::Local<v8::Value>(info.This()));
+
+  Object result = Smi::FromInt(JSObject::cast(value).elements().length());
+  info.GetReturnValue().Set(Utils::ToLocal(Handle<Object>(result, isolate)));
+}
+
+Handle<AccessorInfo> Accessors::MakeSharedArrayLengthInfo(Isolate* isolate) {
+  return MakeAccessor(isolate, isolate->factory()->length_string(),
+                      &SharedArrayLengthGetter, nullptr,
+                      AllocationType::kSharedOld);
 }
 
 //
