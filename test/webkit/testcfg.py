@@ -98,5 +98,4 @@ class TestCase(testcase.D8TestCase):
         os.path.join(self.suite.root, self.path) + '-expected.txt')
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+

@@ -102,5 +102,4 @@ class TestCase(testcase.D8TestCase):
                            self.suite.test_config.regenerate_expected_files)
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+

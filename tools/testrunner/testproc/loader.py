@@ -8,11 +8,12 @@ class LoadProc(base.TestProc):
   """First processor in the chain that passes all tests to the next processor.
   """
 
-  def __init__(self, tests, initial_batch_size=float('inf')):
+  def __init__(self, ctx, tests, initial_batch_size=float('inf')):
     super(LoadProc, self).__init__()
 
     self.tests = tests
     self.initial_batch_size = initial_batch_size
+    self.ctx = ctx
 
 
   def load_initial_tests(self):
@@ -21,6 +22,7 @@ class LoadProc(base.TestProc):
       exec_proc: execution processor that the tests are being loaded into
       initial_batch_size: initial number of tests to load
     """
+    self.ctx.on_load()
     loaded_tests = 0
     while loaded_tests < self.initial_batch_size:
       try:
@@ -32,7 +34,8 @@ class LoadProc(base.TestProc):
         loaded_tests += 1
 
   def next_test(self, test):
-    assert False, 'Nothing can be connected to the LoadProc'
+    assert False, \
+        'Nothing can be connected to the LoadProc' # pragma: no cover
 
   def result_for(self, test, result):
     try:

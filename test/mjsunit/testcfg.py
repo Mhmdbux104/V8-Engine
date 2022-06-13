@@ -277,5 +277,4 @@ class CombinedTest(testcase.D8TestCase):
         test._get_statusfile_flags() for test in self._tests)
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+

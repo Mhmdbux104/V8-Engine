@@ -66,5 +66,4 @@ class TestCase(testcase.TestCase):
     return 'v8_simple_%s_fuzzer' % group
 
 
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+
