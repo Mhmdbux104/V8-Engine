@@ -16,6 +16,138 @@
       "message": "Jakob, PTAL.",
       "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0818f68d_d9364af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "LGTM with comments. Please make sure UBSan is happy when an 0x4000_0000 bit is shifted into the 0x8000_0000 position.\n\nI also think we should file a spec issue to clarify how i31ref high-bit truncation is supposed to work. When I read the current wording \"truncating high bit\", then I\u0027d think that should be sign-preserving (i.e. positive 0x7FFF000 is truncated to 0x3FFF000), but that\u0027d require a more expensive instruction sequence than the single-shift overflow-into-the-sign-bit semantics we currently implement in wasm-compiler.cc (and in this CL).\n\nFor the tests, it\u0027d also be nice to compare that `i31.new` as a global initializer and as an instruction in a function produces the same result (regardless of what that result is).",
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee43dae_bcbb4df9",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "This helper looks problematic: it relies on undefined behavior (signed left-shift). See my comment below for an alternative.",
+      "range": {
+        "startLine": 285,
+        "startChar": 47,
+        "endLine": 285,
+        "endChar": 63
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da3b41d_5a14b360",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "This is undefined behavior when it overflows into the sign bit. The workaround is to `static_cast` to an unsigned type before shifting, then cast back afterwards.\n\nIn fact, because Wasm i31refs and V8 Smis are similar but not the same, I\u0027d recommend to operate on the raw bits to make it clear what\u0027s happening:\n\n  Address raw \u003d static_cast\u003cAddress\u003e(input_int);\n  // 33 \u003d 1 (Smi tag) + 31 (Smi shift) + 1 (i31ref high-bit truncation).\n  Address shifted \u003d SmiValuesAre31Bits() ? raw \u003c\u003c 1 : raw \u003c\u003c 33\n  Smi result_smi(shifted);",
+      "range": {
+        "startLine": 286,
+        "startChar": 55,
+        "endLine": 286,
+        "endChar": 69
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced5e230_7cb3c299",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "This shift is undefined behavior (because it\u0027s shifting into the sign bit), please use a `uint32_t` instead, or spell it out as `0x8000000` (which will likely require a `static_cast` then, I haven\u0027t tried it).\nAlso from the usage below, I suspect what you really want is `0x7FFFFFFF` instead.",
+      "range": {
+        "startLine": 211,
+        "startChar": 31,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042319a4_e79e527c",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "This is `1 \u003c\u003c 30`, which is probably not what you want? I\u0027d recommend to just spell it out as `0x7FFF_FFFF`.",
+      "range": {
+        "startLine": 293,
+        "startChar": 28,
+        "endLine": 293,
+        "endChar": 39
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607b9ebd_4af08b5e",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-14T12:55:24Z",
+      "side": 1,
+      "message": "This is just `-1`.",
+      "range": {
+        "startLine": 293,
+        "startChar": 41,
+        "endLine": 293,
+        "endChar": 54
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
