@@ -1778,9 +1778,9 @@ Handle<Object> Factory::NewWasmArrayFromElementSegment(
   Zone zone(&allocator, ZONE_NAME);
   for (int i = 0; static_cast<uint32_t>(i) < length; i++) {
     int offset = result->element_offset(i);
-    wasm::ValueOrError maybe_element =
-        wasm::EvaluateInitExpression(&zone, segment->entries[start_offset + i],
-                                     element_type, isolate(), instance);
+    wasm::ValueOrError maybe_element = wasm::EvaluateConstantExpression(
+        &zone, segment->entries[start_offset + i], element_type, isolate(),
+        instance);
     if (wasm::is_error(maybe_element)) {
       return handle(Smi::FromEnum(wasm::to_error(maybe_element)), isolate());
     }
