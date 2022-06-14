@@ -2148,6 +2148,8 @@ filegroup(
         "src/utils/ostreams.cc",
         "src/utils/ostreams.h",
         "src/utils/scoped-list.h",
+        "src/utils/scoped-timer.h",
+        "src/utils/scoped-timer.cc",
         "src/utils/sha-256.cc",
         "src/utils/sha-256.h",
         "src/utils/sparse-bit-vector.h",
