@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9656dc0_f34a0db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2022-06-14T22:06:37Z",
+      "side": 1,
+      "message": "Hello Henrik and Cammillo\n\nWe (Edge team) have been trying to view JS Stack Walking Events in WPA, particularly JITTED Functions Events.\nSeparating the build flags, so that stack Walking Events can be turned back on and be visible again.\nThanks\nSuraj",
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
