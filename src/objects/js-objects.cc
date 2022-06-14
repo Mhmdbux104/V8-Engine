@@ -11,6 +11,7 @@
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate.h"
+#include "src/execution/protectors-inl.h"
 #include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/heap/factory-inl.h"
@@ -985,6 +986,9 @@ Maybe<bool> JSReceiver::DeleteProperty(LookupIterator* it,
           return Just(false);
         }
 
+        if (holder->IsJSApiObject()) {
+          it->UpdateMegadomProtector();
+        }
         it->Delete();
 
         return Just(true);
@@ -1182,6 +1186,11 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
       return Just(true);
     }
     it.Next();
+  }
+
+  // TODO(mslekova): This should be a check on the holder.
+  if (it.GetReceiver()->IsJSApiObject()) {
+    it.UpdateMegadomProtector();
   }
 
   return OrdinaryDefineOwnProperty(&it, desc, should_throw);
@@ -2278,6 +2287,10 @@ Maybe<bool> JSReceiver::SetPrototype(Isolate* isolate,
   if (object->IsJSProxy()) {
     return JSProxy::SetPrototype(isolate, Handle<JSProxy>::cast(object), value,
                                  from_javascript, should_throw);
+  } else if (object->IsJSApiObject()) {
+    if (Protectors::IsMegaDOMIntact(isolate)) {
+      Protectors::InvalidateMegaDOM(isolate);
+    }
   }
   return JSObject::SetPrototype(isolate, Handle<JSObject>::cast(object), value,
                                 from_javascript, should_throw);
@@ -3606,6 +3619,12 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
           }
 
           return Object::SetPropertyWithAccessor(it, value, should_throw);
+        }
+
+        if (it->GetHolder<Object>()->IsJSApiObject()) {
+          if (Protectors::IsMegaDOMIntact(it->isolate())) {
+            Protectors::InvalidateMegaDOM(it->isolate());
+          }
         }
 
         it->ReconfigureDataProperty(value, attributes);

@@ -194,6 +194,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   inline void UpdateProtector();
   static inline void UpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                      Handle<Name> name);
+  inline void UpdateMegadomProtector();
 
 #if V8_ENABLE_WEBASSEMBLY
   // Fetches type of WasmStruct's field or WasmArray's elements, it
@@ -223,6 +224,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                  Handle<Map> transition_map, PropertyDetails details,
                  bool has_property);
 
+  static void InternalUpdateMegadomProtector(Isolate* isolate,
+                                             Handle<Object> receiver_generic,
+                                             Handle<Name> name);
   static void InternalUpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                       Handle<Name> name);
 

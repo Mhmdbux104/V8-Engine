@@ -10624,6 +10624,15 @@ void CodeStubAssembler::CheckForAssociatedProtector(TNode<Name> name,
   // Fall through if no case matched.
 }
 
+void CodeStubAssembler::CheckForMegadomProtector(TNode<Object> receiver,
+                                                 TNode<Name> name,
+                                                 Label* if_protector) {
+  // TODO(v8:11321): Check if `name` is one of the properties we care for.
+  GotoIf(HasInstanceType(UncheckedCast<HeapObject>(receiver),
+                         InstanceType::JS_API_OBJECT_TYPE),
+         if_protector);
+}
+
 TNode<Map> CodeStubAssembler::LoadReceiverMap(TNode<Object> receiver) {
   return Select<Map>(
       TaggedIsSmi(receiver), [=] { return HeapNumberMapConstant(); },

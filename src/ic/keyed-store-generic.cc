@@ -974,6 +974,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       // cases for typed arrays and remove this check here.
       GotoIf(IsJSTypedArrayMap(receiver_map), slow);
       CheckForAssociatedProtector(name, slow);
+      GotoIf(IsJSApiObjectInstanceType(instance_type), slow);
       Label extensible(this), is_private_symbol(this);
       GotoIf(IsPrivateSymbol(name), &is_private_symbol);
       Branch(IsSetWord32<Map::Bits3::IsExtensibleBit>(bitfield3), &extensible,
