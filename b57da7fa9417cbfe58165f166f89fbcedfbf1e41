@@ -50,6 +50,23 @@
       "message": "snapshot lgtm",
       "revId": "b57da7fa9417cbfe58165f166f89fbcedfbf1e41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823b1de2_4e5855da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-14T15:19:42Z",
+      "side": 1,
+      "message": "snapshot even more lgtm than before",
+      "revId": "b57da7fa9417cbfe58165f166f89fbcedfbf1e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
