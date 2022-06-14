@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed51ced6_d1112956",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "DCHECK, given that this is asserting something that the caller is explicitly testing for.",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afea889_2d059fb1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c873f36_25dce77a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11585,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2838b090_cd14a503",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11629,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "Seems like this should be \u0027f.\u0027 based on the current spec (and you already have an \u0027e.\u0027 above). Please fix numbering here and below.",
+      "range": {
+        "startLine": 11629,
+        "startChar": 7,
+        "endLine": 11629,
+        "endChar": 9
+      },
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7fb3f7_d8a818d7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11693,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70d13c9_8562b5ca",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11718,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "Here it looks like a zero-length string is being used to signal `undefined` inside a TimeZoneRecord, while above it seemed like you were using an empty handle as the sentinel. Are they really different? This seems error-prone to me.",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cbe42d_ccad8a9e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11725,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "Should this use ToHandleChecked() given the `!` in the spec?",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf29717d_60ddf03f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11757,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "Do you need `enum` here? Why, if it\u0027s not needed above for e.g. `Disambiguation`?",
+      "range": {
+        "startLine": 11757,
+        "startChar": 2,
+        "endLine": 11757,
+        "endChar": 6
+      },
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d86c57_226f9777",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11810,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "If you\u0027re not using the return value, I think you can avoid the local entirely and do:\n\n```\nRETURN_ON_EXCEPTION(\n    isolate,\n    ToTemporalDisambiguation(isolate, options, method_name),\n    JSTemporalZonedDateTime);\n```",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96c58d4_6882d717",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11816,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-14T23:47:44Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
