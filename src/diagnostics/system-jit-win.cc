@@ -16,8 +16,8 @@
 #include "src/libplatform/tracing/recorder.h"
 #include "src/objects/shared-function-info.h"
 
-#if !defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
-#error "This file is only compiled if v8_enable_system_instrumentation"
+#if !defined(V8_ENABLE_ETW_STACK_WALKING)
+#error "This file is only compiled if v8_enable_etw_stack_walking"
 #endif
 
 #if defined(__clang__)
