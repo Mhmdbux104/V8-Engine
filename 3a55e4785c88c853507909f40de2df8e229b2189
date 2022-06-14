@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3231f86a_bf6af07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2022-06-14T17:08:22Z",
+      "side": 1,
+      "message": "TPMs asked to hold off, let\u0027s not submit yet but let\u0027s gather the CR+1 for when they are ready.",
+      "revId": "3a55e4785c88c853507909f40de2df8e229b2189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
