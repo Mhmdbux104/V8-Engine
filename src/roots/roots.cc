@@ -29,6 +29,22 @@ void ReadOnlyRoots::Iterate(RootVisitor* visitor) {
 }
 
 #ifdef DEBUG
+void ReadOnlyRoots::VerifyNameForProtectors() {
+  DisallowGarbageCollection no_gc;
+  Name prev;
+  for (RootIndex root_index = RootIndex::kFirstNameForProtector;
+       root_index <= RootIndex::kLastNameForProtector; ++root_index) {
+    Name current = Name::cast(Object(at(root_index)));
+    if (root_index != RootIndex::kFirstNameForProtector) {
+      // Make sure the objects are adjacent in memory.
+      CHECK_LT(prev.address(), current.address());
+      Address next_address = prev.address() + prev.Size();
+      CHECK_EQ(next_address, current.address());
+    }
+    prev = current;
+  }
+}
+
 #define ROOT_TYPE_CHECK(Type, name, CamelName)   \
   bool ReadOnlyRoots::CheckType_##name() const { \
     return unchecked_##name().Is##Type();        \
