@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8904ec48_cdd0f8e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-14T08:21:52Z",
+      "side": 1,
+      "message": "Let\u0027s file a bug for tracking.",
+      "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9730aab6_1540a3d2",
@@ -14,6 +31,86 @@
       "writtenOn": "2022-06-13T19:47:43Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacb6443_c462170b",
+        "filename": "src/heap/code-object-registry.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-14T08:21:52Z",
+      "side": 1,
+      "message": "`ReinitializeFrom()`?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2d322e_d5d74b7e",
+        "filename": "src/heap/code-object-registry.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-14T08:21:52Z",
+      "side": 1,
+      "message": "nit: `// DEBUG`",
+      "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2aa542b_304f3c58",
+        "filename": "src/heap/code-object-registry.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-14T08:21:52Z",
+      "side": 1,
+      "message": "`vector\u0026\u0026` to signal move semantics (which you anyways did on the caller side)",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80757765_c1454e67",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-14T08:21:52Z",
+      "side": 1,
+      "message": "nit: remove newline",
       "revId": "1c1a7cc7844eecff240d518f98bbbdd5f1a577eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
