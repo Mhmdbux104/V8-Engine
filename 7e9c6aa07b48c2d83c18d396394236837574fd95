@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a373a65_627fb123",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-14T11:43:54Z",
+      "side": 1,
+      "message": "Ack, I added a `DisallowGarbageCollection` scope and de-handlified the code.",
+      "parentUuid": "c3a5ede1_0872a2ce",
+      "range": {
+        "startLine": 1905,
+        "startChar": 2,
+        "endLine": 1905,
+        "endChar": 43
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b5d4a2_332de547",
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ddc018_0c174724",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-14T11:43:54Z",
+      "side": 1,
+      "message": "I wrote a more detailed comment.",
+      "parentUuid": "60b5d4a2_332de547",
+      "range": {
+        "startLine": 1919,
+        "startChar": 50,
+        "endLine": 1919,
+        "endChar": 61
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11d3c0fd_3dc1df2c",
@@ -118,6 +166,30 @@
       "writtenOn": "2022-06-13T14:53:52Z",
       "side": 1,
       "message": "nit: this is only used inside the `if`-block below, so the variable can get declared right at its first assignment on line 1940.",
+      "range": {
+        "startLine": 1937,
+        "startChar": 34,
+        "endLine": 1937,
+        "endChar": 50
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8e66a7_21f2c271",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-14T11:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d3c0fd_3dc1df2c",
       "range": {
         "startLine": 1937,
         "startChar": 34,
@@ -174,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75db13b_ad9d0fae",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-14T11:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f148174_aceae787",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67314cfc_f4224501",
@@ -187,6 +283,30 @@
       "writtenOn": "2022-06-13T15:15:59Z",
       "side": 1,
       "message": "It would be good to use assertThrowsAsync here. With promises it\u0027s quite easy to lose exceptions.",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 18
+      },
+      "revId": "7e9c6aa07b48c2d83c18d396394236837574fd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31191b9a_a36dc9f3",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-14T11:43:54Z",
+      "side": 1,
+      "message": "I didn\u0027t know about it, thanks!",
+      "parentUuid": "67314cfc_f4224501",
       "range": {
         "startLine": 300,
         "startChar": 2,
