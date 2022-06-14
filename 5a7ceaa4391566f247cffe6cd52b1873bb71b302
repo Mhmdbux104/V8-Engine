@@ -16,6 +16,29 @@
       "message": "Hi Leszek, would you please review this change? Thanks!",
       "revId": "5a7ceaa4391566f247cffe6cd52b1873bb71b302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1a4e64_44f7216a",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-14T09:36:46Z",
+      "side": 1,
+      "message": "This just exists to escape the values from the handle scope, right? Can you rename it to be a bit more explicit that this is what it\u0027s for?",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 26
+      },
+      "revId": "5a7ceaa4391566f247cffe6cd52b1873bb71b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
