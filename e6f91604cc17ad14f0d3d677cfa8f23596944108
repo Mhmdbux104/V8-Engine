@@ -16,6 +16,23 @@
       "message": "lgtm from my side",
       "revId": "e6f91604cc17ad14f0d3d677cfa8f23596944108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a2a0ec_922b2ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-06-14T09:45:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "e6f91604cc17ad14f0d3d677cfa8f23596944108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
