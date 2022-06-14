@@ -15,7 +15,11 @@
 
 #include "include/v8-metrics.h"
 #include "src/base/optional.h"
+#include "src/base/platform/elapsed-timer.h"
+#include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
+#include "src/logging/counters.h"
 #include "src/logging/metrics.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/wasm/compilation-environment.h"
@@ -163,12 +167,33 @@ class AsyncCompileJob {
 
   friend class AsyncStreamingProcessor;
 
+  enum FinishingComponent { kStreamingDecoder, kCompilation };
+
   // Decrements the number of outstanding finishers. The last caller of this
   // function should finish the asynchronous compilation, see the comment on
   // {outstanding_finishers_}.
-  V8_WARN_UNUSED_RESULT bool DecrementAndCheckFinisherCount() {
-    DCHECK_LT(0, outstanding_finishers_.load());
-    return outstanding_finishers_.fetch_sub(1) == 1;
+  V8_WARN_UNUSED_RESULT bool DecrementAndCheckFinisherCount(
+      FinishingComponent component) {
+    DCHECK_LT(0, outstanding_finishers_);
+    base::MutexGuard guard(&check_finisher_mutex_);
+    if (outstanding_finishers_-- == 2) {
+      // The first component finished, we just start a timer for a histogram.
+      streaming_until_finished_timer_.Start();
+      return false;
+    }
+    // The timer has only been started above in the case of streaming
+    // compilation.
+    if (streaming_until_finished_timer_.IsStarted()) {
+      // We measure the time delta from when the StreamingDecoder finishes until
+      // when module compilation finishes. If the StreamingDecoder finishes
+      // second, then we record a negative time delta.
+      int64_t elapsed =
+          streaming_until_finished_timer_.Elapsed().InMilliseconds() *
+          (component == kStreamingDecoder ? -1 : 1);
+      isolate_->counters()->wasm_streaming_until_finished()->AddSample(
+          static_cast<int>(elapsed));
+    }
+    return true;
   }
 
   void CreateNativeModule(std::shared_ptr<const WasmModule> module,
@@ -248,7 +273,9 @@ class AsyncCompileJob {
   // For async compilation the AsyncCompileJob is the only finisher. For
   // streaming compilation also the AsyncStreamingProcessor has to finish before
   // compilation can be finished.
-  std::atomic<int32_t> outstanding_finishers_{1};
+  int32_t outstanding_finishers_ = 1;
+  base::ElapsedTimer streaming_until_finished_timer_;
+  base::Mutex check_finisher_mutex_;
 
   // A reference to a pending foreground task, or {nullptr} if none is pending.
   CompileTask* pending_foreground_task_ = nullptr;
