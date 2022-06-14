@@ -154,7 +154,6 @@ void WasmInliner::Finalize() {
 
     base::Vector<const byte> function_bytes =
         wire_bytes_->GetCode(inlinee->code);
-
     wasm::WasmFeatures detected;
     std::vector<WasmLoopInfo> inlinee_loop_infos;
 
