@@ -10,7 +10,7 @@
 #include "include/v8-platform.h"
 #include "src/base/platform/platform.h"
 
-#if defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
+#if defined(V8_ENABLE_ETW_STACK_WALKING)
 #include "src/libplatform/tracing/recorder.h"
 #endif
 

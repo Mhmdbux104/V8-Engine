@@ -9,8 +9,8 @@
 
 #include "include/libplatform/v8-tracing.h"
 
-#if !defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
-#error "only include this file if V8_ENABLE_SYSTEM_INSTRUMENTATION"
+#if !defined(V8_ENABLE_ETW_STACK_WALKING)
+#error "only include this file if V8_ENABLE_ETW_STACK_WALKING"
 #endif
 
 #if V8_OS_DARWIN
