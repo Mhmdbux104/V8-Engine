@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4211024_299f53cb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-14T15:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7be666_b015f0b8",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 49
+      },
+      "revId": "7346af42be168b960d63ccc0eb3d998330015e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0929b904_01cb7bf1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-14T15:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7be666_b015f0b8",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 49
+      },
+      "revId": "7346af42be168b960d63ccc0eb3d998330015e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d259bc8_f725d500",
@@ -37,6 +85,30 @@
       "writtenOn": "2022-06-10T09:37:56Z",
       "side": 1,
       "message": "remove comment",
+      "range": {
+        "startLine": 1660,
+        "startChar": 0,
+        "endLine": 1662,
+        "endChar": 62
+      },
+      "revId": "7346af42be168b960d63ccc0eb3d998330015e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424e5762_50baf860",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-14T15:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d259bc8_f725d500",
       "range": {
         "startLine": 1660,
         "startChar": 0,
