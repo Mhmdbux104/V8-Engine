@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c436385_54fe73c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-06-14T05:19:31Z",
+      "side": 1,
+      "message": "PTAL, only thing missing will be to enable the new flag on the frontend side.",
+      "revId": "c763edc8b88e6a7cf8e5def3c2c7b832ad5b19e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
