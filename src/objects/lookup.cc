@@ -183,6 +183,17 @@ void LookupIterator::ReloadPropertyInformation() {
 }
 
 // static
+void LookupIterator::InternalUpdateMegadomProtector(
+    Isolate* isolate, Handle<Object> receiver_generic, Handle<Name> name) {
+  DCHECK(receiver_generic->IsJSApiObject());
+  // TODO(v8:11321): Filter based only on 'prototype' and properties we've
+  // optimized for.
+  if (isolate->bootstrapper()->IsActive()) return;
+  if (Protectors::IsMegaDOMIntact(isolate)) {
+    Protectors::InvalidateMegaDOM(isolate);
+  }
+}
+// static
 void LookupIterator::InternalUpdateProtector(Isolate* isolate,
                                              Handle<Object> receiver_generic,
                                              Handle<Name> name) {

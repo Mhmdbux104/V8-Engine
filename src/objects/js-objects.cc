@@ -985,6 +985,9 @@ Maybe<bool> JSReceiver::DeleteProperty(LookupIterator* it,
           return Just(false);
         }
 
+        if (holder->IsJSApiObject()) {
+          it->UpdateMegadomProtector();
+        }
         it->Delete();
 
         return Just(true);
@@ -1182,6 +1185,11 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
       return Just(true);
     }
     it.Next();
+  }
+
+  // TODO(mslekova): This should be a check on the holder.
+  if (it.GetReceiver()->IsJSApiObject()) {
+    it.UpdateMegadomProtector();
   }
 
   return OrdinaryDefineOwnProperty(&it, desc, should_throw);
@@ -2278,6 +2286,8 @@ Maybe<bool> JSReceiver::SetPrototype(Isolate* isolate,
   if (object->IsJSProxy()) {
     return JSProxy::SetPrototype(isolate, Handle<JSProxy>::cast(object), value,
                                  from_javascript, should_throw);
+  } else if (object->IsJSApiObject()) {
+    Protectors::InvalidateMegaDOM(isolate);
   }
   return JSObject::SetPrototype(isolate, Handle<JSObject>::cast(object), value,
                                 from_javascript, should_throw);

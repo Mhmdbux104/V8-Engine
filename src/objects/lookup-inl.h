@@ -240,6 +240,11 @@ void LookupIterator::UpdateProtector() {
   UpdateProtector(isolate_, receiver_, name_);
 }
 
+void LookupIterator::UpdateMegadomProtector() {
+  if (IsElement()) return;
+  InternalUpdateMegadomProtector(isolate_, receiver_, name_);
+}
+
 InternalIndex LookupIterator::descriptor_number() const {
   DCHECK(!IsElement(*holder_));
   DCHECK(has_property_);
