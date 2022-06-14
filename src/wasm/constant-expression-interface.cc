@@ -276,6 +276,18 @@ void ConstantExpressionInterface::RttCanon(FullDecoder* decoder,
       ValueType::Rtt(type_index));
 }
 
+void ConstantExpressionInterface::I31New(FullDecoder* decoder,
+                                         const Value& input, Value* result) {
+  if (!generate_value()) return;
+  int32_t input_int = input.runtime_value.to_i32();
+  // If Smis are 32 bits, we encode the i31ref in the 31 leftmost available
+  // bits.
+  Smi result_smi = SmiValuesAre31Bits() ? Smi::From31BitPattern(input_int)
+                                        : Smi::FromInt(input_int << 1);
+  result->runtime_value =
+      WasmValue(handle(result_smi, isolate_), wasm::kWasmI31Ref.AsNonNull());
+}
+
 void ConstantExpressionInterface::DoReturn(FullDecoder* decoder,
                                            uint32_t /*drop_values*/) {
   end_found_ = true;
