@@ -261,7 +261,7 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
 #ifdef V8_SANDBOXED_POINTERS
 constexpr bool kAllowBackingStoresOutsideSandbox = false;
 #else
-constexpr bool kAllowBackingStoresOutsideSandbox = true;
+constexpr bool kAllowBackingStoresOutsideSandbox = false;
 #endif  // V8_SANDBOXED_POINTERS
 
 // The size of the virtual memory reservation for an external pointer table.

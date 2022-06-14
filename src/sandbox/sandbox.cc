@@ -144,7 +144,6 @@ bool Sandbox::Initialize(v8::VirtualAddressSpace* vas) {
   } else {
     const bool use_guard_regions = true;
     success = Initialize(vas, sandbox_size, use_guard_regions);
-#ifdef V8_SANDBOXED_POINTERS
     // If sandboxed pointers are enabled, we need the sandbox to be initialized,
     // so fall back to creating a partially reserved sandbox.
     if (!success) {
@@ -154,16 +153,13 @@ bool Sandbox::Initialize(v8::VirtualAddressSpace* vas) {
       success = InitializeAsPartiallyReservedSandbox(
           vas, sandbox_size, kSandboxMinimumReservationSize);
     }
-#endif  // V8_SANDBOXED_POINTERS
   }
 
-#ifdef V8_SANDBOXED_POINTERS
   if (!success) {
     V8::FatalProcessOutOfMemory(
         nullptr,
         "Failed to reserve the virtual address space for the V8 sandbox");
   }
-#endif  // V8_SANDBOXED_POINTERS
 
   return success;
 }
@@ -306,11 +302,9 @@ bool Sandbox::InitializeAsPartiallyReservedSandbox(v8::VirtualAddressSpace* vas,
 }
 
 void Sandbox::InitializeConstants() {
-#ifdef V8_SANDBOXED_POINTERS
   // Place the empty backing store buffer at the end of the sandbox, so that any
   // accidental access to it will most likely hit a guard page.
   constants_.set_empty_backing_store_buffer(base_ + size_ - 1);
-#endif
 }
 
 void Sandbox::TearDown() {
@@ -324,18 +318,13 @@ void Sandbox::TearDown() {
     reservation_base_ = kNullAddress;
     reservation_size_ = 0;
     initialized_ = false;
-#ifdef V8_SANDBOXED_POINTERS
     constants_.Reset();
-#endif
   }
   disabled_ = false;
 }
 
-#endif  // V8_ENABLE_SANDBOX
-
-#ifdef V8_ENABLE_SANDBOX
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(Sandbox, GetProcessWideSandbox)
-#endif
+#endif  // V8_ENABLE_SANDBOX
 
 }  // namespace internal
 }  // namespace v8
