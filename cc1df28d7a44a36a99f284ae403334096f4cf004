@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e42556_439ff577",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-06-14T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c259c2_62feec5d",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610a7479_97123d7c",
@@ -105,6 +129,30 @@
       "writtenOn": "2022-06-14T14:48:21Z",
       "side": 1,
       "message": "Can you DCHECK here that we only throw when we schedule a termination exception?",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 23
+      },
+      "revId": "cc1df28d7a44a36a99f284ae403334096f4cf004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a691dd3f_0705cd3b",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-06-14T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610a7479_97123d7c",
       "range": {
         "startLine": 968,
         "startChar": 0,
