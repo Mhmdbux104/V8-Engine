@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ec08d8_b8d38a7e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-14T10:16:32Z",
+      "side": 1,
+      "message": "SGTM (and yeah, we have to be aware to have a browser-independent approach) 👍\nI\u0027m absolutely fine with experimenting (at least if figure out that something can have bit performance impact)",
+      "parentUuid": "c1f5db7e_5b148404",
+      "range": {
+        "startLine": 3317,
+        "startChar": 0,
+        "endLine": 3317,
+        "endChar": 38
+      },
+      "revId": "99f608bf3b992c5d3b667c1ac1b91c6e22a1be99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4866972_e67c3885",
