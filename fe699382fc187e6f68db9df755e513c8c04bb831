@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29ea456_f3c197d6",
+        "filename": "tools/turbolizer/src/common/util.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-14T14:35:20Z",
+      "side": 1,
+      "message": "Why not just `String(foo)` to convert `foo` to string?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "fe699382fc187e6f68db9df755e513c8c04bb831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b17ad74_5060e841",
+        "filename": "tools/turbolizer/src/common/util.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-14T14:35:20Z",
+      "side": 1,
+      "message": "nit: What does this type mean exactly? If it means an object without properties (as opposed to an object with unknown propoerties), then I\u0027d rather not write it, because for later invocations of the lambda, the object does have properties.",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "fe699382fc187e6f68db9df755e513c8c04bb831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d4a610_00f41488",
+        "filename": "tools/turbolizer/src/phases/graph-phase.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-14T14:35:20Z",
+      "side": 1,
+      "message": "Why this change?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "fe699382fc187e6f68db9df755e513c8c04bb831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd943299_61171c25",
+        "filename": "tools/turbolizer/src/views/disassembly-view.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-14T14:35:20Z",
+      "side": 1,
+      "message": "Why not:\n\n  const keyPCOffsets \u003d [... this.sourceResolver.instructionsPhase\n      .nodesToKeyPcOffsets(selectedKeys)];",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 60
+      },
+      "revId": "fe699382fc187e6f68db9df755e513c8c04bb831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
