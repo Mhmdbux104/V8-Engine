@@ -39,6 +39,30 @@
       },
       "revId": "9bbc6a62661a3a002e9e6b9054fdf5d99d102f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fb0fd2_79074812",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-14T10:31:09Z",
+      "side": 1,
+      "message": "There are similar issues in other places. There\u0027s a mess with a slot types in V8: the IC builtins and most of other builtins expect TaggedIndex as a slot instead of Smi (because on ia32 we have to pass them on the stack) but there are some builtins that expect uintptr (for example, unary and binary operations).",
+      "parentUuid": "5689916b_d3a7fffb",
+      "range": {
+        "startLine": 528,
+        "startChar": 45,
+        "endLine": 528,
+        "endChar": 57
+      },
+      "revId": "9bbc6a62661a3a002e9e6b9054fdf5d99d102f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
