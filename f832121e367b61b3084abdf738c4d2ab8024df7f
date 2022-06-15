@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ec459ed_04d958d3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:41:35Z",
+      "side": 1,
+      "message": "Yes exactly, WriteUint32 is still optimising for size.\nBut if you know that you only have exactly 1 byte, you can get slightly faster en-/decoding since you don\u0027t have to check the \"has-more-bytes\"-bit each time.\n(plus if you actually use the full 8-bits you can encode it in 1 byte instead of the 2 bytes the varint-encoding would require)\n\nI hope this makes sense.",
+      "parentUuid": "ca66fcee_aba64ad4",
+      "range": {
+        "startLine": 1692,
+        "startChar": 26,
+        "endLine": 1692,
+        "endChar": 37
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b63c4714_565c964d",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
