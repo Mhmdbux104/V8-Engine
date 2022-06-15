@@ -16,6 +16,23 @@
       "message": "Thanks! 😊",
       "revId": "f65ed82e23d0d47fd29f84011863e498110ae80c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9e5657_263d8915",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:48:02Z",
+      "side": 1,
+      "message": "Sorry, another nit 😊: here and below\n\n  DCHECK_EQ(map.elements_kind(), elements_kind);\n  DCHECK(InstanceTypeChecker::IsJSTypedArray(map.instance_type());",
+      "revId": "f65ed82e23d0d47fd29f84011863e498110ae80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
