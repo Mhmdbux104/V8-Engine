@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5039453_7860ae83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:56:14Z",
+      "side": 1,
+      "message": "Sorry, another round :P (then we\u0027re fine!)",
+      "revId": "6587ddc6c3578d3e1de0dd76410c16736717b8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39de3120_c45a69ce",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:56:14Z",
+      "side": 1,
+      "message": "nit: (here and below) Wherever you don\u0027t actually keep the native_context alive, you can directly use `isolate-\u003eraw_native_context().XXXX()` and avoid a handle deref.",
+      "range": {
+        "startLine": 3323,
+        "startChar": 19,
+        "endLine": 3323,
+        "endChar": 46
+      },
+      "revId": "6587ddc6c3578d3e1de0dd76410c16736717b8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcf57b4_7f001a51",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3425,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:56:14Z",
+      "side": 1,
+      "message": "performance-nit: Let\u0027s reuse the branch below,\n\n   if (is_length_tracking) {\n     CHECK(array_buffer-\u003eis_resizable());\n   } else {\n   ...\n   }",
+      "range": {
+        "startLine": 3425,
+        "startChar": 0,
+        "endLine": 3425,
+        "endChar": 68
+      },
+      "revId": "6587ddc6c3578d3e1de0dd76410c16736717b8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabe1b8e_888be11b",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-array-buffer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T12:56:14Z",
+      "side": 1,
+      "message": "nit: Could you also add some data to the array buffer and check that it\u0027s correctly deserialized?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "6587ddc6c3578d3e1de0dd76410c16736717b8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
