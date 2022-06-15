@@ -105,6 +105,24 @@
       "parentUuid": "4bbc9a88_087099f6",
       "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb7b18c_25c66659",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2022-06-15T13:57:48Z",
+      "side": 1,
+      "message": "Done least year already, just closing this discussion formally to remove the item from my open CLs.",
+      "parentUuid": "c76a0e4a_4325fe17",
+      "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
