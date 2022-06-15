@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48574888_e3b3468d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-15T23:21:38Z",
+      "side": 1,
+      "message": "This is a big change, and I\u0027m trying to wrap my head around why so much code is added for such apparently-small changes in these two PRs. Can you give me a high-level explanation of why there\u0027s so much added code (over 400 lines)?",
+      "revId": "ee27d4b2a2998f62e02c56d96cf4630262cd93c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
