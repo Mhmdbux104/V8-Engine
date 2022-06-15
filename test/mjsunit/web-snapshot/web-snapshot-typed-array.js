@@ -310,3 +310,53 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   assertEquals(array2[0], array[1]);
   assertEquals(array2[1], array[2]);
 })();
+
+(function TestResizableTypedArray(){
+  function createObjects() {
+    let resizableArrayBuffer = new ArrayBuffer(1024, { maximumByteLength: 1024 ** 2 });
+    // 0 offset, auto length
+    let array = new Uint32Array(resizableArrayBuffer);
+    globalThis.array = array;
+
+    // Non-0 offset, auto length
+    let array2 = new Uint32Array(resizableArrayBuffer, 256);
+    globalThis.array2 = array2;
+
+    // Non-0 offset, fixed length
+    let array3 = new Uint32Array(resizableArrayBuffer, 128, 4);
+  }
+  const { array, array2, array3 } = takeAndUseWebSnapshot(createObjects, ['array', 'array2','array3']);
+  assertTrue(array.buffer.resizable);
+  assertEquals(array.length, 256); // (1024 - 0) / 4
+  assertEquals(array2.length, 192); // (1024 - 256) / 4
+  assertEquals(array3.length, 4);
+  array.buffer.resize(1024 * 2);
+  assertEquals(array.length, 512) // (2048 - 0) / 4
+  assertEquals(array2.length, 448) // (2048 - 256) / 4
+  assertEquals(array3.length, 4);
+})()
+
+(function TestGrowableTypedArray(){
+  function createObjects() {
+    let resizableArrayBuffer = new SharedArrayBuffer(1024, { maximumByteLength: 1024 ** 2 });
+    // 0 offset, auto length
+    let array = new Uint32Array(resizableArrayBuffer);
+    globalThis.array = array;
+
+    // Non-0 offset, auto length
+    let array2 = new Uint32Array(resizableArrayBuffer, 256);
+    globalThis.array2 = array2;
+
+    // Non-0 offset, fixed length
+    let array3 = new Uint32Array(resizableArrayBuffer, 128, 4);
+  }
+  const { array, array2, array3 } = takeAndUseWebSnapshot(createObjects, ['array', 'array2','array3']);
+  assertTrue(array.buffer.growable);
+  assertEquals(array.length, 256); // (1024 - 0) / 4
+  assertEquals(array2.length, 192); // (1024 - 256) / 4
+  assertEquals(array3.length, 4);
+  array.buffer.resize(1024 * 2);
+  assertEquals(array.length, 512) // (2048 - 0) / 4
+  assertEquals(array2.length, 448) // (2048 - 256) / 4
+  assertEquals(array3.length, 4);
+})()

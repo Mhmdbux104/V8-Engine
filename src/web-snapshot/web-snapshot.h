@@ -100,6 +100,13 @@ class WebSnapshotSerializerDeserializer {
   uint32_t AttributesToFlags(PropertyDetails details);
   PropertyAttributes FlagsToAttributes(uint32_t flags);
 
+  uint32_t ArrayBufferViewKindToFlags(
+      Handle<JSArrayBufferView> array_buffer_view);
+
+  uint32_t FlagsToArrayBufferViewKind(uint32_t flags);
+
+  uint32_t ArrayBufferKindToFlags(Handle<JSArrayBuffer> array_buffer);
+
   // The maximum count of items for each value type (strings, objects etc.)
   static constexpr uint32_t kMaxItemCount =
       static_cast<uint32_t>(FixedArray::kMaxLength - 1);
@@ -123,6 +130,15 @@ class WebSnapshotSerializerDeserializer {
   Isolate* isolate_;
   const char* error_message_ = nullptr;
 
+  // Encode JSArrayBufferFlags, including was_detached, is_shared, is_resizable.
+  // DetachedBitField indicates whether the ArrayBuffer was detached.
+  using DetachedBitField = base::BitField<bool, 0, 1>;
+  // SharedBitField indicates whether the ArrayBuffer is SharedArrayBuffer.
+  using SharedBitField = DetachedBitField::Next<bool, 1>;
+  // ResiableBitField indicates whether the ArrayBuffer is ResizableArrayBuffer
+  // or GrowableSharedArrayBuffer.
+  using ResizableBitField = SharedBitField::Next<bool, 1>;
+
  private:
   WebSnapshotSerializerDeserializer(const WebSnapshotSerializerDeserializer&) =
       delete;
@@ -143,6 +159,16 @@ class WebSnapshotSerializerDeserializer {
   using ReadOnlyBitField = base::BitField<bool, 0, 1>;
   using ConfigurableBitField = ReadOnlyBitField::Next<bool, 1>;
   using EnumerableBitField = ConfigurableBitField::Next<bool, 1>;
+
+  // Encode JSArrayBufferViewFlags, including is_length_tracking and
+  // is_backed_by_rab bit, see
+  // https://github.com/tc39/proposal-resizablearraybuffer.
+  // LengthTrackingBitField indicates whether the ArrayBufferView should track
+  // the length of the backing buffer.
+  using LengthTrackingBitField = base::BitField<bool, 0, 1>;
+  // BackedByRabBitField indicates whether the ArrayBufferView is backed a
+  // resizable ArrayBuffer or a growable SharedArrayBuffer.
+  using BackedByRabBitField = LengthTrackingBitField::Next<bool, 1>;
 };
 
 class V8_EXPORT WebSnapshotSerializer
