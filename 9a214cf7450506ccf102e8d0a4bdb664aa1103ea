@@ -33,6 +33,23 @@
       "message": "I am not an owner in this code base so you have to wait for OK from Camillo Bruni.",
       "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b6dece_4aad2459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-06-15T07:50:11Z",
+      "side": 1,
+      "message": "Just in case, with this change we would have two build flags and two V8 command-line flags:\n\n--enable-etw-stack-walking\n--enable-system-instrumentation\n\nIs it correct that if I use only the new flag (enable-etw-stack-walking), all will work for me as before when I have tried to provide symbolized stack walks of JS callstacks?\n",
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
