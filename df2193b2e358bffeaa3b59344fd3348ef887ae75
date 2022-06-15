@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b9e2be_0a0e4229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-15T11:12:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "df2193b2e358bffeaa3b59344fd3348ef887ae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fca68a_c86d878e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5252,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-15T11:12:11Z",
+      "side": 1,
+      "message": "particularly unimportant nit: `Drop(str)` for documentation. (Feel free to submit this as-is and include the change in your next CL.)",
+      "range": {
+        "startLine": 5252,
+        "startChar": 13,
+        "endLine": 5252,
+        "endChar": 14
+      },
+      "revId": "df2193b2e358bffeaa3b59344fd3348ef887ae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
