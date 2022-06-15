@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f8cbca_6deb6488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "thanks 👍 First round of comments",
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc01ba2_c302e143",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "future-work-nit: We still haven\u0027t implement WriteByte :P",
+      "range": {
+        "startLine": 1692,
+        "startChar": 26,
+        "endLine": 1692,
+        "endChar": 37
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63c4714_565c964d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3386,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "nit: raw_native_context()",
+      "range": {
+        "startLine": 3386,
+        "startChar": 27,
+        "endLine": 3386,
+        "endChar": 41
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0b17ae_f1538d19",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3387,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "nit: Factory::NewJSTypedArray has almost the same code for getting the initial_map().\n\nCould you combine this into a common inlineable helper on NativeContext that does a simple offset calculation (like you did below) instead this boilerplate code? (Feel free to push this to a separate CL)\n\nSecond nit: Move ForFixedTypedArray to an inlinable helper on TypedArray and use it both here and in Factory::NewJSTypedArray.",
+      "range": {
+        "startLine": 3386,
+        "startChar": 0,
+        "endLine": 3387,
+        "endChar": 31
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0945904_b9764a2a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "isolate-\u003eraw_native_context()",
+      "range": {
+        "startLine": 3434,
+        "startChar": 30,
+        "endLine": 3434,
+        "endChar": 57
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f177a39a_6f18a01d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T11:02:52Z",
+      "side": 1,
+      "message": "nit: let\u0027s make this an inlineable helper method on NativeContext",
+      "range": {
+        "startLine": 3430,
+        "startChar": 3,
+        "endLine": 3435,
+        "endChar": 20
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
