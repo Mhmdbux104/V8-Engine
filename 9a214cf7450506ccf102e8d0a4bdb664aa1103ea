@@ -50,6 +50,75 @@
       "message": "Just in case, with this change we would have two build flags and two V8 command-line flags:\n\n--enable-etw-stack-walking\n--enable-system-instrumentation\n\nIs it correct that if I use only the new flag (enable-etw-stack-walking), all will work for me as before when I have tried to provide symbolized stack walks of JS callstacks?\n",
       "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604a2fa2_76541474",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T10:31:07Z",
+      "side": 1,
+      "message": "nit: update commend for v8_enable_etw_stack_walking",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50689cdb_4df025e1",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T10:31:07Z",
+      "side": 1,
+      "message": "We can rename the compile-flag and runtime-flag for v8_enable_system_instrumentation to v8 with v8_enable_etw_stack_walking\n\nFrom what I see, neither FLAG_enable_system_instrumentation nor SYSTEM_INSTRUMENTATION are used.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 75
+      },
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2731af_9ed577f2",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-15T10:31:07Z",
+      "side": 1,
+      "message": "maybe let\u0027s rename systme-jit-win.* to etw-jit.* to be more consistent",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
