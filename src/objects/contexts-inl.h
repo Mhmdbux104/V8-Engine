@@ -295,6 +295,21 @@ ScriptContextTable NativeContext::synchronized_script_context_table() const {
       get(SCRIPT_CONTEXT_TABLE_INDEX, kAcquireLoad));
 }
 
+Map NativeContext::TypedArrayElementsKindToCtorMap(
+    ElementsKind element_kind) const {
+  int ctor_index = Context::FIRST_FIXED_TYPED_ARRAY_FUN_INDEX + element_kind -
+                   ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND;
+  return Map::cast(JSFunction::cast(get(ctor_index)).initial_map());
+}
+
+Map NativeContext::TypedArrayElementsKindToRabGsabCtorMap(
+    ElementsKind element_kind) const {
+  int ctor_index = Context::FIRST_RAB_GSAB_TYPED_ARRAY_MAP_INDEX +
+                   element_kind -
+                   ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND;
+  return Map::cast(get(ctor_index));
+}
+
 void NativeContext::SetOptimizedCodeListHead(Object head) {
   set(OPTIMIZED_CODE_LIST, head, UPDATE_WRITE_BARRIER, kReleaseStore);
 }
