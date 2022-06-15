@@ -305,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "853534cd_52a159e0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11757,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-15T21:21:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a1e0536_30fd77c1",
+      "range": {
+        "startLine": 11757,
+        "startChar": 2,
+        "endLine": 11757,
+        "endChar": 6
+      },
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78d86c57_226f9777",
@@ -336,6 +360,24 @@
       "side": 1,
       "message": "I don\u0027t think I can use RETURN_ON_EXCEPTION for this. ToTemporalDisambiguation return Maybe\u003cDisambiguation\u003e, not a MaybeHandle",
       "parentUuid": "78d86c57_226f9777",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16c3d64_88a16ca8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11810,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-15T21:21:06Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t know why I didn\u0027t see that.\n\nI do think there\u0027s room for cleanup here, with a new macro, but obviously no need in this CL.",
+      "parentUuid": "064f693b_45336001",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
