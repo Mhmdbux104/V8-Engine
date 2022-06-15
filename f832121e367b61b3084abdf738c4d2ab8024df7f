@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44215b9b_cab314dc",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-15T12:44:08Z",
+      "side": 1,
+      "message": "Ack. Thanks! I added the TODO. And I\u0027ll implement WriteByte in the follow-up CL. 😊",
+      "parentUuid": "5ec459ed_04d958d3",
+      "range": {
+        "startLine": 1692,
+        "startChar": 26,
+        "endLine": 1692,
+        "endChar": 37
+      },
+      "revId": "f832121e367b61b3084abdf738c4d2ab8024df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63c4714_565c964d",
