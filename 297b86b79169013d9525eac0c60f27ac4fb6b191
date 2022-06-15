@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "297b86b79169013d9525eac0c60f27ac4fb6b191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da91d93_4abb2dce",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-15T16:19:06Z",
+      "side": 1,
+      "message": "nit: CHECK_GE",
+      "range": {
+        "startLine": 429,
+        "startChar": 2,
+        "endLine": 429,
+        "endChar": 7
+      },
+      "revId": "297b86b79169013d9525eac0c60f27ac4fb6b191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
