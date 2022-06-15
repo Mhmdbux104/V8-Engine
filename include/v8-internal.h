@@ -210,7 +210,7 @@ constexpr size_t kSandboxAlignment = kPtrComprCageBaseAlignment;
 // base shifted to the left. This way, it is guaranteed that the offset is
 // smaller than the sandbox size after shifting it to the right again. This
 // constant specifies the shift amount.
-constexpr uint64_t kSandboxedPointerShift = 64 - kSandboxSizeLog2;
+constexpr uint64_t kSandboxedPointerShift = 8;
 
 // Size of the guard regions surrounding the sandbox. This assumes a worst-case
 // scenario of a 32-bit unsigned index used to access an array of 64-bit
