@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "961ab29bc1e169af7d1c24518b06d82c5491cf63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ded0404_46694ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-15T08:21:52Z",
+      "side": 1,
+      "message": "Nice, it will be very interesting to see the results here. We should consult with metrics folks (maybe when landing the chromium-side CL) that a histogram from -10000 to 10000 works as expected. In particular, I am not sure how the bucket distribution would be chosen then.",
+      "revId": "961ab29bc1e169af7d1c24518b06d82c5491cf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1e0273_01d19b92",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-15T08:21:52Z",
+      "side": 1,
+      "message": "We should move this inside the MutexGuard, to avoid race conditions.",
+      "revId": "961ab29bc1e169af7d1c24518b06d82c5491cf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7865981_59518c29",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-15T08:21:52Z",
+      "side": 1,
+      "message": "nit: as we need this as an integer anyway, better directly store it in an int here.",
+      "revId": "961ab29bc1e169af7d1c24518b06d82c5491cf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fbbf96_aa68869f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-15T08:21:52Z",
+      "side": 1,
+      "message": "This return relies on the fact that there are always \u003c\u003d 2 outstanding finishers. Can we DCHECK that outstanding_finishers_ dropped to zero here?",
+      "revId": "961ab29bc1e169af7d1c24518b06d82c5491cf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
