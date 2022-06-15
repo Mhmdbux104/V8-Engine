@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0e9f0f_71936e6a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed51ced6_d1112956",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8afea889_2d059fb1",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8064327_62a5eb98",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afea889_2d059fb1",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c873f36_25dce77a",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-14T23:47:44Z",
       "side": 1,
       "message": "DCHECK",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6bc6e8_46e18049",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11585,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c873f36_25dce77a",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe70e6cc_2cc8355a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11629,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2838b090_cd14a503",
+      "range": {
+        "startLine": 11629,
+        "startChar": 7,
+        "endLine": 11629,
+        "endChar": 9
+      },
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff7fb3f7_d8a818d7",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-06-14T23:47:44Z",
       "side": 1,
       "message": "DCHECK",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b953b728_74bf6c2e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11693,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7fb3f7_d8a818d7",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1ae786_83840d9e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11718,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70d13c9_8562b5ca",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5cbe42d_ccad8a9e",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-06-14T23:47:44Z",
       "side": 1,
       "message": "Should this use ToHandleChecked() given the `!` in the spec?",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee90503b_76725f63",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11725,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cbe42d_ccad8a9e",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a1e0536_30fd77c1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11757,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "If I remove \"enum\" here, I got the following error:\n../../src/objects/js-temporal-objects.cc:12006:3: error: must use \u0027enum\u0027 tag to refer to type \u0027Offset\u0027 in this scope\n  Offset offset;\n  ^\n  enum \n../../src/objects/js-temporal-objects.h:850:52: note: enum \u0027Offset\u0027 is hidden by a non-type declaration of \u0027Offset\u0027 here\n  V8_WARN_UNUSED_RESULT static MaybeHandle\u003cString\u003e Offset(\n                                                   ^\n1 error generated.",
+      "parentUuid": "cf29717d_60ddf03f",
+      "range": {
+        "startLine": 11757,
+        "startChar": 2,
+        "endLine": 11757,
+        "endChar": 6
+      },
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78d86c57_226f9777",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 1
@@ -162,6 +318,24 @@
       "writtenOn": "2022-06-14T23:47:44Z",
       "side": 1,
       "message": "If you\u0027re not using the return value, I think you can avoid the local entirely and do:\n\n```\nRETURN_ON_EXCEPTION(\n    isolate,\n    ToTemporalDisambiguation(isolate, options, method_name),\n    JSTemporalZonedDateTime);\n```",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064f693b_45336001",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11810,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "I don\u0027t think I can use RETURN_ON_EXCEPTION for this. ToTemporalDisambiguation return Maybe\u003cDisambiguation\u003e, not a MaybeHandle",
+      "parentUuid": "78d86c57_226f9777",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +353,24 @@
       "writtenOn": "2022-06-14T23:47:44Z",
       "side": 1,
       "message": "Same here as above.",
+      "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4a0ed7_e0f596a9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11816,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-15T04:42:42Z",
+      "side": 1,
+      "message": "I don\u0027t think I can use RETURN_ON_EXCEPTION for this. ToTemporalOffset return Maybe\u003cOffset\u003e, not a MaybeHandle",
+      "parentUuid": "b96c58d4_6882d717",
       "revId": "dc85eb0df9c203656892261b5cf46ea06ecd1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
