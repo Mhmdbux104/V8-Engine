@@ -2932,6 +2932,7 @@ Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
                   isolate());
   auto result =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  result->AllocateExternalPointerEntries(isolate());
   result->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
                 std::move(backing_store));
   return result;
@@ -2951,6 +2952,7 @@ MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
                   isolate());
   auto array_buffer =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  array_buffer->AllocateExternalPointerEntries(isolate());
   array_buffer->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
                       std::move(backing_store));
   return array_buffer;
@@ -2967,6 +2969,7 @@ Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(
   ResizableFlag resizable = backing_store->is_resizable()
                                 ? ResizableFlag::kResizable
                                 : ResizableFlag::kNotResizable;
+  result->AllocateExternalPointerEntries(isolate());
   result->Setup(SharedFlag::kShared, resizable, std::move(backing_store));
   return result;
 }

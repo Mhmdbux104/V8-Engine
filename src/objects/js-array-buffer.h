@@ -42,6 +42,8 @@ class JSArrayBuffer
   DECL_GETTER(backing_store, void*)
   inline void set_backing_store(Isolate* isolate, void* value);
 
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
+
   // [extension]: extension object used for GC
   DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
 
@@ -155,6 +157,7 @@ class JSArrayBuffer
   class BodyDescriptor;
 
  private:
+#if !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   inline ArrayBufferExtension** extension_location() const;
 
 #if V8_COMPRESS_POINTERS
@@ -162,6 +165,7 @@ class JSArrayBuffer
 
   inline uint32_t* extension_lo() const;
   inline uint32_t* extension_hi() const;
+#endif
 #endif
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)
