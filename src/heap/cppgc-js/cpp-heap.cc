@@ -284,7 +284,7 @@ UnifiedHeapMarker::UnifiedHeapMarker(Heap* v8_heap,
                                      cppgc::Platform* platform,
                                      MarkingConfig config)
     : cppgc::internal::MarkerBase(heap, platform, config),
-      mutator_unified_heap_marking_state_(v8_heap, nullptr),
+      mutator_unified_heap_marking_state_(v8_heap, nullptr, false),
       marking_visitor_(config.collection_type == CppHeap::CollectionType::kMajor
                            ? std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
                                  heap, mutator_marking_state_,

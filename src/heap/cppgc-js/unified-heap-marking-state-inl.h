@@ -21,7 +21,8 @@ namespace internal {
 
 class BasicTracedReferenceExtractor {
  public:
-  static Object GetObjectForMarking(const TracedReferenceBase& ref) {
+  static Object GetObjectForMarking(const TracedReferenceBase& ref,
+                                    bool is_concurrent) {
     Address* global_handle_location = const_cast<Address*>(
         reinterpret_cast<const Address*>(ref.GetSlotThreadSafe()));
     // We cannot assume that the reference is non-null as we may get here by
@@ -32,7 +33,7 @@ class BasicTracedReferenceExtractor {
     // The load synchronizes internal bitfields that are also read atomically
     // from the concurrent marker.
     Object object = GlobalHandles::Acquire(global_handle_location);
-    GlobalHandles::MarkTraced(global_handle_location);
+    GlobalHandles::MarkTraced(global_handle_location, !is_concurrent);
     return object;
   }
 };
@@ -42,7 +43,8 @@ void UnifiedHeapMarkingState::MarkAndPush(
   // The following code will crash with null pointer derefs when finding a
   // non-empty `TracedReferenceBase` when `CppHeap` is in detached mode.
 
-  Object object = BasicTracedReferenceExtractor::GetObjectForMarking(reference);
+  Object object = BasicTracedReferenceExtractor::GetObjectForMarking(
+      reference, concurrent_marking_state_);
   if (!object.IsHeapObject()) {
     // The embedder is not aware of whether numbers are materialized as heap
     // objects are just passed around as Smis.
