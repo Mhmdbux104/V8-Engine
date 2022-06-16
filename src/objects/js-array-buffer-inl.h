@@ -69,51 +69,67 @@ void JSArrayBuffer::SetBackingStoreRefForSerialization(uint32_t ref) {
   WriteField<Address>(kBackingStoreOffset, static_cast<Address>(ref));
 }
 
+void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
+  InitExternalPointerField(kExtensionOffset, isolate, kNullAddress,
+                           kArrayBufferExtensionTag);
+}
+
 ArrayBufferExtension* JSArrayBuffer::extension() const {
-#if V8_COMPRESS_POINTERS
-    // With pointer compression the extension-field might not be
-    // pointer-aligned. However on ARM64 this field needs to be aligned to
-    // perform atomic operations on it. Therefore we split the pointer into two
-    // 32-bit words that we update atomically. We don't have an ABA problem here
-    // since there can never be an Attach() after Detach() (transitions only
-    // from NULL --> some ptr --> NULL).
+#if V8_SANDBOXED_EXTERNAL_POINTERS
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  ArrayBufferExtension* extension =
+      reinterpret_cast<ArrayBufferExtension*>(ReadExternalPointerField(
+          kExtensionOffset, isolate, kArrayBufferExtensionTag));
+  return extension;
+#elif V8_COMPRESS_POINTERS
+  // With pointer compression the extension-field might not be
+  // pointer-aligned. However on ARM64 this field needs to be aligned to
+  // perform atomic operations on it. Therefore we split the pointer into two
+  // 32-bit words that we update atomically. We don't have an ABA problem here
+  // since there can never be an Attach() after Detach() (transitions only
+  // from NULL --> some ptr --> NULL).
 
-    // Synchronize with publishing release store of non-null extension
-    uint32_t lo = base::AsAtomic32::Acquire_Load(extension_lo());
-    if (lo & kUninitializedTagMask) return nullptr;
+  // Synchronize with publishing release store of non-null extension
+  uint32_t lo = base::AsAtomic32::Acquire_Load(extension_lo());
+  if (lo & kUninitializedTagMask) return nullptr;
 
-    // Synchronize with release store of null extension
-    uint32_t hi = base::AsAtomic32::Acquire_Load(extension_hi());
-    uint32_t verify_lo = base::AsAtomic32::Relaxed_Load(extension_lo());
-    if (lo != verify_lo) return nullptr;
+  // Synchronize with release store of null extension
+  uint32_t hi = base::AsAtomic32::Acquire_Load(extension_hi());
+  uint32_t verify_lo = base::AsAtomic32::Relaxed_Load(extension_lo());
+  if (lo != verify_lo) return nullptr;
 
-    uintptr_t address = static_cast<uintptr_t>(lo);
-    address |= static_cast<uintptr_t>(hi) << 32;
-    return reinterpret_cast<ArrayBufferExtension*>(address);
+  uintptr_t address = static_cast<uintptr_t>(lo);
+  address |= static_cast<uintptr_t>(hi) << 32;
+  return reinterpret_cast<ArrayBufferExtension*>(address);
 #else
-    return base::AsAtomicPointer::Acquire_Load(extension_location());
+  return base::AsAtomicPointer::Acquire_Load(extension_location());
 #endif
 }
 
 void JSArrayBuffer::set_extension(ArrayBufferExtension* extension) {
-#if V8_COMPRESS_POINTERS
-    if (extension != nullptr) {
-      uintptr_t address = reinterpret_cast<uintptr_t>(extension);
-      base::AsAtomic32::Relaxed_Store(extension_hi(),
-                                      static_cast<uint32_t>(address >> 32));
-      base::AsAtomic32::Release_Store(extension_lo(),
-                                      static_cast<uint32_t>(address));
-    } else {
-      base::AsAtomic32::Relaxed_Store(extension_lo(),
-                                      0 | kUninitializedTagMask);
-      base::AsAtomic32::Release_Store(extension_hi(), 0);
-    }
+#if V8_SANDBOXED_EXTERNAL_POINTERS
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  WriteExternalPointerField(kExtensionOffset, isolate,
+                            reinterpret_cast<Address>(extension),
+                            kArrayBufferExtensionTag);
+#elif V8_COMPRESS_POINTERS
+  if (extension != nullptr) {
+    uintptr_t address = reinterpret_cast<uintptr_t>(extension);
+    base::AsAtomic32::Relaxed_Store(extension_hi(),
+                                    static_cast<uint32_t>(address >> 32));
+    base::AsAtomic32::Release_Store(extension_lo(),
+                                    static_cast<uint32_t>(address));
+  } else {
+    base::AsAtomic32::Relaxed_Store(extension_lo(), 0 | kUninitializedTagMask);
+    base::AsAtomic32::Release_Store(extension_hi(), 0);
+  }
 #else
-    base::AsAtomicPointer::Release_Store(extension_location(), extension);
+  base::AsAtomicPointer::Release_Store(extension_location(), extension);
 #endif
-    WriteBarrier::Marking(*this, extension);
+  WriteBarrier::Marking(*this, extension);
 }
 
+#if !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
 ArrayBufferExtension** JSArrayBuffer::extension_location() const {
   Address location = field_address(kExtensionOffset);
   return reinterpret_cast<ArrayBufferExtension**>(location);
@@ -129,6 +145,7 @@ uint32_t* JSArrayBuffer::extension_hi() const {
   Address location = field_address(kExtensionOffset) + sizeof(uint32_t);
   return reinterpret_cast<uint32_t*>(location);
 }
+#endif
 #endif
 
 void JSArrayBuffer::clear_padding() {
