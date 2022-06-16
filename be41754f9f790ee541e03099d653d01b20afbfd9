@@ -52,6 +52,24 @@
       "parentUuid": "1d8122bc_8ca429c2",
       "revId": "be41754f9f790ee541e03099d653d01b20afbfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4660565_40f84dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-16T03:20:24Z",
+      "side": 1,
+      "message": "I will revert this CL, because there is a long weekend here. As an alternative I could also just delete this class, without deprecating it first. I think this would be okay, because this code has been dead for years now, as I wrote it before you joined the wasm team. Also, this is part of the old API for wasm streaming compilation, which is not used by any embedder other than Chrome.",
+      "parentUuid": "e262084f_7c5e721a",
+      "revId": "be41754f9f790ee541e03099d653d01b20afbfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
