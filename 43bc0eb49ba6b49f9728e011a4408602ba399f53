@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55295b14_315c801f",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-16T12:52:29Z",
+      "side": 1,
+      "message": "There is no message expectation after rebasing on ToT due to:\n3688401: [wasm][eh] Wasm exceptions are not JS errors | https://chromium-review.googlesource.com/c/v8/v8/+/3688401",
+      "revId": "43bc0eb49ba6b49f9728e011a4408602ba399f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
