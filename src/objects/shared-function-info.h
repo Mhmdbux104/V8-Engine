@@ -41,6 +41,8 @@ class WasmCapiFunctionData;
 class WasmExportedFunctionData;
 class WasmJSFunctionData;
 
+enum TicksBeforeStable : uint8_t;
+
 namespace wasm {
 struct WasmModule;
 class ValueType;
@@ -447,6 +449,12 @@ class SharedFunctionInfo
 
   DECL_BOOLEAN_ACCESSORS(is_sparkplug_compiling)
   DECL_BOOLEAN_ACCESSORS(maglev_compilation_failed)
+
+  DECL_BOOLEAN_ACCESSORS(deserialized)
+
+  inline TicksBeforeStable ticks_before_stable() const;
+
+  inline void set_ticks_before_stable(TicksBeforeStable ticks);
 
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)

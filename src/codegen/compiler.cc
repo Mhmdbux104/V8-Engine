@@ -96,6 +96,7 @@ void ResetProfilerTicks(JSFunction function, BytecodeOffset osr_offset) {
     // Reset profiler ticks, the function is no longer considered hot.
     // TODO(v8:7700): Update for Maglev tiering.
     function.feedback_vector().set_profiler_ticks(0);
+    function.feedback_vector().set_profiler_ticks_shadow(0);
   }
 }
 
@@ -553,6 +554,24 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
     }
     counters->turbofan_ticks()->AddSample(static_cast<int>(
         compilation_info()->tick_counter().CurrentTicks() / 1000));
+  }
+  if (!compilation_info()->is_osr() &&
+      !compilation_info()->shared_info()->deserialized()) {
+    Handle<SharedFunctionInfo> shared = compilation_info()->shared_info();
+    TicksBeforeStable shared_ticks_before_stable =
+        shared->ticks_before_stable();
+    TicksBeforeStable vector_ticks_before_stable =
+        function->feedback_vector().ticks_before_stable();
+    if (shared_ticks_before_stable == kStableInUnknownTicks) {
+      if (vector_ticks_before_stable == kStableInUnknownTicks) {
+        shared->set_ticks_before_stable(kStableInOneTick);
+      } else {
+        shared->set_ticks_before_stable(vector_ticks_before_stable);
+      }
+    } else if (shared_ticks_before_stable < vector_ticks_before_stable) {
+      shared->set_ticks_before_stable(vector_ticks_before_stable);
+    }
+    function->feedback_vector().set_ticks_before_stable(kStableInUnknownTicks);
   }
 }
 
@@ -1261,8 +1280,6 @@ MaybeHandle<CodeT> GetOrCompileOptimized(
   }
 
   DCHECK(shared->is_compiled());
-
-  ResetProfilerTicks(*function, osr_offset);
 
   if (code_kind == CodeKind::TURBOFAN) {
     return CompileTurbofan(isolate, function, shared, mode, osr_offset,

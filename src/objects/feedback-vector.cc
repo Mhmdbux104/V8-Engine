@@ -382,7 +382,28 @@ void FeedbackVector::AddToVectorsForProfilingTools(
 
 void FeedbackVector::SaturatingIncrementProfilerTicks() {
   int ticks = profiler_ticks();
-  if (ticks < Smi::kMaxValue) set_profiler_ticks(ticks + 1);
+  int ticks_shadow = profiler_ticks_shadow();
+  if (ticks != ticks_shadow) {
+    TicksBeforeStable ticks_before_stable = this->ticks_before_stable();
+    switch (ticks_before_stable) {
+      case kStableInUnknownTicks:
+        if (ticks_shadow == 1) {
+          set_ticks_before_stable(kStableInTwoTicks);
+        } else {
+          set_ticks_before_stable(kStableInMultipleTicks);
+        }
+        break;
+      case kStableInTwoTicks:
+        set_ticks_before_stable(kStableInMultipleTicks);
+        break;
+      default:
+        break;
+    }
+  }
+  if (ticks < Smi::kMaxValue) {
+    set_profiler_ticks(ticks + 1);
+    set_profiler_ticks_shadow(ticks + 1);
+  }
 }
 
 void FeedbackVector::SetOptimizedCode(CodeT code) {

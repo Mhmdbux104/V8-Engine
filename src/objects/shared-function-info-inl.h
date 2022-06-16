@@ -267,6 +267,12 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, is_sparkplug_compiling,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, maglev_compilation_failed,
                     SharedFunctionInfo::MaglevCompilationFailedBit)
 
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, deserialized,
+                    SharedFunctionInfo::DeserializedBit)
+
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, ticks_before_stable,
+                    SharedFunctionInfo::TicksBeforeStableBits)
+
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, syntax_kind,
                     SharedFunctionInfo::FunctionSyntaxKindBits)
 

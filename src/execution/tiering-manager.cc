@@ -298,6 +298,17 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     return OptimizationDecision::DoNotOptimize();
   }
 
+  const TicksBeforeStable sfi_ticks_before_stable =
+      function.shared().ticks_before_stable();
+  if (function.shared().deserialized() &&
+      sfi_ticks_before_stable != kStableInUnknownTicks &&
+      sfi_ticks_before_stable != kStableInMultipleTicks) {
+    const TicksBeforeStable vector_ticks_before_stable =
+        function.feedback_vector().ticks_before_stable();
+    if (vector_ticks_before_stable >= sfi_ticks_before_stable) {
+      return OptimizationDecision::TurbofanHotAndStable();
+    }
+  }
   BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =

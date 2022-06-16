@@ -26,6 +26,13 @@ namespace internal {
 
 class IsCompiledScope;
 
+enum TicksBeforeStable : uint8_t {
+  kStableInUnknownTicks,
+  kStableInOneTick,
+  kStableInTwoTicks,
+  kStableInMultipleTicks,
+};
+
 enum class UpdateFeedbackMode { kOptionalFeedback, kGuaranteedFeedback };
 
 enum class FeedbackSlotKind : uint8_t {
@@ -271,6 +278,9 @@ class FeedbackVector
 
   TieringState osr_tiering_state();
   void set_osr_tiering_state(TieringState marker);
+
+  inline TicksBeforeStable ticks_before_stable() const;
+  inline void set_ticks_before_stable(TicksBeforeStable ticks);
 
   void reset_flags();
 
