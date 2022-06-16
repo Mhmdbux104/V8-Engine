@@ -6478,6 +6478,283 @@ Local<Value> v8::Context::GetSecurityToken() {
   return Utils::ToLocal(token_handle);
 }
 
+namespace {
+
+class RecursiveDeepFreezer {
+ public:
+  RecursiveDeepFreezer(i::Isolate* isolate,
+                       const std::vector<Local<Data>>& exclude)
+      : isolate_(isolate) {
+    for (const auto& item : exclude) {
+      excluded_or_finished_.insert(
+          i::Object(*reinterpret_cast<internal::Address*>(*item)));
+    }
+  }
+
+  i::MaybeHandle<i::Oddball> RecursiveFreezeContext(
+      i::Handle<i::Context> context, std::string path);
+
+  i::MaybeHandle<i::Oddball> RecursiveFreezeObject(i::Handle<i::JSReceiver> obj,
+                                                   std::string path);
+
+ private:
+  i::Isolate* isolate_;
+  std::unordered_set<i::Object, i::Object::Hasher> excluded_or_finished_;
+};
+
+i::MaybeHandle<i::Oddball> RecursiveDeepFreezer::RecursiveFreezeObject(
+    i::Handle<i::JSReceiver> obj, std::string path) {
+  if (excluded_or_finished_.count(*obj) > 0)
+    return i::ReadOnlyRoots(isolate_).true_value_handle();
+
+  switch (obj->map().instance_type()) {
+    case i::JS_OBJECT_TYPE:
+    case i::JS_GLOBAL_OBJECT_TYPE:
+    case i::JS_GLOBAL_PROXY_TYPE:
+    case i::JS_PRIMITIVE_WRAPPER_TYPE:
+    case i::JS_FUNCTION_TYPE:
+    /* Function types */
+    case i::BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_CLAMPED_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_PROMISE_CONSTRUCTOR_TYPE:
+    case i::JS_REG_EXP_CONSTRUCTOR_TYPE:
+    case i::JS_CLASS_CONSTRUCTOR_TYPE:
+    /* Prototype Types */
+    case i::JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_MAP_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_OBJECT_PROTOTYPE_TYPE:
+    case i::JS_PROMISE_PROTOTYPE_TYPE:
+    case i::JS_REG_EXP_PROTOTYPE_TYPE:
+    case i::JS_SET_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_SET_PROTOTYPE_TYPE:
+    case i::JS_STRING_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_TYPED_ARRAY_PROTOTYPE_TYPE:
+    /* */
+    case i::JS_ARRAY_TYPE:
+      break;
+#if V8_ENABLE_WEBASSEMBLY
+    case i::WASM_ARRAY_TYPE:
+    case i::WASM_STRUCT_TYPE:
+#endif  // V8_ENABLE_WEBASSEMBLY
+    case i::JS_PROXY_TYPE:
+      // TODO(behamilton): Verify that these types freeze well.
+      break;
+    // These types are known not to freeze.
+    case i::JS_MAP_KEY_ITERATOR_TYPE:
+    case i::JS_MAP_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_MAP_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_VALUE_ITERATOR_TYPE:
+    case i::JS_GENERATOR_OBJECT_TYPE:
+    case i::JS_ASYNC_FUNCTION_OBJECT_TYPE:
+    case i::JS_ASYNC_GENERATOR_OBJECT_TYPE: {
+      return isolate_->Throw<i::Oddball>(isolate_->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate_),
+          isolate_->factory()->NewStringFromAsciiChecked(path.c_str())));
+    }
+    default:
+      // TODO(behamilton): Handle any types that fall through here.
+      std::cerr << "Got unhandled type: " << obj->map().instance_type()
+                << std::endl;
+      return isolate_->Throw<i::Oddball>(isolate_->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate_),
+          isolate_->factory()->NewStringFromAsciiChecked(path.c_str())));
+  }
+
+  std::cerr << "Freezing " << path << " at " << path << " (0x" << obj->ptr()
+            << ")" << std::endl;
+
+  Maybe<bool> maybe_success = i::JSReceiver::TestIntegrityLevel(obj, i::FROZEN);
+  if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+    std::cerr << "Object not already frozen at " << path << " (0x" << obj->ptr()
+              << ")" << std::endl;
+  }
+  maybe_success =
+      i::JSReceiver::SetIntegrityLevel(obj, i::FROZEN, i::kThrowOnError);
+  if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+    std::cerr << "Could not freeze object at " << path << std::endl;
+    return maybe_success.IsNothing()
+               ? i::MaybeHandle<i::Oddball>()
+               : i::ReadOnlyRoots(isolate_).false_value_handle();
+  }
+  excluded_or_finished_.insert(*obj);
+  if (obj->IsJSFunction()) {
+    i::Handle<i::JSFunction> func = i::Handle<i::JSFunction>::cast(obj);
+    if (func->has_context()) {
+      i::MaybeHandle<i::Oddball> result = RecursiveFreezeContext(
+          i::handle(func->context(), isolate_), path + "[context]");
+      if (result.is_null() || !result.ToHandleChecked()->IsTrue()) {
+        return result;
+      }
+    }
+  }
+
+  // Recurse
+  i::Handle<i::FixedArray> props;
+  i::KeyAccumulator accumulator(isolate_, i::KeyCollectionMode::kOwnOnly,
+                                i::PropertyFilter::ALL_PROPERTIES);
+  accumulator.set_skip_indices(false);
+  maybe_success = accumulator.CollectKeys(obj, obj);
+  if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+    std::cerr << "Could not get param names of object at " << path << std::endl;
+    return maybe_success.IsNothing()
+               ? i::MaybeHandle<i::Oddball>()
+               : i::ReadOnlyRoots(isolate_).false_value_handle();
+  }
+  props = accumulator.GetKeys(i::GetKeysConversion::kConvertToString);
+  int len = props->length();
+  for (int idx = 0; idx < len; idx++) {
+    i::Handle<i::Object> prop_obj = i::handle(props->get(idx), isolate_);
+    if (!prop_obj->IsName()) {
+      std::cerr << "Could not get property name at index " << idx << " of "
+                << path << std::endl;
+      return i::ReadOnlyRoots(isolate_).false_value_handle();
+    }
+
+    i::Handle<i::Name> prop_name = i::Handle<i::Name>::cast(prop_obj);
+    std::string prop_string = "";
+    {
+      base::Vector<char> prop_vec = base::Vector<char>::New(128);
+      int len = prop_name->NameShortPrint(prop_vec);
+      prop_vec.Truncate(len);
+      prop_string += prop_vec.data();
+      prop_vec.Dispose();
+    }
+    std::string new_path =
+        path.empty() ? prop_string : path + "." + prop_string;
+
+    i::PropertyDescriptor desc;
+    maybe_success = i::JSReceiver::GetOwnPropertyDescriptor(isolate_, obj,
+                                                            prop_name, &desc);
+    if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+      std::cerr << "Could not get property at " << new_path << std::endl;
+      return maybe_success.IsNothing()
+                 ? i::MaybeHandle<i::Oddball>()
+                 : i::ReadOnlyRoots(isolate_).false_value_handle();
+    }
+    if (desc.has_get()) {
+      i::Handle<i::Object> get_value = desc.get();
+      if (get_value->IsJSReceiver()) {
+        i::MaybeHandle<i::Oddball> result = RecursiveFreezeObject(
+            i::Handle<i::JSReceiver>::cast(get_value), new_path);
+        if (result.is_null() || !result.ToHandleChecked()->IsTrue()) {
+          return result;
+        }
+      } else if (!get_value->IsUndefined()) {
+        std::cerr
+            << "Got getter of type "
+            << i::Handle<i::HeapObject>::cast(get_value)->map().instance_type()
+            << " at " << new_path << std::endl;
+      }
+    }
+    if ((!desc.has_writable() || desc.writable()) && desc.has_set()) {
+      i::Handle<i::Object> set_value = desc.set();
+      if (set_value->IsJSReceiver()) {
+        i::MaybeHandle<i::Oddball> result = RecursiveFreezeObject(
+            i::Handle<i::JSReceiver>::cast(set_value), new_path);
+        if (result.is_null() || !result.ToHandleChecked()->IsTrue()) {
+          return result;
+        }
+      } else if (!set_value->IsUndefined()) {
+        std::cerr
+            << "Got setter of type "
+            << i::Handle<i::HeapObject>::cast(set_value)->map().instance_type()
+            << " at " << new_path << std::endl;
+      }
+    }
+    if (!desc.has_value()) continue;
+    i::Handle<i::Object> value = desc.value();
+    if (!value->IsJSReceiver()) continue;
+
+    i::MaybeHandle<i::Oddball> result =
+        RecursiveFreezeObject(i::Handle<i::JSReceiver>::cast(value), new_path);
+    if (result.is_null() || !result.ToHandleChecked()->IsTrue()) {
+      return result;
+    }
+  }
+  return i::ReadOnlyRoots(isolate_).true_value_handle();
+}
+
+i::MaybeHandle<i::Oddball> RecursiveDeepFreezer::RecursiveFreezeContext(
+    i::Handle<i::Context> context, std::string path) {
+  if (excluded_or_finished_.count(*context) > 0)
+    return i::ReadOnlyRoots(isolate_).true_value_handle();
+  excluded_or_finished_.insert(*context);
+  i::Handle<i::ScopeInfo> scope_info =
+      i::handle(context->scope_info(), isolate_);
+  for (auto it : i::ScopeInfo::IterateLocalNames(scope_info)) {
+    i::Handle<i::Object> obj =
+        i::handle(context->get(scope_info->ContextHeaderLength() + it->index()),
+                  isolate_);
+    std::string name(std::string(it->name().ToCString().get()));
+    std::string new_path = path + "." + name;
+    if (scope_info->ContextLocalMode(it->index()) != i::VariableMode::kConst) {
+      return isolate_->Throw<i::Oddball>(isolate_->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeValue,
+          isolate_->factory()->NewStringFromAsciiChecked(new_path.c_str())));
+    }
+    if (obj->IsJSReceiver()) {
+      i::MaybeHandle<i::Oddball> result =
+          RecursiveFreezeObject(i::Handle<i::JSReceiver>::cast(obj), new_path);
+      if (result.is_null() || !result.ToHandleChecked()->IsTrue()) {
+        return result;
+      }
+    }
+  }
+  i::Handle<i::Object> maybe_previous_context =
+      i::handle(context->unchecked_previous(), isolate_);
+  if (!maybe_previous_context->IsContext())
+    return i::ReadOnlyRoots(isolate_).true_value_handle();
+  return RecursiveFreezeContext(
+      i::Handle<i::Context>::cast(maybe_previous_context),
+      path + ".[previous_context]");
+}
+
+}  // namespace
+
+MaybeLocal<Boolean> Context::DeepFreeze(
+    const std::vector<Local<Data>>& exclude) {
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  Local<Context> context = Utils::ToLocal(env);
+  i::Isolate* i_isolate = env->GetIsolate();
+  RecursiveDeepFreezer freezer(i_isolate, exclude);
+  ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze,
+                     MaybeLocal<Boolean>(), i::HandleScope);
+  i::MaybeHandle<i::Oddball> result = freezer.RecursiveFreezeObject(
+      i::handle(env->global_object(), i_isolate), "globalThis");
+  has_pending_exception = result.is_null();
+  RETURN_ON_FAILED_EXECUTION(Boolean);
+  if (!result.ToHandleChecked()->IsTrue()) {
+    return Boolean::New(GetIsolate(), false);
+  }
+
+  i::ScriptContextTable sct = env->script_context_table();
+  for (int idx = 0; idx < sct.used(kAcquireLoad); idx++) {
+    result = freezer.RecursiveFreezeContext(
+        i::handle(sct.get_context(idx), i_isolate),
+        "scriptcontext[" + std::to_string(idx) + "]");
+    has_pending_exception = result.is_null();
+    RETURN_ON_FAILED_EXECUTION(Boolean);
+    if (!result.ToHandleChecked()->IsTrue()) {
+      return Boolean::New(GetIsolate(), false);
+    }
+  }
+  return Boolean::New(GetIsolate(), result.ToHandleChecked()->IsTrue());
+}
+
 v8::Isolate* Context::GetIsolate() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   return reinterpret_cast<Isolate*>(env->GetIsolate());
@@ -9537,6 +9814,134 @@ void v8::Isolate::LocaleConfigurationChangeNotification() {
 #ifdef V8_INTL_SUPPORT
   i_isolate->ResetDefaultLocale();
 #endif  // V8_INTL_SUPPORT
+}
+
+namespace {
+
+class RootVisitorDeepFreezer : i::RootVisitor, i::ObjectVisitorWithCageBases {
+ public:
+  RootVisitorDeepFreezer(i::Isolate* isolate,
+                         const std::vector<Local<Data>>& exclude)
+      : i::ObjectVisitorWithCageBases(isolate), isolate_(isolate) {
+    for (const auto& item : exclude) {
+      excluded_or_finished_.insert(
+          i::Object(*reinterpret_cast<internal::Address*>(*item)));
+    }
+  }
+
+  void Iterate() {
+    std::cerr << "Iterating" << std::endl;
+    CHECK_EQ(depth_, 0);
+    VisitObject(*i::Handle<i::HeapObject>::cast(isolate_->global_object()));
+    CHECK_EQ(depth_, 0);
+    isolate_->heap()->IterateRoots(this,
+                                   base::EnumSet{i::SkipRoot::kUnserializable});
+    CHECK_EQ(depth_, 0);
+  }
+
+  void VisitRootPointers(i::Root root, const char* description,
+                         i::FullObjectSlot start,
+                         i::FullObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void Synchronize(i::VisitorSynchronization::SyncTag tag) override {
+    std::cerr << "Heap Checkpoint " << tag << std::endl;
+  }
+
+  void VisitPointers(i::HeapObject host, i::ObjectSlot start,
+                     i::ObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitPointers(i::HeapObject host, i::MaybeObjectSlot start,
+                     i::MaybeObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitMapPointer(i::HeapObject host) override { VisitObject(host); }
+  void VisitCodePointer(i::HeapObject host, i::CodeObjectSlot slot) override {
+    std::cerr << "Visiting code pointer for some reason" << std::endl;
+    // UNREACHABLE();
+  }
+  void VisitCodeTarget(i::Code host, i::RelocInfo* rinfo) override {
+    std::cerr << "Visiting code target for some reason" << std::endl;
+    // UNREACHABLE();
+  }
+  void VisitEmbeddedPointer(i::Code host, i::RelocInfo* rinfo) override {
+    std::cerr << "Visiting embedded pointer for some reason" << std::endl;
+    // UNREACHABLE();
+  }
+  // Custom weak pointers must be ignored by the GC but not other
+  // visitors. They're used for e.g., lists that are recreated after GC. We
+  // only really care about strong pointers since weak pointers will be GC'd.
+  void VisitCustomWeakPointers(i::HeapObject host, i::ObjectSlot start,
+                               i::ObjectSlot end) override {
+    std::cerr << "Visiting custom weak pointer for some reason" << std::endl;
+  }
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(TSlot start, TSlot end) {
+    for (TSlot current = start; current < end; ++current) {
+      typename TSlot::TObject object = current.load(cage_base());
+      i::HeapObject heap_object;
+      if (object.GetHeapObjectIfStrong(&heap_object)) {
+        VisitObject(heap_object);
+      }
+    }
+  }
+  void VisitObject(i::HeapObject obj) {
+    if (obj.is_null()) return;
+    std::cerr << std::dec << depth_ << ": Freezing object at 0x" << std::hex
+              << obj.ptr() << ": " << obj.map(cage_base()).instance_type()
+              << std::endl;
+    if (excluded_or_finished_.count(obj) > 0) return;
+    excluded_or_finished_.insert(obj);
+    if (obj.IsContext()) {
+      // TODO: check all locals are const.
+      return;
+    }
+    if (obj.IsJSReceiver()) {
+      i::Handle<i::JSReceiver> r =
+          i::Handle<i::JSReceiver>::cast(i::handle(obj, isolate_));
+      Maybe<bool> maybe_success = Nothing<bool>();
+      maybe_success = i::JSReceiver::TestIntegrityLevel(r, i::FROZEN);
+      if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+        std::cerr << "Object not already frozen at 0x" << obj.ptr()
+                  << std::endl;
+      }
+      maybe_success =
+          i::JSReceiver::SetIntegrityLevel(r, i::FROZEN, i::kThrowOnError);
+      if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+        // This presumably already threw an error.
+        std::cerr << "Could not freeze object" << std::endl;
+        return;
+      }
+      i::PrototypeIterator iter(isolate_, *r);
+      depth_ += 1;
+      if (!iter.IsAtEnd()) VisitObject(iter.GetCurrent());
+      depth_ -= 1;
+    }
+    depth_ += 1;
+    obj.Iterate(cage_base(), this);
+    depth_ -= 1;
+  }
+  i::Isolate* isolate_;
+  std::unordered_set<i::Object, i::Object::Hasher> excluded_or_finished_;
+  int depth_ = 0;
+};
+
+}  // namespace
+
+Maybe<bool> v8::Isolate::DeepFreeze(const std::vector<Local<Data>>& exclude) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  std::cerr << "Running Deep Freeze on isolate 0x" << std::hex << i_isolate
+            << std::endl;
+  // Local<Context> context = GetCurrentContext();
+  //  ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze,
+  //                     Nothing<bool>(), i::HandleScope);
+  RootVisitorDeepFreezer freezer(i_isolate, exclude);
+  freezer.Iterate();
+  // RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  return Just(true);
 }
 
 bool v8::Object::IsCodeLike(v8::Isolate* v8_isolate) const {

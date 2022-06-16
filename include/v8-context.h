@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include <vector>
+
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-snapshot.h"      // NOLINT(build/include_directory)
@@ -162,6 +164,14 @@ class V8_EXPORT Context : public Data {
    * context that was in place when entering the current context.
    */
   void Exit();
+
+  /**
+   * Recursively freeze all objects in any script context or attached to the
+   * global scope. Ignores any objects or contexts included in the exclude
+   * list.Returns whether or not the freeze succeeded. Returns null if an
+   * exception was encountered during the freeze.
+   */
+  MaybeLocal<Boolean> DeepFreeze(const std::vector<Local<Data>>& exclude);
 
   /** Returns the isolate associated with a current context. */
   Isolate* GetIsolate();

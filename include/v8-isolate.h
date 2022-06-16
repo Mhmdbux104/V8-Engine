@@ -1654,6 +1654,13 @@ class V8_EXPORT Isolate {
    */
   void LocaleConfigurationChangeNotification();
 
+  /**
+   * Freeze all objects in any heaps. Ignores any objects or contexts included
+   * in the exclude list. Returns whether or not the freeze succeeded. Throws
+   * an exception if an unfreezable value was found
+   */
+  Maybe<bool> DeepFreeze(const std::vector<Local<Data>>& exclude);
+
   Isolate() = delete;
   ~Isolate() = delete;
   Isolate(const Isolate&) = delete;
