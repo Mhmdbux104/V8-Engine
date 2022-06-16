@@ -401,6 +401,7 @@ void Deserializer<IsolateT>::PostProcessNewJSReceiver(
     }
   } else if (InstanceTypeChecker::IsJSArrayBuffer(instance_type)) {
     auto buffer = JSArrayBuffer::cast(raw_obj);
+    buffer.AllocateExternalPointerEntries(main_thread_isolate());
     // Postpone allocation of backing store to avoid triggering the GC.
     if (buffer.GetBackingStoreRefForDeserialization() !=
         kEmptyBackingStoreRefSentinel) {

@@ -50,6 +50,7 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
       isolate, result,
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
   auto array_buffer = Handle<JSArrayBuffer>::cast(result);
+  array_buffer->AllocateExternalPointerEntries(isolate);
   // Ensure that all fields are initialized because BackingStore::Allocate is
   // allowed to GC. Note that we cannot move the allocation of the ArrayBuffer
   // after BackingStore::Allocate because of the spec.

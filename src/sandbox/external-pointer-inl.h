@@ -19,6 +19,7 @@ V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
   static_assert(kExternalPointerSize == kInt32Size);
   uint32_t index = encoded_pointer >> kExternalPointerIndexShift;
+  DCHECK_EQ(encoded_pointer, index << kExternalPointerIndexShift);
   return isolate->external_pointer_table().Get(index, tag);
 #else
   static_assert(kExternalPointerSize == kSystemPointerSize);

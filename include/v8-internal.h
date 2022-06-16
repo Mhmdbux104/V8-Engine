@@ -318,6 +318,7 @@ enum ExternalPointerTag : uint64_t {
   kExternalObjectValueTag =         MAKE_TAG(0b1000001111111011),
   kCallHandlerInfoCallbackTag =     MAKE_TAG(0b1000001111111101),
   kCallHandlerInfoJsCallbackTag =   MAKE_TAG(0b1000001111111110),
+  kArrayBufferExtensionTag =        MAKE_TAG(0b1000010011111111),
 };
 // clang-format on
 #undef MAKE_TAG

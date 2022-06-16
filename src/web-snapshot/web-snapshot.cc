@@ -3331,6 +3331,7 @@ void WebSnapshotDeserializer::DeserializeArrayBuffers() {
     }
     Handle<JSArrayBuffer> array_buffer = Handle<JSArrayBuffer>::cast(
         isolate_->factory()->NewJSObjectFromMap(map, AllocationType::kYoung));
+    array_buffer->AllocateExternalPointerEntries(isolate_);
     array_buffer->Setup(shared, resizable, nullptr);
 
     std::unique_ptr<BackingStore> backing_store;
