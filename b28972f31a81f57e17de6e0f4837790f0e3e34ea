@@ -16,6 +16,103 @@
       "message": "PTAL",
       "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06b2332_888a7a15",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 12973,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-16T20:40:44Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaddd3ea_0f59fb76",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13052,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-16T20:40:44Z",
+      "side": 1,
+      "message": "Should this be an int64_t instead? You pass it as an argument where it\u0027s implicitly an int64_t later anyway.",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f82498_6322b3ee",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13171,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-16T20:40:44Z",
+      "side": 1,
+      "message": "Might as well take advantage of this being a double now to make this easier to scan, i.e.: 8.64e7\n\nSame below for 8.64e10 and 8.64e13",
+      "range": {
+        "startLine": 13171,
+        "startChar": 16,
+        "endLine": 13171,
+        "endChar": 24
+      },
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149f92a2_dd916106",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13198,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-16T20:40:44Z",
+      "side": 1,
+      "message": "Please add an explicit cast here.",
+      "range": {
+        "startLine": 13198,
+        "startChar": 6,
+        "endLine": 13198,
+        "endChar": 24
+      },
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afc2c78_57f35808",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-06-16T20:40:44Z",
+      "side": 1,
+      "message": "Do you see this new helper being used in more places? If not, I\u0027d prefer you leave out the logic for things that aren\u0027t being used by the one caller: required is always false, values is always empty. Otherwise we\u0027re just adding untested code to the codebase.",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
