@@ -19,9 +19,7 @@
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/js-temporal-objects-inl.h"
-#ifdef V8_INTL_SUPPORT
 #include "src/objects/managed-inl.h"
-#endif  // V8_INTL_SUPPORT
 #include "src/objects/objects-inl.h"
 #include "src/objects/option-utils.h"
 #include "src/objects/property-descriptor.h"
@@ -284,9 +282,11 @@ int32_t DurationSign(Isolate* isolaet, const DurationRecord& dur);
 
 // #sec-temporal-isodaysinmonth
 int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month);
+int32_t ISODaysInMonth(Isolate* isolate, const DateRecordCommon& iso);
 
 // #sec-temporal-isodaysinyear
 int32_t ISODaysInYear(Isolate* isolate, int32_t year);
+int32_t ISODaysInYear(Isolate* isolate, const DateRecordCommon& iso);
 
 bool IsValidTime(Isolate* isolate, const TimeRecordCommon& time);
 
@@ -352,9 +352,6 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
 
 // #sec-temporal-isbuiltincalendar
 bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id);
-
-// Internal Helper Function
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id);
 
 // #sec-isvalidtimezonename
 bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone);
@@ -504,6 +501,235 @@ Handle<BigInt> SystemUTCEpochNanoseconds(Isolate* isolate) {
       .ToHandleChecked();
 }
 
+#ifdef V8_INTL_SUPPORT
+std::string CalendarIndexToName(int32_t index);
+std::pair<int32_t, std::string> CalendarIndexAndName(Isolate* isolate,
+                                                     Handle<String> id);
+#endif  // V8_INTL_SUPPORT
+        //
+}  // namespace
+
+#ifdef V8_INTL_SUPPORT
+class CalendarInternal {
+ public:
+  explicit CalendarInternal(int32_t index, icu::Calendar* calendar)
+      : index_(index), out_of_sync_(true), calendar_(calendar) {}
+  virtual ~CalendarInternal() = default;
+
+  inline int32_t Year(const DateRecordCommon& iso) {
+    return Get(iso, UCAL_YEAR);
+  }
+  inline int32_t Month(const DateRecordCommon& iso) {
+    // TODO(ftang) this is correct for calendar except Chinese, Dangi,
+    // and Hebrew. Fix Chinese, Dangi and Hebrew calendar by using
+    // UCAL_ORDINAL_MONTH once it is added into ICU.
+    return Get(iso, UCAL_MONTH);
+  }
+  inline int32_t Day(const DateRecordCommon& iso) {
+    return Get(iso, UCAL_DAY_OF_MONTH);
+  }
+  inline int32_t DayOfWeek(const DateRecordCommon& iso) {
+    return Get(iso, UCAL_DAY_OF_WEEK);
+  }
+  inline int32_t DayOfYear(const DateRecordCommon& iso) {
+    return Get(iso, UCAL_DAY_OF_YEAR);
+  }
+
+  inline int32_t DaysInWeek(const DateRecordCommon& iso) {
+    return GetActualMaximum(iso, UCAL_DAY_OF_WEEK, 0);
+  }
+  inline int32_t DaysInMonth(const DateRecordCommon& iso) {
+    return GetActualMaximum(iso, UCAL_DAY_OF_MONTH, 0);
+  }
+  inline int32_t DaysInYear(const DateRecordCommon& iso) {
+    return GetActualMaximum(iso, UCAL_DAY_OF_YEAR, 0);
+  }
+
+  inline int32_t MonthsInYear(const DateRecordCommon& iso);
+  bool IsInLeapYear(const DateRecordCommon& iso);
+  std::string MonthCode(const DateRecordCommon& iso);
+  std::string Id() const { return CalendarIndexToName(index_); }
+
+  DateDurationRecord Difference(const DateRecordCommon& date1,
+                                const DateRecordCommon& date2,
+                                Unit largest_unit);
+
+  double Add(const DateRecordCommon& date, const DateDurationRecord& duration,
+             ShowOverflow overflow);
+  double Convert(int32_t era, const DateRecordCommon& date);
+
+ private:
+  int32_t index_;
+  bool out_of_sync_;
+  std::unique_ptr<icu::Calendar> calendar_;
+  DateRecordCommon cached_;
+
+  inline void SyncCachedTime(const DateRecordCommon& iso);
+  inline int32_t Get(const DateRecordCommon& iso, UCalendarDateFields field);
+  inline int32_t GetActualMaximum(const DateRecordCommon& iso,
+                                  UCalendarDateFields field, int32_t offset);
+};
+
+double CalendarInternal::Convert(int32_t era, const DateRecordCommon& date) {
+  // Need to reset the Calendar since the fieldDifference has side effect
+  calendar_->clear();
+  calendar_->set(UCAL_ERA, era);
+  calendar_->set(date.year, date.month - 1, date.day);
+  UErrorCode status = U_ZERO_ERROR;
+  double ms = calendar_->getTime(status);
+  CHECK(U_SUCCESS(status));
+  // Side effect cause out of sync.
+  out_of_sync_ = true;
+  return ms;
+}
+
+inline int32_t CalendarInternal::Get(const DateRecordCommon& iso,
+                                     UCalendarDateFields field) {
+  SyncCachedTime(iso);
+  UErrorCode status = U_ZERO_ERROR;
+  int32_t result = calendar_->get(field, status);
+  CHECK(U_SUCCESS(status));
+  return result;
+}
+
+inline int32_t CalendarInternal::GetActualMaximum(const DateRecordCommon& iso,
+                                                  UCalendarDateFields field,
+                                                  int32_t offset) {
+  SyncCachedTime(iso);
+  UErrorCode status = U_ZERO_ERROR;
+  int32_t result = calendar_->getActualMaximum(field, status);
+  CHECK(U_SUCCESS(status));
+  return result + offset;
+}
+
+inline int32_t CalendarInternal::MonthsInYear(const DateRecordCommon& iso) {
+  // TODO(ftang) this is correct for calendar except Chinese, Dangi,
+  // and Hebrew. Fix Chinese, Dangi and Hebrew calendar by using
+  // UCAL_ORDINAL_MONTH once it is added into ICU.
+  return GetActualMaximum(iso, UCAL_MONTH, 1);
+}
+
+inline void CalendarInternal::SyncCachedTime(const DateRecordCommon& iso) {
+  if ((!out_of_sync_) &&
+      (iso.year != cached_.year || iso.month != cached_.month ||
+       iso.day != cached_.day)) {
+    out_of_sync_ = true;
+  }
+  if (out_of_sync_) {
+    UErrorCode status = U_ZERO_ERROR;
+    calendar_->setTime(MakeDate(MakeDay(iso.year, iso.month, iso.day), 0),
+                       status);
+    CHECK(U_SUCCESS(status));
+    cached_ = iso;
+    out_of_sync_ = false;
+  }
+}
+
+DateDurationRecord CalendarInternal::Difference(const DateRecordCommon& date1,
+                                                const DateRecordCommon& date2,
+                                                Unit largest_unit) {
+  SyncCachedTime({date1.year, date1.month - 1, date1.day});
+  double ms2 = MakeDate(MakeDay(date2.year, date2.month - 1, date2.day), 0);
+  DateDurationRecord result = {0, 0, 0, 0};
+  UErrorCode status = U_ZERO_ERROR;
+  switch (largest_unit) {
+    case Unit::kYear:
+      result = {static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_YEAR, status)),
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_MONTH, status)),
+                0,  // weeks
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_DATE, status))};
+      break;
+    case Unit::kMonth:
+      result = {0,  // years
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_MONTH, status)),
+                0,  // weeks
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_DATE, status))};
+      break;
+    case Unit::kWeek:
+      result = {0,  // years
+                0,  // months
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_WEEK_OF_YEAR, status)),
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_DATE, status))};
+      break;
+    case Unit::kDay:
+      result = {0,  // years
+                0,  // months
+                0,  // weeks
+                static_cast<double>(
+                    calendar_->fieldDifference(ms2, UCAL_DATE, status))};
+      break;
+    default:
+      UNREACHABLE();
+  }
+  CHECK(U_SUCCESS(status));
+  // Side effect cause out of sync.
+  out_of_sync_ = true;
+  return result;
+}
+
+double CalendarInternal::Add(const DateRecordCommon& date,
+                             const DateDurationRecord& duration,
+                             ShowOverflow overflow) {
+  SyncCachedTime({date.year, date.month - 1, date.day});
+  UErrorCode status = U_ZERO_ERROR;
+  if (duration.years != 0) {
+    calendar_->add(UCAL_YEAR, duration.years, status);
+  }
+  if (duration.months != 0) {
+    calendar_->add(UCAL_MONTH, duration.months, status);
+  }
+  if (duration.weeks != 0) {
+    calendar_->add(UCAL_WEEK_OF_YEAR, duration.weeks, status);
+  }
+  if (duration.days != 0) {
+    calendar_->add(UCAL_DAY_OF_YEAR, duration.days, status);
+  }
+  double ms = calendar_->getTime(status);
+  CHECK(U_SUCCESS(status));
+  // Side effect cause out of sync.
+  out_of_sync_ = true;
+  return ms;
+}
+
+bool CalendarInternal::IsInLeapYear(const DateRecordCommon& iso) {
+  // TODO(ftang) this is correct for calendar except Chinese, Dangi,
+  // and Hebrew. Fix Chinese, Dangi and Hebrew calendar by using
+  // inTemporalLeapYear() once it is added into ICU.
+  return DaysInYear(iso) == 366;
+}
+
+std::string CalendarInternal::MonthCode(const DateRecordCommon& iso) {
+  // TODO(ftang) this is correct for calendar except Chinese, Dangi,
+  // and Hebrew. Fix Chinese, Dangi and Hebrew calendar by using
+  // getTemporalMonthCode() once it is added into ICU.
+  int32_t month = Month(iso);
+  std::string code("M");
+  if (month < 10) {
+    code.append("0");
+  } else {
+    code.append("1");
+    month -= 10;
+  }
+  code += ('0' + month);
+  return code;
+}
+
+#else   // V8_INTL_SUPPORT
+class CalendarInternal {
+ public:
+  CalendarInternal() {}
+  virtual ~CalendarInternal() = default;
+};
+#endif  // V8_INTL_SUPPORT
+
+namespace {
 // #sec-temporal-createtemporalcalendar
 MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
@@ -514,14 +740,45 @@ MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
   // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget,
   // "%Temporal.Calendar.prototype%", « [[InitializedTemporalCalendar]],
   // [[Identifier]] »).
-  int32_t index = CalendarIndex(isolate, identifier);
 
+  CalendarInternal* internal = nullptr;
+#ifdef V8_INTL_SUPPORT
+  std::pair<int32_t, std::string> index_and_name =
+      CalendarIndexAndName(isolate, identifier);
+  int32_t index = index_and_name.first;
+  if (index > 0) {
+    // Throw on "chinese", "dangi", and "hebrew" calendar until the new APIs
+    // (inTemporalLeapYear(), getTemporalMonthCode(), setTemporalMonthCode(),
+    // and UCAL_ORDINAL_MONTH) needed are added into ICU.
+    // TODO(ftang) remove the following if throw once we use the new API.
+    if (index_and_name.second == "chinese" ||
+        index_and_name.second == "dangi" || index_and_name.second == "hebrew") {
+      THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
+                      JSTemporalCalendar);
+    }
+
+    UErrorCode status = U_ZERO_ERROR;
+    icu::Calendar* icu_calendar =
+        icu::Calendar::createInstance(index_and_name.second.c_str(), status);
+    if (U_FAILURE(status) || icu_calendar == nullptr) {
+      delete icu_calendar;
+      THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
+                      JSTemporalCalendar);
+    }
+    internal = new CalendarInternal(index, icu_calendar);
+  }
+#endif
   ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
                                    JSTemporalCalendar)
 
-  object->set_flags(0);
   // 4. Set object.[[Identifier]] to identifier.
-  object->set_calendar_index(index);
+  if (internal == nullptr) {
+    object->set_internal(*isolate->factory()->undefined_value());
+  } else {
+    Handle<Managed<CalendarInternal>> managed_internal =
+        Managed<CalendarInternal>::FromRawPtr(isolate, 0, internal);
+    object->set_internal(*managed_internal);
+  }
   // 5. Return object.
   return object;
 }
@@ -4303,7 +4560,8 @@ class CalendarMap final {
       if (strcmp(item, "iso8601") != 0) {
         const char* type = uloc_toUnicodeLocaleType("ca", item);
         calendar_ids.push_back(type);
-        calendar_id_indices.insert({type, i++});
+        calendar_id_indices.insert({type, i});
+        i++;
       }
     }
   }
@@ -4327,6 +4585,10 @@ class CalendarMap final {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CalendarMap, GetCalendarMap)
 
+std::string CalendarIndexToName(int32_t index) {
+  return GetCalendarMap()->Id(index);
+}
+
 // #sec-temporal-isbuiltincalendar
 bool IsBuiltinCalendar(Isolate* isolate, const std::string& id) {
   return GetCalendarMap()->Contains(id);
@@ -4336,13 +4598,11 @@ bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
   return IsBuiltinCalendar(isolate, id->ToCString().get());
 }
 
-Handle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
-  return isolate->factory()->NewStringFromAsciiChecked(
-      GetCalendarMap()->Id(index).c_str());
-}
-
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id) {
-  return GetCalendarMap()->Index(id->ToCString().get());
+std::pair<int32_t, std::string> CalendarIndexAndName(Isolate* isolate,
+                                                     Handle<String> id) {
+  std::string code(id->ToCString().get());
+  return std::pair<int32_t, std::string>(GetCalendarMap()->Index(code.c_str()),
+                                         std::move(code));
 }
 
 bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone) {
@@ -4355,10 +4615,6 @@ Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
 }
 
 #else   // V8_INTL_SUPPORT
-Handle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
-  DCHECK_EQ(index, 0);
-  return isolate->factory()->iso8601_string();
-}
 
 // #sec-temporal-isbuiltincalendar
 bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
@@ -4367,7 +4623,6 @@ bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
   return isolate->factory()->iso8601_string()->Equals(*id);
 }
 
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id) { return 0; }
 // #sec-isvalidtimezonename
 bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone) {
   return IsUTC(isolate, time_zone);
@@ -5610,15 +5865,16 @@ bool IsValidDuration(Isolate* isolate, const DurationRecord& dur) {
 }
 
 // #sec-temporal-isisoleapyear
-bool IsISOLeapYear(Isolate* isolate, int32_t year) {
-  TEMPORAL_ENTER_FUNC();
-
+inline bool IsISOLeapYear(Isolate* isolate, int32_t year) {
   // 1. Assert: year is an integer.
   // 2. If year modulo 4 ≠ 0, return false.
   // 3. If year modulo 400 = 0, return true.
   // 4. If year modulo 100 = 0, return false.
   // 5. Return true.
   return isolate->date_cache()->IsLeap(year);
+}
+inline bool IsISOLeapYear(Isolate* isolate, const DateRecordCommon& iso) {
+  return IsISOLeapYear(isolate, iso.year);
 }
 
 // #sec-temporal-isodaysinmonth
@@ -5638,6 +5894,25 @@ int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month) {
   return IsISOLeapYear(isolate, year) ? 29 : 28;
   // 6. Return 28.
 }
+inline int32_t ISODaysInMonth(Isolate* isolate, const DateRecordCommon& iso) {
+  return ISODaysInMonth(isolate, iso.year, iso.month);
+}
+inline int32_t ISOYear(Isolate* isolate, const DateRecordCommon& iso) {
+  return iso.year;
+}
+inline int32_t ISOMonth(Isolate* isolate, const DateRecordCommon& iso) {
+  return iso.month;
+}
+inline int32_t ISODay(Isolate* isolate, const DateRecordCommon& iso) {
+  return iso.day;
+}
+
+Handle<String> ISOMonthCode(Isolate* isolate, const DateRecordCommon& iso) {
+  IncrementalStringBuilder builder(isolate);
+  builder.AppendCString((iso.month < 10) ? "M0" : "M");
+  builder.AppendInt(iso.month);
+  return builder.Finish().ToHandleChecked();
+}
 
 // #sec-temporal-isodaysinyear
 int32_t ISODaysInYear(Isolate* isolate, int32_t year) {
@@ -5648,6 +5923,9 @@ int32_t ISODaysInYear(Isolate* isolate, int32_t year) {
   // a. Return 366.
   // 3. Return 365.
   return IsISOLeapYear(isolate, year) ? 366 : 365;
+}
+int32_t ISODaysInYear(Isolate* isolate, const DateRecordCommon& iso) {
+  return ISODaysInYear(isolate, iso.year);
 }
 
 bool IsValidTime(Isolate* isolate, const TimeRecordCommon& time) {
@@ -6328,6 +6606,145 @@ MaybeHandle<String> JSTemporalDuration::ToLocaleString(
   return TemporalDurationToString(isolate, duration, Precision::kAuto);
 }
 
+namespace {
+
+inline int32_t Return7(Isolate*, const DateRecordCommon&) { return 7; }
+inline int32_t Return12(Isolate*, const DateRecordCommon&) { return 12; }
+
+#ifdef V8_INTL_SUPPORT
+// « "day", "era", "eraYear", "month", "monthCode", "year" »
+Handle<FixedArray> DayEraEraYearMonthMonthCodeYearFixedArray(Isolate* isolate) {
+  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(6);
+  field_names->set(0, ReadOnlyRoots(isolate).day_string());
+  field_names->set(1, ReadOnlyRoots(isolate).era_string());
+  field_names->set(2, ReadOnlyRoots(isolate).eraYear_string());
+  field_names->set(3, ReadOnlyRoots(isolate).month_string());
+  field_names->set(4, ReadOnlyRoots(isolate).monthCode_string());
+  field_names->set(5, ReadOnlyRoots(isolate).year_string());
+  return field_names;
+}
+
+// « ""era", "eraYear", "month", "monthCode", "year" »
+Handle<FixedArray> EraEraYearMonthMonthCodeYearFixedArray(Isolate* isolate) {
+  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(5);
+  field_names->set(0, ReadOnlyRoots(isolate).era_string());
+  field_names->set(1, ReadOnlyRoots(isolate).eraYear_string());
+  field_names->set(2, ReadOnlyRoots(isolate).month_string());
+  field_names->set(3, ReadOnlyRoots(isolate).monthCode_string());
+  field_names->set(4, ReadOnlyRoots(isolate).year_string());
+  return field_names;
+}
+
+// #sec-temporal-calendardatetoiso
+DateRecordCommon CalendarDateToISO(Isolate* isolate, CalendarInternal* internal,
+                                   Handle<JSReceiver> fields,
+                                   ShowOverflow overflow) {
+  CHECK_NOT_NULL(internal);
+  UNIMPLEMENTED();
+  // TODO(ftang)
+}
+
+// #sec-temporal-calendardateaddition
+DateRecordCommon CalendarDateAddition(Isolate* isolate,
+                                      CalendarInternal* internal,
+                                      const DateRecordCommon& date,
+                                      const DateDurationRecord& duration,
+                                      ShowOverflow overflow) {
+  CHECK_NOT_NULL(internal);
+  double time_ms = internal->Add(date, duration, overflow);
+  int const days_from_ms = isolate->date_cache()->DaysFromTime(time_ms);
+  DateRecordCommon result;
+  isolate->date_cache()->YearMonthDayFromDays(days_from_ms, &result.year,
+                                              &result.month, &result.day);
+  result.month += 1;
+  return result;
+}
+
+// #sec-temporal-calendardateaddition
+DateDurationRecord CalendarDateDifference(Isolate* isolate,
+                                          CalendarInternal* internal,
+                                          const DateRecordCommon& date1,
+                                          const DateRecordCommon& date2,
+                                          Unit largest_unit) {
+  CHECK_NOT_NULL(internal);
+  return internal->Difference(date1, date2, largest_unit);
+}
+
+#endif  //  V8_INTL_SUPPORT
+#define FOR_EACH(V) \
+  V(Year)           \
+  V(Month)          \
+  V(Day)            \
+  V(DayOfWeek)      \
+  V(DayOfYear)      \
+  V(DaysInWeek)     \
+  V(DaysInMonth)    \
+  V(DaysInYear)     \
+  V(MonthsInYear)
+// TODO(ftang) Add V(WeekOfYEar) after check code for week of year.
+
+#ifdef V8_INTL_SUPPORT
+#define DEFINE_CALEDNAR_DATE_FUNC(Name)                            \
+  int32_t CalendarDate##Name(Isolate*, CalendarInternal* internal, \
+                             const DateRecordCommon& iso) {        \
+    CHECK_NOT_NULL(internal);                                      \
+    return internal->Name(iso);                                    \
+  }
+#else  // V8_INTL_SUPPORT
+#define DEFINE_CALEDNAR_DATE_FUNC(Name)                          \
+  inline int32_t CalendarDate##Name(Isolate*, CalendarInternal*, \
+                                    const DateRecordCommon&) {   \
+    UNREACHABLE();                                               \
+  }
+#endif  // V8_INTL_SUPPORT
+
+FOR_EACH(DEFINE_CALEDNAR_DATE_FUNC)
+#undef DEFINE_CALEDNAR_DATE_FUNC
+#undef FOR_EACH
+
+#ifdef V8_INTL_SUPPORT
+Handle<String> CalendarDateMonthCode(Isolate* isolate,
+                                     CalendarInternal* internal,
+                                     const DateRecordCommon& iso) {
+  CHECK_NOT_NULL(internal);
+  return isolate->factory()->NewStringFromAsciiChecked(
+      internal->MonthCode(iso).c_str());
+}
+
+bool CalendarDateInLeapYear(Isolate* isolate, CalendarInternal* internal,
+                            const DateRecordCommon& iso) {
+  CHECK_NOT_NULL(internal);
+  return internal->IsInLeapYear(iso);
+}
+
+Handle<Object> CalendarDateEra(Isolate* isolate, CalendarInternal* internal,
+                               const DateRecordCommon& iso) {
+  CHECK_NOT_NULL(internal);
+  UNIMPLEMENTED();
+}
+
+Handle<Object> CalendarDateEraYear(Isolate* isolate, CalendarInternal* internal,
+                                   const DateRecordCommon& iso) {
+  CHECK_NOT_NULL(internal);
+  UNIMPLEMENTED();
+}
+
+#else  // V8_INTL_SUPPORT
+
+Handle<String> CalendarDateMonthCode(Isolate* isolate,
+                                     CalendarInternal* internal,
+                                     const DateRecordCommon&) {
+  UNREACHABLE();
+}
+
+bool CalendarDateInLeapYear(Isolate* isolate, CalendarInternal* internal,
+                            const DateRecordCommon& iso) {
+  UNREACHABLE();
+}
+
+#endif  // V8_INTL_SUPPORT
+}  // namespace
+
 // #sec-temporal.calendar
 MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
@@ -6381,9 +6798,21 @@ bool IsPlainDatePlainDateTimeOrPlainYearMonth(
          temporal_date_like->IsJSTemporalPlainYearMonth();
 }
 
+bool IsNotPlainDatePlainDateTimeNorPlainYearMonth(
+    Handle<Object> temporal_date_like) {
+  return !IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like);
+}
+bool IsNotPlainDatePlainDateTimeNorPlainMonthDay(
+    Handle<Object> temporal_date_like) {
+  return !(temporal_date_like->IsJSTemporalPlainDate() ||
+           temporal_date_like->IsJSTemporalPlainDateTime() ||
+           temporal_date_like->IsJSTemporalPlainMonthDay());
+}
+
+bool Always(Handle<Object>) { return true; }
+
 // #sec-temporal-toisodayofweek
-int32_t ToISODayOfWeek(Isolate* isolate, int32_t year, int32_t month,
-                       int32_t day) {
+int32_t ToISODayOfWeek(Isolate* isolate, const DateRecordCommon& iso) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: year is an integer.
@@ -6398,7 +6827,8 @@ int32_t ToISODayOfWeek(Isolate* isolate, int32_t year, int32_t month,
   // days" because the number of days on the epoch (1970/1/1) should be 0,
   // not 1.
   int32_t weekday = isolate->date_cache()->Weekday(
-      isolate->date_cache()->DaysFromYearMonth(year, month - 1) + day - 1);
+      isolate->date_cache()->DaysFromYearMonth(iso.year, iso.month - 1) +
+      iso.day - 1);
   // Note: In ISO 8601, Sun: weekday=7 Mon: weekday=1
   // In DateCache API, Sun: weekday=0 Mon: weekday=1
   return weekday == 0 ? 7 : weekday;
@@ -6889,33 +7319,32 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. Set date to ? ToTemporalDate(date).
+  // 3. Set date to ? ToTemporalDate(date).
   Handle<JSTemporalPlainDate> date;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, date,
                              ToTemporalDate(isolate, date_obj, method_name),
                              JSTemporalPlainDate);
 
-  // 5. Set duration to ? ToTemporalDuration(duration).
+  // 4. Set duration to ? ToTemporalDuration(duration).
   Handle<JSTemporalDuration> duration;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, duration,
       temporal::ToTemporalDuration(isolate, duration_obj, method_name),
       JSTemporalPlainDate);
 
-  // 6. Set options to ? GetOptionsObject(options).
+  // 5. Set options to ? GetOptionsObject(options).
   Handle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
 
-  // 7. Let overflow be ? ToTemporalOverflow(options).
+  // 6. Let overflow be ? ToTemporalOverflow(options).
   ShowOverflow overflow;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
       Handle<JSTemporalPlainDate>());
 
-  // 8. Let balanceResult be ! BalanceDuration(duration.[[Days]],
+  // 7. Let balanceResult be ! BalanceDuration(duration.[[Days]],
   // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
   // duration.[[Milliseconds]], duration.[[Microseconds]],
   // duration.[[Nanoseconds]], "day").
@@ -6930,12 +7359,12 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
            duration->nanoseconds().Number()},
           method_name),
       Handle<JSTemporalPlainDate>());
-  DateRecordCommon result;
-  // If calendar.[[Identifier]] is "iso8601", then
-  if (calendar->calendar_index() == 0) {
+  // 8. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
     // 9. Let result be ? AddISODate(date.[[ISOYear]], date.[[ISOMonth]],
     // date.[[ISODay]], duration.[[Years]], duration.[[Months]],
     // duration.[[Weeks]], balanceResult.[[Days]], overflow).
+    DateRecordCommon result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
         AddISODate(isolate,
@@ -6944,206 +7373,180 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
                     duration->weeks().Number(), balance_result.days},
                    overflow),
         Handle<JSTemporalPlainDate>());
-  } else {
-#ifdef V8_INTL_SUPPORT
-    // TODO(ftang) add code for other calendar.
-    UNIMPLEMENTED();
-#else   // V8_INTL_SUPPORT
-    UNREACHABLE();
-#endif  // V8_INTL_SUPPORT
+    // 10. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
+    // result.[[Day]], calendar).
+    return CreateTemporalDate(isolate, result, calendar);
   }
+#ifdef V8_INTL_SUPPORT
+  // a. a. Let balanceDuration be ! CreateDateDurationRecord(duration.[[Years]],
+  // duration.[[Months]], duration.[[Weeks]], balanceResult.[[Days]]).
+  DateDurationRecord balance_duration =
+      DateDurationRecord::Create(
+          isolate, duration->years().Number(), duration->months().Number(),
+          duration->weeks().Number(), balance_result.days)
+          .ToChecked();
+  // b. Let result be ! CalendarDateAddition(calendar, date, balanceDuration,
+  // overflow).
+  CHECK(calendar->internal().IsForeign());
+  CalendarInternal* internal =
+      Managed<CalendarInternal>::cast(calendar->internal()).raw();
+  CHECK_NOT_NULL(internal);
+  DateRecordCommon result = CalendarDateAddition(
+      isolate, internal, {date->iso_year(), date->iso_month(), date->iso_day()},
+      balance_duration, overflow);
   // 10. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
   // result.[[Day]], calendar).
   return CreateTemporalDate(isolate, result, calendar);
+#else   // V8_INTL_SUPPORT
+  UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
 }
+
+namespace {
+
+DateRecordCommon GetISOFieldsFromTemporalObject(Handle<Object> temporal) {
+  if (temporal->IsJSTemporalPlainDate()) {
+    Handle<JSTemporalPlainDate> date =
+        Handle<JSTemporalPlainDate>::cast(temporal);
+    return {date->iso_year(), date->iso_month(), date->iso_day()};
+  }
+  if (temporal->IsJSTemporalPlainDateTime()) {
+    Handle<JSTemporalPlainDateTime> date_time =
+        Handle<JSTemporalPlainDateTime>::cast(temporal);
+    return {date_time->iso_year(), date_time->iso_month(),
+            date_time->iso_day()};
+  }
+  if (temporal->IsJSTemporalPlainYearMonth()) {
+    Handle<JSTemporalPlainYearMonth> year_month =
+        Handle<JSTemporalPlainYearMonth>::cast(temporal);
+    return {year_month->iso_year(), year_month->iso_month(),
+            year_month->iso_day()};
+  }
+  if (temporal->IsJSTemporalPlainMonthDay()) {
+    Handle<JSTemporalPlainMonthDay> month_day =
+        Handle<JSTemporalPlainMonthDay>::cast(temporal);
+    return {month_day->iso_year(), month_day->iso_month(),
+            month_day->iso_day()};
+  }
+  UNREACHABLE();
+}
+
+template <typename T, T (*IsoFunc)(Isolate*, const DateRecordCommon&),
+          T (*OtherFunc)(Isolate*, CalendarInternal*, const DateRecordCommon&)>
+T CallISOOrOtherCalendarFunction(Isolate* isolate,
+                                 Handle<JSTemporalCalendar> calendar,
+                                 Handle<Object> temporal) {
+  DateRecordCommon iso = GetISOFieldsFromTemporalObject(temporal);
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
+    return IsoFunc(isolate, iso);
+  } else {
+    CHECK(calendar->internal().IsForeign());
+    CalendarInternal* internal =
+        Managed<CalendarInternal>::cast(calendar->internal()).raw();
+    CHECK_NOT_NULL(internal);
+    return OtherFunc(isolate, internal, iso);
+  }
+}
+
+template <typename T, T (*IsoFunc)(Isolate*, const DateRecordCommon&),
+          T (*OtherFunc)(Isolate*, CalendarInternal*, const DateRecordCommon&)>
+MaybeHandle<Smi> CalendarProcessToSmi(Isolate* isolate,
+                                      Handle<JSTemporalCalendar> calendar,
+                                      Handle<Object> temporal,
+                                      bool (*CondFunc)(Handle<Object>),
+                                      const char* method_name) {
+  if (CondFunc(temporal)) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, temporal, ToTemporalDate(isolate, temporal, method_name), Smi);
+  }
+  return handle(
+      Smi::FromInt(CallISOOrOtherCalendarFunction<int32_t, IsoFunc, OtherFunc>(
+          isolate, calendar, temporal)),
+      isolate);
+}
+
+#ifdef V8_INTL_SUPPORT
+inline Handle<Object> ReturnUndefined(Isolate* isolate,
+                                      const DateRecordCommon&) {
+  return isolate->factory()->undefined_value();
+}
+
+template <typename T,
+          T (*OtherFunc)(Isolate*, CalendarInternal*, const DateRecordCommon&)>
+MaybeHandle<Object> CalendarProcessToObject(Isolate* isolate,
+                                            Handle<JSTemporalCalendar> calendar,
+                                            Handle<Object> temporal,
+                                            bool (*CondFunc)(Handle<Object>),
+                                            const char* method_name) {
+  if (CondFunc(temporal)) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, temporal, ToTemporalDate(isolate, temporal, method_name), Smi);
+  }
+  return CallISOOrOtherCalendarFunction<Handle<Object>, ReturnUndefined,
+                                        OtherFunc>(isolate, calendar, temporal);
+}
+
+#endif  // V8_INTL_SUPPORT
+
+}  // namespace
 
 // #sec-temporal.calendar.prototype.daysinyear
 MaybeHandle<Smi> JSTemporalCalendar::DaysInYear(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]] or
-  // [[InitializedTemporalYearMonth]] internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.daysInYear"),
-        Smi);
-  }
-
-  // a. Let daysInYear be ! ISODaysInYear(temporalDateLike.[[ISOYear]]).
-  int32_t year;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
-  }
-  int32_t days_in_year = ISODaysInYear(isolate, year);
-  // 6. Return 𝔽(daysInYear).
-  return handle(Smi::FromInt(days_in_year), isolate);
+  return CalendarProcessToSmi<int32_t, ISODaysInYear, CalendarDateDaysInYear>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainYearMonth,
+      "Temporal.Calendar.prototype.daysInYear");
 }
 
 // #sec-temporal.calendar.prototype.daysinmonth
 MaybeHandle<Smi> JSTemporalCalendar::DaysInMonth(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1 Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]] or
-  // [[InitializedTemporalYearMonth]] internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.daysInMonth"),
-        Smi);
-  }
-
-  // 5. Return 𝔽(! ISODaysInMonth(temporalDateLike.[[ISOYear]],
-  // temporalDateLike.[[ISOMonth]])).
-  int32_t year;
-  int32_t month;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
-    month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
-    month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
-  }
-  return handle(Smi::FromInt(ISODaysInMonth(isolate, year, month)), isolate);
+  return CalendarProcessToSmi<int32_t, ISODaysInMonth, CalendarDateDaysInMonth>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainYearMonth,
+      "Temporal.Calendar.prototype.daysInMonth");
 }
 
 // #sec-temporal.calendar.prototype.year
 MaybeHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
                                           Handle<JSTemporalCalendar> calendar,
                                           Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
-  // or [[InitializedTemporalYearMonth]]
-  // internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.year"),
-        Smi);
-  }
-
-  // a. Let year be ! ISOYear(temporalDateLike).
-  int32_t year;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
-  }
-
-  // 6. Return 𝔽(year).
-  return handle(Smi::FromInt(year), isolate);
+  return CalendarProcessToSmi<int32_t, ISOYear, CalendarDateYear>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainYearMonth,
+      "Temporal.Calendar.prototype.year");
 }
 
 // #sec-temporal.calendar.prototype.dayofyear
 MaybeHandle<Smi> JSTemporalCalendar::DayOfYear(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temporal_date,
-      ToTemporalDate(isolate, temporal_date_like,
-                     "Temporal.Calendar.prototype.dayOfYear"),
-      Smi);
-  // a. Let value be ! ToISODayOfYear(temporalDate.[[ISOYear]],
-  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
-  int32_t value = ToISODayOfYear(
-      isolate, {temporal_date->iso_year(), temporal_date->iso_month(),
-                temporal_date->iso_day()});
-  return handle(Smi::FromInt(value), isolate);
+  return CalendarProcessToSmi<int32_t, ToISODayOfYear, CalendarDateDayOfYear>(
+      isolate, calendar, temporal_date_like, Always,
+      "Temporal.Calendar.prototype.dayOfYear");
 }
 
 // #sec-temporal.calendar.prototype.dayofweek
 MaybeHandle<Smi> JSTemporalCalendar::DayOfWeek(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temporal_date,
-      ToTemporalDate(isolate, temporal_date_like,
-                     "Temporal.Calendar.prototype.dayOfWeek"),
-      Smi);
-  // a. Let value be ! ToISODayOfWeek(temporalDate.[[ISOYear]],
-  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
-  int32_t value =
-      ToISODayOfWeek(isolate, temporal_date->iso_year(),
-                     temporal_date->iso_month(), temporal_date->iso_day());
-  return handle(Smi::FromInt(value), isolate);
+  return CalendarProcessToSmi<int32_t, ToISODayOfWeek, CalendarDateDayOfWeek>(
+      isolate, calendar, temporal_date_like, Always,
+      "Temporal.Calendar.prototype.dayOfWeek");
 }
 
 // #sec-temporal.calendar.prototype.monthsinyear
 MaybeHandle<Smi> JSTemporalCalendar::MonthsInYear(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]], or
-  // [[InitializedTemporalYearMonth]] internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.monthsInYear"),
-        Smi);
-  }
-
-  // a. a. Let monthsInYear be 12.
-  int32_t months_in_year = 12;
-  // 6. Return 𝔽(monthsInYear).
-  return handle(Smi::FromInt(months_in_year), isolate);
+  return CalendarProcessToSmi<int32_t, Return12, CalendarDateMonthsInYear>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainYearMonth,
+      "Temporal.Calendar.prototype.monthsInYear");
 }
 
 // #sec-temporal.calendar.prototype.inleapyear
@@ -7157,7 +7560,7 @@ MaybeHandle<Oddball> JSTemporalCalendar::InLeapYear(
   // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
   // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]], or
   // [[InitializedTemporalYearMonth]] internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
+  if (IsNotPlainDatePlainDateTimeNorPlainYearMonth(temporal_date_like)) {
     // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, temporal_date_like,
@@ -7166,38 +7569,19 @@ MaybeHandle<Oddball> JSTemporalCalendar::InLeapYear(
         Oddball);
   }
 
-  // a. Let inLeapYear be ! IsISOLeapYear(temporalDateLike.[[ISOYear]]).
-  int32_t year;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
-  }
-  return isolate->factory()->ToBoolean(IsISOLeapYear(isolate, year));
+  bool in_leap_year = CallISOOrOtherCalendarFunction<bool, IsISOLeapYear,
+                                                     CalendarDateInLeapYear>(
+      isolate, calendar, temporal_date_like);
+  return isolate->factory()->ToBoolean(in_leap_year);
 }
 
 // #sec-temporal.calendar.prototype.daysinweek
 MaybeHandle<Smi> JSTemporalCalendar::DaysInWeek(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. Perform ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> date;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, date,
-      ToTemporalDate(isolate, temporal_date_like,
-                     "Temporal.Calendar.prototype.daysInWeek"),
-      Smi);
-  // 5. Return 7𝔽.
-  return handle(Smi::FromInt(7), isolate);
+  return CalendarProcessToSmi<int32_t, Return7, CalendarDateDaysInWeek>(
+      isolate, calendar, temporal_date_like, Always,
+      "Temporal.Calendar.prototype.daysInWeek");
 }
 
 // #sec-temporal.calendar.prototype.datefromfields
@@ -7207,8 +7591,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(fields) is not Object, throw a TypeError exception.
+  // 3. If Type(fields) is not Object, throw a TypeError exception.
   const char* method_name = "Temporal.Calendar.prototype.dateFromFields";
   if (!fields_obj->IsJSReceiver()) {
     THROW_NEW_ERROR(isolate,
@@ -7219,12 +7602,13 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
   }
   Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
 
-  // 5. Set options to ? GetOptionsObject(options).
+  // 4. Set options to ? GetOptionsObject(options).
   Handle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
-  if (calendar->calendar_index() == 0) {
+  // 5. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
     // 6. Let result be ? ISODateFromFields(fields, options).
     DateRecordCommon result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -7235,8 +7619,34 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
     // result.[[Day]], calendar).
     return CreateTemporalDate(isolate, result, calendar);
   }
-  // TODO(ftang) add intl implementation inside #ifdef V8_INTL_SUPPORT
+#ifdef V8_INTL_SUPPORT
+  // a. Let overflow be ? ToTemporalOverflow(options).
+  ShowOverflow overflow;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
+      Handle<JSTemporalPlainDate>());
+  // b. Set fields to ? PrepareTemporalFields(fields, « "day", "era", "eraYear",
+  // "month", "monthCode", "year" », « "day" »).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, fields,
+                            DayEraEraYearMonthMonthCodeYearFixedArray(isolate),
+                            RequiredFields::kDay),
+      JSTemporalPlainDate);
+  // c. Let result be ! CalendarDateToISO(calendar.[[Identifier]], fields,
+  // overflow).
+  CHECK(calendar->internal().IsForeign());
+  CalendarInternal* internal =
+      Managed<CalendarInternal>::cast(calendar->internal()).raw();
+  CHECK_NOT_NULL(internal);
+  DateRecordCommon result =
+      CalendarDateToISO(isolate, internal, fields, overflow);
+  // 7. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
+  // result.[[Day]], calendar).
+  return CreateTemporalDate(isolate, result, calendar);
+#else   // V8_INTL_SUPPORT
   UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
 }
 
 // #sec-temporal.calendar.prototype.mergefields
@@ -7258,7 +7668,7 @@ MaybeHandle<JSReceiver> JSTemporalCalendar::MergeFields(
                              Object::ToObject(isolate, additional_fields_obj),
                              JSReceiver);
   // 5. If calendar.[[Identifier]] is "iso8601", then
-  if (calendar->calendar_index() == 0) {
+  if (calendar->IsISO8601()) {
     // a. Return ? DefaultMergeFields(fields, additionalFields).
     return DefaultMergeFields(isolate, fields, additional_fields);
   }
@@ -7277,8 +7687,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. Set one to ? ToTemporalDate(one).
+  // 3. Set one to ? ToTemporalDate(one).
   Handle<JSTemporalPlainDate> one;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, one,
                              ToTemporalDate(isolate, one_obj, method_name),
@@ -7293,7 +7702,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalDuration);
-  // 7. Let largestUnit be ? ToLargestTemporalUnit(options, « "hour", "minute",
+  // 6. Let largestUnit be ? ToLargestTemporalUnit(options, « "hour", "minute",
   // "second", "millisecond", "microsecond", "nanosecond" », "auto", "day").
   Unit largest_unit;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -7306,17 +7715,44 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
           Unit::kAuto, Unit::kDay, method_name),
       Handle<JSTemporalDuration>());
 
-  // 8. Let result be ! DifferenceISODate(one.[[ISOYear]], one.[[ISOMonth]],
-  // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]],
-  // largestUnit).
-  DateDurationRecord result;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, result,
-      DifferenceISODate(isolate,
-                        {one->iso_year(), one->iso_month(), one->iso_day()},
-                        {two->iso_year(), two->iso_month(), two->iso_day()},
-                        largest_unit, method_name),
-      Handle<JSTemporalDuration>());
+  // 7. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
+    // 8. Let result be ! DifferenceISODate(one.[[ISOYear]], one.[[ISOMonth]],
+    // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]],
+    // largestUnit).
+    DateDurationRecord result;
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result,
+        DifferenceISODate(isolate,
+                          {one->iso_year(), one->iso_month(), one->iso_day()},
+                          {two->iso_year(), two->iso_month(), two->iso_day()},
+                          largest_unit, method_name),
+        Handle<JSTemporalDuration>());
+
+    // 9. Return ! CreateTemporalDuration(result.[[Years]], result.[[Months]],
+    // result.[[Weeks]], result.[[Days]], 0, 0, 0, 0, 0, 0).
+    return CreateTemporalDuration(isolate, {result.years,
+                                            result.months,
+                                            result.weeks,
+                                            {result.days, 0, 0, 0, 0, 0, 0}});
+  }
+#ifdef V8_INTL_SUPPORT
+  // a. Let result be ! CalendarDateDifference(calendar.[[Identifier]], one,
+  // two, largestUnit).
+  CHECK(calendar->internal().IsForeign());
+  CalendarInternal* internal =
+      Managed<CalendarInternal>::cast(calendar->internal()).raw();
+  CHECK_NOT_NULL(internal);
+  DateDurationRecord result = CalendarDateDifference(
+      isolate, internal, {one->iso_year(), one->iso_month(), one->iso_day()},
+      {two->iso_year(), two->iso_month(), two->iso_day()}, largest_unit);
+  // b. Assert: ! IsValidDuration(result.[[Years]], result.[[Months]],
+  // result.[[Weeks]], result.[[Days]], 0, 0, 0, 0, 0, 0) is true.
+  DurationRecord record = {result.years,
+                           result.months,
+                           result.weeks,
+                           {result.days, 0, 0, 0, 0, 0, 0}};
+  CHECK(IsValidDuration(isolate, record));
 
   // 9. Return ! CreateTemporalDuration(result.[[Years]], result.[[Months]],
   // result.[[Weeks]], result.[[Days]], 0, 0, 0, 0, 0, 0).
@@ -7325,43 +7761,19 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
                                           result.weeks,
                                           {result.days, 0, 0, 0, 0, 0, 0}})
       .ToHandleChecked();
+#else   // V8_INTL_SUPPORT
+  UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
 }
 
 // #sec-temporal.calendar.prototype.day
 MaybeHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
                                          Handle<JSTemporalCalendar> calendar,
                                          Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
-  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]] or [[InitializedTemporalMonthDay]]
-  // internal slot, then
-  if (!(temporal_date_like->IsJSTemporalPlainDate() ||
-        temporal_date_like->IsJSTemporalPlainDateTime() ||
-        temporal_date_like->IsJSTemporalPlainMonthDay())) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.day"),
-        Smi);
-  }
-
-  // 5. Let day be ! ISODay(temporalDateLike).
-  int32_t day;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    day = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_day();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    day = Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_day();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainMonthDay());
-    day = Handle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_day();
-  }
-
-  // 6. Return 𝔽(day).
-  return handle(Smi::FromInt(day), isolate);
+  return CalendarProcessToSmi<int32_t, ISODay, CalendarDateDay>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainMonthDay,
+      "Temporal.Calendar.prototype.day");
 }
 
 // #sec-temporal.calendar.prototype.monthcode
@@ -7386,69 +7798,28 @@ MaybeHandle<String> JSTemporalCalendar::MonthCode(
         String);
   }
 
-  // 5. Return ! ISOMonthCode(temporalDateLike).
-  int32_t month;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
-  } else if (temporal_date_like->IsJSTemporalPlainMonthDay()) {
-    month =
-        Handle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_month();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
-  }
-  IncrementalStringBuilder builder(isolate);
-  builder.AppendCharacter('M');
-  if (month < 10) {
-    builder.AppendCharacter('0');
-  }
-  builder.AppendInt(month);
-
-  return builder.Finish();
+  return CallISOOrOtherCalendarFunction<Handle<String>, ISOMonthCode,
+                                        CalendarDateMonthCode>(
+      isolate, calendar, temporal_date_like);
 }
 
 // #sec-temporal.calendar.prototype.month
 MaybeHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
                                            Handle<JSTemporalCalendar> calendar,
                                            Handle<Object> temporal_date_like) {
-  // 4. If Type(temporalDateLike) is Object and temporalDateLike has an
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. If Type(temporalDateLike) is Object and temporalDateLike has an
   // [[InitializedTemporalMonthDay]] internal slot, then
   if (temporal_date_like->IsJSTemporalPlainMonthDay()) {
     // a. Throw a TypeError exception.
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), Smi);
   }
-  // 5. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
-  // or [[InitializedTemporalYearMonth]]
-  // internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.month"),
-        Smi);
-  }
-
-  // 6. Return ! ISOMonth(temporalDateLike).
-  int32_t month;
-  if (temporal_date_like->IsJSTemporalPlainDate()) {
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
-  } else if (temporal_date_like->IsJSTemporalPlainDateTime()) {
-    month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
-  } else {
-    DCHECK(temporal_date_like->IsJSTemporalPlainYearMonth());
-    month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
-  }
-
-  // 7. Return 𝔽(month).
-  return handle(Smi::FromInt(month), isolate);
+  return CalendarProcessToSmi<int32_t, ISOMonth, CalendarDateMonth>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainYearMonth,
+      "Temporal.Calendar.prototype.month");
 }
 
 // #sec-temporal.calendar.prototype.monthdayfromfields
@@ -7458,9 +7829,8 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
   const char* method_name = "Temporal.Calendar.prototype.monthDayFromFields";
-  // 4. If Type(fields) is not Object, throw a TypeError exception.
+  // 3. If Type(fields) is not Object, throw a TypeError exception.
   if (!fields_obj->IsJSReceiver()) {
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kCalledOnNonObject,
@@ -7469,13 +7839,14 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
                     JSTemporalPlainMonthDay);
   }
   Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
-  // 5. Set options to ? GetOptionsObject(options).
+  // 4. Set options to ? GetOptionsObject(options).
   Handle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainMonthDay);
-  // 6. Let result be ? ISOMonthDayFromFields(fields, options).
-  if (calendar->calendar_index() == 0) {
+  // 5. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
+    // 6. Let result be ? ISOMonthDayFromFields(fields, options).
     DateRecordCommon result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
@@ -7486,8 +7857,35 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
     return CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
                                   result.year);
   }
-  // TODO(ftang) add intl code inside #ifdef V8_INTL_SUPPORT
+#ifdef V8_INTL_SUPPORT
+  // a. Let overflow be ? ToTemporalOverflow(options).
+  ShowOverflow overflow;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
+      Handle<JSTemporalPlainMonthDay>());
+  // b. Set fields to ? PrepareTemporalFields(fields, « "day", "era", "eraYear",
+  // "month", "monthCode", "year" », « "day" »).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, fields,
+                            DayEraEraYearMonthMonthCodeYearFixedArray(isolate),
+                            RequiredFields::kDay),
+      JSTemporalPlainMonthDay);
+  // c. Let result be ! CalendarDateToISO(calendar.[[Identifier]], fields,
+  // overflow).
+  CHECK(calendar->internal().IsForeign());
+  CalendarInternal* internal =
+      Managed<CalendarInternal>::cast(calendar->internal()).raw();
+  CHECK_NOT_NULL(internal);
+  DateRecordCommon result =
+      CalendarDateToISO(isolate, internal, fields, overflow);
+  // 7. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
+  // result.[[Day]], calendar).
+  return CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
+                                result.year);
+#else   // V8_INTL_SUPPORT
   UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
 }
 
 // #sec-temporal.calendar.prototype.yearmonthfromfields
@@ -7497,9 +7895,8 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
-  // 3. Assert: calendar.[[Identifier]] is "iso8601".
   const char* method_name = "Temporal.Calendar.prototype.yearMonthFromFields";
-  // 4. If Type(fields) is not Object, throw a TypeError exception.
+  // 3. If Type(fields) is not Object, throw a TypeError exception.
   if (!fields_obj->IsJSReceiver()) {
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kCalledOnNonObject,
@@ -7508,13 +7905,14 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
                     JSTemporalPlainYearMonth);
   }
   Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
-  // 5. Set options to ? GetOptionsObject(options).
+  // 4. Set options to ? GetOptionsObject(options).
   Handle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainYearMonth);
-  // 6. Let result be ? ISOYearMonthFromFields(fields, options).
-  if (calendar->calendar_index() == 0) {
+  // 5. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->IsISO8601()) {
+    // 6. Let result be ? ISOYearMonthFromFields(fields, options).
     DateRecordCommon result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
@@ -7525,8 +7923,35 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
     return CreateTemporalYearMonth(isolate, result.year, result.month, calendar,
                                    result.day);
   }
-  // TODO(ftang) add intl code inside #ifdef V8_INTL_SUPPORT
+#ifdef V8_INTL_SUPPORT
+  // a. Let overflow be ? ToTemporalOverflow(options).
+  ShowOverflow overflow;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
+      Handle<JSTemporalPlainYearMonth>());
+  // b. Set fields to ? PrepareTemporalFields(fields, « "era", "eraYear",
+  // "month", "monthCode", "year" », « »).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, fields,
+                            EraEraYearMonthMonthCodeYearFixedArray(isolate),
+                            RequiredFields::kNone),
+      JSTemporalPlainYearMonth);
+  // c. Let result be ! CalendarDateToISO(calendar.[[Identifier]], fields,
+  // overflow).
+  CHECK(calendar->internal().IsForeign());
+  CalendarInternal* internal =
+      Managed<CalendarInternal>::cast(calendar->internal()).raw();
+  CHECK_NOT_NULL(internal);
+  DateRecordCommon result =
+      CalendarDateToISO(isolate, internal, fields, overflow);
+  // 7. Return ? CreateTemporalYearMonth(result.[[Year]], result.[[Month]],
+  // calendar, result.[[ReferenceISODay]]).
+  return CreateTemporalYearMonth(isolate, result.year, result.month, calendar,
+                                 result.day);
+#else   // V8_INTL_SUPPORT
   UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
 }
 
 #ifdef V8_INTL_SUPPORT
@@ -7534,62 +7959,20 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
 MaybeHandle<Object> JSTemporalCalendar::Era(Isolate* isolate,
                                             Handle<JSTemporalCalendar> calendar,
                                             Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
-  // or [[InitializedTemporalYearMonth]]
-  // internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.era"),
-        Object);
-  }
-  // 4. If calendar.[[Identifier]] is "iso8601", then
-  if (calendar->calendar_index() == 0) {
-    // a. Return undefined.
-    return isolate->factory()->undefined_value();
-  }
-  UNIMPLEMENTED();
-  // TODO(ftang) implement other calendars
-  // 5. Return ! CalendarDateEra(calendar.[[Identifier]], temporalDateLike).
+  return CalendarProcessToObject<Handle<Object>, CalendarDateEra>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainMonthDay,
+      "Temporal.Calendar.prototype.era");
 }
 
 // #sup-temporal.calendar.prototype.erayear
 MaybeHandle<Object> JSTemporalCalendar::EraYear(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     Handle<Object> temporal_date_like) {
-  // 1. Let calendar be the this value.
-  // 2. Perform ? RequireInternalSlot(calendar,
-  // [[InitializedTemporalCalendar]]).
-  // 3. If Type(temporalDateLike) is not Object or temporalDateLike does not
-  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
-  // or [[InitializedTemporalYearMonth]]
-  // internal slot, then
-  if (!IsPlainDatePlainDateTimeOrPlainYearMonth(temporal_date_like)) {
-    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, temporal_date_like,
-        ToTemporalDate(isolate, temporal_date_like,
-                       "Temporal.Calendar.prototype.eraYear"),
-        Object);
-  }
-  // 4. If calendar.[[Identifier]] is "iso8601", then
-  if (calendar->calendar_index() == 0) {
-    // a. Return undefined.
-    return isolate->factory()->undefined_value();
-  }
-  UNIMPLEMENTED();
-  // TODO(ftang) implement other calendars
-  // 5. Let eraYear be ! CalendarDateEraYear(calendar.[[Identifier]],
-  // temporalDateLike).
-  // 6. If eraYear is undefined, then
-  // a. Return undefined.
-  // 7. Return 𝔽(eraYear).
+  return CalendarProcessToObject<Handle<Object>, CalendarDateEraYear>(
+      isolate, calendar, temporal_date_like,
+      IsNotPlainDatePlainDateTimeNorPlainMonthDay,
+      "Temporal.Calendar.prototype.eraYear");
 }
 
 #endif  // V8_INTL_SUPPORT
@@ -7598,7 +7981,17 @@ MaybeHandle<Object> JSTemporalCalendar::EraYear(
 MaybeHandle<String> JSTemporalCalendar::ToString(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
     const char* method_name) {
-  return CalendarIdentifier(isolate, calendar->calendar_index());
+#ifdef V8_INTL_SUPPORT
+  if (calendar->internal().IsForeign()) {
+    CalendarInternal* internal =
+        Managed<CalendarInternal>::cast(calendar->internal()).raw();
+    CHECK_NOT_NULL(internal);
+    return isolate->factory()->NewStringFromAsciiChecked(
+        internal->Id().c_str());
+  }
+#endif  // V8_INTL_SUPPORT
+  CHECK(calendar->internal().IsUndefined());
+  return isolate->factory()->iso8601_string();
 }
 
 // #sec-temporal.now.timezone

@@ -7,6 +7,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/managed.h"
 #include "src/objects/objects.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -14,6 +15,8 @@
 
 namespace v8 {
 namespace internal {
+
+class CalendarInternal;
 
 #include "torque-generated/src/objects/js-temporal-objects-tq.inc"
 
@@ -152,11 +155,11 @@ class JSTemporalCalendar
       Handle<Object> temporal_date_like);
 #endif  // V8_INTL_SUPPORT
 
+  bool IsISO8601() const;
+
   DECL_PRINTER(JSTemporalCalendar)
 
-  DEFINE_TORQUE_GENERATED_JS_TEMPORAL_CALENDAR_FLAGS()
-
-  DECL_INT_ACCESSORS(calendar_index)
+  DECL_ACCESSORS(internal, Object)
 
   TQ_OBJECT_CONSTRUCTORS(JSTemporalCalendar)
 };
