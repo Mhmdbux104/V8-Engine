@@ -78,7 +78,7 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   static void MoveTracedReference(Address** from, Address** to);
   static void CopyTracedReference(const Address* const* from, Address** to);
   static void DestroyTracedReference(Address* location);
-  static void MarkTraced(Address* location);
+  static void MarkTraced(Address* location, bool main_thread = true);
 
   V8_INLINE static Object Acquire(Address* location);
 

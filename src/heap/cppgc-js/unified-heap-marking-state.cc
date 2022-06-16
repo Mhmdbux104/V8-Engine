@@ -11,12 +11,14 @@ namespace v8 {
 namespace internal {
 
 UnifiedHeapMarkingState::UnifiedHeapMarkingState(
-    Heap* heap, MarkingWorklists::Local* local_marking_worklist)
+    Heap* heap, MarkingWorklists::Local* local_marking_worklist,
+    bool concurrent_marking_state)
     : heap_(heap),
       marking_state_(heap_ ? heap_->mark_compact_collector()->marking_state()
                            : nullptr),
       local_marking_worklist_(local_marking_worklist),
-      track_retaining_path_(FLAG_track_retaining_path) {
+      track_retaining_path_(FLAG_track_retaining_path),
+      concurrent_marking_state_(concurrent_marking_state) {
   DCHECK_IMPLIES(FLAG_track_retaining_path,
                  !FLAG_concurrent_marking && !FLAG_parallel_marking);
   DCHECK_IMPLIES(heap_, marking_state_);

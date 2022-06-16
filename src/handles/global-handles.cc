@@ -321,12 +321,6 @@ class NodeBase {
     return handle();
   }
 
-  void Release(Child* free_list) {
-    DCHECK(AsChild()->IsInUse());
-    Free(free_list);
-    DCHECK(!AsChild()->IsInUse());
-  }
-
   Object object() const { return Object(object_); }
   FullObjectSlot location() { return FullObjectSlot(&object_); }
   Handle<Object> handle() { return Handle<Object>(&object_); }
@@ -358,6 +352,10 @@ class NodeBase {
     DCHECK_EQ(kGlobalHandleZapValue, object_);
     DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
     AsChild()->CheckNodeIsFreeNodeImpl();
+  }
+
+  GlobalHandles* global_handles() const {
+    return GlobalHandles::NodeBlock<Child>::From(AsChild())->global_handles();
   }
 
  protected:
@@ -555,12 +553,14 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
     NodeSpace<Node>::Release(this);
   }
 
+  void Release(Node* free_list) {
+    DCHECK(IsInUse());
+    Free(free_list);
+    DCHECK(!IsInUse());
+  }
+
   void MarkAsFree() { set_state(FREE); }
   void MarkAsUsed() { set_state(NORMAL); }
-
-  GlobalHandles* global_handles() {
-    return NodeBlock<Node>::From(this)->global_handles();
-  }
 
  private:
   // Fields that are not used for managing node memory.
@@ -662,6 +662,17 @@ class GlobalHandles::TracedNode final
   void ResetPhantomHandle() {
     DCHECK(IsInUse());
     NodeSpace<TracedNode>::Release(this);
+    DCHECK(!IsInUse());
+  }
+
+  void Release(TracedNode* free_list) {
+    DCHECK(IsInUse());
+    const auto* incremental_marking =
+        global_handles()->isolate()->heap()->incremental_marking();
+    CHECK(!free_list ||  // No free list indicates freeing a stack handle, which
+                         // merely sets up the fields.
+          !incremental_marking || incremental_marking->IsStopped());
+    Free(free_list);
     DCHECK(!IsInUse());
   }
 
@@ -1002,6 +1013,9 @@ void GlobalHandles::CopyTracedReference(const Address* const* from,
   DCHECK_NOT_NULL(*from);
   DCHECK_NULL(*to);
   const TracedNode* node = TracedNode::FromLocation(*from);
+  CHECK_NE(
+      kGlobalHandleZapValue,
+      reinterpret_cast<decltype(kGlobalHandleZapValue)>(node->object().ptr()));
   GlobalHandles* global_handles =
       GlobalHandles::From(const_cast<TracedNode*>(node));
   Handle<Object> o = global_handles->CreateTraced(
@@ -1060,6 +1074,9 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
     // Move involving a stack slot.
     if (!to_node) {
       DCHECK(global_handles);
+      CHECK_NE(kGlobalHandleZapValue,
+               reinterpret_cast<decltype(kGlobalHandleZapValue)>(
+                   from_node->object().ptr()));
       Handle<Object> o = global_handles->CreateTraced(
           from_node->object(), reinterpret_cast<Address*>(to),
           GlobalHandleStoreMode::kAssigningStore, to_on_stack);
@@ -1070,6 +1087,9 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
       DCHECK(to_node->markbit());
     } else {
       DCHECK(to_node->IsInUse());
+      CHECK_NE(kGlobalHandleZapValue,
+               reinterpret_cast<decltype(kGlobalHandleZapValue)>(
+                   from_node->object().ptr()));
       to_node->CopyObjectReference(*from_node);
       if (!to_node->is_on_stack() && !to_node->is_in_young_list() &&
           ObjectInYoungGeneration(to_node->object())) {
@@ -1087,6 +1107,16 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
     SetSlotThreadSafe(from, nullptr);
   } else {
     // Pure heap move.
+    if (*from) {
+      CHECK_NE(kGlobalHandleZapValue,
+               reinterpret_cast<decltype(kGlobalHandleZapValue)>(
+                   from_node->object().ptr()));
+    }
+    if (*to) {
+      CHECK_NE(kGlobalHandleZapValue,
+               reinterpret_cast<decltype(kGlobalHandleZapValue)>(
+                   to_node->object().ptr()));
+    }
     DestroyTracedReference(*to);
     SetSlotThreadSafe(to, *from);
     to_node = from_node;
@@ -1108,9 +1138,13 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
              : NodeBlock<TracedNode>::From(node)->global_handles();
 }
 
-void GlobalHandles::MarkTraced(Address* location) {
+void GlobalHandles::MarkTraced(Address* location, bool main_thread) {
   TracedNode* node = TracedNode::FromLocation(location);
-  DCHECK(node->IsInUse());
+  CHECK(node->IsInUse());
+  // An on-stack TracedNode may be marked in the case when a write barrier fires
+  // for types that contain a TracedReference. Such cases should only ever
+  // happen on the main thread.
+  CHECK_IMPLIES(!main_thread, !node->is_on_stack<AccessMode::ATOMIC>());
   node->set_markbit<AccessMode::ATOMIC>();
 }
 
