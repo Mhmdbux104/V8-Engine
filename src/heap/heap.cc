@@ -1894,17 +1894,18 @@ bool Heap::CollectGarbage(AllocationSpace space,
       // in-between.
       size_t used_memory_after = OldGenerationSizeOfObjects();
       size_t committed_memory_after = CommittedOldGenerationMemory();
-      MemoryReducer::Event event;
-      event.type = MemoryReducer::kMarkCompact;
-      event.time_ms = MonotonicallyIncreasingTimeInMs();
-      // Trigger one more GC if
-      // - this GC decreased committed memory,
-      // - there is high fragmentation,
-      event.next_gc_likely_to_collect_more =
-          (committed_memory_before > committed_memory_after + MB) ||
-          HasHighFragmentation(used_memory_after, committed_memory_after);
-      event.committed_memory = committed_memory_after;
+
       if (deserialization_complete_) {
+        MemoryReducer::Event event;
+        event.type = MemoryReducer::kMarkCompact;
+        event.time_ms = MonotonicallyIncreasingTimeInMs();
+        // Trigger one more GC if
+        // - this GC decreased committed memory,
+        // - there is high fragmentation,
+        event.next_gc_likely_to_collect_more =
+            (committed_memory_before > committed_memory_after + MB) ||
+            HasHighFragmentation(used_memory_after, committed_memory_after);
+        event.committed_memory = committed_memory_after;
         memory_reducer_->NotifyMarkCompact(event);
       }
       if (initial_max_old_generation_size_ < max_old_generation_size() &&
