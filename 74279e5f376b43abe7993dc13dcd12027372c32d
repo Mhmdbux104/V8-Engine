@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4114746d_e0440269",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-16T06:22:33Z",
+      "side": 1,
+      "message": "Right, I forgot you can build a Smi directly from an Address.",
+      "parentUuid": "6ee43dae_bcbb4df9",
+      "range": {
+        "startLine": 285,
+        "startChar": 47,
+        "endLine": 285,
+        "endChar": 63
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4da3b41d_5a14b360",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6b8033_fd453079",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-16T06:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da3b41d_5a14b360",
+      "range": {
+        "startLine": 286,
+        "startChar": 55,
+        "endLine": 286,
+        "endChar": 69
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced5e230_7cb3c299",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-06-14T12:55:24Z",
       "side": 1,
       "message": "This shift is undefined behavior (because it\u0027s shifting into the sign bit), please use a `uint32_t` instead, or spell it out as `0x8000000` (which will likely require a `static_cast` then, I haven\u0027t tried it).\nAlso from the usage below, I suspect what you really want is `0x7FFFFFFF` instead.",
+      "range": {
+        "startLine": 211,
+        "startChar": 31,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5a30e3_7b3a9767",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-16T06:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced5e230_7cb3c299",
       "range": {
         "startLine": 211,
         "startChar": 31,
@@ -145,6 +217,54 @@
         "startChar": 41,
         "endLine": 293,
         "endChar": 54
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8373eca9_fc55a103",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-16T06:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607b9ebd_4af08b5e",
+      "range": {
+        "startLine": 293,
+        "startChar": 41,
+        "endLine": 293,
+        "endChar": 54
+      },
+      "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bbe3e3_cbb9eeb5",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-16T06:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "042319a4_e79e527c",
+      "range": {
+        "startLine": 293,
+        "startChar": 28,
+        "endLine": 293,
+        "endChar": 39
       },
       "revId": "74279e5f376b43abe7993dc13dcd12027372c32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
