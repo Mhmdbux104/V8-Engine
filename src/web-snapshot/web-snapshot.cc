@@ -110,7 +110,7 @@ void WebSnapshotSerializerDeserializer::IterateBuiltinObjects(
   static_assert(kBuiltinObjectCount == 12);
 }
 
-uint32_t WebSnapshotSerializerDeserializer::FunctionKindToFunctionFlags(
+uint8_t WebSnapshotSerializerDeserializer::FunctionKindToFunctionFlags(
     FunctionKind kind) {
   // TODO(v8:11525): Support more function kinds.
   switch (kind) {
@@ -147,7 +147,7 @@ uint32_t WebSnapshotSerializerDeserializer::FunctionKindToFunctionFlags(
 
 // TODO(v8:11525): Optionally, use an enum instead.
 FunctionKind WebSnapshotSerializerDeserializer::FunctionFlagsToFunctionKind(
-    uint32_t flags) {
+    uint8_t flags) {
   FunctionKind kind;
   if (IsFunctionOrMethod(flags)) {
     if (ArrowFunctionBitField::decode(flags) && MethodBitField::decode(flags)) {
@@ -215,7 +215,7 @@ FunctionKind WebSnapshotSerializerDeserializer::FunctionFlagsToFunctionKind(
   return kind;
 }
 
-bool WebSnapshotSerializerDeserializer::IsFunctionOrMethod(uint32_t flags) {
+bool WebSnapshotSerializerDeserializer::IsFunctionOrMethod(uint8_t flags) {
   uint32_t mask = AsyncFunctionBitField::kMask |
                   GeneratorFunctionBitField::kMask |
                   ArrowFunctionBitField::kMask | MethodBitField::kMask |
@@ -223,21 +223,21 @@ bool WebSnapshotSerializerDeserializer::IsFunctionOrMethod(uint32_t flags) {
   return (flags & mask) == flags;
 }
 
-bool WebSnapshotSerializerDeserializer::IsConstructor(uint32_t flags) {
+bool WebSnapshotSerializerDeserializer::IsConstructor(uint8_t flags) {
   uint32_t mask = ClassConstructorBitField::kMask |
                   DefaultConstructorBitField::kMask |
                   DerivedConstructorBitField::kMask;
   return ClassConstructorBitField::decode(flags) && (flags & mask) == flags;
 }
 
-uint32_t WebSnapshotSerializerDeserializer::GetDefaultAttributeFlags() {
+uint8_t WebSnapshotSerializerDeserializer::GetDefaultAttributeFlags() {
   auto flags = ReadOnlyBitField::encode(false) |
                ConfigurableBitField::encode(true) |
                EnumerableBitField::encode(true);
   return flags;
 }
 
-uint32_t WebSnapshotSerializerDeserializer::AttributesToFlags(
+uint8_t WebSnapshotSerializerDeserializer::AttributesToFlags(
     PropertyDetails details) {
   auto flags = ReadOnlyBitField::encode(details.IsReadOnly()) |
                ConfigurableBitField::encode(details.IsConfigurable()) |
@@ -246,7 +246,7 @@ uint32_t WebSnapshotSerializerDeserializer::AttributesToFlags(
 }
 
 PropertyAttributes WebSnapshotSerializerDeserializer::FlagsToAttributes(
-    uint32_t flags) {
+    uint8_t flags) {
   int attributes = ReadOnlyBitField::decode(flags) * READ_ONLY +
                    !ConfigurableBitField::decode(flags) * DONT_DELETE +
                    !EnumerableBitField::decode(flags) * DONT_ENUM;
@@ -614,7 +614,7 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
   DCHECK(!map->is_dictionary_map());
   int first_custom_index = -1;
   std::vector<Handle<Name>> keys;
-  std::vector<uint32_t> attributes;
+  std::vector<uint8_t> attributes;
   keys.reserve(map->NumberOfOwnDescriptors());
   attributes.reserve(map->NumberOfOwnDescriptors());
   for (InternalIndex i : map->IterateOwnDescriptors()) {
@@ -646,7 +646,7 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
 
   map_serializer_.WriteUint32(static_cast<uint32_t>(keys.size()));
 
-  uint32_t default_flags = GetDefaultAttributeFlags();
+  uint8_t default_flags = GetDefaultAttributeFlags();
   for (size_t i = 0; i < keys.size(); ++i) {
     if (keys[i]->IsString()) {
       WriteStringMaybeInPlace(Handle<String>::cast(keys[i]), map_serializer_);
@@ -659,9 +659,9 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map) {
     }
     if (first_custom_index >= 0) {
       if (static_cast<int>(i) < first_custom_index) {
-        map_serializer_.WriteUint32(default_flags);
+        map_serializer_.WriteByte(default_flags);
       } else {
-        map_serializer_.WriteUint32(attributes[i - first_custom_index]);
+        map_serializer_.WriteByte(attributes[i - first_custom_index]);
       }
     }
   }
@@ -783,8 +783,7 @@ void WebSnapshotSerializer::SerializeFunctionInfo(Handle<JSFunction> function,
 
   serializer.WriteUint32(
       function->shared().internal_formal_parameter_count_without_receiver());
-  serializer.WriteUint32(
-      FunctionKindToFunctionFlags(function->shared().kind()));
+  serializer.WriteByte(FunctionKindToFunctionFlags(function->shared().kind()));
 
   if (function->has_prototype_slot() && function->has_instance_prototype()) {
     DisallowGarbageCollection no_gc;
@@ -1442,7 +1441,7 @@ template <typename T>
 void WebSnapshotSerializer::SerializeObjectPropertiesWithDictionaryMap(T dict) {
   DisallowGarbageCollection no_gc;
 
-  std::vector<uint32_t> attributes;
+  std::vector<uint8_t> attributes;
   attributes.reserve(dict->NumberOfElements());
   HandleScope scope(isolate_);
   int first_custom_index = -1;
@@ -1464,7 +1463,7 @@ void WebSnapshotSerializer::SerializeObjectPropertiesWithDictionaryMap(T dict) {
                                      : PropertyAttributesType::CUSTOM);
   object_serializer_.WriteUint32(dict->NumberOfElements());
 
-  uint32_t default_flags = GetDefaultAttributeFlags();
+  uint8_t default_flags = GetDefaultAttributeFlags();
   for (InternalIndex index : dict->IterateEntries()) {
     Object key = dict->KeyAt(index);
     if (!dict->IsKey(roots, key)) {
@@ -1474,9 +1473,9 @@ void WebSnapshotSerializer::SerializeObjectPropertiesWithDictionaryMap(T dict) {
     WriteValue(handle(dict->ValueAt(index), isolate_), object_serializer_);
     if (first_custom_index >= 0) {
       if (index.as_int() < first_custom_index) {
-        object_serializer_.WriteUint32(default_flags);
+        object_serializer_.WriteByte(default_flags);
       } else {
-        object_serializer_.WriteUint32(
+        object_serializer_.WriteByte(
             attributes[index.as_int() - first_custom_index]);
       }
     }
@@ -1627,7 +1626,7 @@ void WebSnapshotSerializer::SerializeElements(Handle<JSObject> object,
     }
   }
 }
-uint32_t WebSnapshotSerializerDeserializer::ArrayBufferKindToFlags(
+uint8_t WebSnapshotSerializerDeserializer::ArrayBufferKindToFlags(
     Handle<JSArrayBuffer> array_buffer) {
   return DetachedBitField::encode(array_buffer->was_detached()) |
          SharedBitField::encode(array_buffer->is_shared()) |
@@ -1647,7 +1646,7 @@ void WebSnapshotSerializer::SerializeArrayBuffer(
     Throw("Too large array buffer");
     return;
   }
-  array_buffer_serializer_.WriteUint32(ArrayBufferKindToFlags(array_buffer));
+  array_buffer_serializer_.WriteByte(ArrayBufferKindToFlags(array_buffer));
 
   array_buffer_serializer_.WriteUint32(static_cast<uint32_t>(byte_length));
   if (array_buffer->is_resizable()) {
@@ -1663,7 +1662,7 @@ void WebSnapshotSerializer::SerializeArrayBuffer(
                                          byte_length);
 }
 
-uint32_t WebSnapshotSerializerDeserializer::ArrayBufferViewKindToFlags(
+uint8_t WebSnapshotSerializerDeserializer::ArrayBufferViewKindToFlags(
     Handle<JSArrayBufferView> array_buffer_view) {
   return LengthTrackingBitField::encode(
       array_buffer_view->is_length_tracking());
@@ -1711,7 +1710,7 @@ void WebSnapshotSerializer::SerializeTypedArray(
   typed_array_serializer_.WriteUint32(typed_array_type);
   WriteValue(typed_array->GetBuffer(), typed_array_serializer_);
   // TODO(v8:11525): Implement WriteByte.
-  typed_array_serializer_.WriteUint32(ArrayBufferViewKindToFlags(typed_array));
+  typed_array_serializer_.WriteByte(ArrayBufferViewKindToFlags(typed_array));
   if (typed_array->byte_offset() > std::numeric_limits<uint32_t>::max()) {
     Throw("Too large byte offset in TypedArray");
     return;
@@ -2401,8 +2400,8 @@ void WebSnapshotDeserializer::DeserializeMaps() {
       }
       PropertyAttributes attributes = PropertyAttributes::NONE;
       if (has_custom_property_attributes) {
-        uint32_t flags;
-        if (!deserializer_->ReadUint32(&flags)) {
+        uint8_t flags;
+        if (!deserializer_->ReadByte(&flags)) {
           Throw("Malformed property attributes");
           return;
         }
@@ -2636,7 +2635,7 @@ Handle<ScopeInfo> WebSnapshotDeserializer::CreateScopeInfo(
 
 Handle<JSFunction> WebSnapshotDeserializer::CreateJSFunction(
     int shared_function_info_index, uint32_t start_position, uint32_t length,
-    uint32_t parameter_count, uint32_t flags, uint32_t context_id) {
+    uint32_t parameter_count, uint8_t flags, uint32_t context_id) {
   // TODO(v8:11525): Deduplicate the SFIs for class methods.
   FunctionKind kind = FunctionFlagsToFunctionKind(flags);
   Handle<SharedFunctionInfo> shared = factory()->NewSharedFunctionInfo(
@@ -2781,11 +2780,11 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
     uint32_t start_position;
     uint32_t length;
     uint32_t parameter_count;
-    uint32_t flags;
+    uint8_t flags;
     if (!deserializer_->ReadUint32(&start_position) ||
         !deserializer_->ReadUint32(&length) ||
         !deserializer_->ReadUint32(&parameter_count) ||
-        !deserializer_->ReadUint32(&flags)) {
+        !deserializer_->ReadByte(&flags)) {
       Throw("Malformed function");
       return;
     }
@@ -2843,11 +2842,11 @@ void WebSnapshotDeserializer::DeserializeClasses() {
     uint32_t start_position;
     uint32_t length;
     uint32_t parameter_count;
-    uint32_t flags;
+    uint8_t flags;
     if (!deserializer_->ReadUint32(&start_position) ||
         !deserializer_->ReadUint32(&length) ||
         !deserializer_->ReadUint32(&parameter_count) ||
-        !deserializer_->ReadUint32(&flags)) {
+        !deserializer_->ReadByte(&flags)) {
       Throw("Malformed class");
       return;
     }
@@ -2972,8 +2971,8 @@ void WebSnapshotDeserializer::DeserializeObjectPropertiesWithDictionaryMap(
     Handle<Object> value(std::get<0>(ReadValue()), isolate_);
     PropertyAttributes attributes = PropertyAttributes::NONE;
     if (has_custom_property_attributes) {
-      uint32_t flags;
-      if (!deserializer_->ReadUint32(&flags)) {
+      uint8_t flags;
+      if (!deserializer_->ReadByte(&flags)) {
         Throw("Malformed property attributes");
         return;
       }
@@ -3285,9 +3284,9 @@ void WebSnapshotDeserializer::DeserializeArrayBuffers() {
   array_buffers_ = *array_buffers_handle_;
   for (; current_array_buffer_count_ < array_buffer_count_;
        ++current_array_buffer_count_) {
-    uint32_t flags;
+    uint8_t flags;
     uint32_t byte_length;
-    if (!deserializer_->ReadUint32(&flags) ||
+    if (!deserializer_->ReadByte(&flags) ||
         !deserializer_->ReadUint32(&byte_length) ||
         byte_length > static_cast<size_t>(deserializer_->end_ -
                                           deserializer_->position_)) {
@@ -3393,8 +3392,8 @@ void WebSnapshotDeserializer::DeserializeTypedArrays() {
     Handle<JSArrayBuffer> array_buffer(
         JSArrayBuffer::cast(std::get<0>(ReadValue())), isolate_);
     uint32_t byte_offset = 0;
-    uint32_t flags = 0;
-    if (!deserializer_->ReadUint32(&flags) ||
+    uint8_t flags = 0;
+    if (!deserializer_->ReadByte(&flags) ||
         !deserializer_->ReadUint32(&byte_offset)) {
       Throw("Malformed typed array");
       return;
