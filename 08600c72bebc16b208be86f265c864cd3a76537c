@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec58d3f_9c6d6205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-16T07:15:27Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t have permission for CR+1",
+      "revId": "08600c72bebc16b208be86f265c864cd3a76537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
