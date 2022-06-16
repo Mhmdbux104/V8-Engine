@@ -79,6 +79,20 @@ void ExternalPointerTable::Set(uint32_t index, Address value,
   store_atomic(index, value | tag);
 }
 
+Address ExternalPointerTable::Exchange(uint32_t index, Address value,
+                                       ExternalPointerTag get_tag,
+                                       ExternalPointerTag set_tag) {
+  DCHECK_LT(index, capacity_);
+  DCHECK_NE(kNullExternalPointer, index);
+  DCHECK_EQ(0, value & kExternalPointerTagMask);
+  DCHECK(is_marked(get_tag));
+  DCHECK(is_marked(set_tag));
+
+  Address entry = exchange_atomic(index, value | set_tag);
+  DCHECK(!is_free(entry));
+  return entry & ~get_tag;
+}
+
 uint32_t ExternalPointerTable::Allocate() {
   DCHECK(is_initialized());
 
