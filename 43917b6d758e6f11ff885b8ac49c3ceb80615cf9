@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be28f420_73cb3e19",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 11948,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T03:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb01eb2_f10508b4",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c3f7437_b95d0e98",
@@ -154,6 +172,24 @@
       "writtenOn": "2022-06-07T19:20:59Z",
       "side": 1,
       "message": "Please explain that (and why) this is changing in the CL description (if you do keep this change, that is).",
+      "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53e6bc9_507669ad",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T03:51:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08cf162f_72723a30",
       "revId": "43917b6d758e6f11ff885b8ac49c3ceb80615cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
