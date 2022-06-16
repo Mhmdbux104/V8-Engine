@@ -108,6 +108,8 @@ class Accessors : public AllStatic {
       Isolate* isolate, Handle<Object> receiver, Handle<JSObject> holder,
       Handle<Name> name, Handle<Object> value);
 
+  static Handle<AccessorInfo> MakeSharedArrayLengthInfo(Isolate* isolate);
+
   // Create an AccessorInfo. The setter is optional (can be nullptr).
   //
   // Note that the type of setter is AccessorNameBooleanSetterCallback instead
@@ -122,7 +124,8 @@ class Accessors : public AllStatic {
 
   V8_EXPORT_PRIVATE static Handle<AccessorInfo> MakeAccessor(
       Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter,
-      AccessorNameBooleanSetterCallback setter);
+      AccessorNameBooleanSetterCallback setter,
+      AllocationType allocation_type = AllocationType::kOld);
 
  private:
 #define ACCESSOR_INFO_DECLARATION(_, accessor_name, AccessorName, ...) \

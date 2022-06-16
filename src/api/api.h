@@ -62,11 +62,14 @@ inline v8::internal::Address ToCData(v8::internal::Object obj);
 
 template <typename T>
 inline v8::internal::Handle<v8::internal::Object> FromCData(
-    v8::internal::Isolate* isolate, T obj);
+    v8::internal::Isolate* isolate, T obj,
+    v8::internal::AllocationType allocation_type =
+        v8::internal::AllocationType::kYoung);
 
 template <>
 inline v8::internal::Handle<v8::internal::Object> FromCData(
-    v8::internal::Isolate* isolate, v8::internal::Address obj);
+    v8::internal::Isolate* isolate, v8::internal::Address obj,
+    v8::internal::AllocationType allocation_type);
 
 class ApiFunction {
  public:
