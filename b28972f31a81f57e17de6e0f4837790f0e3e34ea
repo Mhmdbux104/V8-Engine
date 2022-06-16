@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e9f83e_97cbd32c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 12973,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T22:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b06b2332_888a7a15",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaddd3ea_0f59fb76",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02810ad_0febc982",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13052,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T22:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaddd3ea_0f59fb76",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f82498_6322b3ee",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-06-16T20:40:44Z",
       "side": 1,
       "message": "Might as well take advantage of this being a double now to make this easier to scan, i.e.: 8.64e7\n\nSame below for 8.64e10 and 8.64e13",
+      "range": {
+        "startLine": 13171,
+        "startChar": 16,
+        "endLine": 13171,
+        "endChar": 24
+      },
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5ceabf_53b9b774",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13171,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T22:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f82498_6322b3ee",
       "range": {
         "startLine": 13171,
         "startChar": 16,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecd2bc7_c0e825c4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 13198,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T22:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149f92a2_dd916106",
+      "range": {
+        "startLine": 13198,
+        "startChar": 6,
+        "endLine": 13198,
+        "endChar": 24
+      },
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afc2c78_57f35808",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-06-16T20:40:44Z",
       "side": 1,
       "message": "Do you see this new helper being used in more places? If not, I\u0027d prefer you leave out the logic for things that aren\u0027t being used by the one caller: required is always false, values is always empty. Otherwise we\u0027re just adding untested code to the codebase.",
+      "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a587154d_1450b3bd",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-16T22:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afc2c78_57f35808",
       "revId": "b28972f31a81f57e17de6e0f4837790f0e3e34ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
