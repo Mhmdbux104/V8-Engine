@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e534bd45_8b95b8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546982
+      },
+      "writtenOn": "2022-06-16T10:01:24Z",
+      "side": 1,
+      "message": "I can\u0027t repro this issue anymore in the Chrome Dev channel, so the fix works, but I can still repro it if I inspect a hybrid app using chrome://inspect, so I think this fix wasn\u0027t applied for chrome://inspect DevTools!",
+      "revId": "d4ce844be404fbe7532ad422e0540081feb8dfbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
