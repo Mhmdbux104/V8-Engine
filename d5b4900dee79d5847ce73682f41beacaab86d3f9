@@ -357,6 +357,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3f96d7_a1c4be1b",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-17T20:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cd7a07_d4b8c70c",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfe4434_a2d6e382",
@@ -388,6 +406,24 @@
       "side": 1,
       "message": "\u003e Is there a reason for `GetInternalImpl` to exist anymore instead of directly calling `GetImpl`?\nThis `GetInternalImpl` is not calling this class `GetImpl` but the version in `Subclass`. It may be possible to remove `GetImpl` from all the child classes, but it would take a bigger and careful refactoring of the logic.",
       "parentUuid": "adfe4434_a2d6e382",
+      "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e593cf_cd25e60b",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-17T20:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48adbb58_b0197814",
       "revId": "d5b4900dee79d5847ce73682f41beacaab86d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
