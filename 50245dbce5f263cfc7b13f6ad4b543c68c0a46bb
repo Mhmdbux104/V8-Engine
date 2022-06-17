@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc98601_1405fd0e",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-17T21:46:01Z",
+      "side": 1,
+      "message": "Yes, it was pretty tedious",
+      "parentUuid": "6373b71f_37c972d9",
+      "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ff91d0_61b8466a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-06-17T17:05:33Z",
       "side": 1,
       "message": "Perhaps add a comment for why this is needed for here and in atomics.js? Also, did you happen to verify if whether the OOB trap gets hit on platforms where trap handling isn\u0027t supported?",
+      "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11a1955_9856dd43",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-17T21:46:01Z",
+      "side": 1,
+      "message": "The comment was added. I run these tests locally on x86_32 to check if it works, and everything seems ok. Also, I ran x32 and arm try bots to be sure.",
+      "parentUuid": "24ff91d0_61b8466a",
       "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
