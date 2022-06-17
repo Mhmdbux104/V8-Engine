@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7c0a26_3c958895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-17T09:26:34Z",
+      "side": 1,
+      "message": "overall looks good, adding questions for GC folks",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8da558_aecd17fa",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-17T09:26:34Z",
+      "side": 1,
+      "message": "It might be necessary to introduce atomic accessors for this external pointer field. IIUC the read of the index can be non-atomic because we never change it after object allocation. \nMichael, WDYT?",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27584551_ec8a6df8",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-17T09:26:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

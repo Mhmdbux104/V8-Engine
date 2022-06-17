@@ -16,6 +16,24 @@
       "message": "This change was necessary as the old code would access an already-freed ArrayBuffer object and attempt to load an external pointer from it, which will crash when the invalid index is used to load the pointer from the ExternalPointerTable. I\u0027m not sure this change is correct though, although it seems to work. Please double check :)",
       "revId": "481ad16db6b6001cd27991b24d030200fc3d9658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f71c5f_789dd5a2",
+        "filename": "test/cctest/heap/test-array-buffer-tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-17T09:26:34Z",
+      "side": 0,
+      "message": "It looks like the test relies on being able to read a value from dead JSArrayBuffer object.\nI\u0027m also not sure about implementation of \n  bool IsTracked(i::Heap* heap, i::ArrayBufferExtension* extension)\nwhich checks if the *malloced* extension object is allocated in old or young generation. \n\nMichael, WDYT?",
+      "parentUuid": "ed5f47eb_93fa9f63",
+      "revId": "481ad16db6b6001cd27991b24d030200fc3d9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
