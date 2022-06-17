@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd01111_82a7f64d",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-06-17T14:26:37Z",
+      "side": 1,
+      "message": "That\u0027s a drive-by simplification (similar as below): in this context event.type \u003d\u003d kMarkCompact per condition above, so this shouldn\u0027t affect any behavior.",
+      "parentUuid": "faee7e50_f1667fe0",
+      "range": {
+        "startLine": 161,
+        "startChar": 69,
+        "endLine": 161,
+        "endChar": 76
+      },
+      "revId": "1225d25e9360674d0d4ee3154459a00e1da4891a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81084797_097d3dc1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-13T13:42:53Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "1225d25e9360674d0d4ee3154459a00e1da4891a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70734c32_32a1b86f",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-06-17T14:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81084797_097d3dc1",
       "range": {
         "startLine": 166,
         "startChar": 8,
