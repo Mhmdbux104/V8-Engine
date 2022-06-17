@@ -13,6 +13,7 @@ namespace v8 {
 namespace internal {
 
 using JSAtomicsMutexTest = TestWithSharedIsolate;
+using JSAtomicsConditionTest = TestWithSharedIsolate;
 
 namespace {
 
@@ -42,7 +43,7 @@ class LockingThread final : public v8::base::Thread {
                 base::Semaphore* sema_ready,
                 base::Semaphore* sema_execute_start,
                 base::Semaphore* sema_execute_complete)
-      : Thread(Options("ThreadWithAtomicsMutex")),
+      : Thread(Options("LockingThread")),
         shared_isolate_(shared_isolate),
         mutex_(mutex),
         sema_ready_(sema_ready),
@@ -109,6 +110,109 @@ TEST_F(JSAtomicsMutexTest, Contention) {
   }
 
   EXPECT_FALSE(contended_mutex->IsHeld());
+}
+
+namespace {
+class WaitOnConditionThread final : public v8::base::Thread {
+ public:
+  WaitOnConditionThread(v8::Isolate* shared_isolate,
+                        Handle<JSAtomicsMutex> mutex,
+                        Handle<JSAtomicsCondition> condition,
+                        uint32_t* waiting_threads_count,
+                        base::Semaphore* sema_ready,
+                        base::Semaphore* sema_execute_complete)
+      : Thread(Options("WaitOnConditionThread")),
+        shared_isolate_(shared_isolate),
+        mutex_(mutex),
+        condition_(condition),
+        waiting_threads_count_(waiting_threads_count),
+        sema_ready_(sema_ready),
+        sema_execute_complete_(sema_execute_complete) {}
+
+  void Run() override {
+    ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate_);
+    Isolate* isolate = client_isolate_wrapper.isolate();
+
+    sema_ready_->Signal();
+
+    HandleScope scope(isolate);
+    JSAtomicsMutex::Lock(isolate, mutex_);
+    while (keep_waiting) {
+      (*waiting_threads_count_)++;
+      EXPECT_TRUE(JSAtomicsCondition::WaitFor(isolate, condition_, mutex_,
+                                              Nothing<base::TimeDelta>()));
+      (*waiting_threads_count_)--;
+    }
+    mutex_->Unlock(isolate);
+
+    sema_execute_complete_->Signal();
+  }
+
+  bool keep_waiting = true;
+
+ protected:
+  v8::Isolate* shared_isolate_;
+  Handle<JSAtomicsMutex> mutex_;
+  Handle<JSAtomicsCondition> condition_;
+  uint32_t* waiting_threads_count_;
+  base::Semaphore* sema_ready_;
+  base::Semaphore* sema_execute_complete_;
+};
+}  // namespace
+
+TEST_F(JSAtomicsConditionTest, NotifyAll) {
+  if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;
+  if (!COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) return;
+
+  FLAG_harmony_struct = true;
+
+  v8::Isolate* shared_isolate = v8_isolate();
+  ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate);
+  Isolate* client_isolate = client_isolate_wrapper.isolate();
+
+  constexpr uint32_t kThreads = 32;
+
+  Handle<JSAtomicsMutex> mutex = JSAtomicsMutex::Create(client_isolate);
+  Handle<JSAtomicsCondition> condition =
+      JSAtomicsCondition::Create(client_isolate);
+
+  uint32_t waiting_threads_count = 0;
+  base::Semaphore sema_ready(0);
+  base::Semaphore sema_execute_complete(0);
+  std::vector<std::unique_ptr<WaitOnConditionThread>> threads;
+  for (uint32_t i = 0; i < kThreads; i++) {
+    auto thread = std::make_unique<WaitOnConditionThread>(
+        shared_isolate, mutex, condition, &waiting_threads_count, &sema_ready,
+        &sema_execute_complete);
+    CHECK(thread->Start());
+    threads.push_back(std::move(thread));
+  }
+
+  for (uint32_t i = 0; i < kThreads; i++) sema_ready.Wait();
+
+  // Wait until all threads are waiting on the condition.
+  for (;;) {
+    JSAtomicsMutex::Lock(client_isolate, mutex);
+    uint32_t count = waiting_threads_count;
+    mutex->Unlock(client_isolate);
+    if (count == kThreads) break;
+  }
+
+  // Wake all the threads up.
+  for (uint32_t i = 0; i < kThreads; i++) {
+    threads[i]->keep_waiting = false;
+  }
+  EXPECT_EQ(kThreads,
+            condition->Notify(client_isolate, JSAtomicsCondition::kAllWaiters));
+
+  for (uint32_t i = 0; i < kThreads; i++) sema_execute_complete.Wait();
+
+  for (auto& thread : threads) {
+    thread->Join();
+  }
+
+  EXPECT_EQ(0U, waiting_threads_count);
+  EXPECT_FALSE(mutex->IsHeld());
 }
 
 }  // namespace internal
