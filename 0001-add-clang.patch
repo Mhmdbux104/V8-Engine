@@ -1,0 +1,157 @@
+From 0e055b1bbda35216a17a8c0480b18c1896259a6e Mon Sep 17 00:00:00 2001
+From: Lu Yahan <yahan@iscas.ac.cn>
+Date: Fri, 17 Jun 2022 15:55:47 +0800
+Subject: [PATCH] add clang
+
+---
+ build_config.h           |  5 +++++
+ config/compiler/BUILD.gn | 21 ++++++++++++++-------
+ config/riscv.gni         | 18 ++++++++++++++++++
+ toolchain/linux/BUILD.gn | 35 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 72 insertions(+), 7 deletions(-)
+ create mode 100644 config/riscv.gni
+
+diff --git a/build_config.h b/build_config.h
+index 0102a939a..976db0d9e 100644
+--- a/build_config.h
++++ b/build_config.h
+@@ -330,6 +330,11 @@
+ #define ARCH_CPU_RISCV64 1
+ #define ARCH_CPU_64_BITS 1
+ #define ARCH_CPU_LITTLE_ENDIAN 1
++#elif defined(__riscv) && (__riscv_xlen == 32)
++#define ARCH_CPU_RISCV_FAMILY 1
++#define ARCH_CPU_RISCV32 1
++#define ARCH_CPU_32_BITS 1
++#define ARCH_CPU_LITTLE_ENDIAN 1
+ #else
+ #error Please add support for your architecture in build/build_config.h
+ #endif
+diff --git a/config/compiler/BUILD.gn b/config/compiler/BUILD.gn
+index dfd0e9d2d..fb2285979 100644
+--- a/config/compiler/BUILD.gn
++++ b/config/compiler/BUILD.gn
+@@ -30,6 +30,9 @@ if (current_cpu == "mipsel" || current_cpu == "mips64el" ||
+     current_cpu == "mips" || current_cpu == "mips64") {
+   import("//build/config/mips.gni")
+ }
++if (current_cpu == "riscv32") {
++  import("//build/config/riscv.gni")
++}
+ if (current_cpu == "x64") {
+   import("//build/config/x64.gni")
+ }
+@@ -930,14 +933,18 @@ config("compiler_cpu_abi") {
+         # Outline atomics crash on Exynos 9810. http://crbug.com/1272795
+         cflags += [ "-mno-outline-atomics" ]
+       }
+-    } else if (current_cpu == "riscv64") {
++    } else if (current_cpu == "riscv32") {
+       if (is_clang) {
+-          cflags += [ "--target=riscv64-unknown-linux-gnu" ]
+-          cflags += [ "--gcc-toolchain=/home/luyahan/riscv64"]
+-          cflags += [ "--sysroot=/home/luyahan/riscv64/sysroot"]
+-          ldflags += [ "--target=riscv64-unknown-linux-gnu" ]
+-          ldflags += [ "--gcc-toolchain=/home/luyahan/riscv64"]
+-          ldflags += [ "--sysroot=/home/luyahan/riscv64/sysroot"]
++        cflags += [ "--target=riscv32-unknown-linux-gnu" ]
++        ldflags += [ "--target=riscv32-unknown-linux-gnu" ]
++        if (riscv_gcc_toolchain_path != "") {
++          cflags += [ "--gcc-toolchain=$riscv_gcc_toolchain_path" ]
++          ldflags += [ "--gcc-toolchain=$riscv_gcc_toolchain_path" ]
++        }
++        if (riscv_sysroot != "") {
++          cflags += [ "--sysroot=$riscv_sysroot" ]
++          ldflags += [ "--sysroot=$riscv_sysroot" ]
++        }
+       }
+     } else if (current_cpu == "mipsel" && !is_nacl) {
+       ldflags += [ "-Wl,--hash-style=sysv" ]
+diff --git a/config/riscv.gni b/config/riscv.gni
+new file mode 100644
+index 000000000..9c3397d2a
+--- /dev/null
++++ b/config/riscv.gni
+@@ -0,0 +1,18 @@
++# Copyright 2022 The Chromium Authors. All rights reserved.
++# Use of this source code is governed by a BSD-style license that can be
++# found in the LICENSE file.
++
++import("//build/config/v8_target_cpu.gni")
++
++# These are primarily relevant in current_cpu == "riscv*" contexts, where
++# RISCV code is being compiled.  But they can also be relevant in the
++# other contexts when the code will change its behavior based on the
++# cpu it wants to generate code for.
++declare_args() {
++    # riscv64 clang need the gcc toolchain to link
++    riscv_gcc_toolchain_path = ""
++    # riscv64 sysroot, clang may be need
++    riscv_sysroot = ""
++
++    use_relax = true
++}
+\ No newline at end of file
+diff --git a/toolchain/linux/BUILD.gn b/toolchain/linux/BUILD.gn
+index 64face8ef..29f9a6861 100644
+--- a/toolchain/linux/BUILD.gn
++++ b/toolchain/linux/BUILD.gn
+@@ -164,6 +164,13 @@ clang_v8_toolchain("clang_x64_v8_mips64") {
+   }
+ }
+ 
++clang_v8_toolchain("clang_x86_v8_riscv32") {
++  toolchain_args = {
++    current_cpu = "x86"
++    v8_current_cpu = "riscv32"
++  }
++}
++
+ clang_v8_toolchain("clang_x64_v8_riscv64") {
+   toolchain_args = {
+     current_cpu = "x64"
+@@ -299,6 +306,16 @@ clang_toolchain("clang_riscv64") {
+   }
+ }
+ 
++clang_toolchain("clang_riscv32") {
++  enable_linker_map = true
++  toolchain_args = {
++    current_cpu = "riscv32"
++    current_os = "linux"
++    is_clang = true
++  }
++}
++
++
+ gcc_toolchain("riscv64") {
+   toolprefix = "riscv64-linux-gnu"
+ 
+@@ -317,6 +334,24 @@ gcc_toolchain("riscv64") {
+   }
+ }
+ 
++gcc_toolchain("riscv32") {
++  toolprefix = "riscv32-unknown-linux-gnu"
++
++  cc = "${toolprefix}-gcc"
++  cxx = "${toolprefix}-g++"
++
++  readelf = "${toolprefix}-readelf"
++  nm = "${toolprefix}-nm"
++  ar = "${toolprefix}-ar"
++  ld = cxx
++
++  toolchain_args = {
++    current_cpu = "riscv32"
++    current_os = "linux"
++    is_clang = false
++  }
++}
++
+ clang_toolchain("clang_s390x") {
+   toolchain_args = {
+     current_cpu = "s390x"
+-- 
+2.25.1
+
