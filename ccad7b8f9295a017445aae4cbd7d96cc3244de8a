@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "ccad7b8f9295a017445aae4cbd7d96cc3244de8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcd44d2_7b1dc627",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-17T14:42:57Z",
+      "side": 1,
+      "message": "Why not keep using `premise_name` here? It wouldn\u0027t affect the algorithm, the detected cycle output would be even more readable because it would include the precise condition, and the flag definitions would stay more intuitive.",
+      "range": {
+        "startLine": 838,
+        "startChar": 40,
+        "endLine": 838,
+        "endChar": 78
+      },
+      "revId": "ccad7b8f9295a017445aae4cbd7d96cc3244de8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2195c070_87189536",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-17T14:42:57Z",
+      "side": 1,
+      "message": "typo? Also, technically, it wouldn\u0027t be Turing-complete even if it loops, because flags have finite memory.",
+      "range": {
+        "startLine": 860,
+        "startChar": 42,
+        "endLine": 860,
+        "endChar": 58
+      },
+      "revId": "ccad7b8f9295a017445aae4cbd7d96cc3244de8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
