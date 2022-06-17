@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44aa7da_fb8dee8b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10780,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-17T01:01:48Z",
+      "side": 1,
+      "message": "The same code ToTemporalRoundingIncrement is also in https://chromium-review.googlesource.com/c/v8/v8/+/3566671  and the merge will remove this part from the CL.",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba0078c_4cd40c1c",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-17T01:01:48Z",
+      "side": 1,
+      "message": "the same change is also in https://chromium-review.googlesource.com/c/v8/v8/+/3566671",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32d81f6_e4727c5e",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-17T01:01:48Z",
+      "side": 1,
+      "message": "the same change is also in https://chromium-review.googlesource.com/c/v8/v8/+/3566671",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
