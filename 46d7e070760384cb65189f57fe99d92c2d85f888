@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e566805_855a7c72",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-17T15:30:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6229399e_d72c377a",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300078b5_e30710a1",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yeah, I doubt there\u0027s a better way of doing it without significant refactoring (i\u0027m not at all opposed to such a refactoring) of the operators here that there would be a better way of doing it. This seems to be a common issue for other memory accesses too. I would say not to gate on this to start with, but potentially leading/proposing a cleanup project to figure out how to do this across the board. As you\u0027ve been looking at this some more do you have a sense for where we use the kNormal accesses? Is it just for places where we don\u0027t use TrapHandlers?",
       "parentUuid": "300078b5_e30710a1",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763a280f_b4f0e14e",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-17T15:30:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "680a1e4a_dd2f2c8b",
       "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +155,24 @@
       "writtenOn": "2022-06-07T22:03:16Z",
       "side": 1,
       "message": "AtomicLoadParameters is used not only with WASM, but also with SharedBuffer API, it is not obvious for me how to properly handle the case without MemoryAccessKind available at call-site. A fallback constructor was added to make it compile, but it should be improved.",
+      "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d911f1_a5a2840f",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-17T15:30:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a726fe8_72ca6852",
       "revId": "46d7e070760384cb65189f57fe99d92c2d85f888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
