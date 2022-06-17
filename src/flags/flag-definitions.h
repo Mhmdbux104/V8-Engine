@@ -67,22 +67,25 @@
 
 // We produce the code to set flags when it is implied by another flag.
 #elif defined(FLAG_MODE_DEFINE_IMPLICATIONS)
-#define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)                   \
-  changed |= TriggerImplication(FLAG_##whenflag, #whenflag, &FLAG_##thenflag, \
-                                value, false);
+#define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)        \
+  changed |= TriggerImplication(FLAG_##whenflag, &FLAG_##whenflag, \
+                                &FLAG_##thenflag, value, false);
 
 // A weak implication will be overwritten by a normal implication or by an
 // explicit flag.
-#define DEFINE_WEAK_VALUE_IMPLICATION(whenflag, thenflag, value)              \
-  changed |= TriggerImplication(FLAG_##whenflag, #whenflag, &FLAG_##thenflag, \
-                                value, true);
+#define DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(whenflag, comparison, thenflag, \
+                                              value)                          \
+  changed |= TriggerImplication(FLAG_##whenflag comparison, &FLAG_##whenflag, \
+                                &FLAG_##thenflag, value, true);
+#define DEFINE_WEAK_VALUE_IMPLICATION(whenflag, thenflag, value) \
+  DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(whenflag, , thenflag, value)
 
 #define DEFINE_GENERIC_IMPLICATION(whenflag, statement) \
   if (FLAG_##whenflag) statement;
 
-#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value)                \
-  changed |= TriggerImplication(!FLAG_##whenflag, #whenflag, &FLAG_##thenflag, \
-                                value, false);
+#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value)     \
+  changed |= TriggerImplication(!FLAG_##whenflag, &FLAG_##whenflag, \
+                                &FLAG_##thenflag, value, false);
 
 // We apply a generic macro to the flags.
 #elif defined(FLAG_MODE_APPLY)
@@ -108,6 +111,11 @@
 
 #ifndef DEFINE_VALUE_IMPLICATION
 #define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)
+#endif
+
+#ifndef DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION
+#define DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(condition, whenflag, thenflag, \
+                                              value)
 #endif
 
 #ifndef DEFINE_WEAK_VALUE_IMPLICATION
@@ -521,12 +529,12 @@ DEFINE_UINT(max_opt, 999,
             "> 3 == any, 0 == ignition/interpreter, 1 == sparkplug/baseline, "
             "2 == maglev, 3 == turbofan")
 
-DEFINE_WEAK_VALUE_IMPLICATION(max_opt < 3, turbofan, false)
+DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(max_opt, < 3, turbofan, false)
 #ifdef V8_ENABLE_MAGLEV
-DEFINE_WEAK_VALUE_IMPLICATION(max_opt < 2, maglev, false)
+DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(max_opt, < 2, maglev, false)
 #endif  // V8_ENABLE_MAGLEV
 #if ENABLE_SPARKPLUG
-DEFINE_WEAK_VALUE_IMPLICATION(max_opt < 1, sparkplug, false)
+DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION(max_opt, < 1, sparkplug, false)
 #endif  // ENABLE_SPARKPLUG
         //
 // Flags for jitless
@@ -879,7 +887,7 @@ DEFINE_VALUE_IMPLICATION(stress_inline, max_inlined_bytecode_size_cumulative,
                          999999)
 DEFINE_VALUE_IMPLICATION(stress_inline, max_inlined_bytecode_size_absolute,
                          999999)
-DEFINE_VALUE_IMPLICATION(stress_inline, min_inlining_frequency, 0)
+DEFINE_VALUE_IMPLICATION(stress_inline, min_inlining_frequency, 0.)
 DEFINE_IMPLICATION(stress_inline, polymorphic_inlining)
 DEFINE_BOOL(trace_turbo_inlining, false, "trace TurboFan inlining")
 DEFINE_BOOL(turbo_inline_array_builtins, true,
@@ -958,7 +966,7 @@ DEFINE_BOOL(turboshaft_trace_reduction, false,
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
             "speed")
-DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
+DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, size_t{1})
 
 // Flags for WebAssembly.
 #if V8_ENABLE_WEBASSEMBLY
@@ -2217,8 +2225,10 @@ DEFINE_NEG_IMPLICATION(predictable, parallel_compile_tasks_for_lazy)
 DEFINE_BOOL(predictable_gc_schedule, false,
             "Predictable garbage collection schedule. Fixes heap growing, "
             "idle, and memory reducing behavior.")
-DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, min_semi_space_size, 4)
-DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, max_semi_space_size, 4)
+DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, min_semi_space_size,
+                         size_t{4})
+DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, max_semi_space_size,
+                         size_t{4})
 DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, heap_growing_percent, 30)
 DEFINE_NEG_IMPLICATION(predictable_gc_schedule, memory_reducer)
 
@@ -2296,6 +2306,7 @@ DEFINE_BOOL(enable_embedded_constant_pool, V8_EMBEDDED_CONSTANT_POOL,
 #undef DEFINE_NEG_IMPLICATION
 #undef DEFINE_NEG_VALUE_IMPLICATION
 #undef DEFINE_VALUE_IMPLICATION
+#undef DEFINE_WEAK_SPECIAL_VALUE_IMPLICATION
 #undef DEFINE_WEAK_VALUE_IMPLICATION
 #undef DEFINE_GENERIC_IMPLICATION
 #undef DEFINE_ALIAS_BOOL
