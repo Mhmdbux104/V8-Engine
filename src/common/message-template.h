@@ -396,6 +396,8 @@ namespace internal {
   T(ToPrecisionFormatRange,                                                    \
     "toPrecision() argument must be between 1 and 100")                        \
   T(ToRadixFormatRange, "toString() radix argument must be between 2 and 36")  \
+  T(SharedArraySizeOutOfRange,                                                 \
+    "SharedArray length out of range (maximum of 2**27-3 allowed)")            \
   T(StructFieldCountOutOfRange,                                                \
     "Struct field count out of range (maximum of 999 allowed)")                \
   T(TypedArraySetOffsetOutOfBounds, "offset is out of bounds")                 \
@@ -539,7 +541,7 @@ namespace internal {
     "is disallowed, as the total surpasses 2**53-1")                           \
   T(PushPastSafeLength,                                                        \
     "Pushing % elements on an array-like of length % "                         \
-    "is disallowed, as the total surpasses 2**53-1")                           \
+    "is disallowed, as the total surpasses 2**14-2")                           \
   T(ElementAfterRest, "Rest element must be last element")                     \
   T(BadSetterRestParameter,                                                    \
     "Setter function argument must not be a rest parameter")                   \
