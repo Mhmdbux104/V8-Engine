@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afce74f2_97b05c8e",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-17T19:13:51Z",
+      "side": 1,
+      "message": "Once I started thinking about the predicate as a separate step, I realized that there was no need for the extra complexity that I had added to the embedder\u0027s state management. Thanks again for the great suggestion!",
+      "parentUuid": "3771d681_9942d49c",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 64
+      },
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2ecd5b2_6aa65b0c",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "Yeah I quite like that -- alternatively, SourceTextAvailable could take a callback, and you move the synchronisation / task posting logic into Run.",
       "parentUuid": "f0636d32_dab71074",
+      "range": {
+        "startLine": 527,
+        "startChar": 9,
+        "endLine": 527,
+        "endChar": 22
+      },
+      "revId": "3b6b9dc28c377a3d74aed213b20577294d1dabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80fbfaa_d98d6aaa",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-06-17T19:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b09da4_3a3fa7c8",
       "range": {
         "startLine": 527,
         "startChar": 9,
