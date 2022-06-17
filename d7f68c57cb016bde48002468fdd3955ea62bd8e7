@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9376336_1a330168",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-17T16:56:24Z",
+      "side": 1,
+      "message": "Done, and also renamed this method to `DestructivelyDecodeHead` to capture the non-idempotent nature.",
+      "parentUuid": "e667d7bf_fea0500d",
+      "revId": "d7f68c57cb016bde48002468fdd3955ea62bd8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81e2f6ac_254dc6de",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2022-06-17T14:38:12Z",
       "side": 1,
       "message": "I think we could also just use one tag here. Otherwise, we should probably use a dedicated \"ClearedEntryTag\" or so instead. But I think it\u0027s fine to use the same tag and just set the pointer to null. In some sense, the entry still has the same type (pointer to WaiterQueueNode) so should keep the tag as well.",
+      "revId": "d7f68c57cb016bde48002468fdd3955ea62bd8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddd1aa5_ad6aa328",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-17T16:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e2f6ac_254dc6de",
       "revId": "d7f68c57cb016bde48002468fdd3955ea62bd8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
