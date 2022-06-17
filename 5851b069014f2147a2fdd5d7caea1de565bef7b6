@@ -16,6 +16,23 @@
       "message": "syg@ can you take another look? I set a new max length and properly added the accessor stored in the shared isolate. The change is passing all the bots now, thanks for the guidance!",
       "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2945e44a_77d94260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-17T21:11:30Z",
+      "side": 1,
+      "message": "lgtm, thanks for all the iterations!",
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
