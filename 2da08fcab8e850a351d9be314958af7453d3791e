@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e5ce8c_edb5ab54",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-17T04:11:18Z",
+      "side": 1,
+      "message": "TracingFlags::gc_stats is not bool but an uint.\nIt can represent 3 mode with the lowest 3 bits:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/tracing/tracing-category-observer.h;l\u003d16?q\u003dTracingCategoryObserver\u0026ss\u003dchromium\n\nThis bug may lead to gc_stats tracing doesn\u0027t stop after chrome://tracing stop as expected.",
+      "range": {
+        "startLine": 262,
+        "startChar": 41,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "2da08fcab8e850a351d9be314958af7453d3791e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
