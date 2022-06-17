@@ -1219,6 +1219,15 @@ void JSMapIterator::JSMapIteratorVerify(Isolate* isolate) {
 USE_TORQUE_VERIFIER(JSShadowRealm)
 USE_TORQUE_VERIFIER(JSWrappedFunction)
 
+namespace {
+void SharedObjectMapVerify(Isolate* isolate, Map map) {
+  CHECK(map.InSharedHeap());
+  CHECK(map.GetBackPointer().IsUndefined(isolate));
+  CHECK(!map.is_extensible());
+  CHECK(!map.is_prototype_map());
+}
+}  // namespace
+
 void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
   CHECK(IsJSSharedStruct());
   JSObjectVerify(isolate);
@@ -1227,12 +1236,9 @@ void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
   // even internally.
   // TODO(v8:12547): Generalize shared -> shared pointer verification.
   Map struct_map = map();
-  CHECK(struct_map.InSharedHeap());
-  CHECK(struct_map.GetBackPointer().IsUndefined(isolate));
+  SharedObjectMapVerify(isolate, struct_map);
   Object maybe_cell = struct_map.prototype_validity_cell();
   if (maybe_cell.IsCell()) CHECK(maybe_cell.InSharedHeap());
-  CHECK(!struct_map.is_extensible());
-  CHECK(!struct_map.is_prototype_map());
   CHECK(property_array().InSharedHeap());
   DescriptorArray descriptors = struct_map.instance_descriptors(isolate);
   CHECK(descriptors.InSharedHeap());
@@ -1250,11 +1256,14 @@ void JSAtomicsMutex::JSAtomicsMutexVerify(Isolate* isolate) {
   CHECK(IsJSAtomicsMutex());
   CHECK(InSharedHeap());
   JSObjectVerify(isolate);
-  Map mutex_map = map();
-  CHECK(mutex_map.InSharedHeap());
-  CHECK(mutex_map.GetBackPointer().IsUndefined(isolate));
-  CHECK(!mutex_map.is_extensible());
-  CHECK(!mutex_map.is_prototype_map());
+  SharedObjectMapVerify(isolate, map());
+}
+
+void JSAtomicsCondition::JSAtomicsConditionVerify(Isolate* isolate) {
+  CHECK(IsJSAtomicsCondition());
+  CHECK(InSharedHeap());
+  JSObjectVerify(isolate);
+  SharedObjectMapVerify(isolate, map());
 }
 
 void WeakCell::WeakCellVerify(Isolate* isolate) {
