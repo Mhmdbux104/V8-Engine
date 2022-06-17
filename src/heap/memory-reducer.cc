@@ -14,6 +14,7 @@
 namespace v8 {
 namespace internal {
 
+const int MemoryReducer::kStartDelayMs = 30000;
 const int MemoryReducer::kLongDelayMs = 8000;
 const int MemoryReducer::kShortDelayMs = 500;
 const int MemoryReducer::kWatchdogDelayMs = 100000;
@@ -27,7 +28,8 @@ MemoryReducer::MemoryReducer(Heap* heap)
           reinterpret_cast<v8::Isolate*>(heap->isolate()))),
       state_(kDone, 0, 0.0, 0.0, 0),
       js_calls_counter_(0),
-      js_calls_sample_time_ms_(0.0) {}
+      js_calls_sample_time_ms_(0.0),
+      delay_start_(FLAG_gc_delay_memory_reducer) {}
 
 MemoryReducer::TimerTask::TimerTask(MemoryReducer* memory_reducer)
     : CancelableTask(memory_reducer->heap()->isolate()),
@@ -156,17 +158,14 @@ MemoryReducer::State MemoryReducer::Step(const State& state,
                 state.committed_memory_at_last_run + kCommittedMemoryDelta)) {
           return state;
         } else {
-          return State(kWait, 0, event.time_ms + kLongDelayMs,
-                       event.type == kMarkCompact ? event.time_ms
-                                                  : state.last_gc_time_ms,
+          return State(kWait, 0, event.time_ms + kLongDelayMs, event.time_ms,
                        0);
         }
       } else {
         DCHECK_EQ(kPossibleGarbage, event.type);
-        return State(
-            kWait, 0, event.time_ms + kLongDelayMs,
-            event.type == kMarkCompact ? event.time_ms : state.last_gc_time_ms,
-            0);
+        const int delay_ms = delay_start_ ? kStartDelayMs : kLongDelayMs;
+        return State(kWait, 0, event.time_ms + delay_ms, state.last_gc_time_ms,
+                     0);
       }
     case kWait:
       switch (event.type) {

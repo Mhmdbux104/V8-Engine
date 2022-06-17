@@ -123,7 +123,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   void NotifyBackgroundIdleNotification(const Event& event);
   // The step function that computes the next state from the current state and
   // the incoming event.
-  static State Step(const State& state, const Event& event);
+  State Step(const State& state, const Event& event);
   // Posts a timer task that will call NotifyTimer after the given delay.
   void ScheduleTimer(double delay_ms);
   void TearDown();
@@ -166,6 +166,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   State state_;
   unsigned int js_calls_counter_;
   double js_calls_sample_time_ms_;
+  bool delay_start_ = false;
 
   // Used in cctest.
   friend class heap::HeapTester;
