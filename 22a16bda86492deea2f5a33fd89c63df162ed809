@@ -70,6 +70,24 @@
       "parentUuid": "692d1c9f_1e059942",
       "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4d4b95_9c22c8e8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-17T07:41:26Z",
+      "side": 1,
+      "message": "Thanks, this should be fixed via https://crrev.com/c/3702331 now.",
+      "parentUuid": "76dcf2de_8faefb7b",
+      "revId": "22a16bda86492deea2f5a33fd89c63df162ed809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
