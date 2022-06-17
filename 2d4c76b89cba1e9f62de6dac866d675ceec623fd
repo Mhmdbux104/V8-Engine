@@ -39,6 +39,30 @@
       },
       "revId": "2d4c76b89cba1e9f62de6dac866d675ceec623fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516dc1ce_65c5afd1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-17T06:26:52Z",
+      "side": 1,
+      "message": "Thank you, that make sense. Could we just remove this useless branch?",
+      "parentUuid": "4467b104_954b785f",
+      "range": {
+        "startLine": 1898,
+        "startChar": 10,
+        "endLine": 1898,
+        "endChar": 35
+      },
+      "revId": "2d4c76b89cba1e9f62de6dac866d675ceec623fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
