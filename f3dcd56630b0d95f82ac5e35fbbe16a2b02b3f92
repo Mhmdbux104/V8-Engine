@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af497c1_c3453337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-17T10:08:28Z",
+      "side": 1,
+      "message": "Rubber-stamp LGTM with a comment.",
+      "revId": "f3dcd56630b0d95f82ac5e35fbbe16a2b02b3f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ac6c45_dbbf0b83",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-06-17T10:08:28Z",
+      "side": 1,
+      "message": "As discussed offline, it might be nicer to update this from a separate method, instead of hiding it in here. Or ideally get rid of that global state completely, and use the effect level of the user node in `CanCover`, but I am not sure if that\u0027s equivalent.",
+      "revId": "f3dcd56630b0d95f82ac5e35fbbe16a2b02b3f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
