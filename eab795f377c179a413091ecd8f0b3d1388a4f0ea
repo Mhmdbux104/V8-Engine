@@ -16,6 +16,24 @@
       "message": "Does this CL need to be back-ported to the beta branch? I see some failures of this test in the ports section of the beta console after it got updated to 10.4, e.g.:\n\nhttps://ci.chromium.org/p/v8/builders/ci.br.beta/V8%20Linux%20-%20arm%20-%20sim%20-%20lite",
       "revId": "eab795f377c179a413091ecd8f0b3d1388a4f0ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744430cd_14ccc404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-19T07:34:12Z",
+      "side": 1,
+      "message": "I asked about this at https://bugs.chromium.org/p/v8/issues/detail?id\u003d12973. And tebbi thought it\u0027s no need to back merge this. Should I back-ported this to the beta branch?",
+      "parentUuid": "1f28799f_aa670bf1",
+      "revId": "eab795f377c179a413091ecd8f0b3d1388a4f0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
