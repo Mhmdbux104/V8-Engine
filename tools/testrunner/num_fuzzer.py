@@ -145,11 +145,11 @@ class NumFuzzer(base_runner.BaseTestRunner):
     })
     return variables
 
-  def _do_execute(self, tests, args):
+  def _do_execute(self, tests, args, ctx):
     loader = LoadProc(tests)
     combiner = CombinerProc.create(self.options)
     results = ResultsTracker.create(self.options)
-    execproc = ExecutionProc(self.options.j)
+    execproc = ExecutionProc(ctx, self.options.j)
     sigproc = self._create_signal_proc()
     indicators = self._create_progress_indicators(
       tests.test_count_estimate)
@@ -179,7 +179,8 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     # This starts up worker processes and blocks until all tests are
     # processed.
-    execproc.run()
+    max_req = max(p._requirement for p in procs if p)
+    execproc.run(max_req)
 
     for indicator in indicators:
       indicator.finished()
