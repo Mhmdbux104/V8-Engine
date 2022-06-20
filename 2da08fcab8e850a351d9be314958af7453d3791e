@@ -22,6 +22,30 @@
       },
       "revId": "2da08fcab8e850a351d9be314958af7453d3791e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cd2a70_eb859f59",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:19:26Z",
+      "side": 1,
+      "message": "nice catch! I wonder whether we could just name this an enum-class and use the enum instead of the uint8.",
+      "parentUuid": "a4e5ce8c_edb5ab54",
+      "range": {
+        "startLine": 262,
+        "startChar": 41,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "2da08fcab8e850a351d9be314958af7453d3791e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
