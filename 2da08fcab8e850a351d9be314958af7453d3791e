@@ -46,6 +46,30 @@
       },
       "revId": "2da08fcab8e850a351d9be314958af7453d3791e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ec756f_f648f5c7",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-06-20T07:48:40Z",
+      "side": 1,
+      "message": "Thanks for the review. I agree that enum-class is better here. I will try to fix that in another CL as it seems involve many other files.",
+      "parentUuid": "09cd2a70_eb859f59",
+      "range": {
+        "startLine": 262,
+        "startChar": 41,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "2da08fcab8e850a351d9be314958af7453d3791e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
