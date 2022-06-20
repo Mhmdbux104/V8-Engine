@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d118b0_00b93ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-20T13:32:00Z",
+      "side": 1,
+      "message": "PTAL. This is the SIMD version of the recent Atomics fix.",
+      "revId": "2f577ffdafbe3c0a8e396679b7a962597bf4e24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
