@@ -55,6 +55,9 @@ V8_INLINE void WriteExternalPointerField(Address field_address,
                                          Isolate* isolate, Address value,
                                          ExternalPointerTag tag);
 
+// True if the external resource can be accessed from shared isolates.
+V8_INLINE bool IsExternalPointerTagShareable(ExternalPointerTag tag);
+
 }  // namespace internal
 }  // namespace v8
 

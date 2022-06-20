@@ -320,6 +320,12 @@ enum ExternalPointerTag : uint64_t {
   kCallHandlerInfoJsCallbackTag =   MAKE_TAG(0b1000001111111110),
 };
 // clang-format on
+
+// Shared external pointers can be access from shared isolates. They are stored
+// in a shared external pointer table.
+constexpr uint64_t kSharedExternalObjectMask = MAKE_TAG(0b1111111001111111);
+constexpr uint64_t kSharedExternalObjectTag = MAKE_TAG(0b1000001001111111);
+
 #undef MAKE_TAG
 
 // Converts encoded external pointer to address.

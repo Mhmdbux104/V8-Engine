@@ -1964,6 +1964,18 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return reinterpret_cast<Address>(&isolate_data_.external_pointer_table_);
   }
 
+  ExternalPointerTable& shared_external_pointer_table() {
+    return *shared_external_pointer_table_;
+  }
+
+  const ExternalPointerTable& shared_external_pointer_table() const {
+    return *shared_external_pointer_table_;
+  }
+
+  Address shared_external_pointer_table_address_address() {
+    return reinterpret_cast<Address>(&shared_external_pointer_table_);
+  }
+
   Maybe<ExternalPointer_t> GetWaiterQueueNodeExternalPointer() const {
     return waiter_queue_node_external_pointer_;
   }
@@ -2134,6 +2146,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::shared_ptr<ReadOnlyArtifacts> artifacts_;
   std::shared_ptr<StringTable> string_table_;
   std::shared_ptr<StringForwardingTable> string_forwarding_table_;
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  ExternalPointerTable* shared_external_pointer_table_ = nullptr;
+#endif
 
   const int id_;
   EntryStackItem* entry_stack_ = nullptr;
