@@ -111,6 +111,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfaba9bd_554eb09b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-20T21:36:21Z",
+      "side": 1,
+      "message": "Moved some of the logic to `MapVerify()` and added the elements check, WDYT?",
+      "parentUuid": "51b9f482_91b02c35",
+      "range": {
+        "startLine": 1268,
+        "startChar": 5,
+        "endLine": 1268,
+        "endChar": 19
+      },
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9a2173c_e5d80159",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 57
@@ -122,6 +146,24 @@
       "writtenOn": "2022-06-20T10:47:10Z",
       "side": 1,
       "message": "This label is not used.",
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999f696c_1708c40d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-20T21:36:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a2173c_e5d80159",
       "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
