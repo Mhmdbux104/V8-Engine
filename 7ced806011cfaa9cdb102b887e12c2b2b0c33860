@@ -16,6 +16,115 @@
       "message": "I feel like passing lambdas is kinda icky and not really \"v8 style\". Maybe I should expose the class with overloads for the methods? idk... feel free to suggest improvements.",
       "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c228d1_6da15701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:28:42Z",
+      "side": 1,
+      "message": "I don\u0027t remember this code too well, but the changes look good to me!",
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e716fd3_ee2ea4a4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5122,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:28:42Z",
+      "side": 1,
+      "message": "I would add a comment here to explain the role of these three lambdas passed to {BuildFastApiCall}.",
+      "range": {
+        "startLine": 5122,
+        "startChar": 6,
+        "endLine": 5122,
+        "endChar": 45
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6b98de_6db52819",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7198,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:28:42Z",
+      "side": 1,
+      "message": "I would add a comment to describe what these three lambdas do, what is their role as arguments of BuildFastApiCall.",
+      "range": {
+        "startLine": 7198,
+        "startChar": 8,
+        "endLine": 7198,
+        "endChar": 43
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5eac2d5_4d3e4bf1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7201,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:28:42Z",
+      "side": 1,
+      "message": "This is because we can\u0027t call overloads from a Wasm function?",
+      "range": {
+        "startLine": 7201,
+        "startChar": 17,
+        "endLine": 7201,
+        "endChar": 38
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8f0e8f_e64194f4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7259,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:28:42Z",
+      "side": 1,
+      "message": "Can we reuse this code in BuildWasmToJSWrapper(), case WasmImportCallKind::kUseCallBuiltin ?",
+      "range": {
+        "startLine": 7229,
+        "startChar": 0,
+        "endLine": 7259,
+        "endChar": 0
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
