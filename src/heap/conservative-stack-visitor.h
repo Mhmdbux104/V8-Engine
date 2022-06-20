@@ -26,6 +26,20 @@ class ConservativeStackVisitor : public ::heap::base::StackVisitor {
   RootVisitor* delegate_ = nullptr;
 };
 
+class InnerPointerBenchmarkingVisitor : public RootVisitor {
+ public:
+  enum class Mode { NONE, DIRECT, DISPLACE };
+
+  InnerPointerBenchmarkingVisitor(Heap* heap, Mode mode);
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final;
+
+ private:
+  const bool is_shared_heap_;
+  const Mode mode_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

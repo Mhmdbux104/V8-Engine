@@ -75,5 +75,59 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(
   }
 }
 
+InnerPointerBenchmarkingVisitor::InnerPointerBenchmarkingVisitor(Heap* heap,
+                                                                 Mode mode)
+    : is_shared_heap_(heap->IsShared()), mode_(mode) {}
+
+void InnerPointerBenchmarkingVisitor::VisitRootPointers(Root root,
+                                                        const char* description,
+                                                        FullObjectSlot start,
+                                                        FullObjectSlot end) {
+  PtrComprCageBase cage_base =
+      GetPtrComprCageBaseFromOnHeapAddress(start.address());
+  for (FullObjectSlot slot = start; slot < end; ++slot) {
+    Object object = slot.load(cage_base);
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(heap_object);
+      // Skip objects in read-only space.
+      if (chunk->InReadOnlySpace()) continue;
+      // Skip objects in large pages.
+      if (chunk->IsLargePage()) continue;
+      // Skip objects in a different heap.
+      if (is_shared_heap_ != chunk->InSharedHeap()) continue;
+      // Find the page.
+      Page* page = static_cast<Page*>(chunk);
+      PtrComprCageBase isolate_cage_base{page->heap()->isolate()};
+      // We assume that the marking phase in under way.
+      DCHECK_NOT_NULL(page->heap()->mark_compact_collector());
+      DCHECK(page->heap()->mark_compact_collector()->in_use());
+      // Use some inner-pointer resolution mechanism.
+      Address ptr = heap_object.address();
+      switch (mode_) {
+        case Mode::DISPLACE:
+          ptr += heap_object.Size(isolate_cage_base) - 1;
+          V8_FALLTHROUGH;
+        case Mode::DIRECT: {
+          Address base_ptr = page->object_start_bitmap()->FindBasePtr(ptr);
+          CHECK_EQ(heap_object.address(), base_ptr);
+          base_ptr = page->FindBasePtr(ptr);
+          CHECK_IMPLIES(base_ptr != kNullAddress,
+                        heap_object.address() == base_ptr);
+          CHECK_IMPLIES(base_ptr == kNullAddress,
+                        page->heap()
+                            ->mark_compact_collector()
+                            ->marking_state()
+                            ->IsBlackOrGrey(heap_object));
+          USE(base_ptr);
+          V8_FALLTHROUGH;
+        }
+        default:
+          USE(ptr);
+      }
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
