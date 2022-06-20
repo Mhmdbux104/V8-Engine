@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb57c84a_92b7b99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "Thanks for working on this!\nFirst round of reviews (with too many questions?) :P",
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556614d2_24562682",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "- k-prefix suggests this is a constant, which it isnt.\n- Maybe use is_ETW_enabled (or similar) will cause less confusing, tracing is associated with chrome-tracing for most of us.\n- Maybe let\u0027s turn this into a std::atomic\u003cbool\u003e",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf59e50e_02d1d5e0",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "leftover debug code?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 79
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa92e86_1255b9df",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "Is TraceLoggingRegisterEx and its callback running synchronously? If so let\u0027s add a comment here.\nLet\u0027s maybe also DCHECK this is only called once.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4935b589_812c1827",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be only set in the RegisterEnabledCallback?",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e92e63d_ab2e6f06",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "see comment below, currently unused",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 38
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4086bf57_502ae827",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4070,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "nit: Let\u0027s define a V8_ENABLE_WIN_ETW to make these places more readable, WDYT? (separate CL would be fine)",
+      "range": {
+        "startLine": 4070,
+        "startChar": 4,
+        "endLine": 4070,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38973c9b_8bb115d0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:07:59Z",
+      "side": 1,
+      "message": "You should probably also do a `RemoveIsolate(...)` in `Isolate::Deinit()`",
+      "range": {
+        "startLine": 4072,
+        "startChar": 0,
+        "endLine": 4072,
+        "endChar": 38
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
