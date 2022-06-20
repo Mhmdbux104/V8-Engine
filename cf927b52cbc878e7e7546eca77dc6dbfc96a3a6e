@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08f0147_0df0b6ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:27:00Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "cf927b52cbc878e7e7546eca77dc6dbfc96a3a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cce09e4_55f796de",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:27:00Z",
+      "side": 1,
+      "message": "nit: maybe use sizeof(uint8_t) to avoid magic constants 😊",
+      "revId": "cf927b52cbc878e7e7546eca77dc6dbfc96a3a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca92d156_dc5d60eb",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T07:27:00Z",
+      "side": 1,
+      "message": "nit: maybe do `sizeof(uint8_t)` for documentation purposes (see above with the doubles)",
+      "range": {
+        "startLine": 1348,
+        "startChar": 46,
+        "endLine": 1348,
+        "endChar": 47
+      },
+      "revId": "cf927b52cbc878e7e7546eca77dc6dbfc96a3a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
