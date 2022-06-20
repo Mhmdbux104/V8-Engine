@@ -67,6 +67,63 @@
       "message": "src/compiler LGTM",
       "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edb5094_00e56543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-20T10:47:10Z",
+      "side": 1,
+      "message": "lgtm with a nit and suggestion",
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b9f482_91b02c35",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-20T10:47:10Z",
+      "side": 1,
+      "message": "Suggestion: It seems that these checks should be a part of MapVerify() for JSSharedArray and JSSharedStruct.\nHowever, this method should probably be checking that all the elements are either Smis or belong to shared heap. Or maybe even stricter - every FixedArray stored in the shared heap must contain only Smis and shared objects.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 5,
+        "endLine": 1268,
+        "endChar": 19
+      },
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a2173c_e5d80159",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-20T10:47:10Z",
+      "side": 1,
+      "message": "This label is not used.",
+      "revId": "5851b069014f2147a2fdd5d7caea1de565bef7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
