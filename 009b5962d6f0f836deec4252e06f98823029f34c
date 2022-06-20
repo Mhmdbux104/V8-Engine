@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66c42c0_703d02a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-20T19:35:38Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "009b5962d6f0f836deec4252e06f98823029f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b03b240_cb1cfc64",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e829134_60677d63",
+        "filename": "test/mjsunit/wasm/element-segments-with-reftypes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-20T19:35:38Z",
+      "side": 1,
+      "message": "Something like that.",
+      "parentUuid": "4b03b240_cb1cfc64",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "009b5962d6f0f836deec4252e06f98823029f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6f68806_82de06b1",
@@ -71,6 +112,30 @@
       "writtenOn": "2022-06-20T15:42:35Z",
       "side": 1,
       "message": "Why not remove it now? What would be the mechanism that gives us this confidence in the future?",
+      "range": {
+        "startLine": 1040,
+        "startChar": 43,
+        "endLine": 1040,
+        "endChar": 74
+      },
+      "revId": "009b5962d6f0f836deec4252e06f98823029f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf794ccd_ebb89e56",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-20T19:35:38Z",
+      "side": 1,
+      "message": "Going a few weeks with this refactoring without hitting this check.",
+      "parentUuid": "d6f68806_82de06b1",
       "range": {
         "startLine": 1040,
         "startChar": 43,
