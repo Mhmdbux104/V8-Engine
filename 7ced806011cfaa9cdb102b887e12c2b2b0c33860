@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8ab9b9_5360f3e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-20T17:56:50Z",
+      "side": 1,
+      "message": "I feel like passing lambdas is kinda icky and not really \"v8 style\". Maybe I should expose the class with overloads for the methods? idk... feel free to suggest improvements.",
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
