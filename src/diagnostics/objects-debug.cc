@@ -63,6 +63,7 @@
 #include "src/objects/js-segmenter-inl.h"
 #include "src/objects/js-segments-inl.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-shared-array-inl.h"
 #include "src/objects/js-struct-inl.h"
 #include "src/objects/js-temporal-objects-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
@@ -545,6 +546,15 @@ void Map::MapVerify(Isolate* isolate) {
     CHECK_EQ(header_end_offset +
                  JSObject::GetEmbedderFieldCount(*this) * kEmbedderDataSlotSize,
              inobject_fields_start_offset);
+
+    if (IsJSSharedStructMap() || IsJSSharedArrayMap()) {
+      CHECK(InSharedHeap());
+      CHECK(GetBackPointer().IsUndefined(isolate));
+      Object maybe_cell = prototype_validity_cell();
+      if (maybe_cell.IsCell()) CHECK(maybe_cell.InSharedHeap());
+      CHECK(!is_extensible());
+      CHECK(!is_prototype_map());
+    }
   }
 
   if (!may_have_interesting_symbols()) {
@@ -562,7 +572,8 @@ void Map::MapVerify(Isolate* isolate) {
   CHECK_IMPLIES(IsJSObjectMap() && !CanHaveFastTransitionableElementsKind(),
                 IsDictionaryElementsKind(elements_kind()) ||
                     IsTerminalElementsKind(elements_kind()) ||
-                    IsAnyHoleyNonextensibleElementsKind(elements_kind()));
+                    IsAnyHoleyNonextensibleElementsKind(elements_kind()) ||
+                    IsSharedArrayElementsKind(elements_kind()));
   CHECK_IMPLIES(is_deprecated(), !is_stable());
   if (is_prototype_map()) {
     DCHECK(prototype_info() == Smi::zero() ||
@@ -1227,12 +1238,6 @@ void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
   // even internally.
   // TODO(v8:12547): Generalize shared -> shared pointer verification.
   Map struct_map = map();
-  CHECK(struct_map.InSharedHeap());
-  CHECK(struct_map.GetBackPointer().IsUndefined(isolate));
-  Object maybe_cell = struct_map.prototype_validity_cell();
-  if (maybe_cell.IsCell()) CHECK(maybe_cell.InSharedHeap());
-  CHECK(!struct_map.is_extensible());
-  CHECK(!struct_map.is_prototype_map());
   CHECK(property_array().InSharedHeap());
   DescriptorArray descriptors = struct_map.instance_descriptors(isolate);
   CHECK(descriptors.InSharedHeap());
@@ -1255,6 +1260,31 @@ void JSAtomicsMutex::JSAtomicsMutexVerify(Isolate* isolate) {
   CHECK(mutex_map.GetBackPointer().IsUndefined(isolate));
   CHECK(!mutex_map.is_extensible());
   CHECK(!mutex_map.is_prototype_map());
+}
+
+void JSSharedArray::JSSharedArrayVerify(Isolate* isolate) {
+  CHECK(IsJSSharedArray());
+  JSObjectVerify(isolate);
+  CHECK(HasFastProperties());
+  // Shared arrays can only point to primitives or other shared HeapObjects,
+  // even internally.
+  // TODO(v8:12547): Generalize shared -> shared pointer verification.
+  Map array_map = map();
+  CHECK(array_map.has_shared_array_elements());
+  // SharedArrys have a fixed number of descriptors.
+  CHECK_EQ(array_map.NumberOfOwnDescriptors(), 1);
+  DescriptorArray descriptors = array_map.instance_descriptors(isolate);
+  CHECK(descriptors.InSharedHeap());
+  PropertyDetails details = descriptors.GetDetails(InternalIndex(0));
+  CHECK_EQ(PropertyKind::kAccessor, details.kind());
+  CHECK_EQ(PropertyLocation::kDescriptor, details.location());
+  CHECK(details.representation().IsTagged());
+  FixedArray storage = FixedArray::cast(elements());
+  uint32_t length = storage.length();
+  FOR_WITH_HANDLE_SCOPE(isolate, uint32_t, j = 0, j, j < length, j++, {
+    Handle<Object> element_value(storage.get(j), isolate);
+    CHECK(element_value->IsShared());
+  });
 }
 
 void WeakCell::WeakCellVerify(Isolate* isolate) {
@@ -2019,7 +2049,8 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
     case PACKED_FROZEN_ELEMENTS:
     case PACKED_SEALED_ELEMENTS:
     case PACKED_NONEXTENSIBLE_ELEMENTS:
-    case FAST_STRING_WRAPPER_ELEMENTS: {
+    case FAST_STRING_WRAPPER_ELEMENTS:
+    case SHARED_ARRAY_ELEMENTS: {
       info->number_of_objects_with_fast_elements_++;
       int holes = 0;
       FixedArray e = FixedArray::cast(elements());
