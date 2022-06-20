@@ -20,7 +20,7 @@ from testrunner.testproc.loader import LoadProc
 from testrunner.utils import random_utils
 from testrunner.testproc.rerun import RerunProc
 from testrunner.testproc.timeout import TimeoutProc
-from testrunner.testproc.progress import ResultsTracker
+from testrunner.testproc.progress import ResultsTracker, ProgressProc
 from testrunner.testproc.shard import ShardProc
 
 
@@ -145,14 +145,13 @@ class NumFuzzer(base_runner.BaseTestRunner):
     })
     return variables
 
-  def _do_execute(self, tests, args):
+  def _do_execute(self, tests, args, ctx):
     loader = LoadProc(tests)
     combiner = CombinerProc.create(self.options)
     results = ResultsTracker.create(self.options)
-    execproc = ExecutionProc(self.options.j)
+    execproc = ExecutionProc(ctx, self.options.j)
     sigproc = self._create_signal_proc()
-    indicators = self._create_progress_indicators(
-      tests.test_count_estimate)
+    progress = ProgressProc(self.options, self.framework_name, tests.test_count_estimate)
     procs = [
       loader,
       NameFilterProc(args) if args else None,
@@ -164,7 +163,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       combiner,
       fuzzer.FuzzerProc.create(self.options),
       sigproc,
-    ] + indicators + [
+      progress,
       results,
       TimeoutProc.create(self.options),
       RerunProc.create(self.options),
@@ -179,10 +178,10 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     # This starts up worker processes and blocks until all tests are
     # processed.
-    execproc.run()
+    max_req = max(p._requirement for p in procs if p)
+    execproc.run(max_req)
 
-    for indicator in indicators:
-      indicator.finished()
+    progress.finished()
 
     print('>>> %d tests ran' % results.total)
     if results.failed:
