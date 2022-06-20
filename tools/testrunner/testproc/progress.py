@@ -10,6 +10,7 @@ import time
 
 from . import base
 from . import util
+from testrunner.local import utils
 
 
 def print_failure_header(test, is_flaky=False):
@@ -50,6 +51,25 @@ class ResultsTracker(base.TestProcObserver):
         print('>>> Too many failures, exiting...')
         self.stop()
 
+  def standard_show(self, tests):
+    if tests.test_count_estimate:
+      percentage = float(self.total) / tests.test_count_estimate * 100
+    else:
+      percentage = 0
+    print(
+      ('>>> %d base tests produced %d (%d%s)'
+        ' non-filtered tests') %
+      (tests.test_count_estimate, self.total, percentage, '%'))
+    print('>>> %d tests ran' % (self.total - self.remaining))
+
+  def exit_code(self):
+    exit_code = utils.EXIT_CODE_PASS
+    if self.failed:
+      exit_code = utils.EXIT_CODE_FAILURES
+    if not self.total:
+      exit_code = utils.EXIT_CODE_NO_TESTS
+    return exit_code
+
 
 class ProgressIndicator(base.TestProcObserver):
   def __init__(self):
@@ -59,12 +79,9 @@ class ProgressIndicator(base.TestProcObserver):
   def finished(self):
     pass
 
-  def configure(self, options):
+  def configure(self, options, test_count):
     self.options = options
-
-  def set_test_count(self, test_count):
     self._total = test_count
-
 
 
 class SimpleProgressIndicator(ProgressIndicator):
@@ -140,16 +157,6 @@ class StreamProgressIndicator(ProgressIndicator):
     sys.stdout.flush()
 
 
-def format_result_status(result):
-  if result.has_unexpected_output:
-    if result.output.HasCrashed():
-      return 'CRASH'
-    else:
-      return 'FAIL'
-  else:
-    return 'PASS'
-
-
 class VerboseProgressIndicator(SimpleProgressIndicator):
   def __init__(self):
     super(VerboseProgressIndicator, self).__init__()
@@ -162,13 +169,8 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
     self._last_printed_time = time.time()
 
   def _message(self, test, result):
-    # TODO(majeski): Support for dummy/grouped results
-    if result.is_rerun:
-      outcome = ' '.join(format_result_status(r) for r in result.results)
-    else:
-      outcome = format_result_status(result)
     return '%s %s: %s' % (
-      test, test.variant or 'default', outcome)
+      test, test.variant or 'default', result.status())
 
   def _on_result_for(self, test, result):
     super(VerboseProgressIndicator, self)._on_result_for(test, result)
@@ -378,8 +380,8 @@ class JsonTestProgressIndicator(ProgressIndicator):
     self.duration_sum = 0
     self.test_count = 0
 
-  def configure(self, options):
-    super(JsonTestProgressIndicator, self).configure(options)
+  def configure(self, options, test_count):
+    super(JsonTestProgressIndicator, self).configure(options, test_count)
     self.tests = util.FixedSizeTopList(
         self.options.slow_tests_cutoff,
         key=lambda rec: rec['duration'])

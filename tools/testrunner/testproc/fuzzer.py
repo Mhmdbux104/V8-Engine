@@ -157,7 +157,7 @@ class FuzzerProc(base.TestProcProducer):
         set, processor passes None as analysis result to fuzzers
     """
     super(FuzzerProc, self).__init__('Fuzzer')
-
+    self._requirement = base.DROP_RESULT
     self._rng = rng
     self._count = count
     self._fuzzer_configs = fuzzers
