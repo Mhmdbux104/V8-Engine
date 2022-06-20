@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5b2b35_0e7dc555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-20T15:36:56Z",
+      "side": 1,
+      "message": "ptal\n\nThe first patch set is just the revert, the test modification is in https://chromium-review.googlesource.com/c/v8/v8/+/3714229/1..2  ",
+      "revId": "42eb2002e048cad25ddb9811f0d68990d772a2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
