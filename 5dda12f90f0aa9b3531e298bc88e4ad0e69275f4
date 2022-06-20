@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9785bf9_328c8acb",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T13:24:12Z",
+      "side": 1,
+      "message": "Are you ok with landing the WriteByte CL first and update this here?",
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01803fb_8774dc94",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-20T13:24:12Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use the same patter as in the factory \n\n  {\n    DisallowGarbageCollection no_gc;\n    JSDataView raw_data_view \u003d *data_view;  \n    raw_data_view.set_data_pointer(...);\n    ...\n  }",
+      "range": {
+        "startLine": 3477,
+        "startChar": 4,
+        "endLine": 3477,
+        "endChar": 13
+      },
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
