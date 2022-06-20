@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd22444_62550c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-20T10:26:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6a6d770d98eaf23d130b4561d4721c1e18e1b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0288d4f9_d94270cc",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-20T10:26:37Z",
+      "side": 1,
+      "message": "Kept this CHECK to prevent potential OOB reads when the hash value was corrupted.",
+      "revId": "6a6d770d98eaf23d130b4561d4721c1e18e1b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
