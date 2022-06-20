@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e97076b_a794e3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-20T15:09:31Z",
+      "side": 1,
+      "message": "PTAL. PS1 is the original CL. PS2 contains the changes.",
+      "revId": "b5836067868764a17cb3b77c066108e926dc18e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
