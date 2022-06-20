@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd98c88_7e8fae7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-20T18:37:47Z",
+      "side": 1,
+      "message": "PTAL. It\u0027s smaller than it looks!\nThe bulk of this CL was created by automation: I compiled a small C++ binary that used the FOREACH_OPCODE macro to dump the names defined by the old implementation as a JSON dictionary, and then wrote a small script that used regular expressions to insert the name for Foo at the appropriate position into the line starting with `  V(Foo,`. So you don\u0027t need to review the names themselves for typos or correct association with enum values, those are guaranteed to be the same as before.\n\nManual changes:\n- s/catch-all/catch_all/\n- ported over \"ref.eq\", \"v128.const\", \"i8x16.shuffle\" by hand (because they were hiding from the script on lines not starting with `  V(`).\n- made the separation between variadic numeric opcodes and those with signature more regular\n- updated a bunch of client macros to accept the additional macro parameter, mostly by using `...`.\n- deleted now-pointless tests.",
+      "revId": "4a01075b86458e33c1db1f7f643b77c64555b34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
