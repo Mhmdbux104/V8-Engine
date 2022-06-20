@@ -7163,15 +7163,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         MachineType::TaggedPointer(), Param(0),
         wasm::ObjectAccess::ToTagged(WasmApiFunctionRef::kNativeContextOffset));
     Node* undefined_node = UndefinedValue();
-    Node* receiver_node =
-        BuildReceiverNode(callable_node, native_context, undefined_node);
 
     SharedFunctionInfo shared = target->shared();
     FunctionTemplateInfo api_func_data = shared.get_api_func_data();
-    const Address c_address = api_func_data.GetCFunction(0);
+    // const Address c_address = api_func_data.GetCFunction(0);
     const v8::CFunctionInfo* c_signature = api_func_data.GetCSignature(0);
-    int c_arg_count = c_signature->ArgumentCount();
-
+    // int c_arg_count = c_signature->ArgumentCount();
     BuildModifyThreadInWasmFlag(false);
 
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
@@ -7181,75 +7178,22 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         c_functions, c_signatures, 1);
 #endif  //  V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
 
-    MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
-    builder.AddReturn(MachineType::TypeForCType(c_signature->ReturnInfo()));
-    for (int i = 0; i < c_arg_count; i += 1) {
-      builder.AddParam(MachineType::TypeForCType(c_signature->ArgumentInfo(i)));
-    }
-
-    base::SmallVector<Node*, 16> args(c_arg_count + 3);
-    int pos = 0;
-
-    args[pos++] = mcgraph()->ExternalConstant(
-        ExternalReference::Create(c_address, ExternalReference::FAST_C_CALL));
-
-    auto store_stack = [this](Node* node) -> Node* {
-      constexpr int kAlign = alignof(uintptr_t);
-      constexpr int kSize = sizeof(uintptr_t);
-      Node* stack_slot = gasm_->StackSlot(kSize, kAlign);
-
-      gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                       kNoWriteBarrier),
-                   stack_slot, 0, node);
-      return stack_slot;
-    };
-
-    // Set receiver.
-    args[pos++] = store_stack(receiver_node);
-
-    for (int i = 1; i < c_arg_count; i += 1) {
-      switch (c_signature->ArgumentInfo(i).GetType()) {
-        case CTypeInfo::Type::kV8Value:
-          args[pos++] = store_stack(Param(i));
-          break;
-        default:
-          args[pos++] = Param(i);
-          break;
-      }
-    }
-    DCHECK(!c_signature->HasOptions());
-    args[pos++] = effect();
-    args[pos++] = control();
-
-    auto call_descriptor =
-        Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
-
-    // CPU profiler support.
-    Node* target_address = gasm_->ExternalConstant(
-        ExternalReference::fast_api_call_target_address(target->GetIsolate()));
-    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                     kNoWriteBarrier),
-                 target_address, 0, gasm_->IntPtrConstant(c_address));
-
-    // Disable JS execution.
-    Node* javascript_execution_assert = gasm_->ExternalConstant(
-        ExternalReference::javascript_execution_assert(target->GetIsolate()));
-    gasm_->Store(
-        StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
-        javascript_execution_assert, 0, gasm_->Int32Constant(0));
-
-    // Execute the fast call API.
-    Node* call = gasm_->Call(call_descriptor, pos, args.begin());
-
-    // Reenable JS execution.
-    gasm_->Store(
-        StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
-        javascript_execution_assert, 0, gasm_->Int32Constant(1));
-
-    // Reset the CPU profiler target address.
-    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                     kNoWriteBarrier),
-                 target_address, 0, gasm_->IntPtrConstant(0));
+    FastApiCallFunctionVector fast_api_call_function_vector(mcgraph()->zone());
+    Node* call = fast_api_call::BuildFastApiCall(
+        isolate_, graph(), gasm_.get(), fast_api_call_function_vector,
+        c_signature, undefined_node,
+        [this, callable_node, native_context, undefined_node](
+            int param, GraphAssemblerLabel<0>*) {
+          if (param == 0) {
+            return BuildReceiverNode(callable_node, native_context,
+                                     undefined_node);
+          }
+          return Param(param);
+        },
+        [](const CFunctionInfo* signature, Node* c_return_value) {
+          return c_return_value;
+        },
+        []() -> Node* { UNREACHABLE(); });
 
     BuildModifyThreadInWasmFlag(true);
 
