@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357b267b_1ee8fa23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-06-20T23:30:33Z",
+      "side": 1,
+      "message": "I see that std::function\u003c\u003e and lambdas are used in several places in the V8 code.\nBut I do agree that passing lambdas around makes the code a little more difficult to read.",
+      "parentUuid": "0c8ab9b9_5360f3e5",
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e716fd3_ee2ea4a4",
