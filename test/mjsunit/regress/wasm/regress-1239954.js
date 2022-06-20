@@ -17,7 +17,7 @@ let other = builder.addFunction("other", sig_index).addBody([]);
 let table = builder.addTable(kWasmAnyFunc, 1, 1);
 builder.addActiveElementSegment(
     0,                         // table
-    WasmInitExpr.I32Const(0),  // offset
+    wasmI32Const(0),  // offset
     [1]);                      // values
 
 main.addBody([
