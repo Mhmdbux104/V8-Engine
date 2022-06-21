@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f94f877c_e9654a3f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T07:46:27Z",
+      "side": 1,
+      "message": "I am ok with that. I\u0027ll update here after landing the WriteByte CL. 😊",
+      "parentUuid": "c9785bf9_328c8acb",
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "567320be_aff08eee",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-21T07:00:51Z",
       "side": 1,
       "message": "nice 👍\n\nWe could introduce a `ReadCount()` helper that dos this check, so we don\u0027t make mistakes",
+      "range": {
+        "startLine": 3301,
+        "startChar": 0,
+        "endLine": 3301,
+        "endChar": 37
+      },
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cbbfbd_ae2f5022",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3301,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T07:46:27Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll add a `ReadCount()` in the follow-up CLs.",
+      "parentUuid": "567320be_aff08eee",
       "range": {
         "startLine": 3301,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b511d194_b180e7f7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T07:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01803fb_8774dc94",
+      "range": {
+        "startLine": 3477,
+        "startChar": 4,
+        "endLine": 3477,
+        "endChar": 13
+      },
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03c30b3_3b33393e",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-06-21T07:00:51Z",
       "side": 1,
       "message": "nit 1: Here and below, assert that the DataViews point to the same underlying buffer\n\n  assertSame(array1.buffer, array2.buffer);\n  \nnit 2: Maybe add a simple example with overlapping buffer ranges and modify the dserialized buffer to see that the values change in both DataViews",
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f881f0e9_a0b5177f",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-data-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T07:46:27Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "d03c30b3_3b33393e",
       "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
