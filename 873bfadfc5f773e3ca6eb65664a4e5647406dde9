@@ -33,6 +33,29 @@
       "message": "Adding my corp account, sadly I\u0027m not able to remove my private account (marja.holtta@gmail.com) from the reviewers.\n\nEric, I assume you\u0027re on the reviewer list because of src/debug.\n\nAs this is mostly TF stuff, I guess somebody from the TF team should review those parts. tebbi@, could you help with routing this?",
       "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74920c51_be19b2a8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-21T18:16:12Z",
+      "side": 1,
+      "message": "IIUC, this generates a function call; what\u0027s the reason for not having the corresponding generated inline here? Am I missing some code reuse... is the TF part somehow using it too.. or..?",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
