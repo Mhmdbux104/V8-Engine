@@ -3953,7 +3953,8 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     session_ =
         inspector_->connect(1, channel_.get(), v8_inspector::StringView(),
                             v8_inspector::V8Inspector::kFullyTrusted);
-    context->SetAlignedPointerInEmbedderData(kInspectorClientIndex, this);
+    context->SetAlignedPointerInEmbedderData(isolate_, kInspectorClientIndex,
+                                             this);
     inspector_->contextCreated(v8_inspector::V8ContextInfo(
         context, kContextGroupId, v8_inspector::StringView()));
 
@@ -3993,9 +3994,11 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
   void quitMessageLoopOnPause() override { is_paused = false; }
 
  private:
-  static v8_inspector::V8InspectorSession* GetSession(Local<Context> context) {
+  static v8_inspector::V8InspectorSession* GetSession(v8::Isolate* isolate,
+                                                      Local<Context> context) {
     InspectorClient* inspector_client = static_cast<InspectorClient*>(
-        context->GetAlignedPointerFromEmbedderData(kInspectorClientIndex));
+        context->GetAlignedPointerFromEmbedderData(isolate,
+                                                   kInspectorClientIndex));
     return inspector_client->session_.get();
   }
 
@@ -4013,7 +4016,7 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     args.GetReturnValue().Set(Undefined(isolate));
     Local<String> message = args[0]->ToString(context).ToLocalChecked();
     v8_inspector::V8InspectorSession* session =
-        InspectorClient::GetSession(context);
+        InspectorClient::GetSession(isolate, context);
     int length = message->Length();
     std::unique_ptr<uint16_t[]> buffer(new uint16_t[length]);
     message->Write(isolate, buffer.get(), 0, length);

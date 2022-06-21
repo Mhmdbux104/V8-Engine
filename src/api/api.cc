@@ -1096,6 +1096,8 @@ Context::BackupIncumbentScope::~BackupIncumbentScope() {
 }
 
 static_assert(i::Internals::kEmbedderDataSlotSize == i::kEmbedderDataSlotSize);
+static_assert(i::Internals::kEmbedderDataSlotExternalPointerOffset ==
+              i::EmbedderDataSlot::kExternalPointerOffset);
 
 static i::Handle<i::EmbedderDataArray> EmbedderDataFor(Context* context,
                                                        int index, bool can_grow,
@@ -1153,7 +1155,8 @@ void Context::SetEmbedderData(int index, v8::Local<Value> value) {
             *Utils::OpenHandle(*GetEmbedderData(index)));
 }
 
-void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
+void* Context::SlowGetAlignedPointerFromEmbedderData(Isolate* isolate,
+                                                     int index) {
   const char* location = "v8::Context::GetAlignedPointerFromEmbedderData()";
   i::Isolate* i_isolate = Utils::OpenHandle(this)->GetIsolate();
   i::HandleScope handle_scope(i_isolate);
@@ -1167,15 +1170,16 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
   return result;
 }
 
-void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
+void Context::SetAlignedPointerInEmbedderData(Isolate* isolate, int index,
+                                              void* value) {
   const char* location = "v8::Context::SetAlignedPointerInEmbedderData()";
-  i::Isolate* i_isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, true, location);
   bool ok =
       i::EmbedderDataSlot(*data, index).store_aligned_pointer(i_isolate, value);
   Utils::ApiCheck(ok, location, "Pointer is not aligned");
-  DCHECK_EQ(value, GetAlignedPointerFromEmbedderData(index));
+  DCHECK_EQ(value, GetAlignedPointerFromEmbedderData(isolate, index));
 }
 
 // --- T e m p l a t e ---
