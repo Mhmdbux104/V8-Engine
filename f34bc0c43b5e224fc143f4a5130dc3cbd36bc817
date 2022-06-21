@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c331f7dd_5aeea8fe",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-21T16:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f10204_c2a8e9fe",
+      "range": {
+        "startLine": 1250,
+        "startChar": 26,
+        "endLine": 1250,
+        "endChar": 67
+      },
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01138458_3ea862e7",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d3773b_4e3b68e4",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-21T16:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01138458_3ea862e7",
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5c3f8f_7caa897f",
@@ -88,6 +130,24 @@
       "writtenOn": "2022-06-21T09:23:39Z",
       "side": 1,
       "message": "It\u0027s not necessary to create handle for every element and thus it can be a normal for loop.",
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ad8b85_b0024f0a",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-06-21T16:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a5c3f8f_7caa897f",
       "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
