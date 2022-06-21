@@ -152,6 +152,17 @@ RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   return ThrowWasmError(isolate, MessageTemplateFromInt(message_id));
 }
 
+// Throw wasm errors from wrapper code, when the thread-in-wasm flag is not set
+// yet.
+RUNTIME_FUNCTION(Runtime_ThrowWasmErrorFromWrapper) {
+  DCHECK_IMPLIES(trap_handler::IsTrapHandlerEnabled(),
+                 !trap_handler::IsThreadInWasm());
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  int message_id = args.smi_value_at(0);
+  return ThrowWasmError(isolate, MessageTemplateFromInt(message_id));
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmStackOverflow) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   SealHandleScope shs(isolate);

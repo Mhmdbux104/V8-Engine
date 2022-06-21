@@ -3004,13 +3004,27 @@ void SaveState(MacroAssembler* masm, Register active_continuation, Register tmp,
   FillJumpBuffer(masm, jmpbuf, suspend);
 }
 
-// Returns the new continuation in rax.
-void AllocateContinuation(MacroAssembler* masm, Register function_data,
-                          Register wasm_instance) {
-  Register suspender = kScratchRegister;
+// Enter the suspender, allocate the continuation object and return it in rax.
+void EnterSuspender(MacroAssembler* masm, Register function_data,
+                    Register wasm_instance, Register tmp) {
+  Register suspender = tmp;
   __ LoadAnyTaggedField(
       suspender,
       FieldOperand(function_data, WasmExportedFunctionData::kSuspenderOffset));
+  __ Cmp(FieldOperand(suspender, WasmSuspenderObject::kStateOffset),
+         Smi::FromInt(WasmSuspenderObject::kInactive));
+  Label suspender_is_inactive;
+  __ j(equal, &suspender_is_inactive, Label::kNear);
+
+  __ pushq(Immediate(Smi::FromInt(
+      static_cast<int>(MessageTemplate::kWasmTrapReentrantSuspender))));
+  __ LoadAnyTaggedField(
+      kContextRegister,
+      MemOperand(wasm_instance, wasm::ObjectAccess::ToTagged(
+                                    WasmInstanceObject::kNativeContextOffset)));
+  __ CallRuntime(Runtime::kThrowWasmErrorFromWrapper);
+
+  __ bind(&suspender_is_inactive);
   MemOperand GCScanSlotPlace =
       MemOperand(rbp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
   __ Move(GCScanSlotPlace, 3);
@@ -3227,8 +3241,8 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
     Register active_continuation = rbx;
     __ LoadRoot(active_continuation, RootIndex::kActiveContinuation);
     SaveState(masm, active_continuation, rcx, &suspend);
-    AllocateContinuation(masm, function_data, wasm_instance);
-    Register target_continuation = rax; /* fixed */
+    EnterSuspender(masm, function_data, wasm_instance, rdx);
+    Register target_continuation = rax;  // fixed
     // Save the old stack's rbp in r9, and use it to access the parameters in
     // the parent frame.
     // We also distribute the spill slots across the two stacks as needed by
