@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709ea72b_fdb7004e",
+        "filename": "tools/turbolizer/src/graph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-21T23:24:50Z",
+      "side": 0,
+      "message": "We move away from creating new entities each time and going to use entities from the phase layer (caching exist values).",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "2864fd0fb39329d5eae3d979f81e3541856a6baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd60831_48b14079",
+        "filename": "tools/turbolizer/src/views/graph-view.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-21T23:24:50Z",
+      "side": 0,
+      "message": "We don\u0027t need to use this 2 loops because we will use `rendered` flag for the \"first render step\"(hiding all nodes in the view)",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 7
+      },
+      "revId": "2864fd0fb39329d5eae3d979f81e3541856a6baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1167cf5_814a1c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-21T23:24:50Z",
+      "side": 1,
+      "message": "PTAL. I hope my comments will help you.",
+      "revId": "04ed7625b7e854f7c8933b04540155cd01406b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3d347c_de8d5b87",
+        "filename": "tools/turbolizer/src/graph-layout.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-06-21T23:24:50Z",
+      "side": 1,
+      "message": "Here I rewrote two huge functions to classes, it is more understandable and easily to reuse (caching for now and turboshaft view layer in the future)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "04ed7625b7e854f7c8933b04540155cd01406b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
