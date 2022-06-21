@@ -16,6 +16,24 @@
       "message": "Hi Manos, \nThis CL is not linking with gcc including on x64 and throws the following error:\n```\nerror: undefined reference to \u0027bool v8::internal::compiler::DefaultConstruct\u003cbool\u003e\n```",
       "revId": "8df4e9be52fc0893c31803f30933cd560afe3c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427f8620_d266d45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-21T14:22:26Z",
+      "side": 1,
+      "message": "Thanks for bringing this to my attention. I am looking into it.",
+      "parentUuid": "32512d91_1d99459e",
+      "revId": "8df4e9be52fc0893c31803f30933cd560afe3c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
