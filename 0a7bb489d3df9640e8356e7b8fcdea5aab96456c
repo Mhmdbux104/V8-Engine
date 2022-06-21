@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "772e2f30_958a64a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T08:35:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0a7bb489d3df9640e8356e7b8fcdea5aab96456c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41cc4058_4b47269e",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-06-21T07:27:50Z",
       "side": 1,
       "message": "Changed this to return `v8::Isolate` as the next step is to make the embedder pass in the `v8::Isolate` to methods accessing external pointers and then get rid of this function completely (it is slow as it can\u0027t be inlined).",
+      "revId": "0a7bb489d3df9640e8356e7b8fcdea5aab96456c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc665ce_3b2f7eed",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T08:35:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41cc4058_4b47269e",
       "revId": "0a7bb489d3df9640e8356e7b8fcdea5aab96456c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
