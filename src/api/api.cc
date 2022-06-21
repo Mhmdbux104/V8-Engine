@@ -496,7 +496,11 @@ SnapshotCreator::SnapshotCreator(const intptr_t* external_references,
 
 SnapshotCreator::~SnapshotCreator() {
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
-  DCHECK(data->created_);
+#ifdef DEBUG
+  if (!data->created_) {
+    i::PrintF("Snapshot was not created.\n");
+  }
+#endif
   Isolate* v8_isolate = data->isolate_;
   v8_isolate->Exit();
   v8_isolate->Dispose();
