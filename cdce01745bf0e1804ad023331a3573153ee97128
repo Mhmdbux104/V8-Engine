@@ -16,6 +16,24 @@
       "message": "Thanks for the review, Sam!\n\nIgor PTAL at src/codegen and src/execution\nAndreas PTAL at src/compiler/wasm-compiler.cc\nThibaud PTAL at src/compiler/memory-lowering.cc\nAnton PTAL at src/heap",
       "revId": "cdce01745bf0e1804ad023331a3573153ee97128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01248572_c212efeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-21T10:16:37Z",
+      "side": 1,
+      "message": "I am not qualified to review src/compiler/memory-lowering.cc. Tobias, could you take over?",
+      "parentUuid": "0dcd2625_21abc506",
+      "revId": "cdce01745bf0e1804ad023331a3573153ee97128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
