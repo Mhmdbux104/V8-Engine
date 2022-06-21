@@ -56,9 +56,11 @@ class Isolate;
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)
 
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-#define ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)    \
-  V(kExternalPointerTableOffset, ExternalPointerTable::kSize, \
-    external_pointer_table)
+#define ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)        \
+  V(kExternalPointerTableOffset, ExternalPointerTable::kSize,     \
+    external_pointer_table)                                       \
+  V(kSharedExternalPointerTableAddressOffset, kSystemPointerSize, \
+    shared_external_pointer_table_address)
 #else
 #define ISOLATE_DATA_FIELDS_SANDBOXED_EXTERNAL_POINTERS(V)
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
@@ -196,6 +198,7 @@ class IsolateData final {
   // Table containing pointers to external objects.
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
   ExternalPointerTable external_pointer_table_;
+  ExternalPointerTable* shared_external_pointer_table_address_;
 #endif
 
   RootsTable roots_table_;
