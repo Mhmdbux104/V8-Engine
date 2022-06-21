@@ -16,6 +16,24 @@
       "message": "I suspect this change has caused large memory usage increases in Fuchsia arm64 platforms. This is expected, I\u0027m assuming? ",
       "revId": "319e747a1d8039f9effbf1170138d945b3a86b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eddefd43_733a1279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T17:15:24Z",
+      "side": 1,
+      "message": "Some memory regression was expected but the impact wasn\u0027t positive everywhere.\nI\u0027m going to revert it.",
+      "parentUuid": "f3bd86dd_36b165ed",
+      "revId": "319e747a1d8039f9effbf1170138d945b3a86b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
