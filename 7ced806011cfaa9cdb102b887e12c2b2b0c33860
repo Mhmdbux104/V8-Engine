@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fd731d_eef75b85",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5122,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T02:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e716fd3_ee2ea4a4",
+      "range": {
+        "startLine": 5122,
+        "startChar": 6,
+        "endLine": 5122,
+        "endChar": 45
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c6b98de_6db52819",
@@ -89,6 +113,30 @@
       "writtenOn": "2022-06-20T23:28:42Z",
       "side": 1,
       "message": "I would add a comment to describe what these three lambdas do, what is their role as arguments of BuildFastApiCall.",
+      "range": {
+        "startLine": 7198,
+        "startChar": 8,
+        "endLine": 7198,
+        "endChar": 43
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565be2be_a857c600",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7198,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T02:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6b98de_6db52819",
       "range": {
         "startLine": 7198,
         "startChar": 8,
@@ -124,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba244bdc_76c8767c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7201,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T02:37:47Z",
+      "side": 1,
+      "message": "yep. theoretically we could add support, they would never use runtime checks like the JS path though, since we have the wasm signature.",
+      "parentUuid": "f5eac2d5_4d3e4bf1",
+      "range": {
+        "startLine": 7201,
+        "startChar": 17,
+        "endLine": 7201,
+        "endChar": 38
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c8f0e8f_e64194f4",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -135,6 +207,30 @@
       "writtenOn": "2022-06-20T23:28:42Z",
       "side": 1,
       "message": "Can we reuse this code in BuildWasmToJSWrapper(), case WasmImportCallKind::kUseCallBuiltin ?",
+      "range": {
+        "startLine": 7229,
+        "startChar": 0,
+        "endLine": 7259,
+        "endChar": 0
+      },
+      "revId": "7ced806011cfaa9cdb102b887e12c2b2b0c33860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d021e48e_ff99c98e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7259,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T02:37:47Z",
+      "side": 1,
+      "message": "i tried to do this before, after all that it felt cleaner to just have this logic here though.",
+      "parentUuid": "6c8f0e8f_e64194f4",
       "range": {
         "startLine": 7229,
         "startChar": 0,
