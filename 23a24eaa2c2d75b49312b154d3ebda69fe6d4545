@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbf210d5_fd4f966a",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-21T17:10:42Z",
+      "side": 1,
+      "message": "I will rename to is_etw_enabled (no real benefit on using capital letters).\n\nAbout making it atomic... Yes, it is used from EventHandler, that will happen in different threads at any time.",
+      "parentUuid": "556614d2_24562682",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf59e50e_02d1d5e0",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-20T07:07:59Z",
       "side": 1,
       "message": "leftover debug code?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 79
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3ef52e_dfe13af4",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-21T17:10:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf59e50e_02d1d5e0",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c04e4d6_1ad0caf3",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-21T17:10:42Z",
+      "side": 1,
+      "message": "It is not \"its callback\". This callback is for tracking the status of ETW tracing. It may be called more than one time (i.e. multiple tracing sessions).\n\nI will rename it to ETWEnableCallback and add a comment explaining",
+      "parentUuid": "3aa92e86_1255b9df",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4935b589_812c1827",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-20T07:07:59Z",
       "side": 1,
       "message": "shouldn\u0027t this be only set in the RegisterEnabledCallback?",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46065fdb_9b5cfd39",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-21T17:10:42Z",
+      "side": 1,
+      "message": "It looks like RegisterEnabledCallback is called after TraceLoggingRegisterEx if it is enabled, so we do not need to check ourselves if it is already enabled. I will remove this.",
+      "parentUuid": "4935b589_812c1827",
       "range": {
         "startLine": 122,
         "startChar": 1,
@@ -146,6 +242,30 @@
       "writtenOn": "2022-06-20T07:07:59Z",
       "side": 1,
       "message": "nit: Let\u0027s define a V8_ENABLE_WIN_ETW to make these places more readable, WDYT? (separate CL would be fine)",
+      "range": {
+        "startLine": 4070,
+        "startChar": 4,
+        "endLine": 4070,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e93b3a6_8d0d49aa",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4070,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-21T17:10:42Z",
+      "side": 1,
+      "message": "Yes, I will update that later as an independent change.",
+      "parentUuid": "4086bf57_502ae827",
       "range": {
         "startLine": 4070,
         "startChar": 4,
