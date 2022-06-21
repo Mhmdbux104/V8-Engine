@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { BytecodeOrigin, NodeOrigin } from "./origin";
+
 export class NodeLabel {
   id: number;
   label: string;
@@ -9,7 +11,7 @@ export class NodeLabel {
   live: boolean;
   properties: string;
   sourcePosition: any;
-  origin: any;
+  origin: NodeOrigin | BytecodeOrigin;
   opcode: string;
   control: boolean;
   opinfo: string;
@@ -31,17 +33,17 @@ export class NodeLabel {
     this.inplaceUpdatePhase = null;
   }
 
-  equals(that?: NodeLabel) {
+  public equals(that?: NodeLabel): boolean {
     if (!that) return false;
-    if (this.id != that.id) return false;
-    if (this.label != that.label) return false;
-    if (this.title != that.title) return false;
-    if (this.live != that.live) return false;
-    if (this.properties != that.properties) return false;
-    if (this.opcode != that.opcode) return false;
-    if (this.control != that.control) return false;
-    if (this.opinfo != that.opinfo) return false;
-    return this.type == that.type;
+    if (this.id !== that.id) return false;
+    if (this.label !== that.label) return false;
+    if (this.title !== that.title) return false;
+    if (this.live !== that.live) return false;
+    if (this.properties !== that.properties) return false;
+    if (this.opcode !== that.opcode) return false;
+    if (this.control !== that.control) return false;
+    if (this.opinfo !== that.opinfo) return false;
+    return this.type === that.type;
   }
 
   public getTitle(): string {
