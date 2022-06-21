@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85595d38_d07de330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T12:38:21Z",
+      "side": 1,
+      "message": "Small cleanup CL to review at your convenience. Thanks! :)",
+      "revId": "b0c4cbbc233a364b2a971023b0b0e3906df8d7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
