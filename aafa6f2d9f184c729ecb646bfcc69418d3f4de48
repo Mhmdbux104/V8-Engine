@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ac4daf_b385babd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-06-21T16:56:53Z",
+      "side": 1,
+      "message": "Hi, after days of thinking, I\u0027ve modified the CL to route the termination exception during the fulfill closure of a module evaluation, which is called during a microtask checkpoint, to the registered isolate message listener instead of raising to the caller of microtask checkpoint.\n\nI hope this could make the CL looks more robust regarding the API semantics. Would you mind taking a look again? Thank you.",
+      "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
