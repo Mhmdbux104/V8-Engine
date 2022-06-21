@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ff8413_ae6ea981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T11:59:03Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "2e61bcb53bd329e31e6c2f7ed3ee2c362466e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392f72f9_55630dc4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T11:59:03Z",
+      "side": 1,
+      "message": "See the comment below.",
+      "revId": "2e61bcb53bd329e31e6c2f7ed3ee2c362466e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00539864_7102fac9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T11:59:03Z",
+      "side": 1,
+      "message": "It might be too early to use this because Internals::GetIsolateForSandbox() returns nullptr when sandbox is not enabled.\nThe isolate parameter should rather been called isolate_for_sandbox to be precise. \nHow about this:\n  i_isolate \u003d V8_SANDBOXED_EXTERNAL_POINTERS_BOOL \n      ? reinterpret_cast\u003ci::Isolate*\u003e(isolate_for_sandbox)\n      : Utils::OpenHandle(this)-\u003eGetIsolate();\n\nOnce we remove the deprecated isolate-less versions from the API then we can rely on the isolate parameter to be the correct one. Maybe you could add a TODO to not forget to cleanup this.",
+      "revId": "2e61bcb53bd329e31e6c2f7ed3ee2c362466e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0942c5_657b7dbf",
+        "filename": "test/inspector/isolate-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T11:59:03Z",
+      "side": 1,
+      "message": "Here and below just isolate()",
+      "range": {
+        "startLine": 76,
+        "startChar": 49,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "2e61bcb53bd329e31e6c2f7ed3ee2c362466e5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
