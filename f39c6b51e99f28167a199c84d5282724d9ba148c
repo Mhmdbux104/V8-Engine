@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d0392b_1634d661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-21T08:46:43Z",
+      "side": 1,
+      "message": "LGTM, thanks! Just a minor suggestion.",
+      "revId": "f39c6b51e99f28167a199c84d5282724d9ba148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8b36a0_ce52c49d",
+        "filename": "src/compiler/control-path-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-21T08:46:43Z",
+      "side": 1,
+      "message": "nit: you could simplify the nesting by doing\n`if (LookupState(node).IsSet()) return;`",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 33
+      },
+      "revId": "f39c6b51e99f28167a199c84d5282724d9ba148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
