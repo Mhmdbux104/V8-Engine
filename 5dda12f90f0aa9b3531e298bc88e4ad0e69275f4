@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "567320be_aff08eee",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3301,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-21T07:00:51Z",
+      "side": 1,
+      "message": "nice 👍\n\nWe could introduce a `ReadCount()` helper that dos this check, so we don\u0027t make mistakes",
+      "range": {
+        "startLine": 3301,
+        "startChar": 0,
+        "endLine": 3301,
+        "endChar": 37
+      },
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e01803fb_8774dc94",
@@ -37,6 +60,23 @@
         "endLine": 3477,
         "endChar": 13
       },
+      "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03c30b3_3b33393e",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-data-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-21T07:00:51Z",
+      "side": 1,
+      "message": "nit 1: Here and below, assert that the DataViews point to the same underlying buffer\n\n  assertSame(array1.buffer, array2.buffer);\n  \nnit 2: Maybe add a simple example with overlapping buffer ranges and modify the dserialized buffer to see that the values change in both DataViews",
       "revId": "5dda12f90f0aa9b3531e298bc88e4ad0e69275f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
