@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4138f2_72c8ca7a",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-21T15:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85f6384_be5d3f0b",
+      "revId": "eab6e61a20ac56762150cb6bec2fedbcb489df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733e90b5_2e8f8ec1",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-21T14:46:00Z",
       "side": 1,
       "message": "Nit: should this really be called _address` if it\u0027s an actual pointer? (I\u0027d expect the suffix `_address` to be used for fields of type `Address`, but I might be wrong with that assumption :) )",
+      "revId": "eab6e61a20ac56762150cb6bec2fedbcb489df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e0cf57_befac34b",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-21T15:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733e90b5_2e8f8ec1",
       "revId": "eab6e61a20ac56762150cb6bec2fedbcb489df93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
