@@ -56,6 +56,30 @@
       },
       "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62883678_a1a8b95b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T19:02:40Z",
+      "side": 1,
+      "message": "if you mean why not emit TryLookupOrderedHashTableIndex here directly, i wanted to have the code for maps and sets match up a little more for better maintainability and the direct emit didn\u0027t seem to help perf (which did surprise me but 🤷)",
+      "parentUuid": "74920c51_be19b2a8",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
