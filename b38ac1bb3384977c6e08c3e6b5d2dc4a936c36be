@@ -39,6 +39,30 @@
       },
       "revId": "b38ac1bb3384977c6e08c3e6b5d2dc4a936c36be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0525080b_d1c8c771",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8519,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-21T15:43:54Z",
+      "side": 1,
+      "message": "We cannot use `return_count` directly because it gets mutated in the loop, but we can assign it to a fresh variable.",
+      "parentUuid": "379cfc10_0ff7f785",
+      "range": {
+        "startLine": 8519,
+        "startChar": 7,
+        "endLine": 8519,
+        "endChar": 70
+      },
+      "revId": "b38ac1bb3384977c6e08c3e6b5d2dc4a936c36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
