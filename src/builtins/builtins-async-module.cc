@@ -15,7 +15,19 @@ BUILTIN(CallAsyncModuleFulfilled) {
       SourceTextModule::cast(isolate->context().get(
           SourceTextModule::ExecuteAsyncModuleContextSlots::kModule)),
       isolate);
-  SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module);
+  if (SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module)
+          .IsNothing()) {
+    // The evaluation of async module can not throwing a JavaScript observable
+    // exception. As the fulfilled closure is been evaluated in a microtask
+    // checkpoint, the exception should not be raised to the caller. Instead,
+    // the exception value is been routed to the isolate message listener.
+    DCHECK(isolate->is_execution_termination_pending());
+    MessageLocation* no_location = nullptr;
+    Handle<JSMessageObject> message = isolate->CreateMessageOrAbort(
+        Handle(isolate->pending_exception(), isolate), no_location);
+    MessageHandler::ReportMessage(isolate, no_location, message);
+    isolate->clear_pending_exception();
+  }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
