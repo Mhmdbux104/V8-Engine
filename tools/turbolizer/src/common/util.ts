@@ -78,3 +78,12 @@ export function createElement(tag: string, cls: string, content?: string): HTMLE
   if (content !== undefined) el.innerText = content;
   return el;
 }
+
+export function storageGetItem(key: string, defaultValue?: any): any {
+  const value = JSON.parse(window.sessionStorage.getItem(key));
+  return value === null ? defaultValue : value;
+}
+
+export function storageSetItem(key: string, value: any): void {
+  window.sessionStorage.setItem(key, value);
+}

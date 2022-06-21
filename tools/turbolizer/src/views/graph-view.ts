@@ -4,15 +4,16 @@
 
 import * as C from "../common/constants";
 import * as d3 from "d3";
-import { layoutNodeGraph } from "../graph-layout";
+import { partial, storageGetItem, storageSetItem } from "../common/util";
 import { PhaseView } from "./view";
 import { MySelection } from "../selection/selection";
-import { partial } from "../common/util";
-import { NodeSelectionHandler, ClearableHandler } from "../selection/selection-handler";
+import { ClearableHandler, NodeSelectionHandler } from "../selection/selection-handler";
 import { Graph } from "../graph";
 import { SelectionBroker } from "../selection/selection-broker";
 import { GraphNode } from "../phases/graph-phase/graph-node";
 import { GraphEdge } from "../phases/graph-phase/graph-edge";
+import { GraphLayout } from "../graph-layout";
+import { GraphStateType } from "../phases/graph-phase";
 
 interface GraphState {
   showTypes: boolean;
@@ -37,6 +38,7 @@ export class GraphView extends PhaseView {
   visibleBubbles: d3.Selection<any, any, any, any>;
   transitionTimout: number;
   graph: Graph;
+  graphLayout: GraphLayout;
   broker: SelectionBroker;
   phaseName: string;
   toolbox: HTMLElement;
@@ -233,6 +235,12 @@ export class GraphView extends PhaseView {
       input.addEventListener("click", onClick);
       return input;
     }
+    function createImgToggleInput(id: string, title: string, onClick): HTMLElement {
+      const input = createImgInput(id, title, onClick);
+      const toggled = storageGetItem(id, true);
+      input.classList.toggle("button-input-toggled", toggled);
+      return input;
+    }
     this.toolbox.appendChild(createImgInput("layout", "layout graph",
       partial(this.layoutAction, this)));
     this.toolbox.appendChild(createImgInput("show-all", "show all nodes",
@@ -249,6 +257,8 @@ export class GraphView extends PhaseView {
       partial(this.zoomSelectionAction, this)));
     this.toolbox.appendChild(createImgInput("toggle-types", "toggle types",
       partial(this.toggleTypesAction, this)));
+    this.toolbox.appendChild(createImgToggleInput("cache-graphs", "enable graphs caching",
+      partial(this.toggleGraphCachingAction)));
 
     const adaptedSelection = this.adaptSelectionToCurrentPhase(data.data, rememberedSelection);
 
@@ -256,8 +266,11 @@ export class GraphView extends PhaseView {
     this.createGraph(data, adaptedSelection);
     this.broker.addNodeHandler(this.selectionHandler);
 
-    if (adaptedSelection != null && adaptedSelection.size > 0) {
-      this.attachSelection(adaptedSelection);
+    const selectedNodes = adaptedSelection?.size > 0
+      ? this.attachSelection(adaptedSelection)
+      : null;
+
+    if (selectedNodes?.length > 0) {
       this.connectVisibleSelectedNodes();
       this.viewSelection();
     } else {
@@ -270,12 +283,22 @@ export class GraphView extends PhaseView {
       item.parentElement.removeChild(item);
     }
 
-    for (const n of this.graph.nodes()) {
-      n.visible = false;
+    if (this.isCachingEnabled()) {
+      this.graph.forEachEdge((edge: GraphEdge) => {
+        edge.backEdgeNumber = 0;
+      });
+    } else {
+      for (const node of this.graph.nodes()) {
+        node.visible = false;
+      }
+      this.graph.forEachEdge((edge: GraphEdge) => {
+        edge.visible = false;
+        edge.backEdgeNumber = 0;
+      });
+      this.updateGraphStateType(GraphStateType.NeedToFullRebuild);
     }
-    this.graph.forEachEdge((e: GraphEdge) => {
-      e.visible = false;
-    });
+
+    this.graph.graphPhase.rendered = false;
     this.updateGraphVisibility();
   }
 
@@ -286,19 +309,30 @@ export class GraphView extends PhaseView {
 
   createGraph(data, selection) {
     this.graph = new Graph(data);
+    this.graphLayout = new GraphLayout(this.graph);
 
-    this.showControlAction(this);
+    if (this.graph.graphPhase.stateType == GraphStateType.NeedToFullRebuild) {
+      this.showControlAction(this);
+    } else {
+      this.showVisible();
+    }
 
-    if (selection != undefined) {
-      for (const n of this.graph.nodes()) {
-        n.visible = n.visible || selection.has(n.identifier());
+    if (selection !== undefined) {
+      for (const node of this.graph.nodes()) {
+        node.visible = node.visible || selection.has(node.identifier());
       }
     }
 
-    this.graph.forEachEdge(e => e.visible = e.source.visible && e.target.visible);
+    this.graph.makeEdgesVisible();
 
     this.layoutGraph();
     this.updateGraphVisibility();
+  }
+
+  public showVisible() {
+    this.updateGraphVisibility();
+    this.viewWholeGraph();
+    this.focusOnSvg();
   }
 
   connectVisibleSelectedNodes() {
@@ -358,7 +392,7 @@ export class GraphView extends PhaseView {
   }
 
   adaptSelectionToCurrentPhase(data, selection) {
-    const updatedGraphSelection = new Set();
+    const updatedGraphSelection = new Set<string>();
     if (!data || !(selection instanceof Map)) return updatedGraphSelection;
     // Adding survived nodes (with the same id)
     for (const node of data.nodes) {
@@ -384,12 +418,16 @@ export class GraphView extends PhaseView {
     return updatedGraphSelection;
   }
 
-  attachSelection(s) {
-    if (!(s instanceof Set)) return;
+  public attachSelection(selection: Set<string>): Array<GraphNode> {
+    if (!(selection instanceof Set)) return new Array<GraphNode>();
     this.selectionHandler.clear();
-    const selected = [...this.graph.nodes(n =>
-      s.has(this.state.selection.stringKey(n)) && (!this.state.hideDead || n.isLive()))];
+    const selected = [
+      ...this.graph.nodes(node =>
+        selection.has(this.state.selection.stringKey(node))
+        && (!this.state.hideDead || node.isLive()))
+    ];
     this.selectionHandler.select(selected, true);
+    return selected;
   }
 
   detachSelection() {
@@ -406,6 +444,7 @@ export class GraphView extends PhaseView {
   }
 
   layoutAction(graph: GraphView) {
+    graph.updateGraphStateType(GraphStateType.NeedToFullRebuild);
     graph.layoutGraph();
     graph.updateGraphVisibility();
     graph.viewWholeGraph();
@@ -429,11 +468,9 @@ export class GraphView extends PhaseView {
       n.visible = n.cfg && (!view.state.hideDead || n.isLive());
     }
     view.graph.forEachEdge((e: GraphEdge) => {
-      e.visible = e.type == 'control' && e.source.visible && e.target.visible;
+      e.visible = e.type === "control" && e.source.visible && e.target.visible;
     });
-    view.updateGraphVisibility();
-    view.viewWholeGraph();
-    view.focusOnSvg();
+    view.showVisible();
   }
 
   toggleHideDead(view: GraphView) {
@@ -495,6 +532,14 @@ export class GraphView extends PhaseView {
   toggleTypesAction(view: GraphView) {
     view.toggleTypes();
     view.focusOnSvg();
+  }
+
+  private toggleGraphCachingAction(): void {
+    const key = "cache-graphs";
+    const toggled = storageGetItem(key, true);
+    storageSetItem(key, !toggled);
+    const element = document.getElementById(key);
+    element.classList.toggle("button-input-toggled", !toggled);
   }
 
   searchInputAction(searchBar: HTMLInputElement, e: KeyboardEvent, onlyVisible: boolean) {
@@ -655,12 +700,16 @@ export class GraphView extends PhaseView {
   }
 
   layoutGraph() {
-    console.time("layoutGraph");
-    layoutNodeGraph(this.graph, this.state.showTypes);
+    const layoutMessage = this.graph.graphPhase.stateType == GraphStateType.Cached
+      ? "Layout graph from cache"
+      : "Layout graph";
+
+    console.time(layoutMessage);
+    this.graphLayout.rebuild(this.state.showTypes);
     const extent = this.graph.redetermineGraphBoundingBox(this.state.showTypes);
     this.panZoom.translateExtent(extent);
     this.minScale();
-    console.timeEnd("layoutGraph");
+    console.timeEnd(layoutMessage);
   }
 
   selectOrigins() {
@@ -697,9 +746,9 @@ export class GraphView extends PhaseView {
     const state = this.state;
     if (!graph) return;
 
-    const filteredEdges = [...graph.filteredEdges(function (e) {
-      return e.source.visible && e.target.visible;
-    })];
+    const filteredEdges = [
+      ...graph.filteredEdges(edge => this.graph.isRendered() && edge.source.visible && edge.target.visible)
+    ];
     const selEdges = view.visibleEdges.selectAll<SVGPathElement, GraphEdge>("path")
       .data(filteredEdges, e => e.toString());
 
@@ -738,7 +787,7 @@ export class GraphView extends PhaseView {
     newAndOldEdges.classed('hidden', e => !e.isVisible());
 
     // select existing nodes
-    const filteredNodes = [...graph.nodes(n => n.visible)];
+    const filteredNodes = [...graph.nodes(n => this.graph.isRendered() && n.visible)];
     const allNodes = view.visibleNodes.selectAll<SVGGElement, GraphNode>("g");
     const selNodes = allNodes.data(filteredNodes, n => n.toString());
 
@@ -983,5 +1032,13 @@ export class GraphView extends PhaseView {
     this.panZoom.translateTo(this.svg,
       this.graph.minGraphX + this.graph.width / 2,
       this.graph.minGraphY + this.graph.height / 2);
+  }
+
+  private updateGraphStateType(stateType: GraphStateType): void {
+    this.graph.graphPhase.stateType = stateType;
+  }
+
+  private isCachingEnabled(): boolean {
+    return storageGetItem("cache-graphs", true);
   }
 }
