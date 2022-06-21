@@ -80,6 +80,30 @@
       },
       "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c898e5_099c673d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-21T19:04:36Z",
+      "side": 1,
+      "message": "also my benchmarking for the collective changes in this CL shows significant improvements for both interpreted and compiled so i\u0027m not too worried about it: https://pbs.twimg.com/media/FVqguQ_UYAEKXdz?format\u003dpng\u0026name\u003d900x900",
+      "parentUuid": "62883678_a1a8b95b",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
