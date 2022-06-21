@@ -56,6 +56,30 @@
       },
       "revId": "9e4938a0a7cfea4aa82059b673017a536d179909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb36f2a_3ffce157",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-06-21T16:56:33Z",
+      "side": 1,
+      "message": "Yes that\u0027d be useful, even if for only testing locally/telemetry.\nI still kept kLongDelayMs for everything that\u0027s not the start transition (done -\u003e wait).",
+      "parentUuid": "d335a151_643d10e4",
+      "range": {
+        "startLine": 1420,
+        "startChar": 37,
+        "endLine": 1420,
+        "endChar": 42
+      },
+      "revId": "9e4938a0a7cfea4aa82059b673017a536d179909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
