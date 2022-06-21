@@ -1001,11 +1001,14 @@ void GlobalHandles::CopyTracedReference(const Address* const* from,
                                         Address** to) {
   DCHECK_NOT_NULL(*from);
   DCHECK_NULL(*to);
-  const TracedNode* node = TracedNode::FromLocation(*from);
+  const TracedNode* from_node = TracedNode::FromLocation(*from);
+  // TODO(chromium:1322114): Temporary sanity check.
+  CHECK_NE(reinterpret_cast<Address>(kGlobalHandleZapValue),
+           from_node->object().ptr());
   GlobalHandles* global_handles =
-      GlobalHandles::From(const_cast<TracedNode*>(node));
+      GlobalHandles::From(const_cast<TracedNode*>(from_node));
   Handle<Object> o = global_handles->CreateTraced(
-      node->object(), reinterpret_cast<Address*>(to),
+      from_node->object(), reinterpret_cast<Address*>(to),
       GlobalHandleStoreMode::kAssigningStore);
   SetSlotThreadSafe(to, o.location());
   TracedNode::Verify(global_handles, from);
@@ -1060,6 +1063,9 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
     // Move involving a stack slot.
     if (!to_node) {
       DCHECK(global_handles);
+      // TODO(chromium:1322114): Temporary sanity check.
+      CHECK_NE(kGlobalHandleZapValue,
+               reinterpret_cast<Address>(from_node->object().ptr()));
       Handle<Object> o = global_handles->CreateTraced(
           from_node->object(), reinterpret_cast<Address*>(to),
           GlobalHandleStoreMode::kAssigningStore, to_on_stack);
@@ -1070,6 +1076,9 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
       DCHECK(to_node->markbit());
     } else {
       DCHECK(to_node->IsInUse());
+      // TODO(chromium:1322114): Temporary sanity check.
+      CHECK_NE(reinterpret_cast<Address>(kGlobalHandleZapValue),
+               from_node->object().ptr());
       to_node->CopyObjectReference(*from_node);
       if (!to_node->is_on_stack() && !to_node->is_in_young_list() &&
           ObjectInYoungGeneration(to_node->object())) {
@@ -1087,6 +1096,13 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
     SetSlotThreadSafe(from, nullptr);
   } else {
     // Pure heap move.
+    // TODO(chromium:1322114): Temporary sanity checks.
+    CHECK_NE(reinterpret_cast<Address>(kGlobalHandleZapValue),
+             from_node->object().ptr());
+    if (*to) {
+      CHECK_NE(reinterpret_cast<Address>(kGlobalHandleZapValue),
+               to_node->object().ptr());
+    }
     DestroyTracedReference(*to);
     SetSlotThreadSafe(to, *from);
     to_node = from_node;
