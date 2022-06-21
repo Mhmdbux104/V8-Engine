@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ad094a_b6a30696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-21T13:55:29Z",
+      "side": 1,
+      "message": "LGTM with a suggestion for cleanup.",
+      "revId": "b38ac1bb3384977c6e08c3e6b5d2dc4a936c36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379cfc10_0ff7f785",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8519,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-21T13:55:29Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, how about using line 8509\u0027s cleaner expression here? (`size_t` instead of casting, and `return_count`.)\n\n(Same for 8512 -\u003e 8531.)",
+      "range": {
+        "startLine": 8519,
+        "startChar": 7,
+        "endLine": 8519,
+        "endChar": 70
+      },
+      "revId": "b38ac1bb3384977c6e08c3e6b5d2dc4a936c36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
