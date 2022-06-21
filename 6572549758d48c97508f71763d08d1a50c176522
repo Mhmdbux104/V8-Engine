@@ -51,6 +51,24 @@
       "message": "yei",
       "revId": "6572549758d48c97508f71763d08d1a50c176522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a69779_93d7c435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-06-21T21:15:05Z",
+      "side": 1,
+      "message": "Ugh, I see, that\u0027s a good point! I\u0027m not sure if we originally intended to replace all the usages of contextId, we were rather looking to provide an option to do evaluate in a safe way, but I guess uniqueContextId may be handy and safer on the client in general. How about we just provide both uniqueContextId and contextId here? This makes more sense to me than sending the entire description.",
+      "parentUuid": "bc66eaa4_4b5b3121",
+      "revId": "6572549758d48c97508f71763d08d1a50c176522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
