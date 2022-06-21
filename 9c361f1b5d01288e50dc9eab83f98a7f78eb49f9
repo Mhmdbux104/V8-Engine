@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1302130_79f9486e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T08:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5300d8f1_bf41cb57",
+      "range": {
+        "startLine": 3485,
+        "startChar": 42,
+        "endLine": 3485,
+        "endChar": 54
+      },
+      "revId": "9c361f1b5d01288e50dc9eab83f98a7f78eb49f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34d266a_e3af10df",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-21T08:01:31Z",
       "side": 1,
       "message": "sorry one more (in this and the previous test): assertEquals(array1.buffer.maxByteLength, 2048)",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "9c361f1b5d01288e50dc9eab83f98a7f78eb49f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd85100_02496242",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-data-view.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-06-21T08:14:46Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "d34d266a_e3af10df",
       "range": {
         "startLine": 91,
         "startChar": 0,
