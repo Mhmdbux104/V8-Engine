@@ -16,6 +16,24 @@
       "message": "Was this intentionally removed?",
       "revId": "c2d239ddb3bdc6ba2b2771c8b423ce0fef623939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5914e00_e1bcb720",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-21T17:00:28Z",
+      "side": 0,
+      "message": "As soon as EmitTSANAwareStore is called to actually emit an instruction, EmitOOLTrapIfNeeded is not needed here, because EmitTSANAwareStore call inside.",
+      "parentUuid": "609c2dfa_4ac09cd3",
+      "revId": "c2d239ddb3bdc6ba2b2771c8b423ce0fef623939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

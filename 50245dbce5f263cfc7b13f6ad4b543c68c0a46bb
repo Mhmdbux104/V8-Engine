@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2944bfc6_7f32db0b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-21T17:00:28Z",
+      "side": 1,
+      "message": "To emit a trap we need to know exact pc offset of memory access instruction. In case of regular access EmitStore emitted a single memory instruction, so calling EmitOOLTrapIfNeeded with current pc offset before it was enough to point to right place. In case of seq_cst memory order, 2 instructions are emitted, and only second one is accessing the memory. To address it I return pc offset from EmitStore and us it to call EmitOOLTrapIfNeeded.",
+      "parentUuid": "51e5341c_db86f920",
+      "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f19c7d_f123bca4",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-06-21T06:46:34Z",
       "side": 1,
       "message": "For a regular non-atomic store operand that has no output, wouldn\u0027t this still be a memory access, and we should still emit this piece of code? What am I missing? (Applicable to similar changes below as well.)",
+      "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0710ec53_064e1ddd",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-21T17:00:28Z",
+      "side": 1,
+      "message": "Same as on top, instr-\u003eHasOutput() branch has explicit EmitOOLTrapIfNeeded call because it emits a memory access instruction in-place. Else branch uses EmitTSANAwareStore with EmitOOLTrapIfNeeded call inside.",
+      "parentUuid": "10f19c7d_f123bca4",
       "revId": "50245dbce5f263cfc7b13f6ad4b543c68c0a46bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
