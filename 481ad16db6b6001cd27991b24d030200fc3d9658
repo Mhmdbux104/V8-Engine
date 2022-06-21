@@ -34,6 +34,24 @@
       "parentUuid": "ed5f47eb_93fa9f63",
       "revId": "481ad16db6b6001cd27991b24d030200fc3d9658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5be1910_0dd290c1",
+        "filename": "test/cctest/heap/test-array-buffer-tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-21T07:40:59Z",
+      "side": 0,
+      "message": "Yeah, the test looks broken to me. Reading the extension upfront and checking that seems the right way to go.",
+      "parentUuid": "67f71c5f_789dd5a2",
+      "revId": "481ad16db6b6001cd27991b24d030200fc3d9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

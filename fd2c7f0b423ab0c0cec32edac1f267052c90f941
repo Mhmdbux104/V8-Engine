@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c810c8a9_f5d4bbdc",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-21T07:40:59Z",
+      "side": 1,
+      "message": "Can we move this into `AB::Setup()`? It seems like all calls preceed a setup call.",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad8da558_aecd17fa",
         "filename": "src/objects/js-array-buffer-inl.h",
         "patchSetId": 3
@@ -48,6 +71,24 @@
       "writtenOn": "2022-06-17T09:26:34Z",
       "side": 1,
       "message": "It might be necessary to introduce atomic accessors for this external pointer field. IIUC the read of the index can be non-atomic because we never change it after object allocation. \nMichael, WDYT?",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaff82b_424ec983",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-21T07:40:59Z",
+      "side": 1,
+      "message": "The JSABExtension is added/removed on `JSAB::Attach()/Detach()` which may interleave with marking, so yes, this requires atomic accessors.",
+      "parentUuid": "ad8da558_aecd17fa",
       "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
