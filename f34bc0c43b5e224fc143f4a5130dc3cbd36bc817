@@ -16,6 +16,80 @@
       "message": "Addressed ishell@ feedback.",
       "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fe3187_1bb8f0df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T09:23:39Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f10204_c2a8e9fe",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T09:23:39Z",
+      "side": 1,
+      "message": "While you are here, please store this to a \n  FieldIndex field_index \u003d\nand also add\n  CHECK(field_index.is_inobject());",
+      "range": {
+        "startLine": 1250,
+        "startChar": 26,
+        "endLine": 1250,
+        "endChar": 67
+      },
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01138458_3ea862e7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T09:23:39Z",
+      "side": 1,
+      "message": "I think this and the elements kind check should also be moved to MapVerify() for the same reasons.\n\nRegarding the descriptors checks, I don\u0027t think they give us much unlike similar checks in JSSharedStructVerify. \nPlease consider removing them or moving them to MapVerify() too.",
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5c3f8f_7caa897f",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-21T09:23:39Z",
+      "side": 1,
+      "message": "It\u0027s not necessary to create handle for every element and thus it can be a normal for loop.",
+      "revId": "f34bc0c43b5e224fc143f4a5130dc3cbd36bc817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
