@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6dd2f5_597a1bc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T07:20:30Z",
+      "side": 1,
+      "message": "Two more small comments but otherwise LGTM, thanks for implementing this!",
+      "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94243af_e42d8768",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T07:20:30Z",
+      "side": 1,
+      "message": "Nit: I find it a little hard to extract from this which tags are shared and which ones aren\u0027t. Also I guess technically the `kWaiterQueueNodeTag` is also shared? Maybe just add a comment above `kWaiterQueueNodeTag` `// Begin shared external object tags` and after `kExternalStringResourceDataTag` `// Begin per-isolate external object tags` or so for now?",
+      "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f22fac4_a87130c9",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T07:20:30Z",
+      "side": 1,
+      "message": "This field may have to move into IsolateData (where the per-isolate table is), as we\u0027ll (soon) need it to be accessible from include/ (see https://chromium-review.googlesource.com/c/v8/v8/+/3714245/2/include/v8-internal.h#621). But maybe there\u0027s an easier way of accessing the shared Isolate from the API headers?",
+      "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

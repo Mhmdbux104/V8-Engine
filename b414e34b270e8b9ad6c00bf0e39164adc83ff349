@@ -231,6 +231,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5809dab4_d5411d29",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8755fb64_980b73d2",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f06968_87168681",
@@ -298,6 +316,24 @@
       "side": 1,
       "message": "Keeping the information close to where the tags are defined is a fair point.\nWent with the bitmask for the shared tags.",
       "parentUuid": "8232ccd7_9d9ddcb4",
+      "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccd6eb0_251dbfb2",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-21T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d88f82f_5e0cdac2",
       "revId": "b414e34b270e8b9ad6c00bf0e39164adc83ff349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
