@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbbc1018_d9104cdd",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-21T09:57:41Z",
+      "side": 1,
+      "message": "Added comments.\nWould like to address non string related tags in a follow-up if thats ok for you.",
+      "parentUuid": "c94243af_e42d8768",
+      "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f22fac4_a87130c9",
         "filename": "src/execution/isolate.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-21T07:20:30Z",
       "side": 1,
       "message": "This field may have to move into IsolateData (where the per-isolate table is), as we\u0027ll (soon) need it to be accessible from include/ (see https://chromium-review.googlesource.com/c/v8/v8/+/3714245/2/include/v8-internal.h#621). But maybe there\u0027s an easier way of accessing the shared Isolate from the API headers?",
+      "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b565dce0_5ee8b4e0",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-21T09:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f22fac4_a87130c9",
       "revId": "8dca3da08019bc94b1bd963e6b042cc1e4d4f63d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
