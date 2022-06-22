@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { SourceResolver, sourcePositionValid } from "../source-resolver";
+import { SourceResolver } from "../source-resolver";
 import { ClearableHandler, SelectionHandler, NodeSelectionHandler, BlockSelectionHandler, InstructionSelectionHandler, RegisterAllocationSelectionHandler } from "./selection-handler";
 
 export class SelectionBroker {
@@ -71,7 +71,7 @@ export class SelectionBroker {
 
   broadcastSourcePositionSelect(from, sourcePositions, selected) {
     sourcePositions = sourcePositions.filter(l => {
-      if (!sourcePositionValid(l)) {
+      if (!l.isValid()) {
         console.log("Warning: invalid source position");
         return false;
       }

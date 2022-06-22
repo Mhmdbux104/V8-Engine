@@ -12,7 +12,7 @@ declare global {
   const PR: PR;
 }
 
-import { SourceResolver, sourcePositionToStringKey } from "../source-resolver";
+import { GenericPosition, SourceResolver } from "../source-resolver";
 import { SelectionBroker } from "../selection/selection-broker";
 import { View } from "./view";
 import { MySelection } from "../selection/selection";
@@ -81,14 +81,14 @@ export class CodeView extends View {
         view.updateSelection();
       },
     };
-    view.selection = new MySelection(sourcePositionToStringKey);
+    view.selection = new MySelection((sp: GenericPosition) => sp.toString());
     broker.addSourcePositionHandler(selectionHandler);
     this.selectionHandler = selectionHandler;
     this.initializeCode();
   }
 
   addHtmlElementToSourcePosition(sourcePosition, element) {
-    const key = sourcePositionToStringKey(sourcePosition);
+    const key = sourcePosition.toLocaleString();
     if (!this.sourcePositionToHtmlElements.has(key)) {
       this.sourcePositionToHtmlElements.set(key, []);
     }
@@ -96,7 +96,7 @@ export class CodeView extends View {
   }
 
   getHtmlElementForSourcePosition(sourcePosition) {
-    const key = sourcePositionToStringKey(sourcePosition);
+    const key = sourcePosition.to;
     return this.sourcePositionToHtmlElements.get(key);
   }
 

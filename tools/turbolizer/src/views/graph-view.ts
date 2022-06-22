@@ -13,7 +13,7 @@ import { SelectionBroker } from "../selection/selection-broker";
 import { GraphNode } from "../phases/graph-phase/graph-node";
 import { GraphEdge } from "../phases/graph-phase/graph-edge";
 import { GraphLayout } from "../graph-layout";
-import { GraphPhase, GraphStateType } from "../phases/graph-phase";
+import { GraphPhase, GraphStateType } from "../phases/graph-phase/graph-phase";
 import { BytecodePosition } from "../position";
 import { BytecodeOrigin } from "../origin";
 
