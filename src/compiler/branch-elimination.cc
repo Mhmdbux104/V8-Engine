@@ -334,6 +334,8 @@ CommonOperatorBuilder* BranchElimination::common() const {
   return jsgraph()->common();
 }
 
+template bool DefaultConstruct<bool>(Zone* zone);
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
