@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a276ba4_95a9fa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-22T15:30:13Z",
+      "side": 1,
+      "message": "No functional change in this patch.  I would be proud of it, except that the patch abandons the use of unibrow::utf8::ValueOfIncremental for the UTF-8 path, resulting in some duplication of the how-to-handle-invalid-code-unit-sequences path.  But ValueOfIncremental is not appropriate if you want to detect invalid encodings, so I don\u0027t see a way around it.",
+      "revId": "3159e31064ff389cfa6108740747b27596324290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
