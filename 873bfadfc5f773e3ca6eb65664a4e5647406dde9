@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed5c0e0_ca62b171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T16:31:48Z",
+      "side": 1,
+      "message": "// Taking src/compiler review over from Tobias.\n\nOverall LGTM, please look at adding tests, as Marja suggested. Also please look at the suggestion to unify the map and set operators as much as possible. Such refactoring might be then extended to bring the int32-key optimization we have for maps to sets as well.",
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74920c51_be19b2a8",
@@ -132,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86d2f205_dbe67612",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T16:31:48Z",
+      "side": 1,
+      "message": "Also looking at results from SixSpeed might be relevant (see test/js-perf-test/SixSpeed/map_set_lookup/es6.js and https://v8.dev/docs/test#running-microbenchmarks for a cmdline to run the micro-benchmarks).\n\nRe: why does the code improve the interpreted code - looks like even though the macro is called TF_BUILTIN, this can be called by the interpreter too, and in particular it\u0027s installed by the bootstrapper\u0027s SimpleInstallFunction (thanks to Tobias for the explanation!). As to why the function call is faster than the inlined version - that\u0027s a mystery to me too. 😊",
+      "parentUuid": "ccf8fbd0_54ced823",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "206c6daf_ab8890b5",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 2
@@ -148,6 +189,76 @@
         "startChar": 39,
         "endLine": 858,
         "endChar": 43
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801ac426_3af9bbc0",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T16:31:48Z",
+      "side": 1,
+      "message": "Strong +1 to adding correctness tests.",
+      "parentUuid": "206c6daf_ab8890b5",
+      "range": {
+        "startLine": 858,
+        "startChar": 39,
+        "endLine": 858,
+        "endChar": 43
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2d3c0b_b5734688",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7558,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T16:31:48Z",
+      "side": 1,
+      "message": "This compile-time known value and the operator below seem to be the only differences with ReduceMapPrototypeHas. Let\u0027s define a common helper that differs by the collection type as a parameter. See also the operator unification suggestion.",
+      "range": {
+        "startLine": 7558,
+        "startChar": 64,
+        "endLine": 7558,
+        "endChar": 75
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3cfe7d_da79d08b",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T16:31:48Z",
+      "side": 1,
+      "message": "We could generalize the FindOrderedHashMapEntry operator and include a parameter to it that will determine the builtin id.",
+      "range": {
+        "startLine": 428,
+        "startChar": 4,
+        "endLine": 428,
+        "endChar": 27
       },
       "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
