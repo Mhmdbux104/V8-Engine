@@ -39,6 +39,30 @@
       },
       "revId": "2020ef8cc916da20d88802977e1913b60aaa1745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce4bba9_d9fa8fb0",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-22T07:55:39Z",
+      "side": 1,
+      "message": "\u003e Intuitively I\u0027d expect that we can move a zapped/unused node.\n\nNo, we cannot. Zapped means in free list.\n\n\u003e Is this CHECK correct because if to_node is zapped then that means it was unreachable before (and we would now be reviving it which shouldn\u0027t happen)?\n\nUnreachable, or whatever, it\u0027s a free node in the free list (may also just have been acquired in a node block).\n\nThere\u0027s no \"reviving\" but rather UAF.\n\n\u003e If so, please add a comment about it.\n\nAdded a DCHECK for to_node-\u003eIsInUse() which encodes that the node is valid.",
+      "parentUuid": "4249deee_98124a06",
+      "range": {
+        "startLine": 1100,
+        "startChar": 6,
+        "endLine": 1100,
+        "endChar": 14
+      },
+      "revId": "2020ef8cc916da20d88802977e1913b60aaa1745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
