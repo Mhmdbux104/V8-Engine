@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a65feea_95b600ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2022-06-22T23:23:35Z",
+      "side": 1,
+      "message": "Prudhvi, can you Owners-Override this since leszeks@ is OOO and it\u0027s after hours for cbruni@ - thanks!",
+      "revId": "67257acfe8d2c46415bdf6b3181535246ddb8f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
