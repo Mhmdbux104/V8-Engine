@@ -61,7 +61,11 @@ class AllocationResult final {
   }
 
  private:
-  explicit AllocationResult(HeapObject heap_object) : object_(heap_object) {}
+  explicit AllocationResult(HeapObject heap_object) : object_(heap_object) {
+#ifdef DEBUG
+    heap_object.VerifyRequiredAddressAlignment();
+#endif // DEBUG
+  }
 
   HeapObject object_;
 };

@@ -430,10 +430,14 @@ V8_NOINLINE void CheckAlignment(HeapObject raw_obj, Map raw_map,
                                 IsolateT* isolate,
                                 AllocationAlignment alignment, int filler_size,
                                 InstanceType instance_type) {
-  CHECK_EQ(raw_map, raw_obj.map(isolate));
+  Map raw_obj_map = raw_obj.map(isolate);
+  CHECK_EQ(raw_map, raw_obj_map);
   CHECK_EQ(0, Heap::GetFillToAlign(raw_obj.address(), alignment));
   CHECK_EQ(filler_size, 0);
   CHECK_LE(0, static_cast<int>(instance_type));
+  USE(instance_type);
+  USE(raw_obj);
+  USE(raw_obj_map);
 }
 }  // namespace
 

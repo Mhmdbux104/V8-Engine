@@ -199,6 +199,9 @@ class HeapObject : public Object {
 #endif
 
   static inline AllocationAlignment RequiredAlignment(Map map);
+#ifdef DEBUG
+  void VerifyRequiredAddressAlignment() const;
+#endif // DEBUG
 
   // Whether the object needs rehashing. That is the case if the object's
   // content depends on FLAG_hash_seed. When the object is deserialized into

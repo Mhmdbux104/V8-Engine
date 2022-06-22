@@ -2312,6 +2312,11 @@ int HeapObject::SizeFromMap(Map map) const {
       EmbedderDataArray::unchecked_cast(*this).length());
 }
 
+void HeapObject::VerifyRequiredAddressAlignment() {
+  AllocationAlignment alignment = HeapObject::RequiredAlignment(map());
+  CHECK_EQ(Heap::GetFillToAlign(raw_obj.address(), alignment), 0);
+}
+
 bool HeapObject::NeedsRehashing(PtrComprCageBase cage_base) const {
   return NeedsRehashing(map(cage_base).instance_type());
 }
