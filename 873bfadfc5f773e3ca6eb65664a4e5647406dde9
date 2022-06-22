@@ -104,6 +104,53 @@
       },
       "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf8fbd0_54ced823",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-22T07:14:16Z",
+      "side": 1,
+      "message": "Interesting! Why does the interpreted code improve with this CL? Can you also share the benchmark because I\u0027m too lazy... I mean, busy, to write my own.",
+      "parentUuid": "73c898e5_099c673d",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206c6daf_ab8890b5",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-22T07:14:16Z",
+      "side": 1,
+      "message": "(This is the wrong place for this comment since there\u0027s no file for this yet 😊\n\nCould you also add tests? I\u0027m not sure if we have any tests which would force optimization of \"has\". It might get optimized if a test happens to have a tight loop, but we might conceivably have no such tests. Asserting the correctness of the optimized code would be relevant.",
+      "range": {
+        "startLine": 858,
+        "startChar": 39,
+        "endLine": 858,
+        "endChar": 43
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
