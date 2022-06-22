@@ -223,6 +223,16 @@ class MemoryChunk : public BasicMemoryChunk {
   }
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+  // Finds an object header based on a `maybe_inner_ptr`. It returns
+  // `kNullAddress` if the parameter does not point to (the interior of) a valid
+  // heap object, or if it points to (the interior of) some object that is
+  // already marked as live (black or grey). This method should be called from
+  // within the GC's atomic pause, near the end of the marking phase, for the
+  // purpose of marking objects through conservative stack scanning.
+  inline Address FindBasePtr(Address maybe_inner_ptr) const;
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
