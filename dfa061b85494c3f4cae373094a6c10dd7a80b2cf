@@ -67,6 +67,24 @@
       "message": "Why not pass MemoryAccessKind instead of the bool here, and the conditional assignment above?",
       "revId": "dfa061b85494c3f4cae373094a6c10dd7a80b2cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c22f09_193ea99a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-06-22T22:47:02Z",
+      "side": 1,
+      "message": "Fair point. Changed to MemoryAccessKind.",
+      "parentUuid": "13d3ccdc_ad610f09",
+      "revId": "dfa061b85494c3f4cae373094a6c10dd7a80b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
