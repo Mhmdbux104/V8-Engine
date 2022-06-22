@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e105a8ff_6a8c81d2",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-22T14:36:56Z",
+      "side": 1,
+      "message": "`RelaxEffectsAndControls(node);`?",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "3742135882fadbbe3a00b7dc918934cc4809ab3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7083512_f221a6d7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-22T14:36:56Z",
+      "side": 1,
+      "message": "Why is this not using `GraphAssembler` blocks? Also above.",
+      "range": {
+        "startLine": 2534,
+        "startChar": 2,
+        "endLine": 2537,
+        "endChar": 26
+      },
+      "revId": "3742135882fadbbe3a00b7dc918934cc4809ab3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3361dc7_837076e9",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-22T14:36:56Z",
+      "side": 1,
+      "message": "How about `gasm_.effect(), gasm_.control()`?",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "3742135882fadbbe3a00b7dc918934cc4809ab3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
