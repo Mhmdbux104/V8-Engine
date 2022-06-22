@@ -33,6 +33,40 @@
       "message": "Simulator LGTM, didn\u0027t look at the rest.",
       "revId": "dfa061b85494c3f4cae373094a6c10dd7a80b2cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b924fd0d_a1eb2623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-22T21:50:37Z",
+      "side": 1,
+      "message": "Lgtm with a nit. ",
+      "revId": "dfa061b85494c3f4cae373094a6c10dd7a80b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d3ccdc_ad610f09",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-22T21:50:37Z",
+      "side": 1,
+      "message": "Why not pass MemoryAccessKind instead of the bool here, and the conditional assignment above?",
+      "revId": "dfa061b85494c3f4cae373094a6c10dd7a80b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
