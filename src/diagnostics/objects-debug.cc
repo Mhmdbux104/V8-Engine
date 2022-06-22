@@ -179,6 +179,10 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
   VerifyPointer(isolate, map(cage_base));
   CHECK(map(cage_base).IsMap(cage_base));
 
+  // Check address alignment
+  AllocationAlignment alignment = HeapObject::RequiredAlignment(map(isolate));
+  CHECK_EQ(0, Heap::GetFillToAlign(address(), alignment));
+
   switch (map(cage_base).instance_type()) {
 #define STRING_TYPE_CASE(TYPE, size, name, CamelName) case TYPE:
     STRING_TYPE_LIST(STRING_TYPE_CASE)
