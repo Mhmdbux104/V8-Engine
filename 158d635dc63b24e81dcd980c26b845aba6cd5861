@@ -51,6 +51,24 @@
       "parentUuid": "4ec9e460_2765dc2b",
       "revId": "158d635dc63b24e81dcd980c26b845aba6cd5861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2a7388_7190a899",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-22T10:54:23Z",
+      "side": 1,
+      "message": "Ah cool, thanks! So let me land this CL so the bots are happy again, then I\u0027ll get Leszek to review the follow-up one :)",
+      "parentUuid": "15ca8d31_4edcb8a4",
+      "revId": "158d635dc63b24e81dcd980c26b845aba6cd5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
