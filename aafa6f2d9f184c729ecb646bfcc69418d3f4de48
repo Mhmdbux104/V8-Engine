@@ -39,6 +39,30 @@
       },
       "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a22bc0_38b904ac",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-06-22T15:01:15Z",
+      "side": 1,
+      "message": "So, sounds like raising the exception to the caller of microtask checkpoint is still a good approach to stop the execution immediately. I\u0027ve reverted the patchset 5. Would you mind taking a look? Thank you.",
+      "parentUuid": "3e633201_fcf5957f",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
