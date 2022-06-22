@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41abd330_979f90cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T07:20:18Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "2020ef8cc916da20d88802977e1913b60aaa1745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4249deee_98124a06",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T07:20:18Z",
+      "side": 1,
+      "message": "Intuitively I\u0027d expect that we can move a zapped/unused node.\nIs this CHECK correct because if to_node is zapped then that means it was unreachable before (and we would now be reviving it which shouldn\u0027t happen)?\nIf so, please add a comment about it.",
+      "range": {
+        "startLine": 1100,
+        "startChar": 6,
+        "endLine": 1100,
+        "endChar": 14
+      },
+      "revId": "2020ef8cc916da20d88802977e1913b60aaa1745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
