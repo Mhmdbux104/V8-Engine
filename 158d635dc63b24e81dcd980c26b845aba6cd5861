@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c48fd7e_324b3d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-22T08:36:24Z",
+      "side": 1,
+      "message": "Hey Toon, it seems most other OWNERs of snapshot/ are OOO... could you take a look at this CL? It should fix the stress-snapshot crashes here: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20fyi/28205/overview",
+      "revId": "158d635dc63b24e81dcd980c26b845aba6cd5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec9e460_2765dc2b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-22T08:36:24Z",
+      "side": 1,
+      "message": "Is this still the case? It seems like the backing stores are already allocated here. Probably I\u0027m missing something here, but if this can no longer trigger GC then this CL would simplify things a bit: https://chromium-review.googlesource.com/c/v8/v8/+/3717982",
+      "revId": "158d635dc63b24e81dcd980c26b845aba6cd5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
