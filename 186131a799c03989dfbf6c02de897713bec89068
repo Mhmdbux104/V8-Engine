@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e91474_eb2927d3",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-22T15:58:43Z",
+      "side": 1,
+      "message": "This could be a utility function in mark-compact.cc that just greps the markbitmap from memory chunk?",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acb084ab_995707fb",
         "filename": "src/heap/memory-chunk-inl.h",
         "patchSetId": 8
@@ -122,6 +145,29 @@
         "startChar": 17,
         "endLine": 233,
         "endChar": 28
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d50ff3b_aa8fb141",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-22T15:58:43Z",
+      "side": 1,
+      "message": "I am not sure we need to inline this as the # objects will be small.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 8
       },
       "revId": "186131a799c03989dfbf6c02de897713bec89068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
