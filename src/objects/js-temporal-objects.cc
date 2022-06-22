@@ -134,6 +134,11 @@ struct DurationRecord {
                                       double microseconds, double nanoseconds);
 };
 
+struct DurationRecordWithRemainder {
+  DurationRecord record;
+  double remainder;
+};
+
 // #sec-temporal-isvalidduration
 bool IsValidDuration(Isolate* isolate, const DurationRecord& dur);
 
@@ -342,6 +347,12 @@ Maybe<TimeRecordCommon> ToTemporalTimeRecord(
 V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
     Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
     Handle<Object> durations, Handle<Object> options, Handle<Object> date_add);
+V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
+    Handle<Object> durations, Handle<Object> options);
+V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
+    Handle<Object> durations);
 
 // #sec-temporal-calendardateuntil
 V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalDuration> CalendarDateUntil(
@@ -1219,18 +1230,9 @@ DateTimeRecordCommon BalanceISODateTime(Isolate* isolate,
 
 // #sec-temporal-temporaldurationtostring
 Handle<String> TemporalDurationToString(Isolate* isolate,
-                                        Handle<JSTemporalDuration> duration,
+                                        const DurationRecord& duration,
                                         Precision precision) {
   IncrementalStringBuilder builder(isolate);
-  DurationRecord dur = {
-      duration->years().Number(),
-      duration->months().Number(),
-      duration->weeks().Number(),
-      {duration->days().Number(), duration->hours().Number(),
-       duration->minutes().Number(), duration->seconds().Number(),
-       duration->milliseconds().Number(), duration->microseconds().Number(),
-       duration->nanoseconds().Number()}};
-  // 1. Assert: precision is not "minute".
   DCHECK(precision != Precision::kMinute);
   // 2. Set seconds to the mathematical value of seconds.
   // 3. Set milliseconds to the mathematical value of milliseconds.
@@ -1238,6 +1240,7 @@ Handle<String> TemporalDurationToString(Isolate* isolate,
   // 5. Set nanoseconds to the mathematical value of nanoseconds.
   // 6. Let sign be ! DurationSign(years, months, weeks, days, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds).
+  DurationRecord dur = duration;
   int32_t sign = DurationSign(isolate, dur);
 
   // 7. Set microseconds to microseconds + the integral part of nanoseconds /
@@ -3860,10 +3863,24 @@ MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
 MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
                                                  Handle<JSReceiver> calendar,
                                                  Handle<Object> date,
+                                                 Handle<Object> duration) {
+  // 2. If options is not present, set options to undefined.
+  return CalendarDateAdd(isolate, calendar, date, duration,
+                         isolate->factory()->undefined_value());
+}
+
+MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
+                                                 Handle<JSReceiver> calendar,
+                                                 Handle<Object> date,
                                                  Handle<Object> duration,
                                                  Handle<Object> options) {
-  return CalendarDateAdd(isolate, calendar, date, duration, options,
-                         isolate->factory()->undefined_value());
+  Handle<Object> date_add;
+  // 4. If dateAdd is not present, set dateAdd to ? GetMethod(calendar,
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_add,
+      Object::GetMethod(calendar, isolate->factory()->dateAdd_string()),
+      JSTemporalPlainDate);
+  return CalendarDateAdd(isolate, calendar, date, duration, options, date_add);
 }
 
 MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
@@ -3871,14 +3888,7 @@ MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
     Handle<Object> duration, Handle<Object> options, Handle<Object> date_add) {
   // 1. Assert: Type(options) is Object or Undefined.
   DCHECK(options->IsJSReceiver() || options->IsUndefined());
-  // 2. If dateAdd is not present, set dateAdd to ? GetMethod(calendar,
-  // "dateAdd").
-  if (date_add->IsUndefined()) {
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, date_add,
-        Object::GetMethod(calendar, isolate->factory()->dateAdd_string()),
-        JSTemporalPlainDate);
-  }
+
   // 3. Let addedDate be ? Call(dateAdd, calendar, « date, duration, options »).
   Handle<Object> argv[] = {date, duration, options};
   Handle<Object> added_date;
@@ -6322,8 +6332,15 @@ MaybeHandle<String> JSTemporalDuration::ToJSON(
   // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
   // duration.[[Milliseconds]], duration.[[Microseconds]],
   // duration.[[Nanoseconds]], "auto").
-
-  return TemporalDurationToString(isolate, duration, Precision::kAuto);
+  DurationRecord dur = {
+      duration->years().Number(),
+      duration->months().Number(),
+      duration->weeks().Number(),
+      {duration->days().Number(), duration->hours().Number(),
+       duration->minutes().Number(), duration->seconds().Number(),
+       duration->milliseconds().Number(), duration->microseconds().Number(),
+       duration->nanoseconds().Number()}};
+  return TemporalDurationToString(isolate, dur, Precision::kAuto);
 }
 
 // #sec-temporal.duration.prototype.tolocalestring
@@ -6338,9 +6355,763 @@ MaybeHandle<String> JSTemporalDuration::ToLocaleString(
   // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
   // duration.[[Milliseconds]], duration.[[Microseconds]],
   // duration.[[Nanoseconds]], "auto").
+  DurationRecord dur = {
+      duration->years().Number(),
+      duration->months().Number(),
+      duration->weeks().Number(),
+      {duration->days().Number(), duration->hours().Number(),
+       duration->minutes().Number(), duration->seconds().Number(),
+       duration->milliseconds().Number(), duration->microseconds().Number(),
+       duration->nanoseconds().Number()}};
 
   // TODO(ftang) Implement #sup-temporal.duration.prototype.tolocalestring
-  return TemporalDurationToString(isolate, duration, Precision::kAuto);
+  return TemporalDurationToString(isolate, dur, Precision::kAuto);
+}
+
+namespace {
+MaybeHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+    const DateDurationRecord& duration, const char* method_name) {
+  // 1. Let intermediateNs be ? AddZonedDateTime(zonedDateTime.[[Nanoseconds]],
+  // zonedDateTime.[[TimeZone]], zonedDateTime.[[Calendar]], years, months,
+  // weeks, days, 0, 0, 0, 0, 0, 0).
+  Handle<BigInt> intermediate_ns;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, intermediate_ns,
+      AddZonedDateTime(isolate, handle(zoned_date_time->nanoseconds(), isolate),
+                       handle(zoned_date_time->time_zone(), isolate),
+                       handle(zoned_date_time->calendar(), isolate),
+                       {duration.years,
+                        duration.months,
+                        duration.weeks,
+                        {duration.days, 0, 0, 0, 0, 0, 0}},
+                       method_name),
+      JSTemporalZonedDateTime);
+  // 2. Return ! CreateTemporalZonedDateTime(intermediateNs,
+  // zonedDateTime.[[TimeZone]], zonedDateTime.[[Calendar]]).
+  return CreateTemporalZonedDateTime(
+             isolate, intermediate_ns,
+             handle(zoned_date_time->time_zone(), isolate),
+             handle(zoned_date_time->calendar(), isolate))
+      .ToHandleChecked();
+}
+
+double DaysUntil(Isolate* isolate, Handle<JSTemporalPlainDate> earlier,
+                 Handle<JSTemporalPlainDate> later, const char* method_name) {
+  // 1. Let epochDays1 be MakeDay(𝔽(earlier.[[ISOYear]]), 𝔽(earlier.[[ISOMonth]]
+  // - 1), 𝔽(earlier.[[ISODay]])).
+  double epoch_days1 = MakeDay(earlier->iso_year(), earlier->iso_month() - 1,
+                               earlier->iso_day());
+  // 2. Assert: epochDays1 is finite.
+  // 3. Let epochDays2 be MakeDay(𝔽(later.[[ISOYear]]), 𝔽(later.[[ISOMonth]] -
+  // 1), 𝔽(later.[[ISODay]])).
+  double epoch_days2 =
+      MakeDay(later->iso_year(), later->iso_month() - 1, later->iso_day());
+  // 4. Assert: epochDays2 is finite.
+  // 5. Return ℝ(epochDays2) - ℝ(epochDays1).
+  return epoch_days2 - epoch_days1;
+}
+
+// #sec-temporal-moverelativedate
+struct MoveRelativeDateResult {
+  Handle<JSTemporalPlainDate> relative_to;
+  double days;
+};
+Maybe<MoveRelativeDateResult> MoveRelativeDate(
+    Isolate* isolate, Handle<JSReceiver> calendar,
+    Handle<JSTemporalPlainDate> relative_to,
+    Handle<JSTemporalDuration> duration, const char* method_name) {
+  // 1. Let newDate be ? CalendarDateAdd(calendar, relativeTo, duration).
+  Handle<JSTemporalPlainDate> new_date;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, new_date,
+      CalendarDateAdd(isolate, calendar, relative_to, duration),
+      Nothing<MoveRelativeDateResult>());
+  // 2. Let days be DaysUntil(relativeTo, newDate).
+  double days = DaysUntil(isolate, relative_to, new_date, method_name);
+  // 3. Return the Record { [[RelativeTo]]: newDate, [[Days]]: days }.
+  return Just(MoveRelativeDateResult({new_date, days}));
+}
+
+double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
+                              RoundingMode rounding_mode);
+
+// #sec-temporal-roundduration
+Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
+                                                 const DurationRecord& duration,
+                                                 double increment, Unit unit,
+                                                 RoundingMode rounding_mode,
+                                                 Handle<Object> relative_to,
+                                                 const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+  // optional argument relativeTo (undefined, a Temporal.PlainDate, or a
+  // Temporal.ZonedDateTime)
+  CHECK(relative_to->IsUndefined() || relative_to->IsJSTemporalPlainDate() ||
+        relative_to->IsJSTemporalZonedDateTime());
+
+  Factory* factory = isolate->factory();
+  DurationRecordWithRemainder result;
+  result.record = duration;
+  // 2. If unit is "year", "month", or "week", and relativeTo is undefined, then
+  if ((unit == Unit::kYear || unit == Unit::kMonth || unit == Unit::kWeek) &&
+      relative_to->IsUndefined()) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                                 Nothing<DurationRecordWithRemainder>());
+  }
+
+  // 3. Let zonedRelativeTo be undefined.
+  Handle<Object> zoned_relative_to = isolate->factory()->undefined_value();
+
+  Handle<JSReceiver> calendar;
+  // 5. If relativeTo is not undefined, then
+  if (!relative_to->IsUndefined()) {
+    // a. If relativeTo has an [[InitializedTemporalZonedDateTime]] internal
+    // slot, then
+    if (relative_to->IsJSTemporalZonedDateTime()) {
+      // i. Set zonedRelativeTo to relativeTo.
+      zoned_relative_to = relative_to;
+      // ii. Set relativeTo to ? ToTemporalDate(relativeTo).
+      Handle<JSTemporalPlainDate> date;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, date, ToTemporalDate(isolate, relative_to, method_name),
+          Nothing<DurationRecordWithRemainder>());
+      relative_to = date;
+      // b. Else,
+    } else {
+      // i. Assert: relativeTo has an [[InitializedTemporalDate]] internal
+      // slot.
+      CHECK(relative_to->IsJSTemporalPlainDate());
+    }
+    // c. Let calendar be relativeTo.[[Calendar]].
+    calendar = Handle<JSReceiver>(
+        Handle<JSTemporalPlainDate>::cast(relative_to)->calendar(), isolate);
+    // 5. Else,
+  } else {
+    // a. NOTE: calendar will not be used below.
+  }
+  double fractional_seconds = 0;
+  // 6. If unit is one of "year", "month", "week", or "day", then
+  if (unit == Unit::kYear || unit == Unit::kMonth || unit == Unit::kWeek ||
+      unit == Unit::kDay) {
+    // a. Let nanoseconds be ! TotalDurationNanoseconds(0, hours, minutes,
+    // seconds, milliseconds, microseconds, nanoseconds, 0).
+    TimeDurationRecord time_duration = duration.time_duration;
+    time_duration.days = 0;
+    result.record.time_duration.nanoseconds =
+        TotalDurationNanoseconds(isolate, time_duration, 0);
+
+    // b. Let intermediate be undefined.
+    Handle<Object> intermediate = isolate->factory()->undefined_value();
+
+    // c. If zonedRelativeTo is not undefined, then
+    if (!zoned_relative_to->IsUndefined()) {
+      CHECK(zoned_relative_to->IsJSTemporalZonedDateTime());
+      // i. Let intermediate be ? MoveRelativeZonedDateTime(zonedRelativeTo,
+      // years, months, weeks, days).
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, intermediate,
+          MoveRelativeZonedDateTime(
+              isolate, Handle<JSTemporalZonedDateTime>::cast(zoned_relative_to),
+              {duration.years, duration.months, duration.weeks,
+               duration.time_duration.days},
+              method_name),
+          Nothing<DurationRecordWithRemainder>());
+    }
+
+    // d. Let result be ? NanosecondsToDays(nanoseconds, intermediate).
+    NanosecondsToDaysResult to_days_result;
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, to_days_result,
+        NanosecondsToDays(isolate, duration.time_duration.nanoseconds,
+                          intermediate, method_name),
+        Nothing<DurationRecordWithRemainder>());
+
+    // e. Set days to days + result.[[Days]] + result.[[Nanoseconds]] /
+    // result.[[DayLength]].
+    result.record.time_duration.days +=
+        to_days_result.days +
+        to_days_result.nanoseconds / to_days_result.day_length;
+
+    // f. Set hours, minutes, seconds, milliseconds, microseconds, and
+    // nanoseconds to 0.
+    result.record.time_duration.hours = result.record.time_duration.minutes =
+        result.record.time_duration.seconds =
+            result.record.time_duration.milliseconds =
+                result.record.time_duration.microseconds =
+                    result.record.time_duration.nanoseconds = 0;
+
+    // 7. Else,
+  } else {
+    // a. Let fractionalSeconds be nanoseconds × 10^−9 + microseconds × 10^−6 +
+    // milliseconds × 10^−3 + seconds.
+    fractional_seconds = result.record.time_duration.nanoseconds * 1e-9 +
+                         result.record.time_duration.microseconds * 1e-6 +
+                         result.record.time_duration.milliseconds * 1e-3 +
+                         result.record.time_duration.seconds;
+  }
+  // 8. Let remainder be undefined.
+  result.remainder = -1;  // use -1 for undefined now.
+
+  switch (unit) {
+    // 9. If unit is "year", then
+    case Unit::kYear: {
+      // a. Let yearsDuration be ! CreateTemporalDuration(years, 0, 0, 0, 0, 0,
+      // 0, 0, 0, 0).
+      Handle<JSTemporalDuration> years_duration =
+          CreateTemporalDuration(isolate,
+                                 {duration.years, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // b. Let dateAdd be ? GetMethod(calendar, "dateAdd").
+      Handle<Object> date_add;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, date_add,
+          Object::GetMethod(calendar, factory->dateAdd_string()),
+          Nothing<DurationRecordWithRemainder>());
+
+      // c. Let yearsLater be ? CalendarDateAdd(calendar, relativeTo,
+      // yearsDuration, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> years_later;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, years_later,
+          CalendarDateAdd(isolate, calendar, relative_to, years_duration,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+
+      // d. Let yearsMonthsWeeks be ! CreateTemporalDuration(years, months,
+      // weeks, 0, 0, 0, 0, 0, 0, 0).
+      Handle<JSTemporalDuration> years_months_weeks =
+          CreateTemporalDuration(isolate, {duration.years,
+                                           duration.months,
+                                           duration.weeks,
+                                           {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // e. Let yearsMonthsWeeksLater be ? CalendarDateAdd(calendar, relativeTo,
+      // yearsMonthsWeeks, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> years_months_weeks_later;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, years_months_weeks_later,
+          CalendarDateAdd(isolate, calendar, relative_to, years_months_weeks,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+
+      // f. Let monthsWeeksInDays be DaysUntil(yearsLater,
+      // yearsMonthsWeeksLater).
+      double months_weeks_in_days = DaysUntil(
+          isolate, years_later, years_months_weeks_later, method_name);
+
+      // g. Set relativeTo to yearsLater.
+      relative_to = years_later;
+
+      // h. Let days be days + monthsWeeksInDays.
+      result.record.time_duration.days += months_weeks_in_days;
+
+      // i. Let daysDuration be ? CreateTemporalDuration(0, 0, 0, days, 0, 0, 0,
+      // 0, 0, 0).
+      Handle<JSTemporalDuration> days_duration;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, days_duration,
+          CreateTemporalDuration(
+              isolate,
+              {0, 0, 0, {result.record.time_duration.days, 0, 0, 0, 0, 0, 0}}),
+          Nothing<DurationRecordWithRemainder>());
+
+      // j. Let daysLater be ? CalendarDateAdd(calendar, relativeTo,
+      // daysDuration, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> days_later;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, days_later,
+          CalendarDateAdd(isolate, calendar, relative_to, days_duration,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+
+      // k. Let untilOptions be OrdinaryObjectCreate(null).
+      Handle<JSObject> until_options = factory->NewJSObjectWithNullProto();
+
+      // l. Perform ! CreateDataPropertyOrThrow(untilOptions, "largestUnit",
+      // "year").
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, until_options, factory->largestUnit_string(),
+                factory->year_string(), Just(kThrowOnError))
+                .FromJust());
+
+      // m. Let timePassed be ? CalendarDateUntil(calendar, relativeTo,
+      // daysLater, untilOptions).
+      Handle<JSTemporalDuration> time_passed;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, time_passed,
+          CalendarDateUntil(isolate, calendar, relative_to, days_later,
+                            until_options),
+          Nothing<DurationRecordWithRemainder>());
+
+      // n. Let yearsPassed be timePassed.[[Years]].
+      double years_passed = time_passed->years().Number();
+
+      // o. Set years to years + yearsPassed.
+      result.record.years += years_passed;
+
+      // p. Let oldRelativeTo be relativeTo.
+      Handle<Object> old_relative_to = relative_to;
+
+      // q. Let yearsDuration be ? CreateTemporalDuration(yearsPassed, 0, 0, 0,
+      // 0, 0, 0, 0, 0, 0).
+      years_duration = CreateTemporalDuration(
+                           isolate, {years_passed, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
+                           .ToHandleChecked();
+
+      // r. Set relativeTo to ? CalendarDateAdd(calendar, relativeTo,
+      // yearsDuration, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> years_added;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, years_added,
+          CalendarDateAdd(isolate, calendar, relative_to, years_duration,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+      relative_to = years_added;
+
+      // s. Let daysPassed be DaysUntil(oldRelativeTo, relativeTo).
+      CHECK(old_relative_to->IsJSTemporalPlainDate());
+      CHECK(relative_to->IsJSTemporalPlainDate());
+      double days_passed = DaysUntil(
+          isolate, Handle<JSTemporalPlainDate>::cast(old_relative_to),
+          Handle<JSTemporalPlainDate>::cast(relative_to), method_name);
+
+      // t. Set days to days - daysPassed.
+      result.record.time_duration.days -= days_passed;
+
+      // u. If days < 0, let sign be -1; else, let sign be 1.
+      double sign = result.record.time_duration.days < 0 ? -1 : 1;
+
+      // v. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0,
+      // 0, 0).
+      Handle<JSTemporalDuration> one_year =
+          CreateTemporalDuration(isolate, {sign, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // w. Let moveResult be ? MoveRelativeDate(calendar, relativeTo, oneYear).
+      MoveRelativeDateResult move_result;
+      CHECK(relative_to->IsJSTemporalPlainDate());
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, move_result,
+          MoveRelativeDate(isolate, calendar,
+                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           one_year, method_name),
+          Nothing<DurationRecordWithRemainder>());
+
+      // x. Let oneYearDays be moveResult.[[Days]].
+      double one_year_days = move_result.days;
+      // y. Let fractionalYears be years + days / abs(oneYearDays).
+      double fractional_years =
+          duration.years +
+          result.record.time_duration.days / std::abs(one_year_days);
+      // z. Set years to RoundNumberToIncrement(fractionalYears, increment,
+      // roundingMode).
+      result.record.years = RoundNumberToIncrement(isolate, fractional_years,
+                                                   increment, rounding_mode);
+      // aa. Set remainder to fractionalYears - years.
+      result.remainder = fractional_years - result.record.years;
+      // ab. Set months, weeks, and days to 0.
+      result.record.months = result.record.weeks =
+          result.record.time_duration.days = 0;
+    } break;
+    // 10. Else if unit is "month", then
+    case Unit::kMonth: {
+      // a. Let yearsMonths be ! CreateTemporalDuration(years, months, 0, 0, 0,
+      // 0, 0, 0, 0, 0).
+      Handle<JSTemporalDuration> years_months =
+          CreateTemporalDuration(
+              isolate,
+              {duration.years, duration.months, 0, {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // b. Let dateAdd be ? GetMethod(calendar, "dateAdd").
+      Handle<Object> date_add;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, date_add,
+          Object::GetMethod(calendar, factory->dateAdd_string()),
+          Nothing<DurationRecordWithRemainder>());
+
+      // c. Let yearsMonthsLater be ? CalendarDateAdd(calendar, relativeTo,
+      // yearsMonths, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> years_months_later;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, years_months_later,
+          CalendarDateAdd(isolate, calendar, relative_to, years_months,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+
+      // d. Let yearsMonthsWeeks be ! CreateTemporalDuration(years, months,
+      // weeks, 0, 0, 0, 0, 0, 0, 0).
+      Handle<JSTemporalDuration> years_months_weeks =
+          CreateTemporalDuration(isolate, {duration.years,
+                                           duration.months,
+                                           duration.weeks,
+                                           {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // e. Let yearsMonthsWeeksLater be ? CalendarDateAdd(calendar, relativeTo,
+      // yearsMonthsWeeks, undefined, dateAdd).
+      Handle<JSTemporalPlainDate> years_months_weeks_later;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, years_months_weeks_later,
+          CalendarDateAdd(isolate, calendar, relative_to, years_months_weeks,
+                          isolate->factory()->undefined_value(), date_add),
+          Nothing<DurationRecordWithRemainder>());
+
+      // f. Let weeksInDays be DaysUntil(yearsMonthsLater,
+      // yearsMonthsWeeksLater).
+      double weeks_in_days = DaysUntil(isolate, years_months_later,
+                                       years_months_weeks_later, method_name);
+
+      // g. Set relativeTo to yearsMonthsLater.
+      relative_to = years_months_later;
+
+      // h. Let days be days + weeksInDays.
+      result.record.time_duration.days += weeks_in_days;
+
+      // i. If days < 0, let sign be -1; else, let sign be 1.
+      double sign = result.record.time_duration.days < 0 ? -1 : 1;
+
+      // j. Let oneMonth be ! CreateTemporalDuration(0, sign, 0, 0, 0, 0, 0, 0,
+      // 0, 0).
+      Handle<JSTemporalDuration> one_month =
+          CreateTemporalDuration(isolate, {0, sign, 0, {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // k. Let moveResult be ? MoveRelativeDate(calendar, relativeTo,
+      // oneMonth).
+      MoveRelativeDateResult move_result;
+      CHECK(relative_to->IsJSTemporalPlainDate());
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, move_result,
+          MoveRelativeDate(isolate, calendar,
+                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           one_month, method_name),
+          Nothing<DurationRecordWithRemainder>());
+
+      // l. Set relativeTo to moveResult.[[RelativeTo]].
+      relative_to = move_result.relative_to;
+
+      // m. Let oneMonthDays be moveResult.[[Days]].
+      double one_month_days = move_result.days;
+
+      // n. Repeat, while abs(days) ≥ abs(oneMonthDays),
+      while (std::abs(result.record.time_duration.days) >=
+             std::abs(one_month_days)) {
+        // i. Set months to months + sign.
+        result.record.months += sign;
+        // ii. Set days to days - oneMonthDays.
+        result.record.time_duration.days -= one_month_days;
+        // iii. Set moveResult to ? MoveRelativeDate(calendar, relativeTo,
+        // oneMonth).
+        CHECK(relative_to->IsJSTemporalPlainDate());
+        MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+            isolate, move_result,
+            MoveRelativeDate(isolate, calendar,
+                             Handle<JSTemporalPlainDate>::cast(relative_to),
+                             one_month, method_name),
+            Nothing<DurationRecordWithRemainder>());
+        // iv. Set relativeTo to moveResult.[[RelativeTo]].
+        relative_to = move_result.relative_to;
+        // v. Set oneMonthDays to moveResult.[[Days]].
+        one_month_days = move_result.days;
+      }
+      // o. Let fractionalMonths be months + days / abs(oneMonthDays).
+      double fractional_months =
+          duration.months +
+          result.record.time_duration.days / std::abs(one_month_days);
+      // p. Set months to RoundNumberToIncrement(fractionalMonths, increment,
+      // roundingMode).
+      result.record.months = RoundNumberToIncrement(isolate, fractional_months,
+                                                    increment, rounding_mode);
+      // q. Set remainder to fractionalMonths - months.
+      result.remainder = fractional_months - result.record.months;
+      // r. Set weeks and days to 0.
+      result.record.weeks = result.record.time_duration.days = 0;
+    } break;
+    // 11. Else if unit is "week", then
+    case Unit::kWeek: {
+      // a. If days < 0, let sign be -1; else, let sign be 1.
+      double sign = result.record.time_duration.days < 0 ? -1 : 1;
+      // b. Let oneWeek be ! CreateTemporalDuration(0, 0, sign, 0, 0, 0, 0, 0,
+      // 0, 0).
+      Handle<JSTemporalDuration> one_week =
+          CreateTemporalDuration(isolate, {0, 0, sign, {0, 0, 0, 0, 0, 0, 0}})
+              .ToHandleChecked();
+
+      // c. Let moveResult be ? MoveRelativeDate(calendar, relativeTo, oneWeek).
+      MoveRelativeDateResult move_result;
+      CHECK(relative_to->IsJSTemporalPlainDate());
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, move_result,
+          MoveRelativeDate(isolate, calendar,
+                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           one_week, method_name),
+          Nothing<DurationRecordWithRemainder>());
+
+      // d. Set relativeTo to moveResult.[[RelativeTo]].
+      relative_to = move_result.relative_to;
+
+      // e. Let oneWeekDays be moveResult.[[Days]].
+      double one_week_days = move_result.days;
+
+      // f. Repeat, while abs(days) ≥ abs(oneWeekDays),
+      while (std::abs(result.record.time_duration.days) >=
+             std::abs(one_week_days)) {
+        // i. Set weeks to weeks + sign.
+        result.record.weeks += sign;
+        // ii. Set days to days - oneWeekDays.
+        result.record.time_duration.days -= one_week_days;
+        // iii. Set moveResult to ? MoveRelativeDate(calendar, relativeTo,
+        // oneWeek).
+        CHECK(relative_to->IsJSTemporalPlainDate());
+        MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+            isolate, move_result,
+            MoveRelativeDate(isolate, calendar,
+                             Handle<JSTemporalPlainDate>::cast(relative_to),
+                             one_week, method_name),
+            Nothing<DurationRecordWithRemainder>());
+        // iv. Set relativeTo to moveResult.[[RelativeTo]].
+        relative_to = move_result.relative_to;
+        // v. Set oneWeekDays to moveResult.[[Days]].
+        one_week_days = move_result.days;
+      }
+
+      // g. Let fractionalWeeks be weeks + days / abs(oneWeekDays).
+      double fractional_weeks =
+          duration.weeks +
+          result.record.time_duration.days / std::abs(one_week_days);
+      // h. Set weeks to RoundNumberToIncrement(fractionalWeeks, increment,
+      // roundingMode).
+      result.record.weeks = RoundNumberToIncrement(isolate, fractional_weeks,
+                                                   increment, rounding_mode);
+      // i. Set remainder to fractionalWeeks - weeks.
+      result.remainder = fractional_weeks - result.record.weeks;
+      // j. Set days to 0.
+      result.record.time_duration.days = 0;
+    } break;
+    // 12. Else if unit is "day", then
+    case Unit::kDay: {
+      // a. Let fractionalDays be days.
+      double fractional_days = result.record.time_duration.days;
+
+      // b. Set days to ! RoundNumberToIncrement(days, increment, roundingMode).
+      result.record.time_duration.days = RoundNumberToIncrement(
+          isolate, result.record.time_duration.days, increment, rounding_mode);
+
+      // c. Set remainder to fractionalDays - days.
+      result.remainder = fractional_days - result.record.time_duration.days;
+    } break;
+    // 13. Else if unit is "hour", then
+    case Unit::kHour: {
+      // a. Let fractionalHours be (fractionalSeconds / 60 + minutes) / 60 +
+      // hours.
+      double fractional_hours =
+          (fractional_seconds / 60.0 + duration.time_duration.minutes) / 60.0 +
+          duration.time_duration.hours;
+
+      // b. Set hours to ! RoundNumberToIncrement(fractionalHours, increment,
+      // roundingMode).
+      result.record.time_duration.hours = RoundNumberToIncrement(
+          isolate, fractional_hours, increment, rounding_mode);
+
+      // c. Set remainder to fractionalHours - hours.
+      result.remainder = fractional_hours - result.record.time_duration.hours;
+
+      // d. Set minutes, seconds, milliseconds, microseconds, and nanoseconds to
+      // 0.
+      result.record.time_duration.minutes =
+          result.record.time_duration.seconds =
+              result.record.time_duration.milliseconds =
+                  result.record.time_duration.microseconds =
+                      result.record.time_duration.nanoseconds = 0;
+    } break;
+    // 14. Else if unit is "minute", then
+    case Unit::kMinute: {
+      // a. Let fractionalMinutes be fractionalSeconds / 60 + minutes.
+      double fractional_minutes =
+          fractional_seconds / 60.0 + duration.time_duration.minutes;
+
+      // b. Set minutes to ! RoundNumberToIncrement(fractionalMinutes,
+      // increment, roundingMode).
+      result.record.time_duration.minutes = RoundNumberToIncrement(
+          isolate, fractional_minutes, increment, rounding_mode);
+
+      // c. Set remainder to fractionalMinutes - minutes.
+      result.remainder =
+          fractional_minutes - result.record.time_duration.minutes;
+
+      // d. Set seconds, milliseconds, microseconds, and nanoseconds to 0.
+      result.record.time_duration.seconds =
+          result.record.time_duration.milliseconds =
+              result.record.time_duration.microseconds =
+                  result.record.time_duration.nanoseconds = 0;
+    } break;
+    // 15. Else if unit is "second", then
+    case Unit::kSecond: {
+      // a. Set seconds to ! RoundNumberToIncrement(fractionalSeconds,
+      // increment, roundingMode).
+      result.record.time_duration.seconds = RoundNumberToIncrement(
+          isolate, fractional_seconds, increment, rounding_mode);
+
+      // b. Set remainder to fractionalSeconds - seconds.
+      result.remainder =
+          fractional_seconds - result.record.time_duration.seconds;
+
+      // c. Set milliseconds, microseconds, and nanoseconds to 0.
+      result.record.time_duration.milliseconds =
+          result.record.time_duration.microseconds =
+              result.record.time_duration.nanoseconds = 0;
+    } break;
+    // 16. Else if unit is "millisecond", then
+    case Unit::kMillisecond: {
+      // a. Let fractionalMilliseconds be nanoseconds × 10^−6 + microseconds ×
+      // 10^−3 + milliseconds.
+      double fractional_milliseconds =
+          duration.time_duration.nanoseconds * 1e-6 +
+          duration.time_duration.microseconds * 1e-3 +
+          duration.time_duration.milliseconds;
+
+      // b. Set milliseconds to ! RoundNumberToIncrement(fractionalMilliseconds,
+      // increment, roundingMode).
+      result.record.time_duration.milliseconds = RoundNumberToIncrement(
+          isolate, fractional_milliseconds, increment, rounding_mode);
+
+      // c. Set remainder to fractionalMilliseconds - milliseconds.
+      result.remainder =
+          fractional_milliseconds - result.record.time_duration.milliseconds;
+
+      // d. Set microseconds and nanoseconds to 0.
+      result.record.time_duration.microseconds =
+          result.record.time_duration.nanoseconds = 0;
+    } break;
+    // 17. Else if unit is "microsecond", then
+    case Unit::kMicrosecond: {
+      // a. Let fractionalMicroseconds be nanoseconds × 10−3 + microseconds.
+      double fractional_microseconds =
+          duration.time_duration.nanoseconds * 1e-3 +
+          duration.time_duration.microseconds;
+
+      // b. Set microseconds to ! RoundNumberToIncrement(fractionalMicroseconds,
+      // increment, roundingMode).
+      result.record.time_duration.microseconds = RoundNumberToIncrement(
+          isolate, fractional_microseconds, increment, rounding_mode);
+
+      // c. Set remainder to fractionalMicroseconds - microseconds.
+      result.remainder =
+          fractional_microseconds - result.record.time_duration.microseconds;
+
+      // d. Set nanoseconds to 0.
+      result.record.time_duration.nanoseconds = 0;
+    } break;
+    // 18. Else,
+    default: {
+      // a. Assert: unit is "nanosecond".
+      CHECK_EQ(unit, Unit::kNanosecond);
+      // b. Set remainder to nanoseconds.
+      result.remainder = result.record.time_duration.nanoseconds;
+
+      // c. Set nanoseconds to ! RoundNumberToIncrement(nanoseconds, increment,
+      // roundingMode).
+      result.record.time_duration.nanoseconds = RoundNumberToIncrement(
+          isolate, result.record.time_duration.nanoseconds, increment,
+          rounding_mode);
+
+      // d. Set remainder to remainder − nanoseconds.
+      result.remainder -= result.record.time_duration.nanoseconds;
+    } break;
+  }
+  // 19. Let duration be ? CreateDurationRecord(years, months, weeks, days,
+  // hours, minutes, seconds, milliseconds, microseconds, nanoseconds).
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result.record, CreateDurationRecord(isolate, result.record),
+      Nothing<DurationRecordWithRemainder>());
+
+  return Just(result);
+}
+
+Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
+                                                 const DurationRecord& duration,
+                                                 double increment, Unit unit,
+                                                 RoundingMode rounding_mode,
+                                                 const char* method_name) {
+  // 1. If relativeTo is not present, set relativeTo to undefined.
+  return RoundDuration(isolate, duration, increment, unit, rounding_mode,
+                       isolate->factory()->undefined_value(), method_name);
+}
+
+// #sec-temporal-tosecondsstringprecision
+struct StringPrecision {
+  Precision precision;
+  Unit unit;
+  double increment;
+};
+
+// #sec-temporal-tosecondsstringprecision
+Maybe<StringPrecision> ToSecondsStringPrecision(
+    Isolate* isolate, Handle<JSReceiver> normalized_options,
+    const char* method_name);
+
+}  // namespace
+
+// #sec-temporal.duration.prototype.tostring
+MaybeHandle<String> JSTemporalDuration::ToString(
+    Isolate* isolate, Handle<JSTemporalDuration> duration,
+    Handle<Object> options_obj) {
+  const char* method_name = "Temporal.Duration.prototype.toString";
+  // 3. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      String);
+  // 4. Let precision be ? ToSecondsStringPrecision(options).
+  StringPrecision precision;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, precision,
+      ToSecondsStringPrecision(isolate, options, method_name),
+      Handle<String>());
+
+  // 5. If precision.[[Unit]] is "minute", throw a RangeError exception.
+  if (precision.unit == Unit::kMinute) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), String);
+  }
+  // 6. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
+                             method_name),
+      Handle<String>());
+
+  // 7. Let result be ? RoundDuration(duration.[[Years]], duration.[[Months]],
+  // duration.[[Weeks]], duration.[[Days]], duration.[[Hours]],
+  // duration.[[Minutes]], duration.[[Seconds]], duration.[[Milliseconds]],
+  // duration.[[Microseconds]], duration.[[Nanoseconds]],
+  // precision.[[Increment]], precision.[[Unit]], roundingMode).
+  DurationRecord dur = {
+      duration->years().Number(),
+      duration->months().Number(),
+      duration->weeks().Number(),
+      {duration->days().Number(), duration->hours().Number(),
+       duration->minutes().Number(), duration->seconds().Number(),
+       duration->milliseconds().Number(), duration->microseconds().Number(),
+       duration->nanoseconds().Number()}};
+  DurationRecordWithRemainder result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result,
+      RoundDuration(isolate, dur, precision.increment, precision.unit,
+                    rounding_mode, method_name),
+      Handle<String>());
+
+  // 8. Return ! TemporalDurationToString(result.[[Years]], result.[[Months]],
+  // result.[[Weeks]], result.[[Days]], result.[[Hours]], result.[[Minutes]],
+  // result.[[Seconds]], result.[[Milliseconds]], result.[[Microseconds]],
+  // result.[[Nanoseconds]], precision.[[Precision]]).
+
+  return TemporalDurationToString(isolate, result.record, precision.precision);
 }
 
 // #sec-temporal.calendar
@@ -9480,18 +10251,6 @@ DateTimeRecordCommon RoundISODateTime(Isolate* isolate,
   return RoundISODateTime(isolate, date_time, increment, unit, rounding_mode,
                           86400000000000LLU);
 }
-
-// #sec-temporal-tosecondsstringprecision
-struct StringPrecision {
-  Precision precision;
-  Unit unit;
-  double increment;
-};
-
-// #sec-temporal-tosecondsstringprecision
-Maybe<StringPrecision> ToSecondsStringPrecision(
-    Isolate* isolate, Handle<JSReceiver> normalized_options,
-    const char* method_name);
 
 }  // namespace
    //
