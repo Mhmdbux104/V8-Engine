@@ -63,6 +63,30 @@
       },
       "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daffafc_3c50a878",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-22T15:43:43Z",
+      "side": 1,
+      "message": "Yeah I prefer this, I know it slightly changes the semantics, but the termination_exception falls outside the spec anyway and we\u0027re essentially allowed to do whatever it takes to get out as quickly as possible",
+      "parentUuid": "59a22bc0_38b904ac",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
