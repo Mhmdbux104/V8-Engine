@@ -215,9 +215,23 @@ class MemoryChunk : public BasicMemoryChunk {
   // read-only space chunks.
   void ReleaseAllocatedMemoryNeededForWritableChunk();
 
-#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
-#endif
+
+  const ObjectStartBitmap* object_start_bitmap() const {
+    return &object_start_bitmap_;
+  }
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
+
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+  // Finds an object header based on a `maybe_inner_ptr`. It returns
+  // `kNullAddress` if the parameter does not point to (the interior of) a valid
+  // heap object, or if it points to (the interior of) some object that is
+  // already marked as live (black or grey). This method should be called from
+  // within the GC's atomic pause, near the end of the marking phase, for the
+  // purpose of marking objects through conservative stack scanning.
+  inline Address FindBasePtr(Address maybe_inner_ptr) const;
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
@@ -289,9 +303,9 @@ class MemoryChunk : public BasicMemoryChunk {
 
   ActiveSystemPages active_system_pages_;
 
-#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   ObjectStartBitmap object_start_bitmap_;
-#endif
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
  private:
   friend class ConcurrentMarkingState;
