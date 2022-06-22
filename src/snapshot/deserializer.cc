@@ -429,11 +429,13 @@ template <typename IsolateT>
 V8_NOINLINE void CheckAlignment(HeapObject raw_obj, Map raw_map,
                                 IsolateT* isolate,
                                 AllocationAlignment alignment, int filler_size,
-                                InstanceType instance_type) {
+                                InstanceType instance_type,
+                                size_t object_size) {
   CHECK_EQ(raw_map, raw_obj.map(isolate));
   CHECK_EQ(0, Heap::GetFillToAlign(raw_obj.address(), alignment));
   CHECK_EQ(filler_size, 0);
   CHECK_LE(0, static_cast<int>(instance_type));
+  CHECK_LE(4, object_size);
 }
 }  // namespace
 
@@ -447,14 +449,6 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
   InstanceType instance_type = raw_map.instance_type();
   HeapObject raw_obj = *obj;
 
-  // Check alignment.
-  // TODO(cbruni, 1330861): Revert to DCHECK once we know the root cause
-  AllocationAlignment alignment = HeapObject::RequiredAlignment(raw_map);
-  int filler_size = Heap::GetFillToAlign(raw_obj.address(), alignment);
-  if (filler_size != 0) {
-    CheckAlignment(raw_obj, raw_map, isolate_, alignment, filler_size,
-                   raw_map.instance_type());
-  }
   DCHECK_IMPLIES(deserializing_user_code(), should_rehash());
 
   if (should_rehash()) {
@@ -647,9 +641,18 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   //     before fields with objects.
   //     - We ensure this is the case by DCHECKing on object allocation that the
   //       previously allocated object has a valid size (see `Allocate`).
-  HeapObject raw_obj =
-      Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
+  AllocationAlignment alignment = HeapObject::RequiredAlignment(*map);
+  HeapObject raw_obj = Allocate(allocation, size_in_bytes, alignment);
   raw_obj.set_map_after_allocation(*map);
+  MemsetTagged(raw_obj.RawField(kTaggedSize),
+               Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
+
+  // TODO(cbruni, 1330861): Revert to DCHECK once we know the root cause
+  int filler_size = Heap::GetFillToAlign(raw_obj.address(), alignment);
+  if (filler_size != 0) {
+    CheckAlignment(raw_obj, *map, isolate_, alignment, filler_size,
+                   map->instance_type(), size_in_bytes);
+  }
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
 
