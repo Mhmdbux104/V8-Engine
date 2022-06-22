@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fbbd91_100cc654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2022-06-22T07:29:20Z",
+      "side": 1,
+      "message": "Non-owner lgtm (% the presubmit failures)",
+      "revId": "48089fe8b42a9ef38d98db115e3ed9cf3ca75acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
