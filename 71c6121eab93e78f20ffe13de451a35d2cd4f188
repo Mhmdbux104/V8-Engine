@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0e2001_1b2ee9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-22T11:01:36Z",
+      "side": 1,
+      "message": "Hey Leszek, could you take a look at this CL? It seems to me that this special handling to avoid GC is no longer necessary, or maybe GC is even fine now (Toon pointed me to https://chromium-review.googlesource.com/c/v8/v8/+/2452689). But there\u0027s a good chance that I\u0027m missing something here :)",
+      "revId": "71c6121eab93e78f20ffe13de451a35d2cd4f188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
