@@ -403,3 +403,44 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   let instance = builder.instantiate();
   assertEquals(10, instance.exports.main(10));
 })();
+
+(function PathBasedTypedOptimization() {
+  print(arguments.callee.name);
+  var builder = new WasmModuleBuilder();
+
+  let super_struct = builder.addStruct([makeField(kWasmI32, true)]);
+  let sub_struct = builder.addStruct(
+    [makeField(kWasmI32, true), makeField(kWasmI32, true)], super_struct);
+
+  builder.addFunction(
+      "main", makeSig([wasmOptRefType(super_struct)], [kWasmI32]))
+    .addLocals(kWasmI32, 1)
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprRefTestStatic, sub_struct,
+      kExprLocalSet, 1,
+      // This cast should be preserved.
+      kExprLocalGet, 0,
+      kGCPrefix, kExprRefCastStatic, sub_struct,
+      kGCPrefix, kExprStructGet, sub_struct, 1,
+      kExprLocalGet, 1,
+      kExprIf, kWasmI32,
+        // This cast should be optimized away.
+        kExprLocalGet, 0,
+        kGCPrefix, kExprRefCastStatic, sub_struct,
+        kGCPrefix, kExprStructGet, sub_struct, 1,
+      kExprElse,
+        // This (always trapping) cast should be preserved.
+        kExprLocalGet, 0,
+        kGCPrefix, kExprRefCastStatic, sub_struct,
+        kGCPrefix, kExprStructGet, sub_struct, 1,
+      kExprEnd,
+      // This cast should be preserved.
+      kExprLocalGet, 0,
+      kGCPrefix, kExprRefCastStatic, sub_struct,
+      kGCPrefix, kExprStructGet, sub_struct, 1,
+      kExprI32Add, kExprI32Add])
+    .exportFunc();
+
+  builder.instantiate();
+})();
