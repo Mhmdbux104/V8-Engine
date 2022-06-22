@@ -16,6 +16,115 @@
       "message": "Toon, same as the previous one, PTAL for v8.gni.\nThanks!",
       "revId": "186131a799c03989dfbf6c02de897713bec89068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c06250_d7cc4c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T15:44:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f565fb5f_dcd514f3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T15:44:46Z",
+      "side": 1,
+      "message": "I think these should go in `MarkRoots` above",
+      "range": {
+        "startLine": 2069,
+        "startChar": 2,
+        "endLine": 2077,
+        "endChar": 3
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb084ab_995707fb",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T15:44:46Z",
+      "side": 1,
+      "message": "nit: It lands now, maybe rephrase as \"kept\"?",
+      "range": {
+        "startLine": 49,
+        "startChar": 47,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70606fe_e75fb07d",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T15:44:46Z",
+      "side": 1,
+      "message": "nit: not sure this is necessary",
+      "range": {
+        "startLine": 230,
+        "startChar": 45,
+        "endLine": 232,
+        "endChar": 68
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3468116_526861e9",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-22T15:44:46Z",
+      "side": 1,
+      "message": "nit: FindBasePtrForMarking to signify that it doesn\u0027t always finds the base ptr as it returns kNullAddress for marked objects.",
+      "range": {
+        "startLine": 233,
+        "startChar": 17,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
