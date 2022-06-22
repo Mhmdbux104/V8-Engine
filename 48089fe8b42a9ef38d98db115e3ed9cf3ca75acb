@@ -16,6 +16,23 @@
       "message": "Non-owner lgtm (% the presubmit failures)",
       "revId": "48089fe8b42a9ef38d98db115e3ed9cf3ca75acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f553996_d235766b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-22T07:47:32Z",
+      "side": 1,
+      "message": "I\u0027m approving based on Sami\u0027s LGTM, since I\u0027m not familiar with this part of the codebase. Thanks!",
+      "revId": "48089fe8b42a9ef38d98db115e3ed9cf3ca75acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
