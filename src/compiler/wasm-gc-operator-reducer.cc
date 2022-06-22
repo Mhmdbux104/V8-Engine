@@ -128,7 +128,7 @@ Reduction WasmGCOperatorReducer::ReduceWasmTypeCast(Node* node) {
         node,
         SetType(null_node, wasm::ValueType::Ref(rtt_type.type.ref_index(),
                                                 wasm::kNullable)),
-        effect, trap);
+        trap, trap);
     node->Kill();
     return Replace(null_node);
   }
