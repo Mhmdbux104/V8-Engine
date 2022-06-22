@@ -16,6 +16,92 @@
       "message": "Could you please help take a look at this change? Thanks!",
       "revId": "acf676df179faba1d287169304d33de0635c270d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c63a096_f6f533d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T12:25:31Z",
+      "side": 1,
+      "message": "Thanks for this effort! LGTM once the negative case is handled too (unless I\u0027m missing something).",
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaa0246_4eb06be1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T12:25:31Z",
+      "side": 1,
+      "message": "A suggestion from nicohartmann@: we could add a new operator to check whether a given value is integer which can use static type information to possibly eliminate this float-\u003eint-\u003efloat conversion. I don\u0027t know how much it matters in practice and also in JetStream, so feel free to ignore this suggestion.",
+      "range": {
+        "startLine": 6531,
+        "startChar": 10,
+        "endLine": 6531,
+        "endChar": 20
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f684a29_a18357a7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6536,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T12:25:31Z",
+      "side": 1,
+      "message": "The quick exponentiation only works for non-negative exponents, right? Then we should check this too and bailout for negative values.",
+      "range": {
+        "startLine": 6536,
+        "startChar": 12,
+        "endLine": 6536,
+        "endChar": 28
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddaf9ad_e276cb76",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6541,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T12:25:31Z",
+      "side": 1,
+      "message": "Let\u0027s not shadow the variable from the loop itself and rename this (or the inner one).",
+      "range": {
+        "startLine": 6541,
+        "startChar": 10,
+        "endLine": 6541,
+        "endChar": 16
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
