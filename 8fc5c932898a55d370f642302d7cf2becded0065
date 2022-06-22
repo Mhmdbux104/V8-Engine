@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nI would have liked a d8-internal solution (since `quit` is a d8 thing), but I trust your judgement that this is the cleanest approach.",
       "revId": "8fc5c932898a55d370f642302d7cf2becded0065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446914d9_d37a27a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-22T15:44:23Z",
+      "side": 1,
+      "message": "The alternative would a hard exit upon `quit()`, but it is not clear if this is the expected behavior for existing users of `quit()`. It\u0027s unclear to me why the isolate gets disposed in the implementation of `quit()`, but Camillo (d8 owner) prefers to keep `quit()` as it is for now.",
+      "parentUuid": "c10cdbc1_12974d58",
+      "revId": "8fc5c932898a55d370f642302d7cf2becded0065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
