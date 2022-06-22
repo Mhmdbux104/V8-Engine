@@ -4,7 +4,7 @@
 
 import { anyToString, camelize, sortUnique } from "./common/util";
 import { PhaseType } from "./phases/phase";
-import { GraphPhase } from "./phases/graph-phase";
+import { GraphPhase } from "./phases/graph-phase/graph-phase";
 import { DisassemblyPhase } from "./phases/disassembly-phase";
 import { BytecodePosition, InliningPosition, SourcePosition } from "./position";
 import { InstructionsPhase } from "./phases/instructions-phase";
@@ -14,34 +14,6 @@ import { BytecodeOrigin } from "./origin";
 import { Source } from "./source";
 import { NodeLabel } from "./node-label";
 import { TurboshaftGraphPhase } from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
-
-function sourcePositionLe(a, b) {
-  if (a.inliningId == b.inliningId) {
-    return a.scriptOffset - b.scriptOffset;
-  }
-  return a.inliningId - b.inliningId;
-}
-
-function sourcePositionEq(a, b) {
-  return a.inliningId == b.inliningId &&
-    a.scriptOffset == b.scriptOffset;
-}
-
-export function sourcePositionToStringKey(sourcePosition: GenericPosition): string {
-  if (!sourcePosition) return "undefined";
-  if ('inliningId' in sourcePosition && 'scriptOffset' in sourcePosition) {
-    return "SP:" + sourcePosition.inliningId + ":" + sourcePosition.scriptOffset;
-  }
-  if (sourcePosition.bytecodePosition) {
-    return "BCP:" + sourcePosition.bytecodePosition;
-  }
-  return "undefined";
-}
-
-export function sourcePositionValid(l) {
-  return (typeof l.scriptOffset !== undefined
-    && typeof l.inliningId !== undefined) || typeof l.bytecodePosition != undefined;
-}
 
 export type GenericPosition = SourcePosition | BytecodePosition;
 export type GenericPhase = GraphPhase | TurboshaftGraphPhase | DisassemblyPhase
@@ -111,7 +83,7 @@ export class SourceResolver {
     if (inlinings) {
       for (const [inliningId, inlining] of Object.entries<InliningPosition>(inlinings)) {
         this.inlinings[inliningId] = inlining;
-        this.inliningsMap.set(sourcePositionToStringKey(inlining.inliningPosition), inlining);
+        this.inliningsMap.set(inlining.inliningPosition.toString(), inlining);
       }
     }
     // This is a default entry for the script itself that helps
@@ -119,43 +91,42 @@ export class SourceResolver {
     this.inlinings[-1] = { sourceId: -1, inliningPosition: null };
   }
 
-  setNodePositionMap(map) {
-    if (!map) return;
-    if (typeof map[0] != 'object') {
-      const alternativeMap = {};
-      for (const [nodeId, scriptOffset] of Object.entries<number>(map)) {
-        alternativeMap[nodeId] = { scriptOffset: scriptOffset, inliningId: -1 };
+  public setNodePositionMap(mapJson): void {
+    if (!mapJson) return;
+    if (typeof mapJson[0] !== "object") {
+      const alternativeMap = new Map<string, SourcePosition>();
+      for (const [nodeId, scriptOffset] of Object.entries<number>(mapJson)) {
+        alternativeMap[nodeId] = new SourcePosition(scriptOffset, -1);
       }
-      map = alternativeMap;
+      mapJson = alternativeMap;
     }
 
-    for (const [nodeId, sourcePosition] of Object.entries<SourcePosition>(map)) {
-      if (sourcePosition == undefined) {
-        console.log("Warning: undefined source position ", sourcePosition, " for nodeId ", nodeId);
+    for (const [nodeId, sourcePosition] of Object.entries<SourcePosition>(mapJson)) {
+      if (sourcePosition === undefined) {
+        console.warn(`Undefined source position for node id ${nodeId}`);
       }
-      const inliningId = sourcePosition.inliningId;
-      const inlining = this.inlinings[inliningId];
-      if (inlining) {
-        const sourceId = inlining.sourceId;
-        this.sources[sourceId].sourcePositions.push(sourcePosition);
-      }
-      this.nodePositionMap[nodeId] = sourcePosition;
-      const key = sourcePositionToStringKey(sourcePosition);
+      const inlining = this.inlinings[sourcePosition.inliningId];
+      const sp = new SourcePosition(sourcePosition.scriptOffset, sourcePosition.inliningId);
+      if (inlining) this.sources[inlining.sourceId].sourcePositions.push(sp);
+      this.nodePositionMap[nodeId] = sp;
+      const key = sourcePosition.toString();
       if (!this.positionToNodes.has(key)) {
-        this.positionToNodes.set(key, []);
+        this.positionToNodes.set(key, new Array<string>());
       }
       this.positionToNodes.get(key).push(nodeId);
     }
-    for (const [, source] of Object.entries(this.sources)) {
+
+    for (const [, source] of Object.entries<Source>(this.sources)) {
       source.sourcePositions = sortUnique(source.sourcePositions,
-        sourcePositionLe, sourcePositionEq);
+        (a, b) => a.lessOrEquals(b),
+        (a, b) => a.equals(b));
     }
   }
 
   sourcePositionsToNodeIds(sourcePositions) {
     const nodeIds = new Set<string>();
     for (const sp of sourcePositions) {
-      const key = sourcePositionToStringKey(sp);
+      const key = sp.toString();
       const nodeIdsForPosition = this.positionToNodes.get(key);
       if (!nodeIdsForPosition) continue;
       for (const nodeId of nodeIdsForPosition) {
@@ -169,8 +140,7 @@ export class SourceResolver {
     const sourcePositions = new Map();
     for (const nodeId of nodeIds) {
       const sp = this.nodePositionMap[nodeId];
-      const key = sourcePositionToStringKey(sp);
-      sourcePositions.set(key, sp);
+      sourcePositions.set(sp.toString(), sp);
     }
     const sourcePositionArray = [];
     for (const sp of sourcePositions.values()) {
@@ -191,7 +161,7 @@ export class SourceResolver {
   }
 
   addInliningPositions(sourcePosition: GenericPosition, locations: Array<SourcePosition>) {
-    const inlining = this.inliningsMap.get(sourcePositionToStringKey(sourcePosition));
+    const inlining = this.inliningsMap.get(sourcePosition.toString());
     if (!inlining) return;
     const sourceId = inlining.sourceId;
     const source = this.sources[sourceId];
@@ -202,7 +172,7 @@ export class SourceResolver {
   }
 
   getInliningForPosition(sourcePosition: GenericPosition) {
-    return this.inliningsMap.get(sourcePositionToStringKey(sourcePosition));
+    return this.inliningsMap.get(sourcePosition.toString());
   }
 
   getSource(sourceId: number) {
