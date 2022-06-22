@@ -16,6 +16,29 @@
       "message": "Hi, after days of thinking, I\u0027ve modified the CL to route the termination exception during the fulfill closure of a module evaluation, which is called during a microtask checkpoint, to the registered isolate message listener instead of raising to the caller of microtask checkpoint.\n\nI hope this could make the CL looks more robust regarding the API semantics. Would you mind taking a look again? Thank you.",
       "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e633201_fcf5957f",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-22T14:39:26Z",
+      "side": 1,
+      "message": "The termination_exception should not be cleared unless the embedder thinks eplxicitly wants this.\n\nis_execution_termination_pending() implies that we shut down V8 as fast as possible.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "aafa6f2d9f184c729ecb646bfcc69418d3f4de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
