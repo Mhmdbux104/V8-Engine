@@ -16,6 +16,46 @@
       "message": "No functional change in this patch.  I would be proud of it, except that the patch abandons the use of unibrow::utf8::ValueOfIncremental for the UTF-8 path, resulting in some duplication of the how-to-handle-invalid-code-unit-sequences path.  But ValueOfIncremental is not appropriate if you want to detect invalid encodings, so I don\u0027t see a way around it.",
       "revId": "3159e31064ff389cfa6108740747b27596324290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b43a31_5458e119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-22T18:11:40Z",
+      "side": 1,
+      "message": "We can do this, especially if it makes future additions easier.\nI\u0027m a bit on the fence whether the reduction of duplication is worth the increase in complexity in this case... and the failing tests would seem to indicate that it is indeed not easy for humans to verify that this is working correctly for all inputs :-)\n\nOne nit, see below. I\u0027ll take another look at the fixed version.",
+      "revId": "3159e31064ff389cfa6108740747b27596324290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52e4bdf_397a379a",
+        "filename": "src/strings/unicode-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-22T18:11:40Z",
+      "side": 1,
+      "message": "nit: sequences",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "3159e31064ff389cfa6108740747b27596324290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
