@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9e0f8c_fe9c0145",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-22T18:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9946e8_c7943412",
+      "range": {
+        "startLine": 246,
+        "startChar": 6,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f54b85e_33a36293",
@@ -105,6 +129,30 @@
       "writtenOn": "2022-06-22T10:32:38Z",
       "side": 1,
       "message": "nit: param_index or just index/pos might be better names (otherwise `Param(param)` below is not so readable).",
+      "range": {
+        "startLine": 7222,
+        "startChar": 16,
+        "endLine": 7222,
+        "endChar": 21
+      },
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e083a613_cfb2eb8b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7222,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-22T18:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f54b85e_33a36293",
       "range": {
         "startLine": 7222,
         "startChar": 16,
