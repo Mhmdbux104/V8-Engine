@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d775ad2_0f02bd89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T10:32:38Z",
+      "side": 1,
+      "message": "LGTM, thanks! That\u0027s a very nice restructuring and it improves readability too. I\u0027m adding more per-file owners.\n\nRe: the extensive lambda usage - we have somewhat similar approach in JSCallReducerAssembler, so I guess it\u0027s fine and it seems readable to me.",
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9946e8_c7943412",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T10:32:38Z",
+      "side": 1,
+      "message": "Looks like you can now remove `FastApiCallNode::FastCallExtraInputCount`.",
+      "range": {
+        "startLine": 246,
+        "startChar": 6,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f54b85e_33a36293",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T10:32:38Z",
+      "side": 1,
+      "message": "nit: param_index or just index/pos might be better names (otherwise `Param(param)` below is not so readable).",
+      "range": {
+        "startLine": 7222,
+        "startChar": 16,
+        "endLine": 7222,
+        "endChar": 21
+      },
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa554528_cf350ddf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7555,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-22T10:32:38Z",
+      "side": 1,
+      "message": "Nice, thanks.",
+      "range": {
+        "startLine": 7555,
+        "startChar": 68,
+        "endLine": 7555,
+        "endChar": 74
+      },
+      "revId": "71a1570b96fa3b86401f3c7905d2c1524bd79f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
