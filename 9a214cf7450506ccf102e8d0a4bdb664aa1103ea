@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e39ce008_1d693f2c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-22T14:53:28Z",
+      "side": 1,
+      "message": "sorry for not answering earlier.\n\nLet\u0027s split the tracing from the non-tracing part to make this clear:\n\nv8_enable_system_instrumentation:\nenable support for tracing events to system instrumentation forwarding (for v8-only, mac and win only)\n\nv8_enable_etw_stack_walking:\nenable etw stack walking, independent of tracing\n\n\nWe somehow have to move the ETW V8 provider into a separate dir src/libplatform/etw might be a better choice. This provider file can then be include from both recorder-win and etw-jit.\n\nWDYT?",
+      "parentUuid": "4646adb3_aa8f3db0",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 75
+      },
+      "revId": "9a214cf7450506ccf102e8d0a4bdb664aa1103ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee2731af_9ed577f2",
         "filename": "src/logging/log.cc",
         "patchSetId": 4
