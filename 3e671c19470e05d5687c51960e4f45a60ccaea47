@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb521fe9_70afc706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-23T14:04:15Z",
+      "side": 1,
+      "message": "Drive-by comment.",
+      "revId": "3e671c19470e05d5687c51960e4f45a60ccaea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a58a75c_4734ad2b",
+        "filename": "src/compiler/control-path-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-23T14:04:15Z",
+      "side": 1,
+      "message": "why this cast?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "3e671c19470e05d5687c51960e4f45a60ccaea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
