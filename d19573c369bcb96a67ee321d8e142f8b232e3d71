@@ -16,6 +16,40 @@
       "message": "PTAL. Will add owners once you are satisfied.",
       "revId": "d19573c369bcb96a67ee321d8e142f8b232e3d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fb517f_88c45b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:45:20Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix!",
+      "revId": "d19573c369bcb96a67ee321d8e142f8b232e3d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54384fe_c6f0aeda",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:45:20Z",
+      "side": 1,
+      "message": "Is it the case that `owns_shareable_data_` implies `OwnsStringTables()`?\n\nAlso style nit: AFAIK the style for trivial getters is still like `owns_shareable_data()`",
+      "revId": "d19573c369bcb96a67ee321d8e142f8b232e3d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
