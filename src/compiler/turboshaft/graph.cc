@@ -8,6 +8,87 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+void Graph::GenerateDominatorTree() {
+  for (Block* block : all_blocks_) {
+    if (block->index() == StartBlock().index()) {
+      // Start block has no dominators
+      continue;
+    }
+    if (block->kind_ == Block::Kind::kBranchTarget ||
+        block->kind_ == Block::Kind::kLoopHeader) {
+      // kBranchTarget blocks always have a single predecessor, which dominates
+      // them. kLoopHeader blocks have 2 predecessors, but their dominator is
+      // always their first predecessor (the 2nd one is the loop's backedge).
+      DCHECK_IMPLIES(block->kind_ == Block::Kind::kBranchTarget,
+                     block->PredecessorCount() == 1);
+      DCHECK_IMPLIES(block->kind_ == Block::Kind::kLoopHeader,
+                     block->PredecessorCount() == 2);
+      block->SetDominator(block->LastPredecessor());
+    } else {
+      DCHECK_EQ(block->kind_, Block::Kind::kMerge);
+      DCHECK_GE(block->PredecessorCount(), 2);
+      Block* dominator = block->LastPredecessor();
+      for (Block* pred = block->LastPredecessor()->NeighboringPredecessor();
+           block != nullptr; block = block->NeighboringPredecessor()) {
+        dominator = dominator->GetCommonDominator(pred);
+      }
+      block->SetDominator(dominator);
+    }
+  }
+}
+
+template <class Derived>
+void RandomAccessStackDominatorNode<Derived>::SetDominator(Derived* dominator) {
+  if (dominator != nullptr) {
+    // Determining the jmp pointer
+    RandomAccessStackDominatorNode* t = dominator->jmp_;
+    if (dominator->len_ - t->len_ == t->len_ - t->jmp_->len_) {
+      t = t->jmp_;
+    } else {
+      t = dominator;
+    }
+    // Initializing fields
+    nxt_ = dominator;
+    jmp_ = static_cast<Derived*>(t);
+    len_ = dominator->len_ + 1;
+    dominator->AddToNexts(this);
+  }
+}
+
+template <class Derived>
+Derived* RandomAccessStackDominatorNode<Derived>::GetCommonDominator(
+    RandomAccessStackDominatorNode<Derived>* b) {
+  RandomAccessStackDominatorNode* a = this;
+  if (b->len_ > a->len_) {
+    // Swapping |a| and |b| so that |a| always has a greater length.
+    std::swap(a, b);
+  }
+
+  // Going up the dominators of |a| in order to reach the level of |b|.
+  while (a->len_ != b->len_) {
+    if (a->jmp_->len_ < b->len_) {
+      a = a->jmp_;
+    } else {
+      a = a->nxt_;
+    }
+  }
+
+  // Going up the dominators of |a| and |b| simultaneously until |a| == |b|
+  while (a != b) {
+    if (a->jmp_ == b->jmp_) {
+      // We found a common dominator, but we actually want to find the smallest
+      // one, so we go down in the current subtree.
+      a = a->nxt_;
+      b = b->nxt_;
+    } else {
+      a = a->jmp_;
+      b = b->jmp_;
+    }
+  }
+
+  return static_cast<Derived*>(a);
+}
+
 std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block_header) {
   const Block& block = block_header.block;
   os << "\n" << block.kind() << " " << block.index();

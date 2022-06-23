@@ -12,6 +12,7 @@
 #include <type_traits>
 
 #include "src/base/iterator.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
 #include "src/codegen/source-position.h"
@@ -181,8 +182,43 @@ class OperationBuffer {
   uint16_t* operation_sizes_;
 };
 
+template <class Derived>
+class DominatorTreeNode {
+#ifdef DEBUG
+ public:
+  void Print(int spacing = 0) {
+    PrintF("%s%d\n", std::string(spacing, ' ').c_str(),
+           static_cast<Derived*>(this)->index().id());
+    for (Derived* next : nexts) {
+      next->Print(spacing + 2);
+    }
+  }
+  void AddToNexts(DominatorTreeNode<Derived>* next) { nexts.push_back(next); }
+
+ private:
+  std::vector<DominatorTreeNode<Derived>*> nexts;
+#else
+ public:
+  void AddToNexts(DominatorTreeNode<Derived>* next) final { USE(next); }
+#endif
+};
+
+template <class Derived>
+class RandomAccessStackDominatorNode : public DominatorTreeNode<Derived> {
+ public:
+  void SetDominator(Derived* dominator);
+  Derived* GetDominator() { return nxt_; }
+
+  Derived* GetCommonDominator(RandomAccessStackDominatorNode<Derived>* other);
+
+ private:
+  int len_;
+  Derived* nxt_;
+  Derived* jmp_;
+};
+
 // A basic block
-class Block {
+class Block : public RandomAccessStackDominatorNode<Block> {
  public:
   enum class Kind : uint8_t { kMerge, kLoopHeader, kBranchTarget };
 
@@ -221,6 +257,17 @@ class Block {
     std::reverse(result.begin(), result.end());
     return result;
   }
+
+#ifdef DEBUG
+  int PredecessorCount() {
+    int count = 0;
+    for (Block* pred = last_predecessor_; pred != nullptr;
+         pred = pred->neighboring_predecessor_) {
+      count++;
+    }
+    return count;
+  }
+#endif
 
   Block* LastPredecessor() const { return last_predecessor_; }
   Block* NeighboringPredecessor() const { return neighboring_predecessor_; }
@@ -280,6 +327,8 @@ class Graph {
     source_positions_.Reset();
     next_block_ = 0;
   }
+
+  void GenerateDominatorTree();
 
   const Operation& Get(OpIndex i) const {
     // `Operation` contains const fields and can be overwritten with placement
