@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aae17aae_80704c79",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T07:17:27Z",
+      "side": 1,
+      "message": "No no, I wasn\u0027t confused about the \"TF_BUILTIN\", it\u0027s a builtin \"written in Turbofan\", so, that was not the confusion point at least not on my side.\n\nThanks for the benchmark, I ran it a couple of times with --no-turbofan --no-sparkplug, but I can\u0027t confirm it\u0027s faster in the interpreted mode. I also can\u0027t say it\u0027s slower, seems like there\u0027s incredibly much noise in the results, so can\u0027t say either way.\n\nQ: based on the pic you posted above, what made you conclude it\u0027s faster? Did you conclude that by assuming that the first measurement item contains mostly interpreted code? (That doesn\u0027t seem to be true, based on how much the numbers change when you pass --no-turbofan.)\n\nSome example runs:\n\nmarja@marja-workstation:~/code/v8/v8$ out/x64.release/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 727\nset 729\nset 728\nset 729\nset 729\nmap 745\nmap 742\nmap 747\nmap 744\nmap 745\nmarja@marja-workstation:~/code/v8/v8$ out/x64.release.baseline/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 690\nset 690\nset 691\nset 691\nset 690\nmap 694\nmap 694\nmap 696\nmap 693\nmap 694\nmarja@marja-workstation:~/code/v8/v8$ out/x64.release/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 642\nset 641\nset 639\nset 641\nset 640\nmap 664\nmap 664\nmap 664\nmap 664\nmap 664\nmarja@marja-workstation:~/code/v8/v8$ out/x64.release.baseline/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 656\nset 657\nset 659\nset 657\nset 659\nmap 664\nmap 663\nmap 665\nmap 664\nmap 663\n\nI also tried processor pinning with \"taskset\" but it didn\u0027t get any less noisy:\n\nmarja@marja-workstation:~/code/v8/v8$ taskset 0x0000001e out/x64.release/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 669\nset 670\nset 667\nset 667\nset 669\nmap 686\nmap 684\nmap 687\nmap 685\nmap 687\nmarja@marja-workstation:~/code/v8/v8$ taskset 0x0000001e out/x64.release.baseline/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 788\nset 788\nset 788\nset 786\nset 783\nmap 784\nmap 781\nmap 784\nmap 784\nmap 781\nmarja@marja-workstation:~/code/v8/v8$ taskset 0x0000001e out/x64.release/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 723\nset 724\nset 725\nset 724\nset 723\nmap 764\nmap 765\nmap 762\nmap 764\nmap 764\nmarja@marja-workstation:~/code/v8/v8$ taskset 0x0000001e out/x64.release.baseline/d8 ../../foo638.js --no-turbofan --no-sparkplug\nset 723\nset 726\nset 726\nset 725\nset 726\nmap 744\nmap 744\nmap 744\nmap 745\nmap 744\n\n\n-\u003e We can stop ratholing into this and conclude that if it\u0027s faster or slower than the baseline, it\u0027s below the measurement noise either way.",
+      "parentUuid": "3549fa87_3b1d45df",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "206c6daf_ab8890b5",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 2
