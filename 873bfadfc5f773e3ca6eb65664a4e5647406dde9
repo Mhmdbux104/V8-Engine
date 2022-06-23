@@ -221,6 +221,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd120a3d_75d80b36",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T10:24:49Z",
+      "side": 1,
+      "message": "Some more numbers from local run SixSpeed (look stable after a few runs):\n\n-- baseline\n\n\u003e\u003e\u003e Running suite: SixSpeed/Map-Set has/ES6\n\u003e\u003e\u003e Stdout (#1):\nES6(Score): 6639940\n\n\u003e\u003e\u003e Stdout (#2):\nES6(Score): 6640290\n\n\u003e\u003e\u003e Stdout (#3):\nES6(Score): 6729480\n\n-- with patch\n\n\u003e\u003e\u003e Running suite: SixSpeed/Map-Set has/ES6\n\u003e\u003e\u003e Stdout (#1):\nES6(Score): 12859610\n\n\u003e\u003e\u003e Stdout (#2):\nES6(Score): 12823820\n\n\u003e\u003e\u003e Stdout (#3):\nES6(Score): 12826730\n\nI\u0027ll also start a Pinpoint job to verify, but it looks good with the default config (TF + Sparkplug). The TF_BUILTIN was what confused me initially.",
+      "parentUuid": "aae17aae_80704c79",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "206c6daf_ab8890b5",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 2
