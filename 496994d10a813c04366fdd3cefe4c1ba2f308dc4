@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256fe348_79e53abc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-06-23T08:05:25Z",
+      "side": 1,
+      "message": "Sometimes one decodes codepoints, and wants to know if they are valid\nunicode scalar values.  Then you might use IsLeadSurrogate or\nIsTrailSurrogate.  However these functions only worked correctly on\nUTF-16 code units, and silently did the wrong thing on some (but not\nall!) codepoints; for example IsLeadSurrogate(0x1da00) returned true.\n\nSo, either we add DCHECKs that the arguments are in range, or we just\nallow all codepoints.  This patch takes the latter approach.",
+      "revId": "496994d10a813c04366fdd3cefe4c1ba2f308dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
