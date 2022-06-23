@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4760045_84d46c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:08:14Z",
+      "side": 1,
+      "message": "I\u0027ve shared the parts you pointed out, but the structure of the two methods aren\u0027t that similar, which makes sharing code harder.\n\n`Array#splice` returns the deleted elements, so there\u0027s logic for extracting the deleted elements into its own Array. It also moves the elements around in-place, so there\u0027s more logic in there for doing the move as well as checking for protectors and ensuring writable elements.\n\n`Array#toSpliced` returns a copied array and discards the deleted elements, so it\u0027s structured more straightforwardly:\n\n1. Make an empty array of the right length\n2. Copy pre-insertion section\n3. Copy post-insertion section\n4. Copy the inserted arguments into the middle",
+      "parentUuid": "a0f040f1_6cef94d2",
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f0b851_8cf66754",
