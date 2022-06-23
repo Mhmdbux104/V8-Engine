@@ -16,6 +16,69 @@
       "message": "PTAL\n\nI chose to not implement TypedArray#toSpliced yet because I just noticed that TypedArray#splice doesn\u0027t exist, so not sure why even have a toSpliced. Filed https://github.com/tc39/proposal-change-array-by-copy/issues/88",
       "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f040f1_6cef94d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:35:32Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised this isn\u0027t sharing more with the A.p.splice implementation, but maybe I\u0027m missing something here (maybe some subtleties around ElementsKinds)?\n",
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f0b851_8cf66754",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:35:32Z",
+      "side": 1,
+      "message": "Why isn\u0027t this implementation shared with A.p.splice(), doesn\u0027t it need to do something similar?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1fe1fd_934f8892",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:35:32Z",
+      "side": 1,
+      "message": "Wdyt about putting this logic in one place; afaics A.p.splice() has it too, and maybe a bunch of other places too.\n\nLike\nfor(..) {\n if (UpdateElementsKind(oldElementsKind, newElementsKind)) break;\n}",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
