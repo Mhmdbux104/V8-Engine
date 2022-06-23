@@ -16,6 +16,46 @@
       "message": "Hi Igor, one minor change to avoid unnecessary smi check in LoadSuperIC. PTAL, thanks!",
       "revId": "6c09e7fd881cc68a82b76453a7ebf513bf1c1dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e58d4_c23bc05c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-23T09:10:16Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "6c09e7fd881cc68a82b76453a7ebf513bf1c1dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1eaeb2_070a0a5d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-23T09:10:16Z",
+      "side": 1,
+      "message": "Please use CAST here. It\u0027s a no-op in release mode but still does a check in debug builds.",
+      "range": {
+        "startLine": 3154,
+        "startChar": 14,
+        "endLine": 3154,
+        "endChar": 39
+      },
+      "revId": "6c09e7fd881cc68a82b76453a7ebf513bf1c1dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
