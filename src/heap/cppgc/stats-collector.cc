@@ -160,6 +160,10 @@ double StatsCollector::GetRecentAllocationSpeedInBytesPerMs() const {
 namespace {
 
 int64_t SumPhases(const MetricRecorder::GCCycle::Phases& phases) {
+  DCHECK_LE(0, phases.mark_duration_us);
+  DCHECK_LE(0, phases.weak_duration_us);
+  DCHECK_LE(0, phases.compact_duration_us);
+  DCHECK_LE(0, phases.sweep_duration_us);
   return phases.mark_duration_us + phases.weak_duration_us +
          phases.compact_duration_us + phases.sweep_duration_us;
 }
@@ -215,11 +219,28 @@ MetricRecorder::GCCycle GetCycleEventForMetricRecorder(
       static_cast<double>(event.objects.after_bytes) /
       event.objects.before_bytes;
   // Efficiency:
-  event.efficiency_in_bytes_per_us =
-      static_cast<double>(event.objects.freed_bytes) / SumPhases(event.total);
-  event.main_thread_efficiency_in_bytes_per_us =
-      static_cast<double>(event.objects.freed_bytes) /
-      SumPhases(event.main_thread);
+  const int64_t sum_total = SumPhases(event.total);
+  if (sum_total == 0) {
+    // This can happen if the clock resolution is not small enough and the
+    // entire GC was very short, so the timed value was zero. See
+    // crbug.com/1338256. In such cases, we expect that there won't be any freed
+    // bytes. If the following CHECK fails, we will need to provide an arbitrary
+    // value for efficiency here.
+    CHECK_EQ(0, event.objects.freed_bytes);
+    event.efficiency_in_bytes_per_us = 0;
+  } else {
+    event.efficiency_in_bytes_per_us =
+        static_cast<double>(event.objects.freed_bytes) / sum_total;
+  }
+  const int64_t sum_main_thread = SumPhases(event.main_thread);
+  if (sum_main_thread == 0) {
+    // Same as above.
+    CHECK_EQ(0, event.objects.freed_bytes);
+    event.main_thread_efficiency_in_bytes_per_us = 0;
+  } else {
+    event.main_thread_efficiency_in_bytes_per_us =
+        static_cast<double>(event.objects.freed_bytes) / sum_main_thread;
+  }
   return event;
 }
 
