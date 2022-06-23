@@ -16,6 +16,23 @@
       "message": "Thanks Maya for reviewing this change!",
       "revId": "cba16aadc6d40a81f277cff703f47a050fc84b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123387fe_b6b9f661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T09:50:59Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "cba16aadc6d40a81f277cff703f47a050fc84b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

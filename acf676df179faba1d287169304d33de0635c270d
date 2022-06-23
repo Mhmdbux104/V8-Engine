@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de14afd1_a7654632",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T09:50:59Z",
+      "side": 1,
+      "message": "That\u0027s a fair point, unfortunately we don\u0027t know the ranges which a value was in to void the checks in all cases. Thanks for looking at it!",
+      "parentUuid": "1d0f3959_609e2e06",
+      "range": {
+        "startLine": 6531,
+        "startChar": 10,
+        "endLine": 6531,
+        "endChar": 20
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f684a29_a18357a7",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "The negative case is handled here with an unsigned comparison. \n\nCorresponding opt code from TurboFan,\n  cmpl rcx,0x3e8\n  ja 0x55c520084234  // to slow path",
       "parentUuid": "8f684a29_a18357a7",
+      "range": {
+        "startLine": 6536,
+        "startChar": 12,
+        "endLine": 6536,
+        "endChar": 28
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b070b5_1abaaac5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6536,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T09:50:59Z",
+      "side": 1,
+      "message": "I missed that, thanks for the explanation. Could you then add a short comment in the code that this is how we handle negative values?",
+      "parentUuid": "b6b873bc_212c36bf",
       "range": {
         "startLine": 6536,
         "startChar": 12,
