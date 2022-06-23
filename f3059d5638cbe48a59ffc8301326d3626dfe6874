@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dec1f8f_8377d42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T20:24:01Z",
+      "side": 1,
+      "message": "PTAL, should fix the mjsunit/mutex-workers hangs on V8 Linux debug",
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
