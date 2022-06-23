@@ -74,6 +74,30 @@
       },
       "revId": "add385f0d2eeedc08a6c4236a52ada023d10e531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89026615_d1cb6d04",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T06:37:49Z",
+      "side": 1,
+      "message": "I actually did exactly that. And I looked at this place, and then concluded this doesn\u0027t need to be changed (iirc I was looking at a particular call path and on that path the OOB check was done elsewhere, making this redundant). Human error... :/",
+      "parentUuid": "ef1e6771_eb117a09",
+      "range": {
+        "startLine": 2807,
+        "startChar": 48,
+        "endLine": 2807,
+        "endChar": 71
+      },
+      "revId": "add385f0d2eeedc08a6c4236a52ada023d10e531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
