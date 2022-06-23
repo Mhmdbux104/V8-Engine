@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d0f3959_609e2e06",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-06-23T08:38:51Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! It seems that this opt may impact several operations, e.g. at \n\nChangeFloat64ToTagged: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/effect-control-linearizer.cc;l\u003d1406;drc\u003d169c6cc102b39295a5bfe2f2a176b42b1c2fe2c4;bpv\u003d0\nCheckedFloat64ToInt32: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/effect-control-linearizer.cc;l\u003d2556;drc\u003d169c6cc102b39295a5bfe2f2a176b42b1c2fe2c4;bpv\u003d0\n\nBut it seems that some checks on ranges may still be needed for non-constant double inputs? Since the minimum and maximum value for double inputs seems to be not available.",
+      "parentUuid": "deaa0246_4eb06be1",
+      "range": {
+        "startLine": 6531,
+        "startChar": 10,
+        "endLine": 6531,
+        "endChar": 20
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f684a29_a18357a7",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6b873bc_212c36bf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6536,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-06-23T08:38:51Z",
+      "side": 1,
+      "message": "The negative case is handled here with an unsigned comparison. \n\nCorresponding opt code from TurboFan,\n  cmpl rcx,0x3e8\n  ja 0x55c520084234  // to slow path",
+      "parentUuid": "8f684a29_a18357a7",
+      "range": {
+        "startLine": 6536,
+        "startChar": 12,
+        "endLine": 6536,
+        "endChar": 28
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ddaf9ad_e276cb76",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2022-06-22T12:25:31Z",
       "side": 1,
       "message": "Let\u0027s not shadow the variable from the loop itself and rename this (or the inner one).",
+      "range": {
+        "startLine": 6541,
+        "startChar": 10,
+        "endLine": 6541,
+        "endChar": 16
+      },
+      "revId": "acf676df179faba1d287169304d33de0635c270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab86432_f5840a5c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6541,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-06-23T08:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ddaf9ad_e276cb76",
       "range": {
         "startLine": 6541,
         "startChar": 10,
