@@ -86,10 +86,6 @@ TO_BE_IMPLEMENTED(TemporalDurationPrototypeTotal)
 TO_BE_IMPLEMENTED(TemporalDurationPrototypeToString)
 
 /* Temporal.Instant */
-/* Temporal #sec-temporal.instant.prototype.until */
-TO_BE_IMPLEMENTED(TemporalInstantPrototypeUntil)
-/* Temporal #sec-temporal.instant.prototype.since */
-TO_BE_IMPLEMENTED(TemporalInstantPrototypeSince)
 /* Temporal #sec-temporal.instant.prototype.tolocalestring */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeToLocaleString)
 /* Temporal #sec-temporal.instant.prototype.tostring */
@@ -638,9 +634,11 @@ TEMPORAL_GET_BIGINT_AFTER_DIVID(Instant, EpochMicroseconds, nanoseconds, 1000,
                                 epochMicroseconds)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, Add, add)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, Round, round)
+TEMPORAL_PROTOTYPE_METHOD2(Instant, Since, since)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, Subtract, subtract)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, ToZonedDateTime, toZonedDateTime)
 TEMPORAL_PROTOTYPE_METHOD1(Instant, ToZonedDateTimeISO, toZonedDateTimeISO)
+TEMPORAL_PROTOTYPE_METHOD2(Instant, Until, until)
 
 // Calendar
 TEMPORAL_CONSTRUCTOR1(Calendar)
