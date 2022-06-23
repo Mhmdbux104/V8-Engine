@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3549fa87_3b1d45df",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-23T01:11:10Z",
+      "side": 1,
+      "message": "```js\n\u0027use strict\u0027;\n\nconst items \u003d [];\nfor (let i \u003d 0; i \u003c 100000; i +\u003d 1) {\n  // items.push(i);\n  items.push(`${i} number`);\n}\n\nconst set \u003d new Set(items);\nconst map \u003d new Map(items.map((i) \u003d\u003e [i, undefined]));\n\nfunction testSet() {\n  // return set.has(\u0027invalid\u0027);\n  return set.has(\u00271337 number\u0027);\n}\n\nfunction testMap() {\n  // return map.has(\u0027invalid\u0027);\n  return map.has(\u00271337 number\u0027);\n}\n\nfor (let i \u003d 0; i \u003c 5; i +\u003d 1) {\n  const start \u003d Date.now();\n  for (let j \u003d 0; j \u003c 10_000_000; j +\u003d 1) {\n    testSet();\n  }\n  const end \u003d Date.now();\n  print(\u0027set\u0027, end - start);\n}\n\nfor (let i \u003d 0; i \u003c 5; i +\u003d 1) {\n  const start \u003d Date.now();\n  for (let j \u003d 0; j \u003c 10_000_000; j +\u003d 1) {\n    testMap();\n  }\n  const end \u003d Date.now();\n  print(\u0027map\u0027, end - start);\n}\n```",
+      "parentUuid": "86d2f205_dbe67612",
+      "range": {
+        "startLine": 2171,
+        "startChar": 11,
+        "endLine": 2171,
+        "endChar": 22
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "206c6daf_ab8890b5",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 2
@@ -218,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb613b9_3be3b4a1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-23T01:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801ac426_3af9bbc0",
+      "range": {
+        "startLine": 858,
+        "startChar": 39,
+        "endLine": 858,
+        "endChar": 43
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2d3c0b_b5734688",
@@ -231,6 +279,30 @@
       "writtenOn": "2022-06-22T16:31:48Z",
       "side": 1,
       "message": "This compile-time known value and the operator below seem to be the only differences with ReduceMapPrototypeHas. Let\u0027s define a common helper that differs by the collection type as a parameter. See also the operator unification suggestion.",
+      "range": {
+        "startLine": 7558,
+        "startChar": 64,
+        "endLine": 7558,
+        "endChar": 75
+      },
+      "revId": "873bfadfc5f773e3ca6eb65664a4e5647406dde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf415381_5a5f0bbf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7558,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-06-23T01:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2d3c0b_b5734688",
       "range": {
         "startLine": 7558,
         "startChar": 64,
