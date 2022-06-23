@@ -1,0 +1,55 @@
+diff --git a/src/baseline/baseline-compiler.cc b/src/baseline/baseline-compiler.cc
+index 3ef0c68727b2..39c3bbde10ce 100644
+--- a/src/baseline/baseline-compiler.cc
++++ b/src/baseline/baseline-compiler.cc
+@@ -1098,7 +1098,7 @@ void BaselineCompiler::VisitShiftRightSmi() {
+ }
+ 
+ void BaselineCompiler::VisitShiftRightLogicalSmi() {
+-  CallBuiltin<Builtin::kShiftRightLogicalSmi_Baseline>(
++  CallBuiltin<Builtin::kShiftRightLogical_Baseline>(
+       kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
+ }
+ 
+diff --git a/src/ic/binary-op-assembler.cc b/src/ic/binary-op-assembler.cc
+index 4deed77e7556..bfe4bb07f038 100644
+--- a/src/ic/binary-op-assembler.cc
++++ b/src/ic/binary-op-assembler.cc
+@@ -675,7 +675,7 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
+ }
+ 
+ TNode<Object>
+-BinaryOpAssembler::Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
++BinaryOpAssembler::Generate_BitwiseBinaryOpWithSmiAndOptionalFeedback(
+     Operation bitwise_op, TNode<Object> left, TNode<Object> right,
+     const LazyNode<Context>& context, TVariable<Smi>* feedback) {
+   TNode<Smi> right_smi = CAST(right);
+diff --git a/src/ic/binary-op-assembler.h b/src/ic/binary-op-assembler.h
+index 1f6f353ae3ea..a4f216e6a383 100644
+--- a/src/ic/binary-op-assembler.h
++++ b/src/ic/binary-op-assembler.h
+@@ -130,11 +130,10 @@ class BinaryOpAssembler : public CodeStubAssembler {
+       Operation bitwise_op, TNode<Object> left, TNode<Object> right,
+       const LazyNode<Context>& context, TVariable<Smi>* feedback,
+       bool rhs_known_smi) {
+-    return rhs_known_smi
+-               ? Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
+-                     bitwise_op, left, right, context, feedback)
+-               : Generate_BitwiseBinaryOpWithOptionalFeedback(
+-                     bitwise_op, left, right, context, feedback);
++    return rhs_known_smi ? Generate_BitwiseBinaryOpWithSmiAndOptionalFeedback(
++                               bitwise_op, left, right, context, feedback)
++                         : Generate_BitwiseBinaryOpWithOptionalFeedback(
++                               bitwise_op, left, right, context, feedback);
+   }
+ 
+   TNode<Object> Generate_BitwiseBinaryOp(Operation bitwise_op,
+@@ -162,7 +161,7 @@ class BinaryOpAssembler : public CodeStubAssembler {
+       Operation bitwise_op, TNode<Object> left, TNode<Object> right,
+       const LazyNode<Context>& context, TVariable<Smi>* feedback);
+ 
+-  TNode<Object> Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
++  TNode<Object> Generate_BitwiseBinaryOpWithSmiAndOptionalFeedback(
+       Operation bitwise_op, TNode<Object> left, TNode<Object> right,
+       const LazyNode<Context>& context, TVariable<Smi>* feedback);
+ };
