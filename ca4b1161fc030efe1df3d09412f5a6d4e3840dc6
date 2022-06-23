@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6f37ff_3fa00153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2022-06-23T18:14:51Z",
+      "side": 1,
+      "message": "I\u0027m seeing differences between the two freezing approaches. Isolate::DeepFreeze seems to not be freezing missing the script context and its locals. It also seems to iterate through *very* many objects that we don\u0027t care about.",
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
