@@ -16,6 +16,23 @@
       "message": "Prudhvi, can you Owners-Override this since leszeks@ is OOO and it\u0027s after hours for cbruni@ - thanks!",
       "revId": "67257acfe8d2c46415bdf6b3181535246ddb8f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54671c9c_bd789edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-23T08:14:57Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s revert, sicne I got some crash data for now.",
+      "revId": "67257acfe8d2c46415bdf6b3181535246ddb8f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
