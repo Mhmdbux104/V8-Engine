@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7072ad14_676e7770",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f565fb5f_dcd514f3",
+      "range": {
+        "startLine": 2069,
+        "startChar": 2,
+        "endLine": 2077,
+        "endChar": 3
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e91474_eb2927d3",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-22T15:58:43Z",
       "side": 1,
       "message": "This could be a utility function in mark-compact.cc that just greps the markbitmap from memory chunk?",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666fa059_d92033c7",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "For the time being, I\u0027m moving it to mark-compact.cc as a static method of `MarkCompactCollector`, so that it can be accessed from heap.cc while benchmarking. If it stays, we\u0027ll turn it to a utility function.",
+      "parentUuid": "c5e91474_eb2927d3",
       "range": {
         "startLine": 48,
         "startChar": 21,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133437fd_f6ac815f",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb084ab_995707fb",
+      "range": {
+        "startLine": 49,
+        "startChar": 47,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70606fe_e75fb07d",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-06-22T15:44:46Z",
       "side": 1,
       "message": "nit: not sure this is necessary",
+      "range": {
+        "startLine": 230,
+        "startChar": 45,
+        "endLine": 232,
+        "endChar": 68
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa082cdc_ba32590b",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70606fe_e75fb07d",
       "range": {
         "startLine": 230,
         "startChar": 45,
@@ -168,6 +264,54 @@
         "startChar": 2,
         "endLine": 233,
         "endChar": 8
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72446cc_8b536ffc",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d50ff3b_aa8fb141",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 8
+      },
+      "revId": "186131a799c03989dfbf6c02de897713bec89068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b543ce3_f3d14b04",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-23T16:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3468116_526861e9",
+      "range": {
+        "startLine": 233,
+        "startChar": 17,
+        "endLine": 233,
+        "endChar": 28
       },
       "revId": "186131a799c03989dfbf6c02de897713bec89068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
