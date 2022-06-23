@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc21bd9_d892d14a",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:02:52Z",
+      "side": 1,
+      "message": "I refactored out the insertion loop from Array#splice and now use that instead of this macro.",
+      "parentUuid": "72f0b851_8cf66754",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e1fe1fd_934f8892",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-23T10:35:32Z",
       "side": 1,
       "message": "Wdyt about putting this logic in one place; afaics A.p.splice() has it too, and maybe a bunch of other places too.\n\nLike\nfor(..) {\n if (UpdateElementsKind(oldElementsKind, newElementsKind)) break;\n}",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b00a34_8f592a36",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:02:52Z",
+      "side": 1,
+      "message": "I factored out the whole transition logic into its own macro used by both methods.",
+      "parentUuid": "7e1fe1fd_934f8892",
       "range": {
         "startLine": 132,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6633c4c_17a649f1",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb7efc3_77d975ef",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ef4890_5cddee56",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1560c0d_6d2d8321",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ef4890_5cddee56",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bb3af19_7895618a",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-06-23T10:41:15Z",
       "side": 1,
       "message": "This could use a comment... how can it be equal to two seemingly different things? What magic does assertEquals actually do here to return true in both cases?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a18feb_8125df8f",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-23T23:02:52Z",
+      "side": 1,
+      "message": "Good catch, this was supposed to be `a`. But it also turns out assertEquals just does pairwise element check, so `[,,,,]` and `[undefined,undefined,undefined,\"on proto\"]` are actually the same. I\u0027ve replaced that `assertEquals` with explicit test for `hasOwnProperty` to check that the original array is still holey.",
+      "parentUuid": "0bb3af19_7895618a",
       "range": {
         "startLine": 108,
         "startChar": 0,
