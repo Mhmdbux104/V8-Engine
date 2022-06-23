@@ -79,6 +79,75 @@
       },
       "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb7efc3_77d975ef",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:41:15Z",
+      "side": 1,
+      "message": "Many of these can be \u0027const\u0027 instead of \u0027let\u0027, per the coding style https://google.github.io/styleguide/jsguide.html#features-use-const-and-let",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ef4890_5cddee56",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:41:15Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb3af19_7895618a",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-23T10:41:15Z",
+      "side": 1,
+      "message": "This could use a comment... how can it be equal to two seemingly different things? What magic does assertEquals actually do here to return true in both cases?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
