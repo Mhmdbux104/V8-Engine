@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "16678dbfb8a3f91b775950172c6764287b624dd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082cd6d1_9ec2a148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-23T09:09:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "16678dbfb8a3f91b775950172c6764287b624dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156470cf_6a80f50f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-23T09:09:39Z",
+      "side": 1,
+      "message": "Can this header be removed now?",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "16678dbfb8a3f91b775950172c6764287b624dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c991f119_7f123c4c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-23T09:09:39Z",
+      "side": 1,
+      "message": "Same as above: Stale header?",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "16678dbfb8a3f91b775950172c6764287b624dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
