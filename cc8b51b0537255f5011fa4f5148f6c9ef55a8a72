@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab23aab_0e8eb3df",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-23T12:20:34Z",
+      "side": 1,
+      "message": "How about we rewrite this as:\n```\nIf (event.objects.freed_bytes \u003d\u003d 0) {\n  event.efficiency_in_bytes_per_us \u003d 0;\n  event.main_thread_efficiency_in_bytes_per_us \u003d 0;\n} else {\n  CHECK_NE(0, SumPhases(event.main_thread)); // This check also covers the non-main-thread case.\n  event.efficiency_in_bytes_per_us \u003d\n        static_cast\u003cdouble\u003e(event.objects.freed_bytes) / SumPhases(event.total);\n  event.main_thread_efficiency_in_bytes_per_us \u003d\n        static_cast\u003cdouble\u003e(event.objects.freed_bytes) / SumPhases(event.main_thread);\n}\n```\n\nwdyt?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "cc8b51b0537255f5011fa4f5148f6c9ef55a8a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
