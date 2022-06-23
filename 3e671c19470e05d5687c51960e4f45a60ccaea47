@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90619270_199551d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T15:47:19Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "3e671c19470e05d5687c51960e4f45a60ccaea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a58a75c_4734ad2b",
@@ -36,6 +53,29 @@
         "startChar": 21,
         "endLine": 41,
         "endChar": 37
+      },
+      "revId": "3e671c19470e05d5687c51960e4f45a60ccaea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7354193c_ff6826cd",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-23T15:47:19Z",
+      "side": 1,
+      "message": "nit: This currently implements the same logic as ReduceIsNull, except for the replacing with 1/0 in the non nullable and null cases, which are swapped. Can we extract a common helper function, if we don\u0027t expect the two to diverge in the future?",
+      "range": {
+        "startLine": 237,
+        "startChar": 33,
+        "endLine": 237,
+        "endChar": 48
       },
       "revId": "3e671c19470e05d5687c51960e4f45a60ccaea47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
