@@ -16,6 +16,24 @@
       "message": "I guess it\u0027s clear here but the change is just to use a struct instead of a namespace, to allow users to templatize between the Utf8DfaDecoder and the GeneralizedUtf8DfaDecoder used by WTF-8.  Had to indent everything though, hence the many-lined change.",
       "revId": "a8f99d5a91e3ecf0c82b491cce1496cc17c557a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe81f1e_e2288dfb",
+        "filename": "src/third_party/utf8-decoder/utf8-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-23T12:14:25Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "c284235c_09b54360",
+      "revId": "a8f99d5a91e3ecf0c82b491cce1496cc17c557a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
