@@ -16,6 +16,46 @@
       "message": "PTAL, should fix the mjsunit/mutex-workers hangs on V8 Linux debug",
       "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eba282_4dad1d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T11:19:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265ae685_50aa1120",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T11:19:09Z",
+      "side": 1,
+      "message": "What would actually the API-version of this be?\n\nmlippautz@ and I were discussing whether it would make sense to push for less v8::internal usage in d8.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
