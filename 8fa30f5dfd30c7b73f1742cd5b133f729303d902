@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abf3b0d_90a01bca",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "I was confused by this dcheck until I traced back where the 2 is coming from.\n\nThis doesn\u0027t generalize though; you might as well assert that argsStart is 2.\n\nThe generalizable version would be  insertCount \u003d\u003d args.length - argsStart.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 60
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41564dbe_31395a9d",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "In this part of the code, information about this magical 2 has sufficiently been lost. It would make sense to define a constant for it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf63bc2_edbd8bf1",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab5d0f3_46b66900",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 87,
+        "startChar": 33,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67a05ed_8f59f7f5",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "Ah, the magical 2 is coming from here!",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 53
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

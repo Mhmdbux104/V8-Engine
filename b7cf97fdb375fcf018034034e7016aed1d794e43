@@ -286,6 +286,30 @@
       },
       "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d8f212_9b7b5f11",
+        "filename": "test/mjsunit/harmony/array-to-spliced.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-24T07:11:30Z",
+      "side": 1,
+      "message": "I was still confused why [,,,,]  and  [undefined,undefined,undefined,\"on proto\"] are equal elements-wise, but then realized it\u0027s because you set Array.prototype[3]. Leftover confusion cleared now :)",
+      "parentUuid": "e5a18feb_8125df8f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "revId": "b7cf97fdb375fcf018034034e7016aed1d794e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
