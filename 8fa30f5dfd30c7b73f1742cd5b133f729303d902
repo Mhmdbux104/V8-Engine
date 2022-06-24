@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad89cd2d_6eef75fe",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T21:19:55Z",
+      "side": 1,
+      "message": "Oops, changed to `args.length - argsStart`. I had hardcoded `2` in an earlier iteration of the CL.",
+      "parentUuid": "0abf3b0d_90a01bca",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 60
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41564dbe_31395a9d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-24T07:11:30Z",
       "side": 1,
       "message": "In this part of the code, information about this magical 2 has sufficiently been lost. It would make sense to define a constant for it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f659e17b_35f9e59f",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T21:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41564dbe_31395a9d",
       "range": {
         "startLine": 78,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdebab1_7e5e7dd9",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T21:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf63bc2_edbd8bf1",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab5d0f3_46b66900",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-24T07:11:30Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 87,
+        "startChar": 33,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "8fa30f5dfd30c7b73f1742cd5b133f729303d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a84fcef_4dd52147",
+        "filename": "src/builtins/array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T21:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab5d0f3_46b66900",
       "range": {
         "startLine": 87,
         "startChar": 33,
