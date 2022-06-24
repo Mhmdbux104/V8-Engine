@@ -99,7 +99,7 @@ TEST_F(MetricRecorderTest, IncrementalScopesReportedImmediately) {
   EndGC(0);
 }
 
-TEST_F(MetricRecorderTest, NonIncrementlaScopesNotReportedImmediately) {
+TEST_F(MetricRecorderTest, NonIncrementalScopesNotReportedImmediately) {
   MetricRecorderImpl::GCCycle_callcount = 0u;
   MetricRecorderImpl::MainThreadIncrementalMark_callcount = 0u;
   MetricRecorderImpl::MainThreadIncrementalSweep_callcount = 0u;
@@ -154,6 +154,7 @@ TEST_F(MetricRecorderTest, CycleEndHistogramReportsCorrectValues) {
     // in timing measurements.
     StatsCollector::EnabledScope scope(Heap::From(GetHeap())->stats_collector(),
                                        StatsCollector::kIncrementalMark);
+    scope.DecreaseStartTimeForTesting(v8::base::TimeDelta::FromMilliseconds(1));
   }
   EndGC(1000);
   StartGC();
@@ -281,9 +282,19 @@ TEST_F(MetricRecorderTest, CycleEndHistogramReportsCorrectValues) {
 TEST_F(MetricRecorderTest, ObjectSizeMetricsNoAllocations) {
   // Populate previous event.
   StartGC();
+  {
+    StatsCollector::EnabledScope scope(Heap::From(GetHeap())->stats_collector(),
+                                       StatsCollector::kAtomicMark);
+    scope.DecreaseStartTimeForTesting(v8::base::TimeDelta::FromMilliseconds(1));
+  }
   EndGC(1000);
   // Populate current event.
   StartGC();
+  {
+    StatsCollector::EnabledScope scope(Heap::From(GetHeap())->stats_collector(),
+                                       StatsCollector::kAtomicMark);
+    scope.DecreaseStartTimeForTesting(v8::base::TimeDelta::FromMilliseconds(1));
+  }
   EndGC(800);
   EXPECT_EQ(1000u, MetricRecorderImpl::GCCycle_event.objects.before_bytes);
   EXPECT_EQ(800u, MetricRecorderImpl::GCCycle_event.objects.after_bytes);
@@ -296,9 +307,19 @@ TEST_F(MetricRecorderTest, ObjectSizeMetricsNoAllocations) {
 TEST_F(MetricRecorderTest, ObjectSizeMetricsWithAllocations) {
   // Populate previous event.
   StartGC();
+  {
+    StatsCollector::EnabledScope scope(Heap::From(GetHeap())->stats_collector(),
+                                       StatsCollector::kAtomicMark);
+    scope.DecreaseStartTimeForTesting(v8::base::TimeDelta::FromMilliseconds(1));
+  }
   EndGC(1000);
   // Populate current event.
   StartGC();
+  {
+    StatsCollector::EnabledScope scope(Heap::From(GetHeap())->stats_collector(),
+                                       StatsCollector::kAtomicMark);
+    scope.DecreaseStartTimeForTesting(v8::base::TimeDelta::FromMilliseconds(1));
+  }
   stats->NotifyAllocation(300);
   stats->NotifyAllocatedMemory(1400);
   stats->NotifyFreedMemory(700);
