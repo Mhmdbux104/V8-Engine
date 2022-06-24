@@ -918,10 +918,10 @@ TEST(ReadOnlySpaceMetrics_AlignedAllocations) {
 
 // TODO(v8:8875): Pointer compression does not enable aligned memory allocation
 // yet.
-#ifdef V8_COMPRESS_POINTERS
-  int alignment = kInt32Size;
-#else
+#ifdef USE_ALLOCATION_ALIGNMENT_BOOL
   int alignment = kDoubleSize;
+#else
+  int alignment = kInt32Size;
 #endif
 
   HeapObject object =
