@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8c9a91_3b91c2a9",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T12:35:09Z",
+      "side": 1,
+      "message": "It can be just one method accepting PtrComprCageBase cage_base.\nAnd please move it to -inl.h file.",
+      "range": {
+        "startLine": 2316,
+        "startChar": 40,
+        "endLine": 2316,
+        "endChar": 57
+      },
+      "revId": "43f9fa8c23c1f499b62374e34772eb4c03bddf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0466b1_cbd4cd13",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T12:35:09Z",
+      "side": 1,
+      "message": "Spurious change? We already did this a couple of lines above.",
+      "revId": "43f9fa8c23c1f499b62374e34772eb4c03bddf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

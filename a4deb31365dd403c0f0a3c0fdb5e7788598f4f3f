@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71be4781_14687348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T12:35:09Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "a4deb31365dd403c0f0a3c0fdb5e7788598f4f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce060d16_9dd6de98",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T12:35:09Z",
+      "side": 1,
+      "message": "While you are here, given that we are going to call it frequently it might make sense to move it to some -inl.h as well to let the whole method be optimized to nop when USE_ALLOCATION_ALIGNMENT_BOOL is false.",
+      "range": {
+        "startLine": 2318,
+        "startChar": 14,
+        "endLine": 2318,
+        "endChar": 34
+      },
+      "revId": "a4deb31365dd403c0f0a3c0fdb5e7788598f4f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773dfb0c_dc3c5b78",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T12:35:09Z",
+      "side": 1,
+      "message": "I guess you can remove TODO too.",
+      "revId": "a4deb31365dd403c0f0a3c0fdb5e7788598f4f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
