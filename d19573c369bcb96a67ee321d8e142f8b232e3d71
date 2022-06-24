@@ -50,6 +50,24 @@
       "message": "Is it the case that `owns_shareable_data_` implies `OwnsStringTables()`?\n\nAlso style nit: AFAIK the style for trivial getters is still like `owns_shareable_data()`",
       "revId": "d19573c369bcb96a67ee321d8e142f8b232e3d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596b40ec_247fd889",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-24T09:22:08Z",
+      "side": 1,
+      "message": "Yes it is an implication. But not an equivalence as long as we have the flag --shared-string-table. We can unify these methods once we remove the flag. Added a TODO.\n\nChanged the name to `owns_shareable_data()`.",
+      "parentUuid": "a54384fe_c6f0aeda",
+      "revId": "d19573c369bcb96a67ee321d8e142f8b232e3d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

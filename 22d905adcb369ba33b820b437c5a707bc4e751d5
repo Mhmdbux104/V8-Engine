@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ef8b45_0d54870f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-06-24T09:22:08Z",
+      "side": 1,
+      "message": "Igor, PTAL as owner of src/execution\nOmer, PTAL as owner of src/heap",
+      "revId": "22d905adcb369ba33b820b437c5a707bc4e751d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
