@@ -183,22 +183,23 @@ TNode<BigInt> SharedArrayBufferBuiltinsAssembler::BigIntFromUnsigned64(
 
 // https://tc39.es/ecma262/#sec-atomicload
 TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
-  auto maybe_array_or_shared_struct =
-      Parameter<Object>(Descriptor::kArrayOrSharedStruct);
+  auto maybe_array_or_shared_container =
+      Parameter<Object>(Descriptor::kArrayOrSharedContainer);
   auto index_or_field_name = Parameter<Object>(Descriptor::kIndexOrFieldName);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
-  GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  Label shared_struct(this), shared_array(this);
+  GotoIf(IsJSSharedStruct(maybe_array_or_shared_container), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_container), &shared_array);
 
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray).
   Label detached_or_out_of_bounds(this);
   TNode<Int32T> elements_kind;
   TNode<RawPtrT> backing_store;
-  ValidateIntegerTypedArray(maybe_array_or_shared_struct, context,
+  ValidateIntegerTypedArray(maybe_array_or_shared_container, context,
                             &elements_kind, &backing_store,
                             &detached_or_out_of_bounds);
-  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_struct);
+  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_container);
 
   // 2. Let i be ? ValidateAtomicAccess(typedArray, index).
   TNode<UintPtrT> index_word =
@@ -279,29 +280,36 @@ TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
   BIND(&shared_struct);
   {
     Return(CallRuntime(Runtime::kAtomicsLoadSharedStructField, context,
-                       maybe_array_or_shared_struct, index_or_field_name));
+                       maybe_array_or_shared_container, index_or_field_name));
+  }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsLoadSharedArrayElement, context,
+                       maybe_array_or_shared_container, index_or_field_name));
   }
 }
 
 // https://tc39.es/ecma262/#sec-atomics.store
 TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
-  auto maybe_array_or_shared_struct =
-      Parameter<Object>(Descriptor::kArrayOrSharedStruct);
+  auto maybe_array_or_shared_container =
+      Parameter<Object>(Descriptor::kArrayOrSharedContainer);
   auto index_or_field_name = Parameter<Object>(Descriptor::kIndexOrFieldName);
   auto value = Parameter<Object>(Descriptor::kValue);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
-  GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  Label shared_struct(this), shared_array(this);
+  GotoIf(IsJSSharedStruct(maybe_array_or_shared_container), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_container), &shared_array);
 
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray).
   Label detached_or_out_of_bounds(this);
   TNode<Int32T> elements_kind;
   TNode<RawPtrT> backing_store;
-  ValidateIntegerTypedArray(maybe_array_or_shared_struct, context,
+  ValidateIntegerTypedArray(maybe_array_or_shared_container, context,
                             &elements_kind, &backing_store,
                             &detached_or_out_of_bounds);
-  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_struct);
+  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_container);
 
   // 2. Let i be ? ValidateAtomicAccess(typedArray, index).
   TNode<UintPtrT> index_word =
@@ -393,21 +401,29 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
   BIND(&shared_struct);
   {
     Return(CallRuntime(Runtime::kAtomicsStoreSharedStructField, context,
-                       maybe_array_or_shared_struct, index_or_field_name,
+                       maybe_array_or_shared_container, index_or_field_name,
+                       value));
+  }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsStoreSharedArrayElement, context,
+                       maybe_array_or_shared_container, index_or_field_name,
                        value));
   }
 }
 
 // https://tc39.es/ecma262/#sec-atomics.exchange
 TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
-  auto maybe_array_or_shared_struct =
-      Parameter<Object>(Descriptor::kArrayOrSharedStruct);
+  auto maybe_array_or_shared_container =
+      Parameter<Object>(Descriptor::kArrayOrSharedContainer);
   auto index_or_field_name = Parameter<Object>(Descriptor::kIndexOrFieldName);
   auto value = Parameter<Object>(Descriptor::kValue);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
-  GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  Label shared_struct(this), shared_array(this);
+  GotoIf(IsJSSharedStruct(maybe_array_or_shared_container), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_container), &shared_array);
 
   // Inlines AtomicReadModifyWrite
   // https://tc39.es/ecma262/#sec-atomicreadmodifywrite
@@ -416,10 +432,10 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
   Label detached_or_out_of_bounds(this);
   TNode<Int32T> elements_kind;
   TNode<RawPtrT> backing_store;
-  ValidateIntegerTypedArray(maybe_array_or_shared_struct, context,
+  ValidateIntegerTypedArray(maybe_array_or_shared_container, context,
                             &elements_kind, &backing_store,
                             &detached_or_out_of_bounds);
-  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_struct);
+  TNode<JSTypedArray> array = CAST(maybe_array_or_shared_container);
 
   // 2. Let i be ? ValidateAtomicAccess(typedArray, index).
   TNode<UintPtrT> index_word =
@@ -537,7 +553,14 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
   BIND(&shared_struct);
   {
     Return(CallRuntime(Runtime::kAtomicsExchangeSharedStructField, context,
-                       maybe_array_or_shared_struct, index_or_field_name,
+                       maybe_array_or_shared_container, index_or_field_name,
+                       value));
+  }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsExchangeSharedArrayElement, context,
+                       maybe_array_or_shared_container, index_or_field_name,
                        value));
   }
 }

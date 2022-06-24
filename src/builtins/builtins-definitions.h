@@ -889,12 +889,12 @@ namespace internal {
   /* https://tc39.es/proposal-resizablearraybuffer/ */                         \
   CPP(SharedArrayBufferPrototypeGrow)                                          \
                                                                                \
-  TFJ(AtomicsLoad, kJSArgcReceiverSlots + 2, kReceiver, kArrayOrSharedStruct,  \
-      kIndexOrFieldName)                                                       \
-  TFJ(AtomicsStore, kJSArgcReceiverSlots + 3, kReceiver, kArrayOrSharedStruct, \
-      kIndexOrFieldName, kValue)                                               \
+  TFJ(AtomicsLoad, kJSArgcReceiverSlots + 2, kReceiver,                        \
+      kArrayOrSharedContainer, kIndexOrFieldName)                              \
+  TFJ(AtomicsStore, kJSArgcReceiverSlots + 3, kReceiver,                       \
+      kArrayOrSharedContainer, kIndexOrFieldName, kValue)                      \
   TFJ(AtomicsExchange, kJSArgcReceiverSlots + 3, kReceiver,                    \
-      kArrayOrSharedStruct, kIndexOrFieldName, kValue)                         \
+      kArrayOrSharedContainer, kIndexOrFieldName, kValue)                      \
   TFJ(AtomicsCompareExchange, kJSArgcReceiverSlots + 4, kReceiver, kArray,     \
       kIndex, kOldValue, kNewValue)                                            \
   TFJ(AtomicsAdd, kJSArgcReceiverSlots + 3, kReceiver, kArray, kIndex, kValue) \
