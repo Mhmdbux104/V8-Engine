@@ -486,7 +486,7 @@ class WasmGraphBuildingInterface {
   void AssertNull(FullDecoder* decoder, const Value& obj, Value* result) {
     builder_->TrapIfFalse(wasm::TrapReason::kTrapIllegalCast,
                           builder_->IsNull(obj.node), decoder->position());
-    result->node = obj.node;
+    Forward(decoder, obj, result);
   }
 
   void NopForTestingUnsupportedInLiftoff(FullDecoder* decoder) {}
@@ -865,7 +865,7 @@ class WasmGraphBuildingInterface {
   }
 
   void BrOnNonNull(FullDecoder* decoder, const Value& ref_object, Value* result,
-                   uint32_t depth) {
+                   uint32_t depth, bool /* drop_null_on_fallthrough */) {
     result->node =
         builder_->TypeGuard(ref_object.node, ref_object.type.AsNonNull());
     SsaEnv* false_env = ssa_env_;
