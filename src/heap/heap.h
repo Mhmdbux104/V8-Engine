@@ -42,6 +42,10 @@
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
 
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#include "src/utils/scoped-timer.h"
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
 namespace cppgc {
 namespace internal {
 
@@ -2449,6 +2453,14 @@ class Heap {
   bool is_finalization_registry_cleanup_task_posted_ = false;
 
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+ public:
+  tmp::ScopedTimerInfo* get_benchmark_timer() { return &tmp_benchmark_timer_; }
+
+ private:
+  tmp::ScopedTimerLoggerWithIsolateToFile tmp_benchmark_timer_;
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;
