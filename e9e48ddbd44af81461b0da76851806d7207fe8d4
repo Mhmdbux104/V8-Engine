@@ -87,6 +87,24 @@
       "parentUuid": "b0a24345_7745b66a",
       "revId": "e9e48ddbd44af81461b0da76851806d7207fe8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbdbd16_f487f861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T10:13:12Z",
+      "side": 1,
+      "message": "Yes, we are planning to enabled Builtins PGO because of the improvements it brings to the benchmarks.",
+      "parentUuid": "69a325d5_4ebc7c62",
+      "revId": "e9e48ddbd44af81461b0da76851806d7207fe8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
