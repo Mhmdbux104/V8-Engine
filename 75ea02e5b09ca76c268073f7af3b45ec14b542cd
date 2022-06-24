@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4569eca2_86fd1dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-24T11:01:10Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "75ea02e5b09ca76c268073f7af3b45ec14b542cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89524d12_071e8053",
+        "filename": "src/strings/unicode-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-24T11:01:10Z",
+      "side": 1,
+      "message": "nit: please `#undef` this when you\u0027re done with it. (Doesn\u0027t make a practical difference in this case, but its better to be hygienic, if only for the benefit of the next refactoring/jumbo-build/whatever.)",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "75ea02e5b09ca76c268073f7af3b45ec14b542cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
