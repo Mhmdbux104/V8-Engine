@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5776ed_45abf94a",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1530671
+      },
+      "writtenOn": "2022-06-24T15:40:35Z",
+      "side": 1,
+      "message": "perfetto::DynamicString was supported in perfetto very recently. This CL failed earlier because latest perfetto was not rolled in v8. Relanding it after rolling the latest perfetto in v8 (see parent CL).",
+      "range": {
+        "startLine": 215,
+        "startChar": 42,
+        "endLine": 215,
+        "endChar": 65
+      },
+      "revId": "d4c28bb333c9ea691fafe2a2fc7d52b82c594f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
