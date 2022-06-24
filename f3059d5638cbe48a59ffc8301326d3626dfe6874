@@ -56,6 +56,30 @@
       },
       "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56da667_e1b18fcf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T16:21:13Z",
+      "side": 1,
+      "message": "The API shouldn\u0027t be parking helper threads, only main threads, I think? So IMO arked overloads of blocking primitives are only needed by API once shared GCs become non-experimental.\n\nThat said I think the main risk for exposing `v8::ParkedScope` and parked variants of blocking primitives is exposing more uses of `v8::Isolate`. Or maybe we can just make them take a `v8::Context`?",
+      "parentUuid": "265ae685_50aa1120",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
