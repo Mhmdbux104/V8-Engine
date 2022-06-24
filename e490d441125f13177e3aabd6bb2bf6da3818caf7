@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b04bc6_9e42f40d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T17:08:33Z",
+      "side": 1,
+      "message": "Could you add a comment why we have to do this here?",
+      "range": {
+        "startLine": 2105,
+        "startChar": 0,
+        "endLine": 2105,
+        "endChar": 54
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fb1910_5699d75e",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T17:08:33Z",
+      "side": 1,
+      "message": "let\u0027s turn this into a class with proper methods.\nIt\u0027s quite hard to follow the code and understand what the values of enum_existing_task_id_ imply.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f038028d_807d337c",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T17:08:33Z",
+      "side": 1,
+      "message": "nit: move down to the first use",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adaa4ad8_3c491d6e",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T17:08:33Z",
+      "side": 1,
+      "message": "nit: missing braces",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 58
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df35066_a1499ce0",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T17:08:33Z",
+      "side": 1,
+      "message": "I don\u0027t think we have to manually abort the task since Isolate::Deinit calls CancelableTaskManager::CancelAndWait() [1]\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d3472",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 58
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
