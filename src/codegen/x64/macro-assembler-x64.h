@@ -601,7 +601,8 @@ class V8_EXPORT_PRIVATE TurboAssembler
   // The following macros work even when pointer compression is not enabled.
   void DecompressTaggedSigned(Register destination, Operand field_operand);
   void DecompressTaggedPointer(Register destination, Operand field_operand);
-  void DecompressTaggedPointer(Register destination, Register source);
+  void DecompressTaggedPointer0(Register destination, Register source);
+  void DecompressTaggedPointer1(Register destination, Register source);
   void DecompressAnyTagged(Register destination, Operand field_operand);
 
   // ---------------------------------------------------------------------------

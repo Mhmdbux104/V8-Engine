@@ -318,10 +318,19 @@ void TurboAssembler::DecompressTaggedPointer(Register destination,
   addq(destination, kPtrComprCageBaseRegister);
 }
 
-void TurboAssembler::DecompressTaggedPointer(Register destination,
-                                             Register source) {
+void TurboAssembler::DecompressTaggedPointer0(Register destination,
+                                              Register source) {
   ASM_CODE_COMMENT(this);
   movl(destination, source);
+  addq(destination, kPtrComprCageBaseRegister);
+}
+
+void TurboAssembler::DecompressTaggedPointer1(Register destination,
+                                              Register source) {
+  ASM_CODE_COMMENT(this);
+  if (destination != source) {
+    movl(destination, source);
+  }
   addq(destination, kPtrComprCageBaseRegister);
 }
 
