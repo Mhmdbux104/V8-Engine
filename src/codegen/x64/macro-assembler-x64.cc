@@ -314,22 +314,22 @@ void TurboAssembler::DecompressTaggedSigned(Register destination,
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Operand field_operand) {
   ASM_CODE_COMMENT(this);
+  movq(destination, kPtrComprCageBaseRegister);
   movl(destination, field_operand);
-  addq(destination, kPtrComprCageBaseRegister);
 }
 
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Register source) {
   ASM_CODE_COMMENT(this);
+  movq(destination, kPtrComprCageBaseRegister);
   movl(destination, source);
-  addq(destination, kPtrComprCageBaseRegister);
 }
 
 void TurboAssembler::DecompressAnyTagged(Register destination,
                                          Operand field_operand) {
   ASM_CODE_COMMENT(this);
+  movq(destination, kPtrComprCageBaseRegister);
   movl(destination, field_operand);
-  addq(destination, kPtrComprCageBaseRegister);
 }
 
 void MacroAssembler::RecordWriteField(Register object, int offset,
