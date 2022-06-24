@@ -188,8 +188,9 @@ TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
   auto index_or_field_name = Parameter<Object>(Descriptor::kIndexOrFieldName);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
+  Label shared_struct(this), shared_array(this);
   GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_struct), &shared_array);
 
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray).
   Label detached_or_out_of_bounds(this);
@@ -281,6 +282,12 @@ TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
     Return(CallRuntime(Runtime::kAtomicsLoadSharedStructField, context,
                        maybe_array_or_shared_struct, index_or_field_name));
   }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsLoadSharedArrayElement, context,
+                       maybe_array_or_shared_struct, index_or_field_name));
+  }
 }
 
 // https://tc39.es/ecma262/#sec-atomics.store
@@ -291,8 +298,9 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
   auto value = Parameter<Object>(Descriptor::kValue);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
+  Label shared_struct(this), shared_array(this);
   GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_struct), &shared_array);
 
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray).
   Label detached_or_out_of_bounds(this);
@@ -396,6 +404,13 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
                        maybe_array_or_shared_struct, index_or_field_name,
                        value));
   }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsStoreSharedArrayElement, context,
+                       maybe_array_or_shared_struct, index_or_field_name,
+                       value));
+  }
 }
 
 // https://tc39.es/ecma262/#sec-atomics.exchange
@@ -406,8 +421,9 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
   auto value = Parameter<Object>(Descriptor::kValue);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  Label shared_struct(this);
+  Label shared_struct(this), shared_array(this);
   GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  GotoIf(IsJSSharedArray(maybe_array_or_shared_struct), &shared_array);
 
   // Inlines AtomicReadModifyWrite
   // https://tc39.es/ecma262/#sec-atomicreadmodifywrite
@@ -537,6 +553,13 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
   BIND(&shared_struct);
   {
     Return(CallRuntime(Runtime::kAtomicsExchangeSharedStructField, context,
+                       maybe_array_or_shared_struct, index_or_field_name,
+                       value));
+  }
+
+  BIND(&shared_array);
+  {
+    Return(CallRuntime(Runtime::kAtomicsExchangeSharedArrayElement, context,
                        maybe_array_or_shared_struct, index_or_field_name,
                        value));
   }
