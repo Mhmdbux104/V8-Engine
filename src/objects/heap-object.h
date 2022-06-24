@@ -199,6 +199,8 @@ class HeapObject : public Object {
 #endif
 
   static inline AllocationAlignment RequiredAlignment(Map map);
+  template <typename IsolateT>
+  bool CheckRequiredAlignemnt(IsolateT* isolate) const;
 
   // Whether the object needs rehashing. That is the case if the object's
   // content depends on FLAG_hash_seed. When the object is deserialized into
