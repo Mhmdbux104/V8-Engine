@@ -16,6 +16,24 @@
       "message": "typo",
       "revId": "1701d55099d767f539c1435fcd8490ad8f7e720c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafe5204_7e9a651d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T12:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b1f7d6_ea5c4395",
+      "revId": "1701d55099d767f539c1435fcd8490ad8f7e720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
