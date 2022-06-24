@@ -16,6 +16,24 @@
       "message": "PTAL, thanks!\n\nGiven that the path to handle Smi receiver in LoadIC is already deferred as https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d204 I think we can also deferred the path to load map from Smi as well.\n\nI did several tests of speedometer2 in pinpoint, and it seems that this does not brings regression but 0~1% improvement: https://pinpoint-dot-chromeperf.appspot.com/job/11b584552a0000\n\nI\u0027m also curious why StoreIC does not deferred the same path as LoadIC https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d1191 Is this on purpose or we can make it consistent with LoadIC?",
       "revId": "e9e48ddbd44af81461b0da76851806d7207fe8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb5fd99_6a445b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-06-24T06:12:45Z",
+      "side": 1,
+      "message": "Unresolved",
+      "parentUuid": "12c3105f_53f09fb0",
+      "revId": "e9e48ddbd44af81461b0da76851806d7207fe8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
