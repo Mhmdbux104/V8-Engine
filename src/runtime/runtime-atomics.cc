@@ -9,6 +9,7 @@
 #include "src/logging/counters.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
+#include "src/objects/js-shared-array-inl.h"
 #include "src/objects/js-struct-inl.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -613,6 +614,65 @@ RUNTIME_FUNCTION(Runtime_AtomicsXor) { UNREACHABLE(); }
 #endif  // V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_PPC64
         // || V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_S390 || V8_TARGET_ARCH_S390X
         // || V8_TARGET_ARCH_RISCV64 || V8_TARGET_ARCH_LOONG64
+
+RUNTIME_FUNCTION(Runtime_AtomicsLoadSharedArrayElement) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  Handle<JSSharedArray> shared_array = args.at<JSSharedArray>(0);
+  Handle<Object> index_arg = args.at<Object>(1);
+  Handle<Object> index_number;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, index_number,
+                                     Object::ToInteger(isolate, index_arg));
+  int index = Handle<Smi>::cast(index_number)->value();
+  FixedArray elements = FixedArray::cast(shared_array->elements());
+  if (index < 0 || index >= elements.length()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAtomicAccessIndex));
+  }
+  Object value = elements.get(index, kSeqCstAccess);
+  return value;
+}
+
+RUNTIME_FUNCTION(Runtime_AtomicsStoreSharedArrayElement) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  Handle<JSSharedArray> shared_array = args.at<JSSharedArray>(0);
+  Handle<Object> index_arg = args.at<Object>(1);
+  Handle<Object> index_number;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, index_number,
+                                     Object::ToInteger(isolate, index_arg));
+  Handle<Object> shared_value;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, shared_value, Object::Share(isolate, args.at(2), kThrowOnError));
+  int index = Handle<Smi>::cast(index_number)->value();
+  FixedArray elements = FixedArray::cast(shared_array->elements());
+  if (index < 0 || index >= elements.length()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAtomicAccessIndex));
+  }
+  elements.set(index, *shared_value, kSeqCstAccess);
+  return *shared_value;
+}
+
+RUNTIME_FUNCTION(Runtime_AtomicsExchangeSharedArrayElement) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  Handle<JSSharedArray> shared_array = args.at<JSSharedArray>(0);
+  Handle<Object> index_arg = args.at<Object>(1);
+  Handle<Object> index_number;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, index_number,
+                                     Object::ToInteger(isolate, index_arg));
+  Handle<Object> shared_value;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, shared_value, Object::Share(isolate, args.at(2), kThrowOnError));
+  int index = Handle<Smi>::cast(index_number)->value();
+  FixedArray elements = FixedArray::cast(shared_array->elements());
+  if (index < 0 || index >= elements.length()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAtomicAccessIndex));
+  }
+  return elements.swap(index, *shared_value, kSeqCstAccess);
+}
 
 RUNTIME_FUNCTION(Runtime_AtomicsLoadSharedStructField) {
   HandleScope scope(isolate);
