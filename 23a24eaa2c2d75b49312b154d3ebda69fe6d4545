@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f230e405_688c9fbf",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbf210d5_fd4f966a",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf59e50e_02d1d5e0",
@@ -159,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610cc358_ce7d6b03",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c04e4d6_1ad0caf3",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4935b589_812c1827",
@@ -206,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ef1fea_684aa562",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46065fdb_9b5cfd39",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e92e63d_ab2e6f06",
@@ -219,6 +291,30 @@
       "writtenOn": "2022-06-20T07:07:59Z",
       "side": 1,
       "message": "see comment below, currently unused",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 38
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf526419_24392aab",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e92e63d_ab2e6f06",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -276,6 +372,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4b1f5d_ea89da10",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4070,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e93b3a6_8d0d49aa",
+      "range": {
+        "startLine": 4070,
+        "startChar": 4,
+        "endLine": 4070,
+        "endChar": 67
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38973c9b_8bb115d0",
@@ -289,6 +409,30 @@
       "writtenOn": "2022-06-20T07:07:59Z",
       "side": 1,
       "message": "You should probably also do a `RemoveIsolate(...)` in `Isolate::Deinit()`",
+      "range": {
+        "startLine": 4072,
+        "startChar": 0,
+        "endLine": 4072,
+        "endChar": 38
+      },
+      "revId": "23a24eaa2c2d75b49312b154d3ebda69fe6d4545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7408e05a_6940d234",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-24T13:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38973c9b_8bb115d0",
       "range": {
         "startLine": 4072,
         "startChar": 0,
