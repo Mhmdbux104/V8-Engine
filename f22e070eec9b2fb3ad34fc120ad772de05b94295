@@ -16,6 +16,46 @@
       "message": "PTAL, cause of the clusterfuzz issue.",
       "revId": "f22e070eec9b2fb3ad34fc120ad772de05b94295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3791c69f_011b5131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-24T21:25:03Z",
+      "side": 1,
+      "message": "Thanks Shu!",
+      "revId": "f22e070eec9b2fb3ad34fc120ad772de05b94295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c6473f_321d951a",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-24T21:25:03Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES() ?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "f22e070eec9b2fb3ad34fc120ad772de05b94295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
