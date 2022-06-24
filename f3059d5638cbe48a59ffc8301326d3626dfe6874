@@ -80,6 +80,30 @@
       },
       "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae18ff2c_faafd021",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-24T16:26:28Z",
+      "side": 1,
+      "message": "For more context, the only reason I dislike the idea of exposing more uses of `v8::Isolate` is because shared Isolates are kind of special, and I want to minimize chances of that leaking through to API users accidentally.",
+      "parentUuid": "f56da667_e1b18fcf",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
