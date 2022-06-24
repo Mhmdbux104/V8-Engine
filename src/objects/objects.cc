@@ -2312,6 +2312,16 @@ int HeapObject::SizeFromMap(Map map) const {
       EmbedderDataArray::unchecked_cast(*this).length());
 }
 
+template <typename IsolateT>
+bool HeapObject::CheckRequiredAlignemnt(IsolateT* isolate) const {
+  // Check address alignment
+  AllocationAlignment alignment = HeapObject::RequiredAlignment(map(isolate));
+  CHECK_EQ(0, Heap::GetFillToAlign(address(), alignment));
+  return true;
+}
+template bool HeapObject::CheckRequiredAlignemnt(Isolate* isolate) const;
+template bool HeapObject::CheckRequiredAlignemnt(LocalIsolate* isolate) const;
+
 bool HeapObject::NeedsRehashing(PtrComprCageBase cage_base) const {
   return NeedsRehashing(map(cage_base).instance_type());
 }
