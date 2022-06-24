@@ -33,6 +33,40 @@
       "message": "lgtm",
       "revId": "22d905adcb369ba33b820b437c5a707bc4e751d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4dcb38_bd12ab49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T16:34:40Z",
+      "side": 1,
+      "message": "lgtm with a suggestion for a follow-up CL",
+      "revId": "22d905adcb369ba33b820b437c5a707bc4e751d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f974f6a0_20c7cf07",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-24T16:34:40Z",
+      "side": 1,
+      "message": "As discussed offline, the implementation of IsExternalPointerTagShareable() predicate is fragile. Maybe we can afford dedicating a bit for distinguishing shared vs. non-shared objects.",
+      "revId": "22d905adcb369ba33b820b437c5a707bc4e751d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
