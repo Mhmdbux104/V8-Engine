@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6317f894_31fff130",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10780,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-25T03:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b44aa7da_fb8dee8b",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba0078c_4cd40c1c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f487cd_b8bc3a3d",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-25T03:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba0078c_4cd40c1c",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32d81f6_e4727c5e",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-17T01:01:48Z",
       "side": 1,
       "message": "the same change is also in https://chromium-review.googlesource.com/c/v8/v8/+/3566671",
+      "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ae79b3_ca193637",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-25T03:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32d81f6_e4727c5e",
       "revId": "9cb3b5811d3d7adf8e20221638a3723916b92fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
