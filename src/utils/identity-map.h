@@ -38,7 +38,7 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
  protected:
   // Allow Tester to access internals, including changing the address of objects
   // within the {keys_} array in order to simulate a moving GC.
-  friend class IdentityMapTester;
+  friend class IdentityMapTest;
 
   using RawEntry = uintptr_t*;
 
