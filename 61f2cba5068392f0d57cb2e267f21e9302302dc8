@@ -16,6 +16,24 @@
       "message": "I usually don\u0027t review V8 source code changes... only infra/gn related things.",
       "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6575cf_bbad4181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530671
+      },
+      "writtenOn": "2022-06-27T09:53:37Z",
+      "side": 1,
+      "message": "This one is safe to stamp because it is a reland without any change. It was failing earlier because v8 was not using latest perfetto roll.",
+      "parentUuid": "853d2dd3_b9a94413",
+      "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
