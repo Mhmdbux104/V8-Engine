@@ -16,6 +16,46 @@
       "message": "Reviewer\u0027s guidance:\n• Start in (the platform-independent) liftoff-assembler.h (and .cc) to see the new infrastructure.\n• The meat of the changes is (obviously) in liftoff-compiler.cc, falling into three somewhat-interdependent categories:\n  - Using the new FreezeCacheState machinery wherever required.\n  - Replacing the old workaround for crbug.com/1314184 with passing temp registers to `TierupCheck()`.\n  - I had to restructure both `SubtypeCheck()` and the `Data/Array/Func/I31Check` group of friends quite a bit to make them fit with the clear separation between state manipulation and conditional branching that is now being enforced. (I have a suspicion that a few bits of the old code could have caused observable misbehavior under the right circumstances, but haven\u0027t spent the time to craft repro cases to confirm or reject these suspicions.)\n• The platform-specific liftoff-assembler-$ARCH.h changes are quite trivial: dropping unused `pinned` lists, adding (intentionally unused, just presence-enforcing) `FreezeCacheState\u0026` witnesses. The one exception is -arm.h, where an instance of `GetUnusedRegister` was replaced; the new code is modeled after the ia32 version.\n\nManos: PTAL as primary reviewer.\nStephen: FYI, feel free to review as much as you like. Thanks for building the test cases!\nClemens: FYI.\n\nNote to platform porters: I\u0027m aware that this breaks `V8_TARGET_BIG_ENDIAN` builds; sorry about that. The problem is that Liftoff\u0027s infrastructure isn\u0027t actually smart enough to handle calls to `GetUnusedRegister` on conditionally-executed code paths, even with `pinned` lists being passed around, so the old code was unsafe, because these low-level helper functions are completely unaware whether they\u0027re being called on conditional paths. You\u0027ll have to find some other way to get a scratch register for the endian conversion; with any luck you already have a general-purpose `kScratchRegister` that you can use. It might also be an option to temporarily push any arbitrary register onto the stack to free it up. Passing in a temp register from the outside would be rather involved, as you\u0027d have to allocate it all the way out in liftoff-compiler.cc code that isn\u0027t guarded by `FREEZE_STATE` scopes, and doing that only for platforms that need it would likely require fairly ugly `#ifdef`s.",
       "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29840f39_bfdff48a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-06-27T11:23:30Z",
+      "side": 1,
+      "message": "Requiring the FreezeCacheState to be passed to conditional jumps is a really great solution!",
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686344e6_85005528",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-06-27T11:23:30Z",
+      "side": 1,
+      "message": "Should this function also take a FreezeCacheState reference? The only case where it\u0027s called right now seems fine, but it might be easy to miss if this function is used in the future.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 14,
+        "endLine": 1069,
+        "endChar": 41
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
