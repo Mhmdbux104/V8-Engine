@@ -295,3 +295,41 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   let combined_promise = wrapped_export();
   assertThrowsAsync(combined_promise, WebAssembly.Exception);
 })();
+
+(function TestNestedSuspenders() {
+  // Nest two suspenders, suspend the inner one and then the outer one.
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  i1_index = builder.addImport('m', 'i1', kSig_v_v);
+  i2_index = builder.addImport('m', 'i2', kSig_i_v);
+  i3_index = builder.addImport('m', 'i3', kSig_i_v);
+  builder.addFunction("outer", kSig_i_v)
+      .addBody([
+          kExprCallFunction, i1_index,
+          kExprCallFunction, i3_index
+      ]).exportFunc();
+  builder.addFunction("inner", kSig_i_v)
+      .addBody([
+          kExprCallFunction, i2_index
+      ]).exportFunc();
+  let wrapped_exports;
+  let outer_suspender = new WebAssembly.Suspender();
+  let inner_suspender = new WebAssembly.Suspender();
+  function i1() {
+    wrapped_exports.inner();
+  }
+  function promise() {
+    return Promise.resolve(0);
+  }
+  promise = new WebAssembly.Function(
+      {parameters: [], results: ['externref']}, promise);
+  let i2 = inner_suspender.suspendOnReturnedPromise(promise);
+  let i3 = outer_suspender.suspendOnReturnedPromise(promise);
+
+  let instance = builder.instantiate({m: {i1, i2, i3}});
+  wrapped_exports = {
+    outer: outer_suspender.returnPromiseOnSuspend(instance.exports.outer),
+    inner: inner_suspender.returnPromiseOnSuspend(instance.exports.inner),
+  };
+  wrapped_exports.outer();
+})();
