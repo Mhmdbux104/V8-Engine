@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aeb02bf_5668577f",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T10:38:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bdd9c2b_66de60a9",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5685383f_1c21f763",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-27T10:09:18Z",
       "side": 1,
       "message": "Unrelated to this CL: Can we remove this block in a follow up. There should be no LABs present when scanning the stack.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 6
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3ae1a3_d1fc5881",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T10:38:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5685383f_1c21f763",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "985f9a43_d04aa4eb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T10:38:41Z",
+      "side": 1,
+      "message": "If `cell \u003d\u003d 0 \u0026\u0026 cell_index \u003e 0` then you\u0027d be still in the `while` loop above. I had a `DCHECK_EQ(0, cell_index)` in a previous version but thought it\u0027s redundant and removed it. I can bring it back, if you think it helps.",
+      "parentUuid": "ba61b943_c2b9b074",
+      "range": {
+        "startLine": 2100,
+        "startChar": 44,
+        "endLine": 2100,
+        "endChar": 73
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae146b5d_ce0ad5e8",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-27T10:09:18Z",
       "side": 1,
       "message": "I would have assumed that this block is somehow integrated into the first loop because the same statement already holds above?",
+      "range": {
+        "startLine": 2114,
+        "startChar": 6,
+        "endLine": 2122,
+        "endChar": 47
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818ee0e3_01bb7f3e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T10:38:41Z",
+      "side": 1,
+      "message": "The first loop (line 2098) goes backward in the bitmap looking for a 1 (`cell \u003d\u003d 0`). This loop goes backward again but is looking for a 0 (`~cell \u003d\u003d 0`). I don\u0027t see how these can be integrated, unless I didn\u0027t understand your comment and you mean something else.",
+      "parentUuid": "ae146b5d_ce0ad5e8",
       "range": {
         "startLine": 2114,
         "startChar": 6,
