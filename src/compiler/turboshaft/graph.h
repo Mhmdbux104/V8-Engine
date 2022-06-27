@@ -12,6 +12,7 @@
 #include <type_traits>
 
 #include "src/base/iterator.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
 #include "src/codegen/source-position.h"
@@ -181,8 +182,101 @@ class OperationBuffer {
   uint16_t* operation_sizes_;
 };
 
+template <class Derived>
+class DominatorForwardTreeNode {
+  // A class storing a forward representation of the dominator tree, since the
+  // regular dominator tree is represented as pointers from the children to
+  // parents rather than parents to children. This forward dominator tree is
+  // only used for debuging, because it's much easier to print the tree with
+  // forward pointers.
+#ifdef DEBUG
+
+ public:
+  explicit DominatorForwardTreeNode<Derived>(Zone* zone) : nexts_(zone) {}
+
+  // PrintDominatorTree prints the dominator tree in a format that looks like:
+  //
+  //    0
+  //    ╠ 1
+  //    ╠ 2
+  //    ╚ 3
+  //      ╠ 4
+  //      ║ ╠ 5
+  //      ║ ╚ 6
+  //      ╚ 7
+  //        ╠ 8
+  //        ╚ 16
+  //
+  // Doing so is mostly straight forward, with the subtelty that we need to know
+  // where to put "║" symbols (eg, in from of "╠ 5" above). The logic to do this
+  // is basically: "if the current node is not the last of its siblings, then,
+  // when going down to print its content, we add a "║" in front of each of its
+  // children; otherwise (current node is the last of its siblings), we add a
+  // blank space " " in front of its children". We maintain this information
+  // using a stack (implemented with a std::vector).
+  void PrintDominatorTree(
+      std::vector<const char*> tree_symbols = std::vector<const char*>(),
+      bool has_next = false) const {
+    // Printing the current node.
+    if (tree_symbols.empty()) {
+      // This node is the root of the tree.
+      PrintF("%d\n", static_cast<const Derived*>(this)->index().id());
+      tree_symbols.push_back("");
+    } else {
+      // This node is not the root of the tree; we start by printing the
+      // connectors of the previous levels.
+      for (const char* s : tree_symbols) PrintF("%s", s);
+      // Then, we print the node id, preceeded by a ╠ or ╚ connector.
+      const char* tree_connector_symbol = has_next ? "╠" : "╚";
+      PrintF("%s %d\n", tree_connector_symbol,
+             static_cast<const Derived*>(this)->index().id());
+      // And we add to the stack a connector to continue this path (if needed)
+      // while printing the current node's children.
+      const char* tree_cont_symbol = has_next ? "║ " : "  ";
+      tree_symbols.push_back(tree_cont_symbol);
+    }
+    // Recursively printing the children of this node.
+    for (size_t i = 0; i < nexts_.size(); i++) {
+      nexts_[i]->PrintDominatorTree(tree_symbols, i != nexts_.size() - 1);
+    }
+    // Removing from the stack the "║" or " " corresponding to this node.
+    tree_symbols.pop_back();
+  }
+
+  void AddToNexts(Derived* next) { nexts_.push_back(next); }
+
+ private:
+  ZoneVector<Derived*> nexts_;
+#else
+  // In non-debug builds, we don't need this forward tree, and AddToNexts (and
+  // this entire class actually) does nothing.
+ public:
+  explicit DominatorForwardTreeNode<Derived>(Zone* zone) { USE(zone); }
+  void AddToNexts(DominatorForwardTreeNode<Derived>* next) { USE(next); }
+#endif
+};
+
+template <class Derived>
+class RandomAccessStackDominatorNode
+    : public DominatorForwardTreeNode<Derived> {
+ public:
+  explicit RandomAccessStackDominatorNode<Derived>(Zone* zone)
+      : DominatorForwardTreeNode<Derived>(zone) {}
+  void SetDominator(Derived* dominator);
+  Derived* GetDominator() { return nxt_; }
+
+  Derived* GetCommonDominator(RandomAccessStackDominatorNode<Derived>* other);
+
+ private:
+  friend class Graph;
+
+  int len_;
+  Derived* nxt_;
+  Derived* jmp_;
+};
+
 // A basic block
-class Block {
+class Block : public RandomAccessStackDominatorNode<Block> {
  public:
   enum class Kind : uint8_t { kMerge, kLoopHeader, kBranchTarget };
 
@@ -222,6 +316,17 @@ class Block {
     return result;
   }
 
+#ifdef DEBUG
+  int PredecessorCount() {
+    int count = 0;
+    for (Block* pred = last_predecessor_; pred != nullptr;
+         pred = pred->neighboring_predecessor_) {
+      count++;
+    }
+    return count;
+  }
+#endif
+
   Block* LastPredecessor() const { return last_predecessor_; }
   Block* NeighboringPredecessor() const { return neighboring_predecessor_; }
   bool HasPredecessors() const { return last_predecessor_ != nullptr; }
@@ -244,7 +349,8 @@ class Block {
     return end_;
   }
 
-  explicit Block(Kind kind) : kind_(kind) {}
+  Block(Kind kind, Zone* zone)
+      : RandomAccessStackDominatorNode<Block>(zone), kind_(kind) {}
 
  private:
   friend class Graph;
@@ -280,6 +386,8 @@ class Graph {
     source_positions_.Reset();
     next_block_ = 0;
   }
+
+  void GenerateDominatorTree();
 
   const Operation& Get(OpIndex i) const {
     // `Operation` contains const fields and can be overwritten with placement
@@ -345,13 +453,14 @@ class Graph {
   V8_INLINE Block* NewBlock(Block::Kind kind) {
     if (V8_UNLIKELY(next_block_ == all_blocks_.size())) {
       constexpr size_t new_block_count = 64;
-      Block* blocks = graph_zone_->NewArray<Block>(new_block_count);
+      base::Vector<Block> blocks = graph_zone_->NewVector<Block>(
+          new_block_count, Block(kind, graph_zone_));
       for (size_t i = 0; i < new_block_count; ++i) {
         all_blocks_.push_back(&blocks[i]);
       }
     }
     Block* result = all_blocks_[next_block_++];
-    *result = Block(kind);
+    *result = Block(kind, graph_zone_);
 #ifdef DEBUG
     result->graph_generation_ = generation_;
 #endif
