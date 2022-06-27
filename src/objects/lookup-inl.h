@@ -182,7 +182,8 @@ Handle<Name> LookupIterator::GetName() {
 bool LookupIterator::IsElement(JSReceiver object) const {
   return index_ <= JSObject::kMaxElementIndex ||
          (index_ != kInvalidIndex &&
-          object.map().has_any_typed_array_or_wasm_array_elements());
+          (object.map().has_any_typed_array_or_wasm_array_elements() ||
+           object.map().has_shared_array_elements()));
 }
 
 bool LookupIterator::is_dictionary_holder() const {
