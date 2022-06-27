@@ -16,6 +16,70 @@
       "message": "I\u0027m seeing differences between the two freezing approaches. Isolate::DeepFreeze seems to not be freezing missing the script context and its locals. It also seems to iterate through *very* many objects that we don\u0027t care about.",
       "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9b1444_8d3bc441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T08:01:49Z",
+      "side": 1,
+      "message": "Can you clarify what objects it\u0027s iterating through that you don\u0027t care about? You might be better off pruning the graph walk at these points.",
+      "parentUuid": "2a6f37ff_3fa00153",
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d18769d_5e940a8e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T08:01:49Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need to check scheduled exceptions, just pending ones -- and in fact, even then, checking `!result` should be enough (`i_isolate-\u003ehas_pending_exception()` should only be true on a false return from RecursiveFreezeObject)",
+      "range": {
+        "startLine": 6742,
+        "startChar": 26,
+        "endLine": 6742,
+        "endChar": 63
+      },
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59d7bfe_9ab9f566",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9842,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T08:01:49Z",
+      "side": 1,
+      "message": "you\u0027re only iterating global isolate roots here, you should pass in the context and iterate that -- in fact, I\u0027m not sure you want to iterate the _isolate_ roots at all, these are the context independent things that shouldn\u0027t leak context state in the first place.",
+      "range": {
+        "startLine": 9842,
+        "startChar": 22,
+        "endLine": 9842,
+        "endChar": 34
+      },
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
