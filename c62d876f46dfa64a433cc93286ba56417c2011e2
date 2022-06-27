@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7678bffd_8dc4e22f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T15:07:39Z",
+      "side": 1,
+      "message": "Checking for `cell_index \u003d\u003d 0` is not equivalent. In the case where `cell !\u003d 0 \u0026\u0026 cell_index \u003d\u003d 0`, we\u0027re not at the start of the page so we want the second branch.",
+      "parentUuid": "cb76a1b0_fd108cdb",
+      "range": {
+        "startLine": 2100,
+        "startChar": 2,
+        "endLine": 2100,
+        "endChar": 18
+      },
+      "revId": "c62d876f46dfa64a433cc93286ba56417c2011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4cde1ab_d89e58f1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-27T15:02:02Z",
       "side": 1,
       "message": "nit: Can we check for `cell_index \u003d\u003d 0` here which is I think easier to read?",
+      "range": {
+        "startLine": 2125,
+        "startChar": 8,
+        "endLine": 2125,
+        "endChar": 25
+      },
+      "revId": "c62d876f46dfa64a433cc93286ba56417c2011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6fae47_8d1e82a7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T15:07:39Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "e4cde1ab_d89e58f1",
       "range": {
         "startLine": 2125,
         "startChar": 8,
