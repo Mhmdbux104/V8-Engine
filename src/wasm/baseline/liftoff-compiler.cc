@@ -593,7 +593,7 @@ class LiftoffCompiler {
         bailout_reason = kSimd;
         break;
       case kRef:
-      case kOptRef:
+      case kRefNull:
       case kRtt:
       case kI8:
       case kI16:
@@ -2131,7 +2131,7 @@ class LiftoffCompiler {
           }
         });
       case kExprRefEq: {
-        return EmitBinOp<kOptRef, kI32>(
+        return EmitBinOp<kRefNull, kI32>(
             BindFirst(&LiftoffAssembler::emit_ptrsize_set_cond, kEqual));
       }
 
@@ -2546,8 +2546,8 @@ class LiftoffCompiler {
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapIllegalCast);
     LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValue(null.gp(), pinned);
-    __ emit_cond_jump(kUnequal, trap_label, kOptRef, obj.gp(), null.gp());
-    __ PushRegister(kOptRef, obj);
+    __ emit_cond_jump(kUnequal, trap_label, kRefNull, obj.gp(), null.gp());
+    __ PushRegister(kRefNull, obj);
   }
 
   void NopForTestingUnsupportedInLiftoff(FullDecoder* decoder) {
@@ -3407,7 +3407,7 @@ class LiftoffCompiler {
     LoadNullValue(null.gp(), pinned);
     __ emit_cond_jump(kUnequal, &cont_false, ref_object.type.kind(), ref.gp(),
                       null.gp());
-    if (pass_null_along_branch) __ PushRegister(kOptRef, null);
+    if (pass_null_along_branch) __ PushRegister(kRefNull, null);
     BrOrRet(decoder, depth, 0);
     __ bind(&cont_false);
     __ PushRegister(kRef, ref);
@@ -4382,7 +4382,7 @@ class LiftoffCompiler {
         break;
       }
       case wasm::kRef:
-      case wasm::kOptRef:
+      case wasm::kRefNull:
       case wasm::kRtt: {
         --(*index_in_array);
         __ StoreTaggedPointer(
@@ -4440,7 +4440,7 @@ class LiftoffCompiler {
         break;
       }
       case wasm::kRef:
-      case wasm::kOptRef:
+      case wasm::kRefNull:
       case wasm::kRtt: {
         __ LoadTaggedPointer(
             value.gp(), values_array.gp(), no_reg,
@@ -5518,7 +5518,7 @@ class LiftoffCompiler {
     CallRuntimeStub(FLAG_experimental_wasm_skip_bounds_checks
                         ? WasmCode::kWasmArrayCopy
                         : WasmCode::kWasmArrayCopyWithChecks,
-                    MakeSig::Params(kI32, kI32, kI32, kOptRef, kOptRef),
+                    MakeSig::Params(kI32, kI32, kI32, kRefNull, kRefNull),
                     // Builtin parameter order:
                     // [dst_index, src_index, length, dst, src].
                     {__ cache_state()->stack_state.end()[-4],
@@ -6778,7 +6778,7 @@ class LiftoffCompiler {
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapNullDereference);
     LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValue(null.gp(), pinned);
-    __ emit_cond_jump(LiftoffCondition::kEqual, trap_label, kOptRef, object,
+    __ emit_cond_jump(LiftoffCondition::kEqual, trap_label, kRefNull, object,
                       null.gp());
   }
 
@@ -6842,7 +6842,7 @@ class LiftoffCompiler {
       case kS128:
         DCHECK(CpuFeatures::SupportsWasmSimd128());
         return __ emit_s128_xor(reg, reg, reg);
-      case kOptRef:
+      case kRefNull:
         return LoadNullValue(reg.gp(), pinned);
       case kRtt:
       case kVoid:
@@ -6871,7 +6871,7 @@ class LiftoffCompiler {
 
     if (obj.type.is_nullable()) {
       LoadNullValue(map_reg.gp(), pinned);
-      __ emit_cond_jump(kEqual, no_match, kOptRef, obj_reg.gp(), map_reg.gp());
+      __ emit_cond_jump(kEqual, no_match, kRefNull, obj_reg.gp(), map_reg.gp());
     }
 
     __ emit_smi_check(obj_reg.gp(), no_match, LiftoffAssembler::kJumpOnSmi);
@@ -6985,7 +6985,7 @@ class LiftoffCompiler {
       // MVP:
       kI32, kI64, kF32, kF64,
       // Extern ref:
-      kRef, kOptRef, kRtt, kI8, kI16};
+      kRef, kRefNull, kRtt, kI8, kI16};
 
   LiftoffAssembler asm_;
 
