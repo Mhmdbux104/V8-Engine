@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdd9c2b_66de60a9",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T10:09:18Z",
+      "side": 1,
+      "message": "(Probably not for this CL.)\n\nI think this should be implemented using CRTP on the ConservativeStackVisitor if possible.\n\nAlternatively, the whole `ConservativeStackVisitor` could be implemented in `MarkCompactCollector`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5685383f_1c21f763",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T10:09:18Z",
+      "side": 1,
+      "message": "Unrelated to this CL: Can we remove this block in a follow up. There should be no LABs present when scanning the stack.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 6
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba61b943_c2b9b074",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T10:09:18Z",
+      "side": 1,
+      "message": "How is this guaranteed? We could have `cell_index_\u003e0` at this point which would mean that we are not at the beginning of the page.",
+      "range": {
+        "startLine": 2100,
+        "startChar": 44,
+        "endLine": 2100,
+        "endChar": 73
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae146b5d_ce0ad5e8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T10:09:18Z",
+      "side": 1,
+      "message": "I would have assumed that this block is somehow integrated into the first loop because the same statement already holds above?",
+      "range": {
+        "startLine": 2114,
+        "startChar": 6,
+        "endLine": 2122,
+        "endChar": 47
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
