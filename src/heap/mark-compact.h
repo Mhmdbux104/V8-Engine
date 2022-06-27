@@ -846,6 +846,7 @@ class MinorMarkCompactCollector final {
     return main_marking_visitor_;
   }
 
+  void MarkRoots();
   void MarkLiveObjects();
   void MarkRootSetInParallel(RootMarkingVisitor* root_visitor);
   V8_INLINE void MarkRootObject(HeapObject obj);
