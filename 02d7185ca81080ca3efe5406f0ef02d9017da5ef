@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f97a14_94774433",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-27T08:30:00Z",
+      "side": 1,
+      "message": "nit: typo: only on \u0027s\u0027 in \u0027Dis\u0027",
+      "range": {
+        "startLine": 263,
+        "startChar": 23,
+        "endLine": 263,
+        "endChar": 48
+      },
+      "revId": "02d7185ca81080ca3efe5406f0ef02d9017da5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
