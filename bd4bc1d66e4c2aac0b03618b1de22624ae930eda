@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d32ae2_8bc82f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-06-27T08:04:36Z",
+      "side": 1,
+      "message": "LGTM (I don\u0027t have permission to vote though)",
+      "revId": "bd4bc1d66e4c2aac0b03618b1de22624ae930eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
