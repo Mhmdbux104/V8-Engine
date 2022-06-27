@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1582b5b9_bae3a902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T15:02:02Z",
+      "side": 1,
+      "message": "lgtm, let\u0027s go with this",
+      "revId": "c62d876f46dfa64a433cc93286ba56417c2011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb76a1b0_fd108cdb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T15:02:02Z",
+      "side": 1,
+      "message": "nit: Can we check for `cell_index \u003d\u003d 0` here which is I think easier to read?",
+      "range": {
+        "startLine": 2100,
+        "startChar": 2,
+        "endLine": 2100,
+        "endChar": 18
+      },
+      "revId": "c62d876f46dfa64a433cc93286ba56417c2011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cde1ab_d89e58f1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T15:02:02Z",
+      "side": 1,
+      "message": "nit: Can we check for `cell_index \u003d\u003d 0` here which is I think easier to read?",
+      "range": {
+        "startLine": 2125,
+        "startChar": 8,
+        "endLine": 2125,
+        "endChar": 25
+      },
+      "revId": "c62d876f46dfa64a433cc93286ba56417c2011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
