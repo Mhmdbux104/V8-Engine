@@ -288,7 +288,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '64bbf988543996eb8df9a86877b32917187eba8f',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'f575df1ded2c30161bca2ff5f90c1e0d6814625f',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '086948bae5fc29e9236a6bfa8ecb9fa4e376a0e5',
   'tools/luci-go': {
       'packages': [
         {
