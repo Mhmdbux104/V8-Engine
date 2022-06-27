@@ -97,6 +97,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b37e47da_40ff9c54",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T11:18:34Z",
+      "side": 1,
+      "message": "Looking below, we actually want to find the first cell for which holds that we don\u0027t have all 0s and all 1s.\n\nCouldn\u0027t we just set the higher bits to 1s in the initial cell and iterate backwards till we have a cell which doesn\u0027t compare against 0s or 1s?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 3,
+        "endLine": 2091,
+        "endChar": 4
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafb65e2_f77273aa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T11:18:34Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here: Backwards iteration to find a(ny) set markbit.",
+      "range": {
+        "startLine": 2098,
+        "startChar": 2,
+        "endLine": 2098,
+        "endChar": 7
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba61b943_c2b9b074",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -142,6 +188,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e32aa2a_7e7e5257",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T11:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "985f9a43_d04aa4eb",
+      "range": {
+        "startLine": 2100,
+        "startChar": 44,
+        "endLine": 2100,
+        "endChar": 73
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7aca267_1849d3b2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T11:18:34Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here: Backwards iteration to find an unset markbit.",
+      "range": {
+        "startLine": 2120,
+        "startChar": 10,
+        "endLine": 2120,
+        "endChar": 11
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae146b5d_ce0ad5e8",
@@ -179,6 +272,30 @@
       "side": 1,
       "message": "The first loop (line 2098) goes backward in the bitmap looking for a 1 (`cell \u003d\u003d 0`). This loop goes backward again but is looking for a 0 (`~cell \u003d\u003d 0`). I don\u0027t see how these can be integrated, unless I didn\u0027t understand your comment and you mean something else.",
       "parentUuid": "ae146b5d_ce0ad5e8",
+      "range": {
+        "startLine": 2114,
+        "startChar": 6,
+        "endLine": 2122,
+        "endChar": 47
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd994175_d10cf401",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-27T11:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "818ee0e3_01bb7f3e",
       "range": {
         "startLine": 2114,
         "startChar": 6,
