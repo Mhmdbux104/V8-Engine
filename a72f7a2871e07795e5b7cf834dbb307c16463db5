@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1767a8bc_a63de8b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T11:26:01Z",
+      "side": 1,
+      "message": "thanks, one nit otherwise lgtm",
+      "revId": "a72f7a2871e07795e5b7cf834dbb307c16463db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98566b5b_b5c8af88",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T11:26:01Z",
+      "side": 1,
+      "message": "nit: move to just before line 292 (the second for loop)",
+      "range": {
+        "startLine": 260,
+        "startChar": 6,
+        "endLine": 260,
+        "endChar": 42
+      },
+      "revId": "a72f7a2871e07795e5b7cf834dbb307c16463db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
