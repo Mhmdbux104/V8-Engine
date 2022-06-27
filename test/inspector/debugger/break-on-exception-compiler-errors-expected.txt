@@ -25,7 +25,7 @@ Runtime.evaluate exceptionDetails:
     columnNumber : 2
     exception : {
         className : SyntaxError
-        description : SyntaxError: Unexpected identifier
+        description : SyntaxError: Unexpected identifier 'x'
         objectId : <objectId>
         subtype : error
         type : object
