@@ -51,6 +51,24 @@
       "message": "That\u0027s fair. I rubber stamp the reland, but note that the included perfetto trybot fails...",
       "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e08dc6_75b856eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-27T12:40:37Z",
+      "side": 1,
+      "message": "Though I also saw that the builder is red in CI, so maybe those failures can be ignored.",
+      "parentUuid": "d17f28a4_407e16b8",
+      "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
