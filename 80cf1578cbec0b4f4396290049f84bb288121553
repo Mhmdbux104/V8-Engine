@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a998c31_503d3dbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-27T08:28:49Z",
+      "side": 1,
+      "message": "Ah hm I see what you mean. I\u0027m not sure I\u0027m actually fixing that TODO... adding Marja as reviewer.",
+      "parentUuid": "c330db26_8c343304",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "80cf1578cbec0b4f4396290049f84bb288121553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b476650_2edabe83",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
