@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5699a024_95f98f0b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4693,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-27T10:33:20Z",
+      "side": 1,
+      "message": "What I mean is that this function only checks that OpcodeLength is implemented, but not that it also does \"not fail\" on immediates. But on second thought I don\u0027t mind the name here either.",
+      "parentUuid": "75bd4973_83c27ef0",
+      "range": {
+        "startLine": 4693,
+        "startChar": 7,
+        "endLine": 4693,
+        "endChar": 23
+      },
+      "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d639fc64_7a298f4a",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-27T03:37:05Z",
       "side": 1,
       "message": "nit: Again, this is a bit too general: It only checks that OpcodeLength is implemented for all opcodes.",
+      "range": {
+        "startLine": 4718,
+        "startChar": 29,
+        "endLine": 4718,
+        "endChar": 50
+      },
+      "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2ba281_da02ec82",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4718,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-27T10:33:20Z",
+      "side": 1,
+      "message": "Never mind, I did not notice the prefix here. Apologies.",
+      "parentUuid": "d639fc64_7a298f4a",
       "range": {
         "startLine": 4718,
         "startChar": 29,
