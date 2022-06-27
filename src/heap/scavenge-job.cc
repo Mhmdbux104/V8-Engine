@@ -38,20 +38,38 @@ bool ScavengeJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {
 }
 
 void ScavengeJob::ScheduleTaskIfNeeded(Heap* heap) {
-  if (FLAG_scavenge_task && !task_pending_ && !heap->IsTearingDown() &&
+  heap->isolate()->PrintWithTimestamp(
+      "ScavengeJob::ScheduleTaskIfNeeded -- FLAG_scavenge_task: ");
+  if (FLAG_scavenge_task) {
+    heap->isolate()->PrintWithTimestamp("true\n");
+  } else {
+    heap->isolate()->PrintWithTimestamp("false\n");
+  }
+
+  if (!task_pending_ && !heap->IsTearingDown() &&
       YoungGenerationSizeTaskTriggerReached(heap)) {
-    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
-    auto taskrunner =
-        V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
-    if (taskrunner->NonNestableTasksEnabled()) {
-      taskrunner->PostNonNestableTask(
-          std::make_unique<Task>(heap->isolate(), this));
-      task_pending_ = true;
+    if (FLAG_minor_mc) {
+      heap->isolate()->PrintWithTimestamp(
+          "ScavengeJob::ScheduleTaskIfNeeded -- FLAG_minor_mc\n");
+      heap->isolate()->PrintWithTimestamp(
+          "ScavengeJob::ScheduleTaskIfNeeded -- Not doing anything on soft "
+          "limit, hence forcing hard limit\n");
+      // heap->minor_mark_compact_collector()->MarkRoots();
+    } else if (FLAG_scavenge_task) {
+      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
+      auto taskrunner =
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
+      if (taskrunner->NonNestableTasksEnabled()) {
+        taskrunner->PostNonNestableTask(
+            std::make_unique<Task>(heap->isolate(), this));
+        task_pending_ = true;
+      }
     }
   }
 }
 
 void ScavengeJob::Task::RunInternal() {
+  isolate()->PrintWithTimestamp("ScavengeJob::Task::RunInternal()");
   VMState<GC> state(isolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
 

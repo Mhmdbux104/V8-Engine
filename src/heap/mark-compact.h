@@ -825,6 +825,7 @@ class MinorMarkCompactCollector final {
   void SetUp();
   void TearDown();
   void CollectGarbage();
+  void MarkRoots();
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupPromotedPages();
