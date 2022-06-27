@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c064c727_12c93b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-27T03:37:05Z",
+      "side": 1,
+      "message": "LGTM with two nits.",
+      "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bd4973_83c27ef0",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4693,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-27T03:37:05Z",
+      "side": 1,
+      "message": "Nit: This name does not reflect what this function does: It only checks that OpcodeLength is implemented.",
+      "range": {
+        "startLine": 4693,
+        "startChar": 7,
+        "endLine": 4693,
+        "endChar": 23
+      },
+      "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d639fc64_7a298f4a",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4718,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-27T03:37:05Z",
+      "side": 1,
+      "message": "nit: Again, this is a bit too general: It only checks that OpcodeLength is implemented for all opcodes.",
+      "range": {
+        "startLine": 4718,
+        "startChar": 29,
+        "endLine": 4718,
+        "endChar": 50
+      },
+      "revId": "a2dc8f1d4157f327a77b7275cbe128c14e9dfbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
