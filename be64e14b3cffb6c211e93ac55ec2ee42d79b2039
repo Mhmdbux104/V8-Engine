@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d791795_ac8610b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T14:25:54Z",
+      "side": 1,
+      "message": "At this point, the current cell contains 0 at the point corresponding to `maybe_inner_pointer`:\n```\n(higher bits) 0 (lower bits)  |  (previous cells)...\n```\n(I took the liberty of drawing the previous cells to the right of the current cell so that we have the same direction inside a cell and across cells; \"backwards\" means \"left to right\" here.)\n\nIn this picture, what we\u0027re looking for is the first sequence of 1s to the right of that zero. More precisely, we\u0027re looking for the rightmost 1 of this sequence. Both the beginning and the end of this sequence could be in the lower bits of this cell or in previous cells.\n\nSo we\u0027re clearing the higher bits and looking for the first cell that does not have all 0s. This contains the beginning of the sequence we\u0027re looking for.\n\nThen, we\u0027re checking if the end of the sequence is in the same cell or not. If it\u0027s not, then we keep going to previous cells, looking for the first one that doesn\u0027t have all 1s. This contains the end of the sequence we\u0027re looking for.\n\nI think what you\u0027re suggesting would not work. If we set the higher bits of the current cell (including the 0, I presume) and all the lower bits happen to be 0, then we\u0027ll stop at the current cell although it contains neither the beginning nor the end of the sequence of 1s that we\u0027re looking for.",
+      "parentUuid": "b37e47da_40ff9c54",
+      "range": {
+        "startLine": 2091,
+        "startChar": 3,
+        "endLine": 2091,
+        "endChar": 4
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bafb65e2_f77273aa",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -131,6 +155,30 @@
       "writtenOn": "2022-06-27T11:18:34Z",
       "side": 1,
       "message": "Let\u0027s add a comment here: Backwards iteration to find a(ny) set markbit.",
+      "range": {
+        "startLine": 2098,
+        "startChar": 2,
+        "endLine": 2098,
+        "endChar": 7
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524926b3_b0a804eb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bafb65e2_f77273aa",
       "range": {
         "startLine": 2098,
         "startChar": 2,
@@ -225,6 +273,30 @@
       "writtenOn": "2022-06-27T11:18:34Z",
       "side": 1,
       "message": "Let\u0027s add a comment here: Backwards iteration to find an unset markbit.",
+      "range": {
+        "startLine": 2120,
+        "startChar": 10,
+        "endLine": 2120,
+        "endChar": 11
+      },
+      "revId": "be64e14b3cffb6c211e93ac55ec2ee42d79b2039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5018e25d_5313b204",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-27T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7aca267_1849d3b2",
       "range": {
         "startLine": 2120,
         "startChar": 10,
