@@ -364,3 +364,47 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertThrows(wrapped_export, WebAssembly.RuntimeError,
       /re-entering an active\/suspended suspender/);
 })();
+
+(function TestNestedSuspenders() {
+  // Nest two suspenders. The call chain looks like:
+  // outer (wasm) -> outer (js) -> inner (wasm) -> inner (js)
+  // The inner JS function returns a Promise, which suspends the inner wasm
+  // function, which returns a Promise, which suspends the outer wasm function,
+  // which returns a Promise. The inner Promise resolves first, which resumes
+  // the inner continuation. Then the outer promise resolves which resumes the
+  // outer continuation.
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  inner_index = builder.addImport('m', 'inner', kSig_i_v);
+  outer_index = builder.addImport('m', 'outer', kSig_i_v);
+  builder.addFunction("outer", kSig_i_v)
+      .addBody([
+          kExprCallFunction, outer_index
+      ]).exportFunc();
+  builder.addFunction("inner", kSig_i_v)
+      .addBody([
+          kExprCallFunction, inner_index
+      ]).exportFunc();
+  let outer_suspender = new WebAssembly.Suspender();
+  let inner_suspender = new WebAssembly.Suspender();
+
+  function inner() {
+    return Promise.resolve(42);
+  }
+  inner = new WebAssembly.Function(
+      {parameters: [], results: ['externref']}, inner);
+  inner = inner_suspender.suspendOnReturnedPromise(inner);
+
+  let export_inner;
+  function outer() {
+    return export_inner()
+  }
+  outer = new WebAssembly.Function(
+      {parameters: [], results: ['externref']}, outer);
+  outer = outer_suspender.suspendOnReturnedPromise(outer);
+
+  let instance = builder.instantiate({m: {inner, outer}});
+  export_inner = inner_suspender.returnPromiseOnSuspend(instance.exports.inner);
+  let export_outer = outer_suspender.returnPromiseOnSuspend(instance.exports.outer);
+  export_outer().then(v => assertEquals(42, v));
+})();
