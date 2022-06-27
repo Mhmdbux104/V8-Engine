@@ -1,7 +1,7 @@
 Tests Runtime.compileScript
 Compiling script: foo1.js
          persist: false
-compilation result: 
+compilation result:
 {
     id : <messageId>
     result : {
@@ -25,7 +25,7 @@ compilation result:
 Compiling script: foo2.js
          persist: true
 Debugger.scriptParsed: foo2.js
-compilation result: 
+compilation result:
 {
     id : <messageId>
     result : {
@@ -35,7 +35,7 @@ compilation result:
 -----
 Compiling script: foo3.js
          persist: false
-compilation result: 
+compilation result:
 {
     id : <messageId>
     result : {
@@ -44,7 +44,7 @@ compilation result:
 -----
 Compiling script: foo4.js
          persist: false
-compilation result: 
+compilation result:
 {
     id : <messageId>
     result : {
@@ -52,7 +52,7 @@ compilation result:
             columnNumber : 13
             exception : {
                 className : SyntaxError
-                description : SyntaxError: Unexpected identifier
+                description : SyntaxError: Unexpected identifier 'f'
                 objectId : <objectId>
                 subtype : error
                 type : object
