@@ -217,6 +217,9 @@ base::Optional<BailoutReason> GraphBuilder::Run() {
     }
     DCHECK_NULL(assembler.current_block());
   }
+  if (FLAG_turboshaft_compute_dominators) {
+    assembler.graph().GenerateDominatorTree();
+  }
   return base::nullopt;
 }
 
