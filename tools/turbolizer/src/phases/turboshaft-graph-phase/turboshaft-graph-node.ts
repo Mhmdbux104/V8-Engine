@@ -5,16 +5,63 @@
 import { TurboshaftGraphEdge } from "./turboshaft-graph-edge";
 import { TurboshaftGraphBlock } from "./turboshaft-graph-block";
 import { Node } from "../../node";
+import * as C from "../../common/constants";
+import { measureText } from "../../common/util";
 
-export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge> {
+export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGraphNode>> {
   title: string;
   block: TurboshaftGraphBlock;
+  opPropertiesType: OpPropertiesType;
   properties: string;
 
-  constructor(id: number, title: string, block: TurboshaftGraphBlock, properties: string) {
-    super(id);
+  constructor(id: number, title: string, block: TurboshaftGraphBlock,
+              opPropertiesType: OpPropertiesType, properties: string) {
+    super(id, `${id} ${title} ${opPropertiesType}`);
     this.title = title;
     this.block = block;
+    this.opPropertiesType = opPropertiesType;
     this.properties = properties;
+    this.visible = true;
   }
+
+  public getHeight(extendHeight: boolean): number {
+    if (this.properties && extendHeight) {
+      return this.labelBox.height * 2;
+    }
+    return this.labelBox.height;
+  }
+
+  public getWidth(): number {
+    const measure = measureText(`${this.getInlineLabel()} ${this.opPropertiesType}`);
+    return Math.max(this.inputs.length * C.NODE_INPUT_WIDTH, measure.width) + measure.height;
+  }
+
+  public getInlineLabel(): string {
+    if (this.inputs.length == 0) return `${this.id} ${this.title}`;
+    let first = true;
+    let inputsLine = "";
+    for (const input of this.inputs) {
+      if (!first) inputsLine += ",";
+      first = false;
+      inputsLine += input.source.id;
+    }
+    return `${this.id} ${this.title} (${inputsLine})`;
+  }
+
+  public getReadableProperties(blockWidth: number): string {
+    const propertiesWidth = measureText(this.properties).width;
+    if (blockWidth > propertiesWidth) return this.properties;
+    const widthOfOneSymbol = Math.floor(propertiesWidth / this.properties.length);
+    const lengthOfReadableProperties = Math.floor(blockWidth / widthOfOneSymbol);
+    return `${this.properties.slice(0, lengthOfReadableProperties - 4)}..`;
+  }
+}
+
+export enum OpPropertiesType {
+  Pure = "Pure",
+  Reading = "Reading",
+  Writing = "Writing",
+  CanDeopt = "CanDeopt",
+  AnySideEffects = "AnySideEffects",
+  BlockTerminator = "BlockTerminator"
 }

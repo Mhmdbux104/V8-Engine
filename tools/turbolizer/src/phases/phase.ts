@@ -20,3 +20,8 @@ export enum PhaseType {
   Sequence = "sequence",
   Schedule = "schedule"
 }
+
+export enum GraphStateType {
+  NeedToFullRebuild,
+  Cached
+}
