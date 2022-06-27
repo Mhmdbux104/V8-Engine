@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad178cf_c8e011a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-27T21:46:53Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "229196260f393038c22af2a4098ab98190fcd008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f772de9_70e65b15",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-27T21:46:53Z",
+      "side": 1,
+      "message": "Is there any other change to this method in practice other than adding this DCHECK?\nOther than the DCHECK it looks equivalent to me.",
+      "range": {
+        "startLine": 3159,
+        "startChar": 2,
+        "endLine": 3159,
+        "endChar": 11
+      },
+      "revId": "229196260f393038c22af2a4098ab98190fcd008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
