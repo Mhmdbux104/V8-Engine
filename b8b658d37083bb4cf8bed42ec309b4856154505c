@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8385bfcc_c0145efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "Generally lgtm as an API now, modulo some documentation nits.",
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23210422_100e08c4",
+        "filename": "WATCHLISTS",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "accidental change?",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 7
+      },
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91186230_407aa030",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "maybe add a flag for this, rather than being unconditionally true? we\u0027ll likely want a flag for it anyway.",
+      "range": {
+        "startLine": 1878,
+        "startChar": 9,
+        "endLine": 1878,
+        "endChar": 13
+      },
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f951336_41458bd3",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "Can you please document that this can change the value of ShouldMergeWithExistingScript, and that embedders should check the latter after calling this?",
+      "range": {
+        "startLine": 610,
+        "startChar": 7,
+        "endLine": 610,
+        "endChar": 26
+      },
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7a0a04_9b60de7b",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "short documentation here, including thread safety of checking this.",
+      "range": {
+        "startLine": 613,
+        "startChar": 7,
+        "endLine": 613,
+        "endChar": 36
+      },
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e264f52_496ae5a8",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-27T05:48:10Z",
+      "side": 1,
+      "message": "nit: \"an existing Script with the same source, as provided by \u0027SourceTextAvailable\u0027\". Also document thread safety.",
+      "range": {
+        "startLine": 615,
+        "startChar": 54,
+        "endLine": 615,
+        "endChar": 57
+      },
+      "revId": "b8b658d37083bb4cf8bed42ec309b4856154505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
