@@ -69,6 +69,30 @@
       },
       "revId": "80cf1578cbec0b4f4396290049f84bb288121553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1c16ed_d8c5533a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-27T08:32:45Z",
+      "side": 1,
+      "message": "Looks like the TODO might have been stale, since the code which was in ContextDeserializer::SetupOffHeapArrayBufferBackingStores and is now here handles the resizable flag.",
+      "parentUuid": "0b476650_2edabe83",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "80cf1578cbec0b4f4396290049f84bb288121553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
