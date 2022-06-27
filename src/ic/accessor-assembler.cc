@@ -3079,7 +3079,8 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   }
 }
 
-void AccessorAssembler::LoadIC(const LoadICParameters* p) {
+void AccessorAssembler::LoadIC(const LoadICParameters* p,
+                               FeedbackMode feedback_mode) {
   // Must be kept in sync with LoadIC_BytecodeHandler.
 
   ExitPoint direct_exit(this);
@@ -3093,7 +3094,9 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
       LoadReceiverMap(p->receiver_and_lookup_start_object());
   GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3122,14 +3125,16 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                       &if_handler, &miss, &direct_exit);
   }
 
-  BIND(&no_feedback);
-  {
-    Comment("LoadIC_nofeedback");
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    direct_exit.ReturnCallStub(
-        Builtins::CallableFor(isolate(), Builtin::kLoadIC_NoFeedback),
-        p->context(), p->receiver(), p->name(),
-        SmiConstant(FeedbackSlotKind::kLoadProperty));
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    BIND(&no_feedback);
+    {
+      Comment("LoadIC_nofeedback");
+      // Call into the stub that implements the non-inlined parts of LoadIC.
+      direct_exit.ReturnCallStub(
+          Builtins::CallableFor(isolate(), Builtin::kLoadIC_NoFeedback),
+          p->context(), p->receiver(), p->name(),
+          SmiConstant(FeedbackSlotKind::kLoadProperty));
+    }
   }
 
   BIND(&miss);
@@ -3138,7 +3143,8 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                                 p->name(), p->slot(), p->vector());
 }
 
-void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
+void AccessorAssembler::LoadSuperIC(const LoadICParameters* p,
+                                    FeedbackMode feedback_mode) {
   ExitPoint direct_exit(this);
 
   TVARIABLE(MaybeObject, var_handler);
@@ -3146,7 +3152,9 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
       non_inlined(this, Label::kDeferred), try_polymorphic(this),
       miss(this, Label::kDeferred);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // The lookup start object cannot be a SMI, since it's the home object's
   // prototype, and it's not possible to set SMIs as prototypes.
@@ -3165,8 +3173,10 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
                             &direct_exit);
   }
 
-  BIND(&no_feedback);
-  { LoadSuperIC_NoFeedback(p); }
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    BIND(&no_feedback);
+    { LoadSuperIC_NoFeedback(p); }
+  }
 
   BIND(&try_polymorphic);
   TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
@@ -3449,7 +3459,8 @@ void AccessorAssembler::LoadGlobalIC_NoFeedback(TNode<Context> context,
 }
 
 void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
-                                    LoadAccessMode access_mode) {
+                                    LoadAccessMode access_mode,
+                                    FeedbackMode feedback_mode) {
   ExitPoint direct_exit(this);
 
   TVARIABLE(MaybeObject, var_handler);
@@ -3463,7 +3474,9 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
       LoadReceiverMap(p->receiver_and_lookup_start_object());
   GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &generic);
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    GotoIf(IsUndefined(p->vector()), &generic);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3703,7 +3716,8 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p,
   }
 }
 
-void AccessorAssembler::StoreIC(const StoreICParameters* p) {
+void AccessorAssembler::StoreIC(const StoreICParameters* p,
+                                FeedbackMode feedback_mode) {
   TVARIABLE(MaybeObject, var_handler,
             ReinterpretCast<MaybeObject>(SmiConstant(0)));
 
@@ -3716,7 +3730,9 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3748,14 +3764,17 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
                       CAST(p->name()), &if_handler, &var_handler, &miss);
   }
 
-  BIND(&no_feedback);
-  {
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here and below when !p->IsDefineNamedOwn().
-    auto builtin = p->IsDefineNamedOwn() ? Builtin::kDefineNamedOwnIC_NoFeedback
-                                         : Builtin::kStoreIC_NoFeedback;
-    TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(), p->value(),
-                    p->slot());
+  if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+    BIND(&no_feedback);
+    {
+      // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
+      // be called here and below when !p->IsDefineNamedOwn().
+      auto builtin = p->IsDefineNamedOwn()
+                         ? Builtin::kDefineNamedOwnIC_NoFeedback
+                         : Builtin::kStoreIC_NoFeedback;
+      TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(),
+                      p->value(), p->slot());
+    }
   }
 
   BIND(&miss);
@@ -3900,7 +3919,8 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
   }
 }
 
-void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
+void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
+                                     FeedbackMode feedback_mode) {
   Label miss(this, Label::kDeferred);
   {
     TVARIABLE(MaybeObject, var_handler);
@@ -3914,7 +3934,9 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
-    GotoIf(IsUndefined(p->vector()), &no_feedback);
+    if (feedback_mode == FeedbackMode::kNotGuranteedFeedback) {
+      GotoIf(IsUndefined(p->vector()), &no_feedback);
+    }
 
     // Check monomorphic case.
     TNode<MaybeObject> feedback =
@@ -4169,7 +4191,7 @@ void AccessorAssembler::GenerateLoadIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
-  LoadIC(&p);
+  LoadIC(&p, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateLoadIC_Megamorphic() {
@@ -4274,7 +4296,8 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadIC(&p, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
@@ -4302,7 +4325,7 @@ void AccessorAssembler::GenerateLoadSuperIC() {
 
   LoadICParameters p(context, receiver, name, slot, vector,
                      lookup_start_object);
-  LoadSuperIC(&p);
+  LoadSuperIC(&p, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateLoadSuperICBaseline() {
@@ -4315,8 +4338,9 @@ void AccessorAssembler::GenerateLoadSuperICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadSuperIC, context, receiver, lookup_start_object,
-                  name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     lookup_start_object);
+  LoadSuperIC(&p, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
@@ -4444,7 +4468,7 @@ void AccessorAssembler::GenerateKeyedLoadIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
-  KeyedLoadIC(&p, LoadAccessMode::kLoad);
+  KeyedLoadIC(&p, LoadAccessMode::kLoad, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
@@ -4481,7 +4505,8 @@ void AccessorAssembler::GenerateKeyedLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedLoadIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector);
+  KeyedLoadIC(&p, LoadAccessMode::kLoad, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
@@ -4560,7 +4585,7 @@ void AccessorAssembler::GenerateStoreIC() {
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
                       StoreICMode::kDefault);
-  StoreIC(&p);
+  StoreIC(&p, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateStoreICTrampoline() {
@@ -4587,8 +4612,9 @@ void AccessorAssembler::GenerateStoreICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kStoreIC, context, receiver, name, value, slot,
-                  vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefault);
+  StoreIC(&p, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateDefineNamedOwnIC() {
@@ -4605,7 +4631,7 @@ void AccessorAssembler::GenerateDefineNamedOwnIC() {
                       StoreICMode::kDefineNamedOwn);
   // StoreIC is a generic helper than handle both set and define own
   // named stores.
-  StoreIC(&p);
+  StoreIC(&p, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateDefineNamedOwnICTrampoline() {
@@ -4648,7 +4674,7 @@ void AccessorAssembler::GenerateKeyedStoreIC() {
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
                       StoreICMode::kDefault);
-  KeyedStoreIC(&p);
+  KeyedStoreIC(&p, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
@@ -4675,8 +4701,9 @@ void AccessorAssembler::GenerateKeyedStoreICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedStoreIC, context, receiver, name, value, slot,
-                  vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefault);
+  KeyedStoreIC(&p, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateDefineKeyedOwnIC() {
@@ -4975,7 +5002,7 @@ void AccessorAssembler::GenerateKeyedHasIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
-  KeyedLoadIC(&p, LoadAccessMode::kHas);
+  KeyedLoadIC(&p, LoadAccessMode::kHas, FeedbackMode::kNotGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateKeyedHasICBaseline() {
@@ -4987,7 +5014,8 @@ void AccessorAssembler::GenerateKeyedHasICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedHasIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector);
+  KeyedLoadIC(&p, LoadAccessMode::kHas, FeedbackMode::kGuranteedFeedback);
 }
 
 void AccessorAssembler::GenerateKeyedHasIC_Megamorphic() {
