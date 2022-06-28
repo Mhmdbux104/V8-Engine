@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "04d8f85cf5d0a257b50b92b77955702f67a768d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16833b13_19d12e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T13:20:19Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "04d8f85cf5d0a257b50b92b77955702f67a768d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91878218_1749cdf7",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T13:20:19Z",
+      "side": 1,
+      "message": "nit: lazy",
+      "range": {
+        "startLine": 173,
+        "startChar": 25,
+        "endLine": 173,
+        "endChar": 29
+      },
+      "revId": "04d8f85cf5d0a257b50b92b77955702f67a768d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
