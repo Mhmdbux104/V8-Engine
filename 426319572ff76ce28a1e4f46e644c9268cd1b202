@@ -16,6 +16,132 @@
       "message": "syg@ PTAL. Thanks!",
       "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e989aa82_fb654db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Looks pretty good, would like to see some refactoring.\n\nAlso +cbruni@ for CSA OWNER.",
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b82ba11_c627a8ef",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Naming nit: Container sounds a bit weird to me, WDYT about just `SharedObject`?",
+      "range": {
+        "startLine": 893,
+        "startChar": 20,
+        "endLine": 893,
+        "endChar": 29
+      },
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5ff39c_7b831d4c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Nit: ditto on \"container\"",
+      "range": {
+        "startLine": 186,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 39
+      },
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df088942_06985cd9",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Here and below, now that there are two maps to check against, and since this is still an experimental feature, I think it\u0027s better to check these after we check the first param isn\u0027t a TypedArray.\n\nI suggest refactoring `ValidateIntegerTypedArray` to take a new `Label* shared_struct_or_shared_array`, that, if non-null, checks for these maps in the existing block that handles the `invalid` label.",
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b835a69_5ef320f8",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Is this needed? I think this is for checking indexed access on TypedArrays for indices \u003e UINT32_MAX, which shouldn\u0027t happen for these shared arrays.",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 51
+      },
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58201fc_257690ad",
+        "filename": "test/mjsunit/shared-memory/shared-array-atomics-workers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-28T23:09:50Z",
+      "side": 1,
+      "message": "Comment needs updating. 😊",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "426319572ff76ce28a1e4f46e644c9268cd1b202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
