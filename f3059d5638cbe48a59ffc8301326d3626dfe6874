@@ -104,6 +104,30 @@
       },
       "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda77382_86a3dc6b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-06-28T09:33:56Z",
+      "side": 1,
+      "message": "Thanks for the comment.\nI don\u0027t think there\u0027s a rush of making d8 clean.\nShould we ever expose something similar, then stabilising the internal API first makes sense.",
+      "parentUuid": "ae18ff2c_faafd021",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "f3059d5638cbe48a59ffc8301326d3626dfe6874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
