@@ -1230,6 +1230,8 @@ MaybeHandle<CodeT> GetOrCompileOptimized(
   // re-optimize.
   if (!IsOSR(osr_offset)) {
     ResetTieringState(*function, osr_offset);
+  } else {
+    shared->set_was_osred(true);
   }
 
   // TODO(v8:7700): Distinguish between Maglev and Turbofan.
