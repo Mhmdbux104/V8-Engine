@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d348616_cf4bd4c4",
+        "filename": "include/v8-script.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-28T09:12:39Z",
+      "side": 1,
+      "message": "I thought it was ok to check this before SourceTextAvailable is called (e.g. on the background thread while still running), as long as it is checked again after SourceTextAvailable is called?",
+      "range": {
+        "startLine": 535,
+        "startChar": 68,
+        "endLine": 536,
+        "endChar": 46
+      },
+      "revId": "ba47da1452502b242962b729a52fefb1bf533422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46730cfb_df9d04c8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-28T09:12:39Z",
+      "side": 1,
+      "message": "DCHECK that this is true maybe?",
+      "range": {
+        "startLine": 2778,
+        "startChar": 0,
+        "endLine": 2780,
+        "endChar": 3
+      },
+      "revId": "ba47da1452502b242962b729a52fefb1bf533422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
