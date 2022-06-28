@@ -298,6 +298,11 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     return OptimizationDecision::DoNotOptimize();
   }
 
+  if (function.shared().was_osred()) {
+    TrySetOsrUrgency(isolate_, function, 1);
+    return OptimizationDecision::TurbofanHotAndStable();
+  }
+
   BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
