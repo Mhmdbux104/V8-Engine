@@ -148,7 +148,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
       Handle<String> source, Handle<SharedFunctionInfo> outer_info,
       Handle<Context> context, LanguageMode language_mode,
       ParseRestriction restriction, int parameters_end_pos,
-      int eval_scope_position, int eval_position,
+      int eval_scope_position, int eval_position, int line_offset = 0,
       ParsingWhileDebugging parsing_while_debugging =
           ParsingWhileDebugging::kNo);
 
@@ -164,7 +164,8 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   // Create a (bound) function for a String source within a context for eval.
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSFunction> GetFunctionFromString(
       Handle<Context> context, Handle<i::Object> source,
-      ParseRestriction restriction, int parameters_end_pos, bool is_code_like);
+      ParseRestriction restriction, int parameters_end_pos, bool is_code_like,
+      int line_offset);
 
   // Decompose GetFunctionFromString into two functions, to allow callers to
   // deal seperately with a case of object not handled by the embedder.
@@ -176,7 +177,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   GetFunctionFromValidatedString(Handle<Context> context,
                                  MaybeHandle<String> source,
                                  ParseRestriction restriction,
-                                 int parameters_end_pos);
+                                 int parameters_end_pos, int line_offset = 0);
 
   // Create a shared function info object for a String source.
   static MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScript(

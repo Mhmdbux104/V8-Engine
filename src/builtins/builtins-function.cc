@@ -7,6 +7,7 @@
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/compiler.h"
+#include "src/codegen/script-details.h"
 #include "src/logging/counters.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/api-callbacks.h"
@@ -87,7 +88,7 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
         isolate, function,
         Compiler::GetFunctionFromString(
             handle(target->native_context(), isolate), source,
-            ONLY_SINGLE_FUNCTION_LITERAL, parameters_end_pos, is_code_like),
+            ONLY_SINGLE_FUNCTION_LITERAL, parameters_end_pos, is_code_like, -2),
         Object);
     Handle<Object> result;
     ASSIGN_RETURN_ON_EXCEPTION(
