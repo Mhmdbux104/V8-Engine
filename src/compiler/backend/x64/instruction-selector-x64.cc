@@ -2158,37 +2158,53 @@ bool IsWordAnd(Node* node) {
 // The result of WordAnd with a positive interger constant in X64 is known to
 // be sign(zero)-extended. Comparing this result with another positive interger
 // constant can have narrowed operand.
-MachineType MachineTypeForNarrowWordAnd(Node* and_node, Node* constant_node) {
-  Node* and_left = and_node->InputAt(0);
-  Node* and_right = and_node->InputAt(1);
-  Node* and_constant_node = IsIntConstant(and_right)
-                                ? and_right
-                                : IsIntConstant(and_left) ? and_left : nullptr;
+MachineType MachineTypeForNarrowWordAnd(Node** and_node, Node** constant_node) {
+  Node* and_left = (*and_node)->InputAt(0);
+  Node* and_right = (*and_node)->InputAt(1);
+  Node* and_constant_node = nullptr;
+  Node* and_other_node = nullptr;
+
+  if (IsIntConstant(and_right)) {
+    and_constant_node = and_right;
+    and_other_node = and_left;
+  } else if (IsIntConstant(and_left)) {
+    and_constant_node = and_left;
+    and_other_node = and_right;
+  }
 
   if (and_constant_node != nullptr) {
     int64_t and_constant =
         and_constant_node->opcode() == IrOpcode::kInt32Constant
             ? OpParameter<int32_t>(and_constant_node->op())
             : OpParameter<int64_t>(and_constant_node->op());
-    int64_t cmp_constant = constant_node->opcode() == IrOpcode::kInt32Constant
-                               ? OpParameter<int32_t>(constant_node->op())
-                               : OpParameter<int64_t>(constant_node->op());
+    int64_t cmp_constant =
+        (*constant_node)->opcode() == IrOpcode::kInt32Constant
+            ? OpParameter<int32_t>((*constant_node)->op())
+            : OpParameter<int64_t>((*constant_node)->op());
     if (and_constant >= 0 && cmp_constant >= 0) {
+      MachineType ret;
       int64_t constant =
           and_constant > cmp_constant ? and_constant : cmp_constant;
       if (constant <= std::numeric_limits<int8_t>::max()) {
-        return MachineType::Int8();
+        ret = MachineType::Int8();
       } else if (constant <= std::numeric_limits<uint8_t>::max()) {
-        return MachineType::Uint8();
+        ret = MachineType::Uint8();
       } else if (constant <= std::numeric_limits<int16_t>::max()) {
-        return MachineType::Int16();
+        ret = MachineType::Int16();
       } else if (constant <= std::numeric_limits<uint16_t>::max()) {
-        return MachineType::Uint16();
+        ret = MachineType::Uint16();
       } else if (constant <= std::numeric_limits<int32_t>::max()) {
-        return MachineType::Int32();
+        ret = MachineType::Int32();
       } else if (constant <= std::numeric_limits<uint32_t>::max()) {
-        return MachineType::Uint32();
+        ret = MachineType::Uint32();
       }
+
+      if (ret == MachineType::Uint16() &&
+          and_constant == std::numeric_limits<uint16_t>::max()) {
+        *and_node = and_other_node;
+      }
+
+      return ret;
     }
   }
 
@@ -2197,22 +2213,22 @@ MachineType MachineTypeForNarrowWordAnd(Node* and_node, Node* constant_node) {
 
 // Tries to match the size of the given opcode to that of the operands, if
 // possible.
-InstructionCode TryNarrowOpcodeSize(InstructionCode opcode, Node* left,
-                                    Node* right, FlagsContinuation* cont) {
+InstructionCode TryNarrowOpcodeSize(InstructionCode opcode, Node** left,
+                                    Node** right, FlagsContinuation* cont) {
   MachineType left_type = MachineType::None();
   MachineType right_type = MachineType::None();
-  if (IsWordAnd(left) && IsIntConstant(right)) {
+  if (IsWordAnd(*left) && IsIntConstant(*right)) {
     left_type = MachineTypeForNarrowWordAnd(left, right);
     right_type = left_type;
-  } else if (IsWordAnd(right) && IsIntConstant(left)) {
+  } else if (IsWordAnd(*right) && IsIntConstant(*left)) {
     right_type = MachineTypeForNarrowWordAnd(right, left);
     left_type = right_type;
   } else {
     // TODO(epertoso): we can probably get some size information out phi nodes.
     // If the load representations don't match, both operands will be
     // zero/sign-extended to 32bit.
-    left_type = MachineTypeForNarrow(left, right);
-    right_type = MachineTypeForNarrow(right, left);
+    left_type = MachineTypeForNarrow(*left, *right);
+    right_type = MachineTypeForNarrow(*right, *left);
   }
   if (left_type == right_type) {
     switch (left_type.representation()) {
@@ -2286,7 +2302,7 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
     }
   }
 
-  opcode = TryNarrowOpcodeSize(opcode, left, right, cont);
+  opcode = TryNarrowOpcodeSize(opcode, &left, &right, cont);
 
   // If one of the two inputs is an immediate, make sure it's on the right, or
   // if one of the two inputs is a memory operand, make sure it's on the left.
