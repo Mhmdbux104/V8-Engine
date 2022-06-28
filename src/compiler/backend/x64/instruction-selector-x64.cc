@@ -2288,6 +2288,41 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
 
   opcode = TryNarrowOpcodeSize(opcode, left, right, cont);
 
+  if (opcode == kX64Cmp16) {
+    // Remove unnecessary WordAnd
+    Node** and_node = nullptr;
+    if (IsWordAnd(left)) {
+      and_node = &left;
+    } else if (IsWordAnd(right)) {
+      and_node = &right;
+    }
+
+    if (and_node) {
+      Node* and_left = (*and_node)->InputAt(0);
+      Node* and_right = (*and_node)->InputAt(1);
+      Node* and_constant_node = nullptr;
+      Node* and_other_node = nullptr;
+      if (IsIntConstant(and_left)) {
+        and_constant_node = and_left;
+        and_other_node = and_right;
+      } else if (IsIntConstant(and_right)) {
+        and_constant_node = and_right;
+        and_other_node = and_left;
+      }
+
+      if (and_constant_node) {
+        int64_t and_constant =
+            and_constant_node->opcode() == IrOpcode::kInt32Constant
+                ? OpParameter<int32_t>(and_constant_node->op())
+                : OpParameter<int64_t>(and_constant_node->op());
+
+        if (and_constant == std::numeric_limits<uint16_t>::max()) {
+          *and_node = and_other_node;
+        }
+      }
+    }
+  }
+
   // If one of the two inputs is an immediate, make sure it's on the right, or
   // if one of the two inputs is a memory operand, make sure it's on the left.
   int effect_level = selector->GetEffectLevel(node, cont);
