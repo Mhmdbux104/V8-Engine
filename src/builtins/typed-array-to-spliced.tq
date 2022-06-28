@@ -1,0 +1,216 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace typed_array {
+const kBuiltinNameToSpliced: constexpr string =
+    '%TypedArray%.prototype.toSpliced';
+
+transitioning macro FillWithUndefined(implicit context: Context)(
+    accessor: TypedArrayAccessor, dst: JSTypedArray, start: uintptr,
+    length: uintptr): void {
+  let k: uintptr = start;
+  while (k < length) {
+    accessor.StoreJSAny(context, dst, k, Undefined) otherwise unreachable;
+    ++k;
+  }
+}
+
+// https://tc39.es/proposal-change-array-by-copy/#sec-%typedarray%.prototype.toSpliced
+transitioning javascript builtin TypedArrayPrototypeToSpliced(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  try {
+    const start = arguments[0];
+    const deleteCount = arguments[1];
+
+    // 1. Let O be the this value.
+    // 2. Perform ? ValidateTypedArray(O).
+    // 3. Let len be O.[[ArrayLength]].
+    const array: JSTypedArray =
+        Cast<JSTypedArray>(receiver) otherwise NotTypedArray;
+    let attachedArrayAndLength = EnsureAttachedAndReadLength(array)
+        otherwise IsDetachedOrOutOfBounds;
+    const originalLength = attachedArrayAndLength.length;
+
+    // 4. Let relativeStart be ? ToIntegerOrInfinity(start).
+    const relativeStart: Number = ToInteger_Inline(start);
+
+    // 5. If relativeStart is -∞, let actualStart be 0.
+    // 6. Else if relativeStart < 0, let actualStart be max(len + relativeStart,
+    // 0).
+    // 7. Else, let actualStart be min(relativeStart, len).
+    const actualStart =
+        ConvertAndClampRelativeIndex(relativeStart, originalLength);
+
+    // 11. Let insertCount be the number of elements in items.
+    let insertCount: uintptr;
+
+    let actualDeleteCount: uintptr;
+    if (arguments.length == 0) {
+      // 8. If start is not present, then
+      //   a. Let actualDeleteCount be 0.
+      actualDeleteCount = 0;
+      insertCount = 0;
+    } else if (arguments.length == 1) {
+      // 9. Else if deleteCount is not present, then
+      //   a. Let actualDeleteCount be len - actualStart.
+      actualDeleteCount = originalLength - actualStart;
+      insertCount = 0;
+    } else {
+      // 10. Else,
+      //   a. Let dc be ? ToIntegerOrInfinity(deleteCount).
+      // b. Let actualDeleteCount be the result of clamping dc between 0 and len
+      // - actualStart.
+      actualDeleteCount = ConvertAndClampRelativeIndex(
+          deleteCount, originalLength - actualStart);
+      insertCount = Convert<uintptr>(arguments.length - 2);
+    }
+
+    // 12. Let convertedItems be a new empty List.
+    const convertedItems: JSTypedArray =
+        TypedArrayCreateSameType(array, insertCount);
+    const accessor: TypedArrayAccessor =
+        GetTypedArrayAccessor(array.elements_kind);
+
+    // 13. For each element E of items, do
+    for (let k: uintptr = 0; k < insertCount; k++) {
+      // a. If O.[[ContentType]] is BigInt, let convertedValue be ? ToBigInt(E).
+      // b. Else, let convertedValue be ? ToNumber(E).
+      // c. Append convertedValue as the last element of convertedItems.
+      accessor.StoreJSAny(
+          context, convertedItems, k, arguments[Convert<intptr>(k + 2)])
+          otherwise unreachable;
+    }
+
+    // 14. Let newLen be len + insertCount - actualDeleteCount.
+    const newLen = originalLength + insertCount - actualDeleteCount;
+
+    // 15. Let A be ? TypedArrayCreateSameType(O, « 𝔽(newLen) »).
+    const copy = TypedArrayCreateSameType(array, newLen);
+
+    // 16. Let i be 0.
+    // 17. Let r be actualStart + actualDeleteCount.
+    // 18. Repeat, while i < actualStart,
+    //   a. Let Pi be ! ToString(𝔽(i)).
+    //   b. Let iValue be ! Get(src, Pi).
+    //   c. Perform ! Set(target, Pi, iValue, true).
+    //   d. Set i to i + 1.
+    // 19. For each element E of convertedItems, do
+    //   a. Let Pi be ! ToString(𝔽(i)).
+    //   b. Perform ! Set(A, Pi, E, true).
+    //   c. Set i to i + 1.
+    // 20. Repeat, while r < newLen,
+    //   a. Let Pi be ! ToString(𝔽(i)).
+    //   b. Let from be ! ToString(𝔽(r)).
+    //   c. Let fromValue be ! Get(O, from).
+    //   d. Perform ! Set(A, Pi, fromValue, true).
+    //   e. Set i to i + 1.
+    //   f. Set r to r + 1.
+    //
+    // Steps 16-20 above are implemented by memmove'ing 3 parts: the first part
+    // before the inserted items, the second part after the inserted items, and
+    // then the converted inserted items. The first and second parts can be
+    // partial due to resizes or detachment caused by parameter conversion.
+
+    const info = GetTypedArrayElementsInfo(copy);
+
+    const firstPartLength = actualStart;
+    const secondPartStartInSrc = actualStart + actualDeleteCount;
+    const secondPartStartInCopy = actualStart + insertCount;
+    const secondPartLength = newLen - secondPartStartInCopy;
+    try {
+      attachedArrayAndLength =
+          EnsureAttachedAndReadLength(array) otherwise NothingToCopyFromSrc;
+      const reloadedLength = attachedArrayAndLength.length;
+
+      // Below, fill the remainder of the first and second parts with undefined
+      // in case of resize during parameter conversion. This is not the same as
+      // doing nothing because:
+      // - Undefined convert to NaN, which is observable when stored into
+      //   Float32 and Float64Arrays
+      // - Undefined cannot convert to BigInt and throws
+
+      let firstPartFastCopyableLength: uintptr;
+      let secondPartFastCopyableLength: uintptr;
+
+      if (firstPartLength <= reloadedLength) {
+        // We can fast copy the entire first part.
+        firstPartFastCopyableLength = firstPartLength;
+
+        if (secondPartStartInSrc + secondPartLength <= reloadedLength) {
+          // We can fast copy the entire second part.
+          secondPartFastCopyableLength = secondPartLength;
+        } else {
+          if (secondPartStartInSrc < reloadedLength) {
+            // We can fast copy the second part partially.
+            secondPartFastCopyableLength =
+                reloadedLength - secondPartStartInSrc;
+          } else {
+            // We can't copy any of the second part because the src was shrunk
+            // to be smaller than the starting index of the second part.
+            secondPartFastCopyableLength = 0;
+          }
+          FillWithUndefined(
+              accessor, copy,
+              secondPartStartInCopy + secondPartFastCopyableLength, newLen);
+        }
+      } else {
+        // We can fast copy the first part partially, which also implies that we
+        // can't copy any of the second part since the src array was shrunk to
+        // be smaller than the starting index of the second part.
+        firstPartFastCopyableLength = reloadedLength;
+        secondPartFastCopyableLength = 0;
+        FillWithUndefined(accessor, copy, reloadedLength, firstPartLength);
+        FillWithUndefined(accessor, copy, secondPartStartInCopy, newLen);
+      }
+
+      if (firstPartFastCopyableLength != 0) {
+        const firstPartCountBytes: uintptr = info.CalculateByteLength(
+            firstPartFastCopyableLength) otherwise unreachable;
+        if (IsSharedArrayBuffer(array.buffer)) {
+          CallCRelaxedMemmove(
+              copy.data_ptr, array.data_ptr, firstPartCountBytes);
+        } else {
+          CallCMemmove(copy.data_ptr, array.data_ptr, firstPartCountBytes);
+        }
+      }
+
+      if (secondPartFastCopyableLength != 0) {
+        const secondPartCountBytes: uintptr = info.CalculateByteLength(
+            secondPartFastCopyableLength) otherwise unreachable;
+        const secondPartDstPtr: RawPtr = info.GetDataPointerOffsetByLength(
+            copy, firstPartLength + insertCount) otherwise unreachable;
+        const secondPartSrcPtr: RawPtr = info.GetDataPointerOffsetByLength(
+            array, secondPartStartInSrc) otherwise unreachable;
+
+        if (IsSharedArrayBuffer(array.buffer)) {
+          CallCRelaxedMemmove(
+              secondPartDstPtr, secondPartSrcPtr, secondPartCountBytes);
+        } else {
+          CallCMemmove(
+              secondPartDstPtr, secondPartSrcPtr, secondPartCountBytes);
+        }
+      }
+    } label NothingToCopyFromSrc {
+      // The source array got detached, so all reads from it will read
+      // undefined. Fill the first and second parts with undefined.
+      FillWithUndefined(accessor, copy, 0, firstPartLength);
+      FillWithUndefined(accessor, copy, secondPartStartInCopy, newLen);
+    }
+
+    const insertPtr: RawPtr =
+        info.GetDataPointerOffsetByLength(copy, actualStart)
+        otherwise unreachable;
+    const insertCountBytes: uintptr =
+        info.CalculateByteLength(insertCount) otherwise unreachable;
+    CallCMemmove(insertPtr, convertedItems.data_ptr, insertCountBytes);
+
+    // 21. Return A.
+    return copy;
+  } label NotTypedArray deferred {
+    ThrowTypeError(MessageTemplate::kNotTypedArray, kBuiltinNameToSpliced);
+  } label IsDetachedOrOutOfBounds deferred {
+    ThrowTypeError(MessageTemplate::kDetachedOperation, kBuiltinNameToSpliced);
+  }
+}
+}
