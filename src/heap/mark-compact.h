@@ -825,6 +825,7 @@ class MinorMarkCompactCollector final {
   void SetUp();
   void TearDown();
   void CollectGarbage();
+  void StartConcurrentMarking();
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupPromotedPages();
@@ -848,6 +849,7 @@ class MinorMarkCompactCollector final {
 
   void MarkLiveObjects();
   void MarkRootSetInParallel(RootMarkingVisitor* root_visitor);
+  void MarkRootsAndStartConcurrentJobs(RootMarkingVisitor* root_visitor);
   V8_INLINE void MarkRootObject(HeapObject obj);
   void DrainMarkingWorklist();
   void TraceFragmentation();
