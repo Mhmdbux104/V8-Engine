@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81f3c19_84929b28",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Done. (Yeah, I had that added at first, then for some reason decided to skip it for now; but you\u0027re right, for future-proofing this should take a FreezeCacheState witness too.)",
+      "parentUuid": "686344e6_85005528",
+      "range": {
+        "startLine": 1069,
+        "startChar": 14,
+        "endLine": 1069,
+        "endChar": 41
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba652bf2_87c12453",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-06-28T07:16:15Z",
       "side": 1,
       "message": "Is there some way to enforce this? Raw idea: pass the same witness to conditional branches to a certain label, and then the binding of the label, and check it is the same witness? Of course this might be overengineering.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f80442b_cea15618",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "I\u0027ve thought about this, but I don\u0027t see a way: I don\u0027t have an idea how to handle labels for traps in OOL code. (I agree that it would be nice to enforce this; happy to add such enforcement later if someone has an idea how to pull it off.)",
+      "parentUuid": "ba652bf2_87c12453",
       "range": {
         "startLine": 54,
         "startChar": 31,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c43e74c_4d931035",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7814c47e_f6c0f05c",
+      "range": {
+        "startLine": 759,
+        "startChar": 17,
+        "endLine": 759,
+        "endChar": 21
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2312dc5e_411ce51d",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf88f2e_ec0e69fe",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2312dc5e_411ce51d",
+      "range": {
+        "startLine": 3323,
+        "startChar": 35,
+        "endLine": 3323,
+        "endChar": 44
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640bd2be_c466a481",
@@ -157,6 +253,30 @@
       "writtenOn": "2022-06-28T07:16:15Z",
       "side": 1,
       "message": "nit: Here too.",
+      "range": {
+        "startLine": 3330,
+        "startChar": 35,
+        "endLine": 3330,
+        "endChar": 44
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c776692_2ca17f1a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640bd2be_c466a481",
       "range": {
         "startLine": 3330,
         "startChar": 35,
@@ -213,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ee2983_b5b19d7c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5558,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "That\u0027s fairly involved, so I\u0027ve added a TODO for now. (I agree that this could be made cleaner, but I don\u0027t think it\u0027s urgent.)\n\nFWIW, the check we must work around here is intentionally overly strict: it\u0027s in `GetUnusedRegister`, which in itself doesn\u0027t change any state (only spilling a used register in order to free it up is a state change, and `GetUnusedRegister` won\u0027t spill anything if there is a free register available). I added the overzealous check so that even simple test cases (where not many registers might be used) would flush out bugs that could affect more complicated functions; in this particular case the overzealotry is too much and must be manually sidestepped. Taking this situation into consideration is making me reasonably comfortable with the slight hackiness.",
+      "parentUuid": "ba6501f8_21c03a9e",
+      "range": {
+        "startLine": 5553,
+        "startChar": 6,
+        "endLine": 5558,
+        "endChar": 17
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "588a0aad_1af745f5",
@@ -236,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "619713a9_ae995a53",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5798,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Because `LoadNullValue` causes the instance to get cached if it isn\u0027t cached yet, which is a state change and hence forbidden by `FreezeCacheState`.\n\n(Side note: the fact that `LoadNullValue` looks so innocent that a human reader would reasonably think \"surely I can call that any time\" is a great illustration why we need automated enforcement of cache state frozenness.)",
+      "parentUuid": "588a0aad_1af745f5",
+      "range": {
+        "startLine": 5798,
+        "startChar": 20,
+        "endLine": 5798,
+        "endChar": 41
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb26cdd_f5ba5fb9",
@@ -249,6 +417,30 @@
       "writtenOn": "2022-06-28T07:16:15Z",
       "side": 1,
       "message": "Similarly here, this seems it could be postponed.",
+      "range": {
+        "startLine": 5982,
+        "startChar": 6,
+        "endLine": 5982,
+        "endChar": 19
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf87aa4_5793f959",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5982,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T10:15:12Z",
+      "side": 1,
+      "message": "Same reasoning: `LoadNullValue` must happen before freezing the cache state.",
+      "parentUuid": "dfb26cdd_f5ba5fb9",
       "range": {
         "startLine": 5982,
         "startChar": 6,
