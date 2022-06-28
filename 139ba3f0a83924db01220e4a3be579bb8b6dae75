@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd07321_2a6e375e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-28T09:32:49Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e744c488_cb2f8260",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-28T09:32:49Z",
+      "side": 1,
+      "message": "The register for the host object in the write barrier is fixed to rdi, so I changed it here so that we don\u0027t need to move it later.",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad03ac8_b8f9da5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4206,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-06-28T09:32:49Z",
+      "side": 1,
+      "message": "This is the last use of the suspender, so I moved this here so we can re-use rdi for the target continuation\u0027s write barrier below.",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
