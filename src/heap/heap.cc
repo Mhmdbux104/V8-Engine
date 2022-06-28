@@ -106,6 +106,11 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils-inl.h"
 #include "src/utils/utils.h"
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#include "src/heap/conservative-stack-visitor.h"
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -214,7 +219,12 @@ Heap::Heap()
       allocation_type_for_in_place_internalizable_strings_(
           isolate()->OwnsStringTables() ? AllocationType::kOld
                                         : AllocationType::kSharedOld),
-      collection_barrier_(new CollectionBarrier(this)) {
+      collection_barrier_(new CollectionBarrier(this))
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+      ,
+      tmp_benchmark_timer_("IPR", isolate(), "inner-pointer-resolution.log")
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+{
   // Ensure old_generation_size_ is a multiple of kPageSize.
   DCHECK_EQ(0, max_old_generation_size() & (Page::kPageSize - 1));
 
@@ -2371,6 +2381,10 @@ size_t Heap::PerformGarbageCollection(
   GarbageCollectionEpilogueInSafepoint(collector);
 
   tracer()->StopInSafepoint();
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  tmp_benchmark_timer_.report();
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   return freed_global_handles;
 }
@@ -5094,6 +5108,16 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
 void Heap::IterateRootsFromStack(RootVisitor* v) {
   IterateStackRoots(v);
   v->Synchronize(VisitorSynchronization::kStackRoots);
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  // TODO(v8:12851): This is used for an experiment, evaluating the
+  // performance of various inner pointer resolution mechanisms.
+  constexpr auto algorithm = InnerPointerBenchmarkingVisitor::Algorithm::BOTH;
+  constexpr auto mode = InnerPointerBenchmarkingVisitor::InnerMode::END;
+  tmp::ScopedTimer scope(get_benchmark_timer());
+  InnerPointerBenchmarkingVisitor inner_pointer_visitor(this, algorithm, mode);
+  isolate_->handle_scope_implementer()->Iterate(&inner_pointer_visitor);
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
 void Heap::IterateWeakGlobalHandles(RootVisitor* v) {
