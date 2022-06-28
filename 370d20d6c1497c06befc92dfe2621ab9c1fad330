@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "370d20d6c1497c06befc92dfe2621ab9c1fad330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d176c4_577601e1",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-28T06:30:41Z",
+      "side": 1,
+      "message": "Not totally sure on this number. I tried with one repro locally and that\u0027s the digit where it stops reproducing.",
+      "range": {
+        "startLine": 18,
+        "startChar": 26,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "370d20d6c1497c06befc92dfe2621ab9c1fad330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
