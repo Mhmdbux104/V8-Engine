@@ -43,7 +43,10 @@ void CheckAllObjectsOnPage(const std::vector<Handle<FixedArray>>& handles,
 }  // namespace
 
 HEAP_TEST(CompactionFullAbortedPage) {
-  if (!FLAG_compact || FLAG_crash_on_aborted_evacuation) return;
+  if (!FLAG_compact                        //
+      || FLAG_crash_on_aborted_evacuation  //
+      || FLAG_stress_concurrent_allocation)
+    return;
   // Test the scenario where we reach OOM during compaction and the whole page
   // is aborted.
 
@@ -107,7 +110,10 @@ int GetObjectSize(int objects_per_page) {
 }  // namespace
 
 HEAP_TEST(CompactionPartiallyAbortedPage) {
-  if (!FLAG_compact || FLAG_crash_on_aborted_evacuation) return;
+  if (!FLAG_compact                        //
+      || FLAG_crash_on_aborted_evacuation  //
+      || FLAG_stress_concurrent_allocation)
+    return;
   // Test the scenario where we reach OOM during compaction and parts of the
   // page have already been migrated to a new one.
 
@@ -188,7 +194,10 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
 }
 
 HEAP_TEST(CompactionPartiallyAbortedPageWithInvalidatedSlots) {
-  if (!FLAG_compact || FLAG_crash_on_aborted_evacuation) return;
+  if (!FLAG_compact                        //
+      || FLAG_crash_on_aborted_evacuation  //
+      || FLAG_stress_concurrent_allocation)
+    return;
   // Test evacuating a page partially when it contains recorded
   // slots and invalidated objects.
 
@@ -274,7 +283,10 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithInvalidatedSlots) {
 }
 
 HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
-  if (!FLAG_compact || FLAG_crash_on_aborted_evacuation) return;
+  if (!FLAG_compact                        //
+      || FLAG_crash_on_aborted_evacuation  //
+      || FLAG_stress_concurrent_allocation)
+    return;
   // Test the scenario where we reach OOM during compaction and parts of the
   // page have already been migrated to a new one. Objects on the aborted page
   // are linked together. This test makes sure that intra-aborted page pointers
@@ -368,7 +380,10 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
 }
 
 HEAP_TEST(CompactionPartiallyAbortedPageWithRememberedSetEntries) {
-  if (!FLAG_compact || FLAG_single_generation) return;
+  if (!FLAG_compact              //
+      || FLAG_single_generation  //
+      || FLAG_stress_concurrent_allocation)
+    return;
   // Test the scenario where we reach OOM during compaction and parts of the
   // page have already been migrated to a new one. Objects on the aborted page
   // are linked together and the very first object on the aborted page points

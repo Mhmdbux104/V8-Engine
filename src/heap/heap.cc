@@ -5932,15 +5932,17 @@ void Heap::NotifyDeserializationComplete() {
 #endif  // DEBUG
   }
 
-  if (FLAG_stress_concurrent_allocation) {
-    stress_concurrent_allocation_observer_.reset(
-        new StressConcurrentAllocationObserver(this));
-    AddAllocationObserversToAllSpaces(
-        stress_concurrent_allocation_observer_.get(),
-        stress_concurrent_allocation_observer_.get());
-    need_to_remove_stress_concurrent_allocation_observer_ = true;
+  // if (FLAG_stress_concurrent_allocation) {
+  //   stress_concurrent_allocation_observer_.reset(
+  //       new StressConcurrentAllocationObserver(this));
+  //   AddAllocationObserversToAllSpaces(
+  //       stress_concurrent_allocation_observer_.get(),
+  //       stress_concurrent_allocation_observer_.get());
+  //   need_to_remove_stress_concurrent_allocation_observer_ = true;
+  // }
+  if (FLAG_stress_concurrent_allocation && !isolate()->is_shared()) {
+    StressConcurrentAllocatorTask::Schedule(isolate());
   }
-
   deserialization_complete_ = true;
 }
 
