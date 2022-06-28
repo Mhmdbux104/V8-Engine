@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "47b403b8_a6bee01b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-28T13:46:34Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e744c488_cb2f8260",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -31,6 +48,41 @@
       "writtenOn": "2022-06-28T09:32:49Z",
       "side": 1,
       "message": "The register for the host object in the write barrier is fixed to rdi, so I changed it here so that we don\u0027t need to move it later.",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b5543e_c8151055",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-28T13:46:34Z",
+      "side": 1,
+      "message": "Could you add a comment in the code that says that rdi is picked intentionally here, and why?",
+      "parentUuid": "e744c488_cb2f8260",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c7fd65_9c07b71b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-28T13:46:34Z",
+      "side": 1,
+      "message": "Do you think we should have a comment here which register {slot_address} is, so that it does not clobber something?",
       "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +100,46 @@
       "writtenOn": "2022-06-28T09:32:49Z",
       "side": 1,
       "message": "This is the last use of the suspender, so I moved this here so we can re-use rdi for the target continuation\u0027s write barrier below.",
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f693ba78_52fc83da",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-28T13:46:34Z",
+      "side": 1,
+      "message": "Do you reuse the name intentionally here?",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 7
+      },
+      "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218b2b6b_4b5d9625",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-28T13:46:34Z",
+      "side": 1,
+      "message": "You could use assertPromiseResult here:\nassertPromiseResult(export_outer(), v \u003d\u003e assertEquals(42, v));\n\nOriginally assertPromiseResult was needed, because failed asserts and exceptions would just disappear. It could be that this problem got fixed in the meantime.",
       "revId": "139ba3f0a83924db01220e4a3be579bb8b6dae75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
