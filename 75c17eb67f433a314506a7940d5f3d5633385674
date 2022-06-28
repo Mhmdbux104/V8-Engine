@@ -16,6 +16,92 @@
       "message": "Jakob, PTAL.",
       "revId": "75c17eb67f433a314506a7940d5f3d5633385674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9db8f3_bd8a32dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T12:54:26Z",
+      "side": 1,
+      "message": "Nice! LGTM with minor comments.\n\n(Also, I hadn\u0027t realized that we have all this code to produce input for wasm-module-builder.js, and I\u0027m glad to discover it! I\u0027d like to make it accessible by other tools.)",
+      "revId": "75c17eb67f433a314506a7940d5f3d5633385674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71540f05_373cf8ad",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T12:54:26Z",
+      "side": 1,
+      "message": "naming nit: this doesn\u0027t really return bytes... maybe \"HeapTypeToCodeName\" or \"HeapTypeToCodeConstant\"?\n(Or just leave it as is if you don\u0027t like any of the alternatives; it\u0027s just a name.)",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 27
+      },
+      "revId": "75c17eb67f433a314506a7940d5f3d5633385674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcae488_1e744aa3",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T12:54:26Z",
+      "side": 1,
+      "message": "suggestion: if you take a `StdoutStream\u0026` reference here, you don\u0027t need to write `*os_` derefs everywhere (plus, you get a guarantee that the stream can never be a nullptr).",
+      "range": {
+        "startLine": 340,
+        "startChar": 29,
+        "endLine": 340,
+        "endChar": 42
+      },
+      "revId": "75c17eb67f433a314506a7940d5f3d5633385674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227e66eb_959099aa",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-28T12:54:26Z",
+      "side": 1,
+      "message": "Did you mean to re-enable this? Otherwise please delete the line.",
+      "range": {
+        "startLine": 682,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 6
+      },
+      "revId": "75c17eb67f433a314506a7940d5f3d5633385674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
