@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db845a40_f4410513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "Very nice, thanks! I have some minor comments.",
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686344e6_85005528",
@@ -53,6 +70,190 @@
         "startChar": 14,
         "endLine": 1069,
         "endChar": 41
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba652bf2_87c12453",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "Is there some way to enforce this? Raw idea: pass the same witness to conditional branches to a certain label, and then the binding of the label, and check it is the same witness? Of course this might be overengineering.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7814c47e_f6c0f05c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "nit: this aliasing is a bit confusing. Maybe defining `array_reg` just before its use would make it more clear.",
+      "range": {
+        "startLine": 759,
+        "startChar": 17,
+        "endLine": 759,
+        "endChar": 21
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2312dc5e_411ce51d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "nit: This seems unneeded.",
+      "range": {
+        "startLine": 3323,
+        "startChar": 35,
+        "endLine": 3323,
+        "endChar": 44
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640bd2be_c466a481",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "nit: Here too.",
+      "range": {
+        "startLine": 3330,
+        "startChar": 35,
+        "endLine": 3330,
+        "endChar": 44
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5165b3a_5ee13ea7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 3500,
+        "startChar": 44,
+        "endLine": 3500,
+        "endChar": 72
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6501f8_21c03a9e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5558,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "This is a bit hacky. Can we instead reserve a temp register before and pass it to StoreObjectField?",
+      "range": {
+        "startLine": 5553,
+        "startChar": 6,
+        "endLine": 5558,
+        "endChar": 17
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588a0aad_1af745f5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5798,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "Why don\u0027t we pass an empty scratch register, and let this function load null onto it if it needs to?",
+      "range": {
+        "startLine": 5798,
+        "startChar": 20,
+        "endLine": 5798,
+        "endChar": 41
+      },
+      "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb26cdd_f5ba5fb9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5982,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-06-28T07:16:15Z",
+      "side": 1,
+      "message": "Similarly here, this seems it could be postponed.",
+      "range": {
+        "startLine": 5982,
+        "startChar": 6,
+        "endLine": 5982,
+        "endChar": 19
       },
       "revId": "0ef98891f9667a654850636dbc4316d2fcd6cba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
