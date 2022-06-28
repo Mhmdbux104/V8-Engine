@@ -1,0 +1,24 @@
+g.turboshaft-block rect {
+  stroke-dasharray: 20;
+  stroke-width: 7;
+}
+
+g.turboshaft-block:hover rect {
+  stroke-dasharray: 0;
+  stroke-width: 10;
+}
+
+g.block rect {
+  fill: #ecf3fe;
+  stroke: #4285f4;
+}
+
+g.merge rect {
+  fill: #e9fcee;
+  stroke: #2bde5a;
+}
+
+g.loop rect {
+  fill: #fdecea;
+  stroke: #e94235;
+}
