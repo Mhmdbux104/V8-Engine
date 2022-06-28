@@ -69,6 +69,24 @@
       "parentUuid": "d17f28a4_407e16b8",
       "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cce5d25_9e97d65f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2022-06-28T04:37:32Z",
+      "side": 1,
+      "message": "Yeah, looks like that builder was recently broken by the Perfetto roll: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20perfetto/14194/overview\n\nLGTM to land this one though.",
+      "parentUuid": "73e08dc6_75b856eb",
+      "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
