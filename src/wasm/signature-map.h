@@ -11,7 +11,7 @@
 
 #include <unordered_map>
 
-#include "src/codegen/signature.h"
+#include "src/base/functional.h"
 #include "src/wasm/value-type.h"
 
 namespace v8 {
