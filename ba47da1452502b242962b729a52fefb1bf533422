@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abe2f03_b48577c5",
+        "filename": "include/v8-script.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-28T15:20:51Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "bf2c3cce_8285205e",
+      "range": {
+        "startLine": 535,
+        "startChar": 68,
+        "endLine": 536,
+        "endChar": 46
+      },
+      "revId": "ba47da1452502b242962b729a52fefb1bf533422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46730cfb_df9d04c8",
