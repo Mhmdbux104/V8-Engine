@@ -483,7 +483,12 @@ class ArgumentParser(object):
       elif word in ACTIONS:
         actions.append(word)
       elif any(word.startswith(mode + "-") for mode in MODES.keys()):
-        modes.append(MODES[word])
+        for mode in MODES.keys():
+          if word.startswith(mode + "-"):
+            prefix = word[:len(mode)]
+            suffix = word[len(mode) + 1:]
+            modes.append(MODES[prefix] + "-" + suffix)
+            break
       else:
         print("Didn't understand: %s" % word)
         sys.exit(1)
