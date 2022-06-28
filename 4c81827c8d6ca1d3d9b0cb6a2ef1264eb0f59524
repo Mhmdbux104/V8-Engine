@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700d4c1e_403be5cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-06-28T12:27:13Z",
+      "side": 1,
+      "message": "Just a heads up, the perf infrastructure has noticed 75%-105% improvements on SixSpeed/Map-Set has/ES6, not sure if this link is externally visible: https://chromeperf.appspot.com/group_report?rev\u003d81330. Thanks again!",
+      "revId": "4c81827c8d6ca1d3d9b0cb6a2ef1264eb0f59524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
