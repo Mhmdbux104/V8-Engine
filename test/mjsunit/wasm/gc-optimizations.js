@@ -440,7 +440,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         kGCPrefix, kExprStructGet, sub_struct, 1,
         ...addToLocal,
 
-        kExprBlock, kWasmOptRef, super_struct,
+        kExprBlock, kWasmRefNull, super_struct,
           kExprLocalGet, 0,
           // This should also get optimized away.
           kGCPrefix, kExprBrOnCastStaticFail, 0, mid_struct,
