@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7d937e_ecb0c5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T08:15:45Z",
+      "side": 1,
+      "message": "ptal\n\n(Chrome tests are failing because the error message changed, please ignore.)",
+      "revId": "af7759b56bc762514b78f07c8eba29c40ae18b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
