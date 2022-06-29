@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d638a04a_307cdcac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "lgtm but omg this spec (like Array.prototype.splice too) is hard to understand \u0026 get right!",
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0d65e6_627260b1",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "Is there a reason why this is not a memcopy? Is that too awkward to make work across the layers?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb99713_f82773e3",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "I\u0027d suggest making this text the one it\u0027s going to be after RAB / GSAB.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccc7016_dd4446d1",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "Is it necessary to gather the converted values in this auxiliary list (as opposed to doing the conversion, if needed, when setting the data in the TA)?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6492a356_d0b8e2d1",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "These computations are pretty complex! Would it be reasonable to add an assert the secondPartLen is also source length (the non-related one)  - secondPartStartInSrc?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 60
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4d0c38_505669d6",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "This logic is pretty complex, is it worth it? Would it be an option to throw if the reloaded length is smaller (i.e., how badly would people oppose speccing it that way, if we brought the argument \"this adds a lot of code and none of it is practically useful\")?",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085d2468_e350363f",
+        "filename": "test/mjsunit/harmony/typedarray-to-spliced.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T09:18:26Z",
+      "side": 1,
+      "message": "Thanks for adding the RAB / GSAB tests too!",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
