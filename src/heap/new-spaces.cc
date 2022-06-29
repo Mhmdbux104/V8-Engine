@@ -464,20 +464,6 @@ void NewSpace::MaybeFreeUnusedLab(LinearAllocationArea info) {
 #endif
 }
 
-void NewSpace::MakeLinearAllocationAreaIterable() {
-  Address to_top = top();
-  Page* page = Page::FromAddress(to_top - kTaggedSize);
-  if (page->Contains(to_top)) {
-    int remaining_in_page = static_cast<int>(page->area_end() - to_top);
-    heap_->CreateFillerObjectAt(to_top, remaining_in_page);
-  }
-}
-
-void NewSpace::FreeLinearAllocationArea() {
-  MakeLinearAllocationAreaIterable();
-  UpdateInlineAllocationLimit(0);
-}
-
 #if DEBUG
 void NewSpace::VerifyTop() const {
   SpaceWithLinearArea::VerifyTop();
@@ -511,13 +497,21 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
   PtrComprCageBase cage_base(isolate);
   VerifyPointersVisitor visitor(heap());
   const Page* page = current_page;
-  while (current_address != top()) {
+  while (true) {
+    if (!FLAG_minor_mc) {
+      if (current_address == top()) break;
+    }
     if (!Page::IsAlignedToPageSize(current_address)) {
       // The allocation pointer should not be in the middle of an object.
-      CHECK(!Page::FromAddress(current_address)->ContainsLimit(top()) ||
-            current_address < top());
+      if (!FLAG_minor_mc) {
+        CHECK(!Page::FromAddress(current_address)->ContainsLimit(top()) ||
+              current_address < top());
+      }
 
       HeapObject object = HeapObject::FromAddress(current_address);
+      int size = object.Size(cage_base);
+      current_address += size;
+      if (object.IsFreeSpaceOrFiller()) continue;
 
       // The first word should be a map, and we expect all map pointers to
       // be in map space or read-only space.
@@ -534,7 +528,6 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
       object.ObjectVerify(isolate);
 
       // All the interior pointers should be contained in the heap.
-      int size = object.Size(cage_base);
       object.IterateBody(map, size, &visitor);
 
       if (object.IsExternalString(cage_base)) {
@@ -543,11 +536,10 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
         external_space_bytes[ExternalBackingStoreType::kExternalString] +=
             string_size;
       }
-
-      current_address += size;
     } else {
       // At end of page, switch to next page.
       page = page->next_page();
+      if (!page) break;
       CHECK(!page->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
       CHECK(!page->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
       current_address = page->area_start();
@@ -573,6 +565,7 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
 #endif  // VERIFY_HEAP
 
 void NewSpace::PromotePageToOldSpace(Page* page) {
+  DCHECK(!page->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
   DCHECK(page->InYoungGeneration());
   RemovePage(page);
   Page* new_page = Page::ConvertNewToOld(page);
@@ -753,6 +746,11 @@ bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
   return false;
 }
 
+void SemiSpaceNewSpace::FreeLinearAllocationArea() {
+  MakeLinearAllocationAreaIterable();
+  UpdateInlineAllocationLimit(0);
+}
+
 #if DEBUG
 void SemiSpaceNewSpace::VerifyTop() const {
   NewSpace::VerifyTop();
@@ -881,6 +879,147 @@ void SemiSpaceNewSpace::PromotePageInNewSpace(Page* page) {
 bool SemiSpaceNewSpace::IsPromotionCandidate(const MemoryChunk* page) const {
   return !page->Contains(age_mark());
 }
+
+void SemiSpaceNewSpace::MakeLinearAllocationAreaIterable() {
+  Address to_top = top();
+  Page* page = Page::FromAddress(to_top - kTaggedSize);
+  if (page->Contains(to_top)) {
+    int remaining_in_page = static_cast<int>(page->area_end() - to_top);
+    heap_->CreateFillerObjectAt(to_top, remaining_in_page);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// PagedSpaceForNewSpace implementation
+
+PagedSpaceForNewSpace::PagedSpaceForNewSpace(
+    Heap* heap, size_t initial_capacity, size_t max_capacity,
+    LinearAllocationArea* allocation_info,
+    LinearAreaOriginalData& linear_area_original_data)
+    : PagedSpaceBase(heap, NEW_SPACE, NOT_EXECUTABLE,
+                     FreeList::CreateFreeList(), allocation_info,
+                     linear_area_original_data,
+                     RoundDown(max_capacity, Page::kPageSize)),
+      initial_capacity_(RoundDown(initial_capacity, Page::kPageSize)) {
+  DCHECK(initial_capacity_ <= MaximumCapacity());
+
+  DCHECK_EQ(0u, CountTotalPages());
+  DCHECK_EQ(0u, CommittedMemory());
+}
+
+Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
+  DCHECK_EQ(identity(), NEW_SPACE);
+  Page* page = static_cast<Page*>(chunk);
+  DCHECK_EQ(
+      MemoryChunkLayout::AllocatableMemoryInMemoryChunk(page->owner_identity()),
+      page->area_size());
+  // Make sure that categories are initialized before freeing the area.
+  page->ResetAllocationStatistics();
+  page->SetFlags(MemoryChunk::kIsInYoungGenerationMask);
+  page->SetYoungGenerationPageFlags(heap()->incremental_marking()->IsMarking());
+  page->AllocateYoungGenerationBitmap();
+  heap()
+      ->minor_mark_compact_collector()
+      ->non_atomic_marking_state()
+      ->ClearLiveness(page);
+  page->AllocateFreeListCategories();
+  page->InitializeFreeListCategories();
+  page->list_node().Initialize();
+  page->InitializationMemoryFence();
+  return page;
+}
+
+bool PagedSpaceForNewSpace::GrowToCapacity(size_t new_capacity) {
+  while (TotalCapacity() < new_capacity) {
+    if (!AddFreshPage()) {
+      return false;
+    }
+  }
+  return true;
+}
+
+void PagedSpaceForNewSpace::Grow() {
+  heap()->safepoint()->AssertActive();
+  // Double the semispace size but only up to maximum capacity.
+  DCHECK(TotalCapacity() < MaximumCapacity());
+  size_t new_capacity = std::min(
+      MaximumCapacity(),
+      static_cast<size_t>(FLAG_semi_space_growth_factor) * TotalCapacity());
+  GrowToCapacity(new_capacity);
+}
+
+void PagedSpaceForNewSpace::Shrink() {
+  size_t new_capacity = std::max(initial_capacity_, 2 * Size());
+  size_t rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
+  if (rounded_new_capacity < TotalCapacity()) {
+    // Try to shrink by freeing empty pages.
+    for (Page* page = first_page();
+         page != last_page() && TotalCapacity() > rounded_new_capacity;) {
+      Page* current_page = page;
+      page = page->next_page();
+      if (current_page->allocated_bytes() == 0) {
+        ReleasePage(current_page);
+      }
+    }
+  }
+}
+
+void PagedSpaceForNewSpace::EvacuatePrologue() { FreeLinearAllocationArea(); }
+
+void PagedSpaceForNewSpace::UpdateInlineAllocationLimit(size_t size_in_bytes) {
+  PagedSpaceBase::UpdateInlineAllocationLimit(size_in_bytes);
+}
+
+bool PagedSpaceForNewSpace::AddFreshPage() {
+  if (TotalCapacity() >= MaximumCapacity()) return false;
+  if (!Expand()) return false;
+  return true;
+}
+
+void PagedSpaceForNewSpace::NotifyGcEnd() {
+  // Reset `allocated_linear_areas_` to the remaining current linear area.
+  allocated_linear_areas_ = limit() - top();
+}
+
+bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
+  if (TotalCapacity() < initial_capacity_) {
+    if (!GrowToCapacity(initial_capacity_)) return false;
+  }
+  DCHECK_LE(initial_capacity_, TotalCapacity());
+  return true;
+}
+
+// -----------------------------------------------------------------------------
+// PagedNewSpace implementation
+
+PagedNewSpace::PagedNewSpace(Heap* heap, size_t initial_capacity,
+                             size_t max_capacity,
+                             LinearAllocationArea* allocation_info)
+    : NewSpace(heap, allocation_info),
+      paged_space_(heap, initial_capacity, max_capacity, allocation_info_,
+                   linear_area_original_data_) {}
+
+PagedNewSpace::~PagedNewSpace() {
+  // Tears down the space.  Heap memory was not allocated by the space, so it
+  // is not deallocated here.
+  allocation_info_->Reset(kNullAddress, kNullAddress);
+
+  paged_space_.TearDown();
+}
+
+#ifdef VERIFY_HEAP
+// We do not use the SemiSpaceObjectIterator because verification doesn't assume
+// that it works (it depends on the invariants we are checking).
+void PagedNewSpace::Verify(Isolate* isolate) const {
+  const Page* first_page = paged_space_.first_page();
+
+  VerifyImpl(isolate, first_page, first_page->area_start());
+
+  // Check paged-spaces.
+  VerifyPointersVisitor visitor(heap());
+  paged_space_.Verify(isolate, &visitor);
+}
+#endif  // VERIFY_HEAP
 
 }  // namespace internal
 }  // namespace v8
