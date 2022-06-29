@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33c8e81_20c2d186",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 0,
+      "message": "Please keep this assert in order to not forget to update the accessor if the field definition changes.",
+      "revId": "6e5941d524fba8dbebf27e8eebf25b207c7e8950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

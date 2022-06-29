@@ -16,6 +16,126 @@
       "message": "ptal",
       "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9d5108_935c7f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1abd8c7_a8806073",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "While you are here: ..._UINT16_FIELD.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 22,
+        "endLine": 1277,
+        "endChar": 27
+      },
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bb9280_9058e7b8",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "I think we can remove these two DCHECKs assuming that it\u0027s ok if setting the age flag to bigger value will disable the ageing.\nAlso, kMaxUint16.",
+      "range": {
+        "startLine": 1282,
+        "startChar": 35,
+        "endLine": 1282,
+        "endChar": 44
+      },
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975883da_e4c20b39",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 1285,
+        "startChar": 16,
+        "endLine": 1285,
+        "endChar": 21
+      },
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000fa86c_2ebbd9c3",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "Since we are not using the setter maybe it\u0027s worth adding the same checks as in set_bytecode_age() or removing them from there too.",
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032cc4fe_6a02f587",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-06-29T10:52:28Z",
+      "side": 1,
+      "message": "Nit: ?",
+      "revId": "78f30bc311782cf391503b21b9200365b2cf90eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
