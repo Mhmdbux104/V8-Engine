@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f0e627_96ee6c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-29T12:34:06Z",
+      "side": 1,
+      "message": "LGTM with a suggestion.",
+      "revId": "8d8d2695b88e0d07ca8097aebdbd5d0fb96a40ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7db7b05_63954a49",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5849,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-29T12:34:06Z",
+      "side": 1,
+      "message": "slight simplification possibility:\n```\n  VALIDATE(array.type.is_object_reference() \u0026\u0026 array.type.has_index())) {\n    uint32_t ref_index \u003d array.type.ref_index();\n```\n\n(and I\u0027d probably fold the next two `VALIDATE` using `\u0026\u0026` as well to reduce nesting, but that\u0027s up to you).",
+      "range": {
+        "startLine": 5846,
+        "startChar": 8,
+        "endLine": 5849,
+        "endChar": 51
+      },
+      "revId": "8d8d2695b88e0d07ca8097aebdbd5d0fb96a40ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
