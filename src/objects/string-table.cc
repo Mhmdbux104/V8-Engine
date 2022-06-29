@@ -451,6 +451,13 @@ void SetInternalizedReference(Isolate* isolate, String string,
                                      String::HashFieldType::kForwardingIndex),
         kReleaseStore);
   } else {
+    if (V8_UNLIKELY(FLAG_always_use_string_forwarding_table)) {
+      // It is possible that the string has a forwarding index (the string was
+      // externalized after it had it's forwarding index set). Overwrite the
+      // hash field to avoid having a ThinString with a forwarding index.
+      DCHECK(string.IsExternalString());
+      string.set_raw_hash_field(internalized.raw_hash_field());
+    }
     string.MakeThin(isolate, internalized);
   }
 }
