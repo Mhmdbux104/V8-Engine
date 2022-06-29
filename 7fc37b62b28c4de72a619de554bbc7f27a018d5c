@@ -16,6 +16,24 @@
       "message": "Sorry for delay, haven\u0027t had cycles yet. Do you have a fix for the assertion failures on the trybots in the meantime?",
       "revId": "7fc37b62b28c4de72a619de554bbc7f27a018d5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3813be56_b4b6b774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-06-29T08:13:20Z",
+      "side": 1,
+      "message": "I forgot I change the parser interface to optional and should not call pending_exception that way now.",
+      "parentUuid": "5efc88bd_bb6896c3",
+      "revId": "7fc37b62b28c4de72a619de554bbc7f27a018d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
