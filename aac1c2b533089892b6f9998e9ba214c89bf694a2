@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e26919_3ff24da4",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-29T19:03:29Z",
+      "side": 0,
+      "message": "This binary search (over a sorted array) and the one in line 135 below is the key thing this CL gets rid of.",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "aac1c2b533089892b6f9998e9ba214c89bf694a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
