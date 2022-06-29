@@ -2586,6 +2586,26 @@ double cosh(double x) {
   return huge * huge;
 }
 
+/* This is a helper function for pow(double, double). It is fast path for
+ * Math.pow when exponent is small posive integer ([0..100]). By adding this
+ * fast path, the result of Math.pow and exponentiation operator with small
+ * positive integer exponent from TurboFan and other baseline tiers will be
+ * consistent as they share almost the save algorithm.
+ */
+double pow(double x, int y) {
+  double result = 1.0;
+  while (y >= 0 && y <= 1000) {
+    if (y == 0) {
+      return result;
+    } else if (y & 1) {
+      result = x * result;
+    }
+    y /= 2;
+    x *= x;
+  }
+  UNREACHABLE();
+}
+
 /*
  * ES2019 Draft 2019-01-02 12.6.4
  * Math.pow & Exponentiation Operator
@@ -2693,18 +2713,16 @@ double pow(double x, double y) {
    * yisint = 2 ... y is an even int
    */
   yisint = 0;
-  if (hx < 0) {
-    if (iy >= 0x43400000) {
-      yisint = 2; /* even integer y */
-    } else if (iy >= 0x3ff00000) {
-      k = (iy >> 20) - 0x3ff; /* exponent */
-      if (k > 20) {
-        j = ly >> (52 - k);
-        if ((j << (52 - k)) == static_cast<int>(ly)) yisint = 2 - (j & 1);
-      } else if (ly == 0) {
-        j = iy >> (20 - k);
-        if ((j << (20 - k)) == iy) yisint = 2 - (j & 1);
-      }
+  if (iy >= 0x43400000) {
+    yisint = 2; /* even integer y */
+  } else if (iy >= 0x3ff00000) {
+    k = (iy >> 20) - 0x3ff; /* exponent */
+    if (k > 20) {
+      j = ly >> (52 - k);
+      if ((j << (52 - k)) == static_cast<int>(ly)) yisint = 2 - (j & 1);
+    } else if (ly == 0) {
+      j = iy >> (20 - k);
+      if ((j << (20 - k)) == iy) yisint = 2 - (j & 1);
     }
   }
 
@@ -2757,6 +2775,12 @@ double pow(double x, double y) {
   /* (x<0)**(non-int) is NaN */
   if ((n | yisint) == 0) {
     return std::numeric_limits<double>::signaling_NaN();
+  }
+
+  /* y is small positive int */
+  if (yisint != 0 && (hy > 0 && y < 1000)) {
+    int exp = std::round(y);
+    return pow(x, exp);
   }
 
   s = one; /* s (sign of result -ve**odd) = -1 else = 1 */

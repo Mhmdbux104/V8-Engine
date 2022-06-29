@@ -25,7 +25,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-// Flags: --allow-natives-syntax
+// Flags: --allow-natives-syntax --turbofan
 // Tests the special cases specified by ES 15.8.2.13
 
 function test() {
@@ -172,3 +172,135 @@ test();
 test();
 %OptimizeFunctionOnNextCall(test);
 test();
+
+test_cases = [
+    // Test cases from the function test above.
+    // The correctness of Math.pow(constant, constant) is confirmed.
+    // Further check the result when pow is expanded by TurboFan.
+    [2,  2, Math.pow(2, 2)],
+    [2,  31, Math.pow(2, 31)],
+    [2,  -2, Math.pow(2, -2)],
+    [2,  -4, Math.pow(2, -4)],
+    [1,  100, Math.pow(1, 100)],
+    [0,  1000, Math.pow(0, 1000)],
+    [2,  NaN, Math.pow(2, NaN)],
+    [+0,  NaN, Math.pow(+0, NaN)],
+    [-0,  NaN, Math.pow(-0, NaN)],
+    [Infinity,  NaN, Math.pow(Infinity, NaN)],
+    [-Infinity,  NaN, Math.pow(-Infinity, NaN)],
+    [NaN,  +0, Math.pow(NaN, +0)],
+    [NaN,  -0, Math.pow(NaN, -0)],
+    [NaN,  NaN, Math.pow(NaN, NaN)],
+    [NaN,  2.2, Math.pow(NaN, 2.2)],
+    [NaN,  1, Math.pow(NaN, 1)],
+    [NaN,  -1, Math.pow(NaN, -1)],
+    [NaN,  -2.2, Math.pow(NaN, -2.2)],
+    [NaN,  Infinity, Math.pow(NaN, Infinity)],
+    [NaN,  -Infinity, Math.pow(NaN, -Infinity)],
+    [1.1,  Infinity, Math.pow(1.1, Infinity)],
+    [-1.1,  Infinity, Math.pow(-1.1, Infinity)],
+    [2,  Infinity, Math.pow(2, Infinity)],
+    [-2,  Infinity, Math.pow(-2, Infinity)],
+    [1.1,  -Infinity, Math.pow(1.1, -Infinity)],
+    [-1.1,  -Infinity, Math.pow(-1.1, -Infinity)],
+    [2,  -Infinity, Math.pow(2, -Infinity)],
+    [-2,  -Infinity, Math.pow(-2, -Infinity)],
+    [1,  Infinity, Math.pow(1, Infinity)],
+    [1,  -Infinity, Math.pow(1, -Infinity)],
+    [-1,  Infinity, Math.pow(-1, Infinity)],
+    [-1,  -Infinity, Math.pow(-1, -Infinity)],
+    [0.1,  Infinity, Math.pow(0.1, Infinity)],
+    [-0.1,  Infinity, Math.pow(-0.1, Infinity)],
+    [0.999,  Infinity, Math.pow(0.999, Infinity)],
+    [-0.999,  Infinity, Math.pow(-0.999, Infinity)],
+    [0.1,  -Infinity, Math.pow(0.1, -Infinity)],
+    [-0.1,  -Infinity, Math.pow(-0.1, -Infinity)],
+    [0.999,  -Infinity, Math.pow(0.999, -Infinity)],
+    [-0.999,  -Infinity, Math.pow(-0.999, -Infinity)],
+    [Infinity,  0.1, Math.pow(Infinity, 0.1)],
+    [Infinity,  2, Math.pow(Infinity, 2)],
+    [Infinity,  -0.1, Math.pow(Infinity, -0.1)],
+    [Infinity,  -2, Math.pow(Infinity, -2)],
+    [-Infinity,  3, Math.pow(-Infinity, 3)],
+    [-Infinity,  13, Math.pow(-Infinity, 13)],
+    [-Infinity,  3.1, Math.pow(-Infinity, 3.1)],
+    [-Infinity,  2, Math.pow(-Infinity, 2)],
+    [-Infinity,  -3, Math.pow(-Infinity, -3)],
+    [-Infinity,  -13, Math.pow(-Infinity, -13)],
+    [-Infinity,  -3.1, Math.pow(-Infinity, -3.1)],
+    [-Infinity,  -2, Math.pow(-Infinity, -2)],
+    [+0,  1.1, Math.pow(+0, 1.1)],
+    [+0,  2, Math.pow(+0, 2)],
+    [+0,  -1.1, Math.pow(+0, -1.1)],
+    [+0,  -2, Math.pow(+0, -2)],
+    [-0,  3, Math.pow(-0, 3)],
+    [-0,  13, Math.pow(-0, 13)],
+    [-0,  3.1, Math.pow(-0, 3.1)],
+    [-0,  2, Math.pow(-0, 2)],
+    [-0,  -3, Math.pow(-0, -3)],
+    [-0,  -13, Math.pow(-0, -13)],
+    [-0,  -3.1, Math.pow(-0, -3.1)],
+    [-0,  -2, Math.pow(-0, -2)],
+    [-0.00001,  1.1, Math.pow(-0.00001, 1.1)],
+    [-0.00001,  -1.1, Math.pow(-0.00001, -1.1)],
+    [-1.1,  1.1, Math.pow(-1.1, 1.1)],
+    [-1.1,  -1.1, Math.pow(-1.1, -1.1)],
+    [-2,  1.1, Math.pow(-2, 1.1)],
+    [-2,  -1.1, Math.pow(-2, -1.1)],
+    [-1000,  1.1, Math.pow(-1000, 1.1)],
+    [-1000,  -1.1, Math.pow(-1000, -1.1)],
+    [-0,  0.5, Math.pow(-0, 0.5)],
+    [-0,  0.6, Math.pow(-0, 0.6)],
+    [-0,  1, Math.pow(-0, 1)],
+    [-0,  10000000001, Math.pow(-0, 10000000001)],
+    [-0,  -0.5, Math.pow(-0, -0.5)],
+    [-0,  -0.6, Math.pow(-0, -0.6)],
+    [-0,  -1, Math.pow(-0, -1)],
+    [-0,  -10000000001, Math.pow(-0, -10000000001)],
+    [16,  0.5, Math.pow(16, 0.5)],
+    [-16,  0.5, Math.pow(-16, 0.5)],
+    [16,  -0.5, Math.pow(16, -0.5)],
+    [-16,  -0.5, Math.pow(-16, -0.5)],
+    [2,  Math.sqrt(9), Math.pow(2, Math.sqrt(9))],
+    [null,  null, Math.pow(null, null)],
+    [void 0,  void 0, Math.pow(void 0, void 0)],
+    [true,  false, Math.pow(true, false)],
+    [false,  true, Math.pow(false, true)],
+    [-Infinity,  Infinity, Math.pow(-Infinity, Infinity)],
+    [-Infinity,  -Infinity, Math.pow(-Infinity, -Infinity)],
+    [0,  0, Math.pow(0, 0)],
+    [0,  Infinity, Math.pow(0, Infinity)],
+    [NaN,  0.5, Math.pow(NaN, 0.5)],
+    [NaN,  -0.5, Math.pow(NaN, -0.5)],
+    [1, NaN, NaN],
+
+    // Addtional tests on consistency of double results.
+    [5, 42, Math.pow(5, 42)],
+    [17, 52, Math.pow(17, 52)],
+    [376.76522764377296, 10, Math.pow(376.76522764377296, 10)],
+    [53.70901164133102, 50.0, Math.pow(53.70901164133102, 50.0)],
+    [11, 114, Math.pow(11, 114)],
+ ]
+
+function test_optimized(base, exp, expected_result) {
+  var result = Math.pow(base, exp);
+  assertEquals(result, expected_result);
+  return result;
+}
+
+%PrepareFunctionForOptimization(test_optimized);
+test_optimized(1, 2, Math.pow(1, 2));
+%OptimizeFunctionOnNextCall(test_optimized);
+test_cases.forEach((testcase)=>{
+  test_optimized(testcase[0], testcase[1], testcase[2]);
+});
+
+// Tests from Sputnik S8.5_A13_T1.
+assertTrue(
+    (1*((test_optimized(2,53,Math.pow(2,53)))-1)*(test_optimized(2,-1074, Math.pow(2, -1074)))) === 4.4501477170144023e-308);
+assertTrue(
+    (1*(test_optimized(2,52, Math.pow(2,52)))*(test_optimized(2,-1074, Math.pow(2, -1074)))) === 2.2250738585072014e-308);
+assertTrue(
+    (-1*(test_optimized(2,52, Math.pow(2,52))*(test_optimized(2,-1074, Math.pow(2, -1074)))) === -2.2250738585072014e-308));
+
+assertOptimized(test_optimized);
