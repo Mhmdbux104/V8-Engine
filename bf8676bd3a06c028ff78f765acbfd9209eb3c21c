@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fe1ba10_c61ae594",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-29T20:51:42Z",
+      "side": 1,
+      "message": "A memset, you mean? Seemed more brittle that way because this does different things dependnig on the type of the TA. Undefined coerces to 0 for integer, non-BigInt TAs, coerces to NaN for float TAs, and throws on BigInt TAs.\n\nGiven that this only happens when there\u0027s evil shrinking during param conversion, the slow set doesn\u0027t seem that bad.",
+      "parentUuid": "bb0d65e6_627260b1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb99713_f82773e3",
         "filename": "src/builtins/typed-array-to-spliced.tq",
         "patchSetId": 3
@@ -77,6 +101,30 @@
       "writtenOn": "2022-06-29T09:18:26Z",
       "side": 1,
       "message": "Is it necessary to gather the converted values in this auxiliary list (as opposed to doing the conversion, if needed, when setting the data in the TA)?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f81f60_8b790730",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-29T20:51:42Z",
+      "side": 1,
+      "message": "Good catch! It used to be you had to use an intermediate list because there was a spec bug that converted the items before it converted the lengths, meaning we didn\u0027t know the size of the copy at the point of doing the conversion. With https://github.com/tc39/proposal-change-array-by-copy/pull/91 landed we can now directly store into the copy.",
+      "parentUuid": "cccc7016_dd4446d1",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -123,6 +171,30 @@
       "writtenOn": "2022-06-29T09:18:26Z",
       "side": 1,
       "message": "This logic is pretty complex, is it worth it? Would it be an option to throw if the reloaded length is smaller (i.e., how badly would people oppose speccing it that way, if we brought the argument \"this adds a lot of code and none of it is practically useful\")?",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7678f3b_3a459c06",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-29T20:51:42Z",
+      "side": 1,
+      "message": "Good question, though in this case part of the reason the complexity exists is how I\u0027ve chosen to structure it. We could have a straightforward implementation of the spec algorithm here, with a bounds check on every element copy, that is much less complex, when the `reloadedLength !\u003d originallength`, would that be preferable?\n\nMy preference is that we don\u0027t throw on shrinks. Outside of copyWithin, which needs to preserve bit patterns during the copy, TA methods are of the pattern of \"validate up front, then do Get/Set\", which means shrinks and detaches implies reading undefined. If we had chosen to try to do the (probably web incompat) thing of throwing on detaches, then I\u0027d be more open to also throwing on shrinking. But since we chose to follow web reality and spec that Gets on detached/OOB TAs return undefined instead of throw, it would be strange to throw on shrinks.",
+      "parentUuid": "bb4d0c38_505669d6",
       "range": {
         "startLine": 136,
         "startChar": 29,
