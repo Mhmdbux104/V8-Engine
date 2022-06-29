@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c474a77_4e49de0c",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2022-06-29T15:34:59Z",
+      "side": 1,
+      "message": "Here and above, this means that it is a breaking change to remove or reorder these flags (because this data is persisted to disk by Chromium browsers, e.g., in IndexedDB, and so can be read by subsequent versions of V8/Chromium), and it requires that the validation logic be kept up to date to make any new flags added to JSDataView or JSTypedArray safe.\n\nSuggest evolving this logic to store only the particular flags of interest to the serializer and to construct the bit field explicitly from the serialized data rather than copying a value from an untrusted source directly in. (This won\u0027t be entirely trivial to do if this has already shipped, but should still be possible.)",
+      "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
