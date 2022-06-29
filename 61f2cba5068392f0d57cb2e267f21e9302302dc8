@@ -105,6 +105,24 @@
       "parentUuid": "3cce5d25_9e97d65f",
       "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc63000_5e50eaba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530671
+      },
+      "writtenOn": "2022-06-29T17:06:09Z",
+      "side": 1,
+      "message": "I guess it was either it\u0027s a failure on old version.\n\nBecause the latest `v8_linux64_perfetto_dbg_ng` seems to be passed on \"perfetto roll\" CL:\n\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_perfetto_dbg_ng/b8810462200756223585/overview\n\nhttps://crrev.com/c/3721615\n\nAnother noticeable thing is : The name of green not is `v8_linux64_perfetto_dbg_ng` and the name of red bot is `v8_linux64_perfetto_dbg_ng_triggered`\n ( i.e. there is `_triggered` at the end).\n\nNot sure what is difference among these two bots...",
+      "parentUuid": "8bb05f54_096512e7",
+      "revId": "61f2cba5068392f0d57cb2e267f21e9302302dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
