@@ -4962,17 +4962,16 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
     chunk->ReleaseInvalidatedSlots<OLD_TO_SHARED>();
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
-        chunk, [this](SlotType slot_type, Address slot) {
-          // Using UpdateStrongSlot is OK here, because there are no weak
-          // typed slots.
-          PtrComprCageBase cage_base = heap_->isolate();
-          return UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
-                return UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base,
-                                                                slot);
-              });
-        });
+    RememberedSet<OLD_TO_SHARED>::IterateTyped(chunk, [this](SlotType slot_type,
+                                                             Address slot) {
+      // Using UpdateStrongSlot is OK here, because there are no weak
+      // typed slots.
+      PtrComprCageBase cage_base = heap_->isolate();
+      return UpdateTypedSlotHelper::UpdateTypedSlot(
+          heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
+            return UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+          });
+    });
   }
 
 #ifdef VERIFY_HEAP
@@ -5424,6 +5423,23 @@ class YoungGenerationMarkingVisitor final
 void MinorMarkCompactCollector::SetUp() {}
 
 void MinorMarkCompactCollector::TearDown() {}
+
+void MinorMarkCompactCollector::StartMarking() {
+  // TODO(bettscheider)
+}
+
+bool MinorMarkCompactCollector::StartCompaction(StartCompactionMode mode) {
+  // TODO(bettscheider)
+  return true;
+}
+
+void MinorMarkCompactCollector::VisitObject(HeapObject obj) {
+  // TODO(bettscheider)
+}
+
+void MinorMarkCompactCollector::RevisitObject(HeapObject obj) {
+  // TODO(bettscheider)
+}
 
 // static
 constexpr size_t MinorMarkCompactCollector::kMaxParallelTasks;
