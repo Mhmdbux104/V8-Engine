@@ -16,6 +16,23 @@
       "message": "PTAL, I noticed this while writing tests for Array-change-by-copy.",
       "revId": "756be6ff3418b0a62382468d88aab75c839d74cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5907f936_2987c814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-29T08:19:11Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!",
+      "revId": "756be6ff3418b0a62382468d88aab75c839d74cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
