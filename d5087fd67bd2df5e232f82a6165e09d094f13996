@@ -88,6 +88,24 @@
       "parentUuid": "11e03f04_1c3bf3ef",
       "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3365eb96_82f81b57",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-29T23:41:26Z",
+      "side": 1,
+      "message": "Sorry, I realize that my question was wrongly worded, there were two points that I should have separated out. \n1. The test boils down to return WASM_I32_AND(LoadResult, 0), In this case, I feel like protected or not, and AND operation with 0 should eliminate loads, protected or not. I didn\u0027t understand what you meant about the program being semantically different.\n2. A more general question for +tebbi@ was pointers for what sorts of optimizations may be allowed on protected memory operations",
+      "parentUuid": "f47b66f9_e2fef77d",
+      "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
