@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL.",
       "revId": "b6b47b6815d5d07007c60c42fba22a3cfb0bd13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ee2504_6df6f2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-29T13:56:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b6b47b6815d5d07007c60c42fba22a3cfb0bd13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
