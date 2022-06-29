@@ -463,6 +463,13 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
     PrintF("[Deserializing from %d bytes took %0.3f ms]\n", length, ms);
   }
 
+  Handle<Script> script(Script::cast(result->script()), isolate);
+  SharedFunctionInfo::ScriptIterator iter(isolate, *script);
+  for (SharedFunctionInfo info = iter.Next(); !info.is_null();
+       info = iter.Next()) {
+    info.set_deserialized(true);
+  }
+
   FinalizeDeserialization(isolate, result, timer);
 
   return scope.CloseAndEscape(result);
@@ -558,6 +565,11 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::FinishOffThreadDeserialize(
   // Fix up the script list to include the newly deserialized script.
   Handle<WeakArrayList> list = isolate->factory()->script_list();
   for (Handle<Script> script : data.scripts) {
+    SharedFunctionInfo::ScriptIterator iter(isolate, *script);
+    for (SharedFunctionInfo info = iter.Next(); !info.is_null();
+         info = iter.Next()) {
+      info.set_deserialized(true);
+    }
     DCHECK(data.persistent_handles->Contains(script.location()));
     list =
         WeakArrayList::AddToEnd(isolate, list, MaybeObjectHandle::Weak(script));
