@@ -16,6 +16,24 @@
       "message": "Please keep this assert in order to not forget to update the accessor if the field definition changes.",
       "revId": "6e5941d524fba8dbebf27e8eebf25b207c7e8950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab0404f_c53b4fe7",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-06-29T12:16:19Z",
+      "side": 0,
+      "message": "I don\u0027t think we need them since we now return a uint16_t. It should be obvious from that (and that\u0027s close to the torque field size validation)",
+      "parentUuid": "b33c8e81_20c2d186",
+      "revId": "6e5941d524fba8dbebf27e8eebf25b207c7e8950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
