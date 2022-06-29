@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "685af698_acc6f95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-29T08:01:21Z",
+      "side": 1,
+      "message": "s ",
+      "revId": "f6e18e9adadbee5b5f0f11d4148916ac4d3b111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9961e434_8e6d8e51",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-06-29T00:05:10Z",
       "side": 1,
       "message": "Should this be checking for V8_SANDBOXED_POINTERS rather than V8_ENABLE_SANDBOX?",
+      "revId": "f6e18e9adadbee5b5f0f11d4148916ac4d3b111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f354b14a_c35d65f4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8005,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-06-29T08:01:21Z",
+      "side": 1,
+      "message": "V8_SANDBOXED_POINTERS is about to be merged into V8_ENABLE_SANDBOX (the sandbox has essentially no security benefit without sandboxed pointers) and is already automatically enabled in BUILD.gn when the sandbox is on (https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d508), so this was meant to be V8_ENABLE_SANDBOX to prepare for that. If this is causing problems, generally the two options are to move all ArrayBuffers into V8\u0027s sandbox (e.g. with an ArrayBuffer allocator like this one: https://source.chromium.org/chromium/chromium/src/+/main:gin/array_buffer.h;l\u003d22) or to disable the sandbox completely (v8_enable_sandbox \u003d false).",
+      "parentUuid": "9961e434_8e6d8e51",
       "revId": "f6e18e9adadbee5b5f0f11d4148916ac4d3b111e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
