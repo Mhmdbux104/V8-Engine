@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9961e434_8e6d8e51",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8005,
+      "author": {
+        "id": 1115629
+      },
+      "writtenOn": "2022-06-29T00:05:10Z",
+      "side": 1,
+      "message": "Should this be checking for V8_SANDBOXED_POINTERS rather than V8_ENABLE_SANDBOX?",
+      "revId": "f6e18e9adadbee5b5f0f11d4148916ac4d3b111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
