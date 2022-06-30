@@ -954,7 +954,8 @@ void Serializer::ObjectSerializer::VisitCodePointer(HeapObject host,
 void Serializer::ObjectSerializer::OutputExternalReference(
     Address target, int target_size, bool sandboxify, ExternalPointerTag tag) {
   DCHECK_LE(target_size, sizeof(target));  // Must fit in Address.
-  DCHECK_IMPLIES(sandboxify, tag != kExternalPointerNullTag);
+  DCHECK_IMPLIES(V8_SANDBOXED_EXTERNAL_POINTERS_BOOL,
+                 tag != kExternalPointerNullTag);
   ExternalReferenceEncoder::Value encoded_reference;
   bool encoded_successfully;
 
@@ -978,21 +979,21 @@ void Serializer::ObjectSerializer::OutputExternalReference(
     sink_->Put(FixedRawDataWithSize::Encode(size_in_tagged), "FixedRawData");
     sink_->PutRaw(reinterpret_cast<byte*>(&target), target_size, "Bytes");
   } else if (encoded_reference.is_from_api()) {
-    if (V8_SANDBOXED_EXTERNAL_POINTERS_BOOL && sandboxify) {
+    if (V8_ENABLE_SANDBOX_BOOL && sandboxify) {
       sink_->Put(kSandboxedApiReference, "SandboxedApiRef");
     } else {
       sink_->Put(kApiReference, "ApiRef");
     }
     sink_->PutInt(encoded_reference.index(), "reference index");
   } else {
-    if (V8_SANDBOXED_EXTERNAL_POINTERS_BOOL && sandboxify) {
+    if (V8_ENABLE_SANDBOX_BOOL && sandboxify) {
       sink_->Put(kSandboxedExternalReference, "SandboxedExternalRef");
     } else {
       sink_->Put(kExternalReference, "ExternalRef");
     }
     sink_->PutInt(encoded_reference.index(), "reference index");
   }
-  if (V8_SANDBOXED_EXTERNAL_POINTERS_BOOL && sandboxify) {
+  if (V8_ENABLE_SANDBOX_BOOL && sandboxify) {
     sink_->PutInt(static_cast<uint32_t>(tag >> kExternalPointerTagShift),
                   "external pointer tag");
   }
@@ -1079,7 +1080,6 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
     Address value = slot.load(isolate(), tag);
     OutputExternalReference(value, kSystemPointerSize, true, tag);
     bytes_processed_so_far_ += kExternalPointerSize;
-
   } else {
     // Serialization of external references in other objects is handled
     // elsewhere or not supported.

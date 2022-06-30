@@ -171,10 +171,10 @@ int Deserializer<IsolateT>::WriteExternalPointer(ExternalPointerSlot dest,
                                                  Address value,
                                                  ExternalPointerTag tag) {
   DCHECK(!next_reference_is_weak_);
-  DCHECK(IsAligned(kExternalPointerSize, ExternalPointerSlot::kSlotDataSize));
-
   dest.init(main_thread_isolate(), value, tag);
-  return (kExternalPointerSize / ExternalPointerSlot::kSlotDataSize);
+  // ExternalPointers can only be written into HeapObject fields, therefore they
+  // cover (kExternalPointerSize / kTaggedSize) slots.
+  return (kExternalPointerSize / kTaggedSize);
 }
 
 namespace {
@@ -980,13 +980,12 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
     case kSandboxedExternalReference:
     case kExternalReference: {
       Address address = ReadExternalReferenceCase();
-      if (V8_SANDBOXED_EXTERNAL_POINTERS_BOOL &&
-          data == kSandboxedExternalReference) {
+      if (V8_ENABLE_SANDBOX_BOOL && data == kSandboxedExternalReference) {
         ExternalPointerTag tag = ReadExternalPointerTag();
         return WriteExternalPointer(slot_accessor.external_pointer_slot(),
                                     address, tag);
       } else {
-        DCHECK(!V8_SANDBOXED_EXTERNAL_POINTERS_BOOL);
+        DCHECK(!V8_ENABLE_SANDBOX_BOOL);
         return WriteAddress(slot_accessor.slot(), address);
       }
     }
@@ -1158,13 +1157,12 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
       } else {
         address = reinterpret_cast<Address>(NoExternalReferencesCallback);
       }
-      if (V8_SANDBOXED_EXTERNAL_POINTERS_BOOL &&
-          data == kSandboxedApiReference) {
+      if (V8_ENABLE_SANDBOX_BOOL && data == kSandboxedApiReference) {
         ExternalPointerTag tag = ReadExternalPointerTag();
         return WriteExternalPointer(slot_accessor.external_pointer_slot(),
                                     address, tag);
       } else {
-        DCHECK(!V8_SANDBOXED_EXTERNAL_POINTERS_BOOL);
+        DCHECK(!V8_ENABLE_SANDBOX_BOOL);
         return WriteAddress(slot_accessor.slot(), address);
       }
     }

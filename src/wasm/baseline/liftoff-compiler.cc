@@ -6704,17 +6704,10 @@ class LiftoffCompiler {
           wasm::ObjectAccess::ToTagged(WasmInternalFunction::kRefOffset),
           pinned);
 
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
       LOAD_INSTANCE_FIELD(temp.gp(), IsolateRoot, kSystemPointerSize, pinned);
       __ LoadExternalPointer(target.gp(), func_ref.gp(),
                              WasmInternalFunction::kForeignAddressOffset,
                              kForeignForeignAddressTag, temp.gp());
-#else
-      __ Load(target, func_ref.gp(), no_reg,
-              wasm::ObjectAccess::ToTagged(
-                  WasmInternalFunction::kForeignAddressOffset),
-              kPointerLoadType, pinned);
-#endif
 
       Label perform_call;
 

@@ -42,8 +42,8 @@ void ExternalPointerTable::Init(Isolate* isolate) {
 
   // Set up the special null entry. This entry must contain nullptr so that
   // empty EmbedderDataSlots represent nullptr.
-  static_assert(kNullExternalPointer == 0);
-  store(kNullExternalPointer, kNullAddress);
+  static_assert(kNullExternalPointerHandle == 0);
+  store(kNullExternalPointerHandle, kNullAddress);
 }
 
 void ExternalPointerTable::TearDown() {

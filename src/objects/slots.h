@@ -294,10 +294,11 @@ class ExternalPointerSlot
 
   inline void init(Isolate* isolate, Address value, ExternalPointerTag tag);
 
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  // When the sandbox is enabled, these slots store a handle to an entry in an
-  // ExternalPointerTable. These methods allow access to the underlying handle
-  // while the load/store methods below resolve the handle to the real pointer.
+#ifdef V8_ENABLE_SANDBOX
+  // When the external pointer is sandboxed, its slot stores a handle to an
+  // entry in an ExternalPointerTable. These methods allow access to the
+  // underlying handle while the load/store methods below resolve the handle to
+  // the real pointer.
   inline ExternalPointerHandle load_handle() const;
   inline void store_handle(ExternalPointerHandle handle) const;
 #endif
@@ -306,7 +307,7 @@ class ExternalPointerSlot
   inline void store(Isolate* isolate, Address value, ExternalPointerTag tag);
 
  private:
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+#ifdef V8_ENABLE_SANDBOX
   inline const ExternalPointerTable& GetExternalPointerTableForTag(
       const Isolate* isolate, ExternalPointerTag tag);
   inline ExternalPointerTable& GetExternalPointerTableForTag(
