@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e51a733_2dcdcca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T09:02:36Z",
+      "side": 1,
+      "message": "ptal.\n\nThis CL only implements the new new space based on PagedSpace and allocating LABs from a free list. Using it, integrating with MinorMC and sweeping would come in followup CLs.",
+      "revId": "81f2ead14617d17747ef35ac004e33ce3a25bc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
