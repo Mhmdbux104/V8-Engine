@@ -550,6 +550,12 @@ enum class StoreOrigin { kMaybeKeyed, kNamed };
 
 enum class TypeofMode { kInside, kNotInside };
 
+// Determine wether feedback vector is guranteed to be existant.
+enum class FeedbackVectorMode {
+  kNotGuranteedFeedbackVector,
+  kGuranteedFeedbackVector
+};
+
 // Enums used by CEntry.
 enum class SaveFPRegsMode { kIgnore, kSave };
 enum class ArgvMode { kStack, kRegister };

@@ -1100,7 +1100,8 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
   {
     Comment("key is unique name");
     StoreICParameters p(context, receiver, var_unique.value(), value, {},
-                        UndefinedConstant(), StoreICMode::kDefault);
+                        UndefinedConstant(), StoreICMode::kDefault,
+                        FeedbackVectorMode::kNotGuranteedFeedbackVector);
     ExitPoint direct_exit(this);
     EmitGenericPropertyStore(CAST(receiver), receiver_map, instance_type, &p,
                              &direct_exit, &slow, language_mode);
@@ -1178,7 +1179,8 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
       StoreICParameters p(context, receiver, name, value, slot,
                           UndefinedConstant(),
                           IsDefineNamedOwn() ? StoreICMode::kDefineNamedOwn
-                                             : StoreICMode::kDefault);
+                                             : StoreICMode::kDefault,
+                          FeedbackVectorMode::kNotGuranteedFeedbackVector);
       EmitGenericPropertyStore(CAST(receiver), receiver_map, instance_type, &p,
                                &miss);
     }
@@ -1200,7 +1202,8 @@ void KeyedStoreGenericAssembler::StoreProperty(TNode<Context> context,
                                                TNode<Object> value,
                                                LanguageMode language_mode) {
   StoreICParameters p(context, receiver, unique_name, value, {},
-                      UndefinedConstant(), StoreICMode::kDefault);
+                      UndefinedConstant(), StoreICMode::kDefault,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
 
   Label done(this), slow(this, Label::kDeferred);
   ExitPoint exit_point(this, [&](TNode<Object> result) { Goto(&done); });

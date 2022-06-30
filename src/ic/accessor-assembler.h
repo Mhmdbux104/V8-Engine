@@ -91,12 +91,14 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     LoadICParameters(
         TNode<Context> context, TNode<Object> receiver, TNode<Object> name,
         TNode<TaggedIndex> slot, TNode<HeapObject> vector,
+        FeedbackVectorMode vector_mode,
         base::Optional<TNode<Object>> lookup_start_object = base::nullopt)
         : context_(context),
           receiver_(receiver),
           name_(name),
           slot_(slot),
           vector_(vector),
+          vector_mode_(vector_mode),
           lookup_start_object_(lookup_start_object ? lookup_start_object.value()
                                                    : receiver) {}
 
@@ -125,12 +127,17 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
       return receiver_;
     }
 
+    bool IsGuranteedFeedbackVector() const {
+      return vector_mode_ == FeedbackVectorMode::kGuranteedFeedbackVector;
+    }
+
    private:
     TNode<Context> context_;
     TNode<Object> receiver_;
     TNode<Object> name_;
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
+    FeedbackVectorMode vector_mode_;
     base::Optional<TNode<Object>> lookup_start_object_;
   };
 
@@ -185,6 +192,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                     const LazyNode<TaggedIndex>& lazy_slot,
                     const LazyNode<Context>& lazy_context,
                     const LazyNode<Name>& lazy_name, TypeofMode typeof_mode,
+                    FeedbackVectorMode feedback_vector_mode,
                     ExitPoint* exit_point);
 
   // Specialized LoadIC for inlined bytecode handler, hand-tuned to omit frame
@@ -208,14 +216,15 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                       base::Optional<TNode<Object>> receiver,
                       TNode<Object> name, TNode<Object> value,
                       TNode<TaggedIndex> slot, TNode<HeapObject> vector,
-                      StoreICMode mode)
+                      StoreICMode mode, FeedbackVectorMode vector_mode)
         : context_(context),
           receiver_(receiver),
           name_(name),
           value_(value),
           slot_(slot),
           vector_(vector),
-          mode_(mode) {}
+          mode_(mode),
+          vector_mode_(vector_mode) {}
 
     TNode<Context> context() const { return context_; }
     TNode<Object> receiver() const { return receiver_.value(); }
@@ -223,6 +232,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<Object> value() const { return value_; }
     TNode<TaggedIndex> slot() const { return slot_; }
     TNode<HeapObject> vector() const { return vector_; }
+    FeedbackVectorMode vector_mode() const { return vector_mode_; }
 
     TNode<Object> lookup_start_object() const { return receiver(); }
 
@@ -237,6 +247,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     bool IsAnyDefineOwn() const {
       return IsDefineNamedOwn() || IsDefineKeyedOwn();
     }
+    bool IsGuranteedFeedbackVector() const {
+      return vector_mode_ == FeedbackVectorMode::kGuranteedFeedbackVector;
+    }
 
    private:
     TNode<Context> context_;
@@ -246,6 +259,39 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     StoreICMode mode_;
+    FeedbackVectorMode vector_mode_;
+  };
+
+  struct CloneObjectICParameters {
+    CloneObjectICParameters(TNode<Object> source, TNode<Smi> flags,
+                            TNode<TaggedIndex> slot, TNode<HeapObject> vector,
+                            TNode<Context> context,
+                            FeedbackVectorMode feedback_vector_mode)
+        : source_(source),
+          flags_(flags),
+          slot_(slot),
+          vector_(vector),
+          context_(context),
+          feedback_vector_mode_(feedback_vector_mode) {}
+
+    TNode<Object> source() const { return source_; }
+    TNode<Smi> flags() const { return flags_; }
+    TNode<TaggedIndex> slot() const { return slot_; }
+    TNode<HeapObject> vector() const { return vector_; }
+    TNode<Context> context() const { return context_; }
+
+    bool IsGuranteedFeedbackVector() const {
+      return feedback_vector_mode_ ==
+             FeedbackVectorMode::kGuranteedFeedbackVector;
+    }
+
+   private:
+    TNode<Object> source_;
+    TNode<Smi> flags_;
+    TNode<TaggedIndex> slot_;
+    TNode<HeapObject> vector_;
+    TNode<Context> context_;
+    FeedbackVectorMode feedback_vector_mode_;
   };
 
   enum class LoadAccessMode { kLoad, kHas };
@@ -332,6 +378,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void KeyedStoreIC(const StoreICParameters* p);
   void DefineKeyedOwnIC(const StoreICParameters* p);
   void StoreInArrayLiteralIC(const StoreICParameters* p);
+
+  void CloneObjectIC(const CloneObjectICParameters* p);
 
   // IC dispatcher behavior.
 

@@ -196,8 +196,9 @@ class InterpreterLoadGlobalAssembler : public InterpreterAssembler {
       return name;
     };
 
-    accessor_asm.LoadGlobalIC(maybe_feedback_vector, lazy_slot, lazy_context,
-                              lazy_name, typeof_mode, &exit_point);
+    accessor_asm.LoadGlobalIC(
+        maybe_feedback_vector, lazy_slot, lazy_context, lazy_name, typeof_mode,
+        FeedbackVectorMode::kNotGuranteedFeedbackVector, &exit_point);
   }
 };
 
