@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b26a747_d0521141",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 1,
+      "message": "Still used in run_perf.py and predictable_wrapper.py . Need to identify how those scripts are used and test them after deprecation update.",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 9
+      },
+      "revId": "c732aff1e3d521e880fe9bd39ab7b3dd80c22542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

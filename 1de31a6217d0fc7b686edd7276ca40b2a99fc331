@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfad681_f1e3eb60",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 1,
+      "message": "Some test suites will need the current context to correctly estimate the number of tests.",
+      "range": {
+        "startLine": 263,
+        "startChar": 50,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f43022e_95f63b9b",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 1,
+      "message": "We consolidated the \"indicators\" into one \"progress\" processor.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c37d98_389172ec",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 1,
+      "message": "We no longer assume a singular pool implementation.",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

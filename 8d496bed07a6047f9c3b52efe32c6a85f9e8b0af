@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791e1ed3_be39af18",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "This indirection does nothing for us. We will directly call TestSuite.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "8d496bed07a6047f9c3b52efe32c6a85f9e8b0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3efaf70_4495e30f",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "never used",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "8d496bed07a6047f9c3b52efe32c6a85f9e8b0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81479ba2_36e0458e",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "\"requirement\" propagation no longer needed as we just calculate the max value from all processors before passing it to the Executor.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "8d496bed07a6047f9c3b52efe32c6a85f9e8b0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3368f998_b7596b2a",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "Reducing the result in processors has no real impact.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "8d496bed07a6047f9c3b52efe32c6a85f9e8b0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d248f345_338cd7e2",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "unused",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "8d496bed07a6047f9c3b52efe32c6a85f9e8b0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

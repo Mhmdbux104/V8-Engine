@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4abdac_05e9db4f",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 41
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-06-30T12:47:52Z",
+      "side": 0,
+      "message": "Most calculations moved to BuildConfig class",
+      "range": {
+        "startLine": 642,
+        "startChar": 6,
+        "endLine": 642,
+        "endChar": 31
+      },
+      "revId": "21fe5e0fef941e3210c622724b6ee9079668ce29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
