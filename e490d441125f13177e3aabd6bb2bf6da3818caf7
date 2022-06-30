@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d623db26_afef743b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b04bc6_9e42f40d",
+      "range": {
+        "startLine": 2105,
+        "startChar": 0,
+        "endLine": 2105,
+        "endChar": 54
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40fb1910_5699d75e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8c35a8_1dacb923",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40fb1910_5699d75e",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f038028d_807d337c",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-24T17:08:33Z",
       "side": 1,
       "message": "nit: move down to the first use",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c546b5b6_3575d86b",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f038028d_807d337c",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -109,6 +181,54 @@
       "range": {
         "startLine": 155,
         "startChar": 1,
+        "endLine": 157,
+        "endChar": 58
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec7694f_e89fca88",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df35066_a1499ce0",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 58
+      },
+      "revId": "e490d441125f13177e3aabd6bb2bf6da3818caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8029cd_e145f79a",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adaa4ad8_3c491d6e",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
         "endLine": 157,
         "endChar": 58
       },

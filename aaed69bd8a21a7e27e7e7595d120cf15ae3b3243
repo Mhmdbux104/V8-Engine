@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c0497c_bac7a53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-06-30T15:41:18Z",
+      "side": 1,
+      "message": "Reworked the implementation following the comments:\n- Now we have the (renamed) class IsolateLoadScriptData, that wraps all the access to the pending scripts information (and already emited scripts).\n- Access to the mutex is hidden inside, in static methods for accessing both the map and the mutex. This simplifies the rest of the code.\n- Higher level methods added, describing the purpose of the operations. No more crypic task id handling.\n- Added some comments in the most tricky parts of the code. Specially the one explaining why we try to log on running scripts.",
+      "revId": "aaed69bd8a21a7e27e7e7595d120cf15ae3b3243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
