@@ -106,6 +106,24 @@
       "parentUuid": "f47b66f9_e2fef77d",
       "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdb3fb1_c931f9a7",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-06-30T11:30:37Z",
+      "side": 1,
+      "message": "I just have a general question: Why did we merge the load together with the bounds check? If they were separate operations, then it would be easier to eliminate and optimize them I\u0027d think.",
+      "parentUuid": "3365eb96_82f81b57",
+      "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
