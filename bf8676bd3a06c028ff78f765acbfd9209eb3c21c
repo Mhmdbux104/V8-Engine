@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b2dd9d_087b8cbb",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T00:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb99713_f82773e3",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cccc7016_dd4446d1",
@@ -148,6 +172,30 @@
       "writtenOn": "2022-06-29T09:18:26Z",
       "side": 1,
       "message": "These computations are pretty complex! Would it be reasonable to add an assert the secondPartLen is also source length (the non-related one)  - secondPartStartInSrc?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 60
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01539d3_15009d49",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T00:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6492a356_d0b8e2d1",
       "range": {
         "startLine": 120,
         "startChar": 4,
@@ -219,6 +267,30 @@
       "side": 1,
       "message": "To clarify, I\u0027m saying we can have a `reloadedLength !\u003d originalLength` slow path continuation that does the naive spec algorithm.",
       "parentUuid": "e7678f3b_3a459c06",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e82e330_066c49d6",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T00:29:33Z",
+      "side": 1,
+      "message": "The newest PS has the slow path idea, do you think it\u0027s any easier to understand?",
+      "parentUuid": "9ba24123_95c88a74",
       "range": {
         "startLine": 136,
         "startChar": 29,
