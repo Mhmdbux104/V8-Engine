@@ -50,6 +50,24 @@
       "message": "Compared to the original version, before my crrev.com/c/3703837, this line seems to be missing now, at this point:\n```\nv-\u003eSynchronize(VisitorSynchronization::kStackRoots);\n```\nI\u0027m not sure if it\u0027s needed.",
       "revId": "b86ed4c5e014099275fb67021b81c5e285e49fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2724cf_e927a1eb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5091,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-30T07:59:22Z",
+      "side": 1,
+      "message": "Synchronization is needed for e.g. the snapshot (see callers of the regular roots visitor). I don\u0027t think this is needed here and wouldn\u0027t even know whether it works when including clients.\n\nWe can add this if it\u0027s needed at some point.",
+      "parentUuid": "46c7b2d3_acb95d39",
+      "revId": "b86ed4c5e014099275fb67021b81c5e285e49fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
