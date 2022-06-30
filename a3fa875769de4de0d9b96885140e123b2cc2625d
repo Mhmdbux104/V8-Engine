@@ -121,6 +121,24 @@
       "parentUuid": "9851734a_293b72fd",
       "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd6a994_6db3bf94",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-30T10:03:44Z",
+      "side": 1,
+      "message": "Thanks for the suggestion; the latest patch set implements it, ptal.\n\nAs we don\u0027t ship RAB / GSAB yet, the flags field should always be 0 currently and we\u0027re free to modify the representation, however, I used the same bit order as was in the JSArrayBufferView flags.",
+      "parentUuid": "feb1675d_e51ea096",
+      "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
