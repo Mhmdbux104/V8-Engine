@@ -33,6 +33,23 @@
       "message": "switching reviewers since camillo is ooo; leszeks wdyt?",
       "revId": "af7759b56bc762514b78f07c8eba29c40ae18b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe3fc50_5c1fdfe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Seems like a nice easy win for DX",
+      "revId": "af7759b56bc762514b78f07c8eba29c40ae18b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
