@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d5ecc5_a74e787f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:31:48Z",
+      "side": 1,
+      "message": "Note this is on main branch and has no effect on beta... I assume you meant to revert the one that was merged to beta? Or do you want to merge this revert?",
+      "revId": "db0f1dd4a1643dac2a193b890e7aac77d4bfaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
