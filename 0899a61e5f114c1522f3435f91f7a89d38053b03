@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9bf62c2_2d8698b8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:22:57Z",
+      "side": 1,
+      "message": "Yes",
+      "range": {
+        "startLine": 1997,
+        "startChar": 5,
+        "endLine": 1997,
+        "endChar": 28
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecebf552_23aeca5d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:22:57Z",
+      "side": 1,
+      "message": "I think we will need a safepoint here as well.",
+      "range": {
+        "startLine": 1998,
+        "startChar": 5,
+        "endLine": 1998,
+        "endChar": 15
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dca8d0d_8672a88b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:22:57Z",
+      "side": 1,
+      "message": "I think this is a good idea. +1",
+      "range": {
+        "startLine": 2341,
+        "startChar": 2,
+        "endLine": 2341,
+        "endChar": 65
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
