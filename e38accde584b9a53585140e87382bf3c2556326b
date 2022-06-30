@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921a6a6c_5b8cc663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T01:35:15Z",
+      "side": 1,
+      "message": "This is more of a rubberstamp because I don\u0027t really understand the spec changes either from the PRs.\n\nPhilip mentions the thing to note is that `ParseTemporalInstantString` no longer does the error checking. There\u0027s no change in this CL in `ParseTemporalInstantString` because with the checks removed from `ParseTemporalTimeZoneString`, there\u0027s nothing to do. Is that right?",
+      "revId": "e38accde584b9a53585140e87382bf3c2556326b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878662bb_41e7a617",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T01:35:15Z",
+      "side": 1,
+      "message": "What is this change for?",
+      "revId": "e38accde584b9a53585140e87382bf3c2556326b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
