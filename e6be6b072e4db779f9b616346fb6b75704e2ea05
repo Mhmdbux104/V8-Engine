@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "e6be6b072e4db779f9b616346fb6b75704e2ea05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdef162_60a1e690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T22:33:06Z",
+      "side": 1,
+      "message": "Nice, an easy one. :)",
+      "revId": "e6be6b072e4db779f9b616346fb6b75704e2ea05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
