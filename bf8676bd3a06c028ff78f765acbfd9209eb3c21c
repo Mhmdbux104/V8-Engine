@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25605d86_74100fa5",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-30T07:40:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fe1ba10_c61ae594",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb99713_f82773e3",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "The newest PS has the slow path idea, do you think it\u0027s any easier to understand?",
       "parentUuid": "9ba24123_95c88a74",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "bf8676bd3a06c028ff78f765acbfd9209eb3c21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01894e4_0065a95c",
+        "filename": "src/builtins/typed-array-to-spliced.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-06-30T07:40:24Z",
+      "side": 1,
+      "message": "I think the new version is easier to understand (although, the spec text is pretty hard to understand too but that\u0027s our baseline now) :) Thanks!",
+      "parentUuid": "4e82e330_066c49d6",
       "range": {
         "startLine": 136,
         "startChar": 29,
