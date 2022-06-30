@@ -103,6 +103,24 @@
       "parentUuid": "57ff1c58_a350c509",
       "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb1675d_e51ea096",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2022-06-30T02:56:35Z",
+      "side": 1,
+      "message": "Yes, I meant the `flags` bitfield on this line (and a similar line). If it\u0027s not yet shipped without flags, we should probably take the opportunity to do so in a more forward-compatible way.\n\nOne way we\u0027ve done elsewhere is to accept a series of tags representing flags to be set (with a \"done with modifiers\" tags). e.g. [resizable tag] [end tags] This scheme gives some natural forward compat without a global wire format bump.\n\nThis is of course not the only such scheme that is possible.",
+      "parentUuid": "9851734a_293b72fd",
+      "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
