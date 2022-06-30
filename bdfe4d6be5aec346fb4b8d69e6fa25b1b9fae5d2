@@ -50,6 +50,24 @@
       "message": "It would be nice to have newlines between functions. I just misread the code because of the missing newline.",
       "revId": "bdfe4d6be5aec346fb4b8d69e6fa25b1b9fae5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afad11e7_cdf94eab",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-06-30T15:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02517805_24f7c3e2",
+      "revId": "bdfe4d6be5aec346fb4b8d69e6fa25b1b9fae5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
