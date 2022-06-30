@@ -2940,6 +2940,7 @@ Handle<Context> Isolate::GetIncumbentContext() {
 
   // 2nd candidate: the last Context::Scope's incumbent context if any.
   if (top_backup_incumbent_scope()) {
+    FATAL("backup incumbent use");
     return Utils::OpenHandle(
         *top_backup_incumbent_scope()->backup_incumbent_context_);
   }
