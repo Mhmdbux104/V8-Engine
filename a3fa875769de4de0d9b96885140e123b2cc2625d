@@ -85,6 +85,24 @@
       "parentUuid": "0c474a77_4e49de0c",
       "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9851734a_293b72fd",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-06-30T01:09:37Z",
+      "side": 1,
+      "message": "Oh! I think you\u0027re referring to the serialization of the TypedArray\u0027s bitfield flags, not the runtime flags which this CL touches.\n\nOkay, now your suggestion makes sense to me. And yes indeed, in this case pulling out the flags and encoding them separately is more future-proof. This is only serialized now due to the `is_resizable` flag, so while this logic is shipped, it should only be observable if someone is persisting stuff to disk while passing `--harmony-rab-gsab` and using the not-yet-shipped JS feature. So it\u0027s probably fine to change. WDYT marja@?",
+      "parentUuid": "57ff1c58_a350c509",
+      "revId": "a3fa875769de4de0d9b96885140e123b2cc2625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
