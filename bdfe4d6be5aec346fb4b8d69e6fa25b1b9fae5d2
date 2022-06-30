@@ -16,6 +16,40 @@
       "message": "Chapter 2 in the disassembler series. PTAL.",
       "revId": "bdfe4d6be5aec346fb4b8d69e6fa25b1b9fae5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe81be11_60724fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-30T12:13:14Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "bdfe4d6be5aec346fb4b8d69e6fa25b1b9fae5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02517805_24f7c3e2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-06-30T12:13:14Z",
+      "side": 1,
+      "message": "It would be nice to have newlines between functions. I just misread the code because of the missing newline.",
+      "revId": "bdfe4d6be5aec346fb4b8d69e6fa25b1b9fae5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
