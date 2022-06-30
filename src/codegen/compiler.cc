@@ -52,6 +52,7 @@
 #include "src/objects/js-function-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/object-list-macros.h"
+#include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
 #include "src/parsing/parse-info.h"
@@ -68,6 +69,9 @@
 #include "src/maglev/maglev-concurrent-dispatcher.h"
 #include "src/maglev/maglev.h"
 #endif  // V8_ENABLE_MAGLEV
+
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -1746,9 +1750,334 @@ void BackgroundCompileTask::Run(
   persistent_handles_ = isolate->heap()->DetachPersistentHandles();
 }
 
+class ScriptMerger final : public ObjectVisitor {
+ public:
+  // old_script is a pre-existing script from the compilation cache.
+  // new_script is a newly compiled copy of the same script.
+  // This function merges compilation artifacts from new_script into old_script
+  // so that old_script ends up with as many compiled SharedFunctionInfos as
+  // possible. Returns the top-level SharedFunctionInfo to use.
+  static Handle<SharedFunctionInfo> MergeScripts(Isolate* isolate,
+                                                 Handle<Script> old_script,
+                                                 Handle<Script> new_script) {
+    // The new script should provide a top-level SharedFunctionInfo. This way,
+    // we can guarantee there is always something to return.
+    DCHECK(new_script->shared_function_infos()
+               .Get(kFunctionLiteralIdTopLevel)
+               .IsWeak());
+
+    ScriptMerger merger(isolate);
+    merger.MergeScriptsImpl(old_script, new_script, isolate);
+
+    MaybeObject maybe_toplevel_sfi =
+        old_script->shared_function_infos().Get(kFunctionLiteralIdTopLevel);
+    CHECK(maybe_toplevel_sfi.IsWeak());
+    return handle(
+        SharedFunctionInfo::cast(maybe_toplevel_sfi.GetHeapObjectAssumeWeak()),
+        isolate);
+  }
+
+  // ObjectVisitor implementation:
+  void VisitPointers(HeapObject host, ObjectSlot start,
+                     ObjectSlot end) override {
+    for (ObjectSlot current = start; current != end; ++current) {
+      Object obj = current.load(cage_base_);
+      if (obj.IsHeapObject()) {
+        HeapObject heap_obj = HeapObject::cast(obj);
+        HeapObject forward_obj = QueueVisitOrGetForwardingPointer(heap_obj);
+        if (!forward_obj.is_null()) {
+          current.store(forward_obj);
+          CONDITIONAL_WRITE_BARRIER(
+              host, static_cast<int>(current.address() - host.address()),
+              forward_obj, UPDATE_WRITE_BARRIER);
+        }
+      }
+    }
+  }
+  void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) override {
+    for (MaybeObjectSlot current = start; current != end; ++current) {
+      MaybeObject maybe_obj = current.load(cage_base_);
+      HeapObject obj;
+      bool is_weak = maybe_obj.IsWeak();
+      if (maybe_obj.GetHeapObject(&obj)) {
+        HeapObject forward_obj = QueueVisitOrGetForwardingPointer(obj);
+        if (!forward_obj.is_null()) {
+          MaybeObject value = MaybeObject::FromObject(forward_obj);
+          if (is_weak) value = MaybeObject::MakeWeak(value);
+          current.store(value);
+          CONDITIONAL_WEAK_WRITE_BARRIER(
+              host, static_cast<int>(current.address() - host.address()), value,
+              UPDATE_WRITE_BARRIER);
+        }
+      }
+    }
+  }
+
+  // The object graph for a newly compiled Script shouldn't yet contain any
+  // Code. If any of these functions are called, then that would indicate that
+  // the graph was not disjoint from the rest of the heap as expected.
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    UNREACHABLE();
+  }
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override { UNREACHABLE(); }
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+    UNREACHABLE();
+  }
+
+ private:
+  explicit ScriptMerger(Isolate* isolate)
+      : cage_base_(isolate),
+        local_heap_(LocalHeap::Current()
+                        ? LocalHeap::Current()
+                        : Isolate::Current()->main_thread_local_heap()) {
+    local_heap_->AddGCEpilogueCallback(UpdatePointersCallback, this);
+  }
+
+  ~ScriptMerger() {
+    local_heap_->RemoveGCEpilogueCallback(UpdatePointersCallback, this);
+  }
+
+  static void UpdatePointersCallback(void* merger) {
+    reinterpret_cast<ScriptMerger*>(merger)->UpdatePointers();
+  }
+
+  void MergeScriptsImpl(Handle<Script> old_script, Handle<Script> new_script,
+                        Isolate* main_thread_isolate) {
+    LocalHandleScope handle_scope(local_heap_);
+
+    // Follow-up work lists for the main thread:
+
+    // Bytecode for any SharedFunctionInfo that was found on the old script.
+    // Keeping these handles prevents flushing, and the main thread will un-age
+    // these bytecode arrays at the end of the merge.
+    std::vector<Handle<BytecodeArray>> preexisting_bytecode;
+
+    // New SharedFunctionInfos which are used because there was no corresponding
+    // SharedFunctionInfo in the old script. The main thread must:
+    // 1. Check whether the old script gained corresponding SharedFunctionInfos
+    //    for any of these, and if so, redo the merge.
+    // 2. Update the old script's list of SharedFunctionInfos to refer to these.
+    std::vector<Handle<SharedFunctionInfo>> used_new_sfis;
+
+    // Old SharedFunctionInfos which were not compiled, with new function_data
+    // and feedback_metadata from the corresponding new SharedFunctionInfo. If
+    // the old SharedFunctionInfo is still uncompiled when finishing, the main
+    // thread must set the two fields.
+    std::vector<std::tuple<Handle<SharedFunctionInfo>, Handle<Object>,
+                           Handle<FeedbackMetadata>>>
+        old_sfis_with_new_compiled_data;
+
+    // Iterate the SFI lists on both Scripts to set up the forwarding table and
+    // follow-up worklists for the main thread.
+    Forward(*new_script, *old_script);
+    CHECK_EQ(old_script->shared_function_infos().length(),
+             new_script->shared_function_infos().length());
+    for (int i = 0; i < old_script->shared_function_infos().length(); ++i) {
+      DisallowGarbageCollection no_gc;
+      MaybeObject maybe_new_sfi = new_script->shared_function_infos().Get(i);
+      if (maybe_new_sfi.IsWeak()) {
+        SharedFunctionInfo new_sfi =
+            SharedFunctionInfo::cast(maybe_new_sfi.GetHeapObjectAssumeWeak());
+        MaybeObject maybe_old_sfi = old_script->shared_function_infos().Get(i);
+        if (maybe_old_sfi.IsWeak()) {
+          // The old script and the new script both have SharedFunctionInfos for
+          // this function literal.
+          SharedFunctionInfo old_sfi =
+              SharedFunctionInfo::cast(maybe_old_sfi.GetHeapObjectAssumeWeak());
+          Forward(new_sfi, old_sfi);
+          if (!old_sfi.is_compiled() && new_sfi.is_compiled()) {
+            // The old SFI can use the compiled data from the new SFI.
+            Object function_data = new_sfi.function_data(kAcquireLoad);
+            if (function_data.IsHeapObject()) {
+              QueueVisit(HeapObject::cast(function_data));
+            }
+            FeedbackMetadata feedback_metadata = new_sfi.feedback_metadata();
+            QueueVisit(feedback_metadata);
+            old_sfis_with_new_compiled_data.push_back(
+                {handle(old_sfi, local_heap_),
+                 handle(function_data, local_heap_),
+                 handle(feedback_metadata, local_heap_)});
+            QueueVisit(feedback_metadata);
+          }
+        } else {
+          // The old script didn't have a SharedFunctionInfo for this function
+          // literal, so it can use the new SharedFunctionInfo.
+          DCHECK_EQ(i, new_sfi.function_literal_id());
+          used_new_sfis.push_back(handle(new_sfi, local_heap_));
+          QueueVisit(new_sfi);
+        }
+      }
+    }
+
+    // Visit objects until the stack is empty, to forward all pointers.
+    while (to_visit_.size() > 0) {
+      local_heap_->Safepoint();
+      Handle<HeapObject> current = to_visit_.top();
+      to_visit_.pop();
+      // We should only visit objects within the new script's object graph which
+      // are reachable from the entry points identified above. The new Script
+      // object itself should never be visited. Visiting any other Script at
+      // this point is likely an indication that we have wandered into other
+      // parts of the heap (not just the new script's object graph), which would
+      // be harmless for correctness but a huge waste of time.
+      DCHECK(!current->IsScript());
+      DisallowGarbageCollection no_gc;
+      current->IterateBodyFast(cage_base_, this);
+    }
+
+    forwarding_table_.clear();
+    forwarding_table_contents_.clear();
+
+    // Do the main-thread work.
+    // Note: at this point, old_script might not match what's held in the
+    // compilation cache. In that case, we'll complete the merge as planned and
+    // end up with a duplicate. This should be rare (requires devtools).
+    for (Handle<BytecodeArray> bytecode : preexisting_bytecode) {
+      bytecode->set_bytecode_age(0);
+    }
+    for (auto& tuple : old_sfis_with_new_compiled_data) {
+      if (std::get<0>(tuple)->is_compiled()) {
+        // The old SFI was not compiled during background work, but became
+        // compiled since then.
+        std::get<0>(tuple)
+            ->GetBytecodeArray(main_thread_isolate)
+            .set_bytecode_age(0);
+      } else {
+        std::get<0>(tuple)->set_function_data(*std::get<1>(tuple),
+                                              kReleaseStore);
+        std::get<0>(tuple)->set_feedback_metadata(*std::get<2>(tuple),
+                                                  kReleaseStore);
+      }
+    }
+    for (Handle<SharedFunctionInfo> new_sfi : used_new_sfis) {
+      DisallowGarbageCollection no_gc;
+      DCHECK_GE(new_sfi->function_literal_id(), 0);
+      MaybeObject maybe_old_sfi = old_script->shared_function_infos().Get(
+          new_sfi->function_literal_id());
+      if (maybe_old_sfi.IsWeak()) {
+        // The old script's SFI didn't exist during the background work, but
+        // does now. This means a re-merge is necessary so that any pointers to
+        // the new SFI are updated to point to the old SFI.
+        SharedFunctionInfo old_sfi =
+            SharedFunctionInfo::cast(maybe_old_sfi.GetHeapObjectAssumeWeak());
+        Forward(*new_sfi, old_sfi);
+      } else {
+        old_script->shared_function_infos().Set(
+            new_sfi->function_literal_id(),
+            MaybeObject::MakeWeak(MaybeObject::FromObject(*new_sfi)));
+      }
+    }
+
+    if (forwarding_table_.empty()) return;
+
+    // Set up for the re-merge on the main thread.
+    for (Handle<SharedFunctionInfo> new_sfi : used_new_sfis) {
+      // All of the new SFIs that didn't get forwarded in the previous step are
+      // entry points into the new script's object graph.
+      QueueVisitOrGetForwardingPointer(*new_sfi);
+    }
+    for (auto& tuple : old_sfis_with_new_compiled_data) {
+      // Any function data or feedback metadata from the new script's object
+      // graph which may have been attached to the old script's object graph is
+      // also an entry point.
+      if (std::get<1>(tuple)->IsHeapObject()) {
+        QueueVisit(HeapObject::cast(*std::get<1>(tuple)));
+      }
+      QueueVisit(*std::get<2>(tuple));
+    }
+
+    // There are now pointers from the new script's object graph to the old
+    // script and its SharedFunctionInfos. To avoid wandering off course,
+    // iteration through those old objects must be blocked.
+    PreventVisitingIfNotYetQueued(*old_script);
+    for (int i = 0; i < old_script->shared_function_infos().length(); ++i) {
+      DisallowGarbageCollection no_gc;
+      MaybeObject maybe_old_sfi = old_script->shared_function_infos().Get(i);
+      if (maybe_old_sfi.IsWeak()) {
+        SharedFunctionInfo old_sfi =
+            SharedFunctionInfo::cast(maybe_old_sfi.GetHeapObjectAssumeWeak());
+        PreventVisitingIfNotYetQueued(old_sfi);
+      }
+    }
+
+    // Iterate the new objects again, forwarding pointers as necessary.
+    while (to_visit_.size() > 0) {
+      Handle<HeapObject> current = to_visit_.top();
+      to_visit_.pop();
+      DCHECK(!current->IsScript());
+      DisallowGarbageCollection no_gc;
+      current->IterateBodyFast(cage_base_, this);
+    }
+
+    forwarding_table_.clear();
+    forwarding_table_contents_.clear();
+  }
+
+  HeapObject QueueVisitOrGetForwardingPointer(HeapObject obj) {
+    auto emplace_result = forwarding_table_.try_emplace(obj, HeapObject());
+    if (emplace_result.second) {
+      Handle<HeapObject> obj_handle(obj, local_heap_);
+      to_visit_.push(obj_handle);
+      forwarding_table_contents_.emplace_back(obj_handle, Handle<HeapObject>());
+      return {};
+    }
+    return emplace_result.first->second;
+  }
+
+  void QueueVisit(HeapObject obj) {
+    HeapObject maybe_forwarding_pointer = QueueVisitOrGetForwardingPointer(obj);
+    DCHECK(maybe_forwarding_pointer.is_null());
+  }
+
+  void PreventVisitingIfNotYetQueued(HeapObject obj) {
+    auto emplace_result = forwarding_table_.try_emplace(obj, HeapObject());
+    if (emplace_result.second) {
+      Handle<HeapObject> obj_handle(obj, local_heap_);
+      forwarding_table_contents_.emplace_back(obj_handle, Handle<HeapObject>());
+    }
+  }
+
+  void Forward(HeapObject from, HeapObject to) {
+    forwarding_table_[from] = to;
+    forwarding_table_contents_.emplace_back(handle(from, local_heap_),
+                                            handle(to, local_heap_));
+  }
+
+  void UpdatePointers() {
+    DCHECK_EQ(forwarding_table_.size(), forwarding_table_contents_.size());
+    forwarding_table_.clear();
+    for (const auto& pair : forwarding_table_contents_) {
+      forwarding_table_[*pair.first] = *pair.second;
+    }
+  }
+
+  PtrComprCageBase cage_base_;
+  LocalHeap* local_heap_;
+  std::stack<Handle<HeapObject>> to_visit_;
+
+  // To minimize hash table lookups, this table is used for two separate but
+  // related purposes:
+  // 1. The presence of an object as the key indicates that the object needn't
+  //    be added to the to_visit_ stack: either the object has already been
+  //    added, or there is no need to visit the object.
+  // 2. If the value in an entry is non-null, that indicates that any slots
+  //    that currently point to the key object should be updated to point to the
+  //    value object.
+  // It is okay to double up on these meanings because any forwarded objects
+  // will be excised from the graph so there is no need to visit them.
+  std::unordered_map<HeapObject, HeapObject, Object::Hasher> forwarding_table_;
+
+  // The same contents as the forwarding table, but in a GC-safe list. After any
+  // GC, UpdatePointers rebuilds the forwarding table from this list.
+  std::vector<std::pair<Handle<HeapObject>, Handle<HeapObject>>>
+      forwarding_table_contents_;
+};
+
 MaybeHandle<SharedFunctionInfo> BackgroundCompileTask::FinalizeScript(
     Isolate* isolate, Handle<String> source,
-    const ScriptDetails& script_details) {
+    const ScriptDetails& script_details,
+    MaybeHandle<Script> maybe_cached_script) {
   ScriptOriginOptions origin_options = script_details.origin_options;
 
   DCHECK(flags_.is_toplevel());
@@ -1769,10 +2098,12 @@ MaybeHandle<SharedFunctionInfo> BackgroundCompileTask::FinalizeScript(
   script_->set_origin_options(origin_options);
 
   // The one post-hoc fix-up: Add the script to the script list.
-  Handle<WeakArrayList> scripts = isolate->factory()->script_list();
-  scripts =
-      WeakArrayList::Append(isolate, scripts, MaybeObjectHandle::Weak(script_));
-  isolate->heap()->SetRootScriptList(*scripts);
+  if (maybe_cached_script.is_null()) {
+    Handle<WeakArrayList> scripts = isolate->factory()->script_list();
+    scripts = WeakArrayList::Append(isolate, scripts,
+                                    MaybeObjectHandle::Weak(script_));
+    isolate->heap()->SetRootScriptList(*scripts);
+  }
 
   // Set the script fields after finalization, to keep this path the same
   // between main-thread and off-thread finalization.
@@ -1794,6 +2125,14 @@ MaybeHandle<SharedFunctionInfo> BackgroundCompileTask::FinalizeScript(
   FinalizeUnoptimizedScriptCompilation(isolate, script_, flags_,
                                        &compile_state_,
                                        finalize_unoptimized_compilation_data_);
+
+  // If there was already a Script, we must merge the newly compiled content
+  // into it.
+  if (Handle<Script> cached_script;
+      maybe_cached_script.ToHandle(&cached_script)) {
+    result = ScriptMerger::MergeScripts(isolate, cached_script, script_);
+    maybe_result = result;
+  }
 
   return handle(*result, isolate);
 }
@@ -2928,10 +3267,8 @@ bool CompilationExceptionIsRangeError(Isolate* isolate, Handle<Object> obj) {
 
 MaybeHandle<SharedFunctionInfo> CompileScriptOnBothBackgroundAndMainThread(
     Handle<String> source, const ScriptDetails& script_details,
-    MaybeHandle<Script> maybe_script, Isolate* isolate,
-    IsCompiledScope* is_compiled_scope) {
+    Isolate* isolate, IsCompiledScope* is_compiled_scope) {
   // Start a background thread compiling the script.
-  // TODO(v8:12808): Use maybe_script for the background compilation.
   StressBackgroundCompileThread background_compile_thread(
       isolate, source,
       script_details.origin_options.IsModule() ? ScriptType::kModule
@@ -3070,10 +3407,6 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
       RCS_SCOPE(isolate, RuntimeCallCounterId::kCompileDeserialize);
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.CompileDeserialize");
-      // TODO(v8:12808): If a Script was found in the compilation cache, then
-      // both of the code paths below (Finish and Deserialize) should make use
-      // of that Script to avoid duplicating the Script itself or any
-      // preexisting SharedFunctionInfos.
       if (deserialize_task) {
         // If there's a cache consume task, finish it.
         maybe_result = deserialize_task->Finish(isolate, source,
@@ -3086,6 +3419,16 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
       bool consuming_code_cache_succeeded = false;
       Handle<SharedFunctionInfo> result;
       if (maybe_result.ToHandle(&result)) {
+        // If there was already a Script, we must merge the newly compiled
+        // content into it.
+        if (Handle<Script> cached_script;
+            maybe_script.ToHandle(&cached_script)) {
+          Handle<Script> new_script(Script::cast(result->script()), isolate);
+          result =
+              ScriptMerger::MergeScripts(isolate, cached_script, new_script);
+          maybe_result = result;
+        }
+
         is_compiled_scope = result->is_compiled_scope(isolate);
         if (is_compiled_scope.is_compiled()) {
           consuming_code_cache_succeeded = true;
@@ -3107,8 +3450,12 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
                              natives)) {
       // If the --stress-background-compile flag is set, do the actual
       // compilation on a background thread, and wait for its result.
+      // There is no need to pass maybe_script here, because the compilation
+      // cache will be checked again once the background compilation completes,
+      // simulating the realistic scenario where checking ahead of time is
+      // impossible because the source string doesn't exist yet.
       maybe_result = CompileScriptOnBothBackgroundAndMainThread(
-          source, script_details, maybe_script, isolate, &is_compiled_scope);
+          source, script_details, isolate, &is_compiled_scope);
     } else {
       UnoptimizedCompileFlags flags =
           UnoptimizedCompileFlags::ForToplevelCompile(
@@ -3293,6 +3640,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   BackgroundCompileTask* task = streaming_data->task.get();
 
   MaybeHandle<SharedFunctionInfo> maybe_result;
+  MaybeHandle<Script> maybe_script;
   // Check if compile cache already holds the SFI, if so no need to finalize
   // the code compiled on the background thread.
   CompilationCache* compilation_cache = isolate->compilation_cache();
@@ -3303,10 +3651,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
         compilation_cache->LookupScript(source, script_details,
                                         task->flags().outer_language_mode());
 
-    // TODO(v8:12808): Determine what to do if we finish streaming and find that
-    // another copy of the Script already exists but has no root
-    // SharedFunctionInfo or has an uncompiled SharedFunctionInfo. For now, we
-    // just ignore it and create a new Script.
+    maybe_script = lookup_result.script();
     if (!lookup_result.toplevel_sfi().is_null()) {
       maybe_result = lookup_result.toplevel_sfi();
     }
@@ -3324,7 +3669,8 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.OffThreadFinalization.Publish");
 
-    maybe_result = task->FinalizeScript(isolate, source, script_details);
+    maybe_result =
+        task->FinalizeScript(isolate, source, script_details, maybe_script);
 
     Handle<SharedFunctionInfo> result;
     if (maybe_result.ToHandle(&result)) {
@@ -3612,3 +3958,5 @@ void ScriptStreamingData::Release() { task.reset(); }
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
