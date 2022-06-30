@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0c095f_b414641b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "This direction looks good. I think the code could be improved but obviously you\u0027re not done and this is a work in progress.\nI added comments where I think things can be improved.",
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b79d1e2_bfb78f89",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "Can we merge this with MarkRoots and instead have some other method that returns the right EnumSet for skipping roots based on the collector?",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948c4c98_fcfdbb73",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "This one is currently also hardcoded for full GC. It might actually work as is after my CL to merge the marking states lands (crrev.com/c/3735163). We\u0027ll need to check.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 38
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ab366c_31aad79d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "`MarkCompactCollector::StartMarking` is an initialization phase (create marking visitor, initialize worklists, etc.). Right now it might not be needed for MinorMC, but I would prefer to have an empty callback in MinorMarkCompactCollector and call it for MinorMC as well.",
+      "range": {
+        "startLine": 300,
+        "startChar": 16,
+        "endLine": 300,
+        "endChar": 28
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28d6a43_a573c33a",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "You can probably reuse this existing method: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.h;bpv\u003d1;bpt\u003d1;l\u003d447?q\u003dv8%20IsYoungGenerationCollect\u0026ss\u003dchromium\u0026gsn\u003dIsYoungGenerationCollector\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dv8%2Fsrc%2Fheap%2Fheap.h%23h0V5pa_qptdGgD7U9C2I65o0P6HHPWjsaFB0b3AVR7s",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f4f0cb_9327470b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "These 4 new empty methods can be inlined to the declaration in mark-compact.h.\n\nGenerally we often keep empty methods and simple getters in the *.h file.\nYou can also move `SetUp` and `TearDown` above since they\u0027re also empty.",
+      "range": {
+        "startLine": 5427,
+        "startChar": 32,
+        "endLine": 5427,
+        "endChar": 44
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8685f43a_24a30a6e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "Another possible approach would be to use CollectorBase in incremental-marking.* only for the parts that apply to both GCs, and cast to the concrete collector in the MajorGC/MinorGC specific parts. Since we only call `StartCompaction` for major GCs, we can cast to `MarkCompactCollector` there and drop the virtual method from `CollectorBase`.\nWe do something similar for Scavenger vs. MinorMC, where we have a shared NewSpace base class but cast to specific new space implementations when we know which specific GC we have.",
+      "range": {
+        "startLine": 413,
+        "startChar": 15,
+        "endLine": 413,
+        "endChar": 30
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75c10a0_760529c0",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 422,
+        "startChar": 4,
+        "endLine": 422,
+        "endChar": 32
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595fec09_5e0836cd",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-06-30T08:17:10Z",
+      "side": 1,
+      "message": "Can also be final instead of override",
+      "range": {
+        "startLine": 477,
+        "startChar": 49,
+        "endLine": 477,
+        "endChar": 57
+      },
+      "revId": "e4995e80cb4f2871eeba2a1c4fb3e58a8ac6ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
