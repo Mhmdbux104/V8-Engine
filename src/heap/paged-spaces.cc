@@ -8,6 +8,7 @@
 
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/array-buffer-sweeper.h"
@@ -115,11 +116,12 @@ PagedSpaceBase::PagedSpaceBase(
     Heap* heap, AllocationSpace space, Executability executable,
     FreeList* free_list, LinearAllocationArea* allocation_info_,
     LinearAreaOriginalData& linear_area_original_data,
-    CompactionSpaceKind compaction_space_kind)
+    size_t max_total_capacity, CompactionSpaceKind compaction_space_kind)
     : SpaceWithLinearArea(heap, space, free_list, allocation_info_,
                           linear_area_original_data),
       executable_(executable),
-      compaction_space_kind_(compaction_space_kind) {
+      compaction_space_kind_(compaction_space_kind),
+      max_total_capacity_(max_total_capacity) {
   area_size_ = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space);
   accounting_stats_.Clear();
 }
@@ -138,7 +140,7 @@ void PagedSpaceBase::RefillFreeList() {
   // Any PagedSpace might invoke RefillFreeList. We filter all but our old
   // generation spaces out.
   if (identity() != OLD_SPACE && identity() != CODE_SPACE &&
-      identity() != MAP_SPACE) {
+      identity() != MAP_SPACE && identity() != NEW_SPACE) {
     return;
   }
   MarkCompactCollector* collector = heap()->mark_compact_collector();
@@ -181,6 +183,7 @@ void PagedSpaceBase::RefillFreeList() {
 void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
   base::MutexGuard guard(mutex());
 
+  DCHECK_NE(NEW_SPACE, identity());
   DCHECK(identity() == other->identity());
 
   // Unmerged fields:
@@ -300,8 +303,15 @@ Page* PagedSpaceBase::RemovePageSafe(int size_in_bytes) {
 }
 
 size_t PagedSpaceBase::AddPage(Page* page) {
+  DCHECK_NOT_NULL(page);
+  DCHECK_LT(TotalCapacity(), max_total_capacity());
   CHECK(page->SweepingDone());
   page->set_owner(this);
+  if (identity() == NEW_SPACE) {
+    DCHECK(page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
+  } else {
+    DCHECK(!page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
+  }
   memory_chunk_list_.PushBack(page);
   AccountCommitted(page->size());
   IncreaseCapacity(page->area_size());
@@ -311,11 +321,14 @@ size_t PagedSpaceBase::AddPage(Page* page) {
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
   }
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+  DCHECK_LE(TotalCapacity(), max_total_capacity());
   return RelinkFreeListCategories(page);
 }
 
 void PagedSpaceBase::RemovePage(Page* page) {
   CHECK(page->SweepingDone());
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
   memory_chunk_list_.Remove(page);
   UnlinkFreeListCategories(page);
   DecreaseAllocatedBytes(page->allocated_bytes(), page);
@@ -524,6 +537,9 @@ void PagedSpaceBase::ReleasePage(Page* page) {
       0, heap()->incremental_marking()->non_atomic_marking_state()->live_bytes(
              page));
   DCHECK_EQ(page->owner(), this);
+
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
 
   free_list_->EvictFreeListItems(page);
 
@@ -941,7 +957,7 @@ bool CompactionSpace::RefillLabMain(int size_in_bytes,
 bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   Page* page = Expand();
   if (!page) return false;
-  if (!is_compaction_space()) {
+  if (!is_compaction_space() && identity() != NEW_SPACE) {
     heap()->NotifyOldGenerationExpansion(identity(), page);
   }
   DCHECK((CountTotalPages() > 1) ||
@@ -975,23 +991,27 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
       return true;
   }
 
-  if (is_compaction_space()) {
-    // The main thread may have acquired all swept pages. Try to steal from
-    // it. This can only happen during young generation evacuation.
-    PagedSpace* main_space = heap()->paged_space(identity());
-    Page* page = main_space->RemovePageSafe(size_in_bytes);
-    if (page != nullptr) {
-      AddPage(page);
-      if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                        origin))
-        return true;
-    }
-  }
+  bool can_expand_space = CanExpandSpace();
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
-      heap()->CanExpandOldGeneration(AreaSize())) {
-    if (TryExpand(size_in_bytes, origin)) {
-      return true;
+  if (can_expand_space) {
+    if (is_compaction_space()) {
+      // The main thread may have acquired all swept pages. Try to steal from
+      // it. This can only happen during young generation evacuation.
+      PagedSpace* main_space = heap()->paged_space(identity());
+      Page* page = main_space->RemovePageSafe(size_in_bytes);
+      if (page != nullptr) {
+        AddPage(page);
+        if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
+                                          origin))
+          return true;
+      }
+    }
+
+    if (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
+        heap()->CanExpandOldGeneration(AreaSize())) {
+      if (TryExpand(size_in_bytes, origin)) {
+        return true;
+      }
     }
   }
 
@@ -1000,7 +1020,8 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     return true;
   }
 
-  if (heap()->gc_state() != Heap::NOT_IN_GC && !heap()->force_oom()) {
+  if (heap()->gc_state() != Heap::NOT_IN_GC && !heap()->force_oom() &&
+      can_expand_space) {
     // Avoid OOM crash in the GC in order to invoke NearHeapLimitCallback after
     // GC and give it a chance to increase the heap limit.
     return TryExpand(size_in_bytes, origin);
