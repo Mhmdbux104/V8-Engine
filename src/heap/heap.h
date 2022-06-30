@@ -1110,6 +1110,10 @@ class Heap {
       int gc_flags, GarbageCollectionReason gc_reason,
       GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags);
 
+  V8_EXPORT_PRIVATE void StartMinorIncrementalMarking(
+      int gc_flags, GarbageCollectionReason gc_reason,
+      GCCallbackFlags gc_callback_flags);
+
   V8_EXPORT_PRIVATE void StartIncrementalMarkingIfAllocationLimitIsReached(
       int gc_flags,
       GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags);
@@ -1128,6 +1132,10 @@ class Heap {
 
   IncrementalMarking* incremental_marking() const {
     return incremental_marking_.get();
+  }
+
+  IncrementalMarking* minor_incremental_marking() const {
+    return minor_incremental_marking_.get();
   }
 
   MarkingBarrier* marking_barrier() const { return marking_barrier_.get(); }
@@ -2330,6 +2338,7 @@ class Heap {
 
   std::unique_ptr<MemoryAllocator> memory_allocator_;
   std::unique_ptr<IncrementalMarking> incremental_marking_;
+  std::unique_ptr<IncrementalMarking> minor_incremental_marking_;
   std::unique_ptr<ConcurrentMarking> concurrent_marking_;
   std::unique_ptr<GCIdleTimeHandler> gc_idle_time_handler_;
   std::unique_ptr<MemoryMeasurement> memory_measurement_;
