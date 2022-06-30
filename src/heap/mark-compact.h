@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/v8-internal.h"
+#include "src/common/globals.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/marking-visitor.h"
@@ -33,6 +34,7 @@ class ReadOnlySpace;
 class RecordMigratedSlotVisitor;
 class UpdatingItem;
 class YoungGenerationMarkingVisitor;
+class PageMarkingItem;
 
 class MarkBitCellIterator {
  public:
@@ -384,8 +386,60 @@ class MainMarkingVisitor final
   bool revisiting_object_;
 };
 
+class CollectorBase {
+ public:
+  GarbageCollector GetGarbageCollector() { return GC_; }
+
+  enum class StartCompactionMode {
+    kIncremental,
+    kAtomic,
+  };
+
+  enum class MarkingWorklistProcessingMode {
+    kDefault,
+    kTrackNewlyDiscoveredObjects
+  };
+
+  MarkingWorklists::Local* local_marking_worklists() {
+    return local_marking_worklists_.get();
+  }
+
+  MarkingWorklists* marking_worklists() { return &marking_worklists_; }
+
+  virtual void SetUp() {}
+  virtual void TearDown() {}
+
+  virtual void StartMarking() = 0;
+
+  // Implemented dummy method in MinorMC, because it is used
+  virtual bool sweeping_in_progress() = 0;
+
+  // Not (yet) implemented in MinorMC. Most of these are used in MajorMC
+  // specific parts of the code.
+  virtual bool StartCompaction(StartCompactionMode mode) = 0;
+  virtual void VisitObject(HeapObject obj) = 0;
+  virtual void RevisitObject(HeapObject obj) = 0;
+  virtual WeakObjects::Local* local_weak_objects() = 0;
+  // The function below is used in Step(), so we need to implement it to make
+  // incremental marking work for MinorMC. Currently not implemented for MinorMC
+  template <MarkingWorklistProcessingMode mode =
+                MarkingWorklistProcessingMode::kDefault>
+  std::pair<size_t, size_t> ProcessMarkingWorklist(size_t bytes_to_process) {
+    return std::make_pair(0, 0);  // TODO(bettscheider)
+  }
+
+ protected:
+  explicit CollectorBase(GarbageCollector GC) : GC_(GC) {}
+
+  std::unique_ptr<MarkingWorklists::Local> local_marking_worklists_;
+  MarkingWorklists marking_worklists_;
+
+ private:
+  GarbageCollector GC_;
+};
+
 // Collector for young and old generation.
-class MarkCompactCollector final {
+class MarkCompactCollector final : public CollectorBase {
  public:
   using MarkingState = MajorMarkingState;
   using AtomicMarkingState = MajorAtomicMarkingState;
@@ -402,16 +456,6 @@ class MarkCompactCollector final {
     kClearMarkbits,
   };
 
-  enum class MarkingWorklistProcessingMode {
-    kDefault,
-    kTrackNewlyDiscoveredObjects
-  };
-
-  enum class StartCompactionMode {
-    kIncremental,
-    kAtomic,
-  };
-
   MarkingState* marking_state() { return &marking_state_; }
 
   NonAtomicMarkingState* non_atomic_marking_state() {
@@ -421,8 +465,8 @@ class MarkCompactCollector final {
   inline Heap* heap() const { return heap_; }
   inline Isolate* isolate();
 
-  void SetUp();
-  void TearDown();
+  void SetUp() final;
+  void TearDown() final;
   // Performs a global garbage collection.
   void CollectGarbage();
 
@@ -439,11 +483,11 @@ class MarkCompactCollector final {
   void FinishConcurrentMarking();
 
   // Returns whether compaction is running.
-  bool StartCompaction(StartCompactionMode mode);
+  bool StartCompaction(StartCompactionMode mode) final;
 
   void AbortCompaction();
 
-  void StartMarking();
+  void StartMarking() final;
 
   static inline bool IsOnEvacuationCandidate(Object obj) {
     return Page::FromAddress(obj.ptr())->IsEvacuationCandidate();
@@ -491,21 +535,17 @@ class MarkCompactCollector final {
   void DrainSweepingWorklistForSpace(AllocationSpace space);
 
   // Checks if sweeping is in progress right now on any space.
-  bool sweeping_in_progress() const { return sweeper_->sweeping_in_progress(); }
+  bool sweeping_in_progress() final { return sweeper_->sweeping_in_progress(); }
 
   void set_evacuation(bool evacuation) { evacuation_ = evacuation; }
 
   bool evacuation() const { return evacuation_; }
 
-  MarkingWorklists* marking_worklists() { return &marking_worklists_; }
-
-  MarkingWorklists::Local* local_marking_worklists() {
-    return local_marking_worklists_.get();
-  }
-
   WeakObjects* weak_objects() { return &weak_objects_; }
 
-  WeakObjects::Local* local_weak_objects() { return local_weak_objects_.get(); }
+  WeakObjects::Local* local_weak_objects() final {
+    return local_weak_objects_.get();
+  }
 
   inline void AddTransitionArray(TransitionArray array);
 
@@ -554,13 +594,10 @@ class MarkCompactCollector final {
   // Used by wrapper tracing.
   V8_INLINE void MarkExternallyReferencedObject(HeapObject obj);
   // Used by incremental marking for object that change their layout.
-  void VisitObject(HeapObject obj);
+  void VisitObject(HeapObject obj) final;
   // Used by incremental marking for black-allocated objects.
-  void RevisitObject(HeapObject obj);
+  void RevisitObject(HeapObject obj) final;
 
-  // Drains the main thread marking worklist until the specified number of
-  // bytes are processed. If the number of bytes is zero, then the worklist
-  // is drained until it is empty.
   template <MarkingWorklistProcessingMode mode =
                 MarkingWorklistProcessingMode::kDefault>
   std::pair<size_t, size_t> ProcessMarkingWorklist(size_t bytes_to_process);
@@ -734,13 +771,15 @@ class MarkCompactCollector final {
   Heap* heap_;
 
 #ifdef DEBUG
-  enum CollectorState{IDLE,
-                      PREPARE_GC,
-                      MARK_LIVE_OBJECTS,
-                      SWEEP_SPACES,
-                      ENCODE_FORWARDING_ADDRESSES,
-                      UPDATE_POINTERS,
-                      RELOCATE_OBJECTS};
+  enum CollectorState {
+    IDLE,
+    PREPARE_GC,
+    MARK_LIVE_OBJECTS,
+    SWEEP_SPACES,
+    ENCODE_FORWARDING_ADDRESSES,
+    UPDATE_POINTERS,
+    RELOCATE_OBJECTS
+  };
 
   // The current stage of the collector.
   CollectorState state_;
@@ -756,13 +795,10 @@ class MarkCompactCollector final {
   bool have_code_to_deoptimize_ = false;
   bool parallel_marking_ = false;
 
-  MarkingWorklists marking_worklists_;
-
   WeakObjects weak_objects_;
   EphemeronMarking ephemeron_marking_;
 
   std::unique_ptr<MarkingVisitor> marking_visitor_;
-  std::unique_ptr<MarkingWorklists::Local> local_marking_worklists_;
   std::unique_ptr<WeakObjects::Local> local_weak_objects_;
   NativeContextInferrer native_context_inferrer_;
   NativeContextStats native_context_stats_;
@@ -814,7 +850,7 @@ class V8_NODISCARD EvacuationScope {
 };
 
 // Collector for young-generation only.
-class MinorMarkCompactCollector final {
+class MinorMarkCompactCollector final : public CollectorBase {
  public:
   using MarkingState = MinorMarkingState;
   using NonAtomicMarkingState = MinorNonAtomicMarkingState;
@@ -833,8 +869,17 @@ class MinorMarkCompactCollector final {
     return &non_atomic_marking_state_;
   }
 
-  void SetUp();
-  void TearDown();
+  // TODO(bettscheider): Implement methods below. Currently these are just
+  // placeholders.
+  bool sweeping_in_progress() final { return false; }
+
+  void StartMarking() final{};
+  bool StartCompaction(StartCompactionMode mode) final { return true; };
+  void VisitObject(HeapObject obj) final{};
+  void RevisitObject(HeapObject obj) final{};
+  WeakObjects::Local* local_weak_objects() final { return nullptr; }
+  ////////////////
+
   void CollectGarbage();
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
@@ -843,10 +888,11 @@ class MinorMarkCompactCollector final {
   std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
       MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode);
 
+  class RootMarkingVisitor;
+
  private:
   using MarkingWorklist =
       ::heap::base::Worklist<HeapObject, 64 /* segment size */>;
-  class RootMarkingVisitor;
 
   static const int kNumMarkers = 8;
   static const int kMainMarker = 0;
@@ -886,6 +932,8 @@ class MinorMarkCompactCollector final {
 
   MarkingState marking_state_;
   NonAtomicMarkingState non_atomic_marking_state_;
+
+  std::vector<PageMarkingItem> marking_items_;
 
   YoungGenerationMarkingVisitor* main_marking_visitor_;
   base::Semaphore page_parallel_job_semaphore_;

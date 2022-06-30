@@ -51,9 +51,10 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
   incremental_marking_->EnsureBlackAllocated(addr, size);
 }
 
-IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
+IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects,
+                                       CollectorBase* collector)
     : heap_(heap),
-      collector_(heap->mark_compact_collector()),
+      collector_(collector),
       weak_objects_(weak_objects),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold),
@@ -119,6 +120,10 @@ bool IncrementalMarking::CanBeActivated() {
          !heap_->isolate()->serializer_enabled() && !heap_->IsShared();
 }
 
+bool IncrementalMarking::IsMajorMC() {
+  return !heap_->IsYoungGenerationCollector(collector_->GetGarbageCollector());
+}
+
 bool IncrementalMarking::IsBelowActivationThresholds() const {
   return heap_->OldGenerationSizeOfObjects() <= kV8ActivationThreshold &&
          heap_->EmbedderSizeOfObjects() <= kEmbedderActivationThreshold;
@@ -175,11 +180,16 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   bytes_marked_concurrently_ = 0;
   was_activated_ = true;
 
+  heap()->isolate()->PrintWithTimestamp("Calling StartMarking()\n");
   StartMarking();
 
   heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
                                            &new_generation_observer_);
-  incremental_marking_job()->Start(heap_);
+
+  // TODO(bettscheider): Later, also do incremental marking for MinorMC.
+  if (IsMajorMC()) {
+    incremental_marking_job()->Start(heap_);
+  }
 }
 
 class IncrementalMarkingRootMarkingVisitor final : public RootVisitor {
@@ -221,20 +231,28 @@ class IncrementalMarkingRootMarkingVisitor final : public RootVisitor {
   IncrementalMarking* const incremental_marking_;
 };
 
-namespace {
+base::EnumSet<SkipRoot> IncrementalMarking::GetEnumSet() {
+  if (IsMajorMC()) {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack, SkipRoot::kMainThreadHandles, SkipRoot::kWeak};
+  } else {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack,         SkipRoot::kMainThreadHandles,
+        SkipRoot::kWeak,          SkipRoot::kExternalStringTable,
+        SkipRoot::kGlobalHandles, SkipRoot::kOldGeneration};
+  }
+}
 
-void MarkRoots(Heap* heap) {
+void IncrementalMarking::MarkRoots(Heap* heap) {
+  // - Not using a parallel implementation
+  // - Might need to use a different Visitor for MinorMC, might work with CL
+  // 3735163 though.
   IncrementalMarkingRootMarkingVisitor visitor(heap);
   CodePageHeaderModificationScope rwx_write_scope(
       "Marking of builtins table entries require write access to Code page "
       "header");
-  heap->IterateRoots(
-      &visitor,
-      base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kMainThreadHandles,
-                              SkipRoot::kWeak});
+  heap->IterateRoots(&visitor, GetEnumSet());
 }
-
-}  // namespace
 
 void IncrementalMarking::MarkRootsForTesting() { MarkRoots(heap_); }
 
@@ -256,18 +274,22 @@ void IncrementalMarking::StartMarking() {
 
   heap_->InvokeIncrementalMarkingPrologueCallbacks();
 
-  is_compacting_ = collector_->StartCompaction(
-      MarkCompactCollector::StartCompactionMode::kIncremental);
+  is_compacting_ = false;
+  EmbedderHeapTracer::TraceFlags embedder_flags;
+  if (IsMajorMC()) {
+    is_compacting_ = collector_->StartCompaction(
+        MarkCompactCollector::StartCompactionMode::kIncremental);
 
-  auto embedder_flags = heap_->flags_for_embedder_tracer();
-  {
-    TRACE_GC(heap()->tracer(),
-             GCTracer::Scope::MC_INCREMENTAL_EMBEDDER_PROLOGUE);
-    // PrepareForTrace should be called before visitor initialization in
-    // StartMarking. It is only used with CppHeap.
-    heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
+    embedder_flags = heap_->flags_for_embedder_tracer();
+    {
+      TRACE_GC(heap()->tracer(),
+               GCTracer::Scope::MC_INCREMENTAL_EMBEDDER_PROLOGUE);
+      // PrepareForTrace should be called before visitor initialization in
+      // StartMarking. It is only used with CppHeap.
+      heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
+    }
   }
-
+  // Not implemented for MinorMC currently
   collector_->StartMarking();
 
   SetState(MARKING);
@@ -280,6 +302,7 @@ void IncrementalMarking::StartMarking() {
   StartBlackAllocation();
 
   {
+    // TODO(bettscheider): Use different trace event for MinorMC?
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);
     MarkRoots(heap_);
   }
@@ -293,7 +316,7 @@ void IncrementalMarking::StartMarking() {
     heap()->isolate()->PrintWithTimestamp("[IncrementalMarking] Running\n");
   }
 
-  {
+  if (IsMajorMC()) {
     // TracePrologue may call back into V8 in corner cases, requiring that
     // marking (including write barriers) is fully set up.
     TRACE_GC(heap()->tracer(),

@@ -38,15 +38,26 @@ bool ScavengeJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {
 }
 
 void ScavengeJob::ScheduleTaskIfNeeded(Heap* heap) {
-  if (FLAG_scavenge_task && !task_pending_ && !heap->IsTearingDown() &&
+  if (!task_pending_ && !heap->IsTearingDown() &&
       YoungGenerationSizeTaskTriggerReached(heap)) {
-    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
-    auto taskrunner =
-        V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
-    if (taskrunner->NonNestableTasksEnabled()) {
-      taskrunner->PostNonNestableTask(
-          std::make_unique<Task>(heap->isolate(), this));
-      task_pending_ = true;
+    if (FLAG_minor_mc) {
+      heap->isolate()->PrintWithTimestamp(
+          "ScavengeJob::ScheduleTaskIfNeeded -- FLAG_minor_mc\n");
+      // This code should schedule minor incremental marking (concurrent marking
+      // for now) when soft limit is reached.
+      // TODO(bettscheider): Not sure about these arguments.
+      heap->StartMinorIncrementalMarking(Heap::kReduceMemoryFootprintMask,
+                                         GarbageCollectionReason::kTask,
+                                         GCCallbackFlags::kNoGCCallbackFlags);
+    } else if (FLAG_scavenge_task) {
+      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
+      auto taskrunner =
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
+      if (taskrunner->NonNestableTasksEnabled()) {
+        taskrunner->PostNonNestableTask(
+            std::make_unique<Task>(heap->isolate(), this));
+        task_pending_ = true;
+      }
     }
   }
 }
