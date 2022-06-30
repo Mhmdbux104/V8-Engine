@@ -16,6 +16,23 @@
       "message": "ptal\n\nActually reusing the same markbits will be in a followup.",
       "revId": "8d42492a8a1c880eb15625e1e16c53369fd2ea2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066ffbe0_c70c6813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-06-30T12:19:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8d42492a8a1c880eb15625e1e16c53369fd2ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
