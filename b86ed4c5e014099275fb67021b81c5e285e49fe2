@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "b86ed4c5e014099275fb67021b81c5e285e49fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f600a5_5635a56e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-30T07:55:55Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "b86ed4c5e014099275fb67021b81c5e285e49fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c7b2d3_acb95d39",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5091,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-06-30T07:55:55Z",
+      "side": 1,
+      "message": "Compared to the original version, before my crrev.com/c/3703837, this line seems to be missing now, at this point:\n```\nv-\u003eSynchronize(VisitorSynchronization::kStackRoots);\n```\nI\u0027m not sure if it\u0027s needed.",
+      "revId": "b86ed4c5e014099275fb67021b81c5e285e49fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
