@@ -124,6 +124,24 @@
       "parentUuid": "3365eb96_82f81b57",
       "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6e8b67_027ec179",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-06-30T22:58:09Z",
+      "side": 1,
+      "message": "Resolved my first question with Ilya offline.\n\nI\u0027m not entirely sure, but I expect with the presence of multiple wasm threads, that can grow the memory, maybe we wanted to make sure that the bounds checks are close to the access maybe? Either way I realize that this is a more general issue, and we can evaluate this outside of this CL, so this change Lgtm.",
+      "parentUuid": "fbdb3fb1_c931f9a7",
+      "revId": "d5087fd67bd2df5e232f82a6165e09d094f13996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
