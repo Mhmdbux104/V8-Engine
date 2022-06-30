@@ -2940,8 +2940,9 @@ Handle<Context> Isolate::GetIncumbentContext() {
 
   // 2nd candidate: the last Context::Scope's incumbent context if any.
   if (top_backup_incumbent_scope()) {
-    return Utils::OpenHandle(
-        *top_backup_incumbent_scope()->backup_incumbent_context_);
+    FATAL("backup incumbent use");
+    //    return Utils::OpenHandle(
+    //        *top_backup_incumbent_scope()->backup_incumbent_context_);
   }
 
   // Last candidate: the entered context or microtask context.
