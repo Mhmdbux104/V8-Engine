@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b9cd38_7518bb7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Reviewed until pool.py. Will continue tomorrow. Please add a list of changes with some explanation to the CL description.\n\nNote also that our testing is far from being complete, in particular cross-platform stuff. E.g. moving a windows-specific taskkill method around in the wrong way might not be detected until e.g. a test fails or times out. This CL does multiple such things, hence there is a high risk of changing something poorly tested. Same goes for all sorts of setup things for simd, ppc, etc, which we don\u0027t have closely on the radar.\n\nAs usually, this refactoring it a bit too large for my taste. Ideally break such things down into smaller CLs if possible (guess it was not). This one I\u0027ll try to continue reviewing. If Alex has seen any of the previous refactorings, please keep him included on the following ones as well... potentially after my round.",
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae95df4e_b7a745f0",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Now that this moved here, the property and the internal value should not have the same name. Guess they clash and won\u0027t work well.",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09dcccb_c0b35729",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Suggestion. I think this logic is meant to find all the reasons why we have no_simd. I\u0027d instead of writing anything to no_simd_hardware, change the if-statements in a way that we just return True.\n\nStyle-wise, we usually don\u0027t use the \\ operator if possible.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce401f1_31e81471",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "I guess testrunner.local \u003d\u003d ..local? Maybe align them all?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672f9f0a_61d402b4",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "From a design perspective is it not intuitive to me to create DefaultExecutionPool here since it has no __init__ method. That means when calling this constructor here, the pool has no state. It gets its state some time later when init is called. Intuitively that\u0027d be the place where it should get created in the first place. By decoupling calling init and the other methods from the pool, this might create some new hidden contracts.",
+      "range": {
+        "startLine": 314,
+        "startChar": 24,
+        "endLine": 314,
+        "endChar": 44
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f59be32_258ebd73",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Are you needing this? Note that your subclasses don\u0027t pass it.",
+      "range": {
+        "startLine": 314,
+        "startChar": 16,
+        "endLine": 314,
+        "endChar": 24
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e5e75a_11385dd8",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Now that you do more in these constructors: Please ensure that nothing heavy is done, e.g. actually starting the pool and the workers. Otherwise it would be one for all these types, though we only need one in the end.",
+      "range": {
+        "startLine": 336,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 42
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f6f995_0d896894",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "Guess this is not in command anymore?",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b52c3b_e3483c8b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-30T19:27:21Z",
+      "side": 1,
+      "message": "I\u0027m loosing a bit track how often and from where this is supposed to be called now... \n\nPreviously in the lifetime of one test session, we\u0027d create one pool, call imap_unordered once, which terminates the pool. Doing anything else might violate some hidden assumptions.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
