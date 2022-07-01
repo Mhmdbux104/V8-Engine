@@ -15,5 +15,9 @@ Because whitespaces are not that funny......
 Today's answer to life the universe and everything is 12950!
 Today's answer to life the universe and everything is 6728!
 Today's answer to life the universe and everything is 6728!!
+<<<<<<< HEAD   (b374f4 Version 9.6.180.36)
 ..
 No good text, but numbers ... 6!
+=======
+..
+>>>>>>> CHANGE (b272e3 Merged: White space to trigger Skia branch rollers)
