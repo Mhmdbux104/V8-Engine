@@ -1416,6 +1416,8 @@ bool LookupIterator::TryLookupCachedProperty() {
 }
 
 bool LookupIterator::LookupCachedProperty(Handle<AccessorPair> accessor_pair) {
+  if (!HolderIsReceiverOrHiddenPrototype()) return false;
+
   DCHECK_EQ(state(), LookupIterator::ACCESSOR);
   DCHECK(GetAccessors()->IsAccessorPair(isolate_));
 
@@ -1423,6 +1425,9 @@ bool LookupIterator::LookupCachedProperty(Handle<AccessorPair> accessor_pair) {
       FunctionTemplateInfo::TryGetCachedPropertyName(
           isolate(), accessor_pair->getter(isolate_));
   if (!maybe_name.has_value()) return false;
+
+  LookupIterator it(isolate_, holder_, handle(maybe_name.value(), isolate_));
+  if (it.state() != DATA) return false;
 
   // We have found a cached property! Modify the iterator accordingly.
   name_ = handle(maybe_name.value(), isolate_);
