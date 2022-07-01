@@ -217,6 +217,7 @@ base::Optional<BailoutReason> GraphBuilder::Run() {
     }
     DCHECK_NULL(assembler.current_block());
   }
+  assembler.graph().GenerateDominatorTree();
   return base::nullopt;
 }
 
