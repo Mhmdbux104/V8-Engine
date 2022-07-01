@@ -46,6 +46,30 @@
       },
       "revId": "f4ea5d86088033d08039ca6908b302b7a36b1170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e78a00_2afde91f",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T15:43:31Z",
+      "side": 1,
+      "message": "Ah yes, and as you pointed out in chat, this already does an OWN lookup because it\u0027s a private name.",
+      "parentUuid": "6a5f5a7b_f084ade6",
+      "range": {
+        "startLine": 1429,
+        "startChar": 2,
+        "endLine": 1429,
+        "endChar": 16
+      },
+      "revId": "f4ea5d86088033d08039ca6908b302b7a36b1170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
