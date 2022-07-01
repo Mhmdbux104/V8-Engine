@@ -37,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d302a80_5156daa4",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T15:12:52Z",
+      "side": 1,
+      "message": "can you add this as a comment?",
+      "parentUuid": "9dbcdbc6_1fb191a0",
+      "revId": "cecb2241535de3391c6a84d19bd22f82516974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ca521e_ed815fa2",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T15:12:52Z",
+      "side": 1,
+      "message": "can we copy the state of the additional lookup into this iterator, rather than redoing the lookup?",
+      "range": {
+        "startLine": 1434,
+        "startChar": 2,
+        "endLine": 1434,
+        "endChar": 9
+      },
+      "revId": "cecb2241535de3391c6a84d19bd22f82516974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18f22ae1_d344c8c4",
         "filename": "src/objects/templates.cc",
         "patchSetId": 1
