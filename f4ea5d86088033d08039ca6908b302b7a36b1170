@@ -22,6 +22,30 @@
       },
       "revId": "f4ea5d86088033d08039ca6908b302b7a36b1170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5f5a7b_f084ade6",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-01T15:38:10Z",
+      "side": 1,
+      "message": "Added a check that receiver ~\u003d holder ~\u003d lookup_start to fix super. We have a CHECK_EQ for DATA below so INTERCEPTOR will fail if it happens; we\u0027ll notice.\n\nThis is all pretty tied down now and is in the need of cleanup :s",
+      "parentUuid": "8a038bb4_0f28d209",
+      "range": {
+        "startLine": 1429,
+        "startChar": 2,
+        "endLine": 1429,
+        "endChar": 16
+      },
+      "revId": "f4ea5d86088033d08039ca6908b302b7a36b1170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
