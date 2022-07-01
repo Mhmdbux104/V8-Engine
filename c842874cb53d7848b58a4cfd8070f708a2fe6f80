@@ -16,6 +16,24 @@
       "message": "Sorry to bother but I have some question.\n\nThere is a [CL](https://chromium-review.googlesource.com/c/v8/v8/+/3172764) trying to store host defined options in the context but blocked by some node.js issue. So the checking still need to stay here for correctness.\n\nI noticed that the current version doesn\u0027t seem to check the host defined options anymore.\n\nI wonder how correctness is ensured without that?\n\nThanks!",
       "revId": "c842874cb53d7848b58a4cfd8070f708a2fe6f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc0ca11_8c44688d",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-01T15:11:46Z",
+      "side": 0,
+      "message": "No bother. Host-defined options are still checked after this change; I just moved the check to compilation-cache-table.cc.",
+      "parentUuid": "a6d640cb_3e4cb90e",
+      "revId": "c842874cb53d7848b58a4cfd8070f708a2fe6f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
