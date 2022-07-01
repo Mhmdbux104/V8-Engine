@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf89e2e8_d07683b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-01T17:19:42Z",
+      "side": 1,
+      "message": "This is straightforward, so lgtm for now. But it seems unfortunate to me to have all these string/enum associations done basically by hand over-and-over in this method. Would be nice if they were somehow more tied to the enum declaration itself. But at least this centralizes that logic a bit.",
+      "revId": "51aac2cdb97f10ab307d7852613c659d1a4c9d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
