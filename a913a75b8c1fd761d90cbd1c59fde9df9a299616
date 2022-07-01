@@ -51,6 +51,23 @@
       "message": "Created follow-up CL https://crrev.com/c/3596173 with the requested by @caseq changes.",
       "revId": "a913a75b8c1fd761d90cbd1c59fde9df9a299616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e231fe3_a0fb283f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2022-07-01T23:31:26Z",
+      "side": 1,
+      "message": "@Maksim: I just noticed this method and it feels like a layering violation to me. I don\u0027t think it is viable to augment selected CDP fields with their BiDi variations. Even if you provide all the necessary values for those fields, the order and the semantics of the calls won\u0027t match between the CDP and BiDi anyways, so you\u0027ll end up with a wrapping layer, regardless. And if so, converting CDP types to BiDi types would be appropriate in that layer.\n\nProper layering would allow keeping CDP flexible, non-standard, while committing to a contract in the BiDi wrapping layer. What do you think?",
+      "revId": "a913a75b8c1fd761d90cbd1c59fde9df9a299616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
