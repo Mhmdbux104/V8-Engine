@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf266f53_7978113d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-01T08:51:22Z",
+      "side": 1,
+      "message": "Hi machenbach\nCan you help me to add a trybots for riscv32?",
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
