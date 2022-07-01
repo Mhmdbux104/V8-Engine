@@ -34,6 +34,24 @@
       "parentUuid": "d905390b_433e0163",
       "revId": "a2e1011d1e87cba3bdafaed6e47ef5338492c670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1eed546_c283fbe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-01T06:38:54Z",
+      "side": 1,
+      "message": "You can pick anybody, really. I can also do it. I would not take a detailed look into riscv32 code, I would just make sure that your changes have no negative influence on existing code. I guess you have someone you can ask to take a look at the correctness of the riscv32 code?",
+      "parentUuid": "c388492e_32aaf28a",
+      "revId": "a2e1011d1e87cba3bdafaed6e47ef5338492c670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
