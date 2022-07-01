@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9c2330_ec3063e7",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T11:50:44Z",
+      "side": 1,
+      "message": "can you add a comment that this expects the same argv/argc as FunctionCallbackArguments, and in particular that argv[-1] is expected to be the receiver and argc is the count without the receiver?",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "202619b1e380c3e8161328b5e5ba583ac9bb095b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c052b06e_c9f66d42",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T11:50:44Z",
+      "side": 1,
+      "message": "is this ever true, given that we have a receiver?",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "202619b1e380c3e8161328b5e5ba583ac9bb095b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb5848d_ba6129df",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T11:50:44Z",
+      "side": 1,
+      "message": "optional nit: while you\u0027re here, maybe clean this up into a base::SmallVector\u003cAddress, kBufferSize\u003e?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "202619b1e380c3e8161328b5e5ba583ac9bb095b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
