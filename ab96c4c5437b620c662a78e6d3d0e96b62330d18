@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73442a86_84ce867c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-01T08:37:02Z",
+      "side": 1,
+      "message": "It may be nice to use parentheses here, just for more obvious precedence.",
+      "revId": "ab96c4c5437b620c662a78e6d3d0e96b62330d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53797257_c2182b5a",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-01T08:37:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t both risc platforms be in the parentheses here?",
+      "revId": "ab96c4c5437b620c662a78e6d3d0e96b62330d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916ab470_65f9c5f8",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-01T08:37:02Z",
+      "side": 1,
+      "message": "The format for a TODO would be\n// TODO(RISCV): rv32 simulator don\u0027t support double args",
+      "revId": "ab96c4c5437b620c662a78e6d3d0e96b62330d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b85178_8d7ce313",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-01T08:37:02Z",
+      "side": 1,
+      "message": "Did this change here happen by accident?",
+      "revId": "ab96c4c5437b620c662a78e6d3d0e96b62330d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
