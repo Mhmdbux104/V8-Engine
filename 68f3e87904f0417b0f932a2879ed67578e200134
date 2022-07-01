@@ -16,6 +16,23 @@
       "message": "LGTM with some nits",
       "revId": "68f3e87904f0417b0f932a2879ed67578e200134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43d92fb_1a2460b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-01T08:37:53Z",
+      "side": 1,
+      "message": "Can i add a trybots for riscv32?\nlike https://chromium-review.googlesource.com/c/v8/v8/+/2575124",
+      "revId": "68f3e87904f0417b0f932a2879ed67578e200134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
