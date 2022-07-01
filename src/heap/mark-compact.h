@@ -459,11 +459,13 @@ class MarkCompactCollector final {
 
   static V8_EXPORT_PRIVATE bool IsMapOrForwarded(Map map);
 
+  template <RememberedSetType type>
   static bool ShouldRecordRelocSlot(Code host, RelocInfo* rinfo,
                                     HeapObject target);
   static RecordRelocSlotInfo ProcessRelocInfo(Code host, RelocInfo* rinfo,
                                               HeapObject target);
 
+  template <RememberedSetType type>
   static void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
   V8_INLINE static void RecordSlot(HeapObject object, ObjectSlot slot,
                                    HeapObject target);

@@ -120,7 +120,7 @@ template <typename MarkingState>
 void MainMarkingVisitor<MarkingState>::RecordRelocSlot(Code host,
                                                        RelocInfo* rinfo,
                                                        HeapObject target) {
-  MarkCompactCollector::RecordRelocSlot(host, rinfo, target);
+  MarkCompactCollector::RecordRelocSlot<OLD_TO_OLD>(host, rinfo, target);
 }
 
 template <LiveObjectIterationMode mode>

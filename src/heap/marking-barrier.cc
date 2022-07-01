@@ -70,7 +70,7 @@ void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
       if (is_main_thread_barrier_) {
         // An optimization to avoid allocating additional typed slots for the
         // main thread.
-        collector_->RecordRelocSlot(host, reloc_info, value);
+        collector_->RecordRelocSlot<OLD_TO_OLD>(host, reloc_info, value);
       } else {
         RecordRelocSlot(host, reloc_info, value);
       }
@@ -121,7 +121,10 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
 void MarkingBarrier::RecordRelocSlot(Code host, RelocInfo* rinfo,
                                      HeapObject target) {
   DCHECK(IsCurrentMarkingBarrier());
-  if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target)) return;
+  if (!MarkCompactCollector::ShouldRecordRelocSlot<OLD_TO_OLD>(host, rinfo,
+                                                               target)) {
+    return;
+  }
 
   MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
