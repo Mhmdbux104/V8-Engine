@@ -324,8 +324,10 @@ class ConcurrentMarkingVisitor final
   }
 
   void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
-    if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target))
+    if (!MarkCompactCollector::ShouldRecordRelocSlot<OLD_TO_OLD>(host, rinfo,
+                                                                 target)) {
       return;
+    }
 
     MarkCompactCollector::RecordRelocSlotInfo info =
         MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);

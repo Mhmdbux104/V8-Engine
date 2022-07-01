@@ -1338,16 +1338,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
 
   V8_INLINE void RecordRelocSlot(Code host, RelocInfo* rinfo,
                                  HeapObject target) {
-    if (ShouldRecordRelocSlot(host, rinfo, target)) {
-      RecordRelocSlotInfo info = ProcessRelocInfo(host, rinfo, target);
-      RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk,
-                                                info.slot_type, info.offset);
-    }
-  }
-
-  V8_INLINE bool ShouldRecordRelocSlot(Code host, RelocInfo* rinfo,
-                                       HeapObject target) {
-    return BasicMemoryChunk::FromHeapObject(target)->InSharedHeap();
+    MarkCompactCollector::RecordRelocSlot<OLD_TO_SHARED>(host, rinfo, target);
   }
 
   MarkCompactCollector* const collector_;
@@ -1591,7 +1582,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     // The target is always in old space, we don't have to record the slot in
     // the old-to-new remembered set.
     DCHECK(!Heap::InYoungGeneration(target));
-    collector_->RecordRelocSlot(host, rinfo, target);
+    collector_->RecordRelocSlot<OLD_TO_OLD>(host, rinfo, target);
   }
 
   inline void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
@@ -1599,7 +1590,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
     HeapObject object = rinfo->target_object(cage_base());
     GenerationalBarrierForCode(host, rinfo, object);
-    collector_->RecordRelocSlot(host, rinfo, object);
+    collector_->RecordRelocSlot<OLD_TO_OLD>(host, rinfo, object);
   }
 
   // Entries that are skipped for recording.
@@ -3276,13 +3267,20 @@ bool MarkCompactCollector::IsOnEvacuationCandidate(MaybeObject obj) {
 }
 
 // static
+template <RememberedSetType type>
 bool MarkCompactCollector::ShouldRecordRelocSlot(Code host, RelocInfo* rinfo,
                                                  HeapObject target) {
+  DCHECK(type == OLD_TO_OLD || type == OLD_TO_SHARED);
   MemoryChunk* source_chunk = MemoryChunk::FromHeapObject(host);
   BasicMemoryChunk* target_chunk = BasicMemoryChunk::FromHeapObject(target);
+  if (type == OLD_TO_SHARED && !target_chunk->InSharedHeap()) return false;
   return target_chunk->IsEvacuationCandidate() &&
          !source_chunk->ShouldSkipEvacuationSlotRecording();
 }
+template bool MarkCompactCollector::ShouldRecordRelocSlot<OLD_TO_OLD>(
+    Code host, RelocInfo* rinfo, HeapObject target);
+template bool MarkCompactCollector::ShouldRecordRelocSlot<OLD_TO_SHARED>(
+    Code host, RelocInfo* rinfo, HeapObject target);
 
 // static
 MarkCompactCollector::RecordRelocSlotInfo
@@ -3332,9 +3330,11 @@ MarkCompactCollector::ProcessRelocInfo(Code host, RelocInfo* rinfo,
 }
 
 // static
+template <RememberedSetType type>
 void MarkCompactCollector::RecordRelocSlot(Code host, RelocInfo* rinfo,
                                            HeapObject target) {
-  if (!ShouldRecordRelocSlot(host, rinfo, target)) return;
+  DCHECK(type == OLD_TO_OLD || type == OLD_TO_SHARED);
+  if (!ShouldRecordRelocSlot<type>(host, rinfo, target)) return;
   RecordRelocSlotInfo info = ProcessRelocInfo(host, rinfo, target);
 
   // Access to TypeSlots need to be protected, since LocalHeaps might
@@ -3343,9 +3343,13 @@ void MarkCompactCollector::RecordRelocSlot(Code host, RelocInfo* rinfo,
   if (FLAG_concurrent_sparkplug) {
     opt_guard.emplace(info.memory_chunk->mutex());
   }
-  RememberedSet<OLD_TO_OLD>::InsertTyped(info.memory_chunk, info.slot_type,
-                                         info.offset);
+  RememberedSet<type>::InsertTyped(info.memory_chunk, info.slot_type,
+                                   info.offset);
 }
+template void MarkCompactCollector::RecordRelocSlot<OLD_TO_OLD>(
+    Code host, RelocInfo* rinfo, HeapObject target);
+template void MarkCompactCollector::RecordRelocSlot<OLD_TO_SHARED>(
+    Code host, RelocInfo* rinfo, HeapObject target);
 
 namespace {
 
