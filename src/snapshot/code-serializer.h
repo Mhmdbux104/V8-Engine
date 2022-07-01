@@ -64,6 +64,7 @@ class CodeSerializer : public Serializer {
   struct OffThreadDeserializeData {
    private:
     friend class CodeSerializer;
+    friend class BackgroundDeserializeTask;
     MaybeHandle<SharedFunctionInfo> maybe_result;
     std::vector<Handle<Script>> scripts;
     std::unique_ptr<PersistentHandles> persistent_handles;

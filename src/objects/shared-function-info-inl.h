@@ -531,6 +531,16 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
   DCHECK_IMPLIES(!retain_code_.is_null(), is_compiled());
 }
 
+IsCompiledScope IsCompiledScope::GetPersistent(
+    PersistentHandles* persistent_handles) {
+  IsCompiledScope new_scope;
+  if (Handle<HeapObject> retain_code; retain_code_.ToHandle(&retain_code)) {
+    new_scope.retain_code_ = persistent_handles->NewHandle(*retain_code);
+  }
+  new_scope.is_compiled_ = is_compiled_;
+  return new_scope;
+}
+
 bool SharedFunctionInfo::has_simple_parameters() {
   return scope_info(kAcquireLoad).HasSimpleParameters();
 }
