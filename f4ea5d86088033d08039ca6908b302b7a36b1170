@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a038bb4_0f28d209",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-01T15:27:31Z",
+      "side": 1,
+      "message": "as discussed in chat, this probably should be OWN_SKIP_INTERCEPTOR and probably needs some more guards that the holder etc. didn\u0027t change",
+      "range": {
+        "startLine": 1429,
+        "startChar": 2,
+        "endLine": 1429,
+        "endChar": 16
+      },
+      "revId": "f4ea5d86088033d08039ca6908b302b7a36b1170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
