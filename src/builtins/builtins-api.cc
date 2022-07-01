@@ -50,13 +50,10 @@ JSReceiver GetCompatibleReceiver(Isolate* isolate, FunctionTemplateInfo info,
 template <bool is_construct>
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     Isolate* isolate, Handle<HeapObject> new_target,
-    Handle<FunctionTemplateInfo> fun_data, Handle<Object> receiver,
-    BuiltinArguments args) {
-  Handle<JSReceiver> js_receiver;
+    Handle<FunctionTemplateInfo> fun_data, Address* argv, int argc) {
   JSReceiver raw_holder;
-  base::Optional<BuiltinArguments::ChangeValueScope> set_receiver_value_scope;
   if (is_construct) {
-    DCHECK(args.receiver()->IsTheHole(isolate));
+    DCHECK(Object(argv[-1]).IsTheHole(isolate));
     if (fun_data->GetInstanceTemplate().IsUndefined(isolate)) {
       v8::Local<ObjectTemplate> templ =
           ObjectTemplate::New(reinterpret_cast<v8::Isolate*>(isolate),
@@ -66,34 +63,33 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     }
     Handle<ObjectTemplateInfo> instance_template(
         ObjectTemplateInfo::cast(fun_data->GetInstanceTemplate()), isolate);
+    Handle<JSReceiver> js_receiver;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, js_receiver,
         ApiNatives::InstantiateObject(isolate, instance_template,
                                       Handle<JSReceiver>::cast(new_target)),
         Object);
-    set_receiver_value_scope.emplace(
-        isolate, &args, BuiltinArguments::kReceiverOffset, *js_receiver);
-    DCHECK_EQ(*js_receiver, *args.receiver());
-
+    argv[-1] = js_receiver->ptr();
     raw_holder = *js_receiver;
   } else {
-    DCHECK(receiver->IsJSReceiver());
-    js_receiver = Handle<JSReceiver>::cast(receiver);
+    Object raw_receiver(argv[-1]);
+    DCHECK(raw_receiver.IsJSReceiver());
+    JSReceiver raw_js_receiver = JSReceiver::cast(raw_receiver);
 
     if (!fun_data->accept_any_receiver() &&
-        js_receiver->IsAccessCheckNeeded()) {
+        raw_js_receiver.IsAccessCheckNeeded()) {
       // Proxies never need access checks.
-      DCHECK(js_receiver->IsJSObject());
-      Handle<JSObject> js_obj_receiver = Handle<JSObject>::cast(js_receiver);
-      if (!isolate->MayAccess(handle(isolate->context(), isolate),
-                              js_obj_receiver)) {
-        isolate->ReportFailedAccessCheck(js_obj_receiver);
+      DCHECK(raw_js_receiver.IsJSObject());
+      Handle<JSObject> js_object(JSObject::cast(raw_js_receiver), isolate);
+      if (!isolate->MayAccess(handle(isolate->context(), isolate), js_object)) {
+        isolate->ReportFailedAccessCheck(js_object);
         RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
         return isolate->factory()->undefined_value();
       }
     }
 
-    raw_holder = GetCompatibleReceiver(isolate, *fun_data, *js_receiver);
+    raw_holder = GetCompatibleReceiver(isolate, *fun_data,
+                                       JSReceiver::cast(Object(argv[-1])));
 
     if (raw_holder.is_null()) {
       // This function cannot be called with the given receiver.  Abort!
@@ -109,58 +105,66 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     Object data_obj = call_data.data();
 
     FunctionCallbackArguments custom(isolate, data_obj, raw_holder, *new_target,
-                                     args.address_of_first_argument(),
-                                     args.length() - 1);
+                                     argv, argc);
     Handle<Object> result = custom.Call(call_data);
 
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
     if (result.is_null()) {
-      if (is_construct) return js_receiver;
+      if (is_construct) {
+        Object receiver(argv[-1]);
+        DCHECK(receiver.IsJSReceiver());
+        return handle(JSReceiver::cast(receiver), isolate);
+      }
       return isolate->factory()->undefined_value();
     }
-    // Rebox the result.
     result->VerifyApiCallResultType();
-    if (!is_construct || result->IsJSReceiver())
-      return handle(*result, isolate);
   }
 
-  return js_receiver;
+  Object receiver(argv[-1]);
+  DCHECK(receiver.IsJSReceiver());
+  return handle(JSReceiver::cast(receiver), isolate);
 }
 
 }  // anonymous namespace
 
 BUILTIN(HandleApiCall) {
   HandleScope scope(isolate);
-  Handle<Object> receiver = args.receiver();
   Handle<HeapObject> new_target = args.new_target();
   Handle<FunctionTemplateInfo> fun_data(
       args.target()->shared().get_api_func_data(), isolate);
+  int argc = args.length() - 1;
+  Address* argv = args.address_of_first_argument();
   if (new_target->IsJSReceiver()) {
     RETURN_RESULT_OR_FAILURE(
-        isolate, HandleApiCallHelper<true>(isolate, new_target, fun_data,
-                                           receiver, args));
+        isolate,
+        HandleApiCallHelper<true>(isolate, new_target, fun_data, argv, argc));
   } else {
     RETURN_RESULT_OR_FAILURE(
-        isolate, HandleApiCallHelper<false>(isolate, new_target, fun_data,
-                                            receiver, args));
+        isolate,
+        HandleApiCallHelper<false>(isolate, new_target, fun_data, argv, argc));
   }
 }
 
 namespace {
 
-class RelocatableArguments : public BuiltinArguments, public Relocatable {
+class RelocatableArguments : public Relocatable {
  public:
   RelocatableArguments(Isolate* isolate, int length, Address* arguments)
-      : BuiltinArguments(length, arguments), Relocatable(isolate) {}
+      : Relocatable(isolate), length_(length), arguments_(arguments) {}
 
   RelocatableArguments(const RelocatableArguments&) = delete;
   RelocatableArguments& operator=(const RelocatableArguments&) = delete;
 
   inline void IterateInstance(RootVisitor* v) override {
-    if (length() == 0) return;
-    v->VisitRootPointers(Root::kRelocatable, nullptr, first_slot(),
-                         last_slot() + 1);
+    if (length_ == 0) return;
+    v->VisitRootPointers(Root::kRelocatable, nullptr,
+                         FullObjectSlot(&arguments_[0]),
+                         FullObjectSlot(&arguments_[length_]));
   }
+
+ private:
+  int length_;
+  Address* arguments_;
 };
 
 }  // namespace
@@ -181,40 +185,36 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(
   // a break point on any API function.
   DCHECK(!Handle<FunctionTemplateInfo>::cast(function)->BreakAtEntry());
 
-  // Construct BuiltinArguments object:
-  // new target, function, arguments reversed, receiver.
   const int kBufferSize = 32;
   Address small_argv[kBufferSize];
   Address* argv;
-  const int frame_argc = argc + BuiltinArguments::kNumExtraArgsWithReceiver;
+  const int frame_argc = argc + 1;
   if (frame_argc <= kBufferSize) {
     argv = small_argv;
   } else {
     argv = new Address[frame_argc];
   }
-  argv[BuiltinArguments::kNewTargetOffset] = new_target->ptr();
-  argv[BuiltinArguments::kTargetOffset] = Smi::FromInt(0).ptr();
-  argv[BuiltinArguments::kArgcOffset] = Smi::FromInt(frame_argc).ptr();
-  argv[BuiltinArguments::kPaddingOffset] =
-      ReadOnlyRoots(isolate).the_hole_value().ptr();
-  argv[BuiltinArguments::kReceiverOffset] = receiver->ptr();
-  int cursor = BuiltinArguments::kNumExtraArgsWithReceiver;
+  argv[0] = receiver->ptr();
+  int cursor = 1;
   for (int i = 0; i < argc; ++i) {
     argv[cursor++] = args[i]->ptr();
   }
-  MaybeHandle<Object> result;
+  MaybeHandle<Object> maybe_result;
   {
-    RelocatableArguments arguments(isolate, frame_argc, &argv[frame_argc - 1]);
+    RelocatableArguments arguments(isolate, frame_argc, argv);
     if (is_construct) {
-      result = HandleApiCallHelper<true>(isolate, new_target, function,
-                                         receiver, arguments);
+      maybe_result = HandleApiCallHelper<true>(isolate, new_target, function,
+                                               &argv[1], argc);
     } else {
-      result = HandleApiCallHelper<false>(isolate, new_target, function,
-                                          receiver, arguments);
+      maybe_result = HandleApiCallHelper<false>(isolate, new_target, function,
+                                                &argv[1], argc);
     }
+
+    Handle<Object> result;
+    if (maybe_result.ToHandle(&result)) maybe_result = handle(*result, isolate);
   }
   if (argv != small_argv) delete[] argv;
-  return result;
+  return maybe_result;
 }
 
 // Helper function to handle calls to non-function objects created through the
