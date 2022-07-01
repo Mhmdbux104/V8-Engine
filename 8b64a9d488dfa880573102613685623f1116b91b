@@ -16,6 +16,24 @@
       "message": "Lgtm, with a note that we should probably file a cleanup bug for the macro madness in machine-operator. ",
       "revId": "8b64a9d488dfa880573102613685623f1116b91b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd27c4d_79f5b9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-07-01T19:48:55Z",
+      "side": 1,
+      "message": "Bug for refactoring filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d13034",
+      "parentUuid": "303a9eba_516c40f4",
+      "revId": "8b64a9d488dfa880573102613685623f1116b91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
