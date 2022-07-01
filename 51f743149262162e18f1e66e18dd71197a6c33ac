@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b96c2e_26e3c548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "Now I had one round through everything... Getting back for another iteration once you had one.",
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae95df4e_b7a745f0",
@@ -198,6 +215,115 @@
         "endLine": 337,
         "endChar": 35
       },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749d5c9d_69eb23f4",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "Looks unused? If used, can it be moved to other imports? Looks quite internal though...",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d94c4a_e49dedaa",
+        "filename": "tools/testrunner/testdata/testroot5/test/sweet/sweet.status",
+        "patchSetId": 45
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "nit: Why change copyright in existing file? Also below. But there are new files with old copyright...",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb19262e_94ce3830",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "I\u0027m hesitant reviewing this whole file... could you please indicate if you changed anything besides moving code? Otherwise if you did, please point out the patchset of these changes and the patchset of the pure move...",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7524b786_e4f01ec2",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "Need to check back on python logic here. Doesn\u0027t each for-in loop create a new anonymous generator?\n\nI\u0027m not sure if this might have changed logic. Note that \"tests\" is a generator, though, I\u0027m not sure if a new for-in maybe resets it? Or does it continue where it left?\n\nUpdate: Reading the tests below looks like this is covered. Probably also if it were wrong it\u0027d end up in an endless loop...",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f7185a_c1444774",
+        "filename": "tools/testrunner/testproc/loader_test.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "Maybe add an interaction with load_initialtests and results_for.",
       "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

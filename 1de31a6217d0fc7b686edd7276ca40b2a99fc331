@@ -68,6 +68,30 @@
       },
       "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea44fe4b_fd55f695",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-01T10:32:25Z",
+      "side": 1,
+      "message": "I didn\u0027t find any other calls to ctx.pool from anywhere. Therefore I wonder if it\u0027s needed for ctx to remember the pool. Wouldn\u0027t it be enough if ctx just returns the pool class to create, but that we still keep the reference to the created instance local here?",
+      "parentUuid": "15c37d98_389172ec",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
