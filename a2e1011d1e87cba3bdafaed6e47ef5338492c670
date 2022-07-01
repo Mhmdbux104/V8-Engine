@@ -52,6 +52,24 @@
       "parentUuid": "c388492e_32aaf28a",
       "revId": "a2e1011d1e87cba3bdafaed6e47ef5338492c670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90446e65_ede22a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-01T08:15:42Z",
+      "side": 1,
+      "message": "All right, thanks Andreas.\nqjivy can review riscv32 code.",
+      "parentUuid": "e1eed546_c283fbe8",
+      "revId": "a2e1011d1e87cba3bdafaed6e47ef5338492c670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
