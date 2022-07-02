@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0fe0c3_414afa7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-02T00:40:46Z",
+      "side": 1,
+      "message": "yea, I already sync ParseTemporalInstantString to the latest spec in some cl landed earlier (not remember which one) so it should be all good.",
+      "parentUuid": "921a6a6c_5b8cc663",
+      "revId": "e38accde584b9a53585140e87382bf3c2556326b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878662bb_41e7a617",
