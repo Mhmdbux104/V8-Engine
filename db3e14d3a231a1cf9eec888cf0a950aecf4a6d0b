@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c76fe4_bbbedac1",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T06:33:38Z",
+      "side": 0,
+      "message": "The key change of this CL is that this condition was missing a `function_index \u003c\u003d kSomeReasonableLimit` check. The most elegant way to address that is to reuse `DecodeNameMap` here, which does contain such a check.",
+      "range": {
+        "startLine": 311,
+        "startChar": 8,
+        "endLine": 311,
+        "endChar": 60
+      },
+      "revId": "db3e14d3a231a1cf9eec888cf0a950aecf4a6d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f8c2b3_21631b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T06:33:38Z",
+      "side": 1,
+      "message": "A small follow-up to the \"AdaptiveMap\" CL last week.\n(The test262 failures on ToT are unrelated and should go away \"on their own\".)\n\nPTAL when you have time.",
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

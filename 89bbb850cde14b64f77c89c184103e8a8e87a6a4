@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7be0ea_77935894",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T06:33:38Z",
+      "side": 1,
+      "message": "This function and the next were moved up from below; the only change is that this constant was `kMaxInt` before. (Same in line 311.)\nAnd for the new call site we need to allow empty names in the next line (which is a corner case that should be irrelevant in practice, but our tests insist on it).",
+      "range": {
+        "startLine": 291,
+        "startChar": 16,
+        "endLine": 291,
+        "endChar": 32
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4984c3a0_a931b37c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T06:33:38Z",
+      "side": 1,
+      "message": "These `static_assert`s verify that `kMaxKey` wasn\u0027t chosen too low (see comment in wasm-module.h).",
+      "range": {
+        "startLine": 364,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 21
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad1f406_0bad3121",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1341180.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T06:33:38Z",
+      "side": 1,
+      "message": "Being invalid is relevant: it causes lazy decoding of the name section in order to produce an error message.",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
