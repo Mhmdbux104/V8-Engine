@@ -33,6 +33,57 @@
       "message": "jbroman@, would you like me to land this or did you want to have a closer look at the latest patch set? Thanks!",
       "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a60a25_9fdffe7e",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2022-07-04T18:40:23Z",
+      "side": 1,
+      "message": "Just FYI, you\u0027ll likely have to bump the wire version again if a version ships with RAB support for views but not for array buffers.",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135609ba_bd852ce0",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2022-07-04T18:40:23Z",
+      "side": 1,
+      "message": "Is it possible to check for unrecognized flags and reject them? In case more bits are added in the future and the deserializer is unfamiliar, failing by deserializing improperly seems bad.",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad5d8a6_bc389fb1",
+        "filename": "src/objects/value-serializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2022-07-04T18:40:23Z",
+      "side": 1,
+      "message": "This can probably be in the .cc file in an anonymous namespace, even.\n\nRegardless, could you please add a slightly longer comment to clarify that removing or reordering bits would be a breaking change, and that we must continue to support decoding these into the future (due to persistent storage)? I just want to make sure it\u0027s clear to whoever comes by here next.",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
