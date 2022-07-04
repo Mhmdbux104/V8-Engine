@@ -52,6 +52,24 @@
       "parentUuid": "f4e76c7c_28ea5c44",
       "revId": "111d20bb7c1909a645353b56ec40fa52805809e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456dd307_d95c8bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-04T15:20:51Z",
+      "side": 1,
+      "message": "Afaict it did bisect to this change, which isn\u0027t entirely a surprise I suppose. It would be interesting to know whether PGO helps. Did you carefully inline PC-related helpers to avoid overhead without PGO? Did you measure with PGO or without?",
+      "parentUuid": "56d2f2f5_c15c9eb4",
+      "revId": "111d20bb7c1909a645353b56ec40fa52805809e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
