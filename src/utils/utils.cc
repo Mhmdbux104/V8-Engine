@@ -4,6 +4,7 @@
 
 #include "src/utils/utils.h"
 
+#include <intrin.h>  // _AddressOfReturnAddress()
 #include <stdarg.h>
 #include <sys/stat.h>
 
@@ -14,7 +15,7 @@
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/wrappers.h"
-#include "src/base/strings.h"
+#include "src/utils/allocation.h"
 
 namespace v8 {
 namespace internal {
