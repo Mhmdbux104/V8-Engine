@@ -16,6 +16,86 @@
       "message": "A small follow-up to the \"AdaptiveMap\" CL last week.\n(The test262 failures on ToT are unrelated and should go away \"on their own\".)\n\nPTAL when you have time.",
       "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693d8486_03c4db8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-04T07:43:57Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80e6173_f041f701",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-04T07:43:57Z",
+      "side": 1,
+      "message": "It would be interesting to know how often there are invalid entries in the NameSection, and if we want to continue decoding after we detected an error, or just stop.",
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed74caa_d01ab60a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-04T07:43:57Z",
+      "side": 1,
+      "message": "If this was an enum, we would not need the comment.",
+      "range": {
+        "startLine": 341,
+        "startChar": 36,
+        "endLine": 341,
+        "endChar": 64
+      },
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0910e65_1a4abc61",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-04T07:43:57Z",
+      "side": 1,
+      "message": "I wonder if it would be better to have all these static_asserts in one place in wasm-module.h.",
+      "range": {
+        "startLine": 400,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 21
+      },
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
