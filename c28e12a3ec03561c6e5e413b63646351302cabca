@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1329f3_c95a0885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-04T06:11:38Z",
+      "side": 1,
+      "message": "PTAL. Thanks!\n\nBefore this change, Turbofan sign-extends the Smi handler before checking handler\u0027s kind:\n\nB145:\n    b1  REX.W movsxlq r11,r11\n    b4  REX.W sarq r11, 1\n    b7  REX.W movq r12,r11\n    ba  andl r12,0xf\n    be  cmpb r12l,0x4\n    c2  jz 0x7fccc01884a0  B311 \u003c+0xe0\u003e\n\nAfter this change, the sign-extension can be avoided:\n\nB145:\n    b1  movl r12,r11\n    b4  andl r12,0x1e\n    b8  cmpb r12l,0x8\n    bc  jz 0x7fb7e018849a  B311 \u003c+0xda\u003e\n    \n",
+      "revId": "c28e12a3ec03561c6e5e413b63646351302cabca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

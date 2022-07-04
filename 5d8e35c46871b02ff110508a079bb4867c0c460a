@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d99e2cc_9d46f0d6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-04T06:11:38Z",
+      "side": 1,
+      "message": "Make it consistent with StoreIC\u0027s Smi handler:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d1202",
+      "revId": "5d8e35c46871b02ff110508a079bb4867c0c460a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
