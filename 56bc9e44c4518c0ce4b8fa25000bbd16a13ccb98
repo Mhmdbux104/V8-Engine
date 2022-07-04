@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdd11e0_f670ae31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-04T11:13:22Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "56bc9e44c4518c0ce4b8fa25000bbd16a13ccb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6245201c_5fbe588f",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-04T11:13:22Z",
+      "side": 1,
+      "message": "The dominator tree is needed every time we process the blocks in a dominator tree-walk order. So maybe it would make more sense to put this in the beginning of `OptimizationPhase::Run()`?",
+      "revId": "56bc9e44c4518c0ce4b8fa25000bbd16a13ccb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3645af_d1e8637b",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-04T11:13:22Z",
+      "side": 1,
+      "message": "This could be `Derived*` (also saves a `static_cast` below).",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "56bc9e44c4518c0ce4b8fa25000bbd16a13ccb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee091b87_83ecd1f6",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-04T11:13:22Z",
+      "side": 1,
+      "message": "Given that this uses methods from `Block` anyway, maybe we should move this method into `Block`? Then you could also put it in the .cc file.",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 68
+      },
+      "revId": "56bc9e44c4518c0ce4b8fa25000bbd16a13ccb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
