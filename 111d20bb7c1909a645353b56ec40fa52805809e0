@@ -70,6 +70,24 @@
       "parentUuid": "56d2f2f5_c15c9eb4",
       "revId": "111d20bb7c1909a645353b56ec40fa52805809e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c325e9ec_25bd5283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-04T15:34:38Z",
+      "side": 1,
+      "message": "Individual line items are 3-4% slower: https://chromeperf.appspot.com/report?sid\u003d8adb04022a3644b73427263d260c1fbf5c26d117ea3a04097f88c3705bb98be9\u0026start_rev\u003d1017890\u0026end_rev\u003d1020557",
+      "parentUuid": "456dd307_d95c8bd7",
+      "revId": "111d20bb7c1909a645353b56ec40fa52805809e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
