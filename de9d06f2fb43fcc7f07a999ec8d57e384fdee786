@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef429e29_0941bb12",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "We\u0027d have to add a use counter, is that worth it?\nI think generally we want to be as permissive as possible. Name sections are meant to provide debugging help, and we should try to get as much out of them as possible, I think.\n(There\u0027s an unrelated issue on my to-do list: in `DecodeIndirectNameMap`, the outer loop should terminate when the inner loop ran into a problem, because in that case continuing usefully isn\u0027t possible.)",
+      "parentUuid": "f80e6173_f041f701",
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fed74caa_d01ab60a",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938b8297_b9c4f71a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed74caa_d01ab60a",
+      "range": {
+        "startLine": 341,
+        "startChar": 36,
+        "endLine": 341,
+        "endChar": 64
+      },
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0910e65_1a4abc61",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-07-04T07:43:57Z",
       "side": 1,
       "message": "I wonder if it would be better to have all these static_asserts in one place in wasm-module.h.",
+      "range": {
+        "startLine": 400,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 21
+      },
+      "revId": "de9d06f2fb43fcc7f07a999ec8d57e384fdee786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4752db18_3beffca5",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "I think it makes sense to have them here: this is the code that decides to use a `NameMap` for, say, field names, so checking that `NameMap` is suitable for that purpose is relevant here. The rule I followed here is to put checks close to the code that depends on them.\n(Example: suppose a new kind of name section entry was added in the future, naming a thing that has a higher limit. By having the static_asserts here, we will easily see that the new `case` in this switch should also have one, and that will fail and point at the problem. By \"hiding\" the static_asserts in wasm-module.h, it\u0027s easier to overlook them, because there\u0027s no need to ever look at wasm-module.h when implementing support for a new name section subsection.)",
+      "parentUuid": "b0910e65_1a4abc61",
       "range": {
         "startLine": 400,
         "startChar": 8,

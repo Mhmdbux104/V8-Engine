@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58efe114_9abbacc8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a7be0ea_77935894",
+      "range": {
+        "startLine": 291,
+        "startChar": 16,
+        "endLine": 291,
+        "endChar": 32
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4984c3a0_a931b37c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-04T06:33:38Z",
       "side": 1,
       "message": "These `static_assert`s verify that `kMaxKey` wasn\u0027t chosen too low (see comment in wasm-module.h).",
+      "range": {
+        "startLine": 364,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 21
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2593c31e_cbdf88db",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4984c3a0_a931b37c",
       "range": {
         "startLine": 364,
         "startChar": 8,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "Could you add this CL comment to the test? Not sure anyone will ever read the test, but if this is the relevant part of the test, it may be worth mentioning.",
       "parentUuid": "8ad1f406_0bad3121",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "89bbb850cde14b64f77c89c184103e8a8e87a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae802113_65adb675",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1341180.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-04T18:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7bbaa29_99bd87db",
       "range": {
         "startLine": 20,
         "startChar": 43,
