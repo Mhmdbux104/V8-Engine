@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "10fabed0fc3100ec5bfdc05b3ff0800bbd2581f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e205e75_0cf82700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-05T09:57:28Z",
+      "side": 1,
+      "message": "LGTM. Removing autosubmit due to failing builds.",
+      "revId": "10fabed0fc3100ec5bfdc05b3ff0800bbd2581f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
