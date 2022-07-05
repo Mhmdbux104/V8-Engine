@@ -81,5 +81,81 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(
   }
 }
 
+InnerPointerBenchmarkingVisitor::InnerPointerBenchmarkingVisitor(
+    Heap* heap, Algorithm algorithm, InnerMode mode)
+    : is_shared_heap_(heap->IsShared()),
+      algorithm_(algorithm),
+      mode_(mode),
+      counter_handles_(0),
+      counter_heap_objects_(0),
+      counter_read_only_(0),
+      counter_large_objects_(0),
+      counter_different_heap_(0),
+      counter_ipr_(0) {}
+
+void InnerPointerBenchmarkingVisitor::VisitRootPointers(Root root,
+                                                        const char* description,
+                                                        FullObjectSlot start,
+                                                        FullObjectSlot end) {
+  PtrComprCageBase cage_base =
+      GetPtrComprCageBaseFromOnHeapAddress(start.address());
+  for (FullObjectSlot slot = start; slot < end; ++slot) {
+    ++counter_handles_;
+    Object object = slot.load(cage_base);
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      ++counter_heap_objects_;
+      BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(heap_object);
+      // Skip objects in read-only space.
+      if (chunk->InReadOnlySpace()) {
+        ++counter_read_only_;
+        continue;
+      }
+      // Skip objects in large pages.
+      if (chunk->IsLargePage()) {
+        ++counter_large_objects_;
+        continue;
+      }
+      // Skip objects in a different heap.
+      if (is_shared_heap_ != chunk->InSharedHeap()) {
+        ++counter_different_heap_;
+        continue;
+      }
+      // Find the page.
+      ++counter_ipr_;
+      Page* page = static_cast<Page*>(chunk);
+      // We assume that the marking phase in under way.
+      DCHECK_NOT_NULL(page->heap()->mark_compact_collector());
+      DCHECK(page->heap()->mark_compact_collector()->in_use());
+      // Find the maybe inner pointer to resolve.
+      Address ptr = heap_object.address();
+      if (mode_ == InnerMode::END) {
+        PtrComprCageBase isolate_cage_base{page->heap()->isolate()};
+        ptr += heap_object.Size(isolate_cage_base) - 1;
+      }
+      // Use some inner-pointer resolution mechanism.
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
+      if (algorithm_ == Algorithm::OSB || algorithm_ == Algorithm::BOTH) {
+        Address base_ptr = page->object_start_bitmap()->FindBasePtr(ptr);
+        CHECK_EQ(heap_object.address(), base_ptr);
+      }
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+      if (algorithm_ == Algorithm::MB || algorithm_ == Algorithm::BOTH) {
+        Address base_ptr = MarkCompactCollector::FindBasePtrForMarking(ptr);
+        CHECK_IMPLIES(base_ptr != kNullAddress,
+                      heap_object.address() == base_ptr);
+        CHECK_IMPLIES(base_ptr == kNullAddress,
+                      page->heap()
+                          ->mark_compact_collector()
+                          ->marking_state()
+                          ->IsBlackOrGrey(heap_object));
+      }
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+      USE(ptr);
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -26,6 +26,36 @@ class ConservativeStackVisitor : public ::heap::base::StackVisitor {
   RootVisitor* delegate_ = nullptr;
 };
 
+class InnerPointerBenchmarkingVisitor : public RootVisitor {
+ public:
+  enum class Algorithm { NONE, OSB, MB, BOTH };
+  enum class InnerMode { START, END };
+
+  InnerPointerBenchmarkingVisitor(Heap* heap, Algorithm algorithm,
+                                  InnerMode mode);
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final;
+
+  int counter_handles() const { return counter_handles_; }
+  int counter_heap_objects() const { return counter_heap_objects_; }
+  int counter_read_only() const { return counter_read_only_; }
+  int counter_large_objects() const { return counter_large_objects_; }
+  int counter_different_heap() const { return counter_different_heap_; }
+  int counter_ipr() const { return counter_ipr_; }
+
+ private:
+  const bool is_shared_heap_;
+  const Algorithm algorithm_;
+  const InnerMode mode_;
+  int counter_handles_;
+  int counter_heap_objects_;
+  int counter_read_only_;
+  int counter_large_objects_;
+  int counter_different_heap_;
+  int counter_ipr_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
