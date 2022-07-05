@@ -56,6 +56,30 @@
       },
       "revId": "c28e12a3ec03561c6e5e413b63646351302cabca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c9fa09_6c3a031c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-05T11:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e6619c_dd6135b4",
+      "range": {
+        "startLine": 1118,
+        "startChar": 33,
+        "endLine": 1118,
+        "endChar": 40
+      },
+      "revId": "c28e12a3ec03561c6e5e413b63646351302cabca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
