@@ -16,6 +16,23 @@
       "message": "LGTM, thanks! I\u0027ll ping this review again once the original CL is relanded (it got reverted due to undefined behaviour).",
       "revId": "997c9c4c99bc45a92efd0992aae86418ae4b8368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1a0230_413fd239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-05T14:17:25Z",
+      "side": 1,
+      "message": "The reland of the x64/arm64 implementation has just landed, hope it sticks this time: https://chromium-review.googlesource.com/c/v8/v8/+/3743518.",
+      "revId": "997c9c4c99bc45a92efd0992aae86418ae4b8368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
