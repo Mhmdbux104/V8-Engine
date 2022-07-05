@@ -16,6 +16,144 @@
       "message": "FYI, bots are added already. Feel free to already use the opt-in trybot on this CL.",
       "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e219192e_e40a9f4c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "this doesn\u0027t match the #if on line 428",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 59
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017e70c3_3bdc43e2",
+        "filename": "src/codegen/constant-pool.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "comment is out of date",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 40
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a9db6a_202ffa7e",
+        "filename": "src/codegen/register-configuration.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "nit: comment is out of date",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1d03b6_1573c44b",
+        "filename": "src/codegen/riscv32/assembler-riscv32.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "should this be updated? (here and other files)",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f3638f_d812e794",
+        "filename": "src/codegen/riscv32/cpu-riscv32.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "here and other places: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347de66e_d931a165",
+        "filename": "src/objects/code.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T11:35:26Z",
+      "side": 1,
+      "message": "leftover debug code?",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 11
+      },
+      "revId": "422e598d85632b6f9a724acc80246005d9ae6bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
