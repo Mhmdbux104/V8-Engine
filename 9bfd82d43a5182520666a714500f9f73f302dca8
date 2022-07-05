@@ -16,6 +16,23 @@
       "message": "See https://bugs.chromium.org/p/v8/issues/detail?id\u003d13027#c8 for the alternate fix of deopting code in client heaps.\n\nI\u0027ve chosen the simpler fix for now, if there are no other problems, PTAL.",
       "revId": "9bfd82d43a5182520666a714500f9f73f302dca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ce00c_d814bf49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T09:42:41Z",
+      "side": 1,
+      "message": "lgtm, we can change this to the proposal 2) as we move on but let\u0027s fix the crashers immediately",
+      "revId": "9bfd82d43a5182520666a714500f9f73f302dca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
