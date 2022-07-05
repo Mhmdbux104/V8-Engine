@@ -16,6 +16,253 @@
       "message": "Hi machenbach\nCan you help me to add a trybots for riscv32?",
       "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab80ad19_a014451e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "I reviewed:\nAUTHORS\nOWNERS\n*.py *.pyl *.gn *.gni *.status\n\nOr I guess everything but C++ source files and headers.\n\nMerging the riscv 32/64 ports in the files I reviewed seems feasible at some point (I won\u0027t require it now, but I\u0027d recommend it... can\u0027t speak about sources though).",
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02806ef_fde87fb6",
+        "filename": "AUTHORS",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "We usually only add authors who submit a CL. If these are all co-authors of your work, could you please describe this in the CL description.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59daff71_2cbac598",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "Double checking: This is not needed for the simulator build?",
+      "range": {
+        "startLine": 1219,
+        "startChar": 4,
+        "endLine": 1221,
+        "endChar": 5
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ac9aa2_9e05b620",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "Duplicate code. Please remove.",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 3
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375b54fb_7b0cbcdd",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "32 - might not have an effect as we are not running gcmole on this arch, but we could.",
+      "range": {
+        "startLine": 2527,
+        "startChar": 27,
+        "endLine": 2527,
+        "endChar": 29
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fe140f_73406dff",
+        "filename": "OWNERS",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "Double checking: Will the two different riscv ports be maintained by the same set of people or by a distinct set? If the latter, then maybe add different owner files.",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f56306_7bbc079b",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 15
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "Note, we are adding the builder configs in a separate CL. You can keep the developer default configs above...",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 71
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82ef639_342b1852",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 15
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "Was it checked that all these tests will have the same skip reasons as on riscv64?",
+      "range": {
+        "startLine": 414,
+        "startChar": 17,
+        "endLine": 414,
+        "endChar": 38
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8a591a_0d8ce029",
+        "filename": "test/message/message.status",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "nit: This \"not\" is confusing.",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512ff243_0d4981cb",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "nit: Across various files, but no strong opinion: I\u0027d alpha sort 32 before 64 where possible.",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc9cc69_afde5a25",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T08:14:08Z",
+      "side": 1,
+      "message": "nit: Does riscv64 actually support simd? Also, could you move this to line 667 and just add it to the loong64 case?",
+      "range": {
+        "startLine": 682,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 43
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
