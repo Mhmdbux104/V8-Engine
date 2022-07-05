@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8606f3ec_e5408bbd",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:24:20Z",
+      "side": 1,
+      "message": "nit: No need for extra comment. Just move above, it\u0027s all one arch type.",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "480b6ecbcb4b7afbcdf3cfe3cb5bb67e4e466d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d8df61_209bd9f6",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:24:20Z",
+      "side": 1,
+      "message": "nit: keep alpha sort. Also below.",
+      "range": {
+        "startLine": 451,
+        "startChar": 5,
+        "endLine": 451,
+        "endChar": 29
+      },
+      "revId": "480b6ecbcb4b7afbcdf3cfe3cb5bb67e4e466d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f852f42b_fb3b539a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:24:20Z",
+      "side": 1,
+      "message": "nit: Also here, no need for separate comment section. just add below. And update s/Linux64/Linux",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 651,
+        "endChar": 34
+      },
+      "revId": "480b6ecbcb4b7afbcdf3cfe3cb5bb67e4e466d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5d92ec_1fee2ab4",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:24:20Z",
+      "side": 1,
+      "message": "Name: v8_linux_riscv32_rel_ng_triggered",
+      "range": {
+        "startLine": 652,
+        "startChar": 3,
+        "endLine": 652,
+        "endChar": 38
+      },
+      "revId": "480b6ecbcb4b7afbcdf3cfe3cb5bb67e4e466d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
