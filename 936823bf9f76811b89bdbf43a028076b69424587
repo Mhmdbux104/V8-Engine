@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704571dd_712a6799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-05T08:52:32Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4a0ab3_914684c5",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-07-05T06:15:45Z",
       "side": 1,
       "message": "nit: Also RISC-V, just add above.",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 13
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca09aac_c2e1adfb",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-05T08:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4a0ab3_914684c5",
       "range": {
         "startLine": 253,
         "startChar": 5,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3a4a5d_a3da0fb7",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-05T08:52:32Z",
+      "side": 1,
+      "message": "sure, Ack",
+      "parentUuid": "0b6929ed_00f5a5d4",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 24
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8150057_29226ce1",
@@ -70,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3425c125_a5bf8ce1",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-05T08:52:32Z",
+      "side": 1,
+      "message": "Done, I have added the next branch and removed the obsolete ones for the other RISC builder",
+      "parentUuid": "a8150057_29226ce1",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 35
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98fe5667_08c2c021",
@@ -83,6 +172,30 @@
       "writtenOn": "2022-07-05T06:22:56Z",
       "side": 1,
       "message": "Naming thing, which I first realized on the other CL: Please remove the 64. So:\nv8_linux_riscv32_rel\n\nThe bot is 32 bit and 64 would be wrong in the name. Otherwise the naming conventions are a bit mixed, but I like to keep it simple.",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3780587f_4c8f7c0e",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-05T08:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98fe5667_08c2c021",
       "range": {
         "startLine": 242,
         "startChar": 20,
