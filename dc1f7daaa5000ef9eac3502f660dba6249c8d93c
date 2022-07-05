@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833e69f8_8b300fc0",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "Why are we setting up a LAB in the GC? If we set up a LAB on the first allocation, then this notification is not needed (?)",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 74
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e831a3_b8dab91c",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "We only need this temporarily for compatibility reasons, right? Can we document here when we can remove the space?",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a82c2a9_fd0a52bb",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "This comment is now outdated. Which identity are we actually filtering here?\n\nI guess maybe RO_SPACE? Maybe this can be a DCHECK for unexpected spaces.",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 8
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292cb2ae_5875c543",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "We can use DCHECK_IMPLIES for both DCHECKs here.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 10
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd5f8b8_2936a2c7",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "I am not sure that always holds. With `AlwaysAllocateScope` I guess we may be temporarily going over these limits.",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 11
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c485d398_4a3c204d",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "How do we guard against this path with the young generation?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 3,
+        "endLine": 1015,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5396a6_22f18fd5",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-05T11:12:58Z",
+      "side": 1,
+      "message": "I think that part of `can_expand_space` could also be checked in `TryExpand()`, no?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 6,
+        "endLine": 1024,
+        "endChar": 22
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
