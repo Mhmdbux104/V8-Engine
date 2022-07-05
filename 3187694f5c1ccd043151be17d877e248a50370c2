@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a149211_ec5d6ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T08:31:54Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "3187694f5c1ccd043151be17d877e248a50370c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811037ba_a5e31310",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T08:31:54Z",
+      "side": 1,
+      "message": "nit: this could just be an else branch.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 69
+      },
+      "revId": "3187694f5c1ccd043151be17d877e248a50370c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
