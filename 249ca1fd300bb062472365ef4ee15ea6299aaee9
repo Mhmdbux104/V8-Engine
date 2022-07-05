@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856ea432_19052ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T13:32:58Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "249ca1fd300bb062472365ef4ee15ea6299aaee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb4dcab_b948e5c0",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Now, the error message is printed when the mode does not have a prefix in `MODES` (the `for`-`else` construct in Python has a weird semantics but it is very convenient for cases like this). It\u0027s the same behaviour that there was before and I think it\u0027s correct.",
       "parentUuid": "cfb4dcab_b948e5c0",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 20
+      },
+      "revId": "249ca1fd300bb062472365ef4ee15ea6299aaee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdced87c_36317df3",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T13:32:58Z",
+      "side": 1,
+      "message": "oh, awesome, I just learned some new python today 🎉",
+      "parentUuid": "293abafb_a4738c8c",
       "range": {
         "startLine": 492,
         "startChar": 0,
