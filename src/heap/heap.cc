@@ -1982,6 +1982,24 @@ int Heap::NotifyContextDisposed(bool dependant_context) {
   return ++contexts_disposed_;
 }
 
+// Should be called by ScavengeJob::ScheduleTaskIfNeeded on soft limit
+void Heap::StartMinorIncrementalMarking(int gc_flags,
+                                        GarbageCollectionReason gc_reason,
+                                        GCCallbackFlags gc_callback_flags) {
+  DCHECK(minor_incremental_marking()->IsStopped());
+
+  // Sweeping needs to be completed such that markbits are all cleared before
+  // starting marking again.
+  CompleteSweepingFull();
+  // TODO(bettscheider): Safepoint
+
+  // TODO(bettscheider): More checks, see StartIncrementalMarking?
+
+  isolate()->PrintWithTimestamp("Heap::StartMinorIncrementalMarking\n");
+
+  minor_incremental_marking()->Start(gc_reason);
+}
+
 void Heap::StartIncrementalMarking(int gc_flags,
                                    GarbageCollectionReason gc_reason,
                                    GCCallbackFlags gc_callback_flags) {
@@ -5715,8 +5733,12 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   promote_young_generation_gc_.reset(new PromoteYoungGenerationGC(this));
   minor_mark_compact_collector_.reset(new MinorMarkCompactCollector(this));
 
-  incremental_marking_.reset(
-      new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
+  incremental_marking_.reset(new IncrementalMarking(
+      this, mark_compact_collector_->weak_objects(), mark_compact_collector()));
+
+  minor_incremental_marking_.reset(
+      new IncrementalMarking(this, mark_compact_collector_->weak_objects(),
+                             minor_mark_compact_collector()));
 
   if (FLAG_concurrent_marking || FLAG_parallel_marking) {
     concurrent_marking_.reset(new ConcurrentMarking(
@@ -6132,6 +6154,7 @@ void Heap::TearDown() {
   promote_young_generation_gc_.reset();
   array_buffer_sweeper_.reset();
   incremental_marking_.reset();
+  minor_incremental_marking_.reset();
   concurrent_marking_.reset();
 
   gc_idle_time_handler_.reset();

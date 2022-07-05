@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/v8-internal.h"
+#include "src/common/globals.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/marking-visitor.h"
@@ -33,6 +34,7 @@ class ReadOnlySpace;
 class RecordMigratedSlotVisitor;
 class UpdatingItem;
 class YoungGenerationMarkingVisitor;
+class PageMarkingItem;
 
 class MarkBitCellIterator {
  public:
@@ -329,8 +331,53 @@ class MainMarkingVisitor final
   bool revisiting_object_;
 };
 
+class CollectorBase {
+ public:
+  GarbageCollector GetGarbageCollector() { return GC_; }
+
+  virtual void SetUp() {}
+  virtual void TearDown() {}
+  virtual void CollectGarbage() = 0;
+  virtual void StartMarking() = 0;
+
+  inline Heap* heap() const { return heap_; }
+  inline Isolate* isolate();
+
+  // It might be possible to implement the below method in the base class;
+  // however, the template argument requires 'Garbagecollector', which needs to
+  // be a constexpr, but currently is not.
+  virtual std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
+      MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode) = 0;
+
+ private:
+  class RootMarkingVisitor;
+  virtual void MarkLiveObjects() = 0;
+  virtual void ClearNonLiveReferences() = 0;
+  virtual void
+  EvacuatePrologue() = 0;  // First part seems to be identical, MajorMC has old
+                           // generation code though. Might be possible to
+                           // integrate (i.e. non virtual) w/ a switch for that.
+  virtual void EvacuateEpilogue() = 0;
+  virtual void
+  Evacuate() = 0;  // There is some overlap, but probably hard to merge.
+  virtual void EvacuatePagesInParallel() = 0;
+  virtual void UpdatePointersAfterEvacuation() = 0;
+  virtual void SweepArrayBufferExtensions() = 0;  // Probably could be merged,
+                                                  // only two lines.
+
+  std::vector<Page*> new_space_evacuation_pages_;
+  std::vector<LargePage*> promoted_large_pages_;
+
+ protected:
+  Heap* heap_;
+  GarbageCollector GC_;
+
+  explicit CollectorBase(Heap* heap, GarbageCollector GC)
+      : heap_(heap), GC_(GC) {}
+};
+
 // Collector for young and old generation.
-class MarkCompactCollector final {
+class MarkCompactCollector final : public CollectorBase {
  public:
   using MarkingVisitor = MainMarkingVisitor<MarkingState>;
 
@@ -353,19 +400,20 @@ class MarkCompactCollector final {
     kAtomic,
   };
 
+  static MarkCompactCollector* From(CollectorBase* collector) {
+    return static_cast<MarkCompactCollector*>(collector);
+  }
+
   MarkingState* marking_state() { return &marking_state_; }
 
   NonAtomicMarkingState* non_atomic_marking_state() {
     return &non_atomic_marking_state_;
   }
 
-  inline Heap* heap() const { return heap_; }
-  inline Isolate* isolate();
-
-  void SetUp();
-  void TearDown();
+  void SetUp() final;
+  void TearDown() final;
   // Performs a global garbage collection.
-  void CollectGarbage();
+  void CollectGarbage() final;
 
   void CollectEvacuationCandidates(PagedSpace* space);
 
@@ -384,7 +432,7 @@ class MarkCompactCollector final {
 
   void AbortCompaction();
 
-  void StartMarking();
+  void StartMarking() final;
 
   static inline bool IsOnEvacuationCandidate(Object obj) {
     return Page::FromAddress(obj.ptr())->IsEvacuationCandidate();
@@ -432,7 +480,7 @@ class MarkCompactCollector final {
   void DrainSweepingWorklistForSpace(AllocationSpace space);
 
   // Checks if sweeping is in progress right now on any space.
-  bool sweeping_in_progress() const { return sweeper_->sweeping_in_progress(); }
+  bool sweeping_in_progress() { return sweeper_->sweeping_in_progress(); }
 
   void set_evacuation(bool evacuation) { evacuation_ = evacuation; }
 
@@ -499,15 +547,12 @@ class MarkCompactCollector final {
   // Used by incremental marking for black-allocated objects.
   void RevisitObject(HeapObject obj);
 
-  // Drains the main thread marking worklist until the specified number of
-  // bytes are processed. If the number of bytes is zero, then the worklist
-  // is drained until it is empty.
   template <MarkingWorklistProcessingMode mode =
                 MarkingWorklistProcessingMode::kDefault>
   std::pair<size_t, size_t> ProcessMarkingWorklist(size_t bytes_to_process);
 
   std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
-      MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode);
+      MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode) final;
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
   // Finds an object header based on a `maybe_inner_ptr`. It returns
@@ -528,12 +573,12 @@ class MarkCompactCollector final {
   void Finish();
 
   // Free unmarked ArrayBufferExtensions.
-  void SweepArrayBufferExtensions();
+  void SweepArrayBufferExtensions() final;
 
   // Free unmarked entries in the ExternalPointerTable.
   void SweepExternalPointerTable();
 
-  void MarkLiveObjects();
+  void MarkLiveObjects() final;
 
   // Marks the object grey and adds it to the marking work list.
   // This is for non-incremental marking only.
@@ -599,7 +644,7 @@ class MarkCompactCollector final {
 
   // Clear non-live references in weak cells, transition and descriptor arrays,
   // and deoptimize dependent code of non-live maps.
-  void ClearNonLiveReferences();
+  void ClearNonLiveReferences() final;
   void MarkDependentCodeForDeoptimization();
   // Checks if the given weak cell is a simple transition from the parent map
   // of the given dead target. If so it clears the transition and trims
@@ -649,11 +694,11 @@ class MarkCompactCollector final {
   void StartSweepSpace(PagedSpace* space);
   void SweepLargeSpace(LargeObjectSpace* space);
 
-  void EvacuatePrologue();
-  void EvacuateEpilogue();
-  void Evacuate();
-  void EvacuatePagesInParallel();
-  void UpdatePointersAfterEvacuation();
+  void EvacuatePrologue() final;
+  void EvacuateEpilogue() final;
+  void Evacuate() final;
+  void EvacuatePagesInParallel() final;
+  void UpdatePointersAfterEvacuation() final;
 
   void ReleaseEvacuationCandidates();
   // Returns number of aborted pages.
@@ -672,16 +717,16 @@ class MarkCompactCollector final {
   base::Mutex mutex_;
   base::Semaphore page_parallel_job_semaphore_{0};
 
-  Heap* heap_;
-
 #ifdef DEBUG
-  enum CollectorState{IDLE,
-                      PREPARE_GC,
-                      MARK_LIVE_OBJECTS,
-                      SWEEP_SPACES,
-                      ENCODE_FORWARDING_ADDRESSES,
-                      UPDATE_POINTERS,
-                      RELOCATE_OBJECTS};
+  enum CollectorState {
+    IDLE,
+    PREPARE_GC,
+    MARK_LIVE_OBJECTS,
+    SWEEP_SPACES,
+    ENCODE_FORWARDING_ADDRESSES,
+    UPDATE_POINTERS,
+    RELOCATE_OBJECTS
+  };
 
   // The current stage of the collector.
   CollectorState state_;
@@ -755,15 +800,16 @@ class V8_NODISCARD EvacuationScope {
 };
 
 // Collector for young-generation only.
-class MinorMarkCompactCollector final {
+class MinorMarkCompactCollector final : public CollectorBase {
  public:
   static constexpr size_t kMaxParallelTasks = 8;
 
+  static MinorMarkCompactCollector* From(CollectorBase* collector) {
+    return static_cast<MinorMarkCompactCollector*>(collector);
+  }
+
   explicit MinorMarkCompactCollector(Heap* heap);
   ~MinorMarkCompactCollector();
-
-  inline Heap* heap() const { return heap_; }
-  inline Isolate* isolate();
 
   MarkingState* marking_state() { return &marking_state_; }
 
@@ -771,20 +817,22 @@ class MinorMarkCompactCollector final {
     return &non_atomic_marking_state_;
   }
 
-  void SetUp();
-  void TearDown();
-  void CollectGarbage();
+  void StartMarking() final { /* TODO(bettscheider): Implement*/
+  }
+
+  void CollectGarbage() final;
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupPromotedPages();
 
   std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
-      MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode);
+      MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode) final;
+
+  class RootMarkingVisitor;
 
  private:
   using MarkingWorklist =
       ::heap::base::Worklist<HeapObject, 64 /* segment size */>;
-  class RootMarkingVisitor;
 
   static const int kNumMarkers = 8;
   static const int kMainMarker = 0;
@@ -795,18 +843,18 @@ class MinorMarkCompactCollector final {
     return main_marking_visitor_;
   }
 
-  void MarkLiveObjects();
+  void MarkLiveObjects() final;
   void MarkRootSetInParallel(RootMarkingVisitor* root_visitor);
   V8_INLINE void MarkRootObject(HeapObject obj);
   void DrainMarkingWorklist();
   void TraceFragmentation();
-  void ClearNonLiveReferences();
+  void ClearNonLiveReferences() final;
 
-  void EvacuatePrologue();
-  void EvacuateEpilogue();
-  void Evacuate();
-  void EvacuatePagesInParallel();
-  void UpdatePointersAfterEvacuation();
+  void EvacuatePrologue() final;
+  void EvacuateEpilogue() final;
+  void Evacuate() final;
+  void EvacuatePagesInParallel() final;
+  void UpdatePointersAfterEvacuation() final;
 
   std::unique_ptr<UpdatingItem> CreateToSpaceUpdatingItem(MemoryChunk* chunk,
                                                           Address start,
@@ -815,15 +863,15 @@ class MinorMarkCompactCollector final {
   int CollectToSpaceUpdatingItems(
       std::vector<std::unique_ptr<UpdatingItem>>* items);
 
-  void SweepArrayBufferExtensions();
-
-  Heap* heap_;
+  void SweepArrayBufferExtensions() final;
 
   MarkingWorklist* worklist_;
   MarkingWorklist::Local main_thread_worklist_local_;
 
   MarkingState marking_state_;
   NonAtomicMarkingState non_atomic_marking_state_;
+
+  std::vector<PageMarkingItem> marking_items_;
 
   YoungGenerationMarkingVisitor* main_marking_visitor_;
   base::Semaphore page_parallel_job_semaphore_;
