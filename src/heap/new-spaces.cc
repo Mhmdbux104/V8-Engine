@@ -442,7 +442,7 @@ void SemiSpaceObjectIterator::Initialize(Address start, Address end) {
 // -----------------------------------------------------------------------------
 // NewSpace implementation
 
-NewSpace::NewSpace(Heap* heap, LinearAllocationArea* allocation_info)
+NewSpace::NewSpace(Heap* heap, LinearAllocationArea& allocation_info)
     : SpaceWithLinearArea(heap, NEW_SPACE, new NoFreeList(), allocation_info,
                           linear_area_original_data_) {}
 
@@ -451,9 +451,8 @@ void NewSpace::ResetParkedAllocationBuffers() {
 }
 
 void NewSpace::MaybeFreeUnusedLab(LinearAllocationArea info) {
-  if (allocation_info_->MergeIfAdjacent(info)) {
-    linear_area_original_data_.set_original_top_release(
-        allocation_info_->top());
+  if (allocation_info_.MergeIfAdjacent(info)) {
+    linear_area_original_data_.set_original_top_release(allocation_info_.top());
   }
 
 #if DEBUG
@@ -482,10 +481,10 @@ void NewSpace::VerifyTop() const {
   // Ensure that original_top_ always >= LAB start. The delta between start_
   // and top_ is still to be processed by allocation observers.
   DCHECK_GE(linear_area_original_data_.get_original_top_acquire(),
-            allocation_info_->start());
+            allocation_info_.start());
 
   // Ensure that limit() is <= original_limit_.
-  DCHECK_LE(allocation_info_->limit(),
+  DCHECK_LE(allocation_info_.limit(),
             linear_area_original_data_.get_original_limit_relaxed());
 }
 #endif  // DEBUG
@@ -583,7 +582,7 @@ void NewSpace::PromotePageToOldSpace(Page* page) {
 SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
                                      size_t initial_semispace_capacity,
                                      size_t max_semispace_capacity,
-                                     LinearAllocationArea* allocation_info)
+                                     LinearAllocationArea& allocation_info)
     : NewSpace(heap, allocation_info),
       to_space_(heap, kToSpace),
       from_space_(heap, kFromSpace) {
@@ -601,7 +600,7 @@ SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
 SemiSpaceNewSpace::~SemiSpaceNewSpace() {
   // Tears down the space.  Heap memory was not allocated by the space, so it
   // is not deallocated here.
-  allocation_info_->Reset(kNullAddress, kNullAddress);
+  allocation_info_.Reset(kNullAddress, kNullAddress);
 
   to_space_.TearDown();
   from_space_.TearDown();
@@ -641,7 +640,7 @@ void SemiSpaceNewSpace::Shrink() {
 
 size_t SemiSpaceNewSpace::CommittedPhysicalMemory() const {
   if (!base::OS::HasLazyCommits()) return CommittedMemory();
-  BasicMemoryChunk::UpdateHighWaterMark(allocation_info_->top());
+  BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
   size_t size = to_space_.CommittedPhysicalMemory();
   if (from_space_.IsCommitted()) {
     size += from_space_.CommittedPhysicalMemory();
@@ -659,8 +658,8 @@ void SemiSpaceNewSpace::UpdateLinearAllocationArea(Address known_top) {
   AdvanceAllocationObservers();
 
   Address new_top = known_top == 0 ? to_space_.page_low() : known_top;
-  BasicMemoryChunk::UpdateHighWaterMark(allocation_info_->top());
-  allocation_info_->Reset(new_top, to_space_.page_high());
+  BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
+  allocation_info_.Reset(new_top, to_space_.page_high());
   // The order of the following two stores is important.
   // See the corresponding loads in ConcurrentMarking::Run.
   {
@@ -692,7 +691,7 @@ void SemiSpaceNewSpace::UpdateInlineAllocationLimit(size_t min_size) {
   Address new_limit = ComputeLimit(top(), to_space_.page_high(), min_size);
   DCHECK_LE(top(), new_limit);
   DCHECK_LE(new_limit, to_space_.page_high());
-  allocation_info_->SetLimit(new_limit);
+  allocation_info_.SetLimit(new_limit);
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
 #if DEBUG
@@ -701,7 +700,7 @@ void SemiSpaceNewSpace::UpdateInlineAllocationLimit(size_t min_size) {
 }
 
 bool SemiSpaceNewSpace::AddFreshPage() {
-  Address top = allocation_info_->top();
+  Address top = allocation_info_.top();
   DCHECK(!OldSpace::IsAtPageStart(top));
 
   // Clear remainder of current page.
