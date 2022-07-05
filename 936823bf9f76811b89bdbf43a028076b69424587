@@ -68,6 +68,29 @@
       },
       "revId": "936823bf9f76811b89bdbf43a028076b69424587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fe5667_08c2c021",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:22:56Z",
+      "side": 1,
+      "message": "Naming thing, which I first realized on the other CL: Please remove the 64. So:\nv8_linux_riscv32_rel\n\nThe bot is 32 bit and 64 would be wrong in the name. Otherwise the naming conventions are a bit mixed, but I like to keep it simple.",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
