@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4a0ab3_914684c5",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:15:45Z",
+      "side": 1,
+      "message": "nit: Also RISC-V, just add above.",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 13
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6929ed_00f5a5d4",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:15:45Z",
+      "side": 1,
+      "message": "Why are we not using a pair function here? Could you refactor this in a follow up?",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 24
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8150057_29226ce1",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-05T06:15:45Z",
+      "side": 1,
+      "message": "Please check my description in the bug on the first milestone. Please rather delete obsolete first_branch_version entries on other bots when you have the chance.",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 35
+      },
+      "revId": "936823bf9f76811b89bdbf43a028076b69424587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
