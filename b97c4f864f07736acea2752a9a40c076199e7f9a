@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24e977b_f57abf2e",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-05T08:48:26Z",
+      "side": 1,
+      "message": "is this still needed?",
+      "range": {
+        "startLine": 390,
+        "startChar": 1,
+        "endLine": 394,
+        "endChar": 0
+      },
+      "revId": "b97c4f864f07736acea2752a9a40c076199e7f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
