@@ -91,7 +91,7 @@ void InitializeProcess(PageAllocator* page_allocator) {
   auto& allocator = GetAllocator(page_allocator);
 
   CHECK(!g_page_allocator);
-  internal::GlobalGCInfoTable::Initialize(&allocator);
+  internal::GlobalGCInfoTable::Initialize(allocator);
 #if defined(CPPGC_CAGED_HEAP)
   internal::CagedHeap::InitializeIfNeeded(allocator);
 #endif  // defined(CPPGC_CAGED_HEAP)
