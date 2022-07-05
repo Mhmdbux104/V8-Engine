@@ -97,17 +97,20 @@ class OptimizationPhase {
   struct Impl;
 
  public:
-  static void Run(Graph* input, Zone* phase_zone) {
+  enum class VisitOrder { kNatural, kDominator };
+  static void Run(Graph* input, Zone* phase_zone,
+                  VisitOrder visit_order = VisitOrder::kNatural) {
     Impl phase{*input, phase_zone};
     if (FLAG_turboshaft_trace_reduction) {
-      phase.template Run<true>();
+      phase.template Run<true>(visit_order);
     } else {
-      phase.template Run<false>();
+      phase.template Run<false>(visit_order);
     }
   }
-  static void RunWithoutTracing(Graph* input, Zone* phase_zone) {
+  static void RunWithoutTracing(Graph* input, Zone* phase_zone,
+                                VisitOrder visit_order = VisitOrder::kNatural) {
     Impl phase{*input, phase_zone};
-    phase.template Run<false>();
+    phase.template Run<false>(visit_order);
   }
 };
 
@@ -127,64 +130,98 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   // `trace_reduction` is a template parameter to avoid paying for tracing at
   // runtime.
   template <bool trace_reduction>
-  void Run() {
+  void Run(VisitOrder visit_order) {
     analyzer.Run();
 
     for (const Block& input_block : input_graph.blocks()) {
       block_mapping[input_block.index().id()] =
           assembler.NewBlock(input_block.kind());
     }
+
+    if (visit_order == VisitOrder::kDominator) {
+      RunDominatorOrder<trace_reduction>();
+    } else {
+      RunNaturalOrder<trace_reduction>();
+    }
+
+    input_graph.SwapWithCompanion();
+  }
+
+  template <bool trace_reduction>
+  void RunNaturalOrder() {
     for (const Block& input_block : input_graph.blocks()) {
-      current_input_block = &input_block;
-      if constexpr (trace_reduction) {
-        std::cout << PrintAsBlockHeader{input_block} << "\n";
+      VisitBlock<trace_reduction>(input_block);
+    }
+  }
+
+  template <bool trace_reduction>
+  void RunDominatorOrder() {
+    ZoneStack<Block*> dominator_visit_stack(phase_zone);
+    input_graph.GenerateDominatorTree();
+
+    dominator_visit_stack.push(input_graph.GetPtr(0));
+    while (!dominator_visit_stack.empty()) {
+      Block* block = dominator_visit_stack.top();
+      dominator_visit_stack.pop();
+      VisitBlock<trace_reduction>(*block);
+
+      for (Block* child = block->LastChild(); child != nullptr;
+           child = child->NeighboringChild()) {
+        dominator_visit_stack.push(child);
       }
-      if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
-        if constexpr (trace_reduction) TraceBlockUnreachable();
+    }
+  }
+
+  template <bool trace_reduction>
+  void VisitBlock(const Block& input_block) {
+    current_input_block = &input_block;
+    if constexpr (trace_reduction) {
+      std::cout << PrintAsBlockHeader{input_block} << "\n";
+    }
+    if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
+      if constexpr (trace_reduction) TraceBlockUnreachable();
+      return;
+    }
+    assembler.current_block()->SetDeferred(input_block.IsDeferred());
+    auto op_range = input_graph.operations(input_block);
+    for (auto it = op_range.begin(); it != op_range.end(); ++it) {
+      const Operation& op = *it;
+      OpIndex index = it.Index();
+      if (V8_UNLIKELY(!input_graph.source_positions().empty())) {
+        assembler.SetCurrentSourcePosition(
+            input_graph.source_positions()[index]);
+      }
+      OpIndex first_output_index = assembler.graph().next_operation_index();
+      USE(first_output_index);
+      if constexpr (trace_reduction) TraceReductionStart(index);
+      if (!analyzer.OpIsUsed(index)) {
+        if constexpr (trace_reduction) TraceOperationUnused();
         continue;
       }
-      assembler.current_block()->SetDeferred(input_block.IsDeferred());
-      auto op_range = input_graph.operations(input_block);
-      for (auto it = op_range.begin(); it != op_range.end(); ++it) {
-        const Operation& op = *it;
-        OpIndex index = it.Index();
-        if (V8_UNLIKELY(!input_graph.source_positions().empty())) {
-          assembler.SetCurrentSourcePosition(
-              input_graph.source_positions()[index]);
+      OpIndex new_index;
+      if (input_block.IsLoop() && op.Is<PhiOp>()) {
+        const PhiOp& phi = op.Cast<PhiOp>();
+        new_index = assembler.PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
+                                             phi.rep, phi.inputs()[1]);
+        if constexpr (trace_reduction) {
+          TraceReductionResult(first_output_index, new_index);
         }
-        OpIndex first_output_index = assembler.graph().next_operation_index();
-        USE(first_output_index);
-        if constexpr (trace_reduction) TraceReductionStart(index);
-        if (!analyzer.OpIsUsed(index)) {
-          if constexpr (trace_reduction) TraceOperationUnused();
-          continue;
-        }
-        OpIndex new_index;
-        if (input_block.IsLoop() && op.Is<PhiOp>()) {
-          const PhiOp& phi = op.Cast<PhiOp>();
-          new_index = assembler.PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
-                                               phi.rep, phi.inputs()[1]);
-          if constexpr (trace_reduction) {
-            TraceReductionResult(first_output_index, new_index);
-          }
-        } else {
-          switch (op.opcode) {
+      } else {
+        switch (op.opcode) {
 #define EMIT_INSTR_CASE(Name)                            \
   case Opcode::k##Name:                                  \
     new_index = this->Reduce##Name(op.Cast<Name##Op>()); \
     break;
-            TURBOSHAFT_OPERATION_LIST(EMIT_INSTR_CASE)
+          TURBOSHAFT_OPERATION_LIST(EMIT_INSTR_CASE)
 #undef EMIT_INSTR_CASE
-          }
-          if constexpr (trace_reduction) {
-            TraceReductionResult(first_output_index, new_index);
-          }
         }
-        op_mapping[index.id()] = new_index;
+        if constexpr (trace_reduction) {
+          TraceReductionResult(first_output_index, new_index);
+        }
       }
-      if constexpr (trace_reduction) TraceBlockFinished();
+      op_mapping[index.id()] = new_index;
     }
-    input_graph.SwapWithCompanion();
+    if constexpr (trace_reduction) TraceBlockFinished();
   }
 
   void TraceReductionStart(OpIndex index) {
