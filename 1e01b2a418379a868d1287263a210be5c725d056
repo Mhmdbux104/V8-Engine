@@ -16,6 +16,69 @@
       "message": "Thanks for the refactoring! (Sorry for the delay, I was OOO with a flu for a week, having a look today)",
       "revId": "1e01b2a418379a868d1287263a210be5c725d056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f3bddd_db02dd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T14:47:52Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f215c5bf_7f8cc2d4",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T14:47:52Z",
+      "side": 1,
+      "message": "maybe this should be moved outside to UpdateETWEnabled ?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f360e783_24a7435a",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-05T14:47:52Z",
+      "side": 1,
+      "message": "nit: unused return value",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
