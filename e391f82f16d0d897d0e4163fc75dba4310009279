@@ -128,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51201b7_d1b5d8e8",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ac9aa2_9e05b620",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 3
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "375b54fb_7b0cbcdd",
@@ -141,6 +165,30 @@
       "writtenOn": "2022-07-05T08:14:08Z",
       "side": 1,
       "message": "32 - might not have an effect as we are not running gcmole on this arch, but we could.",
+      "range": {
+        "startLine": 2527,
+        "startChar": 27,
+        "endLine": 2527,
+        "endChar": 29
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2387d419_fcc8a708",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "375b54fb_7b0cbcdd",
       "range": {
         "startLine": 2527,
         "startChar": 27,
@@ -174,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c2e68b_8437a130",
+        "filename": "OWNERS",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "yes. riscv32/64 be maintained by PLCT",
+      "parentUuid": "e5fe140f_73406dff",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f56306_7bbc079b",
@@ -187,6 +259,30 @@
       "writtenOn": "2022-07-05T08:14:08Z",
       "side": 1,
       "message": "Note, we are adding the builder configs in a separate CL. You can keep the developer default configs above...",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 71
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9ed5c6_2ce5f716",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 15
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f56306_7bbc079b",
       "range": {
         "startLine": 211,
         "startChar": 6,
@@ -220,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf98b981_4e25e4cf",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 15
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "e82ef639_342b1852",
+      "range": {
+        "startLine": 414,
+        "startChar": 17,
+        "endLine": 414,
+        "endChar": 38
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8a591a_0d8ce029",
@@ -233,6 +353,30 @@
       "writtenOn": "2022-07-05T08:14:08Z",
       "side": 1,
       "message": "nit: This \"not\" is confusing.",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0d4d7c_33cec6a1",
+        "filename": "test/message/message.status",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8a591a_0d8ce029",
       "range": {
         "startLine": 100,
         "startChar": 7,
@@ -266,6 +410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5096a203_c328f396",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512ff243_0d4981cb",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc9cc69_afde5a25",
@@ -279,6 +447,30 @@
       "writtenOn": "2022-07-05T08:14:08Z",
       "side": 1,
       "message": "nit: Does riscv64 actually support simd? Also, could you move this to line 667 and just add it to the loong64 case?",
+      "range": {
+        "startLine": 682,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 43
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921337af_c4cc7241",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-05T09:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc9cc69_afde5a25",
       "range": {
         "startLine": 682,
         "startChar": 4,
