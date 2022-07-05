@@ -29,6 +29,11 @@ bool IsHeapConstant(Node* const node) {
   return node->opcode() == IrOpcode::kHeapConstant;
 }
 
+bool IsIntConstant(Node* const node) {
+  return node->opcode() == IrOpcode::kInt32Constant ||
+         node->opcode() == IrOpcode::kInt64Constant;
+}
+
 bool IsTaggedPhi(Node* const node) {
   if (node->opcode() == IrOpcode::kPhi) {
     return CanBeTaggedPointer(PhiRepresentationOf(node->op()));
@@ -92,6 +97,23 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
                                   State::kOnly32BitsObserved);  // value_1
       break;
     // SPECIAL CASES.
+    // SPECIAL CASES - Load.
+    case IrOpcode::kLoad:
+      DCHECK_EQ(node->op()->ValueInputCount(), 2);
+      // index is int constant
+      if (CanBeCompressed(node->InputAt(0)) &&
+          IsIntConstant(node->InputAt(1))) {
+        MaybeMarkAndQueueForRevisit(
+            node->InputAt(0),
+            State::kOnly32BitsObserved);  // base pointer
+      } else {
+        MaybeMarkAndQueueForRevisit(
+            node->InputAt(0),
+            State::kEverythingObserved);  // base pointer
+        MaybeMarkAndQueueForRevisit(node->InputAt(1),
+                                    State::kEverythingObserved);  // index
+      }
+      break;
     // SPECIAL CASES - Store.
     case IrOpcode::kStore:
     case IrOpcode::kProtectedStore:
