@@ -97,8 +97,10 @@ SLOW_ARCHS = [
   "s390",
   "s390x",
   "riscv64",
+  "riscv32",
   "loong64"
 ]
+
 
 
 ModeConfig = namedtuple(
@@ -662,7 +664,8 @@ class BaseTestRunner(object):
        self.build_config.arch == 'mipsel':
       no_simd_hardware = not simd_mips
 
-    if self.build_config.arch == 'loong64':
+    if self.build_config.arch == 'loong64' or \
+       self.build_config.arch == 'riscv32':
       no_simd_hardware = True
 
     # S390 hosts without VEF1 do not support Simd.
