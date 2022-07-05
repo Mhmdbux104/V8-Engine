@@ -65,8 +65,36 @@ struct ContextWorklistPair {
   MarkingWorklist* worklist;
 };
 
+class V8_EXPORT_PRIVATE MinorMarkingWorklists {
+ public:
+  class Local;
+  MinorMarkingWorklists() = default;
+  virtual ~MinorMarkingWorklists();
+
+  MarkingWorklist* shared() { return &shared_; }
+  MarkingWorklist* on_hold() { return &on_hold_; }
+
+  virtual void Clear();
+  virtual void Print();
+
+ protected:
+  // Worklist used for most objects.
+  MarkingWorklist shared_;
+
+  // Concurrent marking uses this worklist to bail out of marking objects
+  // in new space's linear allocation area. Used to avoid black allocation
+  // for new space. This allow the compiler to remove write barriers
+  // for freshly allocatd objects.
+  MarkingWorklist on_hold_;
+
+  // Prints the stats about the global pool of the worklist.
+  void PrintWorklist(const char* worklist_name, MarkingWorklist* worklist);
+
+ private:
+};
+
 // A helper class that owns all global marking worklists.
-class V8_EXPORT_PRIVATE MarkingWorklists {
+class V8_EXPORT_PRIVATE MarkingWorklists : public MinorMarkingWorklists {
  public:
   class Local;
   // Fake addresses of special contexts used for per-context accounting.
@@ -77,7 +105,7 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   static const Address kOtherContext = 8;
 
   MarkingWorklists() = default;
-  ~MarkingWorklists();
+  ~MarkingWorklists() override;
 
   // Calls the specified callback on each element of the deques and replaces
   // the element with the result of the callback. If the callback returns
@@ -86,8 +114,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   template <typename Callback>
   void Update(Callback callback);
 
-  MarkingWorklist* shared() { return &shared_; }
-  MarkingWorklist* on_hold() { return &on_hold_; }
   WrapperTracingWorklist* wrapper() { return &wrapper_; }
 
   // A list of (context, worklist) pairs that was set up at the start of
@@ -102,22 +128,10 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   // empty at that point.
   void ReleaseContextWorklists();
 
-  void Clear();
-  void Print();
+  void Clear() final;
+  void Print() final;
 
  private:
-  // Prints the stats about the global pool of the worklist.
-  void PrintWorklist(const char* worklist_name, MarkingWorklist* worklist);
-
-  // Worklist used for most objects.
-  MarkingWorklist shared_;
-
-  // Concurrent marking uses this worklist to bail out of marking objects
-  // in new space's linear allocation area. Used to avoid black allocation
-  // for new space. This allow the compiler to remove write barriers
-  // for freshly allocatd objects.
-  MarkingWorklist on_hold_;
-
   // Worklist for objects that potentially require embedder tracing, i.e.,
   // these objects need to be handed over to the embedder to find the full
   // transitive closure.
@@ -133,6 +147,43 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   MarkingWorklist other_;
 };
 
+class V8_EXPORT_PRIVATE MinorMarkingWorklists::Local {
+ public:
+  static constexpr std::nullptr_t kNoCppMarkingState = nullptr;
+
+  explicit Local(
+      MinorMarkingWorklists* global,
+      std::unique_ptr<CppMarkingState> cpp_marking_state = kNoCppMarkingState);
+  virtual ~Local();
+
+  inline void Push(HeapObject object);
+  inline virtual bool Pop(HeapObject* object);
+
+  inline void PushOnHold(HeapObject object);
+  inline bool PopOnHold(HeapObject* object);
+
+  virtual void Publish();
+  virtual bool IsEmpty();
+  // Publishes the local active marking worklist if its global worklist is
+  // empty. In the per-context marking mode it also publishes the shared
+  // worklist.
+  virtual void ShareWork();
+  // Merges the on-hold worklist to the shared worklist.
+  virtual void MergeOnHold();
+
+  CppMarkingState* cpp_marking_state() const {
+    return cpp_marking_state_.get();
+  }
+
+ protected:
+  MarkingWorklist::Local on_hold_;
+  MarkingWorklist::Local active_;
+  std::unique_ptr<CppMarkingState> cpp_marking_state_;
+  MarkingWorklist::Local* active_owner_;  // TODO(bettscheider): Not sure if
+                                          // this should be in the base class
+ private:
+};
+
 // A thread-local view of the marking worklists. It owns all local marking
 // worklists and keeps track of the currently active local marking worklist
 // for per-context marking. In order to avoid additional indirections for
@@ -141,22 +192,21 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
 // - active_owner == worlist_by_context[active_context_].get()
 // - *active_owner is empty (all fields are null) because its content has
 //   been moved to active_.
-class V8_EXPORT_PRIVATE MarkingWorklists::Local {
+class V8_EXPORT_PRIVATE MarkingWorklists::Local
+    : public MinorMarkingWorklists::Local {
  public:
   static constexpr Address kSharedContext = MarkingWorklists::kSharedContext;
   static constexpr Address kOtherContext = MarkingWorklists::kOtherContext;
-  static constexpr std::nullptr_t kNoCppMarkingState = nullptr;
 
-  Local(
+  explicit Local(
       MarkingWorklists* global,
       std::unique_ptr<CppMarkingState> cpp_marking_state = kNoCppMarkingState);
-  ~Local();
+  ~Local() override;
 
-  inline void Push(HeapObject object);
-  inline bool Pop(HeapObject* object);
+  inline bool Pop(HeapObject* object) final;
 
-  inline void PushOnHold(HeapObject object);
-  inline bool PopOnHold(HeapObject* object);
+  void Publish() final;
+  bool IsEmpty() final;
 
   using WrapperSnapshot = CppMarkingState::EmbedderDataSnapshot;
   inline bool ExtractWrapper(Map map, JSObject object,
@@ -166,15 +216,10 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local {
   inline void PushWrapper(HeapObject object);
   inline bool PopWrapper(HeapObject* object);
 
-  void Publish();
-  bool IsEmpty();
   bool IsWrapperEmpty() const;
-  // Publishes the local active marking worklist if its global worklist is
-  // empty. In the per-context marking mode it also publishes the shared
-  // worklist.
-  void ShareWork();
-  // Merges the on-hold worklist to the shared worklist.
-  void MergeOnHold();
+
+  void ShareWork() final;
+  void MergeOnHold() final;
 
   // Returns true if wrapper objects could be directly pushed. Otherwise,
   // objects need to be processed one by one.
@@ -186,25 +231,16 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local {
   inline Address SwitchToShared();
   bool IsPerContextMode() const { return is_per_context_mode_; }
 
-  CppMarkingState* cpp_marking_state() const {
-    return cpp_marking_state_.get();
-  }
-
  private:
   bool PopContext(HeapObject* object);
   Address SwitchToContextSlow(Address context);
   inline void SwitchToContext(Address context,
                               MarkingWorklist::Local* worklist);
-  MarkingWorklist::Local on_hold_;
   WrapperTracingWorklist::Local wrapper_;
-  MarkingWorklist::Local active_;
   Address active_context_;
-  MarkingWorklist::Local* active_owner_;
   bool is_per_context_mode_;
   std::unordered_map<Address, std::unique_ptr<MarkingWorklist::Local>>
       worklist_by_context_;
-
-  std::unique_ptr<CppMarkingState> cpp_marking_state_;
 };
 
 }  // namespace internal

@@ -21,6 +21,21 @@
 namespace v8 {
 namespace internal {
 
+void MinorMarkingWorklists::Clear() {
+  shared_.Clear();
+  on_hold_.Clear();
+}
+
+void MinorMarkingWorklists::Print() {
+  PrintWorklist("shared", &shared_);
+  PrintWorklist("on_hold", &on_hold_);
+}
+
+MinorMarkingWorklists::~MinorMarkingWorklists() {
+  DCHECK(shared_.IsEmpty());
+  DCHECK(on_hold_.IsEmpty());
+}
+
 MarkingWorklists::~MarkingWorklists() {
   DCHECK(shared_.IsEmpty());
   DCHECK(on_hold_.IsEmpty());
@@ -70,8 +85,8 @@ void MarkingWorklists::ReleaseContextWorklists() {
   worklists_.clear();
 }
 
-void MarkingWorklists::PrintWorklist(const char* worklist_name,
-                                     MarkingWorklist* worklist) {
+void MinorMarkingWorklists::PrintWorklist(const char* worklist_name,
+                                          MarkingWorklist* worklist) {
 #ifdef DEBUG
   std::map<InstanceType, int> count;
   int total_count = 0;
@@ -99,15 +114,24 @@ void MarkingWorklists::PrintWorklist(const char* worklist_name,
 
 constexpr Address MarkingWorklists::Local::kSharedContext;
 constexpr Address MarkingWorklists::Local::kOtherContext;
-constexpr std::nullptr_t MarkingWorklists::Local::kNoCppMarkingState;
+constexpr std::nullptr_t MinorMarkingWorklists::Local::kNoCppMarkingState;
+
+MinorMarkingWorklists::Local::Local(
+    MinorMarkingWorklists* global,
+    std::unique_ptr<CppMarkingState> cpp_marking_state)
+    : on_hold_(global->on_hold()),
+      cpp_marking_state_(std::move(cpp_marking_state)) {
+  MarkingWorklist::Local shared(global->shared());
+  active_ = std::move(shared);
+  active_owner_ = nullptr;
+}
 
 MarkingWorklists::Local::Local(
     MarkingWorklists* global,
     std::unique_ptr<CppMarkingState> cpp_marking_state)
-    : on_hold_(global->on_hold()),
+    : MinorMarkingWorklists::Local::Local(global, std::move(cpp_marking_state)),
       wrapper_(global->wrapper()),
-      is_per_context_mode_(false),
-      cpp_marking_state_(std::move(cpp_marking_state)) {
+      is_per_context_mode_(false) {
   if (global->context_worklists().empty()) {
     MarkingWorklist::Local shared(global->shared());
     active_ = std::move(shared);
@@ -126,6 +150,8 @@ MarkingWorklists::Local::Local(
   }
 }
 
+MinorMarkingWorklists::Local::~Local() { DCHECK(active_.IsLocalEmpty()); }
+
 MarkingWorklists::Local::~Local() {
   DCHECK(active_.IsLocalEmpty());
   if (is_per_context_mode_) {
@@ -135,6 +161,11 @@ MarkingWorklists::Local::~Local() {
       }
     }
   }
+}
+
+void MinorMarkingWorklists::Local::Publish() {
+  active_.Publish();
+  on_hold_.Publish();
 }
 
 void MarkingWorklists::Local::Publish() {
@@ -149,6 +180,16 @@ void MarkingWorklists::Local::Publish() {
     }
   }
   PublishWrapper();
+}
+
+bool MinorMarkingWorklists::Local::IsEmpty() {
+  // This function checks the on_hold_ worklist, so it works only for the main
+  // thread.
+  if (!active_.IsLocalEmpty() || !on_hold_.IsLocalEmpty() ||
+      !active_.IsGlobalEmpty() || !on_hold_.IsGlobalEmpty()) {
+    return false;
+  }
+  return true;
 }
 
 bool MarkingWorklists::Local::IsEmpty() {
@@ -179,6 +220,12 @@ bool MarkingWorklists::Local::IsWrapperEmpty() const {
   return wrapper_.IsLocalAndGlobalEmpty();
 }
 
+void MinorMarkingWorklists::Local::ShareWork() {
+  if (!active_.IsLocalEmpty() && active_.IsGlobalEmpty()) {
+    active_.Publish();
+  }
+}
+
 void MarkingWorklists::Local::ShareWork() {
   if (!active_.IsLocalEmpty() && active_.IsGlobalEmpty()) {
     active_.Publish();
@@ -189,6 +236,10 @@ void MarkingWorklists::Local::ShareWork() {
       shared->Publish();
     }
   }
+}
+
+void MinorMarkingWorklists::Local::MergeOnHold() {
+  (&active_)->Merge(&on_hold_);
 }
 
 void MarkingWorklists::Local::MergeOnHold() {
