@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eac1b823_22e622c2",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-06T17:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48ffff5_8432572b",
+      "range": {
+        "startLine": 314,
+        "startChar": 29,
+        "endLine": 314,
+        "endChar": 46
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac047d83_dd08566e",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 1
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "I didn\u0027t notice that it was the same. I removed it now. 😊",
       "parentUuid": "9df1dcc4_057e6e95",
+      "range": {
+        "startLine": 641,
+        "startChar": 13,
+        "endLine": 641,
+        "endChar": 30
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9ab9f7_0e93928d",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-06T17:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f17374de_26eec993",
       "range": {
         "startLine": 641,
         "startChar": 13,
