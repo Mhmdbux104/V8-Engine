@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77375c7b_8cde436f",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-06T07:27:08Z",
+      "side": 1,
+      "message": "I wonder if it would be worth to add these two fields to tags, just for consistency. Maybe also an `imported` field to memory. It may be good to do this in a separate CL though.",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56f6de8_e4a70a8d",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-06T07:27:08Z",
+      "side": 1,
+      "message": "I wonder if we should prepare already for multi-memory",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ffb113_a2605824",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-06T07:27:08Z",
+      "side": 1,
+      "message": "Would it not be easier to read if function names were printed here?",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
