@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443e6a7a_68b42e08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:26:14Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8b1484_046537aa",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:26:14Z",
+      "side": 1,
+      "message": "why this cast?",
+      "range": {
+        "startLine": 314,
+        "startChar": 29,
+        "endLine": 314,
+        "endChar": 46
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac047d83_dd08566e",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:26:14Z",
+      "side": 1,
+      "message": "We should be able to get rid of this entirely, which requires replacing `WASM_BR_ON_CAST` and `kExprRefCast` below with their \"static\"/non-rtt-consuming equivalents. Future CL 😊",
+      "range": {
+        "startLine": 614,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 79
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df1dcc4_057e6e95",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:26:14Z",
+      "side": 1,
+      "message": "Ha, seeing this, the entire function above (`kTestStruct`) can go away.",
+      "range": {
+        "startLine": 641,
+        "startChar": 13,
+        "endLine": 641,
+        "endChar": 30
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
