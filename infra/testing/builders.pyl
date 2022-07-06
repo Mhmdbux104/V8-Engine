@@ -1341,6 +1341,14 @@
       {'name': 'mjsunit', 'variant': 'wasm_write_protect_code'},
     ],
   },
+  'V8 Linux64 gcc': {
+    'swarming_dimensions' : {
+      'os': 'Ubuntu-18.04',
+    },
+    'tests': [
+      {'name': 'v8testing'},
+    ],
+  },
   'V8 Linux64 - gcov coverage': {
     'swarming_dimensions' : {
       'os': 'Ubuntu-18.04',
