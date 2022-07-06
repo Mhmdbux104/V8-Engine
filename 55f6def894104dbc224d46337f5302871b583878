@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a1c82a_3d2fec67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-06T12:20:30Z",
+      "side": 1,
+      "message": "PTAL. The main thing to review here is to ensure that I didn\u0027t by mistake drop this from the actual header-includes bot. Spoiler: First I did with auto-replace, but I think I caught it...",
+      "revId": "55f6def894104dbc224d46337f5302871b583878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
