@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e91c88_c969211a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-06T07:58:25Z",
+      "side": 1,
+      "message": "General lgtm\n\nCan you add to the CL description how this helps? I assume we would\u0027ve spawned too many worker helpers in first place? Essentially, please remind me how `CreateJob()` is solving the problem without regressing performance :) ",
+      "revId": "6bcc0f67585b3ff80f36c80d7e2214c3edbcf7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
