@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8332c3_c71fc290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T10:57:58Z",
+      "side": 1,
+      "message": "Nice! LGTM with a comment.",
+      "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cbe57c_71a15023",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T10:57:58Z",
+      "side": 1,
+      "message": "Let\u0027s make it a tail call right away, and manually create a Handle on the runtime side.",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 39
+      },
+      "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd95fdc5_30f2ba50",
@@ -14,6 +54,52 @@
       "writtenOn": "2022-07-06T09:28:25Z",
       "side": 1,
       "message": "Humm, given https://bugs.chromium.org/p/v8/issues/detail?id\u003d13036 this needs work",
+      "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6edabd_a3fecaed",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T10:57:58Z",
+      "side": 1,
+      "message": "`Handle\u003cWasmArray\u003e array(WasmArray::cast(args[0]), isolate);`",
+      "range": {
+        "startLine": 954,
+        "startChar": 2,
+        "endLine": 954,
+        "endChar": 50
+      },
+      "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cf051a_b6acd58f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6276,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T10:57:58Z",
+      "side": 1,
+      "message": "I realized that we should use `PeekToRegister` for all of these, but that\u0027s a separate cleanup.",
+      "range": {
+        "startLine": 6276,
+        "startChar": 11,
+        "endLine": 6276,
+        "endChar": 25
+      },
       "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
