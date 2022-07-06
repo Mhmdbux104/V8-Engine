@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e4f927_960f752e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:55:51Z",
+      "side": 1,
+      "message": "PTAL.\n(Will rebase when the dependencies have landed.)",
+      "revId": "a31bded3490fc36a47fa04e475721bacfb43fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7384e8a6_bf1fa372",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:55:51Z",
+      "side": 1,
+      "message": "This function and the next aren\u0027t using a consistent naming scheme because they\u0027ll evolve differently in future CLs: `DisassembleFunction` will get a parameter to choose \"annotated hex dump\" output format, whereas `WatForModule` will get a sibling `HexdumpForModule`.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "revId": "a31bded3490fc36a47fa04e475721bacfb43fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
