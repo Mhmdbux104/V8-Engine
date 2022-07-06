@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3016e265_df696739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T18:04:53Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942299e8_c24189dd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T18:04:53Z",
+      "side": 1,
+      "message": "nit: please add a comment\n`  // Covers \"identical string pointer\" and \"both are null\" cases.`\n(or similar).",
+      "range": {
+        "startLine": 5844,
+        "startChar": 2,
+        "endLine": 5844,
+        "endChar": 40
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fa2365_fe481b8f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6457,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T18:04:53Z",
+      "side": 1,
+      "message": "While I agree with this comment, I think we could simplify things a bit: we don\u0027t really care about keeping the \"null \u003d\u003d null\" path as fast as possible in Liftoff, so we could prepare the `null` value (lines 6466+6468) before knowing whether we\u0027ll need it (I\u0027d keep a copy of the `type.is_nullable()` condition around it though). We can then have a single FREEZE_STATE scope covering all three conditional jumps.\n\nIf you want, you can add a comment at the end of the frozen range, roughly:\n\n  // Ending the frozen state before the runtime call is fine, because\n  // calls reset the cache state anyway.\n\n(If you disagree with this suggestion, I\u0027m also fine with keeping what you have.)",
+      "range": {
+        "startLine": 6454,
+        "startChar": 4,
+        "endLine": 6457,
+        "endChar": 18
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04517ae_9999494c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6466,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T18:04:53Z",
+      "side": 1,
+      "message": "`pinned.set(...)`",
+      "range": {
+        "startLine": 6466,
+        "startChar": 29,
+        "endLine": 6466,
+        "endChar": 65
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
