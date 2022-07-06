@@ -14,6 +14,23 @@
 namespace v8 {
 namespace internal {
 
+void MinorMarkingWorklists::Local::Push(HeapObject object) {
+  active_.Push(object);
+}
+
+bool MinorMarkingWorklists::Local::Pop(HeapObject* object) {
+  if (active_.Pop(object)) return true;
+  return false;
+}
+
+void MinorMarkingWorklists::Local::PushOnHold(HeapObject object) {
+  on_hold_.Push(object);
+}
+
+bool MinorMarkingWorklists::Local::PopOnHold(HeapObject* object) {
+  return on_hold_.Pop(object);
+}
+
 template <typename Callback>
 void MarkingWorklists::Update(Callback callback) {
   shared_.Update(callback);
@@ -29,22 +46,12 @@ void MarkingWorklists::Update(Callback callback) {
   }
 }
 
-void MarkingWorklists::Local::Push(HeapObject object) { active_.Push(object); }
-
 bool MarkingWorklists::Local::Pop(HeapObject* object) {
   if (active_.Pop(object)) return true;
   if (!is_per_context_mode_) return false;
   // The active worklist is empty. Find any other non-empty worklist and
   // switch the active worklist to it.
   return PopContext(object);
-}
-
-void MarkingWorklists::Local::PushOnHold(HeapObject object) {
-  on_hold_.Push(object);
-}
-
-bool MarkingWorklists::Local::PopOnHold(HeapObject* object) {
-  return on_hold_.Pop(object);
 }
 
 bool MarkingWorklists::Local::SupportsExtractWrapper() {
