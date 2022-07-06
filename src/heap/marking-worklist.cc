@@ -21,6 +21,84 @@
 namespace v8 {
 namespace internal {
 
+constexpr std::nullptr_t MinorMarkingWorklists::Local::kNoCppMarkingState;
+
+void MinorMarkingWorklists::Clear() {
+  shared_.Clear();
+  on_hold_.Clear();
+}
+
+void MinorMarkingWorklists::Print() {
+  PrintWorklist("shared", &shared_);
+  PrintWorklist("on_hold", &on_hold_);
+}
+
+MinorMarkingWorklists::~MinorMarkingWorklists() {
+  DCHECK(shared_.IsEmpty());
+  DCHECK(on_hold_.IsEmpty());
+}
+
+MinorMarkingWorklists::Local::Local(MinorMarkingWorklists* global)
+    : on_hold_(global->on_hold()) {
+  MarkingWorklist::Local shared(global->shared());
+  active_ = std::move(shared);
+  active_owner_ = nullptr;
+}
+
+void MinorMarkingWorklists::PrintWorklist(const char* worklist_name,
+                                          MarkingWorklist* worklist) {
+#ifdef DEBUG
+  std::map<InstanceType, int> count;
+  int total_count = 0;
+  worklist->Iterate([&count, &total_count](HeapObject obj) {
+    ++total_count;
+    count[obj.map().instance_type()]++;
+  });
+  std::vector<std::pair<int, InstanceType>> rank;
+  rank.reserve(count.size());
+  for (const auto& i : count) {
+    rank.emplace_back(i.second, i.first);
+  }
+  std::map<InstanceType, std::string> instance_type_name;
+#define INSTANCE_TYPE_NAME(name) instance_type_name[name] = #name;
+  INSTANCE_TYPE_LIST(INSTANCE_TYPE_NAME)
+#undef INSTANCE_TYPE_NAME
+  std::sort(rank.begin(), rank.end(),
+            std::greater<std::pair<int, InstanceType>>());
+  PrintF("Worklist %s: %d\n", worklist_name, total_count);
+  for (auto i : rank) {
+    PrintF("  [%s]: %d\n", instance_type_name[i.second].c_str(), i.first);
+  }
+#endif
+}
+
+MinorMarkingWorklists::Local::~Local() { DCHECK(active_.IsLocalEmpty()); }
+
+void MinorMarkingWorklists::Local::Publish() {
+  active_.Publish();
+  on_hold_.Publish();
+}
+
+bool MinorMarkingWorklists::Local::IsEmpty() {
+  // This function checks the on_hold_ worklist, so it works only for the main
+  // thread.
+  if (!active_.IsLocalEmpty() || !on_hold_.IsLocalEmpty() ||
+      !active_.IsGlobalEmpty() || !on_hold_.IsGlobalEmpty()) {
+    return false;
+  }
+  return true;
+}
+
+void MinorMarkingWorklists::Local::ShareWork() {
+  if (!active_.IsLocalEmpty() && active_.IsGlobalEmpty()) {
+    active_.Publish();
+  }
+}
+
+void MinorMarkingWorklists::Local::MergeOnHold() {
+  (&active_)->Merge(&on_hold_);
+}
+
 MarkingWorklists::~MarkingWorklists() {
   DCHECK(shared_.IsEmpty());
   DCHECK(on_hold_.IsEmpty());
@@ -70,44 +148,18 @@ void MarkingWorklists::ReleaseContextWorklists() {
   worklists_.clear();
 }
 
-void MarkingWorklists::PrintWorklist(const char* worklist_name,
-                                     MarkingWorklist* worklist) {
-#ifdef DEBUG
-  std::map<InstanceType, int> count;
-  int total_count = 0;
-  worklist->Iterate([&count, &total_count](HeapObject obj) {
-    ++total_count;
-    count[obj.map().instance_type()]++;
-  });
-  std::vector<std::pair<int, InstanceType>> rank;
-  rank.reserve(count.size());
-  for (const auto& i : count) {
-    rank.emplace_back(i.second, i.first);
-  }
-  std::map<InstanceType, std::string> instance_type_name;
-#define INSTANCE_TYPE_NAME(name) instance_type_name[name] = #name;
-  INSTANCE_TYPE_LIST(INSTANCE_TYPE_NAME)
-#undef INSTANCE_TYPE_NAME
-  std::sort(rank.begin(), rank.end(),
-            std::greater<std::pair<int, InstanceType>>());
-  PrintF("Worklist %s: %d\n", worklist_name, total_count);
-  for (auto i : rank) {
-    PrintF("  [%s]: %d\n", instance_type_name[i.second].c_str(), i.first);
-  }
-#endif
-}
-
 constexpr Address MarkingWorklists::Local::kSharedContext;
 constexpr Address MarkingWorklists::Local::kOtherContext;
-constexpr std::nullptr_t MarkingWorklists::Local::kNoCppMarkingState;
 
 MarkingWorklists::Local::Local(
     MarkingWorklists* global,
     std::unique_ptr<CppMarkingState> cpp_marking_state)
-    : on_hold_(global->on_hold()),
+    :  // MinorMarkingWorklists::Local::Local(global),
       wrapper_(global->wrapper()),
-      is_per_context_mode_(false),
-      cpp_marking_state_(std::move(cpp_marking_state)) {
+      cpp_marking_state_(std::move(cpp_marking_state)),
+      is_per_context_mode_(false) {
+  MarkingWorklist::Local on_hold(global->shared());
+  on_hold_ = std::move(on_hold);
   if (global->context_worklists().empty()) {
     MarkingWorklist::Local shared(global->shared());
     active_ = std::move(shared);
