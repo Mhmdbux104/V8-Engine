@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_TURBOSHAFT_OPTIMIZATION_PHASE_H_
 #define V8_COMPILER_TURBOSHAFT_OPTIMIZATION_PHASE_H_
 
+#include <unordered_map>
 #include <utility>
 
 #include "src/base/iterator.h"
@@ -97,16 +98,19 @@ class OptimizationPhase {
   struct Impl;
 
  public:
-  static void Run(Graph* input, Zone* phase_zone) {
-    Impl phase{*input, phase_zone};
+  enum class VisitOrder { kNatural, kDominator };
+  static void Run(Graph* input, Zone* phase_zone,
+                  VisitOrder visit_order = VisitOrder::kNatural) {
+    Impl phase{*input, phase_zone, visit_order};
     if (FLAG_turboshaft_trace_reduction) {
       phase.template Run<true>();
     } else {
       phase.template Run<false>();
     }
   }
-  static void RunWithoutTracing(Graph* input, Zone* phase_zone) {
-    Impl phase{*input, phase_zone};
+  static void RunWithoutTracing(Graph* input, Zone* phase_zone,
+                                VisitOrder visit_order = VisitOrder::kNatural) {
+    Impl phase{*input, phase_zone, visit_order};
     phase.template Run<false>();
   }
 };
@@ -115,6 +119,7 @@ template <class Analyzer, class Assembler>
 struct OptimizationPhase<Analyzer, Assembler>::Impl {
   Graph& input_graph;
   Zone* phase_zone;
+  VisitOrder visit_order;
 
   Analyzer analyzer{input_graph, phase_zone};
   Assembler assembler{&input_graph.GetOrCreateCompanion(), phase_zone};
@@ -134,57 +139,91 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
       block_mapping[input_block.index().id()] =
           assembler.NewBlock(input_block.kind());
     }
+
+    if (visit_order == VisitOrder::kDominator) {
+      RunDominatorOrder<trace_reduction>();
+    } else {
+      RunNaturalOrder<trace_reduction>();
+    }
+
+    input_graph.SwapWithCompanion();
+  }
+
+  template <bool trace_reduction>
+  void RunNaturalOrder() {
     for (const Block& input_block : input_graph.blocks()) {
-      current_input_block = &input_block;
-      if constexpr (trace_reduction) {
-        std::cout << PrintAsBlockHeader{input_block} << "\n";
+      VisitBlock<trace_reduction>(input_block);
+    }
+  }
+
+  template <bool trace_reduction>
+  void RunDominatorOrder() {
+    ZoneStack<Block*> dominator_visit_stack(phase_zone);
+    input_graph.GenerateDominatorTree();
+
+    dominator_visit_stack.push(input_graph.GetPtr(0));
+    while (!dominator_visit_stack.empty()) {
+      Block* block = dominator_visit_stack.top();
+      dominator_visit_stack.pop();
+      VisitBlock<trace_reduction>(*block);
+
+      for (Block* child = block->LastChild(); child != nullptr;
+           child = child->NeighboringChild()) {
+        dominator_visit_stack.push(child);
       }
-      if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
-        if constexpr (trace_reduction) TraceBlockUnreachable();
+    }
+  }
+
+  template <bool trace_reduction>
+  void VisitBlock(const Block& input_block) {
+    current_input_block = &input_block;
+    if constexpr (trace_reduction) {
+      std::cout << PrintAsBlockHeader{input_block} << "\n";
+    }
+    if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
+      if constexpr (trace_reduction) TraceBlockUnreachable();
+      return;
+    }
+    assembler.current_block()->SetDeferred(input_block.IsDeferred());
+    auto op_range = input_graph.operations(input_block);
+    for (auto it = op_range.begin(); it != op_range.end(); ++it) {
+      const Operation& op = *it;
+      OpIndex index = it.Index();
+      if (V8_UNLIKELY(!input_graph.source_positions().empty())) {
+        assembler.SetCurrentSourcePosition(
+            input_graph.source_positions()[index]);
+      }
+      OpIndex first_output_index = assembler.graph().next_operation_index();
+      USE(first_output_index);
+      if constexpr (trace_reduction) TraceReductionStart(index);
+      if (!analyzer.OpIsUsed(index)) {
+        if constexpr (trace_reduction) TraceOperationUnused();
         continue;
       }
-      assembler.current_block()->SetDeferred(input_block.IsDeferred());
-      auto op_range = input_graph.operations(input_block);
-      for (auto it = op_range.begin(); it != op_range.end(); ++it) {
-        const Operation& op = *it;
-        OpIndex index = it.Index();
-        if (V8_UNLIKELY(!input_graph.source_positions().empty())) {
-          assembler.SetCurrentSourcePosition(
-              input_graph.source_positions()[index]);
+      OpIndex new_index;
+      if (input_block.IsLoop() && op.Is<PhiOp>()) {
+        const PhiOp& phi = op.Cast<PhiOp>();
+        new_index = assembler.PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
+                                             phi.rep, phi.inputs()[1]);
+        if constexpr (trace_reduction) {
+          TraceReductionResult(first_output_index, new_index);
         }
-        OpIndex first_output_index = assembler.graph().next_operation_index();
-        USE(first_output_index);
-        if constexpr (trace_reduction) TraceReductionStart(index);
-        if (!analyzer.OpIsUsed(index)) {
-          if constexpr (trace_reduction) TraceOperationUnused();
-          continue;
-        }
-        OpIndex new_index;
-        if (input_block.IsLoop() && op.Is<PhiOp>()) {
-          const PhiOp& phi = op.Cast<PhiOp>();
-          new_index = assembler.PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
-                                               phi.rep, phi.inputs()[1]);
-          if constexpr (trace_reduction) {
-            TraceReductionResult(first_output_index, new_index);
-          }
-        } else {
-          switch (op.opcode) {
+      } else {
+        switch (op.opcode) {
 #define EMIT_INSTR_CASE(Name)                            \
   case Opcode::k##Name:                                  \
     new_index = this->Reduce##Name(op.Cast<Name##Op>()); \
     break;
-            TURBOSHAFT_OPERATION_LIST(EMIT_INSTR_CASE)
+          TURBOSHAFT_OPERATION_LIST(EMIT_INSTR_CASE)
 #undef EMIT_INSTR_CASE
-          }
-          if constexpr (trace_reduction) {
-            TraceReductionResult(first_output_index, new_index);
-          }
         }
-        op_mapping[index.id()] = new_index;
+        if constexpr (trace_reduction) {
+          TraceReductionResult(first_output_index, new_index);
+        }
       }
-      if constexpr (trace_reduction) TraceBlockFinished();
+      op_mapping[index.id()] = new_index;
     }
-    input_graph.SwapWithCompanion();
+    if constexpr (trace_reduction) TraceBlockFinished();
   }
 
   void TraceReductionStart(OpIndex index) {
@@ -262,17 +301,60 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     Block* new_pred = assembler.current_block()->LastPredecessor();
     // Control predecessors might be missing after the optimization phase. So we
     // need to skip phi inputs that belong to control predecessors that have no
-    // equivalent in the new graph. We do, however, assume that the order of
-    // control predecessors did not change.
-    for (OpIndex input : base::Reversed(old_inputs)) {
-      if (new_pred->Origin() == old_pred) {
-        new_inputs.push_back(MapToNewGraph(input));
-        new_pred = new_pred->NeighboringPredecessor();
+    // equivalent in the new graph.
+    if (visit_order == VisitOrder::kNatural) {
+      // When iterating the graph in kNatural order (ie, going through all of
+      // the blocks in linear order), we assume that the order of control
+      // predecessors did not change.
+      for (OpIndex input : base::Reversed(old_inputs)) {
+        if (new_pred->Origin() == old_pred) {
+          new_inputs.push_back(MapToNewGraph(input));
+          new_pred = new_pred->NeighboringPredecessor();
+        }
+        old_pred = old_pred->NeighboringPredecessor();
       }
-      old_pred = old_pred->NeighboringPredecessor();
+      CHECK_NULL(old_pred);
+      CHECK_NULL(new_pred);
+    } else {
+      DCHECK_EQ(visit_order, VisitOrder::kDominator);
+      // When visiting the graph in dominator order, some blocks might be
+      // visited before other blocks that have lower IDs. For instance, consider
+      // this (partial) dominator tree:
+      //
+      //     ╠ 7
+      //     ║ ╠ 8
+      //     ║ ╚ 10
+      //     ╠ 9
+      //     ╚ 11
+      //
+      // Where blocks 9 and 10 are the predecessors of block 11.
+      // In kDominator visit order, block 10 will be visited before block 9.
+      // Since blocks are added to predecessors when the predecessors are
+      // visited, in means that in the new graph, the predecessors of block 11
+      // are [10, 9] rather than [9, 10].
+      // To account for this, we reorder the inputs of the Phi, and get rid of
+      // inputs from blocks that vanished.
+
+      // Creating hashmap of "BlockIndex.id() * position" for the old
+      // predecessors.
+      std::unordered_map<uint32_t, OpIndex> old_predecessors;
+      for (int i = 0; old_pred != nullptr;
+           old_pred = old_pred->NeighboringPredecessor(), i++) {
+        old_predecessors[old_pred->index().id()] =
+            old_inputs[old_inputs.size() - 1 - i];
+      }
+      // Filling {new_inputs}: we iterate the new predecessors, and, for each
+      // predecessor, we check the index of the input corresponding to the old
+      // predecessor, and we put it next in {new_inputs}.
+      for (; new_pred != nullptr;
+           new_pred = new_pred->NeighboringPredecessor()) {
+        const Block* origin = new_pred->Origin();
+        DCHECK_NE(old_predecessors.find(origin->index().id()),
+                  old_predecessors.end());
+        new_inputs.push_back(
+            MapToNewGraph(old_predecessors[origin->index().id()]));
+      }
     }
-    DCHECK_NULL(old_pred);
-    DCHECK_NULL(new_pred);
     std::reverse(new_inputs.begin(), new_inputs.end());
     return assembler.Phi(base::VectorOf(new_inputs), op.rep);
   }
