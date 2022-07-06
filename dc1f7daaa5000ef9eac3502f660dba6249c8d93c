@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735d2dd3_aa559eb4",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "The intention was to maintain a counter of how many bytes are allocated since the last GC (which is part of the NewSpace api), but on second thought I think this should be 0 here since we should not have a LAB.\nI\u0027ll try to remove it and hopefully none of the tests yell at me :)",
+      "parentUuid": "833e69f8_8b300fc0",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 74
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e831a3_b8dab91c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-05T11:12:58Z",
       "side": 1,
       "message": "We only need this temporarily for compatibility reasons, right? Can we document here when we can remove the space?",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e1915a_0719bec5",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "I added a comment above PagedNewSpace below because that one is the bridge between PagedSpaceForNewSpace and NewSpace and both can go away once we settle on a single new space implementation.",
+      "parentUuid": "29e831a3_b8dab91c",
       "range": {
         "startLine": 546,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf37592_29d4b73b",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "I actually think the allowlist here currently covers all the spaces that inherit from PagedSpaceBase. I replaced it with a DCHECK for the allowlist (I prefer to have the allowlist rather than a denylist here) in case something changes in the future.",
+      "parentUuid": "9a82c2a9_fd0a52bb",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 8
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292cb2ae_5875c543",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbc689d_3c84d1e0",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292cb2ae_5875c543",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 10
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bd5f8b8_2936a2c7",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-05T11:12:58Z",
       "side": 1,
       "message": "I am not sure that always holds. With `AlwaysAllocateScope` I guess we may be temporarily going over these limits.",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 11
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dede7b5f_b45f15cc",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "I think it should hold for now.\nNew space will have a max capacity. The semi space implementation would OOM when it\u0027s exceeded. This implementation should never get here if we\u0027re at max capacity (i.e. bailout at Expand or TryExpand) and will crash if actually do end up exceeding capacity (which should never happen).\nAll other spaces have an infinite max capacity, so the DCHECK also holds for them.\n\nWhen we have a dynamic max capacity for young gen, we may need to revisit this DCHECK.",
+      "parentUuid": "5bd5f8b8_2936a2c7",
       "range": {
         "startLine": 324,
         "startChar": 2,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78a31883_9da214b8",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "I agree the condition here was wrong, but I don\u0027t think we should avoid this TryExpand. The paged space capacity can be below the max capacity, so if we get here I think we do want to allocate a new page (until we get to max capacity).\nI made the condition explicit in regards to new space.",
+      "parentUuid": "c485d398_4a3c204d",
+      "range": {
+        "startLine": 1010,
+        "startChar": 3,
+        "endLine": 1015,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5396a6_22f18fd5",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 35
@@ -152,6 +296,30 @@
       "writtenOn": "2022-07-05T11:12:58Z",
       "side": 1,
       "message": "I think that part of `can_expand_space` could also be checked in `TryExpand()`, no?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 6,
+        "endLine": 1024,
+        "endChar": 22
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4616cf84_add98a2f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-06T11:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5396a6_22f18fd5",
       "range": {
         "startLine": 1024,
         "startChar": 6,
