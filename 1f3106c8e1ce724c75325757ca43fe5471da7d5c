@@ -33,6 +33,24 @@
       "message": "What about just 3 independent CHECKs instead so we can easily see what fails?",
       "revId": "1f3106c8e1ce724c75325757ca43fe5471da7d5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a134e3_1a32fe8d",
+        "filename": "src/codegen/maglev-safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-06T15:40:59Z",
+      "side": 1,
+      "message": "Nice idea.",
+      "parentUuid": "9d5a6eda_8f0fbf83",
+      "revId": "1f3106c8e1ce724c75325757ca43fe5471da7d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
