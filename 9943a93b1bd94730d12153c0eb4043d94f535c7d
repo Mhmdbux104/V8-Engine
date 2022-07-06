@@ -56,6 +56,30 @@
       },
       "revId": "9943a93b1bd94730d12153c0eb4043d94f535c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8543c827_289e3948",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-06T13:14:28Z",
+      "side": 1,
+      "message": "Yes, it was defined on the focal bot that I removed. I like to have this setting on one bot of a group of similar opt-in bots. Like that we have a build every day which gives a signal on long-term problems. E.g. runtime regressions.",
+      "parentUuid": "10c67f0e_7081a3e7",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "9943a93b1bd94730d12153c0eb4043d94f535c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
