@@ -904,7 +904,7 @@ transitioning builtin WasmStringViewWtf16Slice(
   const length = Unsigned(string.length);
   if (start >= length) return kEmptyString;
   if (end < start) return kEmptyString;
-  const clampedEnd = Convert<uintptr>(end < length ? end + 1 : length);
+  const clampedEnd = Convert<uintptr>(end <= length ? end : length);
   return string::SubString(string, Convert<uintptr>(start), clampedEnd);
 }
 }
