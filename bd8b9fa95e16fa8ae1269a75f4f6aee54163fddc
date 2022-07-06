@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48ffff5_8432572b",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-06T14:49:23Z",
+      "side": 1,
+      "message": "Copy-paste from the macro. I forgot to check the type of the argument (which is already byte...)\nI removed the cast.",
+      "parentUuid": "ad8b1484_046537aa",
+      "range": {
+        "startLine": 314,
+        "startChar": 29,
+        "endLine": 314,
+        "endChar": 46
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ac047d83_dd08566e",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-07-06T14:26:14Z",
       "side": 1,
       "message": "Ha, seeing this, the entire function above (`kTestStruct`) can go away.",
+      "range": {
+        "startLine": 641,
+        "startChar": 13,
+        "endLine": 641,
+        "endChar": 30
+      },
+      "revId": "bd8b9fa95e16fa8ae1269a75f4f6aee54163fddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17374de_26eec993",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-06T14:49:23Z",
+      "side": 1,
+      "message": "I didn\u0027t notice that it was the same. I removed it now. 😊",
+      "parentUuid": "9df1dcc4_057e6e95",
       "range": {
         "startLine": 641,
         "startChar": 13,
