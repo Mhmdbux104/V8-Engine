@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34848d99_9094279c",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:36:07Z",
+      "side": 1,
+      "message": "I considered that, but decided to minimize changes to production code for disassembler needs; the loop here is easy enough. I can make a separate CL with the changes you suggest though.",
+      "parentUuid": "77375c7b_8cde436f",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56f6de8_e4a70a8d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032d6f7d_0cb93564",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:36:07Z",
+      "side": 1,
+      "message": "Done. (I don\u0027t think it makes much of a difference for now, but at least a `static_assert` so we\u0027ll be sure to remember to update this code sounds like a good idea.)",
+      "parentUuid": "b56f6de8_e4a70a8d",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52ffb113_a2605824",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-06T07:27:08Z",
       "side": 1,
       "message": "Would it not be easier to read if function names were printed here?",
+      "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21173766_a5a9f9b0",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:36:07Z",
+      "side": 1,
+      "message": "I don\u0027t understand the question. The constant expression itself doesn\u0027t have a name. If it happens to be of the shape `(ref.func $funcname)`, then we will print the name of the referenced function (see line 877).\nFunctions themselves will be printed below, including their names, around line 785.",
+      "parentUuid": "52ffb113_a2605824",
       "revId": "74cbeef978b53f1423c1847e4baf6598ac8b2a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
