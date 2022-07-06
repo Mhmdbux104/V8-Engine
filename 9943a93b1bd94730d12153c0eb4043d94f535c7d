@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9943a93b1bd94730d12153c0eb4043d94f535c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e25753_ddf0bc0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-07-06T13:00:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9943a93b1bd94730d12153c0eb4043d94f535c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c67f0e_7081a3e7",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-07-06T13:00:50Z",
+      "side": 1,
+      "message": "Is this adding the builder to CQ in 5% of all cases?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "9943a93b1bd94730d12153c0eb4043d94f535c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
