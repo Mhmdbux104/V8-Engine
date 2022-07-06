@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554add1d_d3e7eeb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2022-07-06T14:39:22Z",
+      "side": 1,
+      "message": "This CL has been implicated in a regression at https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1342115",
+      "revId": "574ca6b71c6160d38b5fcf4b8e133bc7f6ba2387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
