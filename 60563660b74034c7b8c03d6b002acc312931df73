@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ca0f9a_09b70150",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3117,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-07-06T13:18:28Z",
+      "side": 1,
+      "message": "This function uses the scratch register which conflicted with its use here.",
+      "revId": "60563660b74034c7b8c03d6b002acc312931df73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
