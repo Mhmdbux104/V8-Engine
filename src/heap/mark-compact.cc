@@ -5338,9 +5338,9 @@ class YoungGenerationMarkingVisitor final
     : public NewSpaceVisitor<YoungGenerationMarkingVisitor> {
  public:
   YoungGenerationMarkingVisitor(Isolate* isolate, MarkingState* marking_state,
-                                MarkingWorklist::Local* worklist_local)
+                                MinorMarkingWorklists::Local* worklists_local)
       : NewSpaceVisitor(isolate),
-        worklist_local_(worklist_local),
+        worklists_local_(worklists_local),
         marking_state_(marking_state) {}
 
   V8_INLINE void VisitPointers(HeapObject host, ObjectSlot start,
@@ -5408,11 +5408,11 @@ class YoungGenerationMarkingVisitor final
 
   inline void MarkObjectViaMarkingWorklist(HeapObject object) {
     if (marking_state_->WhiteToBlack(object)) {
-      worklist_local_->Push(object);
+      worklists_local_->Push(object);
     }
   }
 
-  MarkingWorklist::Local* worklist_local_;
+  MinorMarkingWorklists::Local* worklists_local_;
   MarkingState* marking_state_;
 };
 
@@ -5425,16 +5425,16 @@ constexpr size_t MinorMarkCompactCollector::kMaxParallelTasks;
 
 MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
     : heap_(heap),
-      worklist_(new MarkingWorklist()),
-      main_thread_worklist_local_(worklist_),
+      worklists_(new MinorMarkingWorklists()),
+      main_thread_worklists_local_(worklists_),
       marking_state_(heap->isolate()),
       non_atomic_marking_state_(heap->isolate()),
       main_marking_visitor_(new YoungGenerationMarkingVisitor(
-          heap->isolate(), marking_state(), &main_thread_worklist_local_)),
+          heap->isolate(), marking_state(), &main_thread_worklists_local_)),
       page_parallel_job_semaphore_(0) {}
 
 MinorMarkCompactCollector::~MinorMarkCompactCollector() {
-  delete worklist_;
+  delete worklists_;
   delete main_marking_visitor_;
 }
 
@@ -5834,10 +5834,10 @@ class YoungGenerationMarkingTask {
  public:
   YoungGenerationMarkingTask(Isolate* isolate,
                              MinorMarkCompactCollector* collector,
-                             MarkingWorklist* global_worklist)
-      : marking_worklist_local_(global_worklist),
+                             MinorMarkingWorklists* global_worklists)
+      : marking_worklists_local_(global_worklists),
         marking_state_(collector->marking_state()),
-        visitor_(isolate, marking_state_, &marking_worklist_local_) {}
+        visitor_(isolate, marking_state_, &marking_worklists_local_) {}
 
   void MarkObject(Object object) {
     if (!Heap::InYoungGeneration(object)) return;
@@ -5849,13 +5849,13 @@ class YoungGenerationMarkingTask {
 
   void EmptyMarkingWorklist() {
     HeapObject object;
-    while (marking_worklist_local_.Pop(&object)) {
+    while (marking_worklists_local_.Pop(&object)) {
       visitor_.Visit(object);
     }
   }
 
  private:
-  MarkingWorklist::Local marking_worklist_local_;
+  MinorMarkingWorklists::Local marking_worklists_local_;
   MarkingState* marking_state_;
   YoungGenerationMarkingVisitor visitor_;
 };
@@ -5927,11 +5927,11 @@ class YoungGenerationMarkingJob : public v8::JobTask {
  public:
   YoungGenerationMarkingJob(Isolate* isolate,
                             MinorMarkCompactCollector* collector,
-                            MarkingWorklist* global_worklist,
+                            MinorMarkingWorklists* global_worklists,
                             std::vector<PageMarkingItem> marking_items)
       : isolate_(isolate),
         collector_(collector),
-        global_worklist_(global_worklist),
+        global_worklists_(global_worklists),
         marking_items_(std::move(marking_items)),
         remaining_marking_items_(marking_items_.size()),
         generator_(marking_items_.size()) {}
@@ -5954,8 +5954,10 @@ class YoungGenerationMarkingJob : public v8::JobTask {
     // the amount of marking that is required.
     const int kPagesPerTask = 2;
     size_t items = remaining_marking_items_.load(std::memory_order_relaxed);
-    size_t num_tasks =
-        std::max((items + 1) / kPagesPerTask, global_worklist_->Size());
+    size_t num_tasks = std::max(
+        (items + 1) / kPagesPerTask,
+        global_worklists_->shared()->Size());  // TODO(bettschedier): Maybe need
+                                               // to consider on_hold() size too
     if (!FLAG_parallel_marking) {
       num_tasks = std::min<size_t>(1, num_tasks);
     }
@@ -5968,7 +5970,7 @@ class YoungGenerationMarkingJob : public v8::JobTask {
     double marking_time = 0.0;
     {
       TimedScope scope(&marking_time);
-      YoungGenerationMarkingTask task(isolate_, collector_, global_worklist_);
+      YoungGenerationMarkingTask task(isolate_, collector_, global_worklists_);
       ProcessMarkingItems(&task);
       task.EmptyMarkingWorklist();
     }
@@ -5997,7 +5999,7 @@ class YoungGenerationMarkingJob : public v8::JobTask {
 
   Isolate* isolate_;
   MinorMarkCompactCollector* collector_;
-  MarkingWorklist* global_worklist_;
+  MinorMarkingWorklists* global_worklists_;
   std::vector<PageMarkingItem> marking_items_;
   std::atomic_size_t remaining_marking_items_{0};
   IndexGenerator generator_;
@@ -6034,16 +6036,18 @@ void MinorMarkCompactCollector::MarkRootSetInParallel(
       // The main thread might hold local items, while GlobalPoolSize() == 0.
       // Flush to ensure these items are visible globally and picked up by the
       // job.
-      main_thread_worklist_local_.Publish();
+      main_thread_worklists_local_.Publish();
       TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
       V8::GetCurrentPlatform()
           ->PostJob(v8::TaskPriority::kUserBlocking,
                     std::make_unique<YoungGenerationMarkingJob>(
-                        isolate(), this, worklist(), std::move(marking_items)))
+                        isolate(), this, worklists(), std::move(marking_items)))
           ->Join();
 
-      DCHECK(worklist()->IsEmpty());
-      DCHECK(main_thread_worklist_local_.IsLocalEmpty());
+      // DCHECK(worklists()->IsEmpty());
+      DCHECK(worklists()->on_hold()->IsEmpty());
+      DCHECK(worklists()->shared()->IsEmpty());
+      DCHECK(main_thread_worklists_local_.IsEmpty());
     }
   }
 }
@@ -6078,14 +6082,14 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 void MinorMarkCompactCollector::DrainMarkingWorklist() {
   PtrComprCageBase cage_base(isolate());
   HeapObject object;
-  while (main_thread_worklist_local_.Pop(&object)) {
+  while (main_thread_worklists_local_.Pop(&object)) {
     DCHECK(!object.IsFreeSpaceOrFiller(cage_base));
     DCHECK(object.IsHeapObject());
     DCHECK(heap()->Contains(object));
     DCHECK(non_atomic_marking_state()->IsBlack(object));
     main_marking_visitor()->Visit(object);
   }
-  DCHECK(main_thread_worklist_local_.IsLocalEmpty());
+  DCHECK(main_thread_worklists_local_.IsEmpty());
 }
 
 void MinorMarkCompactCollector::TraceFragmentation() {

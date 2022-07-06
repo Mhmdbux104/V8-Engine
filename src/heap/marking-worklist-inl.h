@@ -29,7 +29,14 @@ void MarkingWorklists::Update(Callback callback) {
   }
 }
 
-void MarkingWorklists::Local::Push(HeapObject object) { active_.Push(object); }
+void MinorMarkingWorklists::Local::Push(HeapObject object) {
+  active_.Push(object);
+}
+
+bool MinorMarkingWorklists::Local::Pop(HeapObject* object) {
+  if (active_.Pop(object)) return true;
+  return false;
+}
 
 bool MarkingWorklists::Local::Pop(HeapObject* object) {
   if (active_.Pop(object)) return true;
@@ -39,11 +46,11 @@ bool MarkingWorklists::Local::Pop(HeapObject* object) {
   return PopContext(object);
 }
 
-void MarkingWorklists::Local::PushOnHold(HeapObject object) {
+void MinorMarkingWorklists::Local::PushOnHold(HeapObject object) {
   on_hold_.Push(object);
 }
 
-bool MarkingWorklists::Local::PopOnHold(HeapObject* object) {
+bool MinorMarkingWorklists::Local::PopOnHold(HeapObject* object) {
   return on_hold_.Pop(object);
 }
 

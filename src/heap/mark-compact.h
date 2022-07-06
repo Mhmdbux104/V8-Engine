@@ -787,7 +787,7 @@ class MinorMarkCompactCollector final {
   static const int kNumMarkers = 8;
   static const int kMainMarker = 0;
 
-  inline MarkingWorklist* worklist() { return worklist_; }
+  inline MinorMarkingWorklists* worklists() { return worklists_; }
 
   inline YoungGenerationMarkingVisitor* main_marking_visitor() {
     return main_marking_visitor_;
@@ -817,8 +817,11 @@ class MinorMarkCompactCollector final {
 
   Heap* heap_;
 
-  MarkingWorklist* worklist_;
-  MarkingWorklist::Local main_thread_worklist_local_;
+  // MarkingWorklist* worklist_;
+  MinorMarkingWorklists* worklists_;
+
+  MinorMarkingWorklists::Local main_thread_worklists_local_;
+  // MarkingWorklist::Local main_thread_worklist_local_;
 
   MarkingState marking_state_;
   NonAtomicMarkingState non_atomic_marking_state_;
