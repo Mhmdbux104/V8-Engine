@@ -6439,16 +6439,50 @@ class LiftoffCompiler {
 
   void StringEq(FullDecoder* decoder, const Value& a, const Value& b,
                 Value* result) {
-    LiftoffRegList pinned;
+    LiftoffRegister result_reg(kReturnRegister0);
+    LiftoffRegList pinned{result_reg};
+    LiftoffRegister b_reg = pinned.set(__ PopToModifiableRegister(pinned));
+    LiftoffRegister a_reg = pinned.set(__ PopToModifiableRegister(pinned));
 
-    LiftoffRegister b_reg = pinned.set(__ PopToRegister(pinned));
-    MaybeEmitNullCheck(decoder, b_reg.gp(), pinned, b.type);
-    LiftoffAssembler::VarState b_var(kRef, b_reg, 0);
+    __ SpillAllRegisters();
 
-    LiftoffRegister a_reg = pinned.set(__ PopToRegister(pinned));
-    MaybeEmitNullCheck(decoder, a_reg.gp(), pinned, a.type);
+    Label done;
+
+    // If values pointer-equal, result is 1.
+    __ LoadConstant(result_reg, WasmValue(int32_t{1}));
+
+    // Given that the last thing emitted is a builtin call and we've spilled the
+    // remaining part of the stack, there's no need to be punctilious about
+    // attesting to no cache changes, even when e.g. loading the null value
+    // farther on.
+    {
+      FREEZE_STATE(frozen);
+      __ emit_cond_jump(LiftoffCondition::kEqual, &done, kRefNull, a_reg.gp(),
+                        b_reg.gp(), frozen);
+    }
+
+    // Values not pointer-equal, so if either is null, result is 0.
+    if (a.type.is_nullable() || b.type.is_nullable()) {
+      LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
+      __ LoadConstant(result_reg, WasmValue(int32_t{0}));
+      LoadNullValue(null.gp(), pinned);
+
+      if (a.type.is_nullable()) {
+        FREEZE_STATE(frozen);
+        __ emit_cond_jump(LiftoffCondition::kEqual, &done, kRefNull, a_reg.gp(),
+                          null.gp(), frozen);
+      }
+      if (b.type.is_nullable()) {
+        FREEZE_STATE(frozen);
+        __ emit_cond_jump(LiftoffCondition::kEqual, &done, kRefNull, b_reg.gp(),
+                          null.gp(), frozen);
+      }
+    }
+
+    // Operands are pointer-distinct and neither is null; call out to the
+    // runtime.
     LiftoffAssembler::VarState a_var(kRef, a_reg, 0);
-
+    LiftoffAssembler::VarState b_var(kRef, b_reg, 0);
     CallRuntimeStub(WasmCode::kWasmStringEqual,
                     MakeSig::Returns(kI32).Params(kRef, kRef),
                     {
@@ -6458,7 +6492,8 @@ class LiftoffCompiler {
                     decoder->position());
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
-    LiftoffRegister result_reg(kReturnRegister0);
+    __ bind(&done);
+
     __ PushRegister(kI32, result_reg);
   }
 
