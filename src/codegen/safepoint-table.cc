@@ -166,7 +166,7 @@ void SafepointTableBuilder::Emit(Assembler* assembler, int tagged_slots_size) {
   // Make sure the safepoint table is properly aligned. Pad with nops.
   assembler->Align(Code::kMetadataAlignment);
   assembler->RecordComment(";;; Safepoint table.");
-  safepoint_table_offset_ = assembler->pc_offset();
+  set_safepoint_table_offset(assembler->pc_offset());
 
   // Compute the required sizes of the fields.
   int used_register_indexes = 0;
