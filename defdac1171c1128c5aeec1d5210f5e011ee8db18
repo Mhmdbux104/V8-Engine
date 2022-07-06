@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47fa01c_613fa0b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-06T12:48:57Z",
+      "side": 1,
+      "message": "Hi Tobias, could you PTAL at this tiny fix for int32 conversion? Thanks!",
+      "revId": "defdac1171c1128c5aeec1d5210f5e011ee8db18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
