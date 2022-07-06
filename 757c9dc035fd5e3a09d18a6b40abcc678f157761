@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd95fdc5_30f2ba50",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-06T09:28:25Z",
+      "side": 1,
+      "message": "Humm, given https://bugs.chromium.org/p/v8/issues/detail?id\u003d13036 this needs work",
+      "revId": "757c9dc035fd5e3a09d18a6b40abcc678f157761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
