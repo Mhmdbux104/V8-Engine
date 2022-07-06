@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ec2333_484f4c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T17:13:10Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "25196e9c6fe7517a5a325ac651b0b95d2d16826d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9118b13e_d617fbd3",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T17:13:10Z",
+      "side": 1,
+      "message": "This can be `\u003c\u003d` now.",
+      "range": {
+        "startLine": 906,
+        "startChar": 10,
+        "endLine": 906,
+        "endChar": 11
+      },
+      "revId": "25196e9c6fe7517a5a325ac651b0b95d2d16826d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
