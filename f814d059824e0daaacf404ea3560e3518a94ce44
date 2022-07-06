@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d4aed2_5709a4c1",
+        "filename": "tools/turbolizer/src/layout-occupation.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-07-06T18:47:43Z",
+      "side": 1,
+      "message": "No specific changes, only moved to make it generic and work with the turboshaft.",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "f814d059824e0daaacf404ea3560e3518a94ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
