@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba10017_a1f233da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-06T14:54:15Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m not super thrilled about having to add this feature, but it\u0027s a requirement for avoiding regressing user-visible functionality when DevTools switches away from wasmparser.\n\nThis patch concludes the disassembler infrastructure required for supporting DevTools\u0027 needs. We\u0027ll still have to hook it up with DT, that\u0027s currently blocked on finalizing the interface in https://chromium-review.googlesource.com/c/v8/v8/+/3721381.",
+      "revId": "b0207f9aa1ee38fe748bbf74dd2f9b592df6b84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
