@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d213d2cdbf1d5ec90d7fbbb7ebe0c35cee96ca7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54821055_3e2eba7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-06T09:50:24Z",
+      "side": 1,
+      "message": "I do a little bit more digging about why we actually added this to gcc. The original bots were added in isolation to this...",
+      "revId": "d213d2cdbf1d5ec90d7fbbb7ebe0c35cee96ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
