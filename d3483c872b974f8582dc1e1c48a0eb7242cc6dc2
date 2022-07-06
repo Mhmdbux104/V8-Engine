@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad73a2f_a854a90e",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-06T06:49:43Z",
+      "side": 1,
+      "message": "Looks like we\u0027ll already need to do that, since this version writing the flags has shipped. So I\u0027ll need to bump the wire version again when I add the ArrayBuffer flags.",
+      "parentUuid": "d6a60a25_9fdffe7e",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135609ba_bd852ce0",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d71bab_847a67db",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-06T06:49:43Z",
+      "side": 1,
+      "message": "Unfortunately, this would be a breaking change. :( I just realized the flags are not necessarily 0.\n\nE.g,. currently in main, without this CL:\n\nstd::vector\u003cuint8_t\u003e encoded \u003d\n     EncodeTest(\"({ a: new Uint8Array(), b: 13 })\");\n     \nThe bit pattern that gets serialized for the flags is \"10001111011000\".\n\nThe flags are not initialized to 0 properly because Torque doesn\u0027t provide a good mechanism for initializing the bit field, so we just initialize the individual bits:\n\n  // TODO(v8:11111): bit_field should be initialized to 0.\n  newTypedArray.bit_field.is_length_tracking \u003d false;\n  newTypedArray.bit_field.is_backed_by_rab \u003d false;\n\nWith the next version bump, we can assert that though, so I added a TODO for that. (Possibly with the ArrayBuffer flags.) It would be possible, though a bit overkill, to bump the version just for adding this assert.",
+      "parentUuid": "135609ba_bd852ce0",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad5d8a6_bc389fb1",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-07-04T18:40:23Z",
       "side": 1,
       "message": "This can probably be in the .cc file in an anonymous namespace, even.\n\nRegardless, could you please add a slightly longer comment to clarify that removing or reordering bits would be a breaking change, and that we must continue to support decoding these into the future (due to persistent storage)? I just want to make sure it\u0027s clear to whoever comes by here next.",
+      "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b852c1e9_b36d3ef5",
+        "filename": "src/objects/value-serializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-06T06:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad5d8a6_bc389fb1",
       "revId": "d3483c872b974f8582dc1e1c48a0eb7242cc6dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
