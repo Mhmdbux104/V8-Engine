@@ -1539,8 +1539,6 @@ void AttemptOnStackReplacement(MaglevCodeGenState* code_gen_state,
 void UpdateInterruptBudgetAndMaybeCallRuntime(
     MaglevCodeGenState* code_gen_state, Register scratch,
     int32_t relative_jump_bytecode_offset) {
-  // TODO(v8:7700): Remove once regalloc is fixed. See crrev.com/c/3625978.
-  __ Push(scratch);
   __ movq(scratch, MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
   __ LoadTaggedPointerField(
       scratch, FieldOperand(scratch, JSFunction::kFeedbackCellOffset));
@@ -1563,9 +1561,6 @@ void UpdateInterruptBudgetAndMaybeCallRuntime(
           __ jmp(return_label);
         });
   }
-
-  // TODO(v8:7700): Remove once regalloc is fixed. See crrev.com/c/3625978.
-  __ Pop(scratch);
 }
 
 void UpdateInterruptBudgetAndMaybeCallRuntime(

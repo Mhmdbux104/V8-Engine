@@ -206,6 +206,7 @@ class StraightForwardRegisterAllocator {
   void InitializeEmptyBlockRegisterValues(ControlNode* source,
                                           BasicBlock* target);
   void InitializeBranchTargetPhis(int predecessor_id, BasicBlock* target);
+  void UpdateBranchTargetPhiUses(int predecessor_id, BasicBlock* target);
   void InitializeConditionalBranchTarget(ConditionalControlNode* source,
                                          BasicBlock* target);
   void MergeRegisterValues(ControlNode* control, BasicBlock* target,

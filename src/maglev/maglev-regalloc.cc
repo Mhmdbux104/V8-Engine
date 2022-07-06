@@ -661,6 +661,14 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
       general_registers_.SetValue(reg, input.node());
     }
   }
+}
+
+void StraightForwardRegisterAllocator::UpdateBranchTargetPhiUses(
+    int predecessor_id, BasicBlock* target) {
+  DCHECK(!target->is_empty_block());
+
+  if (!target->has_phi()) return;
+  Phi::List* phis = target->phis();
   for (Phi* phi : *phis) UpdateUse(&phi->input(predecessor_id));
 }
 
@@ -734,6 +742,9 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
     // Do nothing.
     // TODO(leszeks): DCHECK any useful invariants here.
   } else if (auto unconditional = node->TryCast<UnconditionalControlNode>()) {
+    // Update branch phi uses only after allocating the rest of the control
+    // node, so that the phi inputs are still considered "live" in the node.
+    UpdateBranchTargetPhiUses(block->predecessor_id(), unconditional->target());
     // Merge register values. Values only flowing into phis and not being
     // independently live will be killed as part of the merge.
     MergeRegisterValues(unconditional, unconditional->target(),
