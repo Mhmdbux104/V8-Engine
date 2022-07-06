@@ -243,12 +243,6 @@ deps = {
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '50ec7b3822a90d73aa761b21fc941b485a1cb9d6',
   'third_party/instrumented_libraries':
     Var('chromium_url') + '/chromium/src/third_party/instrumented_libraries.git' + '@' + 'e09c4b66b6e87116eb190651421f1a6e2f3b9c52',
-  'third_party/ittapi': {
-    # Force checkout ittapi libraries to pass v8 header includes check on
-    # bots that has check_v8_header_includes enabled.
-    'url': Var('chromium_url') + '/external/github.com/intel/ittapi' + '@' + 'a3911fff01a775023a06af8754f9ec1e5977dd97',
-    'condition': "checkout_ittapi or check_v8_header_includes",
-  },
   'third_party/jinja2':
     Var('chromium_url') + '/chromium/src/third_party/jinja2.git' + '@' + 'ee69aa00ee8536f61db6a451f3858745cf587de6',
   'third_party/jsoncpp/source':
@@ -628,15 +622,6 @@ hooks = [
     'action': [ 'vpython3',
                 '-vpython-spec', '.vpython3',
                 '-vpython-tool', 'install',
-    ],
-  },
-  {
-    'name': 'check_v8_header_includes',
-    'pattern': '.',
-    'condition': 'check_v8_header_includes',
-    'action': [
-      'python3',
-      'tools/generate-header-include-checks.py',
     ],
   },
 ]
