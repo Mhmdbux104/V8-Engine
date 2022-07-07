@@ -327,7 +327,8 @@ constexpr uint64_t kExternalPointerTagShift = 48;
   V(kCallHandlerInfoJsCallbackTag,    0b1000001111111110) \
   V(kAccessorInfoGetterTag,           0b1000010011111111) \
   V(kAccessorInfoJsGetterTag,         0b1000010101111111) \
-  V(kAccessorInfoSetterTag,           0b1000010110111111)
+  V(kAccessorInfoSetterTag,           0b1000010110111111) \
+  V(kArrayBufferExtensionTag,         0b1000010111011111)
 
 // Shared external pointers can be access from shared isolates. They are stored
 // in a shared external pointer table.

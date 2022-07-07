@@ -44,6 +44,7 @@ class JSArrayBuffer
 
   // [extension]: extension object used for GC
   DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
+  inline void clear_extension();
 
   // [bit_field]: boolean flags
   DECL_PRIMITIVE_ACCESSORS(bit_field, uint32_t)
@@ -155,6 +156,7 @@ class JSArrayBuffer
   class BodyDescriptor;
 
  private:
+#if !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   inline ArrayBufferExtension** extension_location() const;
 
 #if V8_COMPRESS_POINTERS
@@ -162,6 +164,7 @@ class JSArrayBuffer
 
   inline uint32_t* extension_lo() const;
   inline uint32_t* extension_hi() const;
+#endif
 #endif
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)

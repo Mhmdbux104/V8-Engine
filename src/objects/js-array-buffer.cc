@@ -54,12 +54,16 @@ void JSArrayBuffer::Setup(SharedFlag shared, ResizableFlag resizable,
   for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
     SetEmbedderField(i, Smi::zero());
   }
-  set_extension(nullptr);
+  clear_extension();
   if (!backing_store) {
     set_backing_store(GetIsolate(), EmptyBackingStoreBuffer());
     set_byte_length(0);
     set_max_byte_length(0);
   } else {
+    // Only non-empty ArrayBuffers will ever have an extension, so only
+    // initialize the field in this case.
+    InitExternalPointerField<kArrayBufferExtensionTag>(
+        kExtensionOffset, GetIsolate(), kNullAddress);
     Attach(std::move(backing_store));
   }
   if (shared == SharedFlag::kShared) {

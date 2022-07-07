@@ -62,6 +62,7 @@ void ExternalPointerTable::TearDown() {
 Address ExternalPointerTable::Get(ExternalPointerHandle handle,
                                   ExternalPointerTag tag) const {
   uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_EQ(handle, index << kExternalPointerIndexShift);
   DCHECK_LT(index, capacity_);
 
   Address entry = load_atomic(index);
@@ -77,6 +78,7 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   DCHECK(is_marked(tag));
 
   uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_EQ(handle, index << kExternalPointerIndexShift);
   DCHECK_LT(index, capacity_);
 
   store_atomic(index, value | tag);
@@ -89,6 +91,7 @@ Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
   DCHECK(is_marked(tag));
 
   uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_EQ(handle, index << kExternalPointerIndexShift);
   DCHECK_LT(index, capacity_);
 
   Address entry = exchange_atomic(index, value | tag);
@@ -144,6 +147,7 @@ void ExternalPointerTable::Mark(ExternalPointerHandle handle) {
   static_assert(sizeof(base::Atomic64) == sizeof(Address));
 
   uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_EQ(handle, index << kExternalPointerIndexShift);
   DCHECK_LT(index, capacity_);
 
   base::Atomic64 old_val = load_atomic(index);
