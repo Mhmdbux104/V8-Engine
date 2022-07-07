@@ -272,6 +272,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af285ffc_c13e072b",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-07T00:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16233042_c93f6517",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 3
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "375b54fb_7b0cbcdd",
@@ -379,6 +403,30 @@
       "writtenOn": "2022-07-06T16:41:15Z",
       "side": 1,
       "message": "Note, we didn\u0027t add these developer defaults when adding the bots. If you need them, please add them back. I think rebase removed them.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "e391f82f16d0d897d0e4163fc75dba4310009279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdd577f_7324cf52",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-07T00:35:40Z",
+      "side": 1,
+      "message": "Thanks. I think we don\u0027t need them at the moment.",
+      "parentUuid": "01a2ea46_47631f5b",
       "range": {
         "startLine": 43,
         "startChar": 6,
