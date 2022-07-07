@@ -587,8 +587,8 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
 }
 
 template <typename RegisterT>
-void StraightForwardRegisterAllocator::DropRegisterValue(
-    RegisterFrameState<RegisterT>& registers, RegisterT reg) {
+void StraightForwardRegisterAllocator::DropRegisterValue(RegisterT reg) {
+  RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
   // The register should not already be free.
   DCHECK(!registers.free().has(reg));
   // We are only allowed to allocated blocked registers at the end.
@@ -627,14 +627,6 @@ void StraightForwardRegisterAllocator::DropRegisterValue(
   Spill(node);
 }
 
-void StraightForwardRegisterAllocator::DropRegisterValue(Register reg) {
-  DropRegisterValue<Register>(general_registers_, reg);
-}
-
-void StraightForwardRegisterAllocator::DropRegisterValue(DoubleRegister reg) {
-  DropRegisterValue<DoubleRegister>(double_registers_, reg);
-}
-
 void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
     int predecessor_id, BasicBlock* target) {
   DCHECK(!target->is_empty_block());
@@ -653,7 +645,7 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
       DCHECK(!general_registers_.is_blocked(reg));
       if (!general_registers_.free().has(reg)) {
         // Drop the value currently in the register.
-        DropRegisterValue(general_registers_, reg);
+        DropRegisterValue(reg);
       } else {
         general_registers_.RemoveFromFree(reg);
       }
@@ -1080,8 +1072,8 @@ void StraightForwardRegisterAllocator::AllocateSpillSlot(ValueNode* node) {
 }
 
 template <typename RegisterT>
-RegisterT StraightForwardRegisterAllocator::FreeSomeRegister(
-    RegisterFrameState<RegisterT>& registers) {
+RegisterT StraightForwardRegisterAllocator::FreeSomeRegister() {
+  RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
   if (FLAG_trace_maglev_regalloc) {
     printing_visitor_->os() << "  need to free a register... ";
   }
@@ -1108,26 +1100,20 @@ RegisterT StraightForwardRegisterAllocator::FreeSomeRegister(
         << "  chose " << best << " with next use " << furthest_use << "\n";
   }
   DCHECK(best.is_valid());
-  DropRegisterValue(registers, best);
+  DropRegisterValue(best);
   registers.AddToFree(best);
   return best;
 }
 
-Register StraightForwardRegisterAllocator::FreeSomeGeneralRegister() {
-  return FreeSomeRegister(general_registers_);
-}
-
-DoubleRegister StraightForwardRegisterAllocator::FreeSomeDoubleRegister() {
-  return FreeSomeRegister(double_registers_);
-}
 compiler::AllocatedOperand StraightForwardRegisterAllocator::AllocateRegister(
     ValueNode* node) {
   compiler::InstructionOperand allocation;
   if (node->use_double_register()) {
-    if (double_registers_.UnblockedFreeIsEmpty()) FreeSomeDoubleRegister();
+    if (double_registers_.UnblockedFreeIsEmpty())
+      FreeSomeRegister<DoubleRegister>();
     allocation = double_registers_.TryAllocateRegister(node);
   } else {
-    if (general_registers_.UnblockedFreeIsEmpty()) FreeSomeGeneralRegister();
+    if (general_registers_.UnblockedFreeIsEmpty()) FreeSomeRegister<Register>();
     allocation = general_registers_.TryAllocateRegister(node);
   }
   DCHECK(allocation.IsAllocated());
@@ -1136,7 +1122,8 @@ compiler::AllocatedOperand StraightForwardRegisterAllocator::AllocateRegister(
 
 template <typename RegisterT>
 compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
-    RegisterFrameState<RegisterT>& registers, RegisterT reg, ValueNode* node) {
+    RegisterT reg, ValueNode* node) {
+  RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
   DCHECK(!registers.is_blocked(reg));
   if (FLAG_trace_maglev_regalloc) {
     printing_visitor_->os()
@@ -1152,7 +1139,7 @@ compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
                                       node->GetMachineRepresentation(),
                                       reg.code());
   } else {
-    DropRegisterValue(registers, reg);
+    DropRegisterValue(reg);
   }
 #ifdef DEBUG
   DCHECK(!registers.free().has(reg));
@@ -1162,18 +1149,6 @@ compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
   return compiler::AllocatedOperand(compiler::LocationOperand::REGISTER,
                                     node->GetMachineRepresentation(),
                                     reg.code());
-}
-
-compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
-    Register reg, ValueNode* node) {
-  DCHECK(!node->use_double_register());
-  return ForceAllocate<Register>(general_registers_, reg, node);
-}
-
-compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
-    DoubleRegister reg, ValueNode* node) {
-  DCHECK(node->use_double_register());
-  return ForceAllocate<DoubleRegister>(double_registers_, reg, node);
 }
 
 compiler::AllocatedOperand StraightForwardRegisterAllocator::ForceAllocate(
@@ -1231,7 +1206,7 @@ void StraightForwardRegisterAllocator::AssignFixedTemporaries(NodeBase* node) {
   for (Register reg : fixed_temporaries) {
     DCHECK(!general_registers_.is_blocked(reg));
     if (!general_registers_.free().has(reg)) {
-      DropRegisterValue(general_registers_, reg);
+      DropRegisterValue(reg);
       general_registers_.AddToFree(reg);
     }
     general_registers_.block(reg);
@@ -1261,7 +1236,7 @@ void StraightForwardRegisterAllocator::AssignArbitraryTemporaries(
   // Free extra registers if necessary.
   for (int i = 0; i < num_temporaries_needed; ++i) {
     DCHECK(general_registers_.UnblockedFreeIsEmpty());
-    Register reg = FreeSomeGeneralRegister();
+    Register reg = FreeSomeRegister<Register>();
     general_registers_.block(reg);
     DCHECK(!temporaries.has(reg));
     temporaries.set(reg);

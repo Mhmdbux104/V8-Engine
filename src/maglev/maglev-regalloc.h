@@ -165,9 +165,7 @@ class StraightForwardRegisterAllocator {
 
   void FreeRegistersUsedBy(ValueNode* node);
   template <typename RegisterT>
-  RegisterT FreeSomeRegister(RegisterFrameState<RegisterT>& registers);
-  Register FreeSomeGeneralRegister();
-  DoubleRegister FreeSomeDoubleRegister();
+  RegisterT FreeSomeRegister();
 
   template <typename RegisterT>
   RegisterFrameState<RegisterT>& GetRegisterFrameState() {
@@ -182,18 +180,12 @@ class StraightForwardRegisterAllocator {
   void DropRegisterValueAtEnd(RegisterT reg);
 
   template <typename RegisterT>
-  void DropRegisterValue(RegisterFrameState<RegisterT>& registers,
-                         RegisterT reg);
-  void DropRegisterValue(Register reg);
-  void DropRegisterValue(DoubleRegister reg);
+  void DropRegisterValue(RegisterT reg);
 
   compiler::AllocatedOperand AllocateRegister(ValueNode* node);
 
   template <typename RegisterT>
-  compiler::AllocatedOperand ForceAllocate(
-      RegisterFrameState<RegisterT>& registers, RegisterT reg, ValueNode* node);
-  compiler::AllocatedOperand ForceAllocate(Register reg, ValueNode* node);
-  compiler::AllocatedOperand ForceAllocate(DoubleRegister reg, ValueNode* node);
+  compiler::AllocatedOperand ForceAllocate(RegisterT reg, ValueNode* node);
   compiler::AllocatedOperand ForceAllocate(const Input& input, ValueNode* node);
 
   template <typename Function>
