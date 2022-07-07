@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99bee82d_d3cc532d",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-07T10:57:48Z",
+      "side": 1,
+      "message": "Where do we guard against max capacity now?",
+      "parentUuid": "78a31883_9da214b8",
+      "range": {
+        "startLine": 1010,
+        "startChar": 3,
+        "endLine": 1015,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5396a6_22f18fd5",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 35
