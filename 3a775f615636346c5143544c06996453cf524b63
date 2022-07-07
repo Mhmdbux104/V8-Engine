@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4fe4f1_619f54cc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-07T06:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942299e8_c24189dd",
+      "range": {
+        "startLine": 5844,
+        "startChar": 2,
+        "endLine": 5844,
+        "endChar": 40
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58fa2365_fe481b8f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce6937c_674f2aba",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6457,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-07T06:46:18Z",
+      "side": 1,
+      "message": "Good idea.  I think though that the reason that it\u0027s OK to end the frozen range isn\u0027t just that the call resets the cache state, but rather that we\u0027ve already spilled registers for the rest of the cache state, so the spill around the call will have no effect.",
+      "parentUuid": "58fa2365_fe481b8f",
+      "range": {
+        "startLine": 6454,
+        "startChar": 4,
+        "endLine": 6457,
+        "endChar": 18
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b04517ae_9999494c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-06T18:04:53Z",
       "side": 1,
       "message": "`pinned.set(...)`",
+      "range": {
+        "startLine": 6466,
+        "startChar": 29,
+        "endLine": 6466,
+        "endChar": 65
+      },
+      "revId": "3a775f615636346c5143544c06996453cf524b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1001c3_9173119b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6466,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-07T06:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04517ae_9999494c",
       "range": {
         "startLine": 6466,
         "startChar": 29,
