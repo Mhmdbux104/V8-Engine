@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19461ebb_74273b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-07T07:54:54Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one question.",
+      "revId": "5a9f87b890ac94d88d99dfc3ccb288cb2a2a973f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e584d5c3_3f713631",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-07T07:54:54Z",
+      "side": 1,
+      "message": "Is there a plan to extend this to other module elements used by the function? If so, maybe it would be better to print the sections in the right order?",
+      "revId": "5a9f87b890ac94d88d99dfc3ccb288cb2a2a973f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
