@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9a730b_8b3c5879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-07T08:57:29Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "7a2bba5f69b88c7d3089e6404e2bb828ed00ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7662c6b2_8620c714",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-07T08:57:29Z",
+      "side": 1,
+      "message": "That\u0027s a std::deque, which adds very unnecessary overhead (huge allocation blocks, an unnecessary indirection) for this usecase. How about a big-ish `SmallVector`, say 64 or 128?",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 13
+      },
+      "revId": "7a2bba5f69b88c7d3089e6404e2bb828ed00ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a14b54_d0ba829a",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-07T08:57:29Z",
+      "side": 1,
+      "message": "predecessors",
+      "range": {
+        "startLine": 324,
+        "startChar": 57,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "7a2bba5f69b88c7d3089e6404e2bb828ed00ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694c795d_d9ec84f8",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-07T08:57:29Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary, as optimizations such as constant-folding branch conditions can change the dominator tree.",
+      "range": {
+        "startLine": 325,
+        "startChar": 62,
+        "endLine": 326,
+        "endChar": 42
+      },
+      "revId": "7a2bba5f69b88c7d3089e6404e2bb828ed00ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f307f3f3_4009f555",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-07T08:57:29Z",
+      "side": 1,
+      "message": "Instead, how about doing a normal `DCHECK` (to make sure we check on all debug builds) and just do `DCHECK_NE(lower, old_pred_vec.end())`?",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 362,
+        "endChar": 75
+      },
+      "revId": "7a2bba5f69b88c7d3089e6404e2bb828ed00ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
