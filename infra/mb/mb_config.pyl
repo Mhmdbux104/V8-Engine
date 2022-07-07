@@ -520,7 +520,7 @@
     'release_x64_fuchsia_trybot': [
       'release_trybot', 'x64', 'fuchsia'],
     'release_x64_gcc': [
-      'release_bot_no_goma', 'x64', 'gcc', 'lld', 'no_custom_libcxx'],
+      'release_bot_no_goma', 'x64', 'gcc', 'lld'],
     'release_x64_gcc_coverage': [
       'release_bot_no_goma', 'x64', 'coverage', 'gcc', 'lld',
       'no_custom_libcxx', 'no_sysroot'],
@@ -583,7 +583,7 @@
     'debug_x64_fuchsia': [
       'debug_bot', 'x64', 'fuchsia'],
     'debug_x64_gcc': [
-      'debug_bot_no_goma', 'x64', 'gcc', 'lld', 'no_custom_libcxx'],
+      'debug_bot_no_goma', 'x64', 'gcc', 'lld'],
     'debug_x64_header_includes': [
       'debug_bot', 'x64', 'v8_check_header_includes'],
     'debug_x64_heap_sandbox': [
