@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b043052_f7de38b5",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T15:29:25Z",
+      "side": 1,
+      "message": "That\u0027s what that one does... I added a comment to the version it calls.",
+      "parentUuid": "654a5a78_667d68f5",
+      "range": {
+        "startLine": 550,
+        "startChar": 34,
+        "endLine": 550,
+        "endChar": 47
+      },
+      "revId": "1dc2b505c71763eb943c634bf83ec4a5a28dfe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdcf8bd6_76247e6f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-07T15:11:46Z",
       "side": 1,
       "message": "maybe another name than blocked here, to not confuse with registers.blocked(). \u0027exclude\u0027?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 27,
+        "endLine": 1079,
+        "endChar": 34
+      },
+      "revId": "1dc2b505c71763eb943c634bf83ec4a5a28dfe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f73af2_0003286a",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T15:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdcf8bd6_76247e6f",
       "range": {
         "startLine": 1079,
         "startChar": 27,
@@ -83,6 +131,47 @@
         "endLine": 1144,
         "endChar": 26
       },
+      "revId": "1dc2b505c71763eb943c634bf83ec4a5a28dfe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7a5926_a7ee4adb",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T15:29:25Z",
+      "side": 1,
+      "message": "It\u0027s fine to pick a temp. DropRegisterValueAtEnd will simply unblock it.",
+      "parentUuid": "a8b73a1d_6a8f4300",
+      "range": {
+        "startLine": 1144,
+        "startChar": 18,
+        "endLine": 1144,
+        "endChar": 26
+      },
+      "revId": "1dc2b505c71763eb943c634bf83ec4a5a28dfe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aad2f15_5b865f22",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T15:29:25Z",
+      "side": 1,
+      "message": "This is the ForceAllocate called from the other commented line.",
       "revId": "1dc2b505c71763eb943c634bf83ec4a5a28dfe20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
