@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a5d75d_9e8f132d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T13:26:25Z",
+      "side": 1,
+      "message": "The idea is mostly not passing around flags into lower-level helpers for something that\u0027s statically known at the higher level; e.g., DropRegisterValueAtEnd is just directly called from the place where it makes sense. Sure, this one case isn\u0027t replaced yet, but I believe we should just do that right before the AllocateRegister call in AllocateControlNode instead of passing a flag around.",
+      "parentUuid": "6beedd7a_0b384ae7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "27ea893dca9056e8a2ba81294dc55d554ac2186f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0a54ee1_f6445a5c",
