@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294a2e85_3f720a75",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "renamed the original field to a \u0027protected\u0027 format",
+      "parentUuid": "ae95df4e_b7a745f0",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09dcccb_c0b35729",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59695bc_67957d18",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "This is dangerous to refactor without tests. I\u0027ll a TODO for now. Style-wise, I am using `cl reformat` and I was surprised myself by some decisions in format. It seems format can be affected from unrelaed CL in V8 (recent chat with @mslekova), so I decided to accept the reformat as it results from the tool.",
+      "parentUuid": "b09dcccb_c0b35729",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cce401f1_31e81471",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-06-30T19:27:21Z",
       "side": 1,
       "message": "I guess testrunner.local \u003d\u003d ..local? Maybe align them all?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc26177_232703d1",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce401f1_31e81471",
       "range": {
         "startLine": 16,
         "startChar": 5,
@@ -150,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe1a4b4_8a19331e",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "This prepares the ground for introducing a \u0027single threaded\u0027 pool for Fuchsia.",
+      "parentUuid": "8f59be32_258ebd73",
+      "range": {
+        "startLine": 314,
+        "startChar": 16,
+        "endLine": 314,
+        "endChar": 24
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e5e75a_11385dd8",
@@ -173,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a99d98_3011b37f",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "refactored to returning factories rather than instances",
+      "parentUuid": "51e5e75a_11385dd8",
+      "range": {
+        "startLine": 336,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 42
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f6f995_0d896894",
@@ -186,6 +306,30 @@
       "writtenOn": "2022-06-30T19:27:21Z",
       "side": 1,
       "message": "Guess this is not in command anymore?",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6b1b65_26bb1a87",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "good catch; thanks!",
+      "parentUuid": "95f6f995_0d896894",
       "range": {
         "startLine": 260,
         "startChar": 8,
@@ -242,6 +386,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fdab09_be546ca0",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "749d5c9d_69eb23f4",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d94c4a_e49dedaa",
@@ -265,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f33a33b_90c77b94",
+        "filename": "tools/testrunner/testdata/testroot5/test/sweet/sweet.status",
+        "patchSetId": 45
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "The file is recent but committed with a verbatim copy of 2017 copyright by mistake.",
+      "parentUuid": "a3d94c4a_e49dedaa",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb19262e_94ce3830",
@@ -278,6 +470,30 @@
       "writtenOn": "2022-07-01T10:32:25Z",
       "side": 1,
       "message": "I\u0027m hesitant reviewing this whole file... could you please indicate if you changed anything besides moving code? Otherwise if you did, please point out the patchset of these changes and the patchset of the pure move...",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab821a7_aa0bd0ac",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "Moved the code and: reduced the interface of the indicators to consolidate all of them under a single Progress processor. Everything is covered by the standard runner tests.",
+      "parentUuid": "eb19262e_94ce3830",
       "range": {
         "startLine": 1,
         "startChar": 0,

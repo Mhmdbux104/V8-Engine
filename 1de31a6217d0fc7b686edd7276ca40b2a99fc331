@@ -92,6 +92,30 @@
       },
       "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9548837_3268a257",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 43
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-07-07T15:02:20Z",
+      "side": 1,
+      "message": "We can do that here and now. But for the future I anticipate some changes that might take advantage of the current construct. Ultimately the original Pool class leaks some concerns in the pipeline stack. Notifications coming from the Poll are sent in the pipeline just to be printed by the Verbose indicator. The abort/stop concern can be factored out of the pipeline and hooked to just the context. The context then would take care of pool termination and ensure that the \"notifications\" reach stdout if verbosity is set. Pool termination implies stopping the results iterator (imap_unordered underneath) and that stops the whole pipeline as well. (Aborting can hook directly to the pool too, btw).",
+      "parentUuid": "ea44fe4b_fd55f695",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "1de31a6217d0fc7b686edd7276ca40b2a99fc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
