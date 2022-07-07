@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5de9a10_d2472cb9",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-07T13:17:35Z",
+      "side": 0,
+      "message": "note: this is removed in the new patch since it effectively removes the need to \"fix\" this.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 0,
+        "endLine": 1558,
+        "endChar": 19
+      },
+      "revId": "97ff024b6a3f62bcf57e5198ab882d23e3c7619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
