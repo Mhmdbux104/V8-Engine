@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e9d807_f2b21bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-07T08:18:18Z",
+      "side": 1,
+      "message": "Redirecting to Manos since Andreas is OOO today. PTAL.",
+      "revId": "09e532e417c834db6228acfdbc3b7a4005a91fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
