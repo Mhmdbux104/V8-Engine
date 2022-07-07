@@ -2041,9 +2041,30 @@ struct OptimizeTurboshaftPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(OptimizeTurboshaft)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    turboshaft::OptimizationPhase<
-        turboshaft::LivenessAnalyzer,
-        turboshaft::Assembler>::Run(&data->turboshaft_graph(), temp_zone);
+    turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
+                                  turboshaft::Assembler>::
+        Run(&data->turboshaft_graph(), temp_zone,
+            turboshaft::OptimizationPhase<
+                turboshaft::LivenessAnalyzer,
+                turboshaft::Assembler>::VisitOrder::kNatural);
+    turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
+                                  turboshaft::Assembler>::
+        Run(&data->turboshaft_graph(), temp_zone,
+            turboshaft::OptimizationPhase<
+                turboshaft::LivenessAnalyzer,
+                turboshaft::Assembler>::VisitOrder::kDominator);
+    turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
+                                  turboshaft::Assembler>::
+        Run(&data->turboshaft_graph(), temp_zone,
+            turboshaft::OptimizationPhase<
+                turboshaft::LivenessAnalyzer,
+                turboshaft::Assembler>::VisitOrder::kNatural);
+    turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
+                                  turboshaft::Assembler>::
+        Run(&data->turboshaft_graph(), temp_zone,
+            turboshaft::OptimizationPhase<
+                turboshaft::LivenessAnalyzer,
+                turboshaft::Assembler>::VisitOrder::kDominator);
   }
 };
 
