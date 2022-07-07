@@ -33,6 +33,24 @@
       "message": "Is there a plan to extend this to other module elements used by the function? If so, maybe it would be better to print the sections in the right order?",
       "revId": "5a9f87b890ac94d88d99dfc3ccb288cb2a2a973f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeed9eb_aa763e5a",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-07T15:21:34Z",
+      "side": 1,
+      "message": "I\u0027m currently not planning to extend this, but I\u0027m open to suggestions / requests. This feature is just based on my personal assessment that seeing types may be useful when inspecting a given function. I can flip the order here (types first, function after) if you would find that better.\n\nThe full-module wat output shows all sections, and in the right order.",
+      "parentUuid": "e584d5c3_3f713631",
+      "revId": "5a9f87b890ac94d88d99dfc3ccb288cb2a2a973f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
