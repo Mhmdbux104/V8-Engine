@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609a08c5_7e1291e1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T10:24:17Z",
+      "side": 1,
+      "message": "Probably yeah. And e.g., just nop if the input is already a double representation. Let\u0027s keep it for future work though.",
+      "parentUuid": "15da1299_70b4f4ae",
+      "range": {
+        "startLine": 689,
+        "startChar": 13,
+        "endLine": 689,
+        "endChar": 28
+      },
+      "revId": "8c2a39845d4585a65e0fa633ab265a0973183aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41b88196_089bc171",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e13813_6249d4d6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T10:24:17Z",
+      "side": 1,
+      "message": "You mean if it\u0027s part of a CheckHeapObject/CheckMap sequence? That makes sense yeah.",
+      "parentUuid": "41b88196_089bc171",
+      "range": {
+        "startLine": 651,
+        "startChar": 2,
+        "endLine": 651,
+        "endChar": 18
+      },
+      "revId": "8c2a39845d4585a65e0fa633ab265a0973183aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3825500_18a84866",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-06T13:23:56Z",
       "side": 1,
       "message": "alternative name: CheckNotSmi. Your call, I\u0027m good with both.",
+      "range": {
+        "startLine": 1696,
+        "startChar": 6,
+        "endLine": 1696,
+        "endChar": 21
+      },
+      "revId": "8c2a39845d4585a65e0fa633ab265a0973183aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e012a97f_814e7367",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-07T10:24:17Z",
+      "side": 1,
+      "message": "True. I think I\u0027ll just go with the positive version though.",
+      "parentUuid": "e3825500_18a84866",
       "range": {
         "startLine": 1696,
         "startChar": 6,
