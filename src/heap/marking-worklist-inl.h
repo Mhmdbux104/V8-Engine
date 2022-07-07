@@ -14,6 +14,36 @@
 namespace v8 {
 namespace internal {
 
+void MinorMarkingWorklists::Local::Push(HeapObject object) {
+  active_.Push(object);
+}
+
+void MinorMarkingWorklists::Local::PushOnHold(HeapObject object) {
+  on_hold_.Push(object);
+}
+
+bool MinorMarkingWorklists::Local::PopOnHold(HeapObject* object) {
+  return on_hold_.Pop(object);
+}
+
+bool MinorMarkingWorklists::Local::Pop(HeapObject* object) {
+  if (active_.Pop(object)) return true;
+  if (!is_per_context_mode_) return false;
+  // The active worklist is empty. Find any other non-empty worklist and
+  // switch the active worklist to it.
+  return PopContext(object);
+}
+
+void MinorMarkingWorklists::Local::SwitchToContext(
+    Address context, MarkingWorklist::Local* worklist) {
+  // Save the current worklist.
+  *active_owner_ = std::move(active_);
+  // Switch to the new worklist.
+  active_owner_ = worklist;
+  active_ = std::move(*worklist);
+  active_context_ = context;
+}
+
 template <typename Callback>
 void MarkingWorklists::Update(Callback callback) {
   shared_.Update(callback);
@@ -27,24 +57,6 @@ void MarkingWorklists::Update(Callback callback) {
     }
     cw.worklist->Update(callback);
   }
-}
-
-void MarkingWorklists::Local::Push(HeapObject object) { active_.Push(object); }
-
-bool MarkingWorklists::Local::Pop(HeapObject* object) {
-  if (active_.Pop(object)) return true;
-  if (!is_per_context_mode_) return false;
-  // The active worklist is empty. Find any other non-empty worklist and
-  // switch the active worklist to it.
-  return PopContext(object);
-}
-
-void MarkingWorklists::Local::PushOnHold(HeapObject object) {
-  on_hold_.Push(object);
-}
-
-bool MarkingWorklists::Local::PopOnHold(HeapObject* object) {
-  return on_hold_.Pop(object);
 }
 
 bool MarkingWorklists::Local::SupportsExtractWrapper() {
@@ -80,16 +92,6 @@ Address MarkingWorklists::Local::SwitchToContext(Address context) {
 
 Address MarkingWorklists::Local::SwitchToShared() {
   return SwitchToContext(kSharedContext);
-}
-
-void MarkingWorklists::Local::SwitchToContext(
-    Address context, MarkingWorklist::Local* worklist) {
-  // Save the current worklist.
-  *active_owner_ = std::move(active_);
-  // Switch to the new worklist.
-  active_owner_ = worklist;
-  active_ = std::move(*worklist);
-  active_context_ = context;
 }
 
 bool MarkingWorklists::Local::PublishWrapper() {
