@@ -21,6 +21,108 @@
 namespace v8 {
 namespace internal {
 
+constexpr Address MinorMarkingWorklists::Local::kSharedContext;
+constexpr Address MinorMarkingWorklists::Local::kOtherContext;
+constexpr std::nullptr_t MarkingWorklists::Local::kNoCppMarkingState;
+
+void MinorMarkingWorklists::Clear() {
+  shared_.Clear();
+  on_hold_.Clear();
+}
+
+void MinorMarkingWorklists::Print() {
+  PrintWorklist("shared", &shared_);
+  PrintWorklist("on_hold", &on_hold_);
+}
+
+MinorMarkingWorklists::~MinorMarkingWorklists() {
+  DCHECK(shared_.IsEmpty());
+  DCHECK(on_hold_.IsEmpty());
+}
+
+MinorMarkingWorklists::Local::Local() : is_per_context_mode_(false){};
+
+MinorMarkingWorklists::Local::Local(MinorMarkingWorklists* global)
+    : on_hold_(global->on_hold()), is_per_context_mode_(false) {
+  MarkingWorklist::Local shared(global->shared());
+  active_ = std::move(shared);
+  active_owner_ = nullptr;
+}
+
+void MinorMarkingWorklists::PrintWorklist(const char* worklist_name,
+                                          MarkingWorklist* worklist) {
+#ifdef DEBUG
+  std::map<InstanceType, int> count;
+  int total_count = 0;
+  worklist->Iterate([&count, &total_count](HeapObject obj) {
+    ++total_count;
+    count[obj.map().instance_type()]++;
+  });
+  std::vector<std::pair<int, InstanceType>> rank;
+  rank.reserve(count.size());
+  for (const auto& i : count) {
+    rank.emplace_back(i.second, i.first);
+  }
+  std::map<InstanceType, std::string> instance_type_name;
+#define INSTANCE_TYPE_NAME(name) instance_type_name[name] = #name;
+  INSTANCE_TYPE_LIST(INSTANCE_TYPE_NAME)
+#undef INSTANCE_TYPE_NAME
+  std::sort(rank.begin(), rank.end(),
+            std::greater<std::pair<int, InstanceType>>());
+  PrintF("Worklist %s: %d\n", worklist_name, total_count);
+  for (auto i : rank) {
+    PrintF("  [%s]: %d\n", instance_type_name[i.second].c_str(), i.first);
+  }
+#endif
+}
+
+MinorMarkingWorklists::Local::~Local() { DCHECK(active_.IsLocalEmpty()); }
+
+void MinorMarkingWorklists::Local::Publish() {
+  active_.Publish();
+  on_hold_.Publish();
+}
+
+bool MinorMarkingWorklists::Local::IsEmpty() {
+  // This function checks the on_hold_ worklist, so it works only for the main
+  // thread.
+  if (!active_.IsLocalEmpty() || !on_hold_.IsLocalEmpty() ||
+      !active_.IsGlobalEmpty() || !on_hold_.IsGlobalEmpty()) {
+    return false;
+  }
+  if (!is_per_context_mode_) {
+    return true;
+  }
+  for (auto& cw : worklist_by_context_) {
+    if (cw.first != active_context_ &&
+        !(cw.second->IsLocalEmpty() && cw.second->IsGlobalEmpty())) {
+      MinorMarkingWorklists::Local::SwitchToContext(cw.first, cw.second.get());
+      return false;
+    }
+  }
+  return true;
+}
+
+void MinorMarkingWorklists::Local::ShareWork() {
+  if (!active_.IsLocalEmpty() && active_.IsGlobalEmpty()) {
+    active_.Publish();
+  }
+  if (is_per_context_mode_ && active_context_ != kSharedContext) {
+    MarkingWorklist::Local* shared = worklist_by_context_[kSharedContext].get();
+    if (!shared->IsLocalEmpty() && shared->IsGlobalEmpty()) {
+      shared->Publish();
+    }
+  }
+}
+
+void MinorMarkingWorklists::Local::MergeOnHold() {
+  MarkingWorklist::Local* shared =
+      active_context_ == kSharedContext
+          ? &active_
+          : worklist_by_context_[kSharedContext].get();
+  shared->Merge(&on_hold_);
+}
+
 MarkingWorklists::~MarkingWorklists() {
   DCHECK(shared_.IsEmpty());
   DCHECK(on_hold_.IsEmpty());
@@ -70,44 +172,13 @@ void MarkingWorklists::ReleaseContextWorklists() {
   worklists_.clear();
 }
 
-void MarkingWorklists::PrintWorklist(const char* worklist_name,
-                                     MarkingWorklist* worklist) {
-#ifdef DEBUG
-  std::map<InstanceType, int> count;
-  int total_count = 0;
-  worklist->Iterate([&count, &total_count](HeapObject obj) {
-    ++total_count;
-    count[obj.map().instance_type()]++;
-  });
-  std::vector<std::pair<int, InstanceType>> rank;
-  rank.reserve(count.size());
-  for (const auto& i : count) {
-    rank.emplace_back(i.second, i.first);
-  }
-  std::map<InstanceType, std::string> instance_type_name;
-#define INSTANCE_TYPE_NAME(name) instance_type_name[name] = #name;
-  INSTANCE_TYPE_LIST(INSTANCE_TYPE_NAME)
-#undef INSTANCE_TYPE_NAME
-  std::sort(rank.begin(), rank.end(),
-            std::greater<std::pair<int, InstanceType>>());
-  PrintF("Worklist %s: %d\n", worklist_name, total_count);
-  for (auto i : rank) {
-    PrintF("  [%s]: %d\n", instance_type_name[i.second].c_str(), i.first);
-  }
-#endif
-}
-
-constexpr Address MarkingWorklists::Local::kSharedContext;
-constexpr Address MarkingWorklists::Local::kOtherContext;
-constexpr std::nullptr_t MarkingWorklists::Local::kNoCppMarkingState;
-
 MarkingWorklists::Local::Local(
     MarkingWorklists* global,
     std::unique_ptr<CppMarkingState> cpp_marking_state)
-    : on_hold_(global->on_hold()),
-      wrapper_(global->wrapper()),
-      is_per_context_mode_(false),
+    : wrapper_(global->wrapper()),
       cpp_marking_state_(std::move(cpp_marking_state)) {
+  MarkingWorklist::Local on_hold(global->on_hold());
+  on_hold_ = std::move(on_hold);
   if (global->context_worklists().empty()) {
     MarkingWorklist::Local shared(global->shared());
     active_ = std::move(shared);
@@ -151,26 +222,6 @@ void MarkingWorklists::Local::Publish() {
   PublishWrapper();
 }
 
-bool MarkingWorklists::Local::IsEmpty() {
-  // This function checks the on_hold_ worklist, so it works only for the main
-  // thread.
-  if (!active_.IsLocalEmpty() || !on_hold_.IsLocalEmpty() ||
-      !active_.IsGlobalEmpty() || !on_hold_.IsGlobalEmpty()) {
-    return false;
-  }
-  if (!is_per_context_mode_) {
-    return true;
-  }
-  for (auto& cw : worklist_by_context_) {
-    if (cw.first != active_context_ &&
-        !(cw.second->IsLocalEmpty() && cw.second->IsGlobalEmpty())) {
-      SwitchToContext(cw.first, cw.second.get());
-      return false;
-    }
-  }
-  return true;
-}
-
 bool MarkingWorklists::Local::IsWrapperEmpty() const {
   if (cpp_marking_state_) {
     DCHECK(wrapper_.IsLocalAndGlobalEmpty());
@@ -179,39 +230,19 @@ bool MarkingWorklists::Local::IsWrapperEmpty() const {
   return wrapper_.IsLocalAndGlobalEmpty();
 }
 
-void MarkingWorklists::Local::ShareWork() {
-  if (!active_.IsLocalEmpty() && active_.IsGlobalEmpty()) {
-    active_.Publish();
-  }
-  if (is_per_context_mode_ && active_context_ != kSharedContext) {
-    MarkingWorklist::Local* shared = worklist_by_context_[kSharedContext].get();
-    if (!shared->IsLocalEmpty() && shared->IsGlobalEmpty()) {
-      shared->Publish();
-    }
-  }
-}
-
-void MarkingWorklists::Local::MergeOnHold() {
-  MarkingWorklist::Local* shared =
-      active_context_ == kSharedContext
-          ? &active_
-          : worklist_by_context_[kSharedContext].get();
-  shared->Merge(&on_hold_);
-}
-
 bool MarkingWorklists::Local::PopContext(HeapObject* object) {
   DCHECK(is_per_context_mode_);
   // As an optimization we first check only the local segments to avoid locks.
   for (auto& cw : worklist_by_context_) {
     if (cw.first != active_context_ && !cw.second->IsLocalEmpty()) {
-      SwitchToContext(cw.first, cw.second.get());
+      MinorMarkingWorklists::Local::SwitchToContext(cw.first, cw.second.get());
       return active_.Pop(object);
     }
   }
   // All local segments are empty. Check global segments.
   for (auto& cw : worklist_by_context_) {
     if (cw.first != active_context_ && cw.second->Pop(object)) {
-      SwitchToContext(cw.first, cw.second.get());
+      MinorMarkingWorklists::Local::SwitchToContext(cw.first, cw.second.get());
       return true;
     }
   }
@@ -225,9 +256,10 @@ Address MarkingWorklists::Local::SwitchToContextSlow(Address context) {
   if (V8_UNLIKELY(it == worklist_by_context_.end())) {
     // This context was created during marking or is not being measured,
     // so we don't have a specific worklist for it.
-    SwitchToContext(kOtherContext, worklist_by_context_[kOtherContext].get());
+    MinorMarkingWorklists::Local::SwitchToContext(
+        kOtherContext, worklist_by_context_[kOtherContext].get());
   } else {
-    SwitchToContext(it->first, it->second.get());
+    MinorMarkingWorklists::Local::SwitchToContext(it->first, it->second.get());
   }
   return active_context_;
 }
