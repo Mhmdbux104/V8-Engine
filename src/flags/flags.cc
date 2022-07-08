@@ -47,6 +47,27 @@ struct Flag;
 Flag* FindFlagByPointer(const void* ptr);
 Flag* FindFlagByName(const char* name);
 
+// Helper struct for printing normalized flag names.
+struct FlagName {
+  const char* name;
+  bool negated = false;
+};
+
+std::ostream& operator<<(std::ostream& os, FlagName flag_name) {
+  os << (flag_name.negated ? "--no-" : "--");
+  for (const char* p = flag_name.name; *p; ++p) os << NormalizeChar(*p);
+  return os;
+}
+
+// Get a normalized flag name in a unique_ptr, for direct use as a parameter in
+// a format string.
+std::unique_ptr<const char[]> FlagNameCStr(const char* flag_name) {
+  std::string str = (std::ostringstream{} << FlagName{flag_name}).str();
+  std::unique_ptr<char[]> c_str = std::make_unique<char[]>(str.size() + 1);
+  memcpy(c_str.get(), str.c_str(), str.size() + 1);
+  return c_str;
+}
+
 // This structure represents a single entry in the flag system, with a pointer
 // to the actual flag, default value, comment, etc.  This is designed to be POD
 // initialized as to avoid requiring static constructors.
@@ -219,7 +240,7 @@ struct Flag {
       bool is_bool_flag = type_ == TYPE_MAYBE_BOOL || type_ == TYPE_BOOL;
       bool check_implications = change_flag;
       bool check_command_line_flags = change_flag || !is_bool_flag;
-      const char* hint =
+      constexpr const char hint[] =
           "To fix this, it might be necessary to specify additional "
           "contradictory flags in tools/testrunner/local/variants.py.";
       switch (set_by_) {
@@ -228,17 +249,19 @@ struct Flag {
         case SetBy::kWeakImplication:
           if (new_set_by == SetBy::kWeakImplication && check_implications) {
             FATAL(
-                "Contradictory weak flag implications from --%s and --%s for "
+                "Contradictory weak flag implications from %s and %s for "
                 "flag %s\n%s",
-                implied_by_, implied_by, name(), hint);
+                FlagNameCStr(implied_by_).get(), FlagNameCStr(implied_by).get(),
+                FlagNameCStr(name()).get(), hint);
           }
           break;
         case SetBy::kImplication:
           if (new_set_by == SetBy::kImplication && check_implications) {
             FATAL(
-                "Contradictory flag implications from --%s and --%s for flag "
+                "Contradictory flag implications from %s and %s for flag "
                 "%s\n%s",
-                implied_by_, implied_by, name(), hint);
+                FlagNameCStr(implied_by_).get(), FlagNameCStr(implied_by).get(),
+                FlagNameCStr(name()).get(), hint);
           }
           break;
         case SetBy::kCommandLine:
@@ -247,14 +270,15 @@ struct Flag {
             if (FLAG_exit_on_contradictory_flags) base::OS::ExitProcess(0);
             if (is_bool_flag) {
               FATAL(
-                  "Flag --%s: value implied by --%s conflicts with explicit "
+                  "Flag %s: value implied by %s conflicts with explicit "
                   "specification\n%s",
-                  name(), implied_by, hint);
+                  FlagNameCStr(name()).get(), FlagNameCStr(implied_by).get(),
+                  hint);
             } else {
               FATAL(
-                  "Flag --%s is implied by --%s but also specified "
-                  "explicitly.\n%s",
-                  name(), implied_by, hint);
+                  "Flag %s is implied by %s but also specified explicitly.\n%s",
+                  FlagNameCStr(name()).get(), FlagNameCStr(implied_by).get(),
+                  hint);
             }
           } else if (new_set_by == SetBy::kCommandLine &&
                      check_command_line_flags) {
@@ -262,14 +286,13 @@ struct Flag {
             if (FLAG_exit_on_contradictory_flags) base::OS::ExitProcess(0);
             if (is_bool_flag) {
               FATAL(
-                  "Command-line provided flag --%s specified as both true and "
+                  "Command-line provided flag %s specified as both true and "
                   "false.\n%s",
-                  name(), hint);
+                  FlagNameCStr(name()).get(), hint);
             } else {
               FATAL(
-                  "Command-line provided flag --%s specified multiple "
-                  "times.\n%s",
-                  name(), hint);
+                  "Command-line provided flag %s specified multiple times.\n%s",
+                  FlagNameCStr(name()).get(), hint);
             }
           }
           break;
@@ -395,8 +418,6 @@ Flag* FindFlagByPointer(const void* ptr) {
   return nullptr;
 }
 
-}  // namespace
-
 static const char* Type2String(Flag::FlagType type) {
   switch (type) {
     case Flag::TYPE_BOOL:
@@ -416,20 +437,6 @@ static const char* Type2String(Flag::FlagType type) {
     case Flag::TYPE_STRING:
       return "string";
   }
-  UNREACHABLE();
-}
-
-// Helper struct for printing normalize Flag names.
-struct FlagName {
-  explicit FlagName(const Flag& flag) : flag(flag) {}
-  const Flag& flag;
-};
-
-std::ostream& operator<<(std::ostream& os, const FlagName& flag_name) {
-  for (const char* c = flag_name.flag.name(); *c != '\0'; ++c) {
-    os << NormalizeChar(*c);
-  }
-  return os;
 }
 
 // Helper for printing flag values.
@@ -474,14 +481,12 @@ std::ostream& operator<<(std::ostream& os, PrintFlagValue flag_value) {
 
 std::ostream& operator<<(std::ostream& os, const Flag& flag) {
   if (flag.type() == Flag::TYPE_BOOL) {
-    os << (flag.bool_variable() ? "--" : "--no") << FlagName(flag);
+    os << FlagName{flag.name(), !flag.bool_variable()};
   } else {
-    os << "--" << FlagName(flag) << "=" << PrintFlagValue{flag};
+    os << FlagName{flag.name()} << "=" << PrintFlagValue{flag};
   }
   return os;
 }
-
-namespace {
 
 static std::atomic<uint32_t> flag_hash{0};
 static std::atomic<bool> flags_frozen{false};
@@ -804,7 +809,7 @@ void FlagList::PrintHelp() {
   os << "Options:\n";
 
   for (const Flag& f : flags) {
-    os << "  --" << FlagName(f) << " (" << f.comment() << ")\n"
+    os << "  " << FlagName{f.name()} << " (" << f.comment() << ")\n"
        << "        type: " << Type2String(f.type()) << "  default: " << f
        << "\n";
   }
@@ -848,8 +853,14 @@ class ImplicationProcessor {
     }
     if (V8_UNLIKELY(num_iterations_ >= kMaxNumIterations)) {
       cycle_ << "\n"
-             << premise_name << " -> " << conclusion_flag->name() << " = "
-             << value;
+             << (premise_name[0] == '!' ? FlagName{premise_name + 1, true}
+                                        : FlagName{premise_name})
+             << " -> ";
+      if constexpr (std::is_same_v<T, bool>) {
+        cycle_ << FlagName{conclusion_flag->name(), !value};
+      } else {
+        cycle_ << FlagName{conclusion_flag->name()} << " = " << value;
+      }
     }
     *conclusion_value = value;
     return true;
