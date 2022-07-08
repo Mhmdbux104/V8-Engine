@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0b4fb3_0814bb30",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4068,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-07-08T12:02:31Z",
+      "side": 1,
+      "message": "Drive-by simplification, in debug mode the continuation was loaded twice.",
+      "range": {
+        "startLine": 4064,
+        "startChar": 0,
+        "endLine": 4068,
+        "endChar": 0
+      },
+      "revId": "33fcd586f7ee20da6081f12616d49e46c4d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
