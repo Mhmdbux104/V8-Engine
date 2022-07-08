@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e634800_639dcf0a",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:52:09Z",
+      "side": 0,
+      "message": "@Liviu, why does that go away actually? Did we never specify to inform the blamelist when tree is also closed? I assume this is the same for all other existing builders... so orthogonal to this CL.",
+      "range": {
+        "startLine": 1895,
+        "startChar": 2,
+        "endLine": 1901,
+        "endChar": 3
+      },
+      "revId": "154caaf51659486ffd275a827e60456fd018f384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

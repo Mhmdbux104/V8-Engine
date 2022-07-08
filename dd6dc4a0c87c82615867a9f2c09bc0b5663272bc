@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e621ba_c8da8688",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:52:09Z",
+      "side": 1,
+      "message": "Bot is non-existent/red before this milestone.",
+      "range": {
+        "startLine": 133,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "dd6dc4a0c87c82615867a9f2c09bc0b5663272bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
