@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2283b8c1_065c99c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:27:23Z",
+      "side": 1,
+      "message": "Liviu, could you review this further please?",
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e139960_4e5e8d67",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:27:23Z",
+      "side": 1,
+      "message": "Please look at this specific example. The notification has a tree closure added now. That\u0027s clearly wrong...",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b474c61_ebd46d24",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:27:23Z",
+      "side": 1,
+      "message": "So the arm-sim lite bot is supposed to close the tree, but the tester never did? Can you please verify if that\u0027s what it should do now? E.g. what was the original requirement in the bug where we added this?\n\nPlease ensure that you don\u0027t just overall add tree-closing to every tester now.",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 3
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f6ce4d_c780ca21",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T12:27:23Z",
+      "side": 1,
+      "message": "Looking at this example specifically: I think it\u0027s good that the flake-sheriff notification is now added at the tester. There is where it belongs. In the same time it\u0027s not needed on any builder as it doesn\u0027t run tests.\n\nIt looks like the old way was inverse (and hence wrong). The new case is better but does too much.",
+      "range": {
+        "startLine": 929,
+        "startChar": 2,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
