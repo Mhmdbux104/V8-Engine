@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "1d77a51e417f6a3615140f0bd139ee8a79cd4dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3409af5_62b0170c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-08T22:07:16Z",
+      "side": 1,
+      "message": "lgtm % questions below about the `.slice()` calls.",
+      "revId": "1d77a51e417f6a3615140f0bd139ee8a79cd4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb5357f_82fbd79c",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-array-methods.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-08T22:07:16Z",
+      "side": 1,
+      "message": "Should these be sliceHelper as well or were these intentional?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 67
+      },
+      "revId": "1d77a51e417f6a3615140f0bd139ee8a79cd4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f49dbea_5f21c3e9",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-08T22:07:16Z",
+      "side": 1,
+      "message": "sliceHelper?",
+      "range": {
+        "startLine": 1656,
+        "startChar": 41,
+        "endLine": 1656,
+        "endChar": 61
+      },
+      "revId": "1d77a51e417f6a3615140f0bd139ee8a79cd4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a3bd8f_2f309617",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-08T22:07:16Z",
+      "side": 1,
+      "message": "sliceHelper?",
+      "range": {
+        "startLine": 1473,
+        "startChar": 41,
+        "endLine": 1473,
+        "endChar": 61
+      },
+      "revId": "1d77a51e417f6a3615140f0bd139ee8a79cd4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
