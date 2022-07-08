@@ -85,6 +85,30 @@
       },
       "revId": "b27d10e627f51163c5270bb0d2bc89b98d4115a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692e7a96_34992ca7",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T08:51:43Z",
+      "side": 1,
+      "message": "Though probably not in this CL. Adding something here will not test it here unless it\u0027s also run on all files. But given the TODO above it is not.",
+      "parentUuid": "2293eccd_6dd6a9a2",
+      "range": {
+        "startLine": 498,
+        "startChar": 46,
+        "endLine": 498,
+        "endChar": 49
+      },
+      "revId": "b27d10e627f51163c5270bb0d2bc89b98d4115a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
