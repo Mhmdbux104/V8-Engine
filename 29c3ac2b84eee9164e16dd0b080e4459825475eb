@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb8152c_ed5a287b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T06:19:50Z",
+      "side": 1,
+      "message": "LGTM presubmit",
+      "revId": "29c3ac2b84eee9164e16dd0b080e4459825475eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435fcd55_0d80deff",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-08T06:19:50Z",
+      "side": 1,
+      "message": "I assume the other processors already limit this to certain file extensions like .cc/.h for example and there you don\u0027t need to exclude those, right?",
+      "range": {
+        "startLine": 475,
+        "startChar": 4,
+        "endLine": 475,
+        "endChar": 29
+      },
+      "revId": "29c3ac2b84eee9164e16dd0b080e4459825475eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
