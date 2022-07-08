@@ -6,8 +6,10 @@
 
 #include <atomic>
 
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/allocation-observer.h"
@@ -117,11 +119,12 @@ PagedSpaceBase::PagedSpaceBase(
     FreeList* free_list, AllocationCounter* allocation_counter,
     LinearAllocationArea* allocation_info_,
     LinearAreaOriginalData& linear_area_original_data,
-    CompactionSpaceKind compaction_space_kind)
+    size_t max_total_capacity, CompactionSpaceKind compaction_space_kind)
     : SpaceWithLinearArea(heap, space, free_list, allocation_counter,
                           allocation_info_, linear_area_original_data),
       executable_(executable),
-      compaction_space_kind_(compaction_space_kind) {
+      compaction_space_kind_(compaction_space_kind),
+      max_total_capacity_(max_total_capacity) {
   area_size_ = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space);
   accounting_stats_.Clear();
 }
@@ -139,10 +142,8 @@ void PagedSpaceBase::TearDown() {
 void PagedSpaceBase::RefillFreeList() {
   // Any PagedSpace might invoke RefillFreeList. We filter all but our old
   // generation spaces out.
-  if (identity() != OLD_SPACE && identity() != CODE_SPACE &&
-      identity() != MAP_SPACE) {
-    return;
-  }
+  DCHECK((identity() == OLD_SPACE) || (identity() == CODE_SPACE) ||
+         (identity() == MAP_SPACE) || (identity() == NEW_SPACE));
   MarkCompactCollector* collector = heap()->mark_compact_collector();
   size_t added = 0;
 
@@ -161,8 +162,9 @@ void PagedSpaceBase::RefillFreeList() {
       // safe because there exists no other competing action on the page links
       // during compaction.
       if (is_compaction_space()) {
+        DCHECK(CanExpandSpace());
         DCHECK_NE(this, p->owner());
-        PagedSpace* owner = reinterpret_cast<PagedSpace*>(p->owner());
+        PagedSpaceBase* owner = reinterpret_cast<PagedSpaceBase*>(p->owner());
         base::MutexGuard guard(owner->mutex());
         owner->RefineAllocatedBytesAfterSweeping(p);
         owner->RemovePage(p);
@@ -183,6 +185,7 @@ void PagedSpaceBase::RefillFreeList() {
 void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
   base::MutexGuard guard(mutex());
 
+  DCHECK_NE(NEW_SPACE, identity());
   DCHECK(identity() == other->identity());
 
   // Unmerged fields:
@@ -302,8 +305,14 @@ Page* PagedSpaceBase::RemovePageSafe(int size_in_bytes) {
 }
 
 size_t PagedSpaceBase::AddPage(Page* page) {
+  DCHECK_NOT_NULL(page);
+  DCHECK(CanExpandSpace());
   CHECK(page->SweepingDone());
   page->set_owner(this);
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
+  DCHECK_IMPLIES(identity() != NEW_SPACE,
+                 !page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
   memory_chunk_list_.PushBack(page);
   AccountCommitted(page->size());
   IncreaseCapacity(page->area_size());
@@ -313,11 +322,14 @@ size_t PagedSpaceBase::AddPage(Page* page) {
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
   }
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+  DCHECK_LE(TotalCapacity(), max_total_capacity());
   return RelinkFreeListCategories(page);
 }
 
 void PagedSpaceBase::RemovePage(Page* page) {
   CHECK(page->SweepingDone());
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
   memory_chunk_list_.Remove(page);
   UnlinkFreeListCategories(page);
   DecreaseAllocatedBytes(page->allocated_bytes(), page);
@@ -368,6 +380,7 @@ void PagedSpaceBase::ShrinkImmortalImmovablePages() {
 }
 
 Page* PagedSpaceBase::Expand() {
+  if (!CanExpandSpace()) return nullptr;
   Page* page = heap()->memory_allocator()->AllocatePage(
       MemoryAllocator::AllocationMode::kRegular, this, executable());
   if (page == nullptr) return nullptr;
@@ -380,6 +393,7 @@ Page* PagedSpaceBase::Expand() {
 
 base::Optional<std::pair<Address, size_t>> PagedSpaceBase::ExpandBackground(
     size_t size_in_bytes) {
+  if (!CanExpandSpace()) return {};
   Page* page = heap()->memory_allocator()->AllocatePage(
       MemoryAllocator::AllocationMode::kRegular, this, executable());
   if (page == nullptr) return {};
@@ -407,7 +421,7 @@ int PagedSpaceBase::CountTotalPages() const {
 
 void PagedSpaceBase::SetLinearAllocationArea(Address top, Address limit) {
   SetTopAndLimit(top, limit);
-  if (top != kNullAddress && top != limit &&
+  if (top != kNullAddress && top != limit && identity() != NEW_SPACE &&
       heap()->incremental_marking()->black_allocation()) {
     Page::FromAllocationAreaAddress(top)->CreateBlackArea(top, limit);
   }
@@ -429,7 +443,8 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
     SetTopAndLimit(top(), new_limit);
     Free(new_limit, old_limit - new_limit,
          SpaceAccountingMode::kSpaceAccounted);
-    if (heap()->incremental_marking()->black_allocation()) {
+    if (heap()->incremental_marking()->black_allocation() &&
+        identity() != NEW_SPACE) {
       Page::FromAllocationAreaAddress(new_limit)->DestroyBlackArea(new_limit,
                                                                    old_limit);
     }
@@ -526,6 +541,9 @@ void PagedSpaceBase::ReleasePage(Page* page) {
       0, heap()->incremental_marking()->non_atomic_marking_state()->live_bytes(
              page));
   DCHECK_EQ(page->owner(), this);
+
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->AreAnyFlagsSet(MemoryChunk::kIsInYoungGenerationMask));
 
   free_list_->EvictFreeListItems(page);
 
@@ -943,7 +961,7 @@ bool CompactionSpace::RefillLabMain(int size_in_bytes,
 bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   Page* page = Expand();
   if (!page) return false;
-  if (!is_compaction_space()) {
+  if (!is_compaction_space() && identity() != NEW_SPACE) {
     heap()->NotifyOldGenerationExpansion(identity(), page);
   }
   DCHECK((CountTotalPages() > 1) ||
@@ -978,9 +996,10 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   }
 
   if (is_compaction_space()) {
+    DCHECK_NE(NEW_SPACE, identity());
     // The main thread may have acquired all swept pages. Try to steal from
     // it. This can only happen during young generation evacuation.
-    PagedSpace* main_space = heap()->paged_space(identity());
+    PagedSpaceBase* main_space = heap()->paged_space(identity());
     Page* page = main_space->RemovePageSafe(size_in_bytes);
     if (page != nullptr) {
       AddPage(page);
@@ -990,8 +1009,9 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     }
   }
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
-      heap()->CanExpandOldGeneration(AreaSize())) {
+  if ((identity() == NEW_SPACE) ||
+      (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
+       heap()->CanExpandOldGeneration(AreaSize()))) {
     if (TryExpand(size_in_bytes, origin)) {
       return true;
     }
@@ -1013,6 +1033,9 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
 bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
                                               int max_pages, int size_in_bytes,
                                               AllocationOrigin origin) {
+  // TODO(v8:12612): Sweeping for young gen allocation is currently not
+  // beneficial. Revisit this once sweeping for young gen is implemented.
+  if (identity() == NEW_SPACE) return false;
   // Cleanup invalidated old-to-new refs for compaction space in the
   // final atomic pause.
   Sweeper::SweepingMode sweeping_mode =
