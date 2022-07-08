@@ -57,13 +57,7 @@ V8_INLINE Address ReadExternalPointerField(Address field_address,
       base::Memory<ExternalPointerHandle>(field_address);
   return GetExternalPointerTable<tag>(isolate).Get(handle, tag);
 #else
-  // Pointer compression causes types larger than kTaggedSize to be unaligned.
-  constexpr bool may_be_unaligned = kExternalPointerSize > kTaggedSize;
-  if (may_be_unaligned) {
-    return base::ReadUnalignedValue<ExternalPointer_t>(field_address);
-  } else {
-    return base::Memory<ExternalPointer_t>(field_address);
-  }
+  return ReadMaybeUnalignedValue<ExternalPointer_t>(field_address);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 }
 
@@ -75,13 +69,7 @@ V8_INLINE void WriteExternalPointerField(Address field_address,
       base::Memory<ExternalPointerHandle>(field_address);
   GetExternalPointerTable<tag>(isolate).Set(handle, value, tag);
 #else
-  // Pointer compression causes types larger than kTaggedSize to be unaligned.
-  constexpr bool may_be_unaligned = kExternalPointerSize > kTaggedSize;
-  if (may_be_unaligned) {
-    base::WriteUnalignedValue<ExternalPointer_t>(field_address, value);
-  } else {
-    base::Memory<ExternalPointer_t>(field_address) = value;
-  }
+  return WriteMaybeUnalignedValue<ExternalPointer_t>(field_address, value);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 }
 
