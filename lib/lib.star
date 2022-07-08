@@ -516,6 +516,7 @@ def ci_pair_factory(func):
             "experiments",
             "close_tree",
             "first_branch_version",
+            "notifies",
         ]
 
         tester_excluded_properties = [

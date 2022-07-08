@@ -161,7 +161,6 @@ in_category(
         tester_execution_timeout = 19800,
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8"},
-        tester_notifies = ["V8 Flake Sheriff"],
         notifies = ["V8 Flake Sheriff"],
         use_goma = GOMA.DEFAULT,
     ),
