@@ -123,7 +123,14 @@ in_category(
     main_multibranch_builder_pair(
         name = "V8 Linux64 - pointer compression",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        use_goma = GOMA.NO,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux64 gcc light - debug builder",
+        dimensions = {"os": "Ubuntu-20.04", "cpu": "x86-64"},
+        properties = {"default_targets": ["v8_gcc_light"]},
         use_goma = GOMA.DEFAULT,
+        first_branch_version = "10.5",
     ),
 )
 
