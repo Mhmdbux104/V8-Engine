@@ -24,6 +24,55 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+const char* SectionName(SectionCode code) {
+  switch (code) {
+    case kUnknownSectionCode:
+      return "Unknown";
+    case kTypeSectionCode:
+      return "Type";
+    case kImportSectionCode:
+      return "Import";
+    case kFunctionSectionCode:
+      return "Function";
+    case kTableSectionCode:
+      return "Table";
+    case kMemorySectionCode:
+      return "Memory";
+    case kGlobalSectionCode:
+      return "Global";
+    case kExportSectionCode:
+      return "Export";
+    case kStartSectionCode:
+      return "Start";
+    case kCodeSectionCode:
+      return "Code";
+    case kElementSectionCode:
+      return "Element";
+    case kDataSectionCode:
+      return "Data";
+    case kTagSectionCode:
+      return "Tag";
+    case kStringRefSectionCode:
+      return "StringRef";
+    case kDataCountSectionCode:
+      return "DataCount";
+    case kNameSectionCode:
+      return kNameString;
+    case kSourceMappingURLSectionCode:
+      return kSourceMappingURLString;
+    case kDebugInfoSectionCode:
+      return kDebugInfoString;
+    case kExternalDebugInfoSectionCode:
+      return kExternalDebugInfoString;
+    case kCompilationHintsSectionCode:
+      return kCompilationHintsString;
+    case kBranchHintsSectionCode:
+      return kBranchHintsString;
+    default:
+      return "<unknown>";
+  }
+}
+
 ModuleResult DecodeWasmModule(
     const WasmFeatures& enabled, const byte* module_start,
     const byte* module_end, bool verify_functions, ModuleOrigin origin,
@@ -119,7 +168,9 @@ void ModuleDecoder::DecodeFunctionBody(uint32_t index, uint32_t length,
   impl_->DecodeFunctionBody(index, length, offset, verify_functions);
 }
 
-void ModuleDecoder::StartCodeSection() { impl_->StartCodeSection(); }
+void ModuleDecoder::StartCodeSection(WireBytesRef section_bytes) {
+  impl_->StartCodeSection(section_bytes);
+}
 
 bool ModuleDecoder::CheckFunctionsCount(uint32_t functions_count,
                                         uint32_t error_offset) {
@@ -128,10 +179,6 @@ bool ModuleDecoder::CheckFunctionsCount(uint32_t functions_count,
 
 ModuleResult ModuleDecoder::FinishDecoding(bool verify_functions) {
   return impl_->FinishDecoding(verify_functions);
-}
-
-void ModuleDecoder::set_code_section(uint32_t offset, uint32_t size) {
-  return impl_->set_code_section(offset, size);
 }
 
 size_t ModuleDecoder::IdentifyUnknownSection(ModuleDecoder* decoder,

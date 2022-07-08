@@ -479,14 +479,43 @@ int NumberOfParallelCompactionTasks(Heap* heap) {
 
 }  // namespace
 
-MarkCompactCollector::MarkCompactCollector(Heap* heap)
+CollectorBase::CollectorBase(
+    Heap* heap, GarbageCollector GC,
+    v8::internal::ArrayBufferSweeper::SweepingType sweeping_type)
     : heap_(heap),
+      garbage_collector_(GC),
+      marking_state_(heap->isolate()),
+      non_atomic_marking_state_(heap->isolate()),
+      sweeping_type_(sweeping_type) {}
+
+void CollectorBase::VisitObject(HeapObject obj) {
+  marking_visitor_->Visit(obj.map(), obj);
+}
+
+void CollectorBase::RevisitObject(HeapObject obj) {
+  DCHECK(marking_state()->IsBlack(obj));
+  DCHECK_IMPLIES(MemoryChunk::FromHeapObject(obj)->ProgressBar().IsEnabled(),
+                 0u == MemoryChunk::FromHeapObject(obj)->ProgressBar().Value());
+  MarkingVisitor::RevisitScope revisit(marking_visitor_.get());
+  marking_visitor_->Visit(obj.map(marking_visitor_->cage_base()), obj);
+}
+
+void CollectorBase::SweepArrayBufferExtensions() {
+  TRACE_GC(
+      heap()->tracer(),
+      GCTracer::Scope::MC_FINISH_SWEEP_ARRAY_BUFFERS);  // TODO(bettscheider):
+                                                        // Does this work
+                                                        // for MinorMC?
+  heap_->array_buffer_sweeper()->RequestSweep(sweeping_type_);
+}
+
+MarkCompactCollector::MarkCompactCollector(Heap* heap)
+    : CollectorBase(heap, GarbageCollector::MARK_COMPACTOR,
+                    v8::internal::ArrayBufferSweeper::SweepingType::kFull),
 #ifdef DEBUG
       state_(IDLE),
 #endif
       is_shared_heap_(heap->IsShared()),
-      marking_state_(heap->isolate()),
-      non_atomic_marking_state_(heap->isolate()),
       sweeper_(new Sweeper(heap, non_atomic_marking_state())) {
 }
 
@@ -1121,12 +1150,6 @@ void MarkCompactCollector::Finish() {
   }
 }
 
-void MarkCompactCollector::SweepArrayBufferExtensions() {
-  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH_SWEEP_ARRAY_BUFFERS);
-  heap_->array_buffer_sweeper()->RequestSweep(
-      ArrayBufferSweeper::SweepingType::kFull);
-}
-
 class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
  public:
   explicit RootMarkingVisitor(MarkCompactCollector* collector)
@@ -1308,11 +1331,20 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
 
   void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    if (!target.InSharedWritableHeap()) return;
     RecordRelocSlot(host, rinfo, target);
   }
 
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
     HeapObject target = rinfo->target_object(cage_base());
+    if (!target.InSharedWritableHeap()) return;
+    // Treat all embedded shared pointers in client Code as strong regardless of
+    // weakness, because we shouldn't deoptimize and clear embedded objects in
+    // optimized code in client heaps during shared GC.
+    //
+    // In other words, embedded shared HeapObjects may take longer to be
+    // collected.
+    collector_->MarkRootObject(Root::kClientHeap, target);
     RecordRelocSlot(host, rinfo, target);
   }
 
@@ -1329,16 +1361,16 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
 
   V8_INLINE void RecordRelocSlot(Code host, RelocInfo* rinfo,
                                  HeapObject target) {
-    if (ShouldRecordRelocSlot(host, rinfo, target)) {
-      RecordRelocSlotInfo info = ProcessRelocInfo(host, rinfo, target);
-      RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk,
-                                                info.slot_type, info.offset);
+    DCHECK(target.InSharedWritableHeap());
+    RecordRelocSlotInfo info = ProcessRelocInfo(host, rinfo, target);
+    // Access to TypeSlots need to be protected, since LocalHeaps might
+    // publish code in the background thread.
+    base::Optional<base::MutexGuard> opt_guard;
+    if (FLAG_concurrent_sparkplug) {
+      opt_guard.emplace(info.memory_chunk->mutex());
     }
-  }
-
-  V8_INLINE bool ShouldRecordRelocSlot(Code host, RelocInfo* rinfo,
-                                       HeapObject target) {
-    return BasicMemoryChunk::FromHeapObject(target)->InSharedHeap();
+    RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
+                                              info.offset);
   }
 
   MarkCompactCollector* const collector_;
@@ -2176,18 +2208,6 @@ void MarkCompactCollector::MarkObjectsFromClientHeaps() {
       });
 }
 
-void MarkCompactCollector::VisitObject(HeapObject obj) {
-  marking_visitor_->Visit(obj.map(), obj);
-}
-
-void MarkCompactCollector::RevisitObject(HeapObject obj) {
-  DCHECK(marking_state()->IsBlack(obj));
-  DCHECK_IMPLIES(MemoryChunk::FromHeapObject(obj)->ProgressBar().IsEnabled(),
-                 0u == MemoryChunk::FromHeapObject(obj)->ProgressBar().Value());
-  MarkingVisitor::RevisitScope revisit(marking_visitor_.get());
-  marking_visitor_->Visit(obj.map(marking_visitor_->cage_base()), obj);
-}
-
 bool MarkCompactCollector::MarkTransitiveClosureUntilFixpoint() {
   int iterations = 0;
   int max_iterations = FLAG_ephemeron_fixpoint_iterations;
@@ -2301,9 +2321,8 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
                GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING);
       // Drain marking worklist and push all discovered objects into
       // newly_discovered.
-      ProcessMarkingWorklist<
-          MarkCompactCollector::MarkingWorklistProcessingMode::
-              kTrackNewlyDiscoveredObjects>(0);
+      ProcessMarkingWorklist(
+          0, MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects);
     }
 
     while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
@@ -2381,9 +2400,9 @@ void MarkCompactCollector::PerformWrapperTracing() {
   }
 }
 
-template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
-    size_t bytes_to_process) {
+    size_t bytes_to_process,
+    CollectorBase::MarkingWorklistProcessingMode mode) {
   HeapObject object;
   size_t bytes_processed = 0;
   size_t objects_processed = 0;
@@ -2439,14 +2458,6 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   }
   return std::make_pair(bytes_processed, objects_processed);
 }
-
-// Generate definitions for use in other files.
-template std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist<
-    MarkCompactCollector::MarkingWorklistProcessingMode::kDefault>(
-    size_t bytes_to_process);
-template std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist<
-    MarkCompactCollector::MarkingWorklistProcessingMode::
-        kTrackNewlyDiscoveredObjects>(size_t bytes_to_process);
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
   if (marking_state()->IsBlackOrGrey(key)) {
@@ -4959,17 +4970,16 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
     chunk->ReleaseInvalidatedSlots<OLD_TO_SHARED>();
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
-        chunk, [this](SlotType slot_type, Address slot) {
-          // Using UpdateStrongSlot is OK here, because there are no weak
-          // typed slots.
-          PtrComprCageBase cage_base = heap_->isolate();
-          return UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
-                return UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base,
-                                                                slot);
-              });
-        });
+    RememberedSet<OLD_TO_SHARED>::IterateTyped(chunk, [this](SlotType slot_type,
+                                                             Address slot) {
+      // Using UpdateStrongSlot is OK here, because there are no weak
+      // typed slots.
+      PtrComprCageBase cage_base = heap_->isolate();
+      return UpdateTypedSlotHelper::UpdateTypedSlot(
+          heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
+            return UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+          });
+    });
   }
 
 #ifdef VERIFY_HEAP
@@ -5424,12 +5434,11 @@ void MinorMarkCompactCollector::TearDown() {}
 constexpr size_t MinorMarkCompactCollector::kMaxParallelTasks;
 
 MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
-    : heap_(heap),
+    : CollectorBase(heap, GarbageCollector::MINOR_MARK_COMPACTOR,
+                    v8::internal::ArrayBufferSweeper::SweepingType::kYoung),
       worklists_(new MinorMarkingWorklists()),
       main_thread_worklists_local_(
           std::make_unique<MinorMarkingWorklists::Local>(worklists_)),
-      marking_state_(heap->isolate()),
-      non_atomic_marking_state_(heap->isolate()),
       main_marking_visitor_(new YoungGenerationMarkingVisitor(
           heap->isolate(), marking_state(), main_thread_worklists_local())),
       page_parallel_job_semaphore_(0) {}
@@ -5458,9 +5467,11 @@ void MinorMarkCompactCollector::CleanupPromotedPages() {
   promoted_large_pages_.clear();
 }
 
-void MinorMarkCompactCollector::SweepArrayBufferExtensions() {
-  heap_->array_buffer_sweeper()->RequestSweep(
-      ArrayBufferSweeper::SweepingType::kYoung);
+std::pair<size_t, size_t> MinorMarkCompactCollector::ProcessMarkingWorklist(
+    size_t bytes_to_process,
+    CollectorBase::MarkingWorklistProcessingMode mode) {
+  return std::make_pair(0, 0);  // TODO(bettscheider): Implement once
+                                // MinorMarkingWorklists CL has landed
 }
 
 class YoungGenerationMigrationObserver final : public MigrationObserver {
@@ -5617,6 +5628,23 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
   }
   MinorMarkCompactCollector* const collector_;
 };
+
+void MinorMarkCompactCollector::StartMarking() {
+  code_flush_mode_ = Heap::GetCodeFlushMode(isolate());
+  auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
+  local_marking_worklists_ = std::make_unique<MarkingWorklists::Local>(
+      marking_worklists(),
+      cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
+               : MarkingWorklists::Local::kNoCppMarkingState);
+  local_weak_objects_ = std::make_unique<WeakObjects::Local>(weak_objects());
+
+  // TODO(bettscheider): We might need to use another Visitor; argument 0 here
+  // was epoch(), which is MajorMC specific.
+  marking_visitor_ = std::make_unique<MarkingVisitor>(
+      marking_state(), local_marking_worklists(), local_weak_objects_.get(),
+      heap_, 0, code_flush_mode(), heap_->local_embedder_heap_tracer()->InUse(),
+      heap_->ShouldCurrentGCKeepAgesUnchanged());
+}
 
 void MinorMarkCompactCollector::CollectGarbage() {
   DCHECK(!heap()->mark_compact_collector()->in_use());

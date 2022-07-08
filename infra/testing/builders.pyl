@@ -108,14 +108,6 @@
       {'name': 'd8testing', 'test_args': ['--gc-stress'], 'shards': 5},
     ],
   },
-  'v8_linux_gcc_rel_ng_triggered': {
-    'swarming_dimensions' : {
-      'os': 'Ubuntu-18.04',
-    },
-    'tests': [
-      {'name': 'v8testing'},
-    ],
-  },
   'v8_linux_nodcheck_rel_ng_triggered': {
     'swarming_dimensions' : {
       'cpu': 'x86-64-avx2',
@@ -426,6 +418,14 @@
         'test_args': ['--gc-stress', '--no-harness'],
         'shards': 3,
       },
+    ],
+  },
+  'v8_linux64_gcc_rel_ng_triggered': {
+    'swarming_dimensions' : {
+      'os': 'Ubuntu-20.04',
+    },
+    'tests': [
+      {'name': 'v8testing'},
     ],
   },
   'v8_linux64_gcov_coverage': {
@@ -1126,22 +1126,6 @@
       {'name': 'v8testing'},
     ],
   },
-  'V8 Linux gcc': {
-    'swarming_dimensions' : {
-      'os': 'Ubuntu-18.04',
-    },
-    'tests': [
-      {'name': 'v8testing'},
-    ],
-  },
-  'V8 Linux gcc focal': {
-    'swarming_dimensions' : {
-      'os': 'Ubuntu-18.04',
-    },
-    'tests': [
-      {'name': 'v8testing'},
-    ],
-  },
   'V8 Linux64': {
     'swarming_dimensions': {
       'cpu': 'x86-64-avx2',
@@ -1339,6 +1323,14 @@
       {'name': 'mjsunit', 'variant': 'experimental_regexp'},
       # Wasm write protect code space.
       {'name': 'mjsunit', 'variant': 'wasm_write_protect_code'},
+    ],
+  },
+  'V8 Linux64 gcc': {
+    'swarming_dimensions' : {
+      'os': 'Ubuntu-20.04',
+    },
+    'tests': [
+      {'name': 'v8testing'},
     ],
   },
   'V8 Linux64 - gcov coverage': {
