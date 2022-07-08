@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809939bf_0b9c2297",
+        "filename": "tools/turbolizer/src/turboshaft-graph-layout.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-08T16:02:56Z",
+      "side": 1,
+      "message": "For Turboshaft, it would be better to start the DFS from the start.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "d6e6a9386161176de8087897f2b7803b720e8bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
