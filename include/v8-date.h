@@ -34,6 +34,8 @@ class V8_EXPORT Date : public Object {
     return static_cast<Date*>(value);
   }
 
+  v8::Local<v8::String> ToISOString() const;
+
  private:
   static void CheckCast(Value* obj);
 };
