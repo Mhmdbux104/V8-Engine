@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2255c63d_c34bb28e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-08T09:14:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0a541de7b142c8cb1151a149957faf67ba6caf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2663f8a9_b2110a5d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3491,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-08T09:14:52Z",
+      "side": 1,
+      "message": "The move events In scavenger and markcompact are both controlled by LogObjectRelocation.\n\nBut I am not sure if this is on purpose here?",
+      "revId": "0a541de7b142c8cb1151a149957faf67ba6caf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
