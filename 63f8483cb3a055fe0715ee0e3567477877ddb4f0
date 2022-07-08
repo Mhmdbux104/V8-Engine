@@ -16,6 +16,29 @@
       "message": "PTAL when you have time (no urgency).",
       "revId": "63f8483cb3a055fe0715ee0e3567477877ddb4f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b2b0a8_9086fd18",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-08T13:44:33Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "63f8483cb3a055fe0715ee0e3567477877ddb4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

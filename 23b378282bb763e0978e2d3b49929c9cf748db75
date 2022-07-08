@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b80e363_d850d40a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-08T13:44:33Z",
+      "side": 1,
+      "message": "Thanks for the great work! LGTM with one nit.",
+      "revId": "23b378282bb763e0978e2d3b49929c9cf748db75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9796af0a_2632d2ce",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-08T13:44:33Z",
+      "side": 1,
+      "message": "nit: can we name this constant?",
+      "range": {
+        "startLine": 180,
+        "startChar": 58,
+        "endLine": 180,
+        "endChar": 59
+      },
+      "revId": "23b378282bb763e0978e2d3b49929c9cf748db75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a85b13_07774b41",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-08T13:44:33Z",
+      "side": 1,
+      "message": "nit: Here too",
+      "range": {
+        "startLine": 186,
+        "startChar": 55,
+        "endLine": 186,
+        "endChar": 56
+      },
+      "revId": "23b378282bb763e0978e2d3b49929c9cf748db75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
