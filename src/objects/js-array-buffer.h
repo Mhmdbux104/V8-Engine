@@ -34,6 +34,8 @@ class JSArrayBuffer
   static constexpr size_t kMaxByteLength = kMaxSafeInteger;
 #endif
 
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
+
   // [byte_length]: length in bytes
   DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
 
@@ -155,13 +157,15 @@ class JSArrayBuffer
   class BodyDescriptor;
 
  private:
+#if defined(V8_SANDBOXED_EXTERNAL_POINTERS)
+  inline ExternalPointerHandle* extension_handle_location() const;
+#else
   inline ArrayBufferExtension** extension_location() const;
-
 #if V8_COMPRESS_POINTERS
   static const int kUninitializedTagMask = 1;
-
   inline uint32_t* extension_lo() const;
   inline uint32_t* extension_hi() const;
+#endif
 #endif
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)

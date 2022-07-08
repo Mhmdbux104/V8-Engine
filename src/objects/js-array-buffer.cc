@@ -54,7 +54,7 @@ void JSArrayBuffer::Setup(SharedFlag shared, ResizableFlag resizable,
   for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
     SetEmbedderField(i, Smi::zero());
   }
-  set_extension(nullptr);
+  AllocateExternalPointerEntries(GetIsolate());
   if (!backing_store) {
     set_backing_store(GetIsolate(), EmptyBackingStoreBuffer());
     set_byte_length(0);
@@ -182,6 +182,8 @@ ArrayBufferExtension* JSArrayBuffer::EnsureExtension() {
   if (extension != nullptr) return extension;
 
   extension = new ArrayBufferExtension(std::shared_ptr<BackingStore>());
+  // Remove pointer to extension such that the next GC will free it
+  // automatically.
   set_extension(extension);
   return extension;
 }
@@ -190,8 +192,6 @@ std::shared_ptr<BackingStore> JSArrayBuffer::RemoveExtension() {
   ArrayBufferExtension* extension = this->extension();
   DCHECK_NOT_NULL(extension);
   auto result = extension->RemoveBackingStore();
-  // Remove pointer to extension such that the next GC will free it
-  // automatically.
   set_extension(nullptr);
   return result;
 }

@@ -75,15 +75,21 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
 
   // Retrieves the entry referenced by the given handle.
   //
-  // This method is atomic and can be called from background threads.
+  // These methods are atomic (relaxed ordering semantics unless indicated
+  // otherwise) and can be called from background threads.
   inline Address Get(ExternalPointerHandle handle,
                      ExternalPointerTag tag) const;
+  inline Address AcquireGet(ExternalPointerHandle,
+                            ExternalPointerTag tag) const;
 
   // Sets the entry referenced by the given handle.
   //
-  // This method is atomic and can be called from background threads.
+  // These methods are atomic (relaxed ordering semantics unless indicated
+  // otherwise) and can be called from background threads.
   inline void Set(ExternalPointerHandle handle, Address value,
                   ExternalPointerTag tag);
+  inline void ReleaseSet(ExternalPointerHandle, Address value,
+                         ExternalPointerTag tag);
 
   // Exchanges the entry referenced by the given handle with the given value,
   // returning the previous value. The same tag is applied both to decode the
@@ -137,6 +143,19 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // TODO(saelo) this can fail, deal with that appropriately.
   uint32_t Grow();
 
+  inline uint32_t handle_to_index(ExternalPointerHandle handle) const {
+    uint32_t index = handle >> kExternalPointerIndexShift;
+    DCHECK_EQ(handle, index << kExternalPointerIndexShift);
+    DCHECK_LT(index, capacity_);
+    return index;
+  }
+
+  inline ExternalPointerHandle index_to_handle(uint32_t index) const {
+    ExternalPointerHandle handle = index << kExternalPointerIndexShift;
+    DCHECK_EQ(index, handle >> kExternalPointerIndexShift);
+    return handle;
+  }
+
   // Computes the address of the specified entry.
   inline Address entry_address(uint32_t index) const {
     return buffer_ + index * sizeof(Address);
@@ -154,16 +173,28 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     base::Memory<Address>(entry_address(index)) = value;
   }
 
-  // Atomically loads the value at the given index.
-  inline Address load_atomic(uint32_t index) const {
+  // Atomically loads the value at the given index with relaxed semantics.
+  inline Address relaxed_load(uint32_t index) const {
     auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
     return base::Relaxed_Load(addr);
   }
 
-  // Atomically stores the provided value at the given index.
-  inline void store_atomic(uint32_t index, Address value) {
+  // Atomically stores the value at the given index with relaxed semantics.
+  inline void relaxed_store(uint32_t index, Address value) {
     auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
     base::Relaxed_Store(addr, value);
+  }
+
+  // Atomically loads the value at the given index with acquire semantics.
+  inline Address acquire_load(uint32_t index) const {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    return base::Acquire_Load(addr);
+  }
+
+  // Atomically stores the value at the given index with release semantics.
+  inline void release_store(uint32_t index, Address value) {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    base::Release_Store(addr, value);
   }
 
   // Atomically exchanges the value at the given index with the provided value.

@@ -181,13 +181,7 @@ Address ExternalPointerSlot::load(const Isolate* isolate,
       GetExternalPointerTableForTag(isolate, tag);
   return table.Get(load_handle(), tag);
 #else
-  // Pointer compression causes types larger than kTaggedSize to be unaligned.
-  constexpr bool may_be_unaligned = kExternalPointerSize > kTaggedSize;
-  if (may_be_unaligned) {
-    return base::ReadUnalignedValue<ExternalPointer_t>(address());
-  } else {
-    return base::Memory<ExternalPointer_t>(address());
-  }
+  return ReadMaybeUnalignedValue<ExternalPointer_t>(address());
 #endif
 }
 
@@ -197,13 +191,28 @@ void ExternalPointerSlot::store(Isolate* isolate, Address value,
   ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
   table.Set(load_handle(), value, tag);
 #else
-  // Pointer compression causes types larger than kTaggedSize to be unaligned.
-  constexpr bool may_be_unaligned = kExternalPointerSize > kTaggedSize;
-  if (may_be_unaligned) {
-    base::WriteUnalignedValue<ExternalPointer_t>(address(), value);
-  } else {
-    base::Memory<ExternalPointer_t>(address()) = value;
-  }
+  return WriteMaybeUnalignedValue<ExternalPointer_t>(address(), value);
+#endif
+}
+
+ExternalPointerSlot::Content
+ExternalPointerSlot::GetAndClearContentForSerialization() {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  ExternalPointerHandle content = load_handle();
+  store_handle(kNullExternalPointer);
+#else
+  Address content = ReadMaybeUnalignedValue<Address>(address());
+  WriteMaybeUnalignedValue<Address>(address(), kNullAddress);
+#endif
+  return content;
+}
+
+void ExternalPointerSlot::RestoreContentAfterSerialization(
+    ExternalPointerSlot::Content content) {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  return store_handle(content);
+#else
+  return WriteMaybeUnalignedValue<ExternalPointer_t>(address(), content);
 #endif
 }
 

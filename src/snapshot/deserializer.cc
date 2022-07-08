@@ -398,6 +398,9 @@ void Deserializer<IsolateT>::PostProcessNewJSReceiver(
     auto buffer = JSArrayBuffer::cast(raw_obj);
     uint32_t store_index = buffer.GetBackingStoreRefForDeserialization();
     if (store_index == kEmptyBackingStoreRefSentinel) {
+      // Need to manually allocate the external pointer table entries here as we
+      // don't call Setup.
+      buffer.AllocateExternalPointerEntries(main_thread_isolate());
       buffer.set_backing_store(main_thread_isolate(),
                                EmptyBackingStoreBuffer());
     } else {
