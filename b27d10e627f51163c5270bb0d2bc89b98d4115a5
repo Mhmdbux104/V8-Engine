@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162da45a_44dc1a7b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-08T09:02:45Z",
+      "side": 1,
+      "message": "Agreed, this does not look right. I opened a bug to follow up on this: https://crbug.com/v8/13047",
+      "parentUuid": "f9990510_b2c6b330",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "b27d10e627f51163c5270bb0d2bc89b98d4115a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce1044d7_c684d317",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-08T08:50:05Z",
       "side": 1,
       "message": "See comment above. According to https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:presubmit_support.py;l\u003d797?q\u003dFilterSourceFile the files_to_check below that adds test/ might not have an effect since that\u0027s in the excluded paths... but not sure if it should be there?",
+      "range": {
+        "startLine": 489,
+        "startChar": 20,
+        "endLine": 489,
+        "endChar": 35
+      },
+      "revId": "b27d10e627f51163c5270bb0d2bc89b98d4115a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bcc016_9aad16cd",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-08T09:02:45Z",
+      "side": 1,
+      "message": "I think it should be there, so I leave the test directory in files_to_check, even though it is (probably) fully excluded via files_to_skip. Once we remove test/ from _EXCLUDED_PATHS, we get the intended checks then.",
+      "parentUuid": "ce1044d7_c684d317",
       "range": {
         "startLine": 489,
         "startChar": 20,
@@ -100,6 +148,30 @@
       "writtenOn": "2022-07-08T08:51:43Z",
       "side": 1,
       "message": "Though probably not in this CL. Adding something here will not test it here unless it\u0027s also run on all files. But given the TODO above it is not.",
+      "parentUuid": "2293eccd_6dd6a9a2",
+      "range": {
+        "startLine": 498,
+        "startChar": 46,
+        "endLine": 498,
+        "endChar": 49
+      },
+      "revId": "b27d10e627f51163c5270bb0d2bc89b98d4115a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453db8c2_8ec3f943",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-08T09:02:45Z",
+      "side": 1,
+      "message": "I think include/ is OK to exclude for this specific check, since we cannot use V8_NOEXCEPT there (it\u0027s defined in src/base/compiler-specific.h).",
       "parentUuid": "2293eccd_6dd6a9a2",
       "range": {
         "startLine": 498,
