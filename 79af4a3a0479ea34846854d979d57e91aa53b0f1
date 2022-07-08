@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bd0e4f_cddd21b1",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-07-08T04:56:13Z",
+      "side": 1,
+      "message": "This can actually throw, so the DCHECK below can trigger for large bigints, meaning in a release build you\u0027ll crash weirdly (or have a security bug).\n\nYou probably want something very similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug-interface.cc;l\u003d66-99;drc\u003d8c42d744896d247b1018f77a5bffb16f4a8f84e9, also to avoid the problem of base-10 serialization taking really long time.",
+      "revId": "79af4a3a0479ea34846854d979d57e91aa53b0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
