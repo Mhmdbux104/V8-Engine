@@ -630,7 +630,7 @@ config("internal_config") {
     defines += [ "BUILDING_V8_SHARED" ]
   }
 
-  if (v8_current_cpu == "riscv64") {
+  if (v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs = [ "atomic" ]
   }
 }
@@ -702,7 +702,7 @@ config("external_config") {
     defines += [ "USING_V8_SHARED" ]
   }
 
-  if (current_cpu == "riscv64") {
+  if (current_cpu == "riscv64" || current_cpu == "riscv32") {
     libs = [ "atomic" ]
   }
 }
@@ -1213,12 +1213,16 @@ config("toolchain") {
   if (v8_current_cpu == "riscv64") {
     defines += [ "V8_TARGET_ARCH_RISCV64" ]
     defines += [ "__riscv_xlen=64" ]
-
-    #FIXME: Temporarily use MIPS macro for the building.
     defines += [ "CAN_USE_FPU_INSTRUCTIONS" ]
     if (target_is_simulator) {
       defines += [ "CAN_USE_RVV_INSTRUCTIONS" ]
     }
+  }
+
+  if (v8_current_cpu == "riscv32") {
+    defines += [ "V8_TARGET_ARCH_RISCV32" ]
+    defines += [ "__riscv_xlen=32" ]
+    defines += [ "CAN_USE_FPU_INSTRUCTIONS" ]
   }
 
   if (v8_current_cpu == "x86") {
@@ -2509,6 +2513,11 @@ v8_source_set("v8_initializers") {
     sources += [
       ### gcmole(arch:riscv64) ###
       "src/builtins/riscv64/builtins-riscv64.cc",
+    ]
+  } else if (v8_current_cpu == "riscv32") {
+    sources += [
+      ### gcmole(arch:riscv32) ###
+      "src/builtins/riscv32/builtins-riscv32.cc",
     ]
   }
 
@@ -3944,17 +3953,84 @@ v8_header_set("v8_internal_headers") {
     sources += [  ### gcmole(arch:riscv64) ###
       "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
       "src/baseline/riscv64/baseline-compiler-riscv64-inl.h",
-      "src/codegen/riscv64/assembler-riscv64-inl.h",
-      "src/codegen/riscv64/assembler-riscv64.h",
-      "src/codegen/riscv64/constants-riscv64.h",
-      "src/codegen/riscv64/macro-assembler-riscv64.h",
-      "src/codegen/riscv64/register-riscv64.h",
-      "src/codegen/riscv64/reglist-riscv64.h",
+      "src/codegen/riscv/common/base-assembler-riscv.h",
+      "src/codegen/riscv/common/constant-riscv-32I.h",
+      "src/codegen/riscv/common/constant-riscv-64I.h",
+      "src/codegen/riscv/common/constant-riscv-M.h",
+      "src/codegen/riscv/common/constant-riscv-a.h",
+      "src/codegen/riscv/common/constant-riscv-c.h",
+      "src/codegen/riscv/common/constant-riscv-d.h",
+      "src/codegen/riscv/common/constant-riscv-f.h",
+      "src/codegen/riscv/common/constant-riscv-v.h",
+      "src/codegen/riscv/common/constant-riscv-zicsr.h",
+      "src/codegen/riscv/common/constant-riscv-zifencei.h",
+      "src/codegen/riscv/common/constant-riscv.h",
+      "src/codegen/riscv/common/extension-riscv-32I.h",
+      "src/codegen/riscv/common/extension-riscv-64I.h",
+      "src/codegen/riscv/common/extension-riscv-A.h",
+      "src/codegen/riscv/common/extension-riscv-c.h",
+      "src/codegen/riscv/common/extension-riscv-d.h",
+      "src/codegen/riscv/common/extension-riscv-d.h",
+      "src/codegen/riscv/common/extension-riscv-inl.h",
+      "src/codegen/riscv/common/extension-riscv-m.h",
+      "src/codegen/riscv/common/extension-riscv-v.h",
+      "src/codegen/riscv/common/extension-riscv-zicsr.h",
+      "src/codegen/riscv/common/extension-riscv-zifencei.h",
+      "src/codegen/riscv/common/register-riscv.h",
+      "src/codegen/riscv/common/reglist-riscv.h",
+      "src/codegen/riscv/riscv32/assembler-riscv32-inl.h",
+      "src/codegen/riscv/riscv32/assembler-riscv32.h",
+      "src/codegen/riscv/riscv32/constants-riscv32.h",
+      "src/codegen/riscv/riscv32/interface-descriptors-riscv32-inl.h",
+      "src/codegen/riscv/riscv32/macro-assembler-riscv32.h",
+      "src/codegen/riscv/riscv64/assembler-riscv64-inl.h",
+      "src/codegen/riscv/riscv64/assembler-riscv64.h",
+      "src/codegen/riscv/riscv64/constants-riscv64.h",
+      "src/codegen/riscv/riscv64/interface-descriptors-riscv64-inl.h",
+      "src/codegen/riscv/riscv64/macro-assembler-riscv64.h",
       "src/compiler/backend/riscv64/instruction-codes-riscv64.h",
       "src/execution/riscv64/frame-constants-riscv64.h",
       "src/execution/riscv64/simulator-riscv64.h",
       "src/regexp/riscv64/regexp-macro-assembler-riscv64.h",
       "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
+    ]
+  } else if (v8_current_cpu == "riscv32") {
+    sources += [  ### gcmole(arch:riscv32) ###
+      "src/baseline/riscv32/baseline-assembler-riscv32-inl.h",
+      "src/baseline/riscv32/baseline-compiler-riscv32-inl.h",
+      "src/codegen/riscv/common/base-assembler-riscv.h",
+      "src/codegen/riscv/common/constant-riscv-32I.h",
+      "src/codegen/riscv/common/constant-riscv-a.h",
+      "src/codegen/riscv/common/constant-riscv-c.h",
+      "src/codegen/riscv/common/constant-riscv-d.h",
+      "src/codegen/riscv/common/constant-riscv-f.h",
+      "src/codegen/riscv/common/constant-riscv-m.h",
+      "src/codegen/riscv/common/constant-riscv-v.h",
+      "src/codegen/riscv/common/constant-riscv-zicsr.h",
+      "src/codegen/riscv/common/constant-riscv-zifencei.h",
+      "src/codegen/riscv/common/constant-riscv.h",
+      "src/codegen/riscv/common/extension-riscv-32I.h",
+      "src/codegen/riscv/common/extension-riscv-a.h",
+      "src/codegen/riscv/common/extension-riscv-c.h",
+      "src/codegen/riscv/common/extension-riscv-d.h",
+      "src/codegen/riscv/common/extension-riscv-f.h",
+      "src/codegen/riscv/common/extension-riscv-inl.h",
+      "src/codegen/riscv/common/extension-riscv-v.h",
+      "src/codegen/riscv/common/extension-riscv-zicsr.h",
+      "src/codegen/riscv/common/extension-riscv-zifencei.h",
+      "src/codegen/riscv/common/extension-riscvM.h",
+      "src/codegen/riscv/common/register-riscv.h",
+      "src/codegen/riscv/common/reglist-riscv.h",
+      "src/codegen/riscv/riscv32/assembler-riscv32-inl.h",
+      "src/codegen/riscv/riscv32/assembler-riscv32.h",
+      "src/codegen/riscv/riscv32/constants-riscv32.h",
+      "src/codegen/riscv/riscv32/interface-descriptors-riscv32-inl.h",
+      "src/codegen/riscv/riscv32/macro-assembler-riscv32.h",
+      "src/compiler/backend/riscv32/instruction-codes-riscv32.h",
+      "src/execution/riscv32/frame-constants-riscv32.h",
+      "src/execution/riscv32/simulator-riscv32.h",
+      "src/regexp/riscv32/regexp-macro-assembler-riscv32.h",
+      "src/wasm/baseline/riscv32/liftoff-assembler-riscv32.h",
     ]
   }
 
@@ -4987,12 +5063,21 @@ v8_source_set("v8_base_without_compiler") {
     sources += [  ### gcmole(arch:riscv64) ###
       "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
       "src/baseline/riscv64/baseline-compiler-riscv64-inl.h",
-      "src/codegen/riscv64/assembler-riscv64-inl.h",
-      "src/codegen/riscv64/assembler-riscv64.cc",
-      "src/codegen/riscv64/constants-riscv64.cc",
-      "src/codegen/riscv64/cpu-riscv64.cc",
-      "src/codegen/riscv64/interface-descriptors-riscv64-inl.h",
-      "src/codegen/riscv64/macro-assembler-riscv64.cc",
+      "src/codegen/riscv/common/base-assembler-riscv.cc",
+      "src/codegen/riscv/common/constant-riscv.cc",
+      "src/codegen/riscv/common/extension-riscv-32I.cc",
+      "src/codegen/riscv/common/extension-riscv-64I.cc",
+      "src/codegen/riscv/common/extension-riscv-a.cc",
+      "src/codegen/riscv/common/extension-riscv-c.cc",
+      "src/codegen/riscv/common/extension-riscv-d.cc",
+      "src/codegen/riscv/common/extension-riscv-f.cc",
+      "src/codegen/riscv/common/extension-riscv-m.cc",
+      "src/codegen/riscv/common/extension-riscv-v.cc",
+      "src/codegen/riscv/common/extension-riscv-zicsr.cc",
+      "src/codegen/riscv/common/extension-riscv-zifencei.cc",
+      "src/codegen/riscv/riscv64/assembler-riscv64.cc",
+      "src/codegen/riscv/riscv64/cpu-riscv64.cc",
+      "src/codegen/riscv/riscv64/macro-assembler-riscv64.cc",
       "src/compiler/backend/riscv64/code-generator-riscv64.cc",
       "src/compiler/backend/riscv64/instruction-scheduler-riscv64.cc",
       "src/compiler/backend/riscv64/instruction-selector-riscv64.cc",
@@ -5002,6 +5087,35 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/riscv64/frame-constants-riscv64.cc",
       "src/execution/riscv64/simulator-riscv64.cc",
       "src/regexp/riscv64/regexp-macro-assembler-riscv64.cc",
+    ]
+  } else if (v8_current_cpu == "riscv32") {
+    sources += [  ### gcmole(arch:riscv32) ###
+      "src/baseline/riscv32/baseline-assembler-riscv32-inl.h",
+      "src/baseline/riscv32/baseline-compiler-riscv32-inl.h",
+      "src/codegen/riscv/common/base-assembler-riscv.cc",
+      "src/codegen/riscv/common/constant-riscv.cc",
+      "src/codegen/riscv/common/extension-riscv-32I.cc",
+      "src/codegen/riscv/common/extension-riscv-64I.cc",
+      "src/codegen/riscv/common/extension-riscv-a.cc",
+      "src/codegen/riscv/common/extension-riscv-c.cc",
+      "src/codegen/riscv/common/extension-riscv-d.cc",
+      "src/codegen/riscv/common/extension-riscv-f.cc",
+      "src/codegen/riscv/common/extension-riscv-m.cc",
+      "src/codegen/riscv/common/extension-riscv-v.cc",
+      "src/codegen/riscv/common/extension-riscv-zicsr.cc",
+      "src/codegen/riscv/common/extension-riscv-zifencei.cc",
+      "src/codegen/riscv/riscv32/assembler-riscv32.cc",
+      "src/codegen/riscv/riscv32/cpu-riscv32.cc",
+      "src/codegen/riscv/riscv32/macro-assembler-riscv32.cc",
+      "src/compiler/backend/riscv32/code-generator-riscv32.cc",
+      "src/compiler/backend/riscv32/instruction-scheduler-riscv32.cc",
+      "src/compiler/backend/riscv32/instruction-selector-riscv32.cc",
+      "src/deoptimizer/riscv32/deoptimizer-riscv32.cc",
+      "src/diagnostics/riscv32/disasm-riscv32.cc",
+      "src/diagnostics/riscv32/unwinder-riscv32.cc",
+      "src/execution/riscv32/frame-constants-riscv32.cc",
+      "src/execution/riscv32/simulator-riscv32.cc",
+      "src/regexp/riscv32/regexp-macro-assembler-riscv32.cc",
     ]
   }
 
@@ -5091,7 +5205,7 @@ v8_source_set("v8_base_without_compiler") {
       v8_current_cpu == "mips64" || v8_current_cpu == "mips64el" ||
       v8_current_cpu == "ppc" || v8_current_cpu == "ppc64" ||
       v8_current_cpu == "s390" || v8_current_cpu == "s390x" ||
-      v8_current_cpu == "riscv64") {
+      v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs += [ "atomic" ]
   }
 
@@ -5489,7 +5603,7 @@ v8_component("v8_libbase") {
     sources += [ "src/base/ubsan.cc" ]
   }
 
-  if (v8_current_cpu == "riscv64") {
+  if (v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs += [ "atomic" ]
   }
 
@@ -5578,7 +5692,7 @@ v8_component("v8_libplatform") {
     }
   }
 
-  if (v8_current_cpu == "riscv64") {
+  if (v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs = [ "atomic" ]
   }
 }
@@ -5672,6 +5786,8 @@ v8_source_set("v8_heap_base") {
       sources += [ "src/heap/base/asm/loong64/push_registers_asm.cc" ]
     } else if (current_cpu == "riscv64") {
       sources += [ "src/heap/base/asm/riscv64/push_registers_asm.cc" ]
+    } else if (current_cpu == "riscv32") {
+      sources += [ "src/heap/base/asm/riscv32/push_registers_asm.cc" ]
     }
   } else if (is_win) {
     if (current_cpu == "x64") {
@@ -6494,7 +6610,7 @@ if (want_v8_shell) {
 v8_executable("cppgc_hello_world") {
   sources = [ "samples/cppgc/hello-world.cc" ]
 
-  if (v8_current_cpu == "riscv64") {
+  if (v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs = [ "atomic" ]
   }
 
