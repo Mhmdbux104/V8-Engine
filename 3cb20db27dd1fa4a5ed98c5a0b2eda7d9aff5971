@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f299b9_de488286",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-07-08T11:02:59Z",
+      "side": 1,
+      "message": "Nit: empty line after opening and closing namespace braces",
+      "revId": "3cb20db27dd1fa4a5ed98c5a0b2eda7d9aff5971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2102186f_53651843",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-07-08T11:02:59Z",
+      "side": 1,
+      "message": "Functions should be consistent in whether they communicate in terms of v8:: or v8::internal:: entities. Meaning in this case, please change the parameters to be i::Isolate* and i::Handle\u003ci::BigInt\u003e and perform the API ceremony on the callers.",
+      "revId": "3cb20db27dd1fa4a5ed98c5a0b2eda7d9aff5971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
