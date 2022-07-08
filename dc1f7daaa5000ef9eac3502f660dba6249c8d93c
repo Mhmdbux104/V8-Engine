@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d665f6f_1a00982e",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-08T09:10:33Z",
+      "side": 1,
+      "message": "Before this CL, `PagedSpace` had no concept of max capacity so it was never guarded against. After this CL, all spaces other than new space will have infinite max capacity, so for them in practice there is no max.\nNew space will have a max capacity and that is DCHECKed in AddPage and checked when we try to expand the space (I checked other callers of AddPage and I don\u0027t think we can get there with new space so a bailout is not needed, but we still have the DCHECK in AddPage just in case).",
+      "parentUuid": "99bee82d_d3cc532d",
+      "range": {
+        "startLine": 1010,
+        "startChar": 3,
+        "endLine": 1015,
+        "endChar": 5
+      },
+      "revId": "dc1f7daaa5000ef9eac3502f660dba6249c8d93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5396a6_22f18fd5",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 35
