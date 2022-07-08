@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cda5c2c_a97ecd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-08T11:58:42Z",
+      "side": 1,
+      "message": "LGTM.\n\nI suppose it\u0027s a noteworthy insight that the requirement to support string \u003c-\u003e memory conversions in both utf8 and wtf16 modes implies that any engine, regardless of its usual internal string encoding choice, can implement \"unlucky\" stringview creation rather easily by reusing conversion code that needs to exist anyway. (Which of course doesn\u0027t prohibit fancier approaches such as breadcrumbs.)",
+      "revId": "53198dfeb3b58223add7c29d971533988f6b170c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
