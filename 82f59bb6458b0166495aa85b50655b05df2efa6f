@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb15327_9f75a6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-07-08T14:36:54Z",
+      "side": 1,
+      "message": "LGTM! :)",
+      "revId": "82f59bb6458b0166495aa85b50655b05df2efa6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f859ab9e_1ef14361",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 6211,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-07-08T14:36:54Z",
+      "side": 1,
+      "message": "Your linter looks drunk :p",
+      "range": {
+        "startLine": 6211,
+        "startChar": 2,
+        "endLine": 6211,
+        "endChar": 18
+      },
+      "revId": "82f59bb6458b0166495aa85b50655b05df2efa6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e6157d_c0645953",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-07-08T14:36:54Z",
+      "side": 1,
+      "message": "In turbofan\u0027s decompression optimization, this `else if TaggedPointer` is instead a `else DCHECK(taggedPointer)`. Could we do that here also? (same thing for the kLoad and kIndexedLoad)",
+      "range": {
+        "startLine": 192,
+        "startChar": 10,
+        "endLine": 192,
+        "endChar": 68
+      },
+      "revId": "82f59bb6458b0166495aa85b50655b05df2efa6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
