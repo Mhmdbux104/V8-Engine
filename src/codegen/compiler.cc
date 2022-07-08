@@ -3086,6 +3086,11 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
       bool consuming_code_cache_succeeded = false;
       Handle<SharedFunctionInfo> result;
       if (maybe_result.ToHandle(&result)) {
+        {
+          DisallowGarbageCollection no_gc;
+          SetScriptFieldsFromDetails(isolate, Script::cast(result->script()),
+                                     script_details, &no_gc);
+        }
         is_compiled_scope = result->is_compiled_scope(isolate);
         if (is_compiled_scope.is_compiled()) {
           consuming_code_cache_succeeded = true;
