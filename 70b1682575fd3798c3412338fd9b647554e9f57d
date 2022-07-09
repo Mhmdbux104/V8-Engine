@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8fe3a0_7c6ddf3c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5965,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Okay, noted.",
+      "parentUuid": "7cf19ec1_381448ff",
+      "range": {
+        "startLine": 5965,
+        "startChar": 55,
+        "endLine": 5965,
+        "endChar": 67
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "933e54da_1fb5c882",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "As long as this is used only for parallel marking in the atomic pause, we can account for on_hold here as well. If we end up using this for concurrent marking as well (I\u0027m not sure we will need to do that) on_hold should be left out because concurrent markers are not allowed to read from it.\nFor now, we can include on_hold and add a comment to revisit it later.",
+      "range": {
+        "startLine": 5965,
+        "startChar": 47,
+        "endLine": 5966,
+        "endChar": 80
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2859458_6f319966",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5966,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "933e54da_1fb5c882",
       "range": {
         "startLine": 5965,
         "startChar": 47,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67d9fc62_75f92acc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6054,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "I think IsEmpty() is not defined for MarkingWorklists (only for MarkingWorklists::Local). Do we want to add this method?",
+      "parentUuid": "8d07d6cd_bd4a8523",
+      "range": {
+        "startLine": 6053,
+        "startChar": 6,
+        "endLine": 6054,
+        "endChar": 47
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c1e6c00_44262bc2",
         "filename": "src/heap/marking-worklist.cc",
         "patchSetId": 15
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e9b06ac_9c4f0ba9",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve removed the MarkingWorklists dtor (assuming this one is also not needed).",
+      "parentUuid": "7c1e6c00_44262bc2",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9219eb7_e8e22b03",
         "filename": "src/heap/marking-worklist.cc",
         "patchSetId": 15
@@ -123,6 +219,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "Replace by adding `active_(global-\u003eshared())` to the initialization list above.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbdb364_3ad20d74",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "a9219eb7_e8e22b03",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35f97df1_dade5224",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve removed the MarkingWorklists::Local dtor (assuming this one is also not needed).",
+      "parentUuid": "3ff2f150_429bc2b4",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 72
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00987fba_3e9e36bc",
         "filename": "src/heap/marking-worklist.cc",
         "patchSetId": 15
@@ -169,6 +313,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "I think it\u0027s fine for IsEmpty to remain virtual so that we don\u0027t need SwitchToContext in the minor local.",
+      "range": {
+        "startLine": 99,
+        "startChar": 36,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eafd01b_1c978a3e",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve removed the MarkingWorklists dtor.",
+      "parentUuid": "00987fba_3e9e36bc",
       "range": {
         "startLine": 99,
         "startChar": 36,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "692ddc9e_58796d8c",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "I\u0027ve removed this one (assuming it is also not needed).",
+      "parentUuid": "338f3073_3507f56c",
+      "range": {
+        "startLine": 126,
+        "startChar": 18,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f561575_7aca8676",
         "filename": "src/heap/marking-worklist.cc",
         "patchSetId": 15
@@ -215,6 +407,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "Same here. Delegate to MinorMarkingWorklists::Clear.",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2767d0d_6e69bd2b",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "1f561575_7aca8676",
       "range": {
         "startLine": 134,
         "startChar": 23,
@@ -248,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368f4af3_afbb620a",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "fe9473d5_1266546a",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b2babf4_1ae5b964",
@@ -261,6 +501,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "This should not be needed.\nMarkingWorklists::Local inherits SwitchToContext from MinorMarkingWorklists::Local and should be able to use it transparently.",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 36
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1f132b_b7124f08",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "9b2babf4_1ae5b964",
       "range": {
         "startLine": 233,
         "startChar": 6,
@@ -294,6 +558,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83ebe8c_00274bcc",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "a25de9f3_e6c910a1",
+      "range": {
+        "startLine": 164,
+        "startChar": 14,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0139f16_78dec25f",
@@ -307,6 +595,30 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "`active_owner_ \u003d nullptr` and then you don\u0027t need to initialize it in the ctor.",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 184,
+        "endChar": 39
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dc2274_a2803ce3",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "e0139f16_78dec25f",
       "range": {
         "startLine": 184,
         "startChar": 26,
@@ -353,6 +665,54 @@
       "writtenOn": "2022-07-08T11:09:32Z",
       "side": 1,
       "message": "`is_per_context_mode_ \u003d false` instead of initializing in the ctor.",
+      "range": {
+        "startLine": 186,
+        "startChar": 7,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55300e65_9a62bfe3",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff61038f_e99d388d",
+      "range": {
+        "startLine": 186,
+        "startChar": 7,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf4a558_c727bb67",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:08:31Z",
+      "side": 1,
+      "message": "Marking as resolved since we\u0027re not using MinorMarkingWorklists anymore.",
+      "parentUuid": "862412de_e4762091",
       "range": {
         "startLine": 186,
         "startChar": 7,
