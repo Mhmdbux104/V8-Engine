@@ -489,15 +489,119 @@ BUILTIN(SharedArrayBufferPrototypeGetByteLength) {
 }
 
 // ES #sec-arraybuffer.prototype.resize
-// ArrayBuffer.prototype.resize(new_size))
+// ArrayBuffer.prototype.resize(new_size)
 BUILTIN(ArrayBufferPrototypeResize) {
   const char* const kMethodName = "ArrayBuffer.prototype.resize";
   constexpr bool kIsShared = false;
   return ResizeHelper(args, isolate, kMethodName, kIsShared);
 }
 
+// ES #sec-arraybuffer.prototype.transfer
+// ArrayBuffer.prototype.transfer([new_length])
+BUILTIN(ArrayBufferPrototypeTransfer) {
+  const char kMethodName[] = "ArrayBuffer.prototype.transfer";
+  HandleScope scope(isolate);
+
+  Handle<Object> new_length = args.atOrUndefined(isolate, 1);
+
+  // 1. Let O be the this value.
+  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferData]]).
+  CHECK_RECEIVER(JSArrayBuffer, array_buffer, kMethodName);
+
+  // 3. If IsSharedArrayBuffer(O) is true, throw a TypeError exception.
+  CHECK_SHARED(false, array_buffer, kMethodName);
+
+  // 4. If IsDetachedBuffer(O) is true, throw a TypeError exception.
+  if (array_buffer->was_detached()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kDetachedOperation,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  kMethodName)));
+  }
+
+  size_t new_byte_length;
+  if (new_length->IsUndefined(isolate)) {
+    // 5. If newLength is undefined, let newByteLength be
+    // O.[[ArrayBufferByteLength]].
+    new_byte_length = array_buffer->GetByteLength();
+  } else {
+    // 6. Else, let newByteLength be ? ToIntegerOrInfinity(newLength).
+    Handle<Object> number_new_byte_length;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_new_byte_length,
+                                       Object::ToInteger(isolate, new_length));
+    if (!TryNumberToSize(*number_new_byte_length, &new_byte_length)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidArrayBufferResizeLength,
+              isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
+    }
+
+    if (array_buffer->was_detached()) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewTypeError(MessageTemplate::kDetachedOperation,
+                                isolate->factory()->NewStringFromAsciiChecked(
+                                    kMethodName)));
+    }
+  }
+
+  // After this point the steps are not observable and are performed out of
+  // spec order.
+
+  // 14. Perform ? DetachArrayBuffer(O).
+  auto from_backing_store = array_buffer->GetBackingStore();
+  array_buffer->Detach();
+
+  if (!from_backing_store->is_resizable()) {
+    // If the buffer is not resizable, we can do a realloc for steps 7-15.
+
+    if (new_byte_length != array_buffer->GetByteLength() &&
+        !from_backing_store->Reallocate(isolate, new_byte_length)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));
+    }
+
+    return *isolate->factory()->NewJSArrayBuffer(std::move(from_backing_store));
+  }
+
+  // Resizable buffers have a different allocation strategy, so do not use
+  // Reallocate and do a manual copy.
+
+  // 7. Let new be ? Construct(%ArrayBuffer%, « 𝔽(newByteLength) »).
+  // 8. NOTE: This method returns a fixed-length ArrayBuffer.
+  Handle<JSArrayBuffer> new_;
+  MaybeHandle<JSArrayBuffer> result =
+      isolate->factory()->NewJSArrayBufferAndBackingStore(
+          new_byte_length, InitializedFlag::kUninitialized);
+  if (!result.ToHandle(&new_)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));
+  }
+
+  // 9. Let copyLength be min(newByteLength, O.[[ArrayBufferByteLength]]).
+  size_t copy_byte_length =
+      std::min(new_byte_length, array_buffer->GetByteLength());
+
+  // 10. Let fromBlock be O.[[ArrayBufferData]].
+  uint8_t* from_data =
+      reinterpret_cast<uint8_t*>(array_buffer->backing_store());
+
+  // 11. Let toBlock be new.[[ArrayBufferData]].
+  uint8_t* to_data = reinterpret_cast<uint8_t*>(new_->backing_store());
+
+  // 12. Perform CopyDataBlockBytes(toBlock, 0, fromBlock, 0, copyLength).
+  // 13. NOTE: Neither creation of the new Data Block nor copying from the old
+  // Data Block are observable. Implementations reserve the right to implement
+  // this method as a zero-copy move or a realloc.
+  CopyBytes(to_data, from_data, std::min(new_byte_length, copy_byte_length));
+
+  // 15. Return new.
+  return *new_;
+}
+
 // ES #sec-sharedarraybuffer.prototype.grow
-// SharedArrayBuffer.prototype.grow(new_size))
+// SharedArrayBuffer.prototype.grow(new_size)
 BUILTIN(SharedArrayBufferPrototypeGrow) {
   const char* const kMethodName = "SharedArrayBuffer.prototype.grow";
   constexpr bool kIsShared = true;
