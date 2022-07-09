@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672b8deb_137ee218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:53:12Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "bdd4df74c94c1b9edafce7f334f0eb2f4d1dc0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b5ae1d_c920486d",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-09T09:53:12Z",
+      "side": 1,
+      "message": "It might be possible to implement this method in the base class and drop the virtual; however, the template argument in the method implementation requires a GarbageCollector argument, which needs to be a constexpr (but currently is not).",
+      "revId": "bdd4df74c94c1b9edafce7f334f0eb2f4d1dc0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
