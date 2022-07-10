@@ -76,10 +76,11 @@ class HeapObject : public Object {
   // This method exists to help remove GetIsolate/GetHeap from HeapObject, in a
   // way that doesn't require passing Isolate/Heap down huge call chains or to
   // places where it might not be safe to access it.
-  inline ReadOnlyRoots GetReadOnlyRoots() const;
+  V8_CONST inline ReadOnlyRoots GetReadOnlyRoots() const;
   // This version is intended to be used for the isolate values produced by
   // i::GetPtrComprCageBase(HeapObject) function which may return nullptr.
-  inline ReadOnlyRoots GetReadOnlyRoots(PtrComprCageBase cage_base) const;
+  V8_CONST inline ReadOnlyRoots GetReadOnlyRoots(
+      PtrComprCageBase cage_base) const;
 
   // Whether the object is in the RO heap and the RO heap is shared, or in the
   // writable shared heap.

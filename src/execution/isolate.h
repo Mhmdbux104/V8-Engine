@@ -1178,7 +1178,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // When pointer compression is on, this is the base address of the pointer
   // compression cage, and the kPtrComprCageBaseRegister is set to this
   // value. When pointer compression is off, this is always kNullAddress.
-  Address cage_base() const {
+  V8_CONST Address cage_base() const {
     DCHECK_IMPLIES(!COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL &&
                        !COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL,
                    isolate_data()->cage_base() == kNullAddress);
@@ -1188,7 +1188,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // When pointer compression and external code space are on, this is the base
   // address of the cage where the code space is allocated. Otherwise, it
   // defaults to cage_base().
-  Address code_cage_base() const {
+  V8_CONST Address code_cage_base() const {
 #ifdef V8_EXTERNAL_CODE_SPACE
     return code_cage_base_;
 #else

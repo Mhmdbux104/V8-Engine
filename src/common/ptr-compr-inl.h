@@ -19,7 +19,7 @@ PtrComprCageBase::PtrComprCageBase(const Isolate* isolate)
 PtrComprCageBase::PtrComprCageBase(const LocalIsolate* isolate)
     : address_(isolate->cage_base()) {}
 
-Address PtrComprCageBase::address() const {
+V8_CONST Address PtrComprCageBase::address() const {
   Address ret = address_;
   ret = reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
       reinterpret_cast<void*>(ret), kPtrComprCageBaseAlignment));
@@ -32,7 +32,8 @@ V8_INLINE Tagged_t CompressTagged(Address tagged) {
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
 }
 
-V8_INLINE constexpr Address GetPtrComprCageBaseAddress(Address on_heap_addr) {
+V8_INLINE V8_CONST constexpr Address GetPtrComprCageBaseAddress(
+    Address on_heap_addr) {
   return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
 }
 

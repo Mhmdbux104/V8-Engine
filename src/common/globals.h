@@ -201,6 +201,12 @@ using CodeT = Code;
 #define TAGGED_SIZE_8_BYTES false
 #endif
 
+#if defined(__clang__)
+#define V8_CONST __attribute__((const))
+#else  // defined(__clang__)
+#define V8_CONST
+#endif  // defined(__clang__)
+
 // Some types of tracing require the SFI to store a unique ID.
 #if defined(V8_TRACE_MAPS) || defined(V8_TRACE_UNOPTIMIZED)
 #define V8_SFI_HAS_UNIQUE_ID true
