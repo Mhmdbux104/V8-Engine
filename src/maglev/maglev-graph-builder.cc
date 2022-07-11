@@ -873,18 +873,20 @@ bool MaglevGraphBuilder::TryBuildMonomorphicStoreFromSmiHandler(
         {object}, JSReceiver::kPropertiesOrHashOffset);
   }
 
+  int field_index = StoreHandler::FieldIndexBits::decode(handler);
+  int offset = field_index * kTaggedSize;
+
   ValueNode* value = GetAccumulatorTagged();
   if (representation == Representation::kSmi) {
     AddNewNode<CheckSmi>({value});
-  } else if (representation == Representation::kHeapObject) {
-    AddNewNode<CheckHeapObject>({value});
+    AddNewNode<StoreTaggedFieldNoWriteBarrier>({store_target, value}, offset);
+    return true;
   }
 
-  int field_index = StoreHandler::FieldIndexBits::decode(handler);
-
-  // TODO(leszeks): Avoid write barrier for Smi stores.
-  AddNewNode<StoreTaggedField>({store_target, value},
-                               field_index * kTaggedSize);
+  if (representation == Representation::kHeapObject) {
+    AddNewNode<CheckHeapObject>({value});
+  }
+  AddNewNode<StoreTaggedFieldWithWriteBarrier>({store_target, value}, offset);
   return true;
 }
 
