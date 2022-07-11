@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595049d8_219fd4dd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563eebcd_f4fc0921",
+      "range": {
+        "startLine": 5678,
+        "startChar": 5,
+        "endLine": 5678,
+        "endChar": 6
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1756f30d_a6acca75",
@@ -78,6 +102,30 @@
       "writtenOn": "2022-07-11T10:32:44Z",
       "side": 1,
       "message": "Why do we need to allocate this one (L5436)? It looks like it\u0027s set up in the ctor, so we can just avoid the `new`?",
+      "range": {
+        "startLine": 824,
+        "startChar": 20,
+        "endLine": 824,
+        "endChar": 30
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be13f212_fc925a05",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "1756f30d_a6acca75",
       "range": {
         "startLine": 824,
         "startChar": 20,
@@ -176,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c736b04a_f9feb924",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c64653e_8ebe2412",
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c1ea5d1_52baafbb",
@@ -189,6 +255,24 @@
       "writtenOn": "2022-07-11T10:32:44Z",
       "side": 1,
       "message": "nit: Similar as above: `final` class",
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac212a47_efbbaee7",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c1ea5d1_52baafbb",
       "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

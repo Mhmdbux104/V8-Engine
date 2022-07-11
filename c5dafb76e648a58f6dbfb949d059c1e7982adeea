@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1babdef8_d34a3129",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "148e8d66_a8c211af",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "c5dafb76e648a58f6dbfb949d059c1e7982adeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "039a44ae_6a726406",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-11T10:32:44Z",
       "side": 0,
       "message": "Same as above:\n\n```\n// Local worklists implicitly check for emptiness on destruction.\n~Local() \u003d default;\n```",
+      "revId": "c5dafb76e648a58f6dbfb949d059c1e7982adeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26a85fb_0cc2e54f",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T12:07:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "039a44ae_6a726406",
       "revId": "c5dafb76e648a58f6dbfb949d059c1e7982adeea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
