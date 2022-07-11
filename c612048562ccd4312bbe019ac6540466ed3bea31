@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0473273e_d159fdd1",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T12:43:30Z",
+      "side": 1,
+      "message": "This is now not aligned. The full collector creates the worklists on starting marking, whereas `MinorMarkCompactCollector` creates it on creation.\n\nI think having them dynamic (`unique_ptr`) is preferred here but we should scope it towards the marking phase.\n\n(Same with `worklists_`)",
+      "parentUuid": "d252a6a0_ec71aadf",
+      "range": {
+        "startLine": 825,
+        "startChar": 7,
+        "endLine": 825,
+        "endChar": 17
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c64653e_8ebe2412",
         "filename": "src/heap/marking-worklist.h",
         "patchSetId": 29
