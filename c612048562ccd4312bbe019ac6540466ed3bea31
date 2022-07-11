@@ -16,6 +16,109 @@
       "message": "Thanks for the comments.",
       "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f8eed0_5077a2e2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T10:32:44Z",
+      "side": 1,
+      "message": "For future CLs: We try to not mix cleanup into unrelated changes as that makes code archeology harder. You can always submit a trivial cleanup CL instead :)",
+      "range": {
+        "startLine": 5678,
+        "startChar": 5,
+        "endLine": 5678,
+        "endChar": 6
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1756f30d_a6acca75",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T10:32:44Z",
+      "side": 1,
+      "message": "Why do we need to allocate this one (L5436)? It looks like it\u0027s set up in the ctor, so we can just avoid the `new`?",
+      "range": {
+        "startLine": 824,
+        "startChar": 20,
+        "endLine": 824,
+        "endChar": 30
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defa3bc9_83026071",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T10:32:44Z",
+      "side": 1,
+      "message": "Why unique_ptr?",
+      "range": {
+        "startLine": 825,
+        "startChar": 7,
+        "endLine": 825,
+        "endChar": 17
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c64653e_8ebe2412",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T10:32:44Z",
+      "side": 1,
+      "message": "nit: Since you are here, let\u0027s make this class `final`.",
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1ea5d1_52baafbb",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-11T10:32:44Z",
+      "side": 1,
+      "message": "nit: Similar as above: `final` class",
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
