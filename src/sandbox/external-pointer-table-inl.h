@@ -61,12 +61,17 @@ void ExternalPointerTable::TearDown() {
 
 Address ExternalPointerTable::Get(ExternalPointerHandle handle,
                                   ExternalPointerTag tag) const {
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
-  Address entry = load_atomic(index);
+  uint32_t index = handle_to_index(handle);
+  Address entry = relaxed_load(index);
   DCHECK(!is_free(entry));
+  return entry & ~tag;
+}
 
+Address ExternalPointerTable::AcquireGet(ExternalPointerHandle handle,
+                                         ExternalPointerTag tag) const {
+  uint32_t index = handle_to_index(handle);
+  Address entry = acquire_load(index);
+  DCHECK(!is_free(entry));
   return entry & ~tag;
 }
 
@@ -76,10 +81,18 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   DCHECK_EQ(0, value & kExternalPointerTagMask);
   DCHECK(is_marked(tag));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
+  uint32_t index = handle_to_index(handle);
+  relaxed_store(index, value | tag);
+}
 
-  store_atomic(index, value | tag);
+void ExternalPointerTable::ReleaseSet(ExternalPointerHandle handle,
+                                      Address value, ExternalPointerTag tag) {
+  DCHECK_NE(kNullExternalPointer, handle);
+  DCHECK_EQ(0, value & kExternalPointerTagMask);
+  DCHECK(is_marked(tag));
+
+  uint32_t index = handle_to_index(handle);
+  release_store(index, value | tag);
 }
 
 Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
@@ -88,8 +101,7 @@ Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
   DCHECK_EQ(0, value & kExternalPointerTagMask);
   DCHECK(is_marked(tag));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
+  uint32_t index = handle_to_index(handle);
 
   Address entry = exchange_atomic(index, value | tag);
   DCHECK(!is_free(entry));
@@ -130,23 +142,21 @@ ExternalPointerHandle ExternalPointerTable::Allocate() {
     index = freelist_head;
 
     // The next free element is stored in the lower 32 bits of the entry.
-    uint32_t new_freelist_head = static_cast<uint32_t>(load_atomic(index));
+    uint32_t new_freelist_head = static_cast<uint32_t>(relaxed_load(index));
 
     uint32_t old_val = base::Relaxed_CompareAndSwap(
         freelist_head_ptr, freelist_head, new_freelist_head);
     success = old_val == freelist_head;
   }
 
-  return index << kExternalPointerIndexShift;
+  return index_to_handle(index);
 }
 
 void ExternalPointerTable::Mark(ExternalPointerHandle handle) {
   static_assert(sizeof(base::Atomic64) == sizeof(Address));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
-  base::Atomic64 old_val = load_atomic(index);
+  uint32_t index = handle_to_index(handle);
+  base::Atomic64 old_val = relaxed_load(index);
   DCHECK(!is_free(old_val));
   base::Atomic64 new_val = set_mark_bit(old_val);
 
