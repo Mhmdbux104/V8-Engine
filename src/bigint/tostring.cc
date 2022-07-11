@@ -371,7 +371,7 @@ RecursionLevel* RecursionLevel::CreateLevels(digit_t base_divisor,
   //   is bigger, we have to aim for a strictly bigger bit length.
   // - when squaring, the bit length sometimes doubles (e.g. 0b11² == 0b1001),
   //   but usually we "lose" a bit (e.g. 0b10² == 0b100).
-  while (BitLength(level->divisor_) * 2 - 1 <= target_bit_length) {
+  while (BitLengthImpl(level->divisor_) * 2 - 1 <= target_bit_length) {
     RecursionLevel* prev = level;
     level = new RecursionLevel(prev);
     processor->Multiply(level->divisor_, prev->divisor_, prev->divisor_);
@@ -420,7 +420,7 @@ Digits RecursionLevel::GetInverse(int dividend_length) {
 
 void ToStringFormatter::Fast() {
   std::unique_ptr<RecursionLevel> recursion_levels(RecursionLevel::CreateLevels(
-      chunk_divisor_, chunk_chars_, BitLength(digits_), processor_));
+      chunk_divisor_, chunk_chars_, BitLengthImpl(digits_), processor_));
   if (processor_->should_terminate()) return;
   out_ = ProcessLevel(recursion_levels.get(), digits_, out_, true);
 }
@@ -585,7 +585,7 @@ Status Processor::ToString(char* out, int* out_length, Digits X, int radix,
 }
 
 int ToStringResultLength(Digits X, int radix, bool sign) {
-  const int bit_length = BitLength(X);
+  const int bit_length = BitLengthImpl(X);
   int result;
   if (IsPowerOfTwo(radix)) {
     const int bits_per_char = CountTrailingZeros(radix);

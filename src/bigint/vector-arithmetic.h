@@ -53,7 +53,7 @@ inline bool GreaterThanOrEqual(Digits A, Digits B) {
   return Compare(A, B) >= 0;
 }
 
-inline int BitLength(Digits X) {
+inline int BitLengthImpl(Digits X) {
   return X.len() * kDigitBits - CountLeadingZeros(X.msd());
 }
 

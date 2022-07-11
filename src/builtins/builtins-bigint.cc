@@ -73,6 +73,15 @@ BUILTIN(BigIntAsIntN) {
   return *BigInt::AsIntN(isolate, bits->Number(), bigint);
 }
 
+BUILTIN(BigIntBitLength) {
+  HandleScope scope(isolate);
+  Handle<Object> bigint_obj = args.atOrUndefined(isolate, 1);
+  Handle<BigInt> bigint;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
+                                     BigInt::FromObject(isolate, bigint_obj));
+  return *BigInt::BitLength(isolate, bigint);
+}
+
 namespace {
 
 MaybeHandle<BigInt> ThisBigIntValue(Isolate* isolate, Handle<Object> value,

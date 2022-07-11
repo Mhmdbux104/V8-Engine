@@ -210,6 +210,7 @@ class BigInt : public BigIntBase {
   static Handle<BigInt> AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x);
   static MaybeHandle<BigInt> AsUintN(Isolate* isolate, uint64_t n,
                                      Handle<BigInt> x);
+  static Handle<Object> BitLength(Isolate* isolate, Handle<BigInt> x);
 
   V8_EXPORT_PRIVATE static Handle<BigInt> FromInt64(Isolate* isolate,
                                                     int64_t n);

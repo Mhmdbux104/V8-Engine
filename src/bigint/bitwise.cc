@@ -342,5 +342,10 @@ void AsUintN_Neg(RWDigits Z, Digits X, int n) {
   TruncateAndSubFromPowerOfTwo(Z, X, n);
 }
 
+int BitLength(Digits X) {
+  X.Normalize();
+  return BitLengthImpl(X);
+}
+
 }  // namespace bigint
 }  // namespace v8
