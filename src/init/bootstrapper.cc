@@ -5533,6 +5533,19 @@ void Genesis::InitializeGlobal_experimental_web_snapshots() {
                         Builtin::kWebSnapshotDeserialize, 2, false);
 }
 
+void Genesis::InitializeGlobal_harmony_bigint_bitlength() {
+  if (!FLAG_harmony_bigint_bitlength) return;
+
+  Handle<JSObject> bigint = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(),
+          Handle<JSReceiver>(native_context()->global_object(), isolate()),
+          factory()->BigInt_string())
+          .ToHandleChecked());
+  SimpleInstallFunction(isolate(), bigint, "bitLength",
+                        Builtin::kBigIntBitLength, 1, false);
+}
+
 Handle<JSFunction> Genesis::CreateArrayBuffer(
     Handle<String> name, ArrayBufferKind array_buffer_kind) {
   // Create the %ArrayBufferPrototype%

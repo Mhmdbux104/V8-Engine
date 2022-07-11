@@ -436,6 +436,7 @@ namespace internal {
   CPP(BigIntConstructor)                                                       \
   CPP(BigIntAsUintN)                                                           \
   CPP(BigIntAsIntN)                                                            \
+  CPP(BigIntBitLength)                                                         \
   CPP(BigIntPrototypeToLocaleString)                                           \
   CPP(BigIntPrototypeToString)                                                 \
   CPP(BigIntPrototypeValueOf)                                                  \

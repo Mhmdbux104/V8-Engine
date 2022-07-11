@@ -270,6 +270,8 @@ void AsUintN_Pos(RWDigits Z, Digits X, int n);
 // Same, but X is the absolute value of a negative BigInt.
 void AsUintN_Neg(RWDigits Z, Digits X, int n);
 
+int BitLength(Digits X);
+
 enum class Status { kOk, kInterrupted };
 
 class FromStringAccumulator;

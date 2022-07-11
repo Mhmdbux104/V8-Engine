@@ -1446,6 +1446,11 @@ MaybeHandle<BigInt> BigInt::AsUintN(Isolate* isolate, uint64_t n,
   return MutableBigInt::MakeImmutable(result);
 }
 
+Smi BigInt::BitLength(Handle<BigInt> x) {
+  if (x->is_zero()) return Smi::zero();
+  return Smi::FromInt(bigint::BitLength(GetDigits(x)));
+}
+
 Handle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
   if (n == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
