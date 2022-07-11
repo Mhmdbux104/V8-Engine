@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923b16ea_f9258235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-11T10:20:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98cc02c_77899ab2",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-11T10:20:21Z",
+      "side": 1,
+      "message": "is there a better way to deep copy a dictionary?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 27
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

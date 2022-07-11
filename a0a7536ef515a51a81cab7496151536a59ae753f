@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db24b752_03534c02",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-11T10:20:21Z",
+      "side": 1,
+      "message": "Done, apparently we were shallow copying kwargs to args in `multibranch_builder`",
+      "parentUuid": "5e139960_4e5e8d67",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b474c61_ebd46d24",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c6baa0_44fab23e",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-11T10:20:21Z",
+      "side": 1,
+      "message": "This was the original requirement as seen here https://bugs.chromium.org/p/v8/issues/detail?id\u003d12253#c14 (i.e. the tester is not supposed to close the tree)",
+      "parentUuid": "9b474c61_ebd46d24",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 3
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f6ce4d_c780ca21",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-08T12:27:23Z",
       "side": 1,
       "message": "Looking at this example specifically: I think it\u0027s good that the flake-sheriff notification is now added at the tester. There is where it belongs. In the same time it\u0027s not needed on any builder as it doesn\u0027t run tests.\n\nIt looks like the old way was inverse (and hence wrong). The new case is better but does too much.",
+      "range": {
+        "startLine": 929,
+        "startChar": 2,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "a0a7536ef515a51a81cab7496151536a59ae753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfb0471_e2edcbbf",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-11T10:20:21Z",
+      "side": 1,
+      "message": "Done, I have specified the flake sherrif to be only on tester",
+      "parentUuid": "e8f6ce4d_c780ca21",
       "range": {
         "startLine": 929,
         "startChar": 2,
