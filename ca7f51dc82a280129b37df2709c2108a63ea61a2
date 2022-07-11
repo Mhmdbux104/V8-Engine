@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99999d0_130a259f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "lgtm modulo the suspected bug",
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d1bcbe_b5ff6cc8",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "Why is it fine to call GetByteLength on an ArrayBuffer we\u0027ve just detached above? Isn\u0027t the byte length always 0 at this point?",
+      "range": {
+        "startLine": 558,
+        "startChar": 27,
+        "endLine": 558,
+        "endChar": 56
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba1128c_e97c824e",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "Here too",
+      "range": {
+        "startLine": 584,
+        "startChar": 32,
+        "endLine": 584,
+        "endChar": 61
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb07cf9_dbbba123",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4819,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be put behind the --harmony-rab-gsab flag?",
+      "range": {
+        "startLine": 4819,
+        "startChar": 60,
+        "endLine": 4819,
+        "endChar": 68
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3fbe30_acf57898",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "You\u0027d also need to modify test262.status.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9840e0a3_66a83565",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-11T10:47:09Z",
+      "side": 1,
+      "message": "Looks like you only test the buffer contents in the non-resizable case.\n\nI\u0027m suspecting the copy_byte_length is always 0 in the resizable case, and thus you don\u0027t copy the data you\u0027d need to copy. But the tests don\u0027t catch this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
