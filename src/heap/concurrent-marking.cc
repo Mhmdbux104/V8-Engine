@@ -82,7 +82,7 @@ class SlotSnapshot {
   std::pair<ObjectSlot, Object> snapshot_[kMaxSnapshotSize];
 };
 
-class ConcurrentMarkingVisitor final
+class ConcurrentMarking::ConcurrentMarkingVisitor final
     : public MarkingVisitorBase<ConcurrentMarkingVisitor,
                                 ConcurrentMarkingState> {
  public:
@@ -354,40 +354,47 @@ class ConcurrentMarkingVisitor final
 // Strings can change maps due to conversion to thin string or external strings.
 // Use unchecked cast to avoid data race in slow dchecks.
 template <>
-ConsString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+ConsString ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return ConsString::unchecked_cast(object);
 }
 
 template <>
-SlicedString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SlicedString ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return SlicedString::unchecked_cast(object);
 }
 
 template <>
-ThinString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+ThinString ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return ThinString::unchecked_cast(object);
 }
 
 template <>
-SeqOneByteString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SeqOneByteString ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return SeqOneByteString::unchecked_cast(object);
 }
 
 template <>
-SeqTwoByteString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SeqTwoByteString ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return SeqTwoByteString::unchecked_cast(object);
 }
 
 // Fixed array can become a free space during left trimming.
 template <>
-FixedArray ConcurrentMarkingVisitor::Cast(HeapObject object) {
+FixedArray ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return FixedArray::unchecked_cast(object);
 }
 
 // The Deserializer changes the map from StrongDescriptorArray to
 // DescriptorArray
 template <>
-StrongDescriptorArray ConcurrentMarkingVisitor::Cast(HeapObject object) {
+StrongDescriptorArray ConcurrentMarking::ConcurrentMarkingVisitor::Cast(
+    HeapObject object) {
   return StrongDescriptorArray::unchecked_cast(DescriptorArray::cast(object));
 }
 
@@ -443,36 +450,21 @@ ConcurrentMarking::ConcurrentMarking(Heap* heap,
 #endif
 }
 
-void ConcurrentMarking::Run(JobDelegate* delegate,
-                            base::EnumSet<CodeFlushMode> code_flush_mode,
-                            unsigned mark_compact_epoch,
-                            bool should_keep_ages_unchanged) {
-  size_t kBytesUntilInterruptCheck = 64 * KB;
-  int kObjectsUntilInterruptCheck = 1000;
-  uint8_t task_id = delegate->GetTaskId() + 1;
-  TaskState* task_state = &task_state_[task_id];
-  auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
-  MarkingWorklists::Local local_marking_worklists(
-      marking_worklists_, cpp_heap
-                              ? cpp_heap->CreateCppMarkingState()
-                              : MarkingWorklists::Local::kNoCppMarkingState);
-  WeakObjects::Local local_weak_objects(weak_objects_);
-  ConcurrentMarkingVisitor visitor(
-      task_id, &local_marking_worklists, &local_weak_objects, heap_,
-      mark_compact_epoch, code_flush_mode,
-      heap_->local_embedder_heap_tracer()->InUse(), should_keep_ages_unchanged,
-      &task_state->memory_chunk_data);
-  NativeContextInferrer& native_context_inferrer =
-      task_state->native_context_inferrer;
-  NativeContextStats& native_context_stats = task_state->native_context_stats;
+template <bool has_new_space, bool per_context_mode>
+std::pair<double, size_t> ConcurrentMarking::RunInternal(
+    JobDelegate* delegate, base::EnumSet<CodeFlushMode> code_flush_mode,
+    unsigned mark_compact_epoch, bool should_keep_ages_unchanged,
+    MarkingWorklists::Local& local_marking_worklists,
+    WeakObjects::Local& local_weak_objects, ConcurrentMarkingVisitor& visitor,
+    TaskState* task_state, NativeContextInferrer& native_context_inferrer,
+    NativeContextStats& native_context_stats) {
+  constexpr size_t kBytesUntilInterruptCheck = 64 * KB;
+  constexpr size_t kObjectsUntilInterruptCheck = 1000;
+
+  bool another_ephemeron_iteration = false;
   double time_ms;
   size_t marked_bytes = 0;
   Isolate* isolate = heap_->isolate();
-  if (FLAG_trace_concurrent_marking) {
-    isolate->PrintWithTimestamp("Starting concurrent marking task %d\n",
-                                task_id);
-  }
-  bool another_ephemeron_iteration = false;
 
   {
     TimedScope scope(&time_ms);
@@ -485,13 +477,12 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
         }
       }
     }
-    bool is_per_context_mode = local_marking_worklists.IsPerContextMode();
     bool done = false;
     CodePageHeaderModificationScope rwx_write_scope(
         "Marking a Code object requires write access to the Code page header");
     while (!done) {
       size_t current_marked_bytes = 0;
-      int objects_processed = 0;
+      size_t objects_processed = 0;
       while (current_marked_bytes < kBytesUntilInterruptCheck &&
              objects_processed < kObjectsUntilInterruptCheck) {
         HeapObject object;
@@ -504,14 +495,11 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
         Address new_space_top = kNullAddress;
         Address new_space_limit = kNullAddress;
         Address new_large_object = kNullAddress;
-
-        if (heap_->new_space()) {
+        if constexpr (has_new_space) {
           // The order of the two loads is important.
           new_space_top = heap_->new_space()->original_top_acquire();
           new_space_limit = heap_->new_space()->original_limit_relaxed();
-        }
 
-        if (heap_->new_lo_space()) {
           new_large_object = heap_->new_lo_space()->pending_object();
         }
 
@@ -522,14 +510,14 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
           local_marking_worklists.PushOnHold(object);
         } else {
           Map map = object.map(isolate, kAcquireLoad);
-          if (is_per_context_mode) {
+          if constexpr (per_context_mode) {
             Address context;
             if (native_context_inferrer.Infer(isolate, map, object, &context)) {
               local_marking_worklists.SwitchToContext(context);
             }
           }
           size_t visited_size = visitor.Visit(map, object);
-          if (is_per_context_mode) {
+          if constexpr (per_context_mode) {
             native_context_stats.IncrementSize(
                 local_marking_worklists.Context(), map, object, visited_size);
           }
@@ -565,6 +553,69 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
       set_another_ephemeron_iteration(true);
     }
   }
+  return {time_ms, marked_bytes};
+}
+
+void ConcurrentMarking::Run(JobDelegate* delegate,
+                            base::EnumSet<CodeFlushMode> code_flush_mode,
+                            unsigned mark_compact_epoch,
+                            bool should_keep_ages_unchanged) {
+  uint8_t task_id = delegate->GetTaskId() + 1;
+  TaskState* task_state = &task_state_[task_id];
+  auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
+  MarkingWorklists::Local local_marking_worklists(
+      marking_worklists_, cpp_heap
+                              ? cpp_heap->CreateCppMarkingState()
+                              : MarkingWorklists::Local::kNoCppMarkingState);
+  WeakObjects::Local local_weak_objects(weak_objects_);
+  ConcurrentMarkingVisitor visitor(
+      task_id, &local_marking_worklists, &local_weak_objects, heap_,
+      mark_compact_epoch, code_flush_mode,
+      heap_->local_embedder_heap_tracer()->InUse(), should_keep_ages_unchanged,
+      &task_state->memory_chunk_data);
+  NativeContextInferrer& native_context_inferrer =
+      task_state->native_context_inferrer;
+  NativeContextStats& native_context_stats = task_state->native_context_stats;
+  double time_ms;
+  size_t marked_bytes;
+  Isolate* isolate = heap_->isolate();
+  if (FLAG_trace_concurrent_marking) {
+    isolate->PrintWithTimestamp("Starting concurrent marking task %d\n",
+                                task_id);
+  }
+
+  const bool has_new_space = heap_->new_space();
+  const bool per_context_mode = local_marking_worklists.IsPerContextMode();
+  if (has_new_space) {
+    if (per_context_mode) {
+      std::tie(time_ms, marked_bytes) = RunInternal<true, true>(
+          delegate, code_flush_mode, mark_compact_epoch,
+          should_keep_ages_unchanged, local_marking_worklists,
+          local_weak_objects, visitor, task_state, native_context_inferrer,
+          native_context_stats);
+    } else {
+      std::tie(time_ms, marked_bytes) = RunInternal<true, false>(
+          delegate, code_flush_mode, mark_compact_epoch,
+          should_keep_ages_unchanged, local_marking_worklists,
+          local_weak_objects, visitor, task_state, native_context_inferrer,
+          native_context_stats);
+    }
+  } else {
+    if (per_context_mode) {
+      std::tie(time_ms, marked_bytes) = RunInternal<false, true>(
+          delegate, code_flush_mode, mark_compact_epoch,
+          should_keep_ages_unchanged, local_marking_worklists,
+          local_weak_objects, visitor, task_state, native_context_inferrer,
+          native_context_stats);
+    } else {
+      std::tie(time_ms, marked_bytes) = RunInternal<false, false>(
+          delegate, code_flush_mode, mark_compact_epoch,
+          should_keep_ages_unchanged, local_marking_worklists,
+          local_weak_objects, visitor, task_state, native_context_inferrer,
+          native_context_stats);
+    }
+  }
+
   if (FLAG_trace_concurrent_marking) {
     heap_->isolate()->PrintWithTimestamp(
         "Task %d concurrently marked %dKB in %.2fms\n", task_id,

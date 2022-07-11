@@ -98,6 +98,9 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   }
 
  private:
+  class ConcurrentMarkingVisitor;
+  class JobTask;
+
   struct TaskState {
     size_t marked_bytes = 0;
     MemoryChunkDataMap memory_chunk_data;
@@ -105,9 +108,17 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     NativeContextStats native_context_stats;
     char cache_line_padding[64];
   };
-  class JobTask;
+
   void Run(JobDelegate* delegate, base::EnumSet<CodeFlushMode> code_flush_mode,
            unsigned mark_compact_epoch, bool should_keep_ages_unchanged);
+
+  template <bool has_new_space, bool per_context_mode>
+  std::pair<double, size_t> RunInternal(
+      JobDelegate* delegate, base::EnumSet<CodeFlushMode> code_flush_mode,
+      unsigned mark_compact_epoch, bool should_keep_ages_unchanged,
+      MarkingWorklists::Local&, WeakObjects::Local&, ConcurrentMarkingVisitor&,
+      TaskState*, NativeContextInferrer&, NativeContextStats&);
+
   size_t GetMaxConcurrency(size_t worker_count);
 
   std::unique_ptr<JobHandle> job_handle_;
