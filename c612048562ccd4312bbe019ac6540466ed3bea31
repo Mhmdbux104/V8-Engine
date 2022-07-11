@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "563eebcd_f4fc0921",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T11:25:34Z",
+      "side": 1,
+      "message": "Noted, thanks. :)",
+      "parentUuid": "d9f8eed0_5077a2e2",
+      "range": {
+        "startLine": 5678,
+        "startChar": 5,
+        "endLine": 5678,
+        "endChar": 6
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1756f30d_a6acca75",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 29
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "This aligns the local of MinorMC with the one for the full GC so we can later create a shared base class that incremental/concurrent marking will use.",
       "parentUuid": "defa3bc9_83026071",
+      "range": {
+        "startLine": 825,
+        "startChar": 7,
+        "endLine": 825,
+        "endChar": 17
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d252a6a0_ec71aadf",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T11:25:34Z",
+      "side": 1,
+      "message": "I think I did this to be consistent with https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.h;l\u003d706;drc\u003dc46305e60d61c056449700a741f6f4e002e2c073 .",
+      "parentUuid": "847a7046_ecf1a2d9",
       "range": {
         "startLine": 825,
         "startChar": 7,
