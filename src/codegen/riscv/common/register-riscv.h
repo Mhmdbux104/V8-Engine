@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_CODEGEN_RISCV64_REGISTER_RISCV64_H_
-#define V8_CODEGEN_RISCV64_REGISTER_RISCV64_H_
+#ifndef V8_CODEGEN_RISCV_COMMON_REGISTER_RISCV_H_
+#define V8_CODEGEN_RISCV_COMMON_REGISTER_RISCV_H_
 
 #include "src/codegen/register-base.h"
-#include "src/codegen/riscv64/constants-riscv64.h"
+#include "src/codegen/riscv/common/constant-riscv.h"
 
 namespace v8 {
 namespace internal {
@@ -76,7 +76,6 @@ constexpr int ArgumentPaddingSlots(int argument_count) {
 // Note that the bit values must match those used in actual instruction
 // encoding.
 const int kNumRegs = 32;
-
 const int kUndefIndex = -1;
 // Map with indexes on stack that corresponds to codes of saved registers.
 const int kSafepointRegisterStackIndexMap[kNumRegs] = {kUndefIndex,  // zero_reg
@@ -228,7 +227,6 @@ class FPURegister : public RegisterBase<FPURegister, kDoubleAfterLast> {
   explicit constexpr FPURegister(int code) : RegisterBase(code) {}
 };
 
-
 // A few double registers are reserved: one as a scratch register and one to
 //  hold 0.0.
 //  fs9: 0.0
@@ -311,4 +309,4 @@ constexpr Register kPtrComprCageBaseRegister = kRootRegister;
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_CODEGEN_RISCV64_REGISTER_RISCV64_H_
+#endif  // V8_CODEGEN_RISCV_COMMON_REGISTER_RISCV_H_

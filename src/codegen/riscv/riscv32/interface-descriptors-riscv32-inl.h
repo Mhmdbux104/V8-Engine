@@ -1,11 +1,11 @@
-// Copyright 2021 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_CODEGEN_RISCV64_INTERFACE_DESCRIPTORS_RISCV64_INL_H_
-#define V8_CODEGEN_RISCV64_INTERFACE_DESCRIPTORS_RISCV64_INL_H_
+#ifndef V8_CODEGEN_RISCV_RISCV32_INTERFACE_DESCRIPTORS_RISCV32_INL_H_
+#define V8_CODEGEN_RISCV_RISCV32_INTERFACE_DESCRIPTORS_RISCV32_INL_H_
 
-#if V8_TARGET_ARCH_RISCV64
+#if V8_TARGET_ARCH_RISCV32
 
 #include "src/base/template-utils.h"
 #include "src/codegen/interface-descriptors.h"
@@ -231,6 +231,7 @@ constexpr auto ConstructStubDescriptor::registers() {
   // a3: new target
   // a1: target
   // a0: number of arguments
+  // a2: allocation site or undefined
   return RegisterArray(a1, a3, a0);
 }
 
@@ -321,6 +322,6 @@ constexpr auto RunMicrotasksEntryDescriptor::registers() {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_TARGET_ARCH_RISCV64
+#endif  // V8_TARGET_ARCH_RISCV32
 
-#endif  // V8_CODEGEN_RISCV64_INTERFACE_DESCRIPTORS_RISCV64_INL_H_
+#endif  // V8_CODEGEN_RISCV_RISCV32_INTERFACE_DESCRIPTORS_RISCV32_INL_H_

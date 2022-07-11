@@ -29,7 +29,7 @@
 // Satisfy cpplint check, but don't include platform-specific header. It is
 // included recursively via macro-assembler.h.
 #if 0
-#include "src/codegen/riscv64/macro-assembler-riscv64.h"
+#include "src/codegen/riscv/riscv64/macro-assembler-riscv64.h"
 #endif
 
 namespace v8 {
@@ -3461,7 +3461,6 @@ void TurboAssembler::Ret(Condition cond, Register rs, const Operand& rt) {
     ForceConstantPoolEmissionWithoutJump();
   }
 }
-
 
 void TurboAssembler::BranchLong(Label* L) {
   // Generate position independent long branch.

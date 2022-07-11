@@ -1,10 +1,17 @@
 // Copyright 2021 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+#include "src/codegen/riscv/common/constant-riscv.h"
 
-#if V8_TARGET_ARCH_RISCV64
-
-#include "src/codegen/riscv64/constants-riscv64.h"
+#include "src/codegen/riscv/common/constant-riscv-32I.h"
+#include "src/codegen/riscv/common/constant-riscv-64I.h"
+#include "src/codegen/riscv/common/constant-riscv-a.h"
+#include "src/codegen/riscv/common/constant-riscv-c.h"
+#include "src/codegen/riscv/common/constant-riscv-d.h"
+#include "src/codegen/riscv/common/constant-riscv-f.h"
+#include "src/codegen/riscv/common/constant-riscv-m.h"
+#include "src/codegen/riscv/common/constant-riscv-v.h"
+#include "src/execution/simulator.h"
 
 namespace v8 {
 namespace internal {
@@ -144,6 +151,95 @@ int VRegisters::Number(const char* name) {
   return kInvalidVRegister;
 }
 
+bool InstructionBase::IsShortInstruction() const {
+  uint8_t FirstByte = *reinterpret_cast<const uint8_t*>(this);
+  return (FirstByte & 0x03) <= C2;
+}
+
+template <class T>
+int InstructionGetters<T>::RvcRdValue() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcRdShift + kRvcRdBits - 1, kRvcRdShift);
+}
+
+template <class T>
+int InstructionGetters<T>::RvcRs2Value() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcRs2Shift + kRvcRs2Bits - 1, kRvcRs2Shift);
+}
+
+template <class T>
+int InstructionGetters<T>::RvcRs1sValue() const {
+  DCHECK(this->IsShortInstruction());
+  return 0b1000 + this->Bits(kRvcRs1sShift + kRvcRs1sBits - 1, kRvcRs1sShift);
+}
+
+template <class T>
+int InstructionGetters<T>::RvcRs2sValue() const {
+  DCHECK(this->IsShortInstruction());
+  return 0b1000 + this->Bits(kRvcRs2sShift + kRvcRs2sBits - 1, kRvcRs2sShift);
+}
+
+template <class T>
+inline int InstructionGetters<T>::RvcFunct6Value() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcFunct6Shift + kRvcFunct6Bits - 1, kRvcFunct6Shift);
+}
+
+template <class T>
+inline int InstructionGetters<T>::RvcFunct4Value() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcFunct4Shift + kRvcFunct4Bits - 1, kRvcFunct4Shift);
+}
+
+template <class T>
+inline int InstructionGetters<T>::RvcFunct3Value() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcFunct3Shift + kRvcFunct3Bits - 1, kRvcFunct3Shift);
+}
+
+template <class T>
+inline int InstructionGetters<T>::RvcFunct2Value() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcFunct2Shift + kRvcFunct2Bits - 1, kRvcFunct2Shift);
+}
+
+template <class T>
+inline int InstructionGetters<T>::RvcFunct2BValue() const {
+  DCHECK(this->IsShortInstruction());
+  return this->Bits(kRvcFunct2BShift + kRvcFunct2Bits - 1, kRvcFunct2BShift);
+}
+
+template <class T>
+uint32_t InstructionGetters<T>::Rvvzimm() const {
+  if ((this->InstructionBits() &
+       (kBaseOpcodeMask | kFunct3Mask | 0x80000000)) == RO_V_VSETVLI) {
+    uint32_t Bits = this->InstructionBits();
+    uint32_t zimm = Bits & kRvvZimmMask;
+    return zimm >> kRvvZimmShift;
+  } else {
+    DCHECK_EQ(
+        this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask | 0xC0000000),
+        RO_V_VSETIVLI);
+    uint32_t Bits = this->InstructionBits();
+    uint32_t zimm = Bits & kRvvZimmMask;
+    return (zimm >> kRvvZimmShift) & 0x3FF;
+  }
+}
+
+template <class T>
+uint32_t InstructionGetters<T>::Rvvuimm() const {
+  DCHECK_EQ(
+      this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask | 0xC0000000),
+      RO_V_VSETIVLI);
+  uint32_t Bits = this->InstructionBits();
+  uint32_t uimm = Bits & kRvvUimmMask;
+  return uimm >> kRvvUimmShift;
+}
+
+template class InstructionGetters<InstructionBase>;
+template class InstructionGetters<SimInstructionBase>;
+
 InstructionBase::Type InstructionBase::InstructionType() const {
   if (IsIllegalInstruction()) {
     return kUnsupported;
@@ -155,15 +251,21 @@ InstructionBase::Type InstructionBase::InstructionType() const {
         return kCIWType;
       case RO_C_FLD:
       case RO_C_LW:
+#ifdef V8_TARGET_ARCH_RISCV64
       case RO_C_LD:
+#endif
         return kCLType;
       case RO_C_FSD:
       case RO_C_SW:
+#ifdef V8_TARGET_ARCH_RISCV64
       case RO_C_SD:
+#endif
         return kCSType;
       case RO_C_NOP_ADDI:
-      case RO_C_ADDIW:
       case RO_C_LI:
+#ifdef V8_TARGET_ARCH_RISCV64
+      case RO_C_ADDIW:
+#endif
       case RO_C_LUI_ADD:
         return kCIType;
       case RO_C_MISC_ALU:
@@ -179,13 +281,17 @@ InstructionBase::Type InstructionBase::InstructionType() const {
       case RO_C_SLLI:
       case RO_C_FLDSP:
       case RO_C_LWSP:
+#ifdef V8_TARGET_ARCH_RISCV64
       case RO_C_LDSP:
+#endif
         return kCIType;
       case RO_C_JR_MV_ADD:
         return kCRType;
       case RO_C_FSDSP:
       case RO_C_SWSP:
+#ifdef V8_TARGET_ARCH_RISCV64
       case RO_C_SDSP:
+#endif
         return kCSSType;
       default:
         break;
@@ -241,5 +347,3 @@ InstructionBase::Type InstructionBase::InstructionType() const {
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // V8_TARGET_ARCH_RISCV64

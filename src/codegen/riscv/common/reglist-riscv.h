@@ -2,12 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_CODEGEN_RISCV64_REGLIST_RISCV64_H_
-#define V8_CODEGEN_RISCV64_REGLIST_RISCV64_H_
+#ifndef V8_CODEGEN_RISCV_COMMON_REGLIST_RISCV_H_
+#define V8_CODEGEN_RISCV_COMMON_REGLIST_RISCV_H_
 
 #include "src/codegen/register-arch.h"
 #include "src/codegen/reglist-base.h"
-#include "src/codegen/riscv64/constants-riscv64.h"
 
 namespace v8 {
 namespace internal {
@@ -61,4 +60,4 @@ const int kNumSafepointSavedRegisters = kNumJSCallerSaved + kNumCalleeSaved;
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_CODEGEN_RISCV64_REGLIST_RISCV64_H_
+#endif  // V8_CODEGEN_RISCV_COMMON_REGLIST_RISCV_H_

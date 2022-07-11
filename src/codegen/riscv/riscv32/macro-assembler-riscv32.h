@@ -1,4 +1,4 @@
-// Copyright 2021 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,11 +6,11 @@
 #error This header must be included via macro-assembler.h
 #endif
 
-#ifndef V8_CODEGEN_RISCV64_MACRO_ASSEMBLER_RISCV64_H_
-#define V8_CODEGEN_RISCV64_MACRO_ASSEMBLER_RISCV64_H_
+#ifndef V8_CODEGEN_RISCV_RISCV32_MACRO_ASSEMBLER_RISCV32_H_
+#define V8_CODEGEN_RISCV_RISCV32_MACRO_ASSEMBLER_RISCV32_H_
 
 #include "src/codegen/assembler.h"
-#include "src/codegen/riscv64/assembler-riscv64.h"
+#include "src/codegen/riscv/riscv32/assembler-riscv32.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-data.h"
 #include "src/objects/tagged-index.h"
@@ -108,10 +108,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void InitializeRootRegister() {
     ExternalReference isolate_root = ExternalReference::isolate_root(isolate());
     li(kRootRegister, Operand(isolate_root));
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
-    LoadRootRelative(kPtrComprCageBaseRegister,
-                     IsolateData::cage_base_offset());
-#endif
   }
 
   // Jump unconditionally to given label.
@@ -160,12 +156,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 #undef COND_TYPED_ARGS
 #undef COND_ARGS
 
-  void AllocateStackSpace(Register bytes) { Sub64(sp, sp, bytes); }
+  void AllocateStackSpace(Register bytes) { Sub(sp, sp, bytes); }
 
   void AllocateStackSpace(int bytes) {
     DCHECK_GE(bytes, 0);
     if (bytes == 0) return;
-    Sub64(sp, sp, Operand(bytes));
+    Sub(sp, sp, Operand(bytes));
   }
 
   inline void NegateBool(Register rd, Register rs) { Xor(rd, rs, 1); }
@@ -195,11 +191,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void li_optimized(Register rd, Operand j, LiFlags mode = OPTIMIZE_SIZE);
   // Load int32 in the rd register.
   void li(Register rd, Operand j, LiFlags mode = OPTIMIZE_SIZE);
-  inline void li(Register rd, int64_t j, LiFlags mode = OPTIMIZE_SIZE) {
+  inline void li(Register rd, int32_t j, LiFlags mode = OPTIMIZE_SIZE) {
     li(rd, Operand(j), mode);
   }
 
-  inline void Move(Register output, MemOperand operand) { Ld(output, operand); }
+  inline void Move(Register output, MemOperand operand) { Lw(output, operand); }
   void li(Register dst, Handle<HeapObject> value,
           RelocInfo::Mode rmode = RelocInfo::FULL_EMBEDDED_OBJECT);
   void li(Register dst, ExternalReference value, LiFlags mode = OPTIMIZE_SIZE);
@@ -210,7 +206,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void LoadRootRegisterOffset(Register destination, intptr_t offset) final;
   void LoadRootRelative(Register destination, int32_t offset) final;
 
-  inline void GenPCRelativeJump(Register rd, int64_t imm32) {
+  inline void GenPCRelativeJump(Register rd, int32_t imm32) {
     DCHECK(is_int32(imm32 + 0x800));
     int32_t Hi20 = (((int32_t)imm32 + 0x800) >> 12);
     int32_t Lo12 = (int32_t)imm32 << 20 >> 20;
@@ -218,7 +214,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     jr(rd, Lo12);     // jump PC + Hi20 + Lo12
   }
 
-  inline void GenPCRelativeJumpAndLink(Register rd, int64_t imm32) {
+  inline void GenPCRelativeJumpAndLink(Register rd, int32_t imm32) {
     DCHECK(is_int32(imm32 + 0x800));
     int32_t Hi20 = (((int32_t)imm32 + 0x800) >> 12);
     int32_t Lo12 = (int32_t)imm32 << 20 >> 20;
@@ -283,12 +279,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void DropAndRet(int drop, Condition cond, Register reg, const Operand& op);
 
-  void Ld(Register rd, const MemOperand& rs);
-  void Sd(Register rd, const MemOperand& rs);
-
   void push(Register src) {
-    Add64(sp, sp, Operand(-kSystemPointerSize));
-    Sd(src, MemOperand(sp, 0));
+    Add(sp, sp, Operand(-kSystemPointerSize));
+    Sw(src, MemOperand(sp, 0));
   }
   void Push(Register src) { push(src); }
   void Push(Handle<HeapObject> handle);
@@ -296,44 +289,44 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   // Push two registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2) {
-    Sub64(sp, sp, Operand(2 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 0 * kSystemPointerSize));
+    Sub(sp, sp, Operand(2 * kSystemPointerSize));
+    Sw(src1, MemOperand(sp, 1 * kSystemPointerSize));
+    Sw(src2, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push three registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3) {
-    Sub64(sp, sp, Operand(3 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 0 * kSystemPointerSize));
+    Sub(sp, sp, Operand(3 * kSystemPointerSize));
+    Sw(src1, MemOperand(sp, 2 * kSystemPointerSize));
+    Sw(src2, MemOperand(sp, 1 * kSystemPointerSize));
+    Sw(src3, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push four registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3, Register src4) {
-    Sub64(sp, sp, Operand(4 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 3 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src4, MemOperand(sp, 0 * kSystemPointerSize));
+    Sub(sp, sp, Operand(4 * kSystemPointerSize));
+    Sw(src1, MemOperand(sp, 3 * kSystemPointerSize));
+    Sw(src2, MemOperand(sp, 2 * kSystemPointerSize));
+    Sw(src3, MemOperand(sp, 1 * kSystemPointerSize));
+    Sw(src4, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push five registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3, Register src4,
             Register src5) {
-    Sub64(sp, sp, Operand(5 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 4 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 3 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src4, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src5, MemOperand(sp, 0 * kSystemPointerSize));
+    Sub(sp, sp, Operand(5 * kSystemPointerSize));
+    Sw(src1, MemOperand(sp, 4 * kSystemPointerSize));
+    Sw(src2, MemOperand(sp, 3 * kSystemPointerSize));
+    Sw(src3, MemOperand(sp, 2 * kSystemPointerSize));
+    Sw(src4, MemOperand(sp, 1 * kSystemPointerSize));
+    Sw(src5, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   void Push(Register src, Condition cond, Register tst1, Register tst2) {
     // Since we don't have conditional execution we use a Branch.
     Branch(3, cond, tst1, Operand(tst2));
-    Sub64(sp, sp, Operand(kSystemPointerSize));
-    Sd(src, MemOperand(sp, 0));
+    Sub(sp, sp, Operand(kSystemPointerSize));
+    Sw(src, MemOperand(sp, 0));
   }
 
   enum PushArrayOrder { kNormal, kReverse };
@@ -377,29 +370,29 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                      Register exclusion3 = no_reg);
 
   void pop(Register dst) {
-    Ld(dst, MemOperand(sp, 0));
-    Add64(sp, sp, Operand(kSystemPointerSize));
+    Lw(dst, MemOperand(sp, 0));
+    Add(sp, sp, Operand(kSystemPointerSize));
   }
   void Pop(Register dst) { pop(dst); }
 
   // Pop two registers. Pops rightmost register first (from lower address).
   void Pop(Register src1, Register src2) {
     DCHECK(src1 != src2);
-    Ld(src2, MemOperand(sp, 0 * kSystemPointerSize));
-    Ld(src1, MemOperand(sp, 1 * kSystemPointerSize));
-    Add64(sp, sp, 2 * kSystemPointerSize);
+    Lw(src2, MemOperand(sp, 0 * kSystemPointerSize));
+    Lw(src1, MemOperand(sp, 1 * kSystemPointerSize));
+    Add(sp, sp, 2 * kSystemPointerSize);
   }
 
   // Pop three registers. Pops rightmost register first (from lower address).
   void Pop(Register src1, Register src2, Register src3) {
-    Ld(src3, MemOperand(sp, 0 * kSystemPointerSize));
-    Ld(src2, MemOperand(sp, 1 * kSystemPointerSize));
-    Ld(src1, MemOperand(sp, 2 * kSystemPointerSize));
-    Add64(sp, sp, 3 * kSystemPointerSize);
+    Lw(src3, MemOperand(sp, 0 * kSystemPointerSize));
+    Lw(src2, MemOperand(sp, 1 * kSystemPointerSize));
+    Lw(src1, MemOperand(sp, 2 * kSystemPointerSize));
+    Add(sp, sp, 3 * kSystemPointerSize);
   }
 
   void Pop(uint32_t count = 1) {
-    Add64(sp, sp, Operand(count * kSystemPointerSize));
+    Add(sp, sp, Operand(count * kSystemPointerSize));
   }
 
   // Pops multiple values from the stack and load them in the
@@ -419,28 +412,18 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void instr(Register rs, Register rt) { instr(rs, Operand(rt)); } \
   void instr(Register rs, int32_t j) { instr(rs, Operand(j)); }
 
-#define DEFINE_INSTRUCTION3(instr) void instr(Register rd, int64_t imm);
+#define DEFINE_INSTRUCTION3(instr) void instr(Register rd, int32_t imm);
 
-  DEFINE_INSTRUCTION(Add32)
-  DEFINE_INSTRUCTION(Add64)
-  DEFINE_INSTRUCTION(Div32)
-  DEFINE_INSTRUCTION(Divu32)
-  DEFINE_INSTRUCTION(Divu64)
-  DEFINE_INSTRUCTION(Mod32)
-  DEFINE_INSTRUCTION(Modu32)
-  DEFINE_INSTRUCTION(Div64)
-  DEFINE_INSTRUCTION(Sub32)
-  DEFINE_INSTRUCTION(Sub64)
-  DEFINE_INSTRUCTION(Mod64)
-  DEFINE_INSTRUCTION(Modu64)
-  DEFINE_INSTRUCTION(Mul32)
-  DEFINE_INSTRUCTION(Mulh32)
-  DEFINE_INSTRUCTION(Mul64)
-  DEFINE_INSTRUCTION(Mulh64)
-  DEFINE_INSTRUCTION2(Div32)
-  DEFINE_INSTRUCTION2(Div64)
-  DEFINE_INSTRUCTION2(Divu32)
-  DEFINE_INSTRUCTION2(Divu64)
+  DEFINE_INSTRUCTION(Add)
+  DEFINE_INSTRUCTION(Div)
+  DEFINE_INSTRUCTION(Divu)
+  DEFINE_INSTRUCTION(Mod)
+  DEFINE_INSTRUCTION(Modu)
+  DEFINE_INSTRUCTION(Sub)
+  DEFINE_INSTRUCTION(Mul)
+  DEFINE_INSTRUCTION(Mulh)
+  DEFINE_INSTRUCTION2(Div)
+  DEFINE_INSTRUCTION2(Divu)
 
   DEFINE_INSTRUCTION(And)
   DEFINE_INSTRUCTION(Or)
@@ -459,18 +442,14 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   DEFINE_INSTRUCTION(Seq)
   DEFINE_INSTRUCTION(Sne)
 
-  DEFINE_INSTRUCTION(Sll64)
-  DEFINE_INSTRUCTION(Sra64)
-  DEFINE_INSTRUCTION(Srl64)
-  DEFINE_INSTRUCTION(Sll32)
-  DEFINE_INSTRUCTION(Sra32)
-  DEFINE_INSTRUCTION(Srl32)
+  DEFINE_INSTRUCTION(Sll)
+  DEFINE_INSTRUCTION(Sra)
+  DEFINE_INSTRUCTION(Srl)
 
   DEFINE_INSTRUCTION2(Seqz)
   DEFINE_INSTRUCTION2(Snez)
 
   DEFINE_INSTRUCTION(Ror)
-  DEFINE_INSTRUCTION(Dror)
 
   DEFINE_INSTRUCTION3(Li)
   DEFINE_INSTRUCTION2(Mv)
@@ -479,14 +458,17 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 #undef DEFINE_INSTRUCTION2
 #undef DEFINE_INSTRUCTION3
 
+  void Amosub_w(bool aq, bool rl, Register rd, Register rs1, Register rs2) {
+    UseScratchRegisterScope temps(this);
+    Register temp = temps.Acquire();
+    sub(temp, zero_reg, rs2);
+    amoadd_w(aq, rl, rd, rs1, temp);
+  }
+
   void SmiUntag(Register dst, const MemOperand& src);
   void SmiUntag(Register dst, Register src) {
-    DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
-    if (COMPRESS_POINTERS_BOOL) {
-      sraiw(dst, src, kSmiShift);
-    } else {
-      srai(dst, src, kSmiShift);
-    }
+    DCHECK(SmiValuesAre31Bits());
+    srai(dst, src, kSmiShift);
   }
 
   void SmiUntag(Register reg) { SmiUntag(reg, reg); }
@@ -557,27 +539,61 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void LoadZeroIfConditionZero(Register dest, Register condition);
 
   void SignExtendByte(Register rd, Register rs) {
-    slli(rd, rs, 64 - 8);
-    srai(rd, rd, 64 - 8);
+    slli(rd, rs, 32 - 8);
+    srai(rd, rd, 32 - 8);
   }
 
   void SignExtendShort(Register rd, Register rs) {
-    slli(rd, rs, 64 - 16);
-    srai(rd, rd, 64 - 16);
-  }
-
-  void SignExtendWord(Register rd, Register rs) { sext_w(rd, rs); }
-  void ZeroExtendWord(Register rd, Register rs) {
-    slli(rd, rs, 32);
-    srli(rd, rd, 32);
+    slli(rd, rs, 32 - 16);
+    srai(rd, rd, 32 - 16);
   }
 
   void Clz32(Register rd, Register rs);
-  void Clz64(Register rd, Register rs);
   void Ctz32(Register rd, Register rs);
-  void Ctz64(Register rd, Register rs);
   void Popcnt32(Register rd, Register rs, Register scratch);
-  void Popcnt64(Register rd, Register rs, Register scratch);
+
+  void AddPair(Register dst_low, Register dst_high, Register left_low,
+               Register left_high, Register right_low, Register right_high,
+               Register scratch1, Register scratch2);
+
+  void SubPair(Register dst_low, Register dst_high, Register left_low,
+               Register left_high, Register right_low, Register right_high,
+               Register scratch1, Register scratch2);
+
+  void AndPair(Register dst_low, Register dst_high, Register left_low,
+               Register left_high, Register right_low, Register right_high);
+
+  void OrPair(Register dst_low, Register dst_high, Register left_low,
+              Register left_high, Register right_low, Register right_high);
+
+  void XorPair(Register dst_low, Register dst_high, Register left_low,
+               Register left_high, Register right_low, Register right_high);
+
+  void MulPair(Register dst_low, Register dst_high, Register left_low,
+               Register left_high, Register right_low, Register right_high,
+               Register scratch1, Register scratch2);
+
+  void ShlPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, Register shift, Register scratch1,
+               Register scratch2);
+  void ShlPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, int32_t shift, Register scratch1,
+               Register scratch2);
+
+  void ShrPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, Register shift, Register scratch1,
+               Register scratch2);
+
+  void ShrPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, int32_t shift, Register scratch1,
+               Register scratch2);
+
+  void SarPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, Register shift, Register scratch1,
+               Register scratch2);
+  void SarPair(Register dst_low, Register dst_high, Register src_low,
+               Register src_high, int32_t shift, Register scratch1,
+               Register scratch2);
 
   // Bit field starts at bit pos and extending for size bits is extracted from
   // rs and stored zero/sign-extended and right-justified in rt
@@ -614,8 +630,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   template <int NBYTES>
   void UnalignedFLoadHelper(FPURegister frd, const MemOperand& rs,
                             Register scratch);
+  void UnalignedDoubleHelper(FPURegister frd, const MemOperand& rs,
+                             Register scratch_base);
   template <int NBYTES>
   void UnalignedFStoreHelper(FPURegister frd, const MemOperand& rs,
+                             Register scratch);
+  void UnalignedDStoreHelper(FPURegister frd, const MemOperand& rs,
                              Register scratch);
 
   template <typename Reg_T, typename Func>
@@ -634,7 +654,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Ush(Register rd, const MemOperand& rs);
 
   void Ulw(Register rd, const MemOperand& rs);
-  void Ulwu(Register rd, const MemOperand& rs);
   void Usw(Register rd, const MemOperand& rs);
 
   void Uld(Register rd, const MemOperand& rs);
@@ -655,7 +674,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Sh(Register rd, const MemOperand& rs);
 
   void Lw(Register rd, const MemOperand& rs);
-  void Lwu(Register rd, const MemOperand& rs);
   void Sw(Register rd, const MemOperand& rs);
 
   void LoadFloat(FPURegister fd, const MemOperand& src);
@@ -666,9 +684,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void Ll(Register rd, const MemOperand& rs);
   void Sc(Register rd, const MemOperand& rs);
-
-  void Lld(Register rd, const MemOperand& rs);
-  void Scd(Register rd, const MemOperand& rs);
 
   void Float32Max(FPURegister dst, FPURegister src1, FPURegister src2);
   void Float32Min(FPURegister dst, FPURegister src1, FPURegister src2);
@@ -699,20 +714,17 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   inline void Move(FPURegister dst, FPURegister src) { MoveDouble(dst, src); }
 
-  inline void Move(Register dst_low, Register dst_high, FPURegister src) {
-    fmv_x_d(dst_high, src);
-    fmv_x_w(dst_low, src);
-    srli(dst_high, dst_high, 32);
-  }
+  inline void Move(Register dst, FPURegister src) { fmv_x_w(dst, src); }
 
-  inline void Move(Register dst, FPURegister src) { fmv_x_d(dst, src); }
-
-  inline void Move(FPURegister dst, Register src) { fmv_d_x(dst, src); }
+  inline void Move(FPURegister dst, Register src) { fmv_w_x(dst, src); }
 
   // Extract sign-extended word from high-half of FPR to GPR
   inline void ExtractHighWordFromF64(Register dst_high, FPURegister src) {
-    fmv_x_d(dst_high, src);
-    srai(dst_high, dst_high, 32);
+    // todo(riscv32): delete storedouble
+    Add(sp, sp, Operand(-8));
+    StoreDouble(src, MemOperand(sp, 0));
+    Lw(dst_high, MemOperand(sp, 4));
+    Add(sp, sp, Operand(8));
   }
 
   // Insert low-word from GPR (src_high) to the high-half of FPR (dst)
@@ -735,21 +747,21 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void LoadFPRImmediate(FPURegister dst, uint32_t src);
   void LoadFPRImmediate(FPURegister dst, uint64_t src);
 
-  // AddOverflow64 sets overflow register to a negative value if
+  // AddOverflow sets overflow register to a negative value if
   // overflow occured, otherwise it is zero or positive
-  void AddOverflow64(Register dst, Register left, const Operand& right,
-                     Register overflow);
-  // SubOverflow64 sets overflow register to a negative value if
+  void AddOverflow(Register dst, Register left, const Operand& right,
+                   Register overflow);
+  // SubOverflow sets overflow register to a negative value if
   // overflow occured, otherwise it is zero or positive
-  void SubOverflow64(Register dst, Register left, const Operand& right,
-                     Register overflow);
+  void SubOverflow(Register dst, Register left, const Operand& right,
+                   Register overflow);
   // MulOverflow32 sets overflow register to zero if no overflow occured
   void MulOverflow32(Register dst, Register left, const Operand& right,
                      Register overflow);
 
   // MIPS-style 32-bit unsigned mulh
-  void Mulhu32(Register dst, Register left, const Operand& right,
-               Register left_zero, Register right_zero);
+  void Mulhu(Register dst, Register left, const Operand& right,
+             Register left_zero, Register right_zero);
 
   // Number of instructions needed for calculation of switch table entry address
   static const int kSwitchTablePrologueSize = 6;
@@ -800,18 +812,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Convert single to signed word.
   void Trunc_w_s(Register rd, FPURegister fs, Register result = no_reg);
 
-  // Convert double to unsigned long.
-  void Trunc_ul_d(Register rd, FPURegister fs, Register result = no_reg);
-
-  // Convert singled to signed long.
-  void Trunc_l_d(Register rd, FPURegister fs, Register result = no_reg);
-
-  // Convert single to unsigned long.
-  void Trunc_ul_s(Register rd, FPURegister fs, Register result = no_reg);
-
-  // Convert singled to signed long.
-  void Trunc_l_s(Register rd, FPURegister fs, Register result = no_reg);
-
   // Round single to signed word.
   void Round_w_s(Register rd, FPURegister fs, Register result = no_reg);
 
@@ -829,12 +829,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   // Floor double to signed word.
   void Floor_w_d(Register rd, FPURegister fs, Register result = no_reg);
-
-  // Round double functions
-  void Trunc_d_d(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
-  void Round_d_d(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
-  void Floor_d_d(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
-  void Ceil_d_d(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
 
   // Round float functions
   void Trunc_s_s(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
@@ -860,20 +854,14 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                VRegister v_scratch);
   void Round_d(VRegister dst, VRegister src, Register scratch,
                VRegister v_scratch);
-
   // -------------------------------------------------------------------------
   // Smi utilities.
 
   void SmiTag(Register dst, Register src) {
     static_assert(kSmiTag == 0);
-    if (SmiValuesAre32Bits()) {
-      // Smi goes to upper 32
-      slli(dst, src, 32);
-    } else {
-      DCHECK(SmiValuesAre31Bits());
-      // Smi is shifted left by 1
-      Add32(dst, src, src);
-    }
+    DCHECK(SmiValuesAre31Bits());
+    // Smi is shifted left by 1
+    slli(dst, src, kSmiShift);
   }
 
   void SmiTag(Register reg) { SmiTag(reg, reg); }
@@ -911,47 +899,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void ExceptionHandler() {}
   // Define an exception handler and bind a label.
   void BindExceptionHandler(Label* label) { bind(label); }
-
-  // ---------------------------------------------------------------------------
-  // Pointer compression Support
-
-  // Loads a field containing a HeapObject and decompresses it if pointer
-  // compression is enabled.
-  void LoadTaggedPointerField(const Register& destination,
-                              const MemOperand& field_operand);
-
-  // Loads a field containing any tagged value and decompresses it if necessary.
-  void LoadAnyTaggedField(const Register& destination,
-                          const MemOperand& field_operand);
-
-  // Loads a field containing a tagged signed value and decompresses it if
-  // necessary.
-  void LoadTaggedSignedField(const Register& destination,
-                             const MemOperand& field_operand);
-
-  // Loads a field containing smi value and untags it.
-  void SmiUntagField(Register dst, const MemOperand& src);
-
-  // Compresses and stores tagged value to given on-heap location.
-  void StoreTaggedField(const Register& value,
-                        const MemOperand& dst_field_operand);
-
-  void DecompressTaggedSigned(const Register& destination,
-                              const MemOperand& field_operand);
-  void DecompressTaggedPointer(const Register& destination,
-                               const MemOperand& field_operand);
-  void DecompressTaggedPointer(const Register& destination,
-                               const Register& source);
-  void DecompressAnyTagged(const Register& destination,
-                           const MemOperand& field_operand);
-  void CmpTagged(const Register& rd, const Register& rs1, const Register& rs2) {
-    if (COMPRESS_POINTERS_BOOL) {
-      Sub32(rd, rs1, rs2);
-    } else {
-      Sub64(rd, rs1, rs2);
-    }
-  }
-  // Wasm into RVV
+  // W1sm into RVV
   void WasmRvvExtractLane(Register dst, VRegister src, int8_t idx, VSew sew,
                           Vlmul lmul) {
     VU.set(kScratchReg, sew, lmul);
@@ -1018,9 +966,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                                Register rs, const Operand& rt);
   void BranchAndLinkLong(Label* L);
 
-  template <typename F_TYPE>
-  void RoundHelper(FPURegister dst, FPURegister src, FPURegister fpu_scratch,
+  void RoundDouble(FPURegister dst, FPURegister src, FPURegister fpu_scratch,
                    FPURoundingMode mode);
+
+  void RoundFloat(FPURegister dst, FPURegister src, FPURegister fpu_scratch,
+                  FPURoundingMode mode);
 
   template <typename F>
   void RoundHelper(VRegister dst, VRegister src, Register scratch,
@@ -1044,11 +994,11 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // TODO(victorgomes): Remove this function once we stick with the reversed
   // arguments order.
   void LoadReceiver(Register dest, Register argc) {
-    Ld(dest, MemOperand(sp, 0));
+    Lw(dest, MemOperand(sp, 0));
   }
 
   void StoreReceiver(Register rec, Register argc, Register scratch) {
-    Sd(rec, MemOperand(sp, 0));
+    Sw(rec, MemOperand(sp, 0));
   }
 
   bool IsNear(Label* L, Condition cond, int rs_reg);
@@ -1108,9 +1058,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
 
   // ---------------------------------------------------------------------------
   // Pseudo-instructions.
-
-  void LoadWordPair(Register rd, const MemOperand& rs);
-  void StoreWordPair(Register rd, const MemOperand& rs);
 
   void Madd_s(FPURegister fd, FPURegister fr, FPURegister fs, FPURegister ft);
   void Madd_d(FPURegister fd, FPURegister fr, FPURegister fs, FPURegister ft);
@@ -1245,14 +1192,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
 
   // Left-shifted from int32 equivalent of Smi.
   void SmiScale(Register dst, Register src, int scale) {
-    if (SmiValuesAre32Bits()) {
-      // The int portion is upper 32-bits of 64-bit word.
-      srai(dst, src, (kSmiShift - scale) & 0x3F);
-    } else {
-      DCHECK(SmiValuesAre31Bits());
-      DCHECK_GE(scale, kSmiTagSize);
-      slliw(dst, src, scale - kSmiTagSize);
-    }
+    DCHECK(SmiValuesAre31Bits());
+    DCHECK_GE(scale, kSmiTagSize);
+    slli(dst, src, scale - kSmiTagSize);
   }
 
   // Test if the register contains a smi.
@@ -1271,10 +1213,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void JumpIfCodeTIsMarkedForDeoptimization(
       Register codet, Register scratch, Label* if_marked_for_deoptimization);
   Operand ClearedValue() const;
-
   // Jump if the register contains a non-smi.
   void JumpIfNotSmi(Register value, Label* not_smi_label);
-
 
   // Abort execution if argument is not a Constructor, enabled via --debug-code.
   void AssertConstructor(Register object);
@@ -1342,7 +1282,7 @@ void TurboAssembler::GenerateSwitchTable(Register index, size_t case_count,
        kSystemPointerSizeLog2);  // scratch2 = offset of indexth entry
   add(scratch2, scratch2,
       scratch);  // scratch2 = (saved PC) + (offset of indexth entry)
-  ld(scratch2, scratch2,
+  lw(scratch2, scratch2,
      6 * kInstrSize);  // Add the size of these 6 instructions to the
                        // offset, then load
   jr(scratch2);        // Jump to the address loaded from the table
@@ -1363,4 +1303,4 @@ struct MoveCycleState {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_CODEGEN_RISCV64_MACRO_ASSEMBLER_RISCV64_H_
+#endif  // V8_CODEGEN_RISCV_RISCV32_MACRO_ASSEMBLER_RISCV32_H_

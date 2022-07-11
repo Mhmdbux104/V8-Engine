@@ -30,13 +30,13 @@
 
 // The original source code covered by the above license above has been
 // modified significantly by Google Inc.
-// Copyright 2021 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 
-#ifndef V8_CODEGEN_RISCV64_ASSEMBLER_RISCV64_INL_H_
-#define V8_CODEGEN_RISCV64_ASSEMBLER_RISCV64_INL_H_
+#ifndef V8_CODEGEN_RISCV_RISCV32_ASSEMBLER_RISCV32_INL_H_
+#define V8_CODEGEN_RISCV_RISCV32_ASSEMBLER_RISCV32_INL_H_
 
 #include "src/codegen/assembler.h"
-#include "src/codegen/riscv64/assembler-riscv64.h"
+#include "src/codegen/riscv/riscv32/assembler-riscv32.h"
 #include "src/debug/debug.h"
 #include "src/objects/objects-inl.h"
 
@@ -45,17 +45,11 @@ namespace internal {
 
 bool CpuFeatures::SupportsOptimizer() { return IsSupported(FPU); }
 
-// -----------------------------------------------------------------------------
-// Operand and MemOperand.
-
-bool Operand::is_reg() const { return rm_.is_valid(); }
-
-int64_t Operand::immediate() const {
-  DCHECK(!is_reg());
-  DCHECK(!IsHeapObjectRequest());
-  return value_.immediate;
+void Assembler::CheckBuffer() {
+  if (buffer_space() <= kGap) {
+    GrowBuffer();
+  }
 }
-
 // -----------------------------------------------------------------------------
 // RelocInfo.
 
@@ -91,7 +85,7 @@ Address RelocInfo::target_address_address() {
   // place, ready to be patched with the target. After jump optimization,
   // that is the address of the instruction that follows J/JAL/JR/JALR
   // instruction.
-  return pc_ + Assembler::kInstructionsFor64BitConstant * kInstrSize;
+  return pc_ + Assembler::kInstructionsFor32BitConstant * kInstrSize;
 }
 
 Address RelocInfo::constant_pool_entry_address() { UNREACHABLE(); }
@@ -142,7 +136,7 @@ int Assembler::deserialization_special_target_size(
 
 void Assembler::set_target_internal_reference_encoded_at(Address pc,
                                                          Address target) {
-  set_target_value_at(pc, static_cast<uint64_t>(target));
+  set_target_value_at(pc, static_cast<uint32_t>(target));
 }
 
 void Assembler::deserialization_set_target_internal_reference_at(
@@ -279,49 +273,9 @@ void RelocInfo::WipeOut() {
   }
 }
 
-// -----------------------------------------------------------------------------
-// Assembler.
-
-void Assembler::CheckBuffer() {
-  if (buffer_space() <= kGap) {
-    GrowBuffer();
-  }
-}
-
-template <typename T>
-void Assembler::EmitHelper(T x) {
-  *reinterpret_cast<T*>(pc_) = x;
-  pc_ += sizeof(x);
-}
-
-void Assembler::emit(Instr x) {
-  if (!is_buffer_growth_blocked()) {
-    CheckBuffer();
-  }
-  DEBUG_PRINTF("%p: ", pc_);
-  disassembleInstr(x);
-  EmitHelper(x);
-  CheckTrampolinePoolQuick();
-}
-
-void Assembler::emit(ShortInstr x) {
-  if (!is_buffer_growth_blocked()) {
-    CheckBuffer();
-  }
-  DEBUG_PRINTF("%p: ", pc_);
-  disassembleInstr(x);
-  EmitHelper(x);
-  CheckTrampolinePoolQuick();
-}
-
-void Assembler::emit(uint64_t data) {
-  if (!is_buffer_growth_blocked()) CheckBuffer();
-  EmitHelper(data);
-}
-
 EnsureSpace::EnsureSpace(Assembler* assembler) { assembler->CheckBuffer(); }
 
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_CODEGEN_RISCV64_ASSEMBLER_RISCV64_INL_H_
+#endif  // V8_CODEGEN_RISCV_RISCV32_ASSEMBLER_RISCV32_INL_H_
