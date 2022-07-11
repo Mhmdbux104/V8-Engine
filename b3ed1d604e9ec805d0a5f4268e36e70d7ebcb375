@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad70282_56148967",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T12:28:06Z",
+      "side": 1,
+      "message": "Btw: why only mjsunit? Are there errors in other test suites? I guess the next step might be to extend this to v8testing - not all sub suites support variants. E.g. on unittests it\u0027ll just be ignored.",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 23
+      },
+      "revId": "b3ed1d604e9ec805d0a5f4268e36e70d7ebcb375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
