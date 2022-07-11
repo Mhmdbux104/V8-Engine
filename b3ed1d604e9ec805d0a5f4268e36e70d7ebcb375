@@ -22,6 +22,30 @@
       },
       "revId": "b3ed1d604e9ec805d0a5f4268e36e70d7ebcb375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b005d9b_0757e974",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-11T12:43:35Z",
+      "side": 1,
+      "message": "We haven\u0027t actually checked for errors in other test suites, but we haven\u0027t added any unittests/cctests so I don\u0027t know if many tests outside of mjsunit will hit maglev paths.",
+      "parentUuid": "8ad70282_56148967",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 23
+      },
+      "revId": "b3ed1d604e9ec805d0a5f4268e36e70d7ebcb375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
