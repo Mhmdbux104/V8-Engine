@@ -35,6 +35,7 @@ class BytecodeArray;
 class CoverageInfo;
 class DebugInfo;
 class IsCompiledScope;
+class PersistentHandles;
 template <typename>
 class Signature;
 class WasmCapiFunctionData;
@@ -740,6 +741,8 @@ class V8_NODISCARD IsCompiledScope {
   inline IsCompiledScope() : retain_code_(), is_compiled_(false) {}
 
   inline bool is_compiled() const { return is_compiled_; }
+
+  inline IsCompiledScope GetPersistent(PersistentHandles* persistent_handles);
 
  private:
   MaybeHandle<HeapObject> retain_code_;
