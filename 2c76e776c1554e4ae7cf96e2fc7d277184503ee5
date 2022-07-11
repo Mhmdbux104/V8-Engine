@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612a1c71_8b17dd61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-11T13:45:29Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a9f890_e46a8bb7",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-11T13:45:29Z",
+      "side": 1,
+      "message": "nit: please avoid shadowing variables. Either rename this, or drop `bool` to reuse the outer-scope variable.",
+      "range": {
+        "startLine": 645,
+        "startChar": 9,
+        "endLine": 645,
+        "endChar": 27
+      },
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf57246_c4c2c61e",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-11T13:45:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `new_committed_length`?",
+      "range": {
+        "startLine": 655,
+        "startChar": 55,
+        "endLine": 655,
+        "endChar": 75
+      },
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
