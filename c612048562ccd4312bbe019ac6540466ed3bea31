@@ -281,6 +281,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25f7cdb9_922af80e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T13:50:22Z",
+      "side": 1,
+      "message": "The plan we had in mind was:\n1) Align MinorMC with full GC.\n2) Create shared base class.\n3) Change full GC and MinorMC.\nTighter scoping of the worklists is part of the 3rd step.\n\nIf you prefer, we can inline it now (which will mean changing the full GC as well to align the GCs). Personally, it made sense to me to split it to different CLs.",
+      "parentUuid": "3ff4d489_a95c50bf",
+      "range": {
+        "startLine": 825,
+        "startChar": 7,
+        "endLine": 825,
+        "endChar": 17
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c64653e_8ebe2412",
         "filename": "src/heap/marking-worklist.h",
         "patchSetId": 29
