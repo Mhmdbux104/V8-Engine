@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f5da71_b18aa29e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-11T10:01:17Z",
+      "side": 1,
+      "message": "PTAL when you have time (no urgency).\n\nI recommend to start by looking at module-inspector.cc.\nI\u0027m not super happy with needing so many hooks all over module-decoder-impl.h, but it\u0027s better than duplicating lots of decoding logic, and it gives significantly more helpful annotations than the old tracing infrastructure.",
+      "revId": "8c00d9f6ee18a45c3ce9b4dde76b38aba5ff5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12895502_474dc3ef",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-11T10:01:17Z",
+      "side": 1,
+      "message": "All over this file, I\u0027d like to see whether we can get rid of the old tracing infrastructure and use `wami` instead. But that requires getting consensus that `wami` is fit for that purpose, so for now I assume we\u0027ll need to support both.",
+      "range": {
+        "startLine": 719,
+        "startChar": 8,
+        "endLine": 719,
+        "endChar": 13
+      },
+      "revId": "8c00d9f6ee18a45c3ce9b4dde76b38aba5ff5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
