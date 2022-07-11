@@ -160,9 +160,8 @@ class WasmGraphBuildingInterface {
     while (index < num_locals) {
       ValueType type = decoder->local_type(index);
       TFNode* node;
-      if ((decoder->enabled_.has_nn_locals() ||
-           decoder->enabled_.has_unsafe_nn_locals()) &&
-          !type.is_defaultable()) {
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6OPT || NNL_6DYN
+      if (!type.is_defaultable()) {
         DCHECK(type.is_reference());
         // TODO(jkummerow): Consider using "the hole" instead, to make any
         // illegal uses more obvious.
@@ -170,6 +169,9 @@ class WasmGraphBuildingInterface {
       } else {
         node = builder_->SetType(builder_->DefaultValue(type), type);
       }
+#else
+      node = builder_->SetType(builder_->DefaultValue(type), type);
+#endif
       while (index < num_locals && decoder->local_type(index) == type) {
         // Do a whole run of like-typed locals at a time.
         ssa_env->locals[index++] = node;
