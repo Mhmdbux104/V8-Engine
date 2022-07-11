@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cf4727_184f0f7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-07-11T17:23:22Z",
+      "side": 1,
+      "message": "Back from holidays, sorry for the delay!\n\nI am not sure I understand what you are asking in each of the two review comments...",
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f215c5bf_7f8cc2d4",
@@ -60,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab23289d_40346ec8",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-07-11T17:23:22Z",
+      "side": 1,
+      "message": "? This is not used from UpdateETWEnabled.",
+      "parentUuid": "f215c5bf_7f8cc2d4",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f360e783_24a7435a",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 10
@@ -71,6 +112,30 @@
       "writtenOn": "2022-07-05T14:47:52Z",
       "side": 1,
       "message": "nit: unused return value",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6cbfce_d956eac9",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2022-07-11T17:23:22Z",
+      "side": 1,
+      "message": "The return value is used in EventHandler call to MaybeAddLoadedScript.",
+      "parentUuid": "f360e783_24a7435a",
       "range": {
         "startLine": 188,
         "startChar": 0,
