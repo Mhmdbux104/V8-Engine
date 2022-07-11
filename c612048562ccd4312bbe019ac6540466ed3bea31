@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d388322_349a268a",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-11T13:20:05Z",
+      "side": 1,
+      "message": "I agree that this is currently not fully aligned. We intend to align it in the next CL which introduces a common base class for MinorMarkCompactCollector and MarkCompactCollector (and makes MinorMarkCompactCollector inherit the StartMarking method). Then we could scope the lifetime of worklists based on StartMarking and Finish.\n\nThis CL is doing preparatory work on aligning worklists usages, in order to make the next CL simpler.",
+      "parentUuid": "0473273e_d159fdd1",
+      "range": {
+        "startLine": 825,
+        "startChar": 7,
+        "endLine": 825,
+        "endChar": 17
+      },
+      "revId": "c612048562ccd4312bbe019ac6540466ed3bea31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c64653e_8ebe2412",
         "filename": "src/heap/marking-worklist.h",
         "patchSetId": 29
