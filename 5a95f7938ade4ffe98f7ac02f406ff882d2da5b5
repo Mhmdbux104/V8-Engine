@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff1c895_08e0c3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T08:50:56Z",
+      "side": 1,
+      "message": "2 more placed to add it to, in order to ensure parity between try/CI",
+      "revId": "5a95f7938ade4ffe98f7ac02f406ff882d2da5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab1a215_b3d3f045",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T08:50:56Z",
+      "side": 1,
+      "message": "Please add here for CI.",
+      "revId": "5a95f7938ade4ffe98f7ac02f406ff882d2da5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967a5b1e_1a9cbe4c",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T08:50:56Z",
+      "side": 1,
+      "message": "Please add here for CI.",
+      "revId": "5a95f7938ade4ffe98f7ac02f406ff882d2da5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
