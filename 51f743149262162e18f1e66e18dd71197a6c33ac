@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "430a4fd0_507880e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T06:32:04Z",
+      "side": 1,
+      "message": "Please see comment on CL description above. Waiting with l-g-t-m until description update.\n\nAlso a secondary reviewer for such a big change doesn\u0027t hurt... maybe even after landing.",
+      "parentUuid": "f4b9cd38_7518bb7d",
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae95df4e_b7a745f0",
         "filename": "tools/testrunner/build_config.py",
         "patchSetId": 45
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "This is dangerous to refactor without tests. I\u0027ll a TODO for now. Style-wise, I am using `cl reformat` and I was surprised myself by some decisions in format. It seems format can be affected from unrelaed CL in V8 (recent chat with @mslekova), so I decided to accept the reformat as it results from the tool.",
       "parentUuid": "b09dcccb_c0b35729",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89418c7_5f6c981f",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T06:32:04Z",
+      "side": 1,
+      "message": "OK, where is the TODO btw? Outside of the code in a doc?",
+      "parentUuid": "d59695bc_67957d18",
       "range": {
         "startLine": 84,
         "startChar": 4,
@@ -365,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5d84a7e_7e55a179",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T06:32:04Z",
+      "side": 1,
+      "message": "Would be nice to maybe paint a pic in the design doc how the ownership of pools is now structured. Who holds the reference, who starts it when, when is it terminated?\n\nI won\u0027t block this CL on that... but that should be an additional artifact.",
+      "parentUuid": "c3b52c3b_e3483c8b",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749d5c9d_69eb23f4",
         "filename": "tools/testrunner/standard_runner_test.py",
         "patchSetId": 45
@@ -517,6 +583,30 @@
       "writtenOn": "2022-07-01T10:32:25Z",
       "side": 1,
       "message": "Need to check back on python logic here. Doesn\u0027t each for-in loop create a new anonymous generator?\n\nI\u0027m not sure if this might have changed logic. Note that \"tests\" is a generator, though, I\u0027m not sure if a new for-in maybe resets it? Or does it continue where it left?\n\nUpdate: Reading the tests below looks like this is covered. Probably also if it were wrong it\u0027d end up in an endless loop...",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "51f743149262162e18f1e66e18dd71197a6c33ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd200f7_0cbea760",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 45
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-11T06:32:04Z",
+      "side": 1,
+      "message": "Closing this... checked it in my own Python playground.",
+      "parentUuid": "7524b786_e4f01ec2",
       "range": {
         "startLine": 34,
         "startChar": 4,
