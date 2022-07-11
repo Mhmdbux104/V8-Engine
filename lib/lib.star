@@ -354,7 +354,14 @@ def multibranch_builder(**kwargs):
     added_builders = []
     close_tree = kwargs.pop("close_tree", True)
     for branch in branch_descriptors:
-        args = dict(kwargs)
+        args = {}
+        for k, v in kwargs.items():
+            if type(v) == "dict":
+                args[k] = dict(v)
+            elif type(v) == "list":
+                args[k] = list(v)
+            else:
+                args[k] = v
         parent_builder = args.pop("parent_builder", None)
         if parent_builder:
             args["triggered_by_gitiles"] = False
@@ -516,6 +523,7 @@ def ci_pair_factory(func):
             "experiments",
             "close_tree",
             "first_branch_version",
+            "notifies",
         ]
 
         tester_excluded_properties = [
