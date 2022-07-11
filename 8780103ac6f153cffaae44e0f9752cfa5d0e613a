@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "8780103ac6f153cffaae44e0f9752cfa5d0e613a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc44216_28df444d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "lgtm.\n\nMichael ptal.",
+      "revId": "8780103ac6f153cffaae44e0f9752cfa5d0e613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30a949f_94167d21",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Not for this CL: In your next CL you introduce a `StartMarking` method that `MinorMarkCompactCollector` will need to implement. Initialization of the local can go in that method (similar to `MarkCompactCollector::StartMarking`).",
+      "range": {
+        "startLine": 5437,
+        "startChar": 6,
+        "endLine": 5437,
+        "endChar": 34
+      },
+      "revId": "8780103ac6f153cffaae44e0f9752cfa5d0e613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

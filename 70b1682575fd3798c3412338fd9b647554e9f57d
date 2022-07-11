@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12048a2e_a7caaf52",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6054,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Actually, looking at the implementation of `MarkingWorklists::Local::IsEmpty`, I see that `DCHECK(main_thread_worklists_local_-\u003eIsEmpty())` covers `DCHECK(worklists()-\u003eon_hold()-\u003eIsEmpty())` and `DCHECK(worklists()-\u003eshared()-\u003eIsEmpty())` so these 2 lines are not needed at all.\nIt\u0027s fine to use the local for checking whether the global worklist is empty.",
+      "parentUuid": "67d9fc62_75f92acc",
+      "range": {
+        "startLine": 6053,
+        "startChar": 6,
+        "endLine": 6054,
+        "endChar": 47
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c1e6c00_44262bc2",
         "filename": "src/heap/marking-worklist.cc",
         "patchSetId": 15
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Okay, I\u0027ve removed the MarkingWorklists dtor (assuming this one is also not needed).",
       "parentUuid": "7c1e6c00_44262bc2",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b55b50_0cd10f34",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9b06ac_9c4f0ba9",
       "range": {
         "startLine": 39,
         "startChar": 2,
@@ -300,6 +348,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7900420_b43f1234",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f97df1_dade5224",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 72
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00987fba_3e9e36bc",
@@ -347,6 +419,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f77d76_f59ac333",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eafd01b_1c978a3e",
+      "range": {
+        "startLine": 99,
+        "startChar": 36,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "338f3073_3507f56c",
@@ -384,6 +480,30 @@
       "side": 1,
       "message": "I\u0027ve removed this one (assuming it is also not needed).",
       "parentUuid": "338f3073_3507f56c",
+      "range": {
+        "startLine": 126,
+        "startChar": 18,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "70b1682575fd3798c3412338fd9b647554e9f57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578a9548_68d6b858",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-11T07:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692ddc9e_58796d8c",
       "range": {
         "startLine": 126,
         "startChar": 18,
