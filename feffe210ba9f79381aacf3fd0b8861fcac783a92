@@ -16,6 +16,23 @@
       "message": "PTAL. Though I\u0027m waiting for the 2 bots first...",
       "revId": "feffe210ba9f79381aacf3fd0b8861fcac783a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cc205d_b30c0a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-11T11:21:52Z",
+      "side": 1,
+      "message": "I think we\u0027ve decided to abandon this, right?",
+      "revId": "feffe210ba9f79381aacf3fd0b8861fcac783a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
