@@ -489,6 +489,16 @@ def is_ci_debug(builder_name):
         builder_name not in NAMING_CONVENTION_EXCLUDED_BUILDERS
     )
 
+def dictDeepCopy(from_dict, to_dict):
+    for k, v in from_dict.items():
+        if type(v) == "dict":
+            to_dict[k] = dict(v)
+        elif type(v) == "list":
+            to_dict[k] = list(v)
+        else:
+            to_dict[k] = v
+    return to_dict
+
 def ci_pair_factory(func):
     """
     Creates a CI pair function out of the function passed to it. The resulting function
@@ -516,6 +526,8 @@ def ci_pair_factory(func):
             "experiments",
             "close_tree",
             "first_branch_version",
+            "notifies",
+            "notify_owners",
         ]
 
         tester_excluded_properties = [
@@ -538,9 +550,12 @@ def ci_pair_factory(func):
             tester_kwargs["description"] = dict(description)
             tester_kwargs["description"]["triggered by"] = builder_kwargs["name"]
 
+        # this is done in order to avoid the two functions referencing the same kwargs dict
+        builder_kwargs_copy = dictDeepCopy(builder_kwargs, {})
+        tester_kwargs_copy = dictDeepCopy(tester_kwargs, {})
         return [
-            func(**builder_kwargs),
-            func(**tester_kwargs),
+            func(**builder_kwargs_copy),
+            func(**tester_kwargs_copy),
         ]
 
     return pair_func
