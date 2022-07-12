@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea6caca_b373065e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Finished my comment for riscv related files for directory \"codegen\", \"deoptimizer\" and \"diagnostics\", partially comment for files for directory \"compiler\". Pls see my comment. \n\nFor the other directories, I will comment some later. ",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3efa9e9_b4898779",
+        "filename": "src/codegen/interface-descriptors-inl.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "The content of \"interface-descriptors-riscv64-inl.h\" and \"interface-descriptors-riscv32-inl.h\" are exactly no different, should merge.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ef08d0_fc2722ea",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "The content of \"constants-riscv64.h\" and \"constants-riscv32.h\" are almost same except the first header files that included by them.  \nconstants-riscv64.h includes \"constant-riscv-64i.h\" and constants-riscv32.h includes \"constant-riscv-32i.h\".   \nCan we first merge the \"constant-riscv-64i.h\" andn \"constant-riscv-32i.h\" into one by MACRO? (See my comments for the  \"constant-riscv-64i.h\" file).\nThen we can easily  merge the constants-riscv64.h and constants-riscv32.h into one.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5cbbfd_0254b508",
+        "filename": "src/codegen/register-arch.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should change to #elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ba32fb_25a7bcd4",
+        "filename": "src/codegen/reglist.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should be “#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV32 ”",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8453aa51_92a8e784",
+        "filename": "src/codegen/riscv/common/constant-riscv-64i.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should we just merge \"constant-riscv-32i.h\" and \"constant-riscv-64i.h\" into \"constant-riscv-i.h\" with macros like: \n\n--------------------------------\ncode for basic RV32I part\n--------------------------------\n#ifdef V8_TARGET_ARCH_RISCV64\ncode for the RV64I part which is extended from RV32I\n#endif \n--------------------------------\n\nWith this change, the \"riscv64/constants-riscv64.h\" and \"riscv32/constants-riscv32.h\" can also be merged into one. (I had mentioned that in another reply.)",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8497a564_8c4ea20c",
+        "filename": "src/codegen/riscv/common/extension-riscv-32i.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "\"I\" should not be called as \"extension\", it\u0027s the basic part of RISCV-ISA. So we\u0027d better using something like \"base-riscv-32i.h\",  \"base-riscv-32i.cc\",  \"base-riscv-64i.h\" and \" \"base-riscv-64i.cc\", according to https://github.com/riscv/riscv-isa-manual/blob/master/src/rv32.tex and https://github.com/riscv/riscv-isa-manual/blob/master/src/rv64.tex.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c850c39a_d89eb2e3",
+        "filename": "src/codegen/riscv/riscv32/cpu-riscv32.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Content is same as cpu-riscv64.cc. Should be merged into one.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1905dd_21df30cf",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should be \"#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV32 \"",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d632198_a6a2526f",
+        "filename": "src/deoptimizer/riscv32/deoptimizer-riscv32.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Exactly the same as deoptimizer-riscv64.cc, can be merged into one.\n\nJust using one directory with name \"riscv\" under src/deoptimizer.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb860b1_c130f09e",
+        "filename": "src/diagnostics/perf-jit.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should be \"#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64\".",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6df2dd_091afe30",
+        "filename": "src/diagnostics/riscv32/disasm-riscv32.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "This file can also be merged with disasm-riscv64.cc.\nNote that in the disasm-riscv32.cc, there already have some macro like V8_TARV8_TARGET_ARCH_64_BIT. We can use these macros.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0b86db_a10ce6a7",
+        "filename": "src/diagnostics/riscv32/unwinder-riscv32.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-12T08:22:28Z",
+      "side": 1,
+      "message": "Should be merged with unwinder-riscv64.cc as the content are same.",
+      "revId": "3e378ac18593fa7e9ba1f6a4a5804e023890989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
