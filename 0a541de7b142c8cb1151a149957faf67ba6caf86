@@ -51,6 +51,24 @@
       "parentUuid": "2663f8a9_b2110a5d",
       "revId": "0a541de7b142c8cb1151a149957faf67ba6caf86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bb0468_c8f8b52c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3491,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-12T07:19:50Z",
+      "side": 1,
+      "message": "Thanks for the explanation. The background is that we found the `OnMoveEvent` is hot for some case. So we want to avoid the unnecessary checks.\n\nI have uploaded a new patch to avoid those checks every time. Now the single bool cache only change when the log status are changed.",
+      "parentUuid": "cb781252_fa3e1600",
+      "revId": "0a541de7b142c8cb1151a149957faf67ba6caf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
