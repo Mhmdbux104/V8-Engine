@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b31022_70cd4e9d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T07:30:51Z",
+      "side": 1,
+      "message": "Is there somewhere in V8 code for the opposite, e.g. parsing the textual representation to assemble the binary representation?\nIf so, that is not covered nor tested yet.",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8964322_11d0fa28",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T07:30:51Z",
+      "side": 1,
+      "message": "Using the flag taken over from the lines above. Still I\u0027m not sure if that makes sense here or whether it should just be `return true` as `kNone` should be unusable outside of wasm gc anyways?",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13524735_9bf90d21",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T07:30:51Z",
+      "side": 1,
+      "message": "Is this desired? All the casts above fail on null values but the static and rtt casts don\u0027t.",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
