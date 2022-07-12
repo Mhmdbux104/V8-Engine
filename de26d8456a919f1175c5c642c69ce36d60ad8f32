@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a55597_9cd2fa8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-12T14:21:29Z",
+      "side": 1,
+      "message": "FYI: Preparing the reland, but the chromium-side fixes have not landed yet.",
+      "revId": "de26d8456a919f1175c5c642c69ce36d60ad8f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
