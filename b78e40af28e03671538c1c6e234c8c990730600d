@@ -33,6 +33,24 @@
       "message": "Should change to \"#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64\"",
       "revId": "b78e40af28e03671538c1c6e234c8c990730600d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c74d8e7_0d7e81f9",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-12T09:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773376b4_a7572d6b",
+      "revId": "b78e40af28e03671538c1c6e234c8c990730600d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
