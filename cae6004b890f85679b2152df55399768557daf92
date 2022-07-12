@@ -39,6 +39,30 @@
       },
       "revId": "cae6004b890f85679b2152df55399768557daf92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be85b560_e0d333b8",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "https://github.com/tc39/proposal-resizablearraybuffer/pull/99",
+      "parentUuid": "26d3feb1_37d88e6f",
+      "range": {
+        "startLine": 540,
+        "startChar": 4,
+        "endLine": 540,
+        "endChar": 39
+      },
+      "revId": "cae6004b890f85679b2152df55399768557daf92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

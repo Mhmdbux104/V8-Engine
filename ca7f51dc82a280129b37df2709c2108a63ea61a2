@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "481fcf05_973c5665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "Thanks for review. PTAL again as a bunch of silly bugs were fixed:\n\n- Check for `is_detachable` before trying to detach. WebAssembly.Memory can\u0027t be detached.\n- Fix the edge case when length is 0\n- Fix the edge case when length is \u003c 0",
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d1bcbe_b5ff6cc8",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed62d51_7a5f2132",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "Doh, good catch. The `Detach` call should be moved.",
+      "parentUuid": "a4d1bcbe_b5ff6cc8",
+      "range": {
+        "startLine": 558,
+        "startChar": 27,
+        "endLine": 558,
+        "endChar": 56
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba1128c_e97c824e",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-07-11T10:47:09Z",
       "side": 1,
       "message": "Here too",
+      "range": {
+        "startLine": 584,
+        "startChar": 32,
+        "endLine": 584,
+        "endChar": 61
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca10a2b0_746171f0",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba1128c_e97c824e",
       "range": {
         "startLine": 584,
         "startChar": 32,
@@ -89,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c89e7b17_69cfb7cd",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4819,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "It is, this is inside the `InitializeGlobal_harmony_rab_gsab` function.",
+      "parentUuid": "7cb07cf9_dbbba123",
+      "range": {
+        "startLine": 4819,
+        "startChar": 60,
+        "endLine": 4819,
+        "endChar": 68
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c3fbe30_acf57898",
         "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
         "patchSetId": 2
@@ -100,6 +189,30 @@
       "writtenOn": "2022-07-11T10:47:09Z",
       "side": 1,
       "message": "You\u0027d also need to modify test262.status.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da60dfb9_faad43c6",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c3fbe30_acf57898",
       "range": {
         "startLine": 1,
         "startChar": 1,
@@ -123,6 +236,30 @@
       "writtenOn": "2022-07-11T10:47:09Z",
       "side": 1,
       "message": "Looks like you only test the buffer contents in the non-resizable case.\n\nI\u0027m suspecting the copy_byte_length is always 0 in the resizable case, and thus you don\u0027t copy the data you\u0027d need to copy. But the tests don\u0027t catch this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "ca7f51dc82a280129b37df2709c2108a63ea61a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf04c9bf_6e4705f8",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T00:11:24Z",
+      "side": 1,
+      "message": "Good catch. I test both kinds of ABs.",
+      "parentUuid": "9840e0a3_66a83565",
       "range": {
         "startLine": 55,
         "startChar": 2,
