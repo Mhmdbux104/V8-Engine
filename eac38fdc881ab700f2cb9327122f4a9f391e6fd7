@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971a671d_e28be3ce",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T12:11:59Z",
+      "side": 1,
+      "message": "This seems unused?",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "eac38fdc881ab700f2cb9327122f4a9f391e6fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f34bbd8_c4ce5247",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T12:11:59Z",
+      "side": 1,
+      "message": "Can we use `IsGarbageCollectedOrMixinTypeV\u003cU\u003e` and `enable_if` to hide the overloads for unsupported types?",
+      "range": {
+        "startLine": 452,
+        "startChar": 19,
+        "endLine": 452,
+        "endChar": 20
+      },
+      "revId": "eac38fdc881ab700f2cb9327122f4a9f391e6fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
