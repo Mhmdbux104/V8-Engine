@@ -330,7 +330,7 @@ constexpr uint64_t kExternalPointerTagShift = 48;
   V(kForeignForeignAddressTag,       unsandboxed, 0b1000000001111111) \
   V(kNativeContextMicrotaskQueueTag, unsandboxed, 0b1000000010111111) \
   V(kEmbedderDataSlotPayloadTag,     unsandboxed, 0b1000000011011111) \
-  V(kCodeEntryPointTag,              unsandboxed, 0b1000000011110111) \
+  V(kCodeEntryPointTag,              sandboxed,   0b1000000011110111) \
   V(kExternalObjectValueTag,         unsandboxed, 0b1000000011111011) \
   V(kCallHandlerInfoCallbackTag,     unsandboxed, 0b1000000011111101) \
   V(kCallHandlerInfoJsCallbackTag,   unsandboxed, 0b1000000011111110) \
