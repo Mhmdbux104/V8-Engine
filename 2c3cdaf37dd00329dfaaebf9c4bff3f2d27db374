@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe850645_98f35702",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-12T09:20:43Z",
+      "side": 1,
+      "message": "Yeah... maybe at some point we can make pointer compression enable the external pointer table mechanism for external pointers. Then we can get rid of a number of these sandbox-vs-pointer-compression-vs-none-of-those triple implementations.",
+      "parentUuid": "6225067e_372eba7a",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "2c3cdaf37dd00329dfaaebf9c4bff3f2d27db374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb578d77_de9c61d0",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-12T08:28:58Z",
       "side": 1,
       "message": "Can you help me: Where\u0027s the bailout here in a non-sandbox world?",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 27
+      },
+      "revId": "2c3cdaf37dd00329dfaaebf9c4bff3f2d27db374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac89b3f7_f5b2e993",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-12T09:20:43Z",
+      "side": 1,
+      "message": "This part doesn\u0027t need to differentiate between sandbox and no-sandbox. The implementation of VisitExternalPointer does though: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;l\u003d144 we could remove the call as a mini performance optimization in the non-sandboxed mode, but I\u0027d prefer to just keep them for consistency and less #ifdefs.",
+      "parentUuid": "fb578d77_de9c61d0",
       "range": {
         "startLine": 390,
         "startChar": 7,

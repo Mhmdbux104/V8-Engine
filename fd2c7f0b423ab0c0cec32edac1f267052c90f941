@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eb755ca_5b56828c",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-12T09:20:43Z",
+      "side": 1,
+      "message": "But would it still LG to you if it was \n```\nisolate-\u003eexternal_pointer_table().Get(handle, kArrayBufferExtensionTag));\n```\nand\n```\ntable.Set(handle, reinterpret_cast\u003cAddress\u003e(extension), kArrayBufferExtensionTag);\n```\nI.e. relaxed loads and stores from/to the table itself? :)",
+      "parentUuid": "14c1f382_c121d410",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27584551_ec8a6df8",
         "filename": "src/objects/js-array-buffer-inl.h",
         "patchSetId": 3
