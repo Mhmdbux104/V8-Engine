@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0e39ce_a2a825f4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-12T02:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c642a1b0_726898b5",
+      "revId": "6752ef62aa57919dad3f811f81a11cde24c79718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d7293d4_40d051f0",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-11T21:58:59Z",
       "side": 1,
       "message": "Please remove this parenthesis (and its match); its redundancy made it harder for me to parse this if-statement.",
+      "range": {
+        "startLine": 14472,
+        "startChar": 6,
+        "endLine": 14472,
+        "endChar": 7
+      },
+      "revId": "6752ef62aa57919dad3f811f81a11cde24c79718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb10cff_a59ffa8b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14472,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-12T02:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7293d4_40d051f0",
       "range": {
         "startLine": 14472,
         "startChar": 6,
