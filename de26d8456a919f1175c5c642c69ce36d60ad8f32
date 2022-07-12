@@ -16,6 +16,23 @@
       "message": "FYI: Preparing the reland, but the chromium-side fixes have not landed yet.",
       "revId": "de26d8456a919f1175c5c642c69ce36d60ad8f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fe3e7c_98b0329d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-12T15:47:30Z",
+      "side": 1,
+      "message": "as usual, LGTM ;)",
+      "revId": "de26d8456a919f1175c5c642c69ce36d60ad8f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
