@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a90d8f9_9eec3ba6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "nit: `wasm-gc`, it\u0027s shorter.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4de2c8_8dda37ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Nice work! Some comments.",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c47a81_47a5d6c9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "If you move the `case kNoneCode` line up to sit with the group in lines 236-240, then you don\u0027t need any of this code.",
+      "range": {
+        "startLine": 265,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69123d6c_3a9cea21",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Here too, drop all this and move `case kNoneCode:` after line 328.",
+      "range": {
+        "startLine": 441,
+        "startChar": 6,
+        "endLine": 448,
+        "endChar": 59
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1b31022_70cd4e9d",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -14,6 +100,24 @@
       "writtenOn": "2022-07-12T07:30:51Z",
       "side": 1,
       "message": "Is there somewhere in V8 code for the opposite, e.g. parsing the textual representation to assemble the binary representation?\nIf so, that is not covered nor tested yet.",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab94c96c_7502143f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Nope, we don\u0027t currently have a .wat parser.",
+      "parentUuid": "a1b31022_70cd4e9d",
       "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +141,116 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6786993e_8cc27be1",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s just `return true`. Checking flags here only makes sense for subtyping relationships that behave differently depending on flags being set.",
+      "parentUuid": "f8964322_11d0fa28",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc88e89b_a1192c71",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Shorter and more efficient: `WASM_CALL_FUNCTION(callee`\n\nAnd then you don\u0027t need the global below (lines 1832-1834).",
+      "range": {
+        "startLine": 1829,
+        "startChar": 9,
+        "endLine": 1829,
+        "endChar": 44
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca352691_beb4d41b",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Just drop this part to use the other `CheckResult` overload.",
+      "range": {
+        "startLine": 1837,
+        "startChar": 32,
+        "endLine": 1837,
+        "endChar": 47
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c27773_c42c0ac7",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "nit: please end comments with punctuation.\n\nAlso, this isn\u0027t entirely accurate: there\u0027s no null pointer deref, there\u0027s a well-defined trap. So `// Generic casts trap on null.` would be more accurate.",
+      "range": {
+        "startLine": 1847,
+        "startChar": 21,
+        "endLine": 1847,
+        "endChar": 56
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9d006c_dea7a37d",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "nit: I\u0027d save some boilerplate here by merging all these tests:\n```\nWASM_COMPILED_EXEC_TEST(CastNullRef) {\n  WasmGCTester tester(execution_tier);\n  byte f_func \u003d tester.DefineFunction(...);\n  byte f_nonnull \u003d tester.DefineFunction(...);\n  ...\n  tester.CheckHasThrown(f_func);\n  tester.CheckHasThrown(f_nonnull);\n  ...\n}\n```",
+      "range": {
+        "startLine": 1851,
+        "startChar": 0,
+        "endLine": 1852,
+        "endChar": 38
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13524735_9bf90d21",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 1
@@ -48,6 +262,70 @@
       "writtenOn": "2022-07-12T07:30:51Z",
       "side": 1,
       "message": "Is this desired? All the casts above fail on null values but the static and rtt casts don\u0027t.",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b053e1f5_9016a0bf",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "Yes, that\u0027s per spec (https://github.com/WebAssembly/gc/blob/master/proposals/gc/MVP.md): `ref.as_data` produces `(ref data)` (and similar for the other generic casts), so it must trap on `null`. `ref.cast` maintains nullability of its input, so it\u0027ll let a `null` reference pass through. (I\u0027m not sure whether this behavior really makes sense in practice, but it\u0027s what the spec says.)",
+      "parentUuid": "13524735_9bf90d21",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7791cece_3d0ac63c",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "If you add this test now, you\u0027ll get do delete it as one of your next CLs :-)\nI\u0027d recommend not to add it in the first place.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 0,
+        "endLine": 1914,
+        "endChar": 1
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb474e2_ce3d1ecd",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T12:25:27Z",
+      "side": 1,
+      "message": "I think `INTERSECTION(kWasmEqRef, kWasmFuncRef, kWasmNullRef)` should also hold now.",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 16
+      },
       "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
