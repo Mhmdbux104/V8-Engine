@@ -16,6 +16,23 @@
       "message": "dinfuehr@, PTAL.\n\nAdding mlippautz@ as a reviewer too but consider it more of an FYI, take a look if you have cycles.",
       "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85795f59_8c79c74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T01:50:53Z",
+      "side": 1,
+      "message": "I know folks have been OOO so this is a soft ping: but would like to land this soon so can move forward with origin trial preparations. 😊",
+      "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
