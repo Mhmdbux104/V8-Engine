@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcae22e_e396034b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-12T08:27:36Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f215c5bf_7f8cc2d4",
@@ -99,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f8fcb5_093f0011",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-12T08:27:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure what I was seeing the last time here 😄.",
+      "parentUuid": "ab23289d_40346ec8",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f360e783_24a7435a",
@@ -136,6 +177,30 @@
       "side": 1,
       "message": "The return value is used in EventHandler call to MaybeAddLoadedScript.",
       "parentUuid": "f360e783_24a7435a",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "1e01b2a418379a868d1287263a210be5c725d056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a7f640_019478c5",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-12T08:27:36Z",
+      "side": 1,
+      "message": "ups, sorry, I was definitely confused.",
+      "parentUuid": "5e6cbfce_d956eac9",
       "range": {
         "startLine": 188,
         "startChar": 0,
