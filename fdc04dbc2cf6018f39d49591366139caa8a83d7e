@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "778120f8_b05e7fdb",
+        "filename": "src/builtins/riscv32/builtins-riscv32.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-12T04:59:04Z",
+      "side": 1,
+      "message": "Thanks. I merge builtins-riscv64 and builtins-riscv32 into builtins-riscv.",
+      "parentUuid": "ffe91766_d9a334eb",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "fdc04dbc2cf6018f39d49591366139caa8a83d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f8e97a_8bdc978f",
         "filename": "src/builtins/riscv32/builtins-riscv32.cc",
         "patchSetId": 34
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-11T07:24:31Z",
       "side": 1,
       "message": "Similar as above, AddWord.\n\nThis comment applies to all word size operations which are different between the ports (here and in other files).",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "fdc04dbc2cf6018f39d49591366139caa8a83d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c09f06f_6c532802",
+        "filename": "src/builtins/riscv32/builtins-riscv32.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-12T04:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f8e97a_8bdc978f",
       "range": {
         "startLine": 116,
         "startChar": 7,
