@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25499a5f_8d4e5456",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T06:49:33Z",
+      "side": 1,
+      "message": "For a couple of bots we seemed to have missed the notifications on the testers before. Now this seems to fix that. It still is a bit hair-raising that this changes that way.\n\nCould you earmark this for a more solid refactoring? E.g. file an investigation bug or refactoring TODO? I think the lib code is a bit hard to reason with in the way it\u0027s specified now.\n\nI.e. can we reason that now it is ok in all cfg files? Or are there maybe corners still with bugs like this?\n\nThe effect here is missing notifications where there should be some. That\u0027s nothing that we easily detect... just might lead to slowly growing developer unhappiness...",
+      "range": {
+        "startLine": 1142,
+        "startChar": 4,
+        "endLine": 1142,
+        "endChar": 59
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd01c1db_104abc74",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T06:49:33Z",
+      "side": 1,
+      "message": "Some of these are still not right. I think the ones with specific email recipient which use the pair function. E.g. here: dinfuehr is notified on failures of the builder only. But not of the tester above? I think the idea was both. In particular test failures... This got lost somewhere...",
+      "range": {
+        "startLine": 1485,
+        "startChar": 6,
+        "endLine": 1485,
+        "endChar": 41
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e98cc02c_77899ab2",
         "filename": "lib/lib.star",
         "patchSetId": 3
@@ -36,6 +82,53 @@
         "startChar": 0,
         "endLine": 364,
         "endChar": 27
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565bbbb6_0a9cedc4",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T06:49:33Z",
+      "side": 1,
+      "message": "Maybe this?\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/lucicfg/doc/README.md#proto.clone\n\nSee example:\nhttps://source.chromium.org/chromium/chromium/src/+/main:infra/config/generators/cq-usage.star;l\u003d37?q\u003dfile:.*star%20%22.clone%22\n\nWorth a try? Otherwise you can ask vadimsh@\n\nGenerally: The fact that we need to deep copy breaks some clean-code principles IMO. It\u0027d be nicer to clean up the callers that consume args to not mess with it and e.g. rather return modified copies themselves...",
+      "parentUuid": "e98cc02c_77899ab2",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 27
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a41a92e_558de4be",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T06:49:33Z",
+      "side": 1,
+      "message": "Fly by: Maybe you can correct tiggering?",
+      "range": {
+        "startLine": 368,
+        "startChar": 12,
+        "endLine": 368,
+        "endChar": 36
       },
       "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
