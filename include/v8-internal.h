@@ -328,7 +328,7 @@ constexpr uint64_t kExternalPointerTagShift = 48;
 // New entries should be added with state "sandboxed".
 #define EXTERNAL_POINTER_TAGS(V)                                      \
   V(kForeignForeignAddressTag,       unsandboxed, 0b1000000001111111) \
-  V(kNativeContextMicrotaskQueueTag, unsandboxed, 0b1000000010111111) \
+  V(kNativeContextMicrotaskQueueTag, sandboxed,   0b1000000010111111) \
   V(kEmbedderDataSlotPayloadTag,     unsandboxed, 0b1000000011011111) \
   V(kCodeEntryPointTag,              unsandboxed, 0b1000000011110111) \
   V(kExternalObjectValueTag,         unsandboxed, 0b1000000011111011) \
