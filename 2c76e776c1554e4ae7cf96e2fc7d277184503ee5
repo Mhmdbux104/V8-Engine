@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1af0490_09ffc83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-12T07:04:27Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a9f890_e46a8bb7",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb77236_e8f21cbd",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-12T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a9f890_e46a8bb7",
+      "range": {
+        "startLine": 645,
+        "startChar": 9,
+        "endLine": 645,
+        "endChar": 27
+      },
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf57246_c4c2c61e",
@@ -71,6 +112,30 @@
       "writtenOn": "2022-07-11T13:45:29Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `new_committed_length`?",
+      "range": {
+        "startLine": 655,
+        "startChar": 55,
+        "endLine": 655,
+        "endChar": 75
+      },
+      "revId": "2c76e776c1554e4ae7cf96e2fc7d277184503ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c22c56_49361b40",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-12T07:04:27Z",
+      "side": 1,
+      "message": "Yes! Thanks for catching it!\n\nIn addition, in the memset below, I need to decrease the amount of memory I set to 0 in order to not crash just after I released the permissions:\n\n    memset(reinterpret_cast\u003cbyte*\u003e(buffer_start_) + new_byte_length, 0,\n           new_committed_length - new_byte_length);",
+      "parentUuid": "bdf57246_c4c2c61e",
       "range": {
         "startLine": 655,
         "startChar": 55,
