@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecee96d_7e928e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T15:13:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "71ff33607429da4634e60eaedb506410db10a147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82777929_4c24d6c4",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-12T15:13:55Z",
+      "side": 1,
+      "message": "wow, this is confusing. Took me a minute to realize that `rewind(-1)` doesn\u0027t rewind by one step, but all the way to the beginning. Luckily what we\u0027re building here isn\u0027t meant to be used by easily-misled human programmers 😊",
+      "range": {
+        "startLine": 1125,
+        "startChar": 23,
+        "endLine": 1125,
+        "endChar": 33
+      },
+      "revId": "71ff33607429da4634e60eaedb506410db10a147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
