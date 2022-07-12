@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "036569e3_d0a3a34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-12T14:29:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "eac38fdc881ab700f2cb9327122f4a9f391e6fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "971a671d_e28be3ce",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb113e7_5f5974e2",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-12T14:29:30Z",
+      "side": 1,
+      "message": "As discussed offline, this is needed for the CL on the blink side. I added another function to RawPtr for simmetry.",
+      "parentUuid": "971a671d_e28be3ce",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "eac38fdc881ab700f2cb9327122f4a9f391e6fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f34bbd8_c4ce5247",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-07-12T12:11:59Z",
       "side": 1,
       "message": "Can we use `IsGarbageCollectedOrMixinTypeV\u003cU\u003e` and `enable_if` to hide the overloads for unsupported types?",
+      "range": {
+        "startLine": 452,
+        "startChar": 19,
+        "endLine": 452,
+        "endChar": 20
+      },
+      "revId": "eac38fdc881ab700f2cb9327122f4a9f391e6fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc39546_cbf095dc",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-12T14:29:30Z",
+      "side": 1,
+      "message": "It looks like this wouldn\u0027t work for incomplete types - since there are uses that compare raw ptrs of incomplete types with Members. Doing something like\n  static_assert(IsMemberOrMixin\u003cT\u003e || IsIncomplete\u003cT\u003e);\ncould help, however it\u0027s tricky and may be prone to ODR violations. Not sure if it\u0027s worth it overall",
+      "parentUuid": "1f34bbd8_c4ce5247",
       "range": {
         "startLine": 452,
         "startChar": 19,
