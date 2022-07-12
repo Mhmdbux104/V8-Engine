@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bcbe88_7ad0cf78",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-12T08:50:34Z",
+      "side": 1,
+      "message": "I forgot what I was reviewing exactly :P but the check during heap verification seems good enough!",
+      "parentUuid": "2a5caa01_e178acb1",
+      "range": {
+        "startLine": 460,
+        "startChar": 38,
+        "endLine": 460,
+        "endChar": 73
+      },
+      "revId": "7a5c742c25a644b27ccb9a96fae017dcc1402f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b81af79b_3211e58e",
