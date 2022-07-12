@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "242469dc_dff53d9a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c47a81_47a5d6c9",
+      "range": {
+        "startLine": 265,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69123d6c_3a9cea21",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-07-12T12:25:27Z",
       "side": 1,
       "message": "Here too, drop all this and move `case kNoneCode:` after line 328.",
+      "range": {
+        "startLine": 441,
+        "startChar": 6,
+        "endLine": 448,
+        "endChar": 59
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf88d5f_67d4e03f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69123d6c_3a9cea21",
       "range": {
         "startLine": 441,
         "startChar": 6,
@@ -157,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e038841d_7ae1d0c7",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6786993e_8cc27be1",
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc88e89b_a1192c71",
@@ -170,6 +236,30 @@
       "writtenOn": "2022-07-12T12:25:27Z",
       "side": 1,
       "message": "Shorter and more efficient: `WASM_CALL_FUNCTION(callee`\n\nAnd then you don\u0027t need the global below (lines 1832-1834).",
+      "range": {
+        "startLine": 1829,
+        "startChar": 9,
+        "endLine": 1829,
+        "endChar": 44
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44dc193_b5cbcb14",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc88e89b_a1192c71",
       "range": {
         "startLine": 1829,
         "startChar": 9,
@@ -203,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "596e0340_a1ca63a0",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca352691_beb4d41b",
+      "range": {
+        "startLine": 1837,
+        "startChar": 32,
+        "endLine": 1837,
+        "endChar": 47
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c27773_c42c0ac7",
@@ -226,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0374feb1_8ca635f2",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "OK, will change it. My comment was based on \"RuntimeError: dereferencing a null pointer\", so from a Wasm perspective it is reported as an attempt to dereference a null pointer.",
+      "parentUuid": "92c27773_c42c0ac7",
+      "range": {
+        "startLine": 1847,
+        "startChar": 21,
+        "endLine": 1847,
+        "endChar": 56
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b9d006c_dea7a37d",
@@ -239,6 +377,30 @@
       "writtenOn": "2022-07-12T12:25:27Z",
       "side": 1,
       "message": "nit: I\u0027d save some boilerplate here by merging all these tests:\n```\nWASM_COMPILED_EXEC_TEST(CastNullRef) {\n  WasmGCTester tester(execution_tier);\n  byte f_func \u003d tester.DefineFunction(...);\n  byte f_nonnull \u003d tester.DefineFunction(...);\n  ...\n  tester.CheckHasThrown(f_func);\n  tester.CheckHasThrown(f_nonnull);\n  ...\n}\n```",
+      "range": {
+        "startLine": 1851,
+        "startChar": 0,
+        "endLine": 1852,
+        "endChar": 38
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c1abb1_6c61b32f",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b9d006c_dea7a37d",
       "range": {
         "startLine": 1851,
         "startChar": 0,
@@ -307,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b6e241_e8ecb808",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Agree, I deleted it.",
+      "parentUuid": "7791cece_3d0ac63c",
+      "range": {
+        "startLine": 1904,
+        "startChar": 0,
+        "endLine": 1914,
+        "endChar": 1
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eb474e2_ce3d1ecd",
@@ -320,6 +506,30 @@
       "writtenOn": "2022-07-12T12:25:27Z",
       "side": 1,
       "message": "I think `INTERSECTION(kWasmEqRef, kWasmFuncRef, kWasmNullRef)` should also hold now.",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 16
+      },
+      "revId": "418f6a1616293ad1984e31eaa7b4f379354123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c36b7b_7c9b5ce0",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-12T15:35:10Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve added it to the intersection implementation. As that got more unreadable, I transformed the ternary operators into ifs.",
+      "parentUuid": "0eb474e2_ce3d1ecd",
       "range": {
         "startLine": 368,
         "startChar": 4,
