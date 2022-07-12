@@ -13,7 +13,7 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/allocation-stats.h"
-#include "src/heap/basic-memory-chunk.h"
+#include "src/heap/basic-memory-chunk-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/read-only-heap.h"
@@ -421,29 +421,32 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
  public:
   ReadOnlySpaceObjectIterator(const Heap* heap, const ReadOnlySpace* space,
                               BasicMemoryChunk* chunk)
-      : cur_addr_(chunk->area_start()),
-        cur_end_(chunk->area_end()),
-        space_(space) {}
+      : space_(space) {
+    ObjectRange cur_range(heap->isolate(), chunk);
+    cur_iter_ = cur_range.begin();
+    cur_end_ = cur_range.end();
+  }
 
   // Advance to the next object, skipping free spaces and other fillers and
   // skipping the special garbage section of which there is one per space.
   // Returns a null object when the iteration has ended.
   HeapObject Next() override {
-    while (cur_addr_ != cur_end_) {
-      if (cur_addr_ == space_->top() && cur_addr_ != space_->limit()) {
-        cur_addr_ = space_->limit();
+    while (cur_iter_ != cur_end_) {
+      if (cur_iter_.base() == space_->top() &&
+          cur_iter_.base() != space_->limit()) {
+        // !!! cur_iter_ = space_->limit();
+        ++cur_iter_;
+        DCHECK_EQ(cur_iter_.base(), space_->limit());
         continue;
       }
-      HeapObject obj = HeapObject::FromAddress(cur_addr_);
-      const int obj_size = obj.Size();
-      cur_addr_ += obj_size;
-      DCHECK_LE(cur_addr_, cur_end_);
+      HeapObject obj(*cur_iter_++);
+      DCHECK_LE(cur_iter_.base(), cur_end_.base());
       if (!obj.IsFreeSpaceOrFiller()) {
         if (obj.IsCode()) {
           DCHECK(Code::cast(obj).is_builtin());
-          DCHECK_CODEOBJECT_SIZE(obj_size, space_);
+          DCHECK_CODEOBJECT_SIZE(obj.Size(), space_);
         } else {
-          DCHECK_OBJECT_SIZE(obj_size);
+          DCHECK_OBJECT_SIZE(obj.Size());
         }
         return obj;
       }
@@ -451,8 +454,8 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
     return HeapObject();
   }
 
-  Address cur_addr_;  // Current iteration point.
-  Address cur_end_;   // End iteration point.
+  ObjectRange::iterator cur_iter_;  // Current iteration point.
+  ObjectRange::iterator cur_end_;   // End iteration point.
   const ReadOnlySpace* const space_;
 };
 }  // namespace
