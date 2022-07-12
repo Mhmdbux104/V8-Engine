@@ -33,6 +33,24 @@
       "message": "as usual, LGTM ;)",
       "revId": "de26d8456a919f1175c5c642c69ce36d60ad8f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8334130f_095afc92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-12T15:59:50Z",
+      "side": 1,
+      "message": "Thanks!\nhttps://crrev.com/c/3758064 still needs your LGTM before we can reland this :)",
+      "parentUuid": "14fe3e7c_98b0329d",
+      "revId": "de26d8456a919f1175c5c642c69ce36d60ad8f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
