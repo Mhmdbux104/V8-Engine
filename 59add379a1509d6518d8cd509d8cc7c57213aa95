@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98224e4b_02a13897",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-12T18:36:40Z",
+      "side": 1,
+      "message": "The fact that this operation uses all three of BigInt, int64_t, and double seems fragile to me. I think I see why it does, but it might be helpful to  if there were comments whenever we switch between the representations to explain why we\u0027re doing that switch. Curious for your thoughts here.",
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377a5e41_0688a5da",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15392,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-12T18:36:40Z",
+      "side": 1,
+      "message": "Typo: s/differene_ns/difference_ns/",
+      "range": {
+        "startLine": 15392,
+        "startChar": 19,
+        "endLine": 15392,
+        "endChar": 31
+      },
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
