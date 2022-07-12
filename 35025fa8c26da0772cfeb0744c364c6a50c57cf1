@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b2a15d_dd7b837f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-12T10:37:55Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250fa435_c36eb170",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-12T10:37:55Z",
+      "side": 1,
+      "message": "not sure if this is a good way to go about this. Can someone suggest a better refactoring? maybe I can do it here or in a separate CL",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 60
+      },
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
