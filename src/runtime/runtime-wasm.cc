@@ -1235,5 +1235,60 @@ RUNTIME_FUNCTION(Runtime_WasmStringAsWtf8) {
   return *array;
 }
 
+RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(6, args.length());
+  HandleScope scope(isolate);
+  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  uint32_t policy_value = args.positive_smi_value_at(1);
+  Handle<ByteArray> array(ByteArray::cast(args[2]), isolate);
+  uint32_t addr = NumberToUint32(args[3]);
+  uint32_t start = NumberToUint32(args[4]);
+  uint32_t end = NumberToUint32(args[5]);
+
+  DCHECK(policy_value <= wasm::kLastWtf8Policy);
+  DCHECK_LE(start, end);
+  DCHECK(base::IsInBounds<size_t>(start, end - start, array->length()));
+
+  auto policy = static_cast<wasm::StringRefWtf8Policy>(policy_value);
+
+  if (!base::IsInBounds<size_t>(addr, end - start, instance.memory_size())) {
+    return ThrowWasmError(isolate, MessageTemplate::kWasmTrapMemOutOfBounds);
+  }
+
+  byte* memory_start = reinterpret_cast<byte*>(instance.memory_start());
+  const byte* src =
+      reinterpret_cast<const byte*>(array->GetDataStartAddress() + start);
+  byte* dst = memory_start + addr;
+  size_t length = end - start;
+
+  std::vector<size_t> surrogates;
+  if (policy != wasm::kWtf8PolicyAccept) {
+    unibrow::Wtf8::ScanForSurrogates({src, length}, &surrogates);
+    if (policy == wasm::kWtf8PolicyReject && !surrogates.empty()) {
+      return ThrowWasmError(isolate,
+                            MessageTemplate::kWasmTrapStringIsolatedSurrogate);
+    }
+  }
+
+  size_t written = 0;
+  for (size_t surrogate : surrogates) {
+    DCHECK_LT(surrogate, length);
+    DCHECK_EQ(policy, wasm::kWtf8PolicyReplace);
+    if (written < surrogate) {
+      MemCopy(dst + written, src + written, surrogate - written);
+    }
+    unibrow::Utf8::Encode(reinterpret_cast<char*>(dst + surrogate),
+                          unibrow::Utf8::kBadChar, 0, false);
+    written = surrogate + unibrow::Utf16::kUtf8BytesToCodeASurrogate;
+  }
+  if (written < length) {
+    MemCopy(dst + written, src + written, length - written);
+  }
+
+  // Unused.
+  return Smi(0);
+}
+
 }  // namespace internal
 }  // namespace v8
