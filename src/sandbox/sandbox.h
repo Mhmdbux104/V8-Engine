@@ -67,8 +67,10 @@ class V8_EXPORT_PRIVATE Sandbox {
    * partially-reserved sandbox. In that case, a smaller virtual address space
    * reservation will be used and an EmulatedVirtualAddressSubspace instance
    * will be created on top of it to back the sandbox.
+   * If not enough memory can be allocated for even a partially-reserved
+   * sandbox, then this method will cause on OOM crash.
    */
-  bool Initialize(v8::VirtualAddressSpace* vas);
+  void Initialize(v8::VirtualAddressSpace* vas);
 
   /**
    * Disable this sandbox.
