@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1baa49c_104aa4be",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T16:29:42Z",
+      "side": 1,
+      "message": "IMHO it should be okay to have them relaxed, because we anyways have a write barrier so the GC doesn\u0027t care about ordering in the marker.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-array-buffer-inl.h;drc\u003d843911a994428b40537550f48b52d0d58cf08dd3;bpv\u003d1;bpt\u003d1;l\u003d114\n\n\nThe GC doesn\u0027t need acq/rel but since this is called through `Attach()`, maybe that\u0027s used as publishing store for SABs?",
+      "parentUuid": "4eb755ca_5b56828c",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27584551_ec8a6df8",
         "filename": "src/objects/js-array-buffer-inl.h",
         "patchSetId": 3
