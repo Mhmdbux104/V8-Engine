@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5701e143_63ef03c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T22:40:50Z",
+      "side": 1,
+      "message": "lgtm, though would like to know about the question below.",
+      "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a5723f_3f68cc18",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-12T22:40:50Z",
+      "side": 1,
+      "message": "This comment needs to be updated now since we\u0027re only zeroing the remainder of the last committed page instead of the difference between the old `byte_length_` and the `new_byte_length`. I think this means we\u0027re now depending on both this `memset` for the remainder of the last page as well as decommitted pages being zeroed-on-demand. I *think* we already depend on zeroed-on-demand pages on all our platforms, but it\u0027d be good to double check.",
+      "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
