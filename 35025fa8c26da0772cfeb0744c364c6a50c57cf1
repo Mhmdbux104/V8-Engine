@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce9fc06a_8225e268",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T13:31:35Z",
+      "side": 1,
+      "message": "Note that this is not technically a deep copy. Maybe call it dictLevel1Copy or similar? For deep you\u0027d need to recursively call dictDeepCopy on each of the contained elements, e.g. the dict(v) below.",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250fa435_c36eb170",
         "filename": "lib/lib.star",
         "patchSetId": 4
@@ -31,6 +54,30 @@
       "writtenOn": "2022-07-12T10:37:55Z",
       "side": 1,
       "message": "not sure if this is a good way to go about this. Can someone suggest a better refactoring? maybe I can do it here or in a separate CL",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 60
+      },
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a068ee_76aad7cc",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T13:31:35Z",
+      "side": 1,
+      "message": "Separate CL is fine. In this CL I think we reached a state with the bugs in the generation being fixed.",
+      "parentUuid": "250fa435_c36eb170",
       "range": {
         "startLine": 553,
         "startChar": 0,

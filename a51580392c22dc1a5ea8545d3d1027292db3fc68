@@ -228,6 +228,30 @@
       },
       "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38abffdb_15abc74d",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-12T13:31:35Z",
+      "side": 1,
+      "message": "The typo, s/tiggering/triggering",
+      "parentUuid": "da061896_a7eddcce",
+      "range": {
+        "startLine": 368,
+        "startChar": 12,
+        "endLine": 368,
+        "endChar": 36
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
