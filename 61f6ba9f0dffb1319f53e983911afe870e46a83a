@@ -33,6 +33,57 @@
       "message": "I know folks have been OOO so this is a soft ping: but would like to land this soon so can move forward with origin trial preparations. 😊",
       "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878d9747_d02f46b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-12T12:43:25Z",
+      "side": 1,
+      "message": "Awesome work, LGTM!",
+      "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f81f55_b5ae53a9",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-12T12:43:25Z",
+      "side": 1,
+      "message": "Nit: anyway",
+      "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56155c5_e14a5bc7",
+        "filename": "test/mjsunit/shared-memory/condition.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-12T12:43:25Z",
+      "side": 1,
+      "message": "Nit: Doesn\u0027t this already throw in AtomicsMutexLock?",
+      "revId": "61f6ba9f0dffb1319f53e983911afe870e46a83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
