@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66086afc_df366a51",
+        "filename": "src/builtins/riscv32/builtins-riscv32.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-12T05:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778120f8_b05e7fdb",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "fdc04dbc2cf6018f39d49591366139caa8a83d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f8e97a_8bdc978f",
