@@ -449,6 +449,10 @@ ConcurrentMarking::ConcurrentMarking(Heap* heap,
   // Concurrent marking requires atomic object field writes.
   CHECK(!FLAG_concurrent_marking);
 #endif
+  task_state_.reserve(FLAG_concurrent_marking_max_worker_num + 1);
+  for (int i = 0; i <= FLAG_concurrent_marking_max_worker_num; ++i) {
+    task_state_.emplace_back();
+  }
 }
 
 void ConcurrentMarking::Run(JobDelegate* delegate,
@@ -585,7 +589,7 @@ size_t ConcurrentMarking::GetMaxConcurrency(size_t worker_count) {
   for (auto& worklist : marking_worklists_->context_worklists())
     marking_items += worklist.worklist->Size();
   return std::min<size_t>(
-      kMaxTasks,
+      FLAG_concurrent_marking_max_worker_num,
       worker_count +
           std::max<size_t>({marking_items,
                             weak_objects_->discovered_ephemerons.Size(),
@@ -645,7 +649,7 @@ bool ConcurrentMarking::IsStopped() {
 
 void ConcurrentMarking::FlushNativeContexts(NativeContextStats* main_stats) {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  for (int i = 1; i <= kMaxTasks; i++) {
+  for (size_t i = 1; i < task_state_.size(); i++) {
     main_stats->Merge(task_state_[i].native_context_stats);
     task_state_[i].native_context_stats.Clear();
   }
@@ -654,7 +658,7 @@ void ConcurrentMarking::FlushNativeContexts(NativeContextStats* main_stats) {
 void ConcurrentMarking::FlushMemoryChunkData(
     NonAtomicMarkingState* marking_state) {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  for (int i = 1; i <= kMaxTasks; i++) {
+  for (size_t i = 1; i < task_state_.size(); i++) {
     MemoryChunkDataMap& memory_chunk_data = task_state_[i].memory_chunk_data;
     for (auto& pair : memory_chunk_data) {
       // ClearLiveness sets the live bytes to zero.
@@ -677,7 +681,7 @@ void ConcurrentMarking::FlushMemoryChunkData(
 
 void ConcurrentMarking::ClearMemoryChunkData(MemoryChunk* chunk) {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  for (int i = 1; i <= kMaxTasks; i++) {
+  for (size_t i = 1; i < task_state_.size(); i++) {
     auto it = task_state_[i].memory_chunk_data.find(chunk);
     if (it != task_state_[i].memory_chunk_data.end()) {
       it->second.live_bytes = 0;
@@ -688,7 +692,7 @@ void ConcurrentMarking::ClearMemoryChunkData(MemoryChunk* chunk) {
 
 size_t ConcurrentMarking::TotalMarkedBytes() {
   size_t result = 0;
-  for (int i = 1; i <= kMaxTasks; i++) {
+  for (size_t i = 1; i < task_state_.size(); i++) {
     result +=
         base::AsAtomicWord::Relaxed_Load<size_t>(&task_state_[i].marked_bytes);
   }
