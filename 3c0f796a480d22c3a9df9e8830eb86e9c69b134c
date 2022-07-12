@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b233f2a6_b5cb2125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "I think this is looking good now. I think we should try to clean up the tangling between PagedSpace and the old generation GC (e.g. marking limits) but we can do that as a follow up.",
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137e3212_729b371a",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "nit: mask",
+      "range": {
+        "startLine": 188,
+        "startChar": 38,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74b5847_8299b03f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "nit: let\u0027s introduce a variable for this here.",
+      "range": {
+        "startLine": 981,
+        "startChar": 37,
+        "endLine": 981,
+        "endChar": 52
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87b041a_c15c442a",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "can this be inlined in `TryExpand()` below? Both calls actually may fail to expand, so the naming feels a little off.",
+      "range": {
+        "startLine": 381,
+        "startChar": 22,
+        "endLine": 381,
+        "endChar": 28
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6d9b2d_128dcc44",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "`TryExpandBackground()`.",
+      "range": {
+        "startLine": 393,
+        "startChar": 59,
+        "endLine": 393,
+        "endChar": 75
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd33ae88_b9b3aa8f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-12T08:07:28Z",
+      "side": 1,
+      "message": "What does this mean? Have you measured this? I\u0027d just keep the revisit sentence.",
+      "range": {
+        "startLine": 1036,
+        "startChar": 5,
+        "endLine": 1036,
+        "endChar": 15
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
