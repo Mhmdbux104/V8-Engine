@@ -261,6 +261,15 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
           return HeapType(HeapType::kBottom);
         }
         return HeapType::from_code(code);
+      case kNoneCode:
+        if (!VALIDATE(enabled.has_gc())) {
+          DecodeError<validate>(
+              decoder, pc,
+              "invalid heap type '%sref', enable with --experimental-wasm-gc",
+              HeapType::from_code(code).name().c_str());
+          return HeapType(HeapType::kBottom);
+        }
+        return HeapType::from_code(code);
       default:
         DecodeError<validate>(decoder, pc, "Unknown heap type %" PRId64,
                               heap_index);
@@ -428,6 +437,15 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
       }
       return kWasmS128;
     }
+    case kNoneCode:
+      if (!VALIDATE(enabled.has_gc())) {
+        DecodeError<validate>(
+            decoder, pc,
+            "invalid value type '%sref', enable with --experimental-wasm-gc",
+            HeapType::from_code(code).name().c_str());
+        return kWasmBottom;
+      }
+      return ValueType::RefNull(HeapType::from_code(code));
     // Although these codes are included in ValueTypeCode, they technically
     // do not correspond to value types and are only used in specific
     // contexts. The caller of this function is responsible for handling them.
