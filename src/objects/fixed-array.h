@@ -191,6 +191,7 @@ class FixedArray
 
   // Garbage collection support.
   static constexpr int SizeFor(int length) {
+    // IS: might need updating to add the padding
     return kHeaderSize + length * kTaggedSize;
   }
 

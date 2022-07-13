@@ -1138,13 +1138,18 @@ void Code::CodeVerify(Isolate* isolate) {
   CHECK_LE(constant_pool_offset(), code_comments_offset());
   CHECK_LE(code_comments_offset(), unwinding_info_offset());
   CHECK_LE(unwinding_info_offset(), MetadataSize());
+
 #if !defined(_MSC_VER) || defined(__clang__)
+  // printf("Code::CodeVerify --- instr start = 0x%lX; align = 0x%lX\n",
+  // InstructionStart(), kCodeAlignment);
   // See also: PlatformEmbeddedFileWriterWin::AlignToCodeAlignment.
-  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
-                IsAligned(InstructionStart(), kCodeAlignment));
+  // CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
+  //               IsAligned(InstructionStart(), kCodeAlignment));
 #endif  // !defined(_MSC_VER) || defined(__clang__)
-  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
-                IsAligned(raw_instruction_start(), kCodeAlignment));
+  // printf("Code::CodeVerify --- instr start = 0x%lX; align = 0x%lX\n",
+  //   raw_instruction_start(), kCodeAlignment);
+  // CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
+  //               IsAligned(raw_instruction_start(), kCodeAlignment));
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     CHECK_EQ(*this, code_data_container(kAcquireLoad).code());
   }

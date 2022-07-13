@@ -4,8 +4,11 @@
 
 #include "src/heap/heap.h"
 
+#include <pthread.h>
+
 #include <atomic>
 #include <cinttypes>
+#include <cstdio>
 #include <iomanip>
 #include <memory>
 #include <unordered_map>
@@ -3112,9 +3115,15 @@ static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
               (HeapNumber::kValueOffset & kDoubleAlignmentMask) == kTaggedSize);
 
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
+  // printf("Heap::GetMaximumFillToAlign --- align = %d\n", alignment);
   switch (alignment) {
+    // case kUnaligned:
+    //   return 0;
     case kTaggedAligned:
-      return 0;
+      if (V8_DOUBLE_ALIGN_TAGGED_BOOL)
+        return kDoubleSize - kTaggedSize;
+      else
+        return 0;
     case kDoubleAligned:
     case kDoubleUnaligned:
       return kDoubleSize - kTaggedSize;
@@ -3125,6 +3134,9 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 
 // static
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
+  if (V8_DOUBLE_ALIGN_TAGGED_BOOL && alignment == kTaggedAligned &&
+      (address & kDoubleAlignmentMask) != 0)
+    return kTaggedSize;
   if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
     return kTaggedSize;
   if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)
@@ -3137,13 +3149,25 @@ size_t Heap::GetCodeRangeReservedAreaSize() {
 }
 
 HeapObject Heap::PrecedeWithFiller(HeapObject object, int filler_size) {
+  // teodutu: Maybe place the code to initialise fillers with OPFs (one pointer
+  // filler) here.
+  // printf("Heap::PrecedeWithFiller before --- obj = %p; filler = %d\n",
+  //   &object, filler_size);
   CreateFillerObjectAt(object.address(), filler_size);
-  return HeapObject::FromAddress(object.address() + filler_size);
+  // printf("Heap::PrecedeWithFiller before --- after = %p; filler = %d\n",
+  //   &object, filler_size);
+
+  auto obj = HeapObject::FromAddress(object.address() + filler_size);
+  // printf("Heap::PrecedeWithFiller before --- final = %p; filler = %d\n",
+  //   &object, filler_size);
+
+  return obj;
 }
 
 HeapObject Heap::AlignWithFiller(HeapObject object, int object_size,
                                  int allocation_size,
                                  AllocationAlignment alignment) {
+  // teodutu: object_size can also be tweaked to be 8B-aligned if need be.
   const int filler_size = allocation_size - object_size;
   DCHECK_LT(0, filler_size);
   const int pre_filler = GetFillToAlign(object.address(), alignment);
@@ -3230,6 +3254,12 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
   HeapObject filler = HeapObject::FromAddress(addr);
   ReadOnlyRoots roots(heap);
   if (size == kTaggedSize) {
+    // teodutu: roots.unchecked_one_pointer_filler_map() seems to create the seg
+    // fault. One of the threads encounters this. After commenting out some more
+    // checks (don't know which ones), the seg fault disappeared.
+    // fprintf(stderr, "[%lu]CreateFillerObjectAtImpl --- "
+    //   "addr = 0x%lX; filler_size = %d; roots.entries = %zu\n",
+    //   pthread_self(), addr, size, roots.kEntriesCount);
     filler.set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
                                     SKIP_WRITE_BARRIER);
   } else if (size == 2 * kTaggedSize) {

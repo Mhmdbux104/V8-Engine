@@ -923,6 +923,9 @@ inline constexpr bool IsSharedAllocationType(AllocationType kind) {
 }
 
 enum AllocationAlignment {
+  // The allocated address is unaligned.
+  // kUnaligned,
+
   // The allocated address is kTaggedSize aligned (this is default for most of
   // the allocations).
   kTaggedAligned,
@@ -1104,6 +1107,7 @@ constexpr int kIeeeDoubleExponentWordOffset = 0;
 
 // Testers for test.
 
+// teodutu: different logic will be needed if tag bits are changed / moved
 #define HAS_SMI_TAG(value) \
   ((static_cast<i::Tagged_t>(value) & ::i::kSmiTagMask) == ::i::kSmiTag)
 

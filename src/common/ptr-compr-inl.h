@@ -45,6 +45,7 @@ V8_INLINE constexpr PtrComprCageBase GetPtrComprCageBaseFromOnHeapAddress(
   return PtrComprCageBase(GetPtrComprCageBaseAddress(address));
 }
 
+// teodutu - this is where compression / decompression happens - C++ size
 // Decompresses smi value.
 V8_INLINE Address DecompressTaggedSigned(Tagged_t raw_value) {
   // For runtime code the upper 32-bits of the Smi value do not matter.

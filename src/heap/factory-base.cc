@@ -7,6 +7,7 @@
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
@@ -1001,7 +1002,9 @@ HeapObject FactoryBase<Impl>::AllocateRawWithImmortalMap(
 template <typename Impl>
 HeapObject FactoryBase<Impl>::AllocateRaw(int size, AllocationType allocation,
                                           AllocationAlignment alignment) {
-  return impl()->AllocateRaw(size, allocation, alignment);
+  auto result = impl()->AllocateRaw(size, allocation, alignment);
+  // printf("align = %d; addr = 0x%lX\n", alignment, result.address());
+  return result;
 }
 
 template <typename Impl>

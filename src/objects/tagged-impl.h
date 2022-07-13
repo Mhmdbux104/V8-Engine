@@ -175,10 +175,11 @@ class TaggedImpl {
 #endif
 
  private:
-  friend class CompressedObjectSlot;
-  friend class FullObjectSlot;
+  // teodutu: Slot = ptr to a tagged value
+  friend class CompressedObjectSlot;  // teodutu: inside V8 heap
+  friend class FullObjectSlot;        // teodutu: outside V8 heap
 
-  StorageType ptr_;
+  StorageType ptr_;  // teodutu: ptr to the object in v8 heap
 };
 
 }  // namespace internal

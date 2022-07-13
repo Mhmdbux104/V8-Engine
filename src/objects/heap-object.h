@@ -5,6 +5,8 @@
 #ifndef V8_OBJECTS_HEAP_OBJECT_H_
 #define V8_OBJECTS_HEAP_OBJECT_H_
 
+#include <cstdio>
+
 #include "src/common/globals.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/objects.h"
@@ -116,6 +118,7 @@ class HeapObject : public Object {
   // Converts an address to a HeapObject pointer.
   static inline HeapObject FromAddress(Address address) {
     DCHECK_TAG_ALIGNED(address);
+    // printf("FromAddress --- addr = 0x%lX\n", address);
     return HeapObject(address + kHeapObjectTag);
   }
 

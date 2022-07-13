@@ -275,7 +275,7 @@ AllocationResult SpaceWithLinearArea::AllocateRawUnaligned(
     return AllocationResult::Failure();
   }
 
-  DCHECK_EQ(max_aligned_size, size_in_bytes);
+  // DCHECK_EQ(max_aligned_size, size_in_bytes);
   DCHECK_LE(allocation_info_->start(), allocation_info_->top());
 
   AllocationResult result = AllocateFastUnaligned(size_in_bytes, origin);

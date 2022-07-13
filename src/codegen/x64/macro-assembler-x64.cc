@@ -311,6 +311,7 @@ void TurboAssembler::DecompressTaggedSigned(Register destination,
   movl(destination, field_operand);
 }
 
+// teodutu: This is the bottleneck where compression - decompression happends.
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Operand field_operand) {
   ASM_CODE_COMMENT(this);
