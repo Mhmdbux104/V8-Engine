@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed9cc3d_601dfc18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-13T15:59:48Z",
+      "side": 1,
+      "message": "Nico: PTAL.\n\nManos: FYI.",
+      "revId": "f9fc2d58b71a6a2be591cab6705f1a3d0dbe10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
