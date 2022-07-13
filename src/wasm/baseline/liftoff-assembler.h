@@ -138,6 +138,7 @@ class LiftoffAssembler : public TurboAssembler {
           i32_const_(i32_const),
           spill_offset_(offset) {
       DCHECK(kind_ == kI32 || kind_ == kI64);
+      DCHECK_LT(0, offset);
     }
 
     bool is_stack() const { return loc_ == kStack; }
@@ -161,8 +162,14 @@ class LiftoffAssembler : public TurboAssembler {
                            : WasmValue(int64_t{i32_const_});
     }
 
-    int offset() const { return spill_offset_; }
-    void set_offset(int offset) { spill_offset_ = offset; }
+    int offset() const {
+      V8_ASSUME(spill_offset_ > 0);
+      return spill_offset_;
+    }
+    void set_offset(int offset) {
+      DCHECK_LT(0, spill_offset_);
+      spill_offset_ = offset;
+    }
 
     Register gp_reg() const { return reg().gp(); }
     DoubleRegister fp_reg() const { return reg().fp(); }
