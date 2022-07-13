@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34efb7f4_60012e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-13T21:41:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "89a2175ad8143b65647b6c560d9b2469dfb58754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152c35a1_c42c88f4",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-07-13T21:30:29Z",
       "side": 1,
       "message": "Do we need to cast properly here as well? I am not sure what \u003c\u003d is supposed to mean with mixin pointers.",
+      "range": {
+        "startLine": 668,
+        "startChar": 17,
+        "endLine": 668,
+        "endChar": 30
+      },
+      "revId": "89a2175ad8143b65647b6c560d9b2469dfb58754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c135d95_911490cb",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-13T21:41:01Z",
+      "side": 1,
+      "message": "Actully no, the pointers should be of same type % const. I\u0027ve added static_asserts to catch that.",
+      "parentUuid": "152c35a1_c42c88f4",
       "range": {
         "startLine": 668,
         "startChar": 17,
