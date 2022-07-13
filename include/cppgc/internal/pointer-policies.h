@@ -27,11 +27,11 @@ class WeakMemberTag;
 class UntracedMemberTag;
 
 struct DijkstraWriteBarrierPolicy {
-  V8_INLINE static void InitializingBarrier(const void*, const void*) {
+  static void InitializingBarrier(const void*, const void*) {
     // Since in initializing writes the source object is always white, having no
     // barrier doesn't break the tri-color invariant.
   }
-  V8_INLINE static void AssigningBarrier(const void* slot, const void* value) {
+  static void AssigningBarrier(const void* slot, const void* value) {
     WriteBarrier::Params params;
     switch (WriteBarrier::GetWriteBarrierType(slot, value, params)) {
       case WriteBarrier::Type::kGenerational:
@@ -48,8 +48,8 @@ struct DijkstraWriteBarrierPolicy {
 };
 
 struct NoWriteBarrierPolicy {
-  V8_INLINE static void InitializingBarrier(const void*, const void*) {}
-  V8_INLINE static void AssigningBarrier(const void*, const void*) {}
+  static void InitializingBarrier(const void*, const void*) {}
+  static void AssigningBarrier(const void*, const void*) {}
 };
 
 class V8_EXPORT SameThreadEnabledCheckingPolicyBase {
@@ -90,7 +90,7 @@ class V8_EXPORT SameThreadEnabledCheckingPolicy
 
 class DisabledCheckingPolicy {
  protected:
-  V8_INLINE void CheckPointer(const void*) {}
+  void CheckPointer(const void*) {}
 };
 
 #ifdef DEBUG

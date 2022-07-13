@@ -143,8 +143,8 @@ class RawPointer final {
  public:
   using Storage = uintptr_t;
 
-  V8_INLINE RawPointer() : ptr_(nullptr) {}
-  V8_INLINE explicit RawPointer(const void* ptr) : ptr_(ptr) {}
+  RawPointer() : ptr_(nullptr) {}
+  explicit RawPointer(const void* ptr) : ptr_(ptr) {}
 
   V8_INLINE const void* Load() const { return ptr_; }
   V8_INLINE const void* LoadAtomic() const {
@@ -184,34 +184,32 @@ class MemberBase {
 
   struct AtomicInitializerTag {};
 
-  V8_INLINE MemberBase() = default;
-  V8_INLINE explicit MemberBase(const void* value) : raw_(value) {}
-  V8_INLINE MemberBase(const void* value, AtomicInitializerTag) {
-    SetRawAtomic(value);
-  }
+  MemberBase() = default;
+  explicit MemberBase(const void* value) : raw_(value) {}
+  MemberBase(const void* value, AtomicInitializerTag) { SetRawAtomic(value); }
 
-  V8_INLINE explicit MemberBase(RawStorage raw) : raw_(raw) {}
-  V8_INLINE explicit MemberBase(std::nullptr_t) : raw_(nullptr) {}
-  V8_INLINE explicit MemberBase(SentinelPointer s) : raw_(s) {}
+  explicit MemberBase(RawStorage raw) : raw_(raw) {}
+  explicit MemberBase(std::nullptr_t) : raw_(nullptr) {}
+  explicit MemberBase(SentinelPointer s) : raw_(s) {}
 
-  V8_INLINE const void** GetRawSlot() const {
+  const void** GetRawSlot() const {
     return reinterpret_cast<const void**>(const_cast<MemberBase*>(this));
   }
-  V8_INLINE const void* GetRaw() const { return raw_.Load(); }
-  V8_INLINE void SetRaw(void* value) { raw_.Store(value); }
+  const void* GetRaw() const { return raw_.Load(); }
+  void SetRaw(void* value) { raw_.Store(value); }
 
-  V8_INLINE const void* GetRawAtomic() const { return raw_.LoadAtomic(); }
-  V8_INLINE void SetRawAtomic(const void* value) { raw_.StoreAtomic(value); }
+  const void* GetRawAtomic() const { return raw_.LoadAtomic(); }
+  void SetRawAtomic(const void* value) { raw_.StoreAtomic(value); }
 
-  V8_INLINE RawStorage GetRawStorage() const { return raw_; }
-  V8_INLINE void SetRawStorageAtomic(RawStorage other) {
+  RawStorage GetRawStorage() const { return raw_; }
+  void SetRawStorageAtomic(RawStorage other) {
     reinterpret_cast<std::atomic<RawStorage>&>(raw_).store(
         other, std::memory_order_relaxed);
   }
 
-  V8_INLINE bool IsCleared() const { return raw_.IsCleared(); }
+  bool IsCleared() const { return raw_.IsCleared(); }
 
-  V8_INLINE void ClearFromGC() const { raw_.Clear(); }
+  void ClearFromGC() const { raw_.Clear(); }
 
  private:
   mutable RawStorage raw_;
@@ -224,46 +222,40 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
  public:
   using PointeeType = T;
 
-  V8_INLINE constexpr BasicMember() = default;
-  V8_INLINE constexpr BasicMember(std::nullptr_t) {}           // NOLINT
-  V8_INLINE BasicMember(SentinelPointer s) : MemberBase(s) {}  // NOLINT
-  V8_INLINE BasicMember(T* raw) : MemberBase(raw) {            // NOLINT
+  constexpr BasicMember() = default;
+  constexpr BasicMember(std::nullptr_t) {}           // NOLINT
+  BasicMember(SentinelPointer s) : MemberBase(s) {}  // NOLINT
+  BasicMember(T* raw) : MemberBase(raw) {            // NOLINT
     InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
-  V8_INLINE BasicMember(T& raw)  // NOLINT
-      : BasicMember(&raw) {}
-
+  BasicMember(T& raw) : BasicMember(&raw) {}  // NOLINT
   // Atomic ctor. Using the AtomicInitializerTag forces BasicMember to
   // initialize using atomic assignments. This is required for preventing
   // data races with concurrent marking.
   using AtomicInitializerTag = MemberBase::AtomicInitializerTag;
-  V8_INLINE BasicMember(std::nullptr_t, AtomicInitializerTag atomic)
+  BasicMember(std::nullptr_t, AtomicInitializerTag atomic)
       : MemberBase(nullptr, atomic) {}
-  V8_INLINE BasicMember(SentinelPointer s, AtomicInitializerTag atomic)
+  BasicMember(SentinelPointer s, AtomicInitializerTag atomic)
       : MemberBase(s, atomic) {}
-  V8_INLINE BasicMember(T* raw, AtomicInitializerTag atomic)
-      : MemberBase(raw, atomic) {
+  BasicMember(T* raw, AtomicInitializerTag atomic) : MemberBase(raw, atomic) {
     InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
-  V8_INLINE BasicMember(T& raw, AtomicInitializerTag atomic)
+  BasicMember(T& raw, AtomicInitializerTag atomic)
       : BasicMember(&raw, atomic) {}
-
   // Copy ctor.
-  V8_INLINE BasicMember(const BasicMember& other)
-      : BasicMember(other.GetRawStorage()) {}
+  BasicMember(const BasicMember& other) : BasicMember(other.GetRawStorage()) {}
   // Allow heterogeneous construction.
   template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
             typename OtherCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember(  // NOLINT
+  BasicMember(  // NOLINT
       const BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
                         OtherCheckingPolicy>& other)
       : BasicMember(other.GetRawStorage()) {}
-
   // Move ctor.
-  V8_INLINE BasicMember(BasicMember&& other) noexcept
+  BasicMember(BasicMember&& other) noexcept
       : BasicMember(other.GetRawStorage()) {
     other.Clear();
   }
@@ -271,38 +263,36 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
   template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
             typename OtherCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember(BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
-                                    OtherCheckingPolicy>&& other) noexcept
+  BasicMember(BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
+                          OtherCheckingPolicy>&& other) noexcept
       : BasicMember(other.GetRawStorage()) {
     other.Clear();
   }
-
   // Construction from Persistent.
   template <typename U, typename PersistentWeaknessPolicy,
             typename PersistentLocationPolicy,
             typename PersistentCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember(const BasicPersistent<U, PersistentWeaknessPolicy,
-                                              PersistentLocationPolicy,
-                                              PersistentCheckingPolicy>& p)
+  BasicMember(const BasicPersistent<U, PersistentWeaknessPolicy,
+                                    PersistentLocationPolicy,
+                                    PersistentCheckingPolicy>& p)
       : BasicMember(p.Get()) {}
 
   // Copy assignment.
-  V8_INLINE BasicMember& operator=(const BasicMember& other) {
+  BasicMember& operator=(const BasicMember& other) {
     return operator=(other.GetRawStorage());
   }
   // Allow heterogeneous copy assignment.
   template <typename U, typename OtherWeaknessTag, typename OtherBarrierPolicy,
             typename OtherCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember& operator=(
+  BasicMember& operator=(
       const BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
                         OtherCheckingPolicy>& other) {
     return operator=(other.GetRawStorage());
   }
-
   // Move assignment.
-  V8_INLINE BasicMember& operator=(BasicMember&& other) noexcept {
+  BasicMember& operator=(BasicMember&& other) noexcept {
     operator=(other.GetRawStorage());
     other.Clear();
     return *this;
@@ -311,60 +301,56 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
   template <typename U, typename OtherWeaknessTag, typename OtherBarrierPolicy,
             typename OtherCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember& operator=(
-      BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
-                  OtherCheckingPolicy>&& other) noexcept {
+  BasicMember& operator=(BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
+                                     OtherCheckingPolicy>&& other) noexcept {
     operator=(other.GetRawStorage());
     other.Clear();
     return *this;
   }
-
   // Assignment from Persistent.
   template <typename U, typename PersistentWeaknessPolicy,
             typename PersistentLocationPolicy,
             typename PersistentCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  V8_INLINE BasicMember& operator=(
+  BasicMember& operator=(
       const BasicPersistent<U, PersistentWeaknessPolicy,
                             PersistentLocationPolicy, PersistentCheckingPolicy>&
           other) {
     return operator=(other.Get());
   }
-
-  V8_INLINE BasicMember& operator=(T* other) {
+  BasicMember& operator=(T* other) {
     SetRawAtomic(other);
     AssigningWriteBarrier();
     this->CheckPointer(Get());
     return *this;
   }
-
-  V8_INLINE BasicMember& operator=(std::nullptr_t) {
+  BasicMember& operator=(std::nullptr_t) {
     Clear();
     return *this;
   }
-  V8_INLINE BasicMember& operator=(SentinelPointer s) {
+  BasicMember& operator=(SentinelPointer s) {
     SetRawAtomic(s);
     return *this;
   }
 
   template <typename OtherWeaknessTag, typename OtherBarrierPolicy,
             typename OtherCheckingPolicy>
-  V8_INLINE void Swap(BasicMember<T, OtherWeaknessTag, OtherBarrierPolicy,
-                                  OtherCheckingPolicy>& other) {
+  void Swap(BasicMember<T, OtherWeaknessTag, OtherBarrierPolicy,
+                        OtherCheckingPolicy>& other) {
     auto tmp = GetRawStorage();
     *this = other;
     other = tmp;
   }
 
-  V8_INLINE explicit operator bool() const { return !IsCleared(); }
-  V8_INLINE operator T*() const { return Get(); }
-  V8_INLINE T* operator->() const { return Get(); }
-  V8_INLINE T& operator*() const { return *Get(); }
+  explicit operator bool() const { return !IsCleared(); }
+  operator T*() const { return Get(); }
+  T* operator->() const { return Get(); }
+  T& operator*() const { return *Get(); }
 
   // CFI cast exemption to allow passing SentinelPointer through T* and support
   // heterogeneous assignments between different Member and Persistent handles
   // based on their actual types.
-  V8_INLINE V8_CLANG_NO_SANITIZE("cfi-unrelated-cast") T* Get() const {
+  V8_CLANG_NO_SANITIZE("cfi-unrelated-cast") T* Get() const {
     // Executed by the mutator, hence non atomic load.
     //
     // The const_cast below removes the constness from MemberBase storage. The
@@ -373,45 +359,45 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
     return static_cast<T*>(const_cast<void*>(MemberBase::GetRaw()));
   }
 
-  V8_INLINE void Clear() { SetRawStorageAtomic(RawStorage{}); }
+  void Clear() { SetRawStorageAtomic(RawStorage{}); }
 
-  V8_INLINE T* Release() {
+  T* Release() {
     T* result = Get();
     Clear();
     return result;
   }
 
-  V8_INLINE const T** GetSlotForTesting() const {
+  const T** GetSlotForTesting() const {
     return reinterpret_cast<const T**>(GetRawSlot());
   }
 
  private:
-  V8_INLINE explicit BasicMember(RawStorage raw) : MemberBase(raw) {
+  explicit BasicMember(RawStorage raw) : MemberBase(raw) {
     InitializingWriteBarrier();
     this->CheckPointer(Get());
   }
 
-  V8_INLINE BasicMember& operator=(RawStorage other) {
+  BasicMember& operator=(RawStorage other) {
     SetRawStorageAtomic(other);
     AssigningWriteBarrier();
     this->CheckPointer(Get());
     return *this;
   }
 
-  V8_INLINE const T* GetRawAtomic() const {
+  const T* GetRawAtomic() const {
     return static_cast<const T*>(MemberBase::GetRawAtomic());
   }
 
-  V8_INLINE void InitializingWriteBarrier() const {
+  void InitializingWriteBarrier() const {
     WriteBarrierPolicy::InitializingBarrier(GetRawSlot(), GetRaw());
   }
-  V8_INLINE void AssigningWriteBarrier() const {
+  void AssigningWriteBarrier() const {
     WriteBarrierPolicy::AssigningBarrier(GetRawSlot(), GetRaw());
   }
 
-  V8_INLINE void ClearFromGC() const { MemberBase::ClearFromGC(); }
+  void ClearFromGC() const { MemberBase::ClearFromGC(); }
 
-  V8_INLINE T* GetFromGC() const { return Get(); }
+  T* GetFromGC() const { return Get(); }
 
   friend class cppgc::Visitor;
   template <typename U>
@@ -432,22 +418,20 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
 template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
           typename CheckingPolicy1, typename T2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2>
-V8_INLINE bool operator==(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1>&
-        member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2>&
-        member2) {
+bool operator==(const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1,
+                                  CheckingPolicy1>& member1,
+                const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2,
+                                  CheckingPolicy2>& member2) {
   return member1.GetRawStorage() == member2.GetRawStorage();
 }
 
 template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
           typename CheckingPolicy1, typename T2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2>
-V8_INLINE bool operator!=(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1>&
-        member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2>&
-        member2) {
+bool operator!=(const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1,
+                                  CheckingPolicy1>& member1,
+                const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2,
+                                  CheckingPolicy2>& member2) {
   return !(member1 == member2);
 }
 
