@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3061c21f_da364e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-13T10:59:51Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "4305169ce2b1129bf1692b4f3a89418d6f0f424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce90d93_61ea37f1",
@@ -20,6 +37,64 @@
         "endLine": 7,
         "endChar": 35
       },
+      "revId": "4305169ce2b1129bf1692b4f3a89418d6f0f424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4371a698_65701934",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-13T10:59:51Z",
+      "side": 1,
+      "message": "Will you remove it?",
+      "parentUuid": "0ce90d93_61ea37f1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "4305169ce2b1129bf1692b4f3a89418d6f0f424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8faf485_7152c8c6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-13T10:59:51Z",
+      "side": 1,
+      "message": "This could be just a \n  cmp_tagged(with, RootAsOperand(index));",
+      "revId": "4305169ce2b1129bf1692b4f3a89418d6f0f424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "221c1a69_90093b3f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-13T10:59:51Z",
+      "side": 1,
+      "message": "Ditto.",
       "revId": "4305169ce2b1129bf1692b4f3a89418d6f0f424c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
