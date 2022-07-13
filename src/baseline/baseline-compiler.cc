@@ -1925,35 +1925,20 @@ void BaselineCompiler::VisitCreateRestParameter() {
 }
 
 void BaselineCompiler::VisitJumpLoop() {
-  Label osr_not_armed;
-  {
-    ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
-    using D = BaselineOnStackReplacementDescriptor;
-    BaselineAssembler::ScratchRegisterScope temps(&basm_);
-    Register feedback_vector = temps.AcquireScratch();
-    Register osr_state = temps.AcquireScratch();
-    LoadFeedbackVector(feedback_vector);
-    __ LoadWord8Field(osr_state, feedback_vector,
-                      FeedbackVector::kOsrStateOffset);
-    const int loop_depth = iterator().GetImmediateOperand(1);
-    static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
-                  FeedbackVector::kMaxOsrUrgency);
-    __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
-                  &osr_not_armed, Label::kNear);
-
-    Label osr;
-    Register maybe_target_code = D::MaybeTargetCodeRegister();
-    DCHECK(!AreAliased(maybe_target_code, feedback_vector, osr_state));
-    __ TryLoadOptimizedOsrCode(maybe_target_code, feedback_vector,
-                               iterator().GetSlotOperand(2), &osr,
-                               Label::kNear);
-    __ DecodeField<FeedbackVector::OsrUrgencyBits>(osr_state);
-    __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
-                  &osr_not_armed, Label::kNear);
-
-    __ Bind(&osr);
-    CallBuiltin<Builtin::kBaselineOnStackReplacement>(maybe_target_code);
-  }
+  Label osr_armed, osr_not_armed;
+  ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
+  using D = BaselineOnStackReplacementDescriptor;
+  BaselineAssembler::ScratchRegisterScope temps(&basm_);
+  Register feedback_vector = temps.AcquireScratch();
+  Register osr_state = temps.AcquireScratch();
+  LoadFeedbackVector(feedback_vector);
+  __ LoadWord8Field(osr_state, feedback_vector,
+                    FeedbackVector::kOsrStateOffset);
+  const int loop_depth = iterator().GetImmediateOperand(1);
+  static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
+                FeedbackVector::kMaxOsrUrgency);
+  __ JumpIfByte(Condition::kGreaterThan, osr_state, loop_depth, &osr_armed,
+                Label::kNear);
 
   __ Bind(&osr_not_armed);
   Label* label = &labels_[iterator().GetJumpTargetOffset()]->unlinked;
@@ -1963,6 +1948,20 @@ void BaselineCompiler::VisitJumpLoop() {
   // bound.
   DCHECK(label->is_bound());
   UpdateInterruptBudgetAndJumpToLabel(weight, label, label);
+
+  __ Bind(&osr_armed);
+  Label osr;
+  Register maybe_target_code = D::MaybeTargetCodeRegister();
+  DCHECK(!AreAliased(maybe_target_code, feedback_vector, osr_state));
+  __ TryLoadOptimizedOsrCode(maybe_target_code, feedback_vector,
+                             iterator().GetSlotOperand(2), &osr, Label::kNear);
+  __ DecodeField<FeedbackVector::OsrUrgencyBits>(osr_state);
+  __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
+                &osr_not_armed, Label::kNear);
+
+  __ Bind(&osr);
+  CallBuiltin<Builtin::kBaselineOnStackReplacement>(maybe_target_code);
+  __ Jump(&osr_not_armed, Label::kNear);
 }
 
 void BaselineCompiler::VisitJump() {
