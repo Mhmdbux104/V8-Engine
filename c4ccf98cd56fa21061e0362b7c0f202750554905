@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deaf2256_d7e356de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-13T07:57:30Z",
+      "side": 1,
+      "message": "allows",
+      "range": {
+        "startLine": 11,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "c4ccf98cd56fa21061e0362b7c0f202750554905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53b3b763_82550753",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -60,6 +83,23 @@
       "writtenOn": "2022-07-13T07:49:01Z",
       "side": 1,
       "message": "I mostly rubber stamp this. Change is legit if this is the right decision. Are there any performance measurements made with fuchsia where you can track any potential negative impact?\n\n+ fdegans as original change is from:\nhttps://crrev.com/c/1011251",
+      "revId": "c4ccf98cd56fa21061e0362b7c0f202750554905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685e9324_77d78e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-13T07:57:30Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "c4ccf98cd56fa21061e0362b7c0f202750554905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
