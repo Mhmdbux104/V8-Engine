@@ -725,6 +725,18 @@ void LiftoffAssembler::MaterializeMergedConstants(uint32_t arity) {
                        arity),
         base::VectorOf(stack_base, num_locals())}) {
     for (VarState& slot : slots) {
+      if (slot.is_reg()) {
+        // Registers used more than once can't be used for merges. This is
+        // a pessimistic estimate: what really matters is whether it'll be
+        // used more than once in the target cache state, but we don't know
+        // that here.
+        if (cache_state_.get_use_count(slot.reg()) > 1) {
+          Spill(slot.offset(), slot.reg(), slot.kind());
+          cache_state_.dec_used(slot.reg());
+          slot.MakeStack();
+        }
+        continue;
+      }
       if (!slot.is_const()) continue;
       RegClass rc = reg_class_for(slot.kind());
       if (cache_state_.has_unused_register(rc)) {
