@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcedb49_aea74462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2022-07-13T01:32:12Z",
+      "side": 1,
+      "message": "Hey Camillo\n\nSorry I couldn\u0027t get to you earlier. I had gotten COVID :(",
+      "revId": "fdfce59bf626babce0ebf8d976967ab3a4ef27b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
