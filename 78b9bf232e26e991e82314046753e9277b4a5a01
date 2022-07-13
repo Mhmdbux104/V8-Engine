@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1236e67c_f7e07634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T15:27:41Z",
+      "side": 1,
+      "message": "Still lgtm, thanks for checking the zeroing behavior.",
+      "revId": "78b9bf232e26e991e82314046753e9277b4a5a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
