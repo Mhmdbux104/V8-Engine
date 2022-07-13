@@ -72,6 +72,14 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   JSObject::SetIntegrityLevel(template_object, FROZEN, kThrowOnError)
       .ToChecked();
 
+  if (native_context->js_array_template_literal_object_map().IsUndefined()) {
+    native_context->set_js_array_template_literal_object_map(
+        template_object->map());
+  } else {
+    CHECK_EQ(template_object->map(),
+             native_context->js_array_template_literal_object_map());
+  }
+
   // Insert the template object into the template weakmap.
   Handle<HeapObject> previous_cached_templates = handle(
       HeapObject::cast(template_weakmap->Lookup(shared_info, hash)), isolate);
