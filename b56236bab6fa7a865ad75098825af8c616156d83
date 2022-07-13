@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2389eba_9a51f5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T23:11:35Z",
+      "side": 1,
+      "message": "Adam, mind stamping the 1-liner in src/compiler/?",
+      "revId": "b56236bab6fa7a865ad75098825af8c616156d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
