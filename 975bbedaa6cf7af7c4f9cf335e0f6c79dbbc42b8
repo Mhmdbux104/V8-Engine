@@ -16,6 +16,46 @@
       "message": "lgtm",
       "revId": "975bbedaa6cf7af7c4f9cf335e0f6c79dbbc42b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43001f5_01a64a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-13T10:51:04Z",
+      "side": 1,
+      "message": "lgtm with one suggestion",
+      "revId": "975bbedaa6cf7af7c4f9cf335e0f6c79dbbc42b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379239b6_fffd3895",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-13T10:51:04Z",
+      "side": 1,
+      "message": "We could have `int max_overall_tasks() { return task_state_.size(); }` and just use a local variable on L453+.",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 16
+      },
+      "revId": "975bbedaa6cf7af7c4f9cf335e0f6c79dbbc42b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
