@@ -16,6 +16,24 @@
       "message": "Can you go into a bit more detail about what this CL does?",
       "revId": "44cf9a3d8577eb26838c0f789dbefa2b08adcc3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60430bee_a9bc3565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-13T09:00:36Z",
+      "side": 1,
+      "message": "Before this CL, baseline compiler generate the below instructions for bytecode JumpLoop:\n\n[ JumpLoop [18], [0], [3]\n [ OSR Check Armed\n   check osr armed (12 bytes)\n   handle osr armed (46 bytes)\n ]\n [ UpdateInterruptBudgetAndJumpToLabel\n   REX.W movq r8,[rbp-0x10]\n   movl r8,[r8+0x13]\n   REX.W addq r8,r14\n   addl [r8+0x7],0xea\n   jge 0x558de0084722  \u003c+0x22\u003e\n   ...\n ]\n\n\nAfter this CL, the code is:\n\n[ 89 14 00 03       JumpLoop [18], [0], [3]\n [ OSR Check Armed\n   check osr armed (12 bytes)\n ]\n [ UpdateInterruptBudgetAndJumpToLabel\n   REX.W movq r11,[rbp-0x10]\n   movl r11,[r11+0x13]\n   REX.W addq r11,r14\n   addl [r11+0x7],0xe8\n   jge 0x5600a0084722  \u003c+0x22\u003e\n   ...\n ]\n [Handle OSR Armed\n ]\n\nThis CL advance the jump to loop header (jge 0x558de0084722) and can reduce the size of the loop. This can improve microbench performance by 6%.",
+      "parentUuid": "ce53c676_4311e5ef",
+      "revId": "44cf9a3d8577eb26838c0f789dbefa2b08adcc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
