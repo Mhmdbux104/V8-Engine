@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2ee3b0_e73f9b4f",
+        "filename": "src/codegen/riscv/common/base-constants-riscv.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "Useless code? Should be removed.",
+      "revId": "4e00d8e4fb258407b40784457dbd56090d556b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

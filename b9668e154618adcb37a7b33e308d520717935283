@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41b5bcf_6bed70fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "Pls see me comments for the files.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e807a4_cbf6a8ed",
+        "filename": "src/execution/riscv32/simulator-riscv32.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "Since we had implemented the specific TraceRegWr for double, this comment should be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c28c3a_b5fa7541",
+        "filename": "src/execution/riscv32/simulator-riscv32.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "Since we had implemented the specific TraceMemRdFloat and TraceMemRdDouble, this comment should be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f97419_038246d4",
+        "filename": "src/execution/riscv32/simulator-riscv32.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "This comment should be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e606d09_422227c5",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "Since now we are sure about these values, the \"todo\" comment can be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22f326e_94c48869",
+        "filename": "test/cctest/test-assembler-riscv32.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "This comment should be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb88d3e_3b290800",
+        "filename": "test/cctest/test-macro-assembler-riscv32.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-13T08:57:26Z",
+      "side": 1,
+      "message": "This comment should be removed.",
+      "revId": "b9668e154618adcb37a7b33e308d520717935283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
