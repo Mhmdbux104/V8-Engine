@@ -51,6 +51,24 @@
       "parentUuid": "e6a5723f_3f68cc18",
       "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa75ae8_d97b4407",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-13T07:43:24Z",
+      "side": 1,
+      "message": "Aaaaand I\u0027m beginning to doubt this assumption about decommitted-then-recommitted memory being zeroed.\n\nI followed back what decommitting memory does, and concluded that if it does something equivalent to madvice(MADV_DONTNEED), then it should be fine: \"After a successful MADV_DONTNEED operation, the semantics of memory access in the specified region are changed: subsequent accesses of pages in the range will succeed, but will result in either repopulating the memory contents from the up-to-date contents of the underlying mapped file [...] or zero-fill-on-demand pages for anonymous private mappings.\"\n\nHowever, looks like we don\u0027t do madvice(MADV_DONTNEED) in all code paths, e.g., here\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/page_allocator_internals_posix.h;l\u003d351?q\u003ddiscardsystempagesinternal\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nit does madvice(MADV_FREE_REUSABLE). Google says MADV_FREE_REUSABLE is like MADF_FREE, which says:\n\n\"The application no longer requires the pages in the range specified by addr and len.  The kernel can thus free these pages, but the freeing could be delayed until memory pressure occurs. [...]  Once pages in the range have been freed, the caller will see zero-fill-on-demand pages upon subsequent page references.\"\n\nWhich I take to mean that we might see non-zero values in the decommit-then-recommit case.\n\n-\u003e I\u0027ll change this to not rely on zeroing in the decommit-then-recommit case.",
+      "parentUuid": "dcd1d84a_a22b451d",
+      "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
