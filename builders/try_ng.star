@@ -575,6 +575,13 @@ try_ng_pair(
 )
 
 try_ng_pair(
+    name = "v8_win32",
+    cq_properties = CQ.BLOCK,
+    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    use_goma = GOMA.ATS,
+)
+
+try_ng_pair(
     name = "v8_win_dbg",
     cq_properties = CQ.OPTIONAL,
     dimensions = {"os": "Windows-10", "cpu": "x86-64"},
