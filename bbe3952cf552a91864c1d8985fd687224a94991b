@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e88ab8_257e48fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-13T17:15:17Z",
+      "side": 1,
+      "message": "Nice find!\n\nLGTM, but I would prefer to use `uint32_t` (along with a comment) instead:\n• less \"esoteric\" / more obvious to human readers\n• no issues with having to check compiler support\n• slightly more concise code\n\n\"Teach the compiler that offsets are positive\" sounds like an excellent reason for using an unsigned type. I\u0027m aware that the style guide recommends `int` by default, but defaults are for cases when you don\u0027t have a concrete reason to deviate from them.",
+      "revId": "bbe3952cf552a91864c1d8985fd687224a94991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
