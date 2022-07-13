@@ -43,6 +43,32 @@ class WaiterQueueNode;
 class JSAtomicsMutex
     : public TorqueGeneratedJSAtomicsMutex<JSAtomicsMutex, JSObject> {
  public:
+  class V8_NODISCARD LockGuard final {
+   public:
+    inline LockGuard(Isolate* isolate, Handle<JSAtomicsMutex> mutex);
+    LockGuard(const LockGuard&) = delete;
+    LockGuard& operator=(const LockGuard&) = delete;
+    inline ~LockGuard();
+
+   private:
+    Isolate* isolate_;
+    Handle<JSAtomicsMutex> mutex_;
+  };
+
+  class V8_NODISCARD TryLockGuard final {
+   public:
+    inline TryLockGuard(Isolate* isolate, Handle<JSAtomicsMutex> mutex);
+    TryLockGuard(const TryLockGuard&) = delete;
+    TryLockGuard& operator=(const TryLockGuard&) = delete;
+    inline ~TryLockGuard();
+    bool locked() const { return locked_; }
+
+   private:
+    Isolate* isolate_;
+    Handle<JSAtomicsMutex> mutex_;
+    bool locked_;
+  };
+
   DECL_CAST(JSAtomicsMutex)
   DECL_PRINTER(JSAtomicsMutex)
   EXPORT_DECL_VERIFIER(JSAtomicsMutex)
