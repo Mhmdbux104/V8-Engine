@@ -370,6 +370,10 @@ declare_args() {
   # TODO(victorgomes): Remove this flag once Chormium no longer needs
   # the deprecated feature.
   v8_fuchsia_use_vmex_resource = is_fuchsia && !build_with_chromium
+
+  # Aligns tagged variables to 8 bytes.
+  # Sets -DV8_DOUBLE_ALIGN_TAGGED.
+  v8_double_align_tagged = true
 }
 
 # Derived defaults.
@@ -1035,6 +1039,9 @@ config("features") {
   }
   if (v8_expose_memory_corruption_api) {
     defines += [ "V8_EXPOSE_MEMORY_CORRUPTION_API" ]
+  }
+  if (v8_double_align_tagged) {
+    defines += [ "V8_DOUBLE_ALIGN_TAGGED" ]
   }
 }
 
