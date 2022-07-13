@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152c35a1_c42c88f4",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-13T21:30:29Z",
+      "side": 1,
+      "message": "Do we need to cast properly here as well? I am not sure what \u003c\u003d is supposed to mean with mixin pointers.",
+      "range": {
+        "startLine": 668,
+        "startChar": 17,
+        "endLine": 668,
+        "endChar": 30
+      },
+      "revId": "89a2175ad8143b65647b6c560d9b2469dfb58754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
