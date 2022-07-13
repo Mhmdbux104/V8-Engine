@@ -182,10 +182,12 @@ int TieringManager::InitialInterruptBudget() {
 namespace {
 
 bool SmallEnoughForOSR(Isolate* isolate, JSFunction function) {
-  return function.shared().GetBytecodeArray(isolate).length() <=
-         kOSRBytecodeSizeAllowanceBase +
-             function.feedback_vector().profiler_ticks() *
-                 kOSRBytecodeSizeAllowancePerTick;
+  const int ticks = function.feedback_vector().profiler_ticks();
+  const int ticks_for_OSR =
+      (function.shared().GetBytecodeArray(isolate).length() -
+       kOSRBytecodeSizeAllowanceBase) /
+      kOSRBytecodeSizeAllowancePerTick;
+  return ticks >= ticks_for_OSR && (ticks - ticks_for_OSR) % 3 == 0;
 }
 
 void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
