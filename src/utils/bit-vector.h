@@ -365,10 +365,11 @@ class GrowableBitVector {
 
   V8_NOINLINE void Grow(int needed_value, Zone* zone) {
     DCHECK(!InBitsRange(needed_value));
-    int new_length =
-        base::bits::RoundUpToPowerOfTwo32(static_cast<uint32_t>(needed_value));
-    new_length = std::min(new_length, kInitialLength);
-    while (new_length <= needed_value) new_length *= 2;
+    // Ensure that {RoundUpToPowerOfTwo32} does not overflow {int} range.
+    CHECK_GE(1 << 30, needed_value + 1);
+    int new_length = std::max(
+        kInitialLength, static_cast<int>(base::bits::RoundUpToPowerOfTwo32(
+                            static_cast<uint32_t>(needed_value + 1))));
     bits_.Resize(new_length, zone);
   }
 
