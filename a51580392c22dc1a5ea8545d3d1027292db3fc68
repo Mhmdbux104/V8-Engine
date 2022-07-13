@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e62366_a7c30d0c",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3513ea0_6858e7d8",
+      "range": {
+        "startLine": 1485,
+        "startChar": 6,
+        "endLine": 1485,
+        "endChar": 41
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98cc02c_77899ab2",
@@ -183,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf408b5_bcd5d47a",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9b06528_43c0b3f5",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 27
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a41a92e_558de4be",
@@ -244,6 +292,30 @@
       "side": 1,
       "message": "The typo, s/tiggering/triggering",
       "parentUuid": "da061896_a7eddcce",
+      "range": {
+        "startLine": 368,
+        "startChar": 12,
+        "endLine": 368,
+        "endChar": 36
+      },
+      "revId": "a51580392c22dc1a5ea8545d3d1027292db3fc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71570081_21e01c07",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38abffdb_15abc74d",
       "range": {
         "startLine": 368,
         "startChar": 12,

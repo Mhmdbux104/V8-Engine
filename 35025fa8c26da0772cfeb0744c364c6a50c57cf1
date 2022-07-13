@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb93673b_cb12e464",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9fc06a_8225e268",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250fa435_c36eb170",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Separate CL is fine. In this CL I think we reached a state with the bugs in the generation being fixed.",
       "parentUuid": "250fa435_c36eb170",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 60
+      },
+      "revId": "35025fa8c26da0772cfeb0744c364c6a50c57cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52fcfb6_8f6fbb86",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6a068ee_76aad7cc",
       "range": {
         "startLine": 553,
         "startChar": 0,
