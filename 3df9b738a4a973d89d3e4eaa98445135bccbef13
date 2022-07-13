@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072ed3b0_a36e1eb6",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-13T09:48:18Z",
+      "side": 1,
+      "message": "should I change this to `v8_win`? I named it like this to be consistent with the CI builders",
+      "range": {
+        "startLine": 578,
+        "startChar": 12,
+        "endLine": 578,
+        "endChar": 20
+      },
+      "revId": "3df9b738a4a973d89d3e4eaa98445135bccbef13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
