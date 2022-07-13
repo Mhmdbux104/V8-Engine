@@ -370,6 +370,11 @@ declare_args() {
   # TODO(victorgomes): Remove this flag once Chormium no longer needs
   # the deprecated feature.
   v8_fuchsia_use_vmex_resource = is_fuchsia && !build_with_chromium
+
+  # Aligns tagged variables to 8 bytes.
+  # It makes all alocations aligned to at least 8 bytes.
+  # Sets -DV8_8_BYTE_ALIGN_TAGGED.
+  v8_8_byte_align_tagged = false
 }
 
 # Derived defaults.
@@ -1035,6 +1040,9 @@ config("features") {
   }
   if (v8_expose_memory_corruption_api) {
     defines += [ "V8_EXPOSE_MEMORY_CORRUPTION_API" ]
+  }
+  if (v8_8_byte_align_tagged) {
+    defines += [ "V8_8_BYTE_ALIGN_TAGGED" ]
   }
 }
 

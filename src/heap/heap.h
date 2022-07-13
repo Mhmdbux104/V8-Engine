@@ -129,6 +129,12 @@ enum ArrayStorageAllocationMode {
   INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE
 };
 
+#ifdef V8_8_BYTE_ALIGN_TAGGED
+#define V8_8_BYTE_ALIGN_TAGGED_BOOL true
+#else
+#define V8_8_BYTE_ALIGN_TAGGED_BOOL false
+#endif
+
 enum class ClearRecordedSlots { kYes, kNo };
 
 enum class InvalidateRecordedSlots { kYes, kNo };
