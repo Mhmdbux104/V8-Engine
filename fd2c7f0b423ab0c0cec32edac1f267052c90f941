@@ -189,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91839e69_6d1134ff",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-13T13:54:25Z",
+      "side": 1,
+      "message": "Switched back to Relaxed access to the table itself now. It should behave like in the other cases now: the value in the object itself (the external pointer handle) is accessed with acq/rel semantics, which also guarantee that e.g. the table.Set/table.Set cannot be reordered around them.",
+      "parentUuid": "a1baa49c_104aa4be",
+      "revId": "fd2c7f0b423ab0c0cec32edac1f267052c90f941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27584551_ec8a6df8",
