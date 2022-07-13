@@ -168,12 +168,12 @@ in_category(
     main_multibranch_builder(
         name = "V8 Win32",
         parent_builder = "V8 Win32 - builder",
-        close_tree = False,
+        close_tree = True,
     ),
     main_multibranch_builder(
         name = "V8 Win32 - debug",
         parent_builder = "V8 Win32 - debug builder",
-        close_tree = False,
+        close_tree = True,
     ),
     main_multibranch_builder_pair(
         name = "V8 Win64",

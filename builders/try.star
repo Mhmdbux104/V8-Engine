@@ -321,6 +321,15 @@ try_builder(
 )
 
 try_builder(
+    name = "v8_win32",
+    bucket = "try",
+    cq_properties = CQ.BLOCK,
+    cq_branch_properties = CQ.BLOCK,
+    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    use_goma = GOMA.ATS,
+)
+
+try_builder(
     name = "v8_win_compile_dbg",
     bucket = "try",
     cq_properties = CQ.BLOCK,
