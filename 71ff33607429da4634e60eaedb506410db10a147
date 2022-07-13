@@ -39,6 +39,30 @@
       },
       "revId": "71ff33607429da4634e60eaedb506410db10a147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335c377e_1ae0149c",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-13T12:11:07Z",
+      "side": 1,
+      "message": "Yeah the -1 is really 0xFFFFFFFF; this is just me being a laconic in the test suite 😄",
+      "parentUuid": "82777929_4c24d6c4",
+      "range": {
+        "startLine": 1125,
+        "startChar": 23,
+        "endLine": 1125,
+        "endChar": 33
+      },
+      "revId": "71ff33607429da4634e60eaedb506410db10a147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
