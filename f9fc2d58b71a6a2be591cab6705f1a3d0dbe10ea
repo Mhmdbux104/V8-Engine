@@ -16,6 +16,23 @@
       "message": "Nico: PTAL.\n\nManos: FYI.",
       "revId": "f9fc2d58b71a6a2be591cab6705f1a3d0dbe10ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39521726_7417691b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-13T16:05:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f9fc2d58b71a6a2be591cab6705f1a3d0dbe10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
