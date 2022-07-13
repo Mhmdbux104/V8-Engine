@@ -33,6 +33,24 @@
       "message": "This comment needs to be updated now since we\u0027re only zeroing the remainder of the last committed page instead of the difference between the old `byte_length_` and the `new_byte_length`. I think this means we\u0027re now depending on both this `memset` for the remainder of the last page as well as decommitted pages being zeroed-on-demand. I *think* we already depend on zeroed-on-demand pages on all our platforms, but it\u0027d be good to double check.",
       "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd1d84a_a22b451d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-13T07:27:34Z",
+      "side": 1,
+      "message": "I clarified this comment to say that this is only about the still-committed-but-now-unused part. That has to be zeroed here, so that if the buffer grows but we don\u0027t commit any new pages, we\u0027re still getting zeroes.\n\nIndeed, this CL doesn\u0027t change the fact that we\u0027re already depending on new pages getting zeroed. For memory that has grown, we only do SetPermissions and don\u0027t zero out the memory.\n\nHowever, after this CL we depend on that being true also for the decommitted-then-recommitted memory.\n\nThe test I added in this CL already tests that. I added a comment there to clarify it.\n\n(That this memset is here is already tested by the existing tests, so now new test needed there.)",
+      "parentUuid": "e6a5723f_3f68cc18",
+      "revId": "ec0abf0743aed640ea264546df472ef58b99ee57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
