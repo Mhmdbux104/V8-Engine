@@ -46,7 +46,7 @@ std::atomic<int>* StatsCounter::SetupPtrFromStatsTable() {
   return ptr;
 }
 
-void Histogram::AddSample(int sample) {
+V8_EXPORT_PRIVATE void Histogram::AddSample(int sample) {
   if (Enabled()) {
     counters_->AddHistogramSample(histogram_, sample);
   }
