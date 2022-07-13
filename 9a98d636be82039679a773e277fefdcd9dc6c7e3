@@ -34,6 +34,42 @@
       "parentUuid": "4409cfb0_ac885a8c",
       "revId": "9a98d636be82039679a773e277fefdcd9dc6c7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcedd281_a9f3ae20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-07-13T10:51:09Z",
+      "side": 1,
+      "message": "I am on Patchset 50 and I still see",
+      "parentUuid": "a00bfee6_77f52204",
+      "revId": "9a98d636be82039679a773e277fefdcd9dc6c7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dcfdcf_64c2e8c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-07-13T10:51:09Z",
+      "side": 1,
+      "message": "I still see e.g. riscv32/assembler-riscv32.cc, macro-assembler-riscv32.cc, simulator-riscv32.cc etc. which have mostly duplicate code. Can you look through all files with a 32/64 ending and unify them? I am on patchset 50.",
+      "parentUuid": "a00bfee6_77f52204",
+      "revId": "9a98d636be82039679a773e277fefdcd9dc6c7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
