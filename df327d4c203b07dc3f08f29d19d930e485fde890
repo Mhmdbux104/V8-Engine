@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d615274a_e636864f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Date time handling is so cursed.\n\nI think this is mostly okay? Comments are mostly about code organization and readability.",
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1e23d9_5bf4c2fb",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Naming nit: \u0027Got\u0027 sounds weird. `HasTwoDigits`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8903573_ffc90df8",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Typo: Expected\n\nAlso `AsExpectedValue` is a mouthful. How about `ExpectValue`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cef595_94f4ab50",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "ExpectRange",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3886b2_6c408c49",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "ExpectZeroOrRange",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d31d79f_268f41ae",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "32?",
+      "range": {
+        "startLine": 419,
+        "startChar": 59,
+        "endLine": 419,
+        "endChar": 61
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c332c1a_62d74279",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "What the hell why does this difference exist?",
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e136a85c_414e9058",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Style: brace {}",
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8b7513_0b95ac90",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer an enum here with descriptive names instead of true/false.",
+      "range": {
+        "startLine": 569,
+        "startChar": 62,
+        "endLine": 569,
+        "endChar": 66
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c972f8_624f88ad",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Doing subtraction here makes things harder to understand than necessary.\n\n```\nint32_t time_hour;\nint32_t cur \u003d s;\nint32_t scanned;\nscanned \u003d ScanTimeHour(str, cur, \u0026time_hour);\nif (scanned \u003d\u003d 0) return 0;\ncur +\u003d scanned;\n...\n```\n\nHere and below, it\u0027d be great if all these scanners to have as much as possible the same structure, like:\n\n\n```\n// Temp for holding length of scanned nonterminals.\nint32_t scanned;\n\n// Set the cursor starting position.\nint32_t cur \u003d s;\n\n// Scan a required nonterminal.\nscanned \u003d ScanRequiredProduction(str, cur, \u0026out);\nif (scanned \u003d\u003d 0) return 0;\ncur +\u003d scanned;\n\n// Scan an optional nonterminal.\ncur +\u003d ScanNonRequiredProduction(str, cur, \u0026out);\n\n// Return length scanned.\nreturn cur - s;\n```",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 29
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12498f62_cc4f7254",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 29
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f48b2b_ad7ba339",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "I like the style\n\n```\ncur +\u003d ScanTimeZone(str, cur, r);\nreturn cur - s;\n```\n\nslightly easier to read than inline calls to `ScanFoo`.",
+      "range": {
+        "startLine": 891,
+        "startChar": 9,
+        "endLine": 891,
+        "endChar": 40
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992abc69_cb1cfa30",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Ditto on making it `cur +\u003d` on its own line.",
+      "range": {
+        "startLine": 903,
+        "startChar": 15,
+        "endLine": 903,
+        "endChar": 46
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39aa261c_82c2317a",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-13T00:23:52Z",
+      "side": 1,
+      "message": "Ditto on not having subtraction logic to detect errors. Prefer a local `int32_t scanned`.",
+      "range": {
+        "startLine": 1075,
+        "startChar": 6,
+        "endLine": 1075,
+        "endChar": 18
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
