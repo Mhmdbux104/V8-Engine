@@ -3034,7 +3034,9 @@ CompilationStateImpl::CompilationStateImpl(
 
 void CompilationStateImpl::InitCompileJob() {
   DCHECK_NULL(compile_job_);
-  compile_job_ = V8::GetCurrentPlatform()->PostJob(
+  // Create the job, but don't spawn workers yet. This will happen on
+  // {NotifyConcurrencyIncrease}.
+  compile_job_ = V8::GetCurrentPlatform()->CreateJob(
       TaskPriority::kUserVisible, std::make_unique<BackgroundCompileJob>(
                                       native_module_weak_, async_counters_));
 }
