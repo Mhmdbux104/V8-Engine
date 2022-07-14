@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecc2d2d_29079845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-14T08:45:45Z",
+      "side": 1,
+      "message": "See the dependent CL https://chromium-review.googlesource.com/c/v8/v8/+/3749208/4?usp\u003drelated-change for a concrete implementation. It\u0027s only waiting for this to land.",
+      "parentUuid": "91f1723b_60d43414",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c17137_ad01c0ca",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-07-14T00:29:39Z",
       "side": 1,
       "message": "Would it make any sense to split this one into chunks as well?",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3853b6d5_83d447f5",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-14T08:45:45Z",
+      "side": 1,
+      "message": "It\u0027s much smaller. For large modules we currently see in production, there are up to about 300K functions, which means we\u0027d need 1-2 MB for the offsets. Disassembly for such modules is several hundred MB; the chunk sizes we\u0027re targeting for that are 20-50MB. So I think it\u0027s fine not to chunk this.",
+      "parentUuid": "34c17137_ad01c0ca",
       "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +152,24 @@
       "writtenOn": "2022-07-14T00:29:39Z",
       "side": 1,
       "message": "So how do 1) client knows there are more chunks to fetch and 2) backend knows it can discard the resources used by disassembled module?",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924c4d7b_edf4a2f5",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-14T08:45:45Z",
+      "side": 1,
+      "message": "1) When the client gets an empty chunk, it knows there are no further chunks. As an alternative, the client can compare the number of lines received in all existing chunks with the `totalNumberOfLines` transmitted in the first chunk. (We could certainly introduce a more explicit mechanism for that if you think it\u0027d be beneficial; one simple idea would be a `bool moreChunksAvailable`.)\n2) The backend keeps track of which lines have been sent to the client.",
+      "parentUuid": "b32a0809_bf400149",
       "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
