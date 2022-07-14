@@ -29,15 +29,26 @@ namespace internal {
 #define CPPGC_CONST __attribute__((const))
 #define CPPGC_REQUIRE_CONSTANT_INIT \
   __attribute__((require_constant_initialization))
+
+#if __has_builtin(__builtin_assume)
+#define CPPGC_BUILTIN_ASSUME(x) __builtin_assume(x)
+#else  // !__has_builtin(__builtin_assume)
+#define CPPGC_BUILTIN_ASSUME(x)
+#endif  // !__has_builtin(__builtin_assume)
+
 #else  // defined(__clang__)
+
 #define CPPGC_CONST
 #define CPPGC_REQUIRE_CONSTANT_INIT
+#define CPPGC_BUILTIN_ASSUME(x)
+
 #endif  // defined(__clang__)
 
 class CageBaseGlobal final {
  public:
   V8_INLINE CPPGC_CONST static uintptr_t Get() {
     CPPGC_DCHECK(IsBaseConsistent());
+    CPPGC_BUILTIN_ASSUME(IsBaseConsistent());
     return g_base_;
   }
 
@@ -55,15 +66,12 @@ class CageBaseGlobal final {
 
   CageBaseGlobal() = delete;
 
-  V8_INLINE static bool IsBaseConsistent() {
+  V8_INLINE CPPGC_CONST static bool IsBaseConsistent() {
     return kLowerHalfWordMask == (g_base_ & kLowerHalfWordMask);
   }
 
   friend class CageBaseGlobalUpdater;
 };
-
-#undef CPPGC_REQUIRE_CONSTANT_INIT
-#undef CPPGC_CONST
 
 class CompressedPointer final {
  public:
@@ -121,6 +129,7 @@ class CompressedPointer final {
         "The compression scheme relies on the sentinel encoded as 0b10");
     static constexpr size_t kGigaCageMask =
         ~(api_constants::kCagedHeapReservationAlignment - 1);
+    static constexpr size_t kCageBaseMask = kGigaCageMask << 32;
 
     CPPGC_DCHECK(CageBaseGlobal::IsSet());
     const uintptr_t base = CageBaseGlobal::Get();
@@ -129,17 +138,23 @@ class CompressedPointer final {
                      (reinterpret_cast<uintptr_t>(ptr) & kGigaCageMask));
 
     const auto uptr = reinterpret_cast<uintptr_t>(ptr);
+    // Let the optimizer know that for normal pointers the MSB is set.
+    CPPGC_BUILTIN_ASSUME((uptr & kCageBaseMask) == (base & kCageBaseMask) ||
+                         (uptr <= SentinelPointer::kSentinelValue));
+
     // Shift the pointer by one and truncate.
     auto compressed = static_cast<IntegralType>(uptr >> 1);
     // Normal compressed pointers must have the MSB set.
     CPPGC_DCHECK((!compressed || compressed == kCompressedSentinel) ||
-                 (compressed & 0x80000000));
+                 (compressed & (1 << 31)));
     return compressed;
   }
 
   static V8_INLINE void* Decompress(IntegralType ptr) {
     CPPGC_DCHECK(CageBaseGlobal::IsSet());
     const uintptr_t base = CageBaseGlobal::Get();
+    // Let the optimizer know that for normal pointers the MSB is set.
+    CPPGC_BUILTIN_ASSUME(ptr <= kCompressedSentinel || (ptr & (1 << 31)) != 0);
     // Treat compressed pointer as signed and cast it to uint64_t, which will
     // sign-extend it. Then, shift the result by one. It's important to shift
     // the unsigned value, as otherwise it would result in undefined behavior.
@@ -150,11 +165,16 @@ class CompressedPointer final {
  private:
   static constexpr IntegralType kCompressedSentinel =
       SentinelPointer::kSentinelValue >> 1;
+
   // All constructors initialize `value_`. Do not add a default value here as it
   // results in a non-atomic write on some builds, even when the atomic version
   // of the constructor is used.
   IntegralType value_;
 };
+
+#undef CPPGC_BUILTIN_ASSUME
+#undef CPPGC_REQUIRE_CONSTANT_INIT
+#undef CPPGC_CONST
 
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
