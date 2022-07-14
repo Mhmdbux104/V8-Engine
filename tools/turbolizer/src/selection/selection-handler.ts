@@ -6,7 +6,7 @@ export interface ClearableHandler {
   brokeredClear(): void;
 }
 
-export interface SelectionHandler {
+export interface SourcePositionSelectionHandler {
   select(nodeIds: any, selected: any): void;
   clear(): void;
   brokeredSourcePositionSelect(sourcePositions: any, selected: any): void;
@@ -27,7 +27,7 @@ export interface BlockSelectionHandler {
 export interface InstructionSelectionHandler {
   select(instructionIds: any, selected: any): void;
   clear(): void;
-  brokeredInstructionSelect(instructionIds: any, selected: any): void;
+  brokeredInstructionSelect(instructionsOffsets: Array<[number, number]>, selected: boolean): void;
 }
 
 export interface RegisterAllocationSelectionHandler {

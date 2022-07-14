@@ -196,11 +196,12 @@ export class DisassemblyView extends TextView {
         view.updateSelection();
         broker.broadcastClear(this);
       },
-      brokeredInstructionSelect: function (instructionIds: Array<number>, selected: boolean) {
+      brokeredInstructionSelect: function (instructionsOffsets: Array<[number, number]>, selected: boolean) {
         const firstSelect = view.offsetSelection.isEmpty();
-        const keyPcOffsets = view.sourceResolver.instructionsPhase
-          .instructionsToKeyPcOffsets(instructionIds);
-        view.offsetSelection.select(keyPcOffsets, selected);
+        for (const instructionOffset of instructionsOffsets) {
+          const keyPcOffsets = view.sourceResolver.instructionsPhase.instructionsToKeyPcOffsets(instructionOffset);
+          view.offsetSelection.select(keyPcOffsets, selected);
+        }
         view.updateSelection(firstSelect);
       },
       brokeredClear: function () {

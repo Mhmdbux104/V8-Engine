@@ -5,7 +5,7 @@
 import { SourceResolver } from "../source-resolver";
 import {
   ClearableHandler,
-  SelectionHandler,
+  SourcePositionSelectionHandler,
   NodeSelectionHandler,
   BlockSelectionHandler,
   InstructionSelectionHandler,
@@ -15,25 +15,20 @@ import {
 export class SelectionBroker {
   sourceResolver: SourceResolver;
   allHandlers: Array<ClearableHandler>;
-  sourcePositionHandlers: Array<SelectionHandler>;
   nodeHandlers: Array<NodeSelectionHandler>;
   blockHandlers: Array<BlockSelectionHandler>;
   instructionHandlers: Array<InstructionSelectionHandler>;
+  sourcePositionHandlers: Array<SourcePositionSelectionHandler>;
   registerAllocationHandlers: Array<RegisterAllocationSelectionHandler>;
 
   constructor(sourceResolver: SourceResolver) {
     this.sourceResolver = sourceResolver;
     this.allHandlers = new Array<ClearableHandler>();
-    this.sourcePositionHandlers = new Array<SelectionHandler>();
     this.nodeHandlers = new Array<NodeSelectionHandler>();
     this.blockHandlers = new Array<BlockSelectionHandler>();
     this.instructionHandlers = new Array<InstructionSelectionHandler>();
+    this.sourcePositionHandlers = new Array<SourcePositionSelectionHandler>();
     this.registerAllocationHandlers = new Array<RegisterAllocationSelectionHandler>();
-  }
-
-  public addSourcePositionHandler(handler: SelectionHandler & ClearableHandler): void {
-    this.allHandlers.push(handler);
-    this.sourcePositionHandlers.push(handler);
   }
 
   public addNodeHandler(handler: NodeSelectionHandler & ClearableHandler): void {
@@ -59,6 +54,11 @@ export class SelectionBroker {
   public addInstructionHandler(handler: InstructionSelectionHandler & ClearableHandler): void {
     this.allHandlers.push(handler);
     this.instructionHandlers.push(handler);
+  }
+
+  public addSourcePositionHandler(handler: SourcePositionSelectionHandler & ClearableHandler): void {
+    this.allHandlers.push(handler);
+    this.sourcePositionHandlers.push(handler);
   }
 
   public addRegisterAllocatorHandler(handler: RegisterAllocationSelectionHandler
@@ -108,21 +108,21 @@ export class SelectionBroker {
       if (handler != from) handler.brokeredNodeSelect(nodes, selected);
     }
 
+    const instructionsOffsets = new Array<[number, number]>();
     for (const node of nodes) {
-      const instructionOffsets = this.sourceResolver.instructionsPhase
-        .nodeIdToInstructionRange[node];
+      const instructionRange = this.sourceResolver.instructionsPhase.nodeIdToInstructionRange[node];
+      if (instructionRange) instructionsOffsets.push(instructionRange);
+    }
 
-      // Skip nodes which do not have an associated instruction range.
-      if (instructionOffsets == undefined) continue;
-
+    if (instructionsOffsets.length > 0) {
       // Select the lines from the disassembly (right panel)
       for (const handler of this.instructionHandlers) {
-        if (handler != from) handler.brokeredInstructionSelect(instructionOffsets, selected);
+        if (handler != from) handler.brokeredInstructionSelect(instructionsOffsets, selected);
       }
 
       // Select the lines from the middle panel for the register allocation phase.
       for (const handler of this.registerAllocationHandlers) {
-        if (handler != from) handler.brokeredRegisterAllocationSelect(instructionOffsets, selected);
+        if (handler != from) handler.brokeredRegisterAllocationSelect(instructionsOffsets, selected);
       }
     }
   }
@@ -139,20 +139,21 @@ export class SelectionBroker {
       if (handler != from) handler.brokeredSourcePositionSelect(sourcePositions, selected);
     }
 
+    const instructionsOffsets = new Array<[number, number]>();
     for (const node of nodes) {
-      const instructionOffsets = this.sourceResolver.instructionsPhase
-        .nodeIdToInstructionRange[node];
+      const instructionRange = this.sourceResolver.instructionsPhase.nodeIdToInstructionRange[node];
+      if (instructionRange) instructionsOffsets.push(instructionRange);
+    }
 
-      // Skip nodes which do not have an associated instruction range.
-      if (instructionOffsets == undefined) continue;
+    if (instructionsOffsets.length > 0) {
       // Select the lines from the disassembly (right panel)
       for (const handler of this.instructionHandlers) {
-        if (handler != from) handler.brokeredInstructionSelect(instructionOffsets, selected);
+        if (handler != from) handler.brokeredInstructionSelect(instructionsOffsets, selected);
       }
 
       // Select the lines from the middle panel for the register allocation phase.
       for (const handler of this.registerAllocationHandlers) {
-        if (handler != from) handler.brokeredRegisterAllocationSelect(instructionOffsets, selected);
+        if (handler != from) handler.brokeredRegisterAllocationSelect(instructionsOffsets, selected);
       }
     }
   }
