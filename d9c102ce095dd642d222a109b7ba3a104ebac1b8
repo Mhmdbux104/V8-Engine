@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1c22f5_602f1f4d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-14T12:38:17Z",
+      "side": 1,
+      "message": "note: this new code is mostly inlined from `Move(Register, Handle)`, except for the `if (COMPRESS_POINTERS_BOOL)` branch.",
+      "range": {
+        "startLine": 1659,
+        "startChar": 9,
+        "endLine": 1659,
+        "endChar": 11
+      },
+      "revId": "d9c102ce095dd642d222a109b7ba3a104ebac1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
