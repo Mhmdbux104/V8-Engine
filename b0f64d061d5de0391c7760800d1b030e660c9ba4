@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775e54f8_9d723fc6",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T13:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd27e17_d57b6340",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c48aa14_3c69dad8",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-07-14T12:59:45Z",
       "side": 1,
       "message": "Alternatively, we could encode as `kRawExternalReference` if the target is `kSystemPointerSize` large, otherwise as `FixedRawData`",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e62e73c_c2e5c22b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T13:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c48aa14_3c69dad8",
       "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
