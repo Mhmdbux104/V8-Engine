@@ -70,6 +70,24 @@
       "parentUuid": "a00bfee6_77f52204",
       "revId": "9a98d636be82039679a773e277fefdcd9dc6c7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f352654f_cb303503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-14T07:40:34Z",
+      "side": 1,
+      "message": "Although rv32 and rv64 are similar, there are still some inconsistencies in the details. We hope to mask these differences in the assembler and macro-assembler files. Simulator is also.",
+      "parentUuid": "dcedd281_a9f3ae20",
+      "revId": "9a98d636be82039679a773e277fefdcd9dc6c7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
