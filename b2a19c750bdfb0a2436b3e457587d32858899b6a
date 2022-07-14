@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff75a9a_66e6b2f4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-14T12:26:56Z",
+      "side": 1,
+      "message": "this is a neat trick, loading `true` as a return value and comparing it not-equal to `object`. Took me a few reads to appreciate it though, maybe add a short justification comment?",
+      "range": {
+        "startLine": 1720,
+        "startChar": 0,
+        "endLine": 1722,
+        "endChar": 35
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4106f9c8_d6da663e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-14T12:26:56Z",
+      "side": 1,
+      "message": "you could simplify this by dropping the shared `done` and adding an `else`:\n\n```\nif (FLAG_debug_code) {\n  Label is_equal_true;\n  __ jmp(\u0026is_equal_true);\n  \n  __ bind(\u0026not_equal_true);\n  ...\n  __ bind(\u0026is_equal_true)\n} else {\n  __ bind(\u0026not_equal_true);\n}\n```",
+      "range": {
+        "startLine": 1724,
+        "startChar": 0,
+        "endLine": 1728,
+        "endChar": 24
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511eed53_5ef51cef",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-14T12:26:56Z",
+      "side": 1,
+      "message": "you can use CompareRoot to avoid clobbering return_value.",
+      "range": {
+        "startLine": 1731,
+        "startChar": 7,
+        "endLine": 1731,
+        "endChar": 15
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
