@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d82ff8_3e2280c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-14T11:33:52Z",
+      "side": 1,
+      "message": "Do you have the time to watch the rolls after this lands? \n\nSee:\nhttps://chromium-review.googlesource.com/q/repo:chromium/src+owner:v8-ci-autoroll-builder%2540chops-service-accounts.iam.gserviceaccount.com",
+      "revId": "843eed6cc8f43ea8f87e08690c7c971e32ab5455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
