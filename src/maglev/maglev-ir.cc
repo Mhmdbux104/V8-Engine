@@ -777,6 +777,20 @@ void CheckHeapObject::GenerateCode(MaglevCodeGenState* code_gen_state,
 void CheckHeapObject::PrintParams(std::ostream& os,
                                   MaglevGraphLabeller* graph_labeller) const {}
 
+void CheckString::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(receiver_input());
+}
+void CheckString::GenerateCode(MaglevCodeGenState* code_gen_state,
+                               const ProcessingState& state) {
+  Register object = ToRegister(receiver_input());
+  __ LoadMap(kScratchRegister, object);
+  __ CmpInstanceTypeRange(kScratchRegister, kScratchRegister, FIRST_STRING_TYPE,
+                          LAST_STRING_TYPE);
+  EmitEagerDeoptIf(above, code_gen_state, this);
+}
+void CheckString::PrintParams(std::ostream& os,
+                              MaglevGraphLabeller* graph_labeller) const {}
+
 void CheckMapsWithMigration::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
