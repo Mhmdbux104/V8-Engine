@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f111d461_26f04db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T12:59:45Z",
+      "side": 1,
+      "message": "This CL should fix the latest round of --stress-snapshot failures: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/23397/overview :)",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387d7c0f_7582343e",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T12:59:45Z",
+      "side": 1,
+      "message": "I mostly only introduced this Bytecode for consistency, it\u0027s not actually being used (the unsandboxed raw references are still encoded as FixedRawData). Happy to remove it again, but also see other comment.",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c48aa14_3c69dad8",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T12:59:45Z",
+      "side": 1,
+      "message": "Alternatively, we could encode as `kRawExternalReference` if the target is `kSystemPointerSize` large, otherwise as `FixedRawData`",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
