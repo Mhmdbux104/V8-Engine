@@ -50,6 +50,74 @@
       "message": "caseq: PTAL on the CDP change!",
       "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f1723b_60d43414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T00:29:39Z",
+      "side": 1,
+      "message": "Can we also add some implementation? We normally only expose protocol when it is backed by some meaningful implementation.",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c17137_ad01c0ca",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T00:29:39Z",
+      "side": 1,
+      "message": "Would it make any sense to split this one into chunks as well?",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1905ef0b_1f2c23a5",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T00:29:39Z",
+      "side": 1,
+      "message": "Should we extract a type for chunk so it could be reused across this and nextWasmDisassemblyChunk?",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32a0809_bf400149",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T00:29:39Z",
+      "side": 1,
+      "message": "So how do 1) client knows there are more chunks to fetch and 2) backend knows it can discard the resources used by disassembled module?",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
