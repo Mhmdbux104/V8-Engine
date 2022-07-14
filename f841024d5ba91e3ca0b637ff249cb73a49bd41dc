@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dfdace_f48cf291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-07-14T03:02:06Z",
+      "side": 1,
+      "message": "LGTM for the RISC-V related part files at the moment.\nAccording to Hannes\u0027 comment, Yahan and I will try harder to see if we can merge the macro-assembler and assembler into one. Since simulator has quite a lot differences, perhaps we can extract the common part into one file, leaving the rest part to be separate. ",
+      "revId": "f841024d5ba91e3ca0b637ff249cb73a49bd41dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
