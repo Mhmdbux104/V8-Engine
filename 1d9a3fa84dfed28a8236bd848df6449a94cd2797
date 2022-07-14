@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5eb704_98f720e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-14T07:21:27Z",
+      "side": 1,
+      "message": "PTAL sheriffs",
+      "revId": "1d9a3fa84dfed28a8236bd848df6449a94cd2797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0939d5_b6c73505",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-14T07:21:27Z",
+      "side": 1,
+      "message": "This was just too much. Only runs default and not all variants.",
+      "range": {
+        "startLine": 1857,
+        "startChar": 18,
+        "endLine": 1857,
+        "endChar": 19
+      },
+      "revId": "1d9a3fa84dfed28a8236bd848df6449a94cd2797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
