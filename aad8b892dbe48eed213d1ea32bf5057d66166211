@@ -16,6 +16,23 @@
       "message": "I added tests and fixed a bug that was revealed.\nThe marking bitmap starts at page-\u003eaddress(), not page-\u003earea_start().\nPTAL.",
       "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aae999_054808d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-14T22:12:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
