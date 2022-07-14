@@ -1708,6 +1708,35 @@ void CheckedFloat64Unbox::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ bind(&done);
 }
 
+void LogicalNot::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(value());
+  DefineAsRegister(vreg_state, this);
+}
+void LogicalNot::GenerateCode(MaglevCodeGenState* code_gen_state,
+                              const ProcessingState& state) {
+  Register object = ToRegister(value());
+  Register return_value = ToRegister(result());
+  Label done, not_equal_true;
+  __ LoadRoot(return_value, RootIndex::kTrueValue);
+  __ cmp_tagged(return_value, object);
+  __ j(not_equal, &not_equal_true);
+  __ LoadRoot(return_value, RootIndex::kFalseValue);
+  if (FLAG_debug_code) {
+    __ jmp(&done);
+  }
+  __ bind(&not_equal_true);
+  if (FLAG_debug_code) {
+    // LogicalNot expects either the constants true or false.
+    // We know it is not true, so it must be false!
+    __ LoadRoot(return_value, RootIndex::kFalseValue);
+    __ cmp_tagged(return_value, object);
+    __ Check(equal, AbortReason::kUnexpectedValue);
+    // Set returned value back to true.
+    __ LoadRoot(return_value, RootIndex::kTrueValue);
+  }
+  __ bind(&done);
+}
+
 void TaggedEqual::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(lhs());
   UseRegister(rhs());
