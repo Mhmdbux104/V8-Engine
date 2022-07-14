@@ -1925,22 +1925,37 @@ void BaselineCompiler::VisitCreateRestParameter() {
 }
 
 void BaselineCompiler::VisitJumpLoop() {
-  Label osr_not_armed;
+  Label osr_armed, osr_not_armed;
+  using D = BaselineOnStackReplacementDescriptor;
+  Register feedback_vector = Register::no_reg();
+  Register osr_state = Register::no_reg();
+  const int loop_depth = iterator().GetImmediateOperand(1);
   {
-    ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
-    using D = BaselineOnStackReplacementDescriptor;
     BaselineAssembler::ScratchRegisterScope temps(&basm_);
-    Register feedback_vector = temps.AcquireScratch();
-    Register osr_state = temps.AcquireScratch();
+    feedback_vector = temps.AcquireScratch();
+    osr_state = temps.AcquireScratch();
+    ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
     LoadFeedbackVector(feedback_vector);
     __ LoadWord8Field(osr_state, feedback_vector,
                       FeedbackVector::kOsrStateOffset);
-    const int loop_depth = iterator().GetImmediateOperand(1);
     static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
                   FeedbackVector::kMaxOsrUrgency);
-    __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
-                  &osr_not_armed, Label::kNear);
+    __ JumpIfByte(Condition::kUnsignedGreaterThan, osr_state, loop_depth,
+                  &osr_armed, Label::kNear);
+  }
 
+  __ Bind(&osr_not_armed);
+  Label* label = &labels_[iterator().GetJumpTargetOffset()]->unlinked;
+  int weight = iterator().GetRelativeJumpTargetOffset() -
+               iterator().current_bytecode_size_without_prefix();
+  // We can pass in the same label twice since it's a back edge and thus already
+  // bound.
+  DCHECK(label->is_bound());
+  UpdateInterruptBudgetAndJumpToLabel(weight, label, label);
+
+  {
+    ASM_CODE_COMMENT_STRING(&masm_, "OSR Handle Armed");
+    __ Bind(&osr_armed);
     Label osr;
     Register maybe_target_code = D::MaybeTargetCodeRegister();
     DCHECK(!AreAliased(maybe_target_code, feedback_vector, osr_state));
@@ -1953,16 +1968,8 @@ void BaselineCompiler::VisitJumpLoop() {
 
     __ Bind(&osr);
     CallBuiltin<Builtin::kBaselineOnStackReplacement>(maybe_target_code);
+    __ Jump(&osr_not_armed, Label::kNear);
   }
-
-  __ Bind(&osr_not_armed);
-  Label* label = &labels_[iterator().GetJumpTargetOffset()]->unlinked;
-  int weight = iterator().GetRelativeJumpTargetOffset() -
-               iterator().current_bytecode_size_without_prefix();
-  // We can pass in the same label twice since it's a back edge and thus already
-  // bound.
-  DCHECK(label->is_bound());
-  UpdateInterruptBudgetAndJumpToLabel(weight, label, label);
 }
 
 void BaselineCompiler::VisitJump() {
