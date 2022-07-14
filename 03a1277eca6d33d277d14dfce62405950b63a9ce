@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d24e8f8_590c7667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-14T11:39:25Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "03a1277eca6d33d277d14dfce62405950b63a9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c828e3_1737a56f",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-14T11:39:25Z",
+      "side": 1,
+      "message": "Previously I found this style (putting 2 sets of test expectations behind a \"if (something)\" flag) lame but I changed my mind. I\u0027ll later consolidate previous tests to this style.",
+      "range": {
+        "startLine": 5487,
+        "startChar": 0,
+        "endLine": 5491,
+        "endChar": 5
+      },
+      "revId": "03a1277eca6d33d277d14dfce62405950b63a9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
