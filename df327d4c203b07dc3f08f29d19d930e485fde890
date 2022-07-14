@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1c5b0d_bfe07395",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1e23d9_5bf4c2fb",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8903573_ffc90df8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "Typo: Expected\n\nAlso `AsExpectedValue` is a mouthful. How about `ExpectValue`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862d624c_e8d1b384",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8903573_ffc90df8",
       "range": {
         "startLine": 71,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93258aa7_db05915b",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cef595_94f4ab50",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3886b2_6c408c49",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "ExpectZeroOrRange",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87040201_62bb8838",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3886b2_6c408c49",
       "range": {
         "startLine": 88,
         "startChar": 21,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab2bd7c_e4202501",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d31d79f_268f41ae",
+      "range": {
+        "startLine": 419,
+        "startChar": 59,
+        "endLine": 419,
+        "endChar": 61
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c332c1a_62d74279",
@@ -146,6 +266,24 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "What the hell why does this difference exist?",
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eabb03f_0c3adcfa",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "not sure.",
+      "parentUuid": "8c332c1a_62d74279",
       "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +305,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240d3c29_fb478099",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e136a85c_414e9058",
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8b7513_0b95ac90",
@@ -180,6 +336,30 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "I\u0027d prefer an enum here with descriptive names instead of true/false.",
+      "range": {
+        "startLine": 569,
+        "startChar": 62,
+        "endLine": 569,
+        "endChar": 66
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecbc62c_92bf7cc6",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8b7513_0b95ac90",
       "range": {
         "startLine": 569,
         "startChar": 62,
@@ -213,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb70e2a_13cc23f7",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c972f8_624f88ad",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 29
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12498f62_cc4f7254",
@@ -226,6 +430,30 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 29
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4274175c_e816a589",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12498f62_cc4f7254",
       "range": {
         "startLine": 865,
         "startChar": 0,
@@ -259,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e4bb34_ca022984",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f48b2b_ad7ba339",
+      "range": {
+        "startLine": 891,
+        "startChar": 9,
+        "endLine": 891,
+        "endChar": 40
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992abc69_cb1cfa30",
@@ -282,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cf062c_aadfcd88",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992abc69_cb1cfa30",
+      "range": {
+        "startLine": 903,
+        "startChar": 15,
+        "endLine": 903,
+        "endChar": 46
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39aa261c_82c2317a",
@@ -295,6 +571,30 @@
       "writtenOn": "2022-07-13T00:23:52Z",
       "side": 1,
       "message": "Ditto on not having subtraction logic to detect errors. Prefer a local `int32_t scanned`.",
+      "range": {
+        "startLine": 1075,
+        "startChar": 6,
+        "endLine": 1075,
+        "endChar": 18
+      },
+      "revId": "df327d4c203b07dc3f08f29d19d930e485fde890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7438e2a_943b60a6",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-14T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39aa261c_82c2317a",
       "range": {
         "startLine": 1075,
         "startChar": 6,
