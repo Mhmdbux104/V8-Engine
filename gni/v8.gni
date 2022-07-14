@@ -91,8 +91,11 @@ declare_args() {
 
   cppgc_is_standalone = false
 
-  # Enable object names in cppgc for debug purposes.
-  cppgc_enable_object_names = false
+  # Enable object names in cppgc for debug purposes. This allows for debugging
+  # internals in Oilpan's object graph. The setting is enabled by default on
+  # non-release Desktop builds.
+  cppgc_enable_object_names =
+      !is_on_release_branch && (is_win || is_mac || is_linux)
 
   # Enable young generation in cppgc.
   cppgc_enable_young_generation = false
@@ -154,7 +157,7 @@ if (is_debug && !v8_optimized_debug) {
 
   # TODO(crbug.com/621335) Rework this so that we don't have the confusion
   # between "optimize_speed" and "optimize_max".
-  if ((is_posix && !is_android) && !using_sanitizer) {
+  if (is_posix && !is_android && !using_sanitizer) {
     v8_add_configs += [ "//build/config/compiler:optimize_speed" ]
   } else {
     v8_add_configs += [ "//build/config/compiler:optimize_max" ]
