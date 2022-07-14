@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b409d8dd_3c4a9c8a",
+        "filename": "tools/turbolizer/src/views/sequence-view.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-07-14T22:45:54Z",
+      "side": 0,
+      "message": "This code won\u0027t be runned to select instruction because we use `instId.onclick \u003d mkInstructionLinkHandler(instruction.id);` that has `e.stopPropagation();`\nIf you just click on the layout, 95 line will break this event handler.\nIf you click on instruction this handler won\u0027t be used at all.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 6
+      },
+      "revId": "3d48e0c080781f7749d7319510e692c05efbca24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
