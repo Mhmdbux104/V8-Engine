@@ -16,6 +16,24 @@
       "message": "Do you have the time to watch the rolls after this lands? \n\nSee:\nhttps://chromium-review.googlesource.com/q/repo:chromium/src+owner:v8-ci-autoroll-builder%2540chops-service-accounts.iam.gserviceaccount.com",
       "revId": "843eed6cc8f43ea8f87e08690c7c971e32ab5455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f449060d_2c8d8d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-14T13:26:32Z",
+      "side": 1,
+      "message": "How long do I need to watch it? if it is one day I can land it tomorrow and keep an eye on it through out the day, if it is more I can land it after the weekend.",
+      "parentUuid": "24d82ff8_3e2280c1",
+      "revId": "843eed6cc8f43ea8f87e08690c7c971e32ab5455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
