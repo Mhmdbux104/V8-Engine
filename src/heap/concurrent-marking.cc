@@ -82,113 +82,44 @@ class SlotSnapshot {
   std::pair<ObjectSlot, Object> snapshot_[kMaxSnapshotSize];
 };
 
-class ConcurrentMarkingVisitor final
-    : public MarkingVisitorBase<ConcurrentMarkingVisitor,
-                                ConcurrentMarkingState> {
+template <typename ConcreteVisitor, typename MarkingState>
+class ConcurrentMarkingVisitorBase {
  public:
-  ConcurrentMarkingVisitor(int task_id,
-                           MarkingWorklists::Local* local_marking_worklists,
-                           WeakObjects::Local* local_weak_objects, Heap* heap,
-                           unsigned mark_compact_epoch,
-                           base::EnumSet<CodeFlushMode> code_flush_mode,
-                           bool embedder_tracing_enabled,
-                           bool should_keep_ages_unchanged,
-                           MemoryChunkDataMap* memory_chunk_data)
-      : MarkingVisitorBase(local_marking_worklists, local_weak_objects, heap,
-                           mark_compact_epoch, code_flush_mode,
-                           embedder_tracing_enabled,
-                           should_keep_ages_unchanged),
-        marking_state_(heap->isolate(), memory_chunk_data),
+  ConcurrentMarkingVisitorBase(int task_id, Heap* heap,
+                               MemoryChunkDataMap* memory_chunk_data)
+      : marking_state_(heap->isolate(), memory_chunk_data),
         memory_chunk_data_(memory_chunk_data) {}
 
-  template <typename T>
-  static V8_INLINE T Cast(HeapObject object) {
-    return T::cast(object);
+  template <typename TSlot>
+  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {
+    MarkCompactCollector::RecordSlot(
+        object, slot,
+        target);  // TODO(v8:3749183) later: Don't bind this to
+                  // MarkCompactCollector
   }
 
-  // HeapVisitor overrides to implement the snapshotting protocol.
+  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
+    if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target))
+      return;
 
-  bool AllowDefaultJSObjectVisit() { return false; }
+    MarkCompactCollector::RecordRelocSlotInfo info =
+        MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
 
-  int VisitJSObject(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSObjectFast(Map map, JSObject object) {
-    return VisitJSObjectSubclassFast(map, object);
-  }
-
-  int VisitJSExternalObject(Map map, JSExternalObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-#if V8_ENABLE_WEBASSEMBLY
-  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
-  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitConsString(Map map, ConsString object) {
-    return VisitFullyWithSnapshot(map, object);
-  }
-
-  int VisitSlicedString(Map map, SlicedString object) {
-    return VisitFullyWithSnapshot(map, object);
-  }
-
-  int VisitThinString(Map map, ThinString object) {
-    return VisitFullyWithSnapshot(map, object);
-  }
-
-  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    VisitMapPointer(object);
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
-  }
-
-  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    VisitMapPointer(object);
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
-  }
-
-  // Implements ephemeron semantics: Marks value if key is already reachable.
-  // Returns true if value was actually marked.
-  bool ProcessEphemeron(HeapObject key, HeapObject value) {
-    if (marking_state_.IsBlackOrGrey(key)) {
-      if (marking_state_.WhiteToGrey(value)) {
-        local_marking_worklists_->Push(value);
-        return true;
-      }
-
-    } else if (marking_state_.IsWhite(value)) {
-      local_weak_objects_->next_ephemerons_local.Push(Ephemeron{key, value});
+    MemoryChunkData& data = (*memory_chunk_data_)[info.memory_chunk];
+    if (!data.typed_slots) {
+      data.typed_slots.reset(new TypedSlots());
     }
-    return false;
+    data.typed_slots->Insert(info.slot_type, info.offset);
   }
 
-  // HeapVisitor override.
-  bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
+  ConcurrentMarkingState* marking_state() {
+    return &marking_state_;
+  }  // use template arg?
+
+  TraceRetainingPathMode retaining_path_mode() {
+    return TraceRetainingPathMode::kDisabled;
   }
 
-  bool ShouldVisitUnaccounted(HeapObject object) {
-    return marking_state_.GreyToBlackUnaccounted(object);
-  }
-
- private:
-  // Helper class for collecting in-object slot addresses and values.
   class SlotSnapshottingVisitor final : public ObjectVisitorWithCageBases {
    public:
     explicit SlotSnapshottingVisitor(SlotSnapshot* slot_snapshot,
@@ -251,15 +182,15 @@ class ConcurrentMarkingVisitor final
 
   template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
   int VisitJSObjectSubclass(Map map, T object) {
-    if (!ShouldVisit(object)) return 0;
+    if (!concrete_visitor()->ShouldVisit(object)) return 0;
     int size = TBodyDescriptor::SizeOf(map, object);
     int used_size = map.UsedInstanceSize();
     DCHECK_LE(used_size, size);
     DCHECK_GE(used_size, JSObject::GetHeaderSize(map));
-    this->VisitMapPointer(object);
+    concrete_visitor()->VisitMapPointer(object);
     // It is important to visit only the used field and ignore the slack fields
     // because the slack fields may be trimmed concurrently.
-    TBodyDescriptor::IterateBody(map, object, used_size, this);
+    TBodyDescriptor::IterateBody(map, object, used_size, concrete_visitor());
     return size;
   }
 
@@ -270,15 +201,15 @@ class ConcurrentMarkingVisitor final
     Object length = object.unchecked_length(kAcquireLoad);
     // No accounting here to avoid re-reading the length which could already
     // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
+    if (!concrete_visitor()->ShouldVisitUnaccounted(object)) return 0;
     // The cached length must be the actual length as the array is not black.
     // Left trimming marks the array black before over-writing the length.
     DCHECK(length.IsSmi());
     int size = T::SizeFor(Smi::ToInt(length));
     marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
                                       size);
-    VisitMapPointer(object);
-    T::BodyDescriptor::IterateBody(map, object, size, this);
+    concrete_visitor()->VisitMapPointer(object);
+    T::BodyDescriptor::IterateBody(map, object, size, concrete_visitor());
     return size;
   }
 
@@ -289,11 +220,12 @@ class ConcurrentMarkingVisitor final
       DCHECK(!HasWeakHeapObjectTag(object));
       if (!object.IsHeapObject()) continue;
       HeapObject heap_object = HeapObject::cast(object);
-      SynchronizePageAccess(heap_object);
+      concrete_visitor()->SynchronizePageAccess(heap_object);
       BasicMemoryChunk* target_page =
           BasicMemoryChunk::FromHeapObject(heap_object);
-      if (!is_shared_heap_ && target_page->InSharedHeap()) continue;
-      MarkObject(host, heap_object);
+      if (!concrete_visitor()->is_shared_heap_ && target_page->InSharedHeap())
+        continue;
+      concrete_visitor()->MarkObject(host, heap_object);
       RecordSlot(host, slot, heap_object);
     }
   }
@@ -304,90 +236,176 @@ class ConcurrentMarkingVisitor final
     int size = TBodyDescriptor::SizeOf(map, object);
     const SlotSnapshot& snapshot =
         MakeSlotSnapshot<T, TBodyDescriptor>(map, object, size);
-    if (!ShouldVisit(object)) return 0;
+    if (!concrete_visitor()->ShouldVisit(object)) return 0;
     VisitPointersInSnapshot(object, snapshot);
     return size;
   }
 
   template <typename T, typename TBodyDescriptor>
   const SlotSnapshot& MakeSlotSnapshot(Map map, T object, int size) {
-    SlotSnapshottingVisitor visitor(&slot_snapshot_, cage_base(),
-                                    code_cage_base());
+    SlotSnapshottingVisitor visitor(&slot_snapshot_,
+                                    concrete_visitor()->cage_base(),
+                                    concrete_visitor()->code_cage_base());
     visitor.VisitPointer(object, object.map_slot());
     TBodyDescriptor::IterateBody(map, object, size, &visitor);
     return slot_snapshot_;
   }
 
-  template <typename TSlot>
-  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {
-    MarkCompactCollector::RecordSlot(object, slot, target);
+ protected:
+  ConcreteVisitor* concrete_visitor() {
+    return static_cast<ConcreteVisitor*>(this);
   }
 
-  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
-    if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target))
-      return;
-
-    MarkCompactCollector::RecordRelocSlotInfo info =
-        MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
-
-    MemoryChunkData& data = (*memory_chunk_data_)[info.memory_chunk];
-    if (!data.typed_slots) {
-      data.typed_slots.reset(new TypedSlots());
-    }
-    data.typed_slots->Insert(info.slot_type, info.offset);
-  }
-
-  ConcurrentMarkingState* marking_state() { return &marking_state_; }
-
-  TraceRetainingPathMode retaining_path_mode() {
-    return TraceRetainingPathMode::kDisabled;
-  }
-
+ private:
   ConcurrentMarkingState marking_state_;
   MemoryChunkDataMap* memory_chunk_data_;
   SlotSnapshot slot_snapshot_;
+};
 
-  friend class MarkingVisitorBase<ConcurrentMarkingVisitor,
-                                  ConcurrentMarkingState>;
+class FullConcurrentMarkingVisitor final
+    : public MarkingVisitorBase<FullConcurrentMarkingVisitor,
+                                ConcurrentMarkingState>,
+      public ConcurrentMarkingVisitorBase<FullConcurrentMarkingVisitor,
+                                          ConcurrentMarkingState> {
+ public:
+  FullConcurrentMarkingVisitor(int task_id,
+                               MarkingWorklists::Local* local_marking_worklists,
+                               WeakObjects::Local* local_weak_objects,
+                               Heap* heap, unsigned mark_compact_epoch,
+                               base::EnumSet<CodeFlushMode> code_flush_mode,
+                               bool embedder_tracing_enabled,
+                               bool should_keep_ages_unchanged,
+                               MemoryChunkDataMap* memory_chunk_data)
+      : MarkingVisitorBase(local_marking_worklists, local_weak_objects, heap,
+                           mark_compact_epoch, code_flush_mode,
+                           embedder_tracing_enabled,
+                           should_keep_ages_unchanged),
+        ConcurrentMarkingVisitorBase(task_id, heap, memory_chunk_data) {}
+
+  template <typename T>
+  static V8_INLINE T Cast(HeapObject object) {
+    return T::cast(object);
+  }
+
+  bool ShouldVisit(HeapObject object) {
+    return marking_state()->GreyToBlack(object);
+  }
+
+  bool ShouldVisitUnaccounted(HeapObject object) {
+    return marking_state()->GreyToBlackUnaccounted(object);
+  }
+
+  // HeapVisitor overrides to implement the snapshotting protocol.
+
+  bool AllowDefaultJSObjectVisit() { return false; }  // x
+
+  int VisitJSObject(Map map, JSObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitJSObjectFast(Map map, JSObject object) {
+    return VisitJSObjectSubclassFast(map, object);
+  }
+
+  int VisitJSExternalObject(Map map, JSExternalObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+#if V8_ENABLE_WEBASSEMBLY
+  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitConsString(Map map, ConsString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSlicedString(Map map, SlicedString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitThinString(Map map, ThinString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object);
+    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+  }
+
+  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object);
+    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+  }
+  // HeapVisitor override.
+
+  // Implements ephemeron semantics: Marks value if key is already reachable.
+  // Returns true if value was actually marked.
+  bool ProcessEphemeron(HeapObject key, HeapObject value) {
+    if (marking_state()->IsBlackOrGrey(key)) {
+      if (marking_state()->WhiteToGrey(value)) {
+        local_marking_worklists_->Push(value);
+        return true;
+      }
+
+    } else if (marking_state()->IsWhite(value)) {
+      local_weak_objects_->next_ephemerons_local.Push(Ephemeron{key, value});
+    }
+    return false;
+  }
 };
 
 // Strings can change maps due to conversion to thin string or external strings.
 // Use unchecked cast to avoid data race in slow dchecks.
 template <>
-ConsString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+ConsString FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return ConsString::unchecked_cast(object);
 }
 
 template <>
-SlicedString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SlicedString FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return SlicedString::unchecked_cast(object);
 }
 
 template <>
-ThinString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+ThinString FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return ThinString::unchecked_cast(object);
 }
 
 template <>
-SeqOneByteString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SeqOneByteString FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return SeqOneByteString::unchecked_cast(object);
 }
 
 template <>
-SeqTwoByteString ConcurrentMarkingVisitor::Cast(HeapObject object) {
+SeqTwoByteString FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return SeqTwoByteString::unchecked_cast(object);
 }
 
 // Fixed array can become a free space during left trimming.
 template <>
-FixedArray ConcurrentMarkingVisitor::Cast(HeapObject object) {
+FixedArray FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return FixedArray::unchecked_cast(object);
 }
 
 // The Deserializer changes the map from StrongDescriptorArray to
 // DescriptorArray
 template <>
-StrongDescriptorArray ConcurrentMarkingVisitor::Cast(HeapObject object) {
+StrongDescriptorArray FullConcurrentMarkingVisitor::Cast(HeapObject object) {
   return StrongDescriptorArray::unchecked_cast(DescriptorArray::cast(object));
 }
 
@@ -468,7 +486,12 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
                               ? cpp_heap->CreateCppMarkingState()
                               : MarkingWorklists::Local::kNoCppMarkingState);
   WeakObjects::Local local_weak_objects(weak_objects_);
-  ConcurrentMarkingVisitor visitor(
+  // ConcurrentMarkingVisitor visitor(
+  //     task_id, &local_marking_worklists, &local_weak_objects, heap_,
+  //     mark_compact_epoch, code_flush_mode,
+  //     heap_->local_embedder_heap_tracer()->InUse(),
+  //     should_keep_ages_unchanged, &task_state->memory_chunk_data);
+  FullConcurrentMarkingVisitor visitor(
       task_id, &local_marking_worklists, &local_weak_objects, heap_,
       mark_compact_epoch, code_flush_mode,
       heap_->local_embedder_heap_tracer()->InUse(), should_keep_ages_unchanged,
