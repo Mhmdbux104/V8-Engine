@@ -178,6 +178,10 @@ enum ContextLookupFlags {
     js_array_packed_double_elements_map)                                       \
   V(JS_ARRAY_HOLEY_DOUBLE_ELEMENTS_MAP_INDEX, Map,                             \
     js_array_holey_double_elements_map)                                        \
+  V(JS_ARRAY_TEMPLATE_LITERAL_OBJECT_INITIAL_MAP, Map,                         \
+    js_array_template_literal_object_initial_map)                              \
+  V(JS_ARRAY_TEMPLATE_LITERAL_OBJECT_MAP, Object,                              \
+    js_array_template_literal_object_map)                                      \
   V(JS_ATOMICS_MUTEX_MAP, Map, js_atomics_mutex_map)                           \
   V(JS_MAP_FUN_INDEX, JSFunction, js_map_fun)                                  \
   V(JS_MAP_MAP_INDEX, Map, js_map_map)                                         \
@@ -744,9 +748,10 @@ class NativeContext : public Context {
   }
 
   inline Map TypedArrayElementsKindToCtorMap(ElementsKind element_kind) const;
-
   inline Map TypedArrayElementsKindToRabGsabCtorMap(
       ElementsKind element_kind) const;
+
+  bool HasTemplateLiteralObject(JSArray array);
 
   // Dispatched behavior.
   DECL_PRINTER(NativeContext)
