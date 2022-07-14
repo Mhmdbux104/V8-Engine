@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "f72e377044b4fc59b47614f0081428ee79b4cc9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e78ad6_ea7a5c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-14T16:05:28Z",
+      "side": 1,
+      "message": "Hey all, this CL removes V8::InitializeSandbox (and performs it as part of V8::Initialize instead). Could you take a quick look at the corresponding changes (just removing calls to V8::InitializeSandbox) in samples/ include/ d8/ and wasm/? Thanks!",
+      "revId": "f72e377044b4fc59b47614f0081428ee79b4cc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
