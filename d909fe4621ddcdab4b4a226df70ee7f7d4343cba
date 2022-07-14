@@ -16,6 +16,23 @@
       "message": "As discussed offline, PS3 now emits a DCHECK instead of the assumption in debug mode.",
       "revId": "d909fe4621ddcdab4b4a226df70ee7f7d4343cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78284647_9a11b6c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-14T15:17:07Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "revId": "d909fe4621ddcdab4b4a226df70ee7f7d4343cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
