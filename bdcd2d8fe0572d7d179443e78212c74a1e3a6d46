@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23224e99_e3fa5104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T22:50:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bdcd2d8fe0572d7d179443e78212c74a1e3a6d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee928b6_2736bf2b",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T22:50:11Z",
+      "side": 1,
+      "message": "`experimental`, please!",
+      "revId": "bdcd2d8fe0572d7d179443e78212c74a1e3a6d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

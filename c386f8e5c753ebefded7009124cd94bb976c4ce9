@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16f42ce_f93781b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T22:50:11Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve done a quick pass on that CL and I think the implementation diverges a bit from the documentation here.",
+      "parentUuid": "fecc2d2d_29079845",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c17137_ad01c0ca",
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "It\u0027s much smaller. For large modules we currently see in production, there are up to about 300K functions, which means we\u0027d need 1-2 MB for the offsets. Disassembly for such modules is several hundred MB; the chunk sizes we\u0027re targeting for that are 20-50MB. So I think it\u0027s fine not to chunk this.",
       "parentUuid": "34c17137_ad01c0ca",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bea07de_6cbfab24",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T22:50:11Z",
+      "side": 1,
+      "message": "I see, thanks! I was rather wondering if you may be interested in shaping the API in a way that would potentially allow for a streaming disassembly (rather then just a streaming delivery of a batch disassembly that you have now). It looks like the function body offsets are obtained via a separate pass, so it\u0027s probably good as is, but I wonder if you really want to report the total number of line upfront?",
+      "parentUuid": "3853b6d5_83d447f5",
       "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "1) When the client gets an empty chunk, it knows there are no further chunks. As an alternative, the client can compare the number of lines received in all existing chunks with the `totalNumberOfLines` transmitted in the first chunk. (We could certainly introduce a more explicit mechanism for that if you think it\u0027d be beneficial; one simple idea would be a `bool moreChunksAvailable`.)\n2) The backend keeps track of which lines have been sent to the client.",
       "parentUuid": "b32a0809_bf400149",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d3a6e1_19a497bb",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-07-14T22:50:11Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation!",
+      "parentUuid": "924c4d7b_edf4a2f5",
       "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
