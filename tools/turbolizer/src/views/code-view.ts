@@ -8,7 +8,7 @@ import { SelectionBroker } from "../selection/selection-broker";
 import { View } from "./view";
 import { SelectionMap } from "../selection/selection-map";
 import { ViewElements } from "../common/view-elements";
-import { ClearableHandler, SelectionHandler } from "../selection/selection-handler";
+import { ClearableHandler, SourcePositionSelectionHandler } from "../selection/selection-handler";
 import { SourcePosition } from "../position";
 
 interface PR {
@@ -32,7 +32,7 @@ export class CodeView extends View {
   sourcePositionToHtmlElements: Map<string, Array<HTMLElement>>;
   showAdditionalInliningPosition: boolean;
   selection: SelectionMap;
-  selectionHandler: SelectionHandler & ClearableHandler;
+  selectionHandler: SourcePositionSelectionHandler & ClearableHandler;
 
   constructor(parent: HTMLElement, broker: SelectionBroker,  sourceFunction: Source,
               sourceResolver: SourceResolver, codeMode: CodeMode) {
@@ -148,7 +148,7 @@ export class CodeView extends View {
     }
   }
 
-  private initializeSourcePositionHandler(): SelectionHandler & ClearableHandler {
+  private initializeSourcePositionHandler(): SourcePositionSelectionHandler & ClearableHandler {
     const view = this;
     const broker = this.broker;
     const sourceResolver = this.sourceResolver;

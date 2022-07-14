@@ -258,7 +258,7 @@ export abstract class TextView extends PhaseView {
     & ClearableHandler {
     const view = this;
     return {
-      select: function (instructionIds: Array<number>, selected: boolean) {
+      select: function (instructionIds: Array<string>, selected: boolean) {
         view.registerAllocationSelection.select(instructionIds, selected);
         view.updateSelection();
         view.broker.broadcastInstructionSelect(null, [instructionIds], selected);
@@ -268,10 +268,13 @@ export abstract class TextView extends PhaseView {
         view.updateSelection();
         view.broker.broadcastClear(this);
       },
-      brokeredRegisterAllocationSelect: function (instructionIds: Array<number>,
+      brokeredRegisterAllocationSelect: function (instructionsOffsets: Array<[number, number]>,
                                                   selected: boolean) {
         const firstSelect = view.blockSelection.isEmpty();
-        view.registerAllocationSelection.select(instructionIds, selected);
+        for (const instructionOffset of instructionsOffsets) {
+          const keyPcOffsets = view.sourceResolver.instructionsPhase.instructionsToKeyPcOffsets(instructionOffset);
+          view.registerAllocationSelection.select(keyPcOffsets, selected);
+        }
         view.updateSelection(firstSelect);
       },
       brokeredClear: function () {
