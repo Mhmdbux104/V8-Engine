@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c8761f_57c721af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-14T07:54:47Z",
+      "side": 1,
+      "message": "PTAL. Tested as 100% experiment for 2 days. Will slightly adjust the number of Focal bots still.",
+      "revId": "42572c7416b8e27185c1c2d724f032ffaf236bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
