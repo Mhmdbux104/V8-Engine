@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "997c9e9ac3e059ec65383335953cab30e09fec0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bbcf09_7a789f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-14T07:11:07Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Code-Review+1\n\u003e \n\u003e By voting Code-Review+1 the following files are now code-owner approved by \u003cGERRIT_ACCOUNT_1357035\u003e:\n\u003e * src/objects/js-objects.cc\n\u003e \n\nFurther consideration:\nThis function is very hot for many cases. However, the type\u0027s enum value seems to be very scattered: From 269 to 2151, but there are no more than 132 jsobject-types in fact. Why do we need such a big range for only 132 enum value. \n\nI suspect it may be unfriendly to the performance of switch-case statement (Just conjecture, not verified).\n\nIs it possible to make those enum values more compact?",
+      "revId": "997c9e9ac3e059ec65383335953cab30e09fec0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
