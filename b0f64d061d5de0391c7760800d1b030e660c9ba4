@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdd27e17_d57b6340",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-14T13:06:54Z",
+      "side": 1,
+      "message": "Consistency is good, if we ever need the extra bytecode we can remove it. Can you add a comment here that this is actually unused?",
+      "parentUuid": "387d7c0f_7582343e",
+      "revId": "b0f64d061d5de0391c7760800d1b030e660c9ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c48aa14_3c69dad8",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
