@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56567ad1_0bc9959d",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-14T00:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f7e387_a542e666",
+      "revId": "adb964edb069fb9f00d60cb56433a801fb6b6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aefb44b9_5a0c6619",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-13T23:19:50Z",
       "side": 1,
       "message": "And here too.",
+      "revId": "adb964edb069fb9f00d60cb56433a801fb6b6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a19a947_0eb485d8",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-14T00:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aefb44b9_5a0c6619",
       "revId": "adb964edb069fb9f00d60cb56433a801fb6b6a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
