@@ -34,6 +34,24 @@
       "parentUuid": "24d82ff8_3e2280c1",
       "revId": "843eed6cc8f43ea8f87e08690c7c971e32ab5455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aaa8e3a_aadb2f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-14T13:55:22Z",
+      "side": 1,
+      "message": "Rather that as we\u0027re approaching EoD emea. After this lands, the current roll needs to finish (up to 2 hours), then a new one get\u0027s created. Then we wait until that\u0027s through, again up to 2 hours, or longer in case this new builder is acting up or if something unrelated is wrong.",
+      "parentUuid": "f449060d_2c8d8d9e",
+      "revId": "843eed6cc8f43ea8f87e08690c7c971e32ab5455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
