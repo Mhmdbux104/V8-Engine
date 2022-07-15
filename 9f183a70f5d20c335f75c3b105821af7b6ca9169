@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1ee4aa_2b0bdb5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "The split already looks good, but there\u0027s some things we can improve.\n\nDominik, ptal as well.",
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efccb357_44cbdfa5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "GC -\u003e collector",
+      "range": {
+        "startLine": 483,
+        "startChar": 33,
+        "endLine": 483,
+        "endChar": 35
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134b1c4b_3be1a75c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "`DCHECK_NE(SCAVENGER, garbage_collector_)`",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 24
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbfa947_a1d50ec0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "nit: I would this method empty for this CL with a TODO and implement it later.\nWe will likely need something like RevisitScope for MinorMC as well, so it makes sense to me to implement it in a separate CL later and then implement this method.",
+      "range": {
+        "startLine": 5415,
+        "startChar": 32,
+        "endLine": 5415,
+        "endChar": 45
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4023ed88_be489b27",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "Afaict this will only be true for LargePages, so the DCHECK is not needed here.",
+      "range": {
+        "startLine": 5417,
+        "startChar": 65,
+        "endLine": 5417,
+        "endChar": 74
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c640bd_bb874cd2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5581,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "We should check that full GC sweeping is done, check that we\u0027re not already marking, and free linear allocation areas (new ones will be black allocated as needed). Possibly we\u0027ll need more than that.",
+      "range": {
+        "startLine": 5581,
+        "startChar": 2,
+        "endLine": 5581,
+        "endChar": 28
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf34122f_1cd7381d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5593,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "I agree. Also `StartMarking` should allocate a marking visitor (to be used for main thread marking).",
+      "range": {
+        "startLine": 5591,
+        "startChar": 2,
+        "endLine": 5593,
+        "endChar": 15
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdcefb3_2e13b7be",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6311,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "nit: Let\u0027s put all CollectorBase method at the top of the file.",
+      "range": {
+        "startLine": 6311,
+        "startChar": 26,
+        "endLine": 6311,
+        "endChar": 39
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc84b3f_21243f2f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6349,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "Yes. `is_per_context_mode` should only be true for full GCs. Let\u0027s add `DCHECK_EQ(MARK_COMPACTOR, garbage_collector_)` in this branch (and maybe also the one below).",
+      "range": {
+        "startLine": 6349,
+        "startChar": 6,
+        "endLine": 6349,
+        "endChar": 19
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64898211_4f501753",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "I\u0027m not super happy with the casts here, especially given that they both call the same method of `HeapVisitor`, but I can\u0027t think of a good way to get rid of it other than a virtual call (and I don\u0027t think we want a virtual call per each object) or templatizing `CollectorBase` (which will defeat the purpose of using it in `IncrementalMarking`).\n\nDominik, do you have an idea?",
+      "range": {
+        "startLine": 6359,
+        "startChar": 0,
+        "endLine": 6368,
+        "endChar": 0
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26f3cef_40d4c34e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "This will need to diverge between full gc and minor gc. Can you move this to the subclass?",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 22
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f8bacb_e8434ff5",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "This is only relevant for ephemerons which minor gc doesn\u0027t have to deal with, so if we decide to virtualize `ProcessMarkingWorklist` we can remove this enum from the base class.",
+      "range": {
+        "startLine": 333,
+        "startChar": 13,
+        "endLine": 333,
+        "endChar": 42
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0769af6f_c8201624",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "I believe this one can be virtual. MinorMC handles the worklists differently than full GCs.",
+      "range": {
+        "startLine": 367,
+        "startChar": 28,
+        "endLine": 367,
+        "endChar": 50
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3812ec83_10eda07b",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "Let\u0027s make this virtual and move all ephemeron related stuff to the subclass.",
+      "range": {
+        "startLine": 376,
+        "startChar": 7,
+        "endLine": 376,
+        "endChar": 25
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58e83a1_57a510fb",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "Why do we need all these methods? I can\u0027t imagine some calling `Evacuate` for example on the generic `CollectorBase`.",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c92dc28_994880c1",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "We can choose the sweeping_type_ based on the `GarbageCollector` type,. We don\u0027t necessarily need this as a field.\n(You can have constexpr method in the .cc file in an anonymous namespace that get the collector and returns the sweeping type).",
+      "range": {
+        "startLine": 423,
+        "startChar": 55,
+        "endLine": 423,
+        "endChar": 69
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fa7798_4a7e2cb8",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "We usually put all fields below all method declarations/definitions.",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 23
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2b4aed_d3360010",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 1,
+      "message": "nit: Put the TODO above inside the method, above the return.",
+      "range": {
+        "startLine": 839,
+        "startChar": 5,
+        "endLine": 839,
+        "endChar": 22
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

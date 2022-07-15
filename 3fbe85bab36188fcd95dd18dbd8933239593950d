@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee1b621_39acc40f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6066,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 0,
+      "message": "You can `DCHECK_NOT_NULL` to make sure you have worklists and a visitor here.",
+      "range": {
+        "startLine": 6066,
+        "startChar": 2,
+        "endLine": 6066,
+        "endChar": 30
+      },
+      "revId": "3fbe85bab36188fcd95dd18dbd8933239593950d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3d6bbd_30f4d850",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:08:23Z",
+      "side": 0,
+      "message": "This one is not used at all. Let\u0027s remove it.",
+      "range": {
+        "startLine": 337,
+        "startChar": 7,
+        "endLine": 337,
+        "endChar": 20
+      },
+      "revId": "3fbe85bab36188fcd95dd18dbd8933239593950d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
