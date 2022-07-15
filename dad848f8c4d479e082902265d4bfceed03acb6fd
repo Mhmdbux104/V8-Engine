@@ -63,6 +63,30 @@
       },
       "revId": "dad848f8c4d479e082902265d4bfceed03acb6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab4d793_e3a83862",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T09:33:59Z",
+      "side": 1,
+      "message": "The regalloc indeed never assigns it, it\u0027s not one of the allocatable registers. Checking for not-smi is a good idea, added it here and to CheckMaps",
+      "parentUuid": "ce83db52_831b2577",
+      "range": {
+        "startLine": 786,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 39
+      },
+      "revId": "dad848f8c4d479e082902265d4bfceed03acb6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
