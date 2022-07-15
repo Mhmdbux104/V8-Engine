@@ -16,6 +16,24 @@
       "message": "This seems reasonable to me, but generally OWNERS changes are approved by folks already in that owners file, so adding some existing owners.\n\nLet me know if there\u0027s a need for this to happen today (since all those folks won\u0027t be around till Monday).",
       "revId": "b2a7d019ca69c8f96c96a8708e25098a9ca252f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "633cba4b_25302772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-07-15T21:23:39Z",
+      "side": 1,
+      "message": "There\u0027s no urgency. Let\u0027s wait till one of our team members can approve this. \n\nI also might have missed some background here: The file is used to track ownership for a few other projects including chromium\u0027s v8 recipes and recipe_modules. I am aiming for membership in the build-recipe-owners group to trigger try jobs in the recipe repo. Ownership for the v8 recipes would support the other application.",
+      "parentUuid": "81f4a325_9f5269d6",
+      "revId": "b2a7d019ca69c8f96c96a8708e25098a9ca252f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
