@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ce0257_7e5bb24e",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T07:33:44Z",
+      "side": 0,
+      "message": "technically we do a 2-step deprecation of any public API... but I think nobody outside chrome/v8 is actually using this, so this is ok.",
+      "range": {
+        "startLine": 206,
+        "startChar": 14,
+        "endLine": 206,
+        "endChar": 34
+      },
+      "revId": "e7e29e4a12f87fbb776664a6b1d4576ed64c36a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
