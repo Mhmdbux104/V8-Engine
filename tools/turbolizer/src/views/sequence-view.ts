@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import * as C from "./../common/constants";
 import { createElement } from "../common/util";
 import { TextView } from "./text-view";
 import { RangeView } from "./range-view";
@@ -20,14 +21,6 @@ export class SequenceView extends TextView {
   showRangeView: boolean;
   toggleRangeViewEl: HTMLElement;
 
-  createViewElement() {
-    const pane = document.createElement('div');
-    pane.setAttribute('id', "sequence");
-    pane.classList.add("scrollable");
-    pane.setAttribute("tabindex", "0");
-    return pane;
-  }
-
   constructor(parentId, broker) {
     super(parentId, broker);
     this.numInstructions = 0;
@@ -36,6 +29,14 @@ export class SequenceView extends TextView {
     this.showRangeView = false;
     this.rangeView = null;
     this.toggleRangeViewEl = this.elementForToggleRangeView();
+  }
+
+  public createViewElement(): HTMLElement {
+    const pane = document.createElement("div");
+    pane.setAttribute("id", C.SEQUENCE_PANE_ID);
+    pane.classList.add("scrollable");
+    pane.setAttribute("tabindex", "0");
+    return pane;
   }
 
   private attachSelection(adaptedSelection: SelectionStorage): void {
