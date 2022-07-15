@@ -33,7 +33,7 @@ class MigrationObserver;
 class ReadOnlySpace;
 class RecordMigratedSlotVisitor;
 class UpdatingItem;
-class YoungGenerationMarkingVisitor;
+class MainYoungGenerationMarkingVisitor;
 
 class MarkBitCellIterator {
  public:
@@ -252,6 +252,110 @@ class NonAtomicMarkingState final
   void SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
     chunk->live_byte_count_.store(value, std::memory_order_relaxed);
   }
+};
+
+template <typename ConcreteVisitor, typename MarkingState>
+class YoungGenerationMarkingVisitor : public NewSpaceVisitor<ConcreteVisitor> {
+ public:
+  YoungGenerationMarkingVisitor(Isolate* isolate,
+                                MarkingWorklists::Local* worklists_local)
+      : NewSpaceVisitor<ConcreteVisitor>(isolate),
+        worklists_local_(worklists_local) {}
+
+  V8_INLINE void VisitPointers(HeapObject host, ObjectSlot start,
+                               ObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  V8_INLINE void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                               MaybeObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  V8_INLINE void VisitCodePointer(HeapObject host,
+                                  CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // Code slots never appear in new space because CodeDataContainers, the
+    // only object that can contain code pointers, are always allocated in
+    // the old space.
+    UNREACHABLE();
+  }
+
+  V8_INLINE void VisitPointer(HeapObject host, ObjectSlot slot) final {
+    VisitPointerImpl(host, slot);
+  }
+
+  V8_INLINE void VisitPointer(HeapObject host, MaybeObjectSlot slot) final {
+    VisitPointerImpl(host, slot);
+  }
+
+  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
+    UNREACHABLE();
+  }
+
+  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
+    UNREACHABLE();
+  }
+
+  V8_INLINE int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
+
+  // Required by concurrent marking
+  // Duplicate from MarkingVisitorBase
+  void SynchronizePageAccess(HeapObject heap_object) {
+#ifdef THREAD_SANITIZER
+    // This is needed because TSAN does not process the memory fence
+    // emitted after page initialization.
+    BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
+#endif
+  }
+
+  // Required by concurrent marking
+  const bool is_shared_heap_ = false;
+
+ public:
+  // We might be able to reuse a similar method instead of defining it here.
+  void MarkObject(HeapObject host, HeapObject object) {
+    DCHECK(ReadOnlyHeap::Contains(object) ||
+           concrete_visitor()->heap()->Contains(object));
+    SynchronizePageAccess(object);
+    if (concrete_visitor()->marking_state()->WhiteToGrey(object)) {
+      worklists_local_->Push(object);
+    }
+  }
+
+ protected:
+  ConcreteVisitor* concrete_visitor() {
+    return static_cast<ConcreteVisitor*>(this);
+  }
+
+ private:
+  template <typename TSlot>
+  V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
+    for (TSlot slot = start; slot < end; ++slot) {
+      VisitPointer(host, slot);
+    }
+  }
+
+  template <typename TSlot>
+  V8_INLINE void VisitPointerImpl(HeapObject host, TSlot slot) {
+    typename TSlot::TObject target = *slot;
+    if (Heap::InYoungGeneration(target)) {
+      // Treat weak references as strong.
+      // TODO(marja): Proper weakness handling for minor-mcs.
+      HeapObject target_object = target.GetHeapObject();
+      MarkObjectViaMarkingWorklist(target_object);
+    }
+  }
+
+  inline void MarkObjectViaMarkingWorklist(HeapObject object) {
+    if (concrete_visitor()->marking_state()->WhiteToBlack(object)) {
+      worklists_local_->Push(object);
+    }
+  }
+
+  MarkingWorklists::Local* worklists_local_;  // TODO(v8:13012): rename?
 };
 
 // This visitor is used for marking on the main thread. It is cheaper than
@@ -815,7 +919,7 @@ class MinorMarkCompactCollector final : public CollectorBase {
     return static_cast<MinorMarkCompactCollector*>(collector);
   }
 
-  std::unique_ptr<YoungGenerationMarkingVisitor> main_marking_visitor_;
+  std::unique_ptr<MainYoungGenerationMarkingVisitor> main_marking_visitor_;
 
   explicit MinorMarkCompactCollector(Heap* heap);
   ~MinorMarkCompactCollector() final;
@@ -874,7 +978,7 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   friend class YoungGenerationMarkingTask;
   friend class YoungGenerationMarkingJob;
-  friend class YoungGenerationMarkingVisitor;
+  friend class MainYoungGenerationMarkingVisitor;
 };
 
 }  // namespace internal

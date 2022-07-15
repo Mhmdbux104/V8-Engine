@@ -262,6 +262,96 @@ class ConcurrentMarkingVisitorBase {
   SlotSnapshot slot_snapshot_;
 };
 
+class YoungGenerationConcurrentMarkingVisitor final
+    : public YoungGenerationMarkingVisitor<
+          YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState>,
+      public ConcurrentMarkingVisitorBase<
+          YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState> {
+ public:
+  YoungGenerationConcurrentMarkingVisitor(
+      int task_id, MarkingWorklists::Local* worklists_local, Heap* heap,
+      MemoryChunkDataMap* memory_chunk_data)
+      : YoungGenerationMarkingVisitor(heap->isolate(), worklists_local),
+        ConcurrentMarkingVisitorBase(task_id, heap, memory_chunk_data) {}
+
+  // Visitors
+  // Copied from FullConcurrentMarkingVisitor -- not sure if all are required.
+
+  template <typename T>
+  static V8_INLINE T Cast(HeapObject object) {
+    return T::cast(object);
+  }
+
+  bool ShouldVisit(HeapObject object) {
+    return marking_state()->GreyToBlack(object);
+  }
+
+  bool ShouldVisitUnaccounted(HeapObject object) {
+    return marking_state()->GreyToBlackUnaccounted(object);
+  }
+
+  // HeapVisitor overrides to implement the snapshotting protocol.
+
+  bool AllowDefaultJSObjectVisit() { return false; }
+
+  int VisitJSObject(Map map, JSObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitJSObjectFast(Map map, JSObject object) {
+    return VisitJSObjectSubclassFast(map, object);
+  }
+
+  int VisitJSExternalObject(Map map, JSExternalObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+#if V8_ENABLE_WEBASSEMBLY
+  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
+    return VisitJSObjectSubclass(map, object);
+  }
+
+  int VisitConsString(Map map, ConsString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSlicedString(Map map, SlicedString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitThinString(Map map, ThinString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object);
+    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+  }
+
+  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object);
+    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+  }
+  // HeapVisitor override.
+
+  // Base class requires might call it, so providing an implementation.
+  bool ProcessEphemeron(HeapObject key, HeapObject value) { return true; }
+};
+
 class FullConcurrentMarkingVisitor final
     : public MarkingVisitorBase<FullConcurrentMarkingVisitor,
                                 ConcurrentMarkingState>,
