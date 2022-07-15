@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af0319a7_cb1f0f82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-15T06:09:31Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "03a1277eca6d33d277d14dfce62405950b63a9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "50c828e3_1737a56f",
         "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
         "patchSetId": 1
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "Wow TIL Array#map had a Has check but TA#map doesn\u0027t.",
       "parentUuid": "50c828e3_1737a56f",
+      "range": {
+        "startLine": 5487,
+        "startChar": 0,
+        "endLine": 5491,
+        "endChar": 5
+      },
+      "revId": "03a1277eca6d33d277d14dfce62405950b63a9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f889ac_5358bef4",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-15T06:09:31Z",
+      "side": 1,
+      "message": "I\u0027ve noticed it\u0027s pretty common in the Array.p functions to have the Has check, while writing these tests... Since I wrote them not-in-this-style (having 2 tests instead of 1 test with 2 sets of expectations), it might be less obvious from the tests.",
+      "parentUuid": "389c072a_ac0a1490",
       "range": {
         "startLine": 5487,
         "startChar": 0,
