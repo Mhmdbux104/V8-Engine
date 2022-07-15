@@ -33,6 +33,75 @@
       "message": "lgtm",
       "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba6bffd_ec8e22a6",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T07:53:41Z",
+      "side": 1,
+      "message": "Let\u0027s spell out this file: marking-inner-pointer-resolution-unittest.cc",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca98a4b_c42bd98d",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T07:53:41Z",
+      "side": 1,
+      "message": "ObjectRequest",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c1a90a_e730b2c7",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T07:53:41Z",
+      "side": 1,
+      "message": "Can we allocate a FixedArray instead?",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
