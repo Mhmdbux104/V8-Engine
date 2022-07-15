@@ -16,6 +16,24 @@
       "message": "Because we move the register scope here, the block \"osr_not_armed\" can no longer reuse the assigned register in this scope. This makes the code to use additional scratch registers. However arm only have 3 scratch registers so it is not enough. \n\nShould we make this optimization architecture dependent?",
       "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188bbcd1_3c668eb1",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T08:42:54Z",
+      "side": 1,
+      "message": "No, the amount of scratch registers actually semantically used shouldn\u0027t change with your change, so we shouldn\u0027t make this arch dependent. You can move the scope back into the `OSR Check Armed` block, and just hoist the register declarations out, to then be used by the `OSR Handle Armed` block. You could then re-create the scope in the `OSR Handle Armed` block and DCHECK that it gives you the same registers.",
+      "parentUuid": "f44c2ea6_21a3bda3",
+      "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
