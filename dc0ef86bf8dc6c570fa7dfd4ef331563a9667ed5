@@ -22,6 +22,30 @@
       },
       "revId": "dc0ef86bf8dc6c570fa7dfd4ef331563a9667ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47114b53_3ad44287",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T14:11:23Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "55b298ac_a7fd8e4e",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "dc0ef86bf8dc6c570fa7dfd4ef331563a9667ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
