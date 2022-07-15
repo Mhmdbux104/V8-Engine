@@ -118,6 +118,7 @@ class SafepointScope;
 class ScavengeJob;
 class Scavenger;
 class ScavengerCollector;
+class SharedBarrier;
 class SharedReadOnlySpace;
 class Space;
 class StressScavengeObserver;
@@ -1128,6 +1129,7 @@ class Heap {
   }
 
   MarkingBarrier* marking_barrier() const { return marking_barrier_.get(); }
+  SharedBarrier* shared_barrier() const { return shared_barrier_.get(); }
 
   // ===========================================================================
   // Concurrent marking API. ===================================================
@@ -2338,6 +2340,7 @@ class Heap {
   std::unique_ptr<AllocationObserver> stress_concurrent_allocation_observer_;
   std::unique_ptr<LocalEmbedderHeapTracer> local_embedder_heap_tracer_;
   std::unique_ptr<MarkingBarrier> marking_barrier_;
+  std::unique_ptr<SharedBarrier> shared_barrier_;
   std::unique_ptr<AllocationTrackerForDebugging>
       allocation_tracker_for_debugging_;
 

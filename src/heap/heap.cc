@@ -2281,6 +2281,11 @@ size_t Heap::PerformGarbageCollection(
 
   GarbageCollectionPrologueInSafepoint();
 
+  // Publish collected typed slots with every GC since we are already in a
+  // safepoint. For correctness we would only need to do this for full GCs,
+  // since OLD_TO_SHARED is only used there.
+  SharedBarrier::PublishAll(this);
+
   if (new_space()) new_space()->Prologue();
 
   size_t start_young_generation_size =
@@ -5727,6 +5732,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   }
 
   marking_barrier_.reset(new MarkingBarrier(this));
+  shared_barrier_.reset(new SharedBarrier(this));
 
   for (int i = FIRST_SPACE; i <= LAST_SPACE; i++) {
     space_[i] = nullptr;
@@ -7269,6 +7275,7 @@ void Heap::WriteBarrierForCodeSlow(Code code) {
        it.next()) {
     HeapObject target_object = it.rinfo()->target_object(cage_base);
     GenerationalBarrierForCode(code, it.rinfo(), target_object);
+    WriteBarrier::Shared(code, it.rinfo(), target_object);
     WriteBarrier::Marking(code, it.rinfo(), target_object);
   }
 }
