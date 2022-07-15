@@ -33,6 +33,40 @@
       "message": "(Will undo the SLOW/SKIP annotations of that test before submitting.)",
       "revId": "5ec0a0282864fe9a2aee7db276983af9dcbc01f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93176d0e_1215253f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-15T07:08:54Z",
+      "side": 1,
+      "message": "LGTM with comment.  Agreed that coverage is the same before and after the change.  Thanks!",
+      "revId": "5ec0a0282864fe9a2aee7db276983af9dcbc01f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95835b71_b0b52787",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2022-07-15T07:08:54Z",
+      "side": 1,
+      "message": "This same set of strings is copy/pasted in stringrefs-exec-gc.js; it might make sense to update there too.",
+      "revId": "5ec0a0282864fe9a2aee7db276983af9dcbc01f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
