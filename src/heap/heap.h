@@ -28,6 +28,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/allocation-result.h"
+#include "src/heap/cppgc/heap-base.h"
 #include "src/heap/heap-allocator.h"
 #include "src/init/heap-symbols.h"
 #include "src/objects/allocation-site.h"
@@ -2906,12 +2907,9 @@ class V8_EXPORT_PRIVATE V8_NODISCARD EmbedderStackStateScope final {
 class V8_NODISCARD CppClassNamesAsHeapObjectNameScope final {
  public:
   explicit CppClassNamesAsHeapObjectNameScope(v8::CppHeap* heap);
-  ~CppClassNamesAsHeapObjectNameScope();
 
  private:
-  CppHeap* const cpp_heap_;
-  const cppgc::internal::HeapObjectNameForUnnamedObject
-      saved_heap_object_name_value_;
+  cppgc::internal::ClassNameAsHeapObjectNameScope scope_;
 };
 
 }  // namespace internal
