@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "8ae3893bd9c2614b0d8019b79fb2c498d34a05b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bd9a6d_cf708f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T09:24:13Z",
+      "side": 1,
+      "message": "Nice micro optimisation. I wonder if there\u0027s other places it could apply? E.g. previous context loads in VisitLda/StaContextSlot",
+      "revId": "8ae3893bd9c2614b0d8019b79fb2c498d34a05b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f30aeb7_f9be4842",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T09:24:13Z",
+      "side": 1,
+      "message": "this only works when `object` is guaranteed compressed and zero extended, right? Can we assert this somehow?",
+      "range": {
+        "startLine": 938,
+        "startChar": 15,
+        "endLine": 938,
+        "endChar": 37
+      },
+      "revId": "8ae3893bd9c2614b0d8019b79fb2c498d34a05b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
