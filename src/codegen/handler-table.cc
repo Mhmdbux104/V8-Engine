@@ -23,6 +23,21 @@ HandlerTable::HandlerTable(Code code)
     : HandlerTable(code.HandlerTableAddress(), code.handler_table_size(),
                    kReturnAddressBasedEncoding) {}
 
+#ifdef V8_EXTERNAL_CODE_SPACE
+HandlerTable::HandlerTable(CodeDataContainer code)
+    : HandlerTable(code.HandlerTableAddress(), code.handler_table_size(),
+                   kReturnAddressBasedEncoding) {}
+#else
+HandlerTable::HandlerTable(CodeDataContainer code)
+    : number_of_entries_{},
+#ifdef DEBUG
+      mode_{},
+#endif
+      raw_encoded_data_{} {
+  UNREACHABLE();
+}
+#endif
+
 #if V8_ENABLE_WEBASSEMBLY
 HandlerTable::HandlerTable(const wasm::WasmCode* code)
     : HandlerTable(code->handler_table(), code->handler_table_size(),

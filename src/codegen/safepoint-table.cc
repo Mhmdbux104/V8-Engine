@@ -24,6 +24,22 @@ SafepointTable::SafepointTable(Isolate* isolate, Address pc, Code code)
     : SafepointTable(code.InstructionStart(isolate, pc),
                      code.SafepointTableAddress()) {}
 
+#ifdef V8_EXTERNAL_CODE_SPACE
+SafepointTable::SafepointTable(Isolate* isolate, Address pc,
+                               CodeDataContainer code)
+    : SafepointTable(code.InstructionStart(isolate, pc),
+                     code.SafepointTableAddress()) {}
+#else
+SafepointTable::SafepointTable(Isolate* isolate, Address pc,
+                               CodeDataContainer code)
+    : instruction_start_{},
+      safepoint_table_address_{},
+      length_{},
+      entry_configuration_{} {
+  UNREACHABLE();
+}
+#endif
+
 #if V8_ENABLE_WEBASSEMBLY
 SafepointTable::SafepointTable(const wasm::WasmCode* code)
     : SafepointTable(
