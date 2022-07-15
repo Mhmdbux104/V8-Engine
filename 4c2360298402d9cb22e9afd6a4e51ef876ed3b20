@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754d43fa_415ce1b3",
+        "filename": "src/compiler/wasm-typer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-15T13:27:28Z",
+      "side": 0,
+      "message": "If the left hand side is nullable, the call above `wasm::Intersection` will return nullref instead of bottom if they don\u0027t share a common super type.\nSo the if is not needed anymore.",
+      "revId": "4c2360298402d9cb22e9afd6a4e51ef876ed3b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
