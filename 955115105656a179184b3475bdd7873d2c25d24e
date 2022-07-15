@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9218b491_66e0340c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T08:43:37Z",
+      "side": 1,
+      "message": "one last nit, but LGTM",
+      "revId": "955115105656a179184b3475bdd7873d2c25d24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e014f5_85504c18",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T08:43:37Z",
+      "side": 1,
+      "message": "nit: V8_ENABLE_ETW_STACK_WALKING",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "955115105656a179184b3475bdd7873d2c25d24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
