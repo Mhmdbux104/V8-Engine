@@ -44,7 +44,7 @@ export class ScheduleView extends TextView {
   public initializeContent(schedule: SchedulePhase, rememberedSelection: SelectionStorage): void {
     this.divNode.innerHTML = "";
     this.schedule = schedule;
-    this.addBlocks(schedule.schedule.blocks);
+    this.addBlocks(schedule.data.blocks);
     this.show();
     if (rememberedSelection) {
       const adaptedSelection = this.adaptSelection(rememberedSelection);
@@ -132,7 +132,7 @@ export class ScheduleView extends TextView {
     }
 
     const scheduleBlock = createElement("div", "schedule-block");
-    scheduleBlock.classList.toggle("deferred", block.isDeferred);
+    scheduleBlock.classList.toggle("deferred", block.deferred);
 
     const [start, end] = view.sourceResolver.instructionsPhase
       .getInstructionRangeForBlock(block.id);
@@ -145,24 +145,24 @@ export class ScheduleView extends TextView {
     blockId.onclick = mkBlockLinkHandler(block.id);
     scheduleBlock.appendChild(blockId);
     const blockPred = createElement("div", "predecessor-list block-list comma-sep-list");
-    for (const pred of block.pred) {
+    for (const pred of block.predecessors) {
       const predEl = createElement("div", "block-id com clickable", pred);
       predEl.onclick = mkBlockLinkHandler(pred);
       blockPred.appendChild(predEl);
     }
-    if (block.pred.length) scheduleBlock.appendChild(blockPred);
+    if (block.predecessors.length) scheduleBlock.appendChild(blockPred);
     const nodes = createElement("div", "nodes");
     for (const node of block.nodes) {
       nodes.appendChild(createElementForNode(node));
     }
     scheduleBlock.appendChild(nodes);
     const blockSucc = createElement("div", "successor-list block-list comma-sep-list");
-    for (const succ of block.succ) {
+    for (const succ of block.successors) {
       const succEl = createElement("div", "block-id com clickable", succ);
       succEl.onclick = mkBlockLinkHandler(succ);
       blockSucc.appendChild(succEl);
     }
-    if (block.succ.length) scheduleBlock.appendChild(blockSucc);
+    if (block.successors.length) scheduleBlock.appendChild(blockSucc);
     this.addHtmlElementForBlockId(block.id, scheduleBlock);
     return scheduleBlock;
   }
@@ -186,7 +186,7 @@ export class ScheduleView extends TextView {
     const select = [];
     window.sessionStorage.setItem("lastSearch", query);
     const reg = new RegExp(query);
-    for (const node of this.schedule.schedule.nodes) {
+    for (const node of this.schedule.data.nodes) {
       if (node === undefined) continue;
       if (reg.exec(this.lineString(node)) != null) {
         select.push(node.id);
