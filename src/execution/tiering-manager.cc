@@ -26,6 +26,7 @@ namespace internal {
 // Maximum size in bytes of generate code for a function to allow OSR.
 static const int kOSRBytecodeSizeAllowanceBase = 119;
 static const int kOSRBytecodeSizeAllowancePerTick = 44;
+static const int kTicksPerOSRUrgency = 3;
 
 #define OPTIMIZATION_REASON_LIST(V)   \
   V(DoNotOptimize, "do not optimize") \
@@ -182,10 +183,15 @@ int TieringManager::InitialInterruptBudget() {
 namespace {
 
 bool SmallEnoughForOSR(Isolate* isolate, JSFunction function) {
-  return function.shared().GetBytecodeArray(isolate).length() <=
-         kOSRBytecodeSizeAllowanceBase +
-             function.feedback_vector().profiler_ticks() *
-                 kOSRBytecodeSizeAllowancePerTick;
+  const int ticks = function.feedback_vector().profiler_ticks();
+  const int osr_urgency = function.feedback_vector().osr_urgency();
+  const int ticks_for_OSR =
+      (function.shared().GetBytecodeArray(isolate).length() -
+       kOSRBytecodeSizeAllowanceBase) /
+      kOSRBytecodeSizeAllowancePerTick;
+  return ticks >= ticks_for_OSR &&
+         (osr_urgency == 0 ||
+          (ticks - ticks_for_OSR) % kTicksPerOSRUrgency == 0);
 }
 
 void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
