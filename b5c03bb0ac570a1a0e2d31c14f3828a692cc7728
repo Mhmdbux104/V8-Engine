@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1aeee0_7d7c7b88",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T12:42:56Z",
+      "side": 1,
+      "message": "We use the dumps in chrome://tracing, so I don\u0027t think there\u0027s harm in exposing the type names here when the build allows.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "b5c03bb0ac570a1a0e2d31c14f3828a692cc7728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
