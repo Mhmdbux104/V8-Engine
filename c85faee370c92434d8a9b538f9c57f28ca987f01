@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2dc225_a40d8581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T15:27:44Z",
+      "side": 1,
+      "message": "LGTM with nits.\n\nLet\u0027s let Manos take a look on Monday as well.",
+      "revId": "c85faee370c92434d8a9b538f9c57f28ca987f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d2e75a_ae79bf74",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T15:27:44Z",
+      "side": 1,
+      "message": "`kSig_i_i` (defined in wasm-module-builder.js)",
+      "range": {
+        "startLine": 490,
+        "startChar": 30,
+        "endLine": 490,
+        "endChar": 61
+      },
+      "revId": "c85faee370c92434d8a9b538f9c57f28ca987f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b43fbb_453114de",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T15:27:44Z",
+      "side": 1,
+      "message": "nit: no more than 80 characters per line please.",
+      "range": {
+        "startLine": 506,
+        "startChar": 81,
+        "endLine": 506,
+        "endChar": 94
+      },
+      "revId": "c85faee370c92434d8a9b538f9c57f28ca987f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f433eb1b_07c50ebd",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T15:27:44Z",
+      "side": 1,
+      "message": "`kSig_i_v`",
+      "range": {
+        "startLine": 535,
+        "startChar": 30,
+        "endLine": 535,
+        "endChar": 53
+      },
+      "revId": "c85faee370c92434d8a9b538f9c57f28ca987f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fe1187_857a0e66",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T15:27:44Z",
+      "side": 1,
+      "message": "You could also drop the local and do `kExprRefNull, struct_a,` here. Fine either way.",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 23
+      },
+      "revId": "c85faee370c92434d8a9b538f9c57f28ca987f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
