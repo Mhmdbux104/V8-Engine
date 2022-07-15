@@ -16,6 +16,52 @@
       "message": "Thanks for the comments Omer. Resolved some comments now, will resolve the remaining ones after the weekend.",
       "revId": "6eeb0c733df1c72a71a6ea276723db220535073c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517a221d_b4ae53a8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5484,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T18:26:16Z",
+      "side": 1,
+      "message": "nit:\n```\n// TODO(v8:13012): Implement.\nUNREACHABLE();\n```\n\n(`UNREACHABLE()` will crash if this method gets called before you implemented it.)",
+      "range": {
+        "startLine": 5483,
+        "startChar": 2,
+        "endLine": 5484,
+        "endChar": 31
+      },
+      "revId": "6eeb0c733df1c72a71a6ea276723db220535073c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07fa8ec_fcaac2d7",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-15T18:26:16Z",
+      "side": 1,
+      "message": "Why are these public now? They used to be private so I assume they can remain private.\nRegardless, we don\u0027t usually make fields public, but instead create getters and setters for them.",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 0
+      },
+      "revId": "6eeb0c733df1c72a71a6ea276723db220535073c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
