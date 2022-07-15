@@ -34,6 +34,24 @@
       "parentUuid": "f44c2ea6_21a3bda3",
       "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31957d8b_b6acd2ed",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-15T08:58:26Z",
+      "side": 1,
+      "message": "Do you mean by what I\u0027m doing in patchset 6? (https://chromium-review.googlesource.com/c/v8/v8/+/3759947/6/src/baseline/baseline-compiler.cc#1930)\n\nHowever, `TryLoadOptimizedOsrCode` require additional registers in arm/arm64, so I might need to call `temps.AcquireScratch()` at the front of block `OSR Handle Armed` to re-assigned the first two scratch registers to the previous ones. Is that correct?",
+      "parentUuid": "188bbcd1_3c668eb1",
+      "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
