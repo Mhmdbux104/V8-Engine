@@ -262,6 +262,22 @@ class ConcurrentMarkingVisitorBase {
   SlotSnapshot slot_snapshot_;
 };
 
+class MainYoungGenerationMarkingVisitor final
+    : public YoungGenerationMarkingVisitor<MainYoungGenerationMarkingVisitor,
+                                           ConcurrentMarkingState>,
+      public ConcurrentMarkingVisitorBase<MainYoungGenerationMarkingVisitor,
+                                          ConcurrentMarkingState> {
+ public:
+  MainYoungGenerationMarkingVisitor(int task_id,
+                                    MarkingWorklists::Local* worklists_local,
+                                    Heap* heap,
+                                    MemoryChunkDataMap* memory_chunk_data)
+      : YoungGenerationMarkingVisitor(heap->isolate(), worklists_local),
+        ConcurrentMarkingVisitorBase(task_id, heap, memory_chunk_data) {}
+
+  // Add Visitors?
+};
+
 class FullConcurrentMarkingVisitor final
     : public MarkingVisitorBase<FullConcurrentMarkingVisitor,
                                 ConcurrentMarkingState>,
