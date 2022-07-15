@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d478713_471a1e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T13:06:29Z",
+      "side": 1,
+      "message": "Thanks for the review! Comment (and Michael\u0027s comment on the bug) addressed, landing.",
+      "revId": "19c6fc99f2054e351b9dd5051a69237ee8418930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
