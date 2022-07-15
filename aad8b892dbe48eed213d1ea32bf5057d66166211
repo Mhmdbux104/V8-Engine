@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e3b357_51606079",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-15T09:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba6bffd_ec8e22a6",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca98a4b_c42bd98d",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b93270a_e2f40186",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-15T09:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca98a4b_c42bd98d",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c1a90a_e730b2c7",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-15T07:53:41Z",
       "side": 1,
       "message": "Can we allocate a FixedArray instead?",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e70180_0dd74d25",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-15T09:41:32Z",
+      "side": 1,
+      "message": "We cannot allocate an object and be sure that it is placed at a specific address in a specific page. That\u0027s why I\u0027m manually managing the page space: initializing the fixed array map and length. I\u0027m changing it slightly, to use `FixedArray::SizeFor(0)` for finding the array header size instead of assuming it\u0027s two words.\n\nIf you meant something else, I did not understand the comment.",
+      "parentUuid": "a4c1a90a_e730b2c7",
       "range": {
         "startLine": 116,
         "startChar": 20,
