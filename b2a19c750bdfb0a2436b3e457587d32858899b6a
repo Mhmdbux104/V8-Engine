@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb1a6a0_847fca93",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-15T07:04:46Z",
+      "side": 1,
+      "message": "😊 \nDone!",
+      "parentUuid": "2ff75a9a_66e6b2f4",
+      "range": {
+        "startLine": 1720,
+        "startChar": 0,
+        "endLine": 1722,
+        "endChar": 35
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4106f9c8_d6da663e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47855155_39d44d60",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-15T07:04:46Z",
+      "side": 1,
+      "message": "Good idea! Somehow I did not think of repeating a bind in difference branches of a conditional.",
+      "parentUuid": "4106f9c8_d6da663e",
+      "range": {
+        "startLine": 1724,
+        "startChar": 0,
+        "endLine": 1728,
+        "endChar": 24
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511eed53_5ef51cef",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-14T12:26:56Z",
       "side": 1,
       "message": "you can use CompareRoot to avoid clobbering return_value.",
+      "range": {
+        "startLine": 1731,
+        "startChar": 7,
+        "endLine": 1731,
+        "endChar": 15
+      },
+      "revId": "b2a19c750bdfb0a2436b3e457587d32858899b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7555149f_5b695b3b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-15T07:04:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "511eed53_5ef51cef",
       "range": {
         "startLine": 1731,
         "startChar": 7,
