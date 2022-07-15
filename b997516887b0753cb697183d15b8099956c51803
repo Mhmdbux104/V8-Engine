@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaba3f66_7beb8f22",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T09:49:22Z",
+      "side": 1,
+      "message": "nit: use DCHECK_EQ",
+      "range": {
+        "startLine": 1963,
+        "startChar": 4,
+        "endLine": 1963,
+        "endChar": 10
+      },
+      "revId": "b997516887b0753cb697183d15b8099956c51803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
