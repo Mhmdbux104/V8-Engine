@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e6921f_444ffbc2",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-15T10:20:04Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about it either way. Producing disassembly is pretty fast (producing ~350 MB of text output per second on my workstation, which is about 10x faster than the legacy wasmparser), so we\u0027re not currently planning to implement a streaming version of that. Philip says knowing the total line count is useful for the front-end, so I\u0027m happy to provide it.",
+      "parentUuid": "6bea07de_6cbfab24",
+      "revId": "c386f8e5c753ebefded7009124cd94bb976c4ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1905ef0b_1f2c23a5",
