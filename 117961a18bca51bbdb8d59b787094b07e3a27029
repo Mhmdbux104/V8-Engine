@@ -52,6 +52,24 @@
       "parentUuid": "188bbcd1_3c668eb1",
       "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fcc70d_737c090a",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-15T09:16:17Z",
+      "side": 1,
+      "message": "exactly, and verify that `temps.AcquireScratch()` returns `feedback_vector` and `osr_state`",
+      "parentUuid": "31957d8b_b6acd2ed",
+      "revId": "117961a18bca51bbdb8d59b787094b07e3a27029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
