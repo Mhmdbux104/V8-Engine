@@ -1018,6 +1018,8 @@ void MarkCompactCollector::Prepare() {
     DCHECK_EQ(heap()->new_space()->top(),
               heap()->new_space()->original_top_acquire());
   }
+
+  DCHECK(SharedBarrier::IsPublished(heap()));
 }
 
 void MarkCompactCollector::FinishConcurrentMarking() {
