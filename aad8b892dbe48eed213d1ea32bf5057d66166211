@@ -198,6 +198,30 @@
       },
       "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7638b373_345d5343",
+        "filename": "test/unittests/heap/marking-ipr-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-15T09:59:38Z",
+      "side": 1,
+      "message": "All factory `NewFixedArray*` methods use `AllocateRawFixedArray` which does the actual allocation and, for this reason, we can\u0027t use them here. I\u0027ve copied the initialization code from there. Even if this breaks, we don\u0027t care to have a correct fixed array for these tests, as long as the map and the total size are correct (there\u0027s a `CHECK` for the latter). So I think we\u0027re good.",
+      "parentUuid": "234f7f8e_d6394037",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "aad8b892dbe48eed213d1ea32bf5057d66166211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
