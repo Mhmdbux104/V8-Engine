@@ -22,6 +22,66 @@
 namespace v8 {
 namespace internal {
 
+SharedBarrier::SharedBarrier(Heap* heap)
+    : heap_(heap), is_main_thread_barrier_(true) {}
+
+SharedBarrier::SharedBarrier(LocalHeap* local_heap)
+    : heap_(local_heap->heap()), is_main_thread_barrier_(false) {}
+
+SharedBarrier::~SharedBarrier() { DCHECK(typed_slots_map_.empty()); }
+
+void SharedBarrier::Publish() {
+  base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
+  if (!typed_slots_map_.empty()) {
+    optional_rwx_write_scope.emplace(
+        "Merging typed slots may require allocating a new typed slot set.");
+  }
+  for (auto& it : typed_slots_map_) {
+    MemoryChunk* memory_chunk = it.first;
+    // Access to TypeSlots need to be protected, since LocalHeaps might
+    // publish code in the background thread.
+    base::Optional<base::MutexGuard> opt_guard;
+    if (FLAG_concurrent_sparkplug) {
+      opt_guard.emplace(memory_chunk->mutex());
+    }
+    std::unique_ptr<TypedSlots>& typed_slots = it.second;
+    RememberedSet<OLD_TO_SHARED>::MergeTyped(memory_chunk,
+                                             std::move(typed_slots));
+  }
+  typed_slots_map_.clear();
+}
+
+void SharedBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
+  DCHECK(IsCurrentSharedBarrier());
+
+  MarkCompactCollector::RecordRelocSlotInfo info =
+      MarkCompactCollector::ProcessRelocInfo(host, reloc_info, value);
+
+  if (is_main_thread_barrier_) {
+    // An optimization to avoid allocating additional typed slots for the
+    // main thread.
+    RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
+                                              info.offset);
+  } else {
+    auto& typed_slots = typed_slots_map_[info.memory_chunk];
+    if (!typed_slots) {
+      typed_slots.reset(new TypedSlots());
+    }
+    typed_slots->Insert(info.slot_type, info.offset);
+  }
+}
+
+bool SharedBarrier::IsCurrentSharedBarrier() {
+  return WriteBarrier::CurrentSharedBarrier(heap_) == this;
+}
+
+// static
+void SharedBarrier::PublishAll(Heap* heap) {
+  heap->shared_barrier()->Publish();
+  heap->safepoint()->IterateLocalHeaps(
+      [](LocalHeap* local_heap) { local_heap->shared_barrier()->Publish(); });
+}
+
 MarkingBarrier::MarkingBarrier(Heap* heap)
     : heap_(heap),
       collector_(heap_->mark_compact_collector()),
@@ -40,7 +100,10 @@ MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
       is_main_thread_barrier_(false),
       is_shared_heap_(heap_->IsShared()) {}
 
-MarkingBarrier::~MarkingBarrier() { DCHECK(worklist_.IsLocalEmpty()); }
+MarkingBarrier::~MarkingBarrier() {
+  DCHECK(typed_slots_map_.empty());
+  DCHECK(worklist_.IsLocalEmpty());
+}
 
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {

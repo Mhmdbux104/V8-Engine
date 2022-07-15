@@ -18,6 +18,27 @@ class LocalHeap;
 class PagedSpace;
 class NewSpace;
 
+class SharedBarrier {
+ public:
+  explicit SharedBarrier(Heap*);
+  explicit SharedBarrier(LocalHeap*);
+  ~SharedBarrier();
+
+  void Write(Code host, RelocInfo*, HeapObject value);
+  void Publish();
+  V8_EXPORT_PRIVATE static void PublishAll(Heap* heap);
+
+ private:
+  bool IsCurrentSharedBarrier();
+
+  std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
+                     MemoryChunk::Hasher>
+      typed_slots_map_;
+
+  Heap* heap_;
+  const bool is_main_thread_barrier_;
+};
+
 class MarkingBarrier {
  public:
   explicit MarkingBarrier(Heap*);

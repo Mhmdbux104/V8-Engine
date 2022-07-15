@@ -16,6 +16,7 @@
 #include "src/execution/isolate.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/concurrent-allocator.h"
+#include "src/heap/heap.h"
 
 namespace v8 {
 namespace internal {
@@ -95,6 +96,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   Heap* AsHeap() { return heap(); }
 
   MarkingBarrier* marking_barrier() { return marking_barrier_.get(); }
+  SharedBarrier* shared_barrier() { return shared_barrier_.get(); }
+
   ConcurrentAllocator* old_space_allocator() {
     return old_space_allocator_.get();
   }
@@ -313,6 +316,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<LocalHandles> handles_;
   std::unique_ptr<PersistentHandles> persistent_handles_;
   std::unique_ptr<MarkingBarrier> marking_barrier_;
+  std::unique_ptr<SharedBarrier> shared_barrier_;
 
   std::vector<std::pair<GCEpilogueCallback*, void*>> gc_epilogue_callbacks_;
 

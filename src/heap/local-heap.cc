@@ -61,7 +61,7 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
 
   heap_->safepoint()->AddLocalHeap(this, [this] {
     if (!is_main_thread()) {
-      WriteBarrier::SetForThread(marking_barrier_.get());
+      WriteBarrier::SetForThread(marking_barrier_.get(), shared_barrier_.get());
       if (heap_->incremental_marking()->IsMarking()) {
         marking_barrier_->Activate(
             heap_->incremental_marking()->IsCompacting());
@@ -88,7 +88,9 @@ LocalHeap::~LocalHeap() {
           "Publishing of marking barrier results for Code space pages requires "
           "write access to Code page headers");
       marking_barrier_->Publish();
-      WriteBarrier::ClearForThread(marking_barrier_.get());
+      shared_barrier_->Publish();
+      WriteBarrier::ClearForThread(marking_barrier_.get(),
+                                   shared_barrier_.get());
     }
   });
 
@@ -124,6 +126,9 @@ void LocalHeap::SetUp() {
 
   DCHECK_NULL(marking_barrier_);
   marking_barrier_ = std::make_unique<MarkingBarrier>(this);
+
+  DCHECK_NULL(shared_barrier_);
+  shared_barrier_ = std::make_unique<SharedBarrier>(this);
 }
 
 void LocalHeap::EnsurePersistentHandles() {
