@@ -813,6 +813,14 @@ int Code::stack_slots() const {
   return slots;
 }
 
+#ifdef V8_EXTERNAL_CODE_SPACE
+int CodeDataContainer::stack_slots() const {
+  return V8_UNLIKELY(is_off_heap_trampoline())
+             ? OffHeapStackSlots(*this, builtin_id())
+             : code().stack_slots();
+}
+#endif  // V8_EXTERNAL_CODE_SPACE
+
 bool CodeDataContainer::marked_for_deoptimization() const {
 #ifdef V8_EXTERNAL_CODE_SPACE
   // kind field is not available on CodeDataContainer when external code space
