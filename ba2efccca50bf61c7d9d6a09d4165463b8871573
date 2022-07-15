@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4743f411_6fce1654",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T07:41:13Z",
+      "side": 1,
+      "message": "`Notify..` sounds like it\u0027s emitting an event.\n\nMaybe `ResetLogObjectRelocation()` or `UpdateLogObjectRelocation()` is a bit better?",
+      "range": {
+        "startLine": 3402,
+        "startChar": 14,
+        "endLine": 3402,
+        "endChar": 39
+      },
+      "revId": "ba2efccca50bf61c7d9d6a09d4165463b8871573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee0b7d4_131652a8",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T07:41:13Z",
+      "side": 1,
+      "message": "nit: add a 1-line comment about what this function does",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 35
+      },
+      "revId": "ba2efccca50bf61c7d9d6a09d4165463b8871573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea61faea_64666306",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-07-15T07:41:13Z",
+      "side": 1,
+      "message": "nit: Add const",
+      "range": {
+        "startLine": 2014,
+        "startChar": 7,
+        "endLine": 2014,
+        "endChar": 28
+      },
+      "revId": "ba2efccca50bf61c7d9d6a09d4165463b8871573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
