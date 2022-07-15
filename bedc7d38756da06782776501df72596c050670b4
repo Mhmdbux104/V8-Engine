@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aedd76d_458f86e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T07:43:37Z",
+      "side": 1,
+      "message": "Thanks Marja!",
+      "revId": "bedc7d38756da06782776501df72596c050670b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e27790_0183d0c6",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-15T07:43:37Z",
+      "side": 1,
+      "message": "Drive-by: Can we add that the pointer is only valid as long as AB is alive. (Similar to the comment on BackingStore)",
+      "range": {
+        "startLine": 427,
+        "startChar": 8,
+        "endLine": 427,
+        "endChar": 12
+      },
+      "revId": "bedc7d38756da06782776501df72596c050670b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
