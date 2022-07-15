@@ -260,6 +260,15 @@ base::Optional<Heap*> WriteBarrier::GetHeapIfMarking(HeapObject object) {
 void WriteBarrier::Marking(HeapObject host, ObjectSlot slot, Object value) {
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value.IsHeapObject()) return;
+#ifdef V8_EXTERNAL_CODE_SPACE
+  // There must be no stores of Code values from generated code and all Code
+  // stores in C++ must be handled via the Marking() overload for Code values.
+  // Otherwise there might be a CodePageHeaderModificationScope required here.
+  DCHECK(!IsCodeSpaceObject(HeapObject::cast(value)));
+#else
+  CodePageHeaderModificationScope rwx_write_scope(
+      "Marking a Code object requires write access to the Code page header");
+#endif
   Marking(host, HeapObjectSlot(slot), HeapObject::cast(value));
 }
 
@@ -275,6 +284,15 @@ void WriteBarrier::Marking(HeapObject host, MaybeObjectSlot slot,
                            MaybeObject value) {
   HeapObject value_heap_object;
   if (!value->GetHeapObject(&value_heap_object)) return;
+#ifdef V8_EXTERNAL_CODE_SPACE
+  // There must be no stores of Code values from generated code and all Code
+  // stores in C++ must be handled via the Marking() overload for Code values.
+  // Otherwise there might be a CodePageHeaderModificationScope required here.
+  DCHECK(!IsCodeSpaceObject(value_heap_object));
+#else
+  CodePageHeaderModificationScope rwx_write_scope(
+      "Marking a Code object requires write access to the Code page header");
+#endif
   Marking(host, HeapObjectSlot(slot), value_heap_object);
 }
 
