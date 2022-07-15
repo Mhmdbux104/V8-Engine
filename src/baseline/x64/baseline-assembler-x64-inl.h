@@ -405,10 +405,20 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFunction(feedback_cell);
-  LoadTaggedPointerField(feedback_cell, feedback_cell,
-                         JSFunction::kFeedbackCellOffset);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
-          Immediate(weight));
+  if (COMPRESS_POINTERS_BOOL) {
+    // Decompresses pointer by complex addressing mode.
+    __ LoadCompressedPointerField(
+        feedback_cell,
+        FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(CompressedFieldOperand(feedback_cell,
+                                   FeedbackCell::kInterruptBudgetOffset),
+            Immediate(weight));
+  } else {
+    __ mov_tagged(feedback_cell,
+                  FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+            Immediate(weight));
+  }
   if (skip_interrupt_label) {
     DCHECK_LT(weight, 0);
     __ j(greater_equal, skip_interrupt_label);
@@ -421,10 +431,20 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFunction(feedback_cell);
-  LoadTaggedPointerField(feedback_cell, feedback_cell,
-                         JSFunction::kFeedbackCellOffset);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
-          weight);
+  if (COMPRESS_POINTERS_BOOL) {
+    // Decompresses pointer by complex addressing mode.
+    __ LoadCompressedPointerField(
+        feedback_cell,
+        FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(CompressedFieldOperand(feedback_cell,
+                                   FeedbackCell::kInterruptBudgetOffset),
+            weight);
+  } else {
+    __ mov_tagged(feedback_cell,
+                  FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+            weight);
+  }
   if (skip_interrupt_label) __ j(greater_equal, skip_interrupt_label);
 }
 
