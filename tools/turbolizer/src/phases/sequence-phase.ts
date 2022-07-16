@@ -5,20 +5,151 @@
 import { Phase, PhaseType } from "./phase";
 
 export class SequencePhase extends Phase {
-  blocks: Array<any>;
+  blocks: Array<SequenceBlock>;
   registerAllocation: RegisterAllocation;
 
-  constructor(name: string, blocks: Array<any>, registerAllocation?: RegisterAllocation) {
+  constructor(name: string, blocksJSON, registerAllocationJSON) {
     super(name, PhaseType.Sequence);
-    this.blocks = blocks;
-    this.registerAllocation = registerAllocation;
+    this.parseBlocksFromJSON(blocksJSON);
+    this.parseRegisterAllocationFromJSON(registerAllocationJSON);
+  }
+
+  public getNumInstructions(): number {
+    const lastBlock = this.lastBlock();
+    return lastBlock.instructions[lastBlock.instructions.length - 1].id + 1;
+  }
+
+  public lastBlock(): SequenceBlock {
+    if (this.blocks.length == 0) return null;
+    return this.blocks[this.blocks.length - 1];
+  }
+
+  private parseBlocksFromJSON(blocksJSON): void {
+    if (!blocksJSON || blocksJSON.length == 0) return;
+    this.blocks = new Array<SequenceBlock>();
+    for (const block of blocksJSON) {
+      const newBlock = new SequenceBlock(block.id, block.deferred, block.loopHeader, block.loopEnd, block.predecessors, block.successors);
+      this.blocks.push(newBlock);
+      this.parseBlockInstructions(block.instructions);
+      this.parseBlockPhis(block.phis);
+    }
+  }
+
+  private parseBlockInstructions(instructionsJSON): void {
+    if (!instructionsJSON || instructionsJSON.length == 0) return;
+    for (const instruction of instructionsJSON) {
+      const newInstruction = new SequenceBlockInstruction(instruction.id, instruction.opcode, instruction.flags, instruction.temps);
+      for (const input of instruction.inputs) {
+        newInstruction.inputs.push(this.parseOperandFromJSON(input));
+      }
+      for (const output of instruction.outputs) {
+        newInstruction.outputs.push(this.parseOperandFromJSON(output));
+      }
+      for (const gap of instruction.gaps) {
+        const newGap = new Array<[SequenceBlockOperand, SequenceBlockOperand]>();
+        for (const [destination, source] of gap) {
+          newGap.push([this.parseOperandFromJSON(destination), this.parseOperandFromJSON(source)]);
+        }
+        newInstruction.gaps.push(newGap);
+      }
+      this.lastBlock().instructions.push(newInstruction);
+    }
+  }
+
+  private parseBlockPhis(phisJSON): void {
+    if (!phisJSON || phisJSON.length == 0) return;
+    for (const phi of phisJSON) {
+      this.lastBlock().phis.push(new SequenceBlockPhi(phi.operands, this.parseOperandFromJSON(phi.output)));
+    }
+  }
+
+  private parseOperandFromJSON(operandJSON): SequenceBlockOperand {
+    return new SequenceBlockOperand(operandJSON.type, operandJSON.text, operandJSON.tooltip);
+  }
+
+  private parseRegisterAllocationFromJSON(registerAllocationJSON): void {
+    if (!registerAllocationJSON) return;
+    this.registerAllocation = new RegisterAllocation();
+    this.registerAllocation.fixedDoubleLiveRanges = registerAllocationJSON.fixedDoubleLiveRanges;
+    this.registerAllocation.fixedLiveRanges = registerAllocationJSON.fixedLiveRanges;
+    this.registerAllocation.liveRanges = registerAllocationJSON.liveRanges;
   }
 }
 
-export interface RegisterAllocation {
+export class SequenceBlock {
+  id: number;
+  deferred: boolean;
+  loopHeader: number;
+  loopEnd: number;
+  predecessors: Array<number>;
+  successors: Array<number>;
+  instructions: Array<SequenceBlockInstruction>;
+  phis: Array<SequenceBlockPhi>;
+
+  constructor(id: number, deferred: boolean, loopHeader: number, loopEnd: number, predecessors: Array<number>, successors: Array<number>) {
+    this.id = id;
+    this.deferred = deferred;
+    this.loopHeader = loopHeader;
+    this.loopEnd = loopEnd;
+    this.predecessors = predecessors;
+    this.successors = successors;
+    this.instructions = new Array<SequenceBlockInstruction>();
+    this.phis = new Array<SequenceBlockPhi>();
+  }
+}
+
+export class SequenceBlockInstruction {
+  id: number;
+  opcode: string;
+  flags: string;
+  inputs: Array<SequenceBlockOperand>;
+  outputs: Array<SequenceBlockOperand>;
+  gaps: Array<Array<[SequenceBlockOperand, SequenceBlockOperand]>>;
+  temps: Array<any>;
+
+  constructor(id: number, opcode: string, flags: string, temps: Array<any>) {
+    this.id = id;
+    this.opcode = opcode;
+    this.flags = flags;
+    this.inputs = new Array<SequenceBlockOperand>();
+    this.outputs = new Array<SequenceBlockOperand>();
+    this.gaps = new Array<Array<[SequenceBlockOperand, SequenceBlockOperand]>>();
+    this.temps = temps;
+  }
+}
+
+export class SequenceBlockPhi {
+  operands: Array<string>;
+  output: SequenceBlockOperand;
+
+  constructor(operands: Array<string>, output: SequenceBlockOperand) {
+    this.operands = operands;
+    this.output = output;
+  }
+}
+
+export class SequenceBlockOperand {
+  type: string;
+  text: string;
+  tooltip: string;
+
+  constructor(type: string, text: string, tooltip: string) {
+    this.type = type;
+    this.text = text;
+    this.tooltip = tooltip;
+  }
+}
+
+export class RegisterAllocation {
   fixedDoubleLiveRanges: Map<string, Range>;
   fixedLiveRanges: Map<string, Range>;
   liveRanges: Map<string, Range>;
+
+  constructor() {
+    this.fixedDoubleLiveRanges = new Map<string, Range>();
+    this.fixedLiveRanges = new Map<string, Range>();
+    this.liveRanges = new Map<string, Range>();
+  }
 }
 
 export interface Range {

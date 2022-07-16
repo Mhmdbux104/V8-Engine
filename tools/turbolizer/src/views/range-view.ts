@@ -2,22 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import * as C from "../common/constants";
 import { createElement } from "../common/util";
 import { SequenceView } from "./sequence-view";
 import { ChildRange, Range, RegisterAllocation } from "../phases/sequence-phase";
 import { Interval } from "../interval";
-
-class Constants {
-  // Determines how many rows each div group holds for the purposes of
-  // hiding by syncHidden.
-  static readonly ROW_GROUP_SIZE = 20;
-  static readonly POSITIONS_PER_INSTRUCTION = 4;
-  static readonly FIXED_REGISTER_LABEL_WIDTH = 6;
-
-  static readonly INTERVAL_TEXT_FOR_NONE = "none";
-  static readonly INTERVAL_TEXT_FOR_CONST = "const";
-  static readonly INTERVAL_TEXT_FOR_STACK = "stack:";
-}
 
 // This class holds references to the HTMLElements that represent each cell.
 class Grid {
@@ -225,12 +214,12 @@ class BlocksData {
   }
 
   isInstructionBorder(position: number) {
-    return ((position + 1) % Constants.POSITIONS_PER_INSTRUCTION) == 0;
+    return ((position + 1) % C.POSITIONS_PER_INSTRUCTION) == 0;
   }
 
   isBlockBorder(position: number) {
     return this.isInstructionBorder(position)
-        && this.blockBorders.has(Math.floor(position / Constants.POSITIONS_PER_INSTRUCTION));
+        && this.blockBorders.has(Math.floor(position / C.POSITIONS_PER_INSTRUCTION));
   }
 }
 
@@ -398,14 +387,14 @@ class RowConstructor {
       for (const childRange of range.childRanges) {
         switch (childRange.type) {
           case "none":
-            tooltip = Constants.INTERVAL_TEXT_FOR_NONE;
+            tooltip = C.INTERVAL_TEXT_FOR_NONE;
             break;
           case "spill_range":
-            tooltip = Constants.INTERVAL_TEXT_FOR_STACK + registerIndex;
+            tooltip = C.INTERVAL_TEXT_FOR_STACK + registerIndex;
             break;
           default:
             if (childRange.op.type == "constant") {
-              tooltip = Constants.INTERVAL_TEXT_FOR_CONST;
+              tooltip = C.INTERVAL_TEXT_FOR_CONST;
             } else {
               if (childRange.op.text) {
                 tooltip = childRange.op.text;
@@ -452,12 +441,12 @@ class RowConstructor {
   }
 
   private setIntervalColor(interval: HTMLElement, tooltip: string) {
-    if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_NONE)) return;
-    if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_STACK + "-")) {
+    if (tooltip.includes(C.INTERVAL_TEXT_FOR_NONE)) return;
+    if (tooltip.includes(C.INTERVAL_TEXT_FOR_STACK + "-")) {
       interval.style.backgroundColor = "rgb(250, 158, 168)";
-    } else if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_STACK)) {
+    } else if (tooltip.includes(C.INTERVAL_TEXT_FOR_STACK)) {
       interval.style.backgroundColor = "rgb(250, 158, 100)";
-    } else if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_CONST)) {
+    } else if (tooltip.includes(C.INTERVAL_TEXT_FOR_CONST)) {
       interval.style.backgroundColor = "rgb(153, 158, 230)";
     } else {
       interval.style.backgroundColor = "rgb(153, 220, 168)";
@@ -564,7 +553,7 @@ class RangeViewConstructor {
     this.currentGroup.appendChild(rowEl);
     this.currentPlaceholderGroup
         .appendChild(createElement("div", "range-positions range-positions-placeholder", "_"));
-    if ((row + 1) % Constants.ROW_GROUP_SIZE == 0) {
+    if ((row + 1) % C.ROW_GROUP_SIZE == 0) {
       this.appendGroupsToGrid();
       this.resetGroups();
     }
@@ -591,7 +580,7 @@ class RangeViewConstructor {
       this.addRowToGroup(row, this.elementForRow(row, registerIndex, ranges));
       this.view.divs.registers.appendChild(registerEl);
     });
-    if (row % Constants.ROW_GROUP_SIZE != 0) {
+    if (row % C.ROW_GROUP_SIZE != 0) {
       this.appendGroupsToGrid();
     }
   }
@@ -632,7 +621,7 @@ class RangeViewConstructor {
 
   private elementForFixedRegister(registerName: string) {
     let text = registerName;
-    const span = "".padEnd(Constants.FIXED_REGISTER_LABEL_WIDTH - text.length, "_");
+    const span = "".padEnd(C.FIXED_REGISTER_LABEL_WIDTH - text.length, "_");
     text = "HW - <span class='range-transparent'>" + span + "</span>" + text;
     const regEl = createElement("div", "range-reg");
     regEl.innerHTML = text;
@@ -669,8 +658,8 @@ class RangeViewConstructor {
       const element =
         createElement("div", "range-block-id range-header-element range-block-border", str);
       element.setAttribute("title", str);
-      const firstGridCol = (firstInstruction * Constants.POSITIONS_PER_INSTRUCTION) + 1;
-      const lastGridCol = firstGridCol + (instrCount * Constants.POSITIONS_PER_INSTRUCTION);
+      const firstGridCol = (firstInstruction * C.POSITIONS_PER_INSTRUCTION) + 1;
+      const lastGridCol = firstGridCol + (instrCount * C.POSITIONS_PER_INSTRUCTION);
       element.style.gridColumn = firstGridCol + " / " + lastGridCol;
       return element;
     };
@@ -694,9 +683,9 @@ class RangeViewConstructor {
                     + (isBlockBorder ? "range-block-border" : "range-instr-border");
       const element = createElement("div", classes, "" + index);
       element.setAttribute("title", "" + index);
-      const firstGridCol = (index * Constants.POSITIONS_PER_INSTRUCTION) + 1;
+      const firstGridCol = (index * C.POSITIONS_PER_INSTRUCTION) + 1;
       element.style.gridColumn = firstGridCol + " / "
-                               + (firstGridCol + Constants.POSITIONS_PER_INSTRUCTION);
+                               + (firstGridCol + C.POSITIONS_PER_INSTRUCTION);
       return element;
     };
 
@@ -959,7 +948,7 @@ export class RangeView {
       this.blocksData = new BlocksData(blocks);
       this.divs = new Divs(this.userSettings);
       this.scrollHandler = new ScrollHandler(this.divs);
-      this.numPositions = this.sequenceView.numInstructions * Constants.POSITIONS_PER_INSTRUCTION;
+      this.numPositions = this.sequenceView.numInstructions * C.POSITIONS_PER_INSTRUCTION;
       this.rowConstructor = new RowConstructor(this);
       const constructor = new RangeViewConstructor(this);
       constructor.construct();
