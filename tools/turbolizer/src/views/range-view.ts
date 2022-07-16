@@ -2,40 +2,29 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { createElement } from "../common/util";
+import * as C from "../common/constants";
+import { createElement, storageGetItem, storageSetItem } from "../common/util";
 import { SequenceView } from "./sequence-view";
-import { ChildRange, Range, RegisterAllocation } from "../phases/sequence-phase";
+import { ChildRange, Range, RegisterAllocation, SequenceBlock } from "../phases/sequence-phase";
 import { Interval } from "../interval";
-
-class Constants {
-  // Determines how many rows each div group holds for the purposes of
-  // hiding by syncHidden.
-  static readonly ROW_GROUP_SIZE = 20;
-  static readonly POSITIONS_PER_INSTRUCTION = 4;
-  static readonly FIXED_REGISTER_LABEL_WIDTH = 6;
-
-  static readonly INTERVAL_TEXT_FOR_NONE = "none";
-  static readonly INTERVAL_TEXT_FOR_CONST = "const";
-  static readonly INTERVAL_TEXT_FOR_STACK = "stack:";
-}
 
 // This class holds references to the HTMLElements that represent each cell.
 class Grid {
   elements: Array<Array<HTMLElement>>;
 
   constructor() {
-    this.elements = [];
+    this.elements = new Array<Array<HTMLElement>>();
   }
 
-  setRow(row: number, elementsRow: Array<HTMLElement>) {
+  public setRow(row: number, elementsRow: Array<HTMLElement>): void {
     this.elements[row] = elementsRow;
   }
 
-  getCell(row: number, column: number) {
+  public getCell(row: number, column: number): HTMLElement {
     return this.elements[row][column];
   }
 
-  getInterval(row: number, column: number) {
+  public getInterval(row: number, column: number): HTMLElement {
     // The cell is within an inner wrapper div which is within the interval div.
     return this.getCell(row, column).parentElement.parentElement;
   }
@@ -53,29 +42,29 @@ class GridAccessor {
     this.grids = new Map<number, Grid>();
   }
 
-  private currentGrid() {
-    return this.grids.get(this.sequenceView.currentPhaseIndex);
-  }
-
-  getAnyGrid() {
+  public getAnyGrid(): Grid {
     return this.grids.values().next().value;
   }
 
-  hasGrid() {
+  public hasGrid(): boolean {
     return this.grids.has(this.sequenceView.currentPhaseIndex);
   }
 
-  addGrid(grid: Grid) {
+  public addGrid(grid: Grid): void {
     if (this.hasGrid()) console.warn("Overwriting existing Grid.");
     this.grids.set(this.sequenceView.currentPhaseIndex, grid);
   }
 
-  getCell(row: number, column: number) {
+  public getCell(row: number, column: number): HTMLElement {
     return this.currentGrid().getCell(row, column);
   }
 
-  getInterval(row: number, column: number) {
+  public getInterval(row: number, column: number): HTMLElement {
     return this.currentGrid().getInterval(row, column);
+  }
+
+  private currentGrid(): Grid {
+    return this.grids.get(this.sequenceView.currentPhaseIndex);
   }
 }
 
@@ -89,7 +78,7 @@ class IntervalElementsAccessor {
     this.map = new Map<number, Array<HTMLElement>>();
   }
 
-  private currentIntervals() {
+  private currentIntervals(): Array<HTMLElement> {
     const intervals = this.map.get(this.sequenceView.currentPhaseIndex);
     if (intervals == undefined) {
       this.map.set(this.sequenceView.currentPhaseIndex, new Array<HTMLElement>());
@@ -98,11 +87,11 @@ class IntervalElementsAccessor {
     return intervals;
   }
 
-  addInterval(interval: HTMLElement) {
+  public addInterval(interval: HTMLElement): void {
     this.currentIntervals().push(interval);
   }
 
-  forEachInterval(callback: (phase: number, interval: HTMLElement) => void) {
+  public forEachInterval(callback: (phase: number, interval: HTMLElement) => void) {
     for (const phase of this.map.keys()) {
       for (const interval of this.map.get(phase)) {
         callback(phase, interval);
@@ -120,8 +109,10 @@ class RangePair {
     this.ranges = ranges;
   }
 
-  forEachRange(callback: (range: Range) => void) {
-    this.ranges.forEach((range: Range) => { if (range) callback(range); });
+  public forEachRange(callback: (range: Range) => void) {
+    this.ranges.forEach((range: Range) => {
+      if (range) callback(range);
+    });
   }
 }
 
@@ -131,37 +122,36 @@ class CSSVariables {
   blockBorderWidth: number;
 
   constructor() {
-    const getNumberValue = varName => {
-      return parseFloat(getComputedStyle(document.body)
-             .getPropertyValue(varName).match(/[+-]?\d+(\.\d+)?/g)[0]);
-    };
-    this.positionWidth = getNumberValue("--range-position-width");
-    this.blockBorderWidth = getNumberValue("--range-block-border");
+    this.positionWidth = this.getNumberValue("--range-position-width");
+    this.blockBorderWidth = this.getNumberValue("--range-block-border");
+  }
+
+  private getNumberValue(varName: string): number {
+    return parseFloat(getComputedStyle(document.body).getPropertyValue(varName).match(/[+-]?\d+(\.\d+)?/g)[0]);
   }
 }
 
 class UserSettingsObject {
   value: boolean;
-  resetFunction: (boolean) => void;
+  resetFunction: (param: boolean) => void;
 }
 
 // Manages the user's setting options regarding how the grid is displayed.
 class UserSettings {
-  static readonly SESSION_STORAGE_PREFIX = "ranges-setting-";
   settings: Map<string, UserSettingsObject>;
 
   constructor() {
     this.settings = new Map<string, UserSettingsObject>();
   }
 
-  addSetting(settingName: string, value: boolean, resetFunction: (boolean) => void) {
+  public addSetting(settingName: string, value: boolean, resetFunction: (boolean) => void) {
     this.settings.set(settingName, {value, resetFunction});
   }
 
-  getToggleElement(settingName: string, settingLabel: string) {
+  public getToggleElement(settingName: string, settingLabel: string): HTMLElement {
     const toggleEl = createElement("label", "range-toggle-setting", settingLabel);
     const toggleInput = createElement("input", "range-toggle-setting") as HTMLInputElement;
-    toggleInput.id = "range-toggle-" + settingName;
+    toggleInput.id = `range-toggle-${settingName}`;
     toggleInput.setAttribute("type", "checkbox");
     toggleInput.oninput = () => {
       toggleInput.disabled = true;
@@ -173,39 +163,34 @@ class UserSettings {
     return toggleEl;
   }
 
-  reset(settingName: string) {
+  public reset(settingName: string): void {
     const settingObject = this.settings.get(settingName);
-    window.sessionStorage.setItem(UserSettings.SESSION_STORAGE_PREFIX + settingName,
-                                  settingObject.value.toString());
+    storageSetItem(`${C.SESSION_STORAGE_PREFIX}${settingName}`, settingObject.value);
     settingObject.resetFunction(settingObject.value);
   }
 
-  get(settingName: string) {
+  public get(settingName: string): boolean {
     return this.settings.get(settingName).value;
   }
 
-  set(settingName: string, value: boolean) {
+  public set(settingName: string, value: boolean): void {
     this.settings.get(settingName).value = value;
   }
 
-  resetFromSessionStorage() {
-    this.settings.forEach((settingObject: UserSettingsObject,
-                           settingName: string) => {
-      const storedString =
-                window.sessionStorage.getItem(UserSettings.SESSION_STORAGE_PREFIX + settingName);
-      if (storedString) {
-        const storedValue = storedString == "true" ? true : false;
+  public resetFromSessionStorage(): void {
+    for (const [settingName, setting] of this.settings.entries()) {
+      const storedValue = storageGetItem(`${C.SESSION_STORAGE_PREFIX}${settingName}`);
+      if (storedValue !== undefined) {
         this.set(settingName, storedValue);
         if (storedValue) {
-          const toggle =
-            (document.getElementById("range-toggle-" + settingName) as HTMLInputElement);
+          const toggle = document.getElementById(`range-toggle-${settingName}`) as HTMLInputElement;
           if (!toggle.checked) {
             toggle.checked = storedValue;
-            settingObject.resetFunction(storedValue);
+            setting.resetFunction(storedValue);
           }
         }
       }
-    });
+    }
   }
 }
 
@@ -214,7 +199,7 @@ class BlocksData {
   blockBorders: Set<number>;
   blockInstructionCountMap: Map<number, number>;
 
-  constructor(blocks: Array<any>) {
+  constructor(blocks: Array<SequenceBlock>) {
     this.blockBorders = new Set<number>();
     this.blockInstructionCountMap = new Map<number, number>();
     for (const block of blocks) {
@@ -224,13 +209,12 @@ class BlocksData {
     }
   }
 
-  isInstructionBorder(position: number) {
-    return ((position + 1) % Constants.POSITIONS_PER_INSTRUCTION) == 0;
+  public isInstructionBorder(position: number): boolean {
+    return ((position + 1) % C.POSITIONS_PER_INSTRUCTION) == 0;
   }
 
-  isBlockBorder(position: number) {
-    return this.isInstructionBorder(position)
-        && this.blockBorders.has(Math.floor(position / Constants.POSITIONS_PER_INSTRUCTION));
+  public isBlockBorder(position: number): boolean {
+    return this.isInstructionBorder(position) && this.blockBorders.has(Math.floor(position / C.POSITIONS_PER_INSTRUCTION));
   }
 }
 
@@ -256,9 +240,9 @@ class Divs {
   grid: HTMLElement;
 
   constructor(userSettings: UserSettings) {
-    this.container = document.getElementById("ranges");
-    this.resizerBar = document.getElementById("resizer-ranges");
-    this.snapper = document.getElementById("show-hide-ranges");
+    this.container = document.getElementById(C.RANGES_PANE_ID);
+    this.resizerBar = document.getElementById(C.RESIZER_RANGES_ID);
+    this.snapper = document.getElementById(C.SHOW_HIDE_RANGES_ID);
 
     this.content = document.createElement("div");
     this.content.appendChild(this.elementForTitle(userSettings));
@@ -279,7 +263,7 @@ class Divs {
     this.registerHeaders.appendChild(this.registers);
   }
 
-  elementForTitle(userSettings: UserSettings) {
+  public elementForTitle(userSettings: UserSettings): HTMLElement {
     const titleEl = createElement("div", "range-title-div");
     const titleBar = createElement("div", "range-title");
     titleBar.appendChild(createElement("div", "", "Live Ranges"));
@@ -297,14 +281,14 @@ class Divs {
 
 class Helper {
   static virtualRegisterName(registerIndex: string) {
-    return "v" + registerIndex;
+    return `v${registerIndex}`;
   }
 
-  static fixedRegisterName(range: Range) {
+  static fixedRegisterName(range: Range): string {
     return range.childRanges[0].op.text;
   }
 
-  static getPositionElementsFromInterval(interval: HTMLElement) {
+  static getPositionElementsFromInterval(interval: HTMLElement): HTMLCollection {
     return interval.children[1].children;
   }
 
@@ -372,7 +356,7 @@ class RowConstructor {
     const intervalMap = this.elementsForIntervals(registerIndex, ranges);
     for (let position = 0; position < this.view.numPositions; ++position) {
       const interval = intervalMap.get(position);
-      if (interval == undefined) {
+      if (interval === undefined) {
         positionArray[position] = getElementForEmptyPosition(position);
       } else {
         callbackForInterval(position, interval);
@@ -398,14 +382,14 @@ class RowConstructor {
       for (const childRange of range.childRanges) {
         switch (childRange.type) {
           case "none":
-            tooltip = Constants.INTERVAL_TEXT_FOR_NONE;
+            tooltip = C.INTERVAL_TEXT_FOR_NONE;
             break;
           case "spill_range":
-            tooltip = Constants.INTERVAL_TEXT_FOR_STACK + registerIndex;
+            tooltip = C.INTERVAL_TEXT_FOR_STACK + registerIndex;
             break;
           default:
             if (childRange.op.type == "constant") {
-              tooltip = Constants.INTERVAL_TEXT_FOR_CONST;
+              tooltip = C.INTERVAL_TEXT_FOR_CONST;
             } else {
               if (childRange.op.text) {
                 tooltip = childRange.op.text;
@@ -452,12 +436,12 @@ class RowConstructor {
   }
 
   private setIntervalColor(interval: HTMLElement, tooltip: string) {
-    if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_NONE)) return;
-    if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_STACK + "-")) {
+    if (tooltip.includes(C.INTERVAL_TEXT_FOR_NONE)) return;
+    if (tooltip.includes(C.INTERVAL_TEXT_FOR_STACK + "-")) {
       interval.style.backgroundColor = "rgb(250, 158, 168)";
-    } else if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_STACK)) {
+    } else if (tooltip.includes(C.INTERVAL_TEXT_FOR_STACK)) {
       interval.style.backgroundColor = "rgb(250, 158, 100)";
-    } else if (tooltip.includes(Constants.INTERVAL_TEXT_FOR_CONST)) {
+    } else if (tooltip.includes(C.INTERVAL_TEXT_FOR_CONST)) {
       interval.style.backgroundColor = "rgb(153, 158, 230)";
     } else {
       interval.style.backgroundColor = "rgb(153, 220, 168)";
@@ -490,7 +474,7 @@ class RowConstructor {
     spanEl.innerHTML = str;
   }
 
-  private setUses(grid: Grid, row: number, range: Range) {
+  private setUses(grid: Grid, row: number, range: Range): void {
     for (const liveRange of range.childRanges) {
       if (liveRange.uses) {
         for (const use of liveRange.uses) {
@@ -505,7 +489,6 @@ class RangeViewConstructor {
   view: RangeView;
   gridTemplateColumns: string;
   grid: Grid;
-
   // Group the rows in divs to make hiding/showing divs more efficient.
   currentGroup: HTMLElement;
   currentPlaceholderGroup: HTMLElement;
@@ -514,11 +497,10 @@ class RangeViewConstructor {
     this.view = rangeView;
   }
 
-  construct() {
-    this.gridTemplateColumns = "repeat(" + this.view.numPositions
-                             + ",calc(" + this.view.cssVariables.positionWidth + "ch + "
-                             + this.view.cssVariables.blockBorderWidth + "px)";
-
+  public construct(): void {
+    this.gridTemplateColumns = `repeat(${this.view.numPositions}`
+                             + `,calc(${this.view.cssVariables.positionWidth}ch + `
+                             + `${this.view.cssVariables.blockBorderWidth}px)`;
     this.grid = new Grid();
     this.view.gridAccessor.addGrid(this.grid);
 
@@ -538,9 +520,7 @@ class RangeViewConstructor {
     this.view.divs.showOnLoad.appendChild(gridContainer);
 
     this.resetGroups();
-    let row = 0;
-    row = this.addVirtualRanges(row);
-    this.addFixedRanges(row);
+    this.addFixedRanges(this.addVirtualRanges(0));
   }
 
   // The following three functions are for constructing the groups which the rows are contained
@@ -562,9 +542,8 @@ class RangeViewConstructor {
 
   private addRowToGroup(row: number, rowEl: HTMLElement) {
     this.currentGroup.appendChild(rowEl);
-    this.currentPlaceholderGroup
-        .appendChild(createElement("div", "range-positions range-positions-placeholder", "_"));
-    if ((row + 1) % Constants.ROW_GROUP_SIZE == 0) {
+    this.currentPlaceholderGroup.appendChild(createElement("div", "range-positions range-positions-placeholder", "_"));
+    if ((row + 1) % C.ROW_GROUP_SIZE == 0) {
       this.appendGroupsToGrid();
       this.resetGroups();
     }
@@ -575,8 +554,7 @@ class RangeViewConstructor {
     for (const [registerIndex, range] of Object.entries(source.liveRanges)) {
       const registerName = Helper.virtualRegisterName(registerIndex);
       const registerEl = this.elementForVirtualRegister(registerName);
-      this.addRowToGroup(row, this.elementForRow(row, registerIndex,
-                                                 new RangePair([range, undefined])));
+      this.addRowToGroup(row, this.elementForRow(row, registerIndex, new RangePair([range, undefined])));
       this.view.divs.registers.appendChild(registerEl);
       ++row;
     }
@@ -591,7 +569,7 @@ class RangeViewConstructor {
       this.addRowToGroup(row, this.elementForRow(row, registerIndex, ranges));
       this.view.divs.registers.appendChild(registerEl);
     });
-    if (row % Constants.ROW_GROUP_SIZE != 0) {
+    if (row % C.ROW_GROUP_SIZE != 0) {
       this.appendGroupsToGrid();
     }
   }
@@ -632,7 +610,7 @@ class RangeViewConstructor {
 
   private elementForFixedRegister(registerName: string) {
     let text = registerName;
-    const span = "".padEnd(Constants.FIXED_REGISTER_LABEL_WIDTH - text.length, "_");
+    const span = "".padEnd(C.FIXED_REGISTER_LABEL_WIDTH - text.length, "_");
     text = "HW - <span class='range-transparent'>" + span + "</span>" + text;
     const regEl = createElement("div", "range-reg");
     regEl.innerHTML = text;
@@ -669,8 +647,8 @@ class RangeViewConstructor {
       const element =
         createElement("div", "range-block-id range-header-element range-block-border", str);
       element.setAttribute("title", str);
-      const firstGridCol = (firstInstruction * Constants.POSITIONS_PER_INSTRUCTION) + 1;
-      const lastGridCol = firstGridCol + (instrCount * Constants.POSITIONS_PER_INSTRUCTION);
+      const firstGridCol = (firstInstruction * C.POSITIONS_PER_INSTRUCTION) + 1;
+      const lastGridCol = firstGridCol + (instrCount * C.POSITIONS_PER_INSTRUCTION);
       element.style.gridColumn = firstGridCol + " / " + lastGridCol;
       return element;
     };
@@ -694,9 +672,9 @@ class RangeViewConstructor {
                     + (isBlockBorder ? "range-block-border" : "range-instr-border");
       const element = createElement("div", classes, "" + index);
       element.setAttribute("title", "" + index);
-      const firstGridCol = (index * Constants.POSITIONS_PER_INSTRUCTION) + 1;
+      const firstGridCol = (index * C.POSITIONS_PER_INSTRUCTION) + 1;
       element.style.gridColumn = firstGridCol + " / "
-                               + (firstGridCol + Constants.POSITIONS_PER_INSTRUCTION);
+                               + (firstGridCol + C.POSITIONS_PER_INSTRUCTION);
       return element;
     };
 
@@ -828,16 +806,11 @@ class ScrollHandler {
 
   // This function is used to hide the rows which are not currently in view and
   // so reduce the performance cost of things like hit tests and scrolling.
-  syncHidden() {
-
-    const getOffset = (rowEl: HTMLElement, placeholderRowEl: HTMLElement, isHidden: boolean) => {
-      return isHidden ? placeholderRowEl.offsetTop : rowEl.offsetTop;
-    };
-
+  public syncHidden(): void {
     const toHide = new Array<[HTMLElement, HTMLElement]>();
 
     const sampleCell = this.divs.registers.children[1] as HTMLElement;
-    const buffer = 2 * sampleCell.clientHeight;
+    const buffer = sampleCell.clientHeight * 2;
     const min = this.divs.grid.offsetTop + this.divs.grid.scrollTop - buffer;
     const max = min + this.divs.grid.clientHeight + buffer;
 
@@ -853,10 +826,8 @@ class ScrollHandler {
       const placeholderGroup = rangeGroups[i - 1] as HTMLElement;
       const isHidden = mainGroup.classList.contains("range-hidden");
       // The offsets are used to calculate whether the group is in view.
-      const offsetMin = getOffset(mainGroup.firstChild as HTMLElement,
-                                  placeholderGroup.firstChild as HTMLElement, isHidden);
-      const offsetMax = getOffset(mainGroup.lastChild as HTMLElement,
-                                  placeholderGroup.lastChild as HTMLElement, isHidden);
+      const offsetMin = this.getOffset(mainGroup.firstChild as HTMLElement, placeholderGroup.firstChild as HTMLElement, isHidden);
+      const offsetMax = this.getOffset(mainGroup.lastChild as HTMLElement, placeholderGroup.lastChild as HTMLElement, isHidden);
       if (offsetMax > min && offsetMin < max) {
         if (isHidden) {
           // Show the rows, hide the placeholders.
@@ -877,10 +848,11 @@ class ScrollHandler {
 
   // This function is required to keep the axes labels in line with the grid
   // content when scrolling.
-  syncScroll(toSync: ToSync, source: HTMLElement, target: HTMLElement) {
+  public syncScroll(toSync: ToSync, source: HTMLElement, target: HTMLElement): void {
     // Continually delay timeout until scrolling has stopped.
     toSync == ToSync.TOP ? clearTimeout(this.scrollTopTimeout)
                          : clearTimeout(this.scrollLeftTimeout);
+
     if (target.onscroll) {
       if (toSync == ToSync.TOP) this.scrollTopFunc = target.onscroll;
       else this.scrollLeftFunc = target.onscroll;
@@ -888,8 +860,11 @@ class ScrollHandler {
     // Clear onscroll to prevent the target syncing back with the source.
     target.onscroll = null;
 
-    if (toSync == ToSync.TOP) target.scrollTop = source.scrollTop;
-    else target.scrollLeft = source.scrollLeft;
+    if (toSync == ToSync.TOP) {
+      target.scrollTop = source.scrollTop;
+    } else {
+      target.scrollLeft = source.scrollLeft;
+    }
 
     // Only show / hide the grid content once scrolling has stopped.
     if (toSync == ToSync.TOP) {
@@ -905,16 +880,20 @@ class ScrollHandler {
     }
   }
 
-  saveScroll() {
+  public saveScroll(): void {
     this.scrollLeft = this.divs.grid.scrollLeft;
     this.scrollTop = this.divs.grid.scrollTop;
   }
 
-  restoreScroll() {
+  public restoreScroll(): void {
     if (this.scrollLeft) {
       this.divs.grid.scrollLeft = this.scrollLeft;
       this.divs.grid.scrollTop = this.scrollTop;
     }
+  }
+
+  private getOffset(rowEl: HTMLElement, placeholderRowEl: HTMLElement, isHidden: boolean): number {
+    return isHidden ? placeholderRowEl.offsetTop : rowEl.offsetTop;
   }
 }
 
@@ -928,27 +907,26 @@ class ScrollHandler {
 // after register allocation, only the intervals need to be changed.
 export class RangeView {
   sequenceView: SequenceView;
-
+  gridAccessor: GridAccessor;
+  intervalsAccessor: IntervalElementsAccessor;
+  cssVariables: CSSVariables;
+  userSettings: UserSettings;
+  blocksData: BlocksData;
+  divs: Divs;
+  scrollHandler: ScrollHandler;
+  phaseChangeHandler: PhaseChangeHandler;
+  rowConstructor: RowConstructor;
   initialized: boolean;
   isShown: boolean;
   numPositions: number;
-  cssVariables: CSSVariables;
-  userSettings: UserSettings;
-  divs: Divs;
-  rowConstructor: RowConstructor;
-  phaseChangeHandler: PhaseChangeHandler;
-  scrollHandler: ScrollHandler;
-  blocksData: BlocksData;
-  intervalsAccessor: IntervalElementsAccessor;
-  gridAccessor: GridAccessor;
 
   constructor(sequence: SequenceView) {
+    this.sequenceView = sequence;
     this.initialized = false;
     this.isShown = false;
-    this.sequenceView = sequence;
   }
 
-  initializeContent(blocks: Array<any>) {
+  public initializeContent(blocks: Array<SequenceBlock>): void {
     if (!this.initialized) {
       this.gridAccessor = new GridAccessor(this.sequenceView);
       this.intervalsAccessor = new IntervalElementsAccessor(this.sequenceView);
@@ -959,7 +937,7 @@ export class RangeView {
       this.blocksData = new BlocksData(blocks);
       this.divs = new Divs(this.userSettings);
       this.scrollHandler = new ScrollHandler(this.divs);
-      this.numPositions = this.sequenceView.numInstructions * Constants.POSITIONS_PER_INSTRUCTION;
+      this.numPositions = this.sequenceView.numInstructions * C.POSITIONS_PER_INSTRUCTION;
       this.rowConstructor = new RowConstructor(this);
       const constructor = new RangeViewConstructor(this);
       constructor.construct();
@@ -972,7 +950,7 @@ export class RangeView {
     }
   }
 
-  show() {
+  public show(): void {
     if (!this.isShown) {
       this.isShown = true;
       this.divs.container.appendChild(this.divs.content);
@@ -981,7 +959,7 @@ export class RangeView {
       this.divs.snapper.style.visibility = "visible";
       // Dispatch a resize event to ensure that the
       // panel is shown.
-      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event("resize"));
 
       setTimeout(() => {
         this.userSettings.resetFromSessionStorage();
@@ -992,7 +970,7 @@ export class RangeView {
     }
   }
 
-  hide() {
+  public hide(): void {
     if (this.initialized) {
       this.isShown = false;
       this.divs.container.removeChild(this.divs.content);
@@ -1001,25 +979,25 @@ export class RangeView {
       this.divs.snapper.style.visibility = "hidden";
       this.divs.showOnLoad.style.visibility = "hidden";
     } else {
-      window.document.getElementById('ranges').style.visibility = "hidden";
+      window.document.getElementById(C.RANGES_PANE_ID).style.visibility = "hidden";
     }
     // Dispatch a resize event to ensure that the
     // panel is hidden.
-    window.dispatchEvent(new Event('resize'));
+    window.dispatchEvent(new Event("resize"));
   }
 
-  onresize() {
+  public onresize(): void {
     if (this.isShown) this.scrollHandler.syncHidden();
   }
 
-  resetLandscapeMode(isInLandscapeMode: boolean) {
+  public resetLandscapeMode(isInLandscapeMode: boolean): void {
     // Used to communicate the setting to Resizer.
     this.divs.container.dataset.landscapeMode = isInLandscapeMode.toString();
 
-    window.dispatchEvent(new Event('resize'));
+    window.dispatchEvent(new Event("resize"));
     // Required to adjust scrollbar spacing.
     setTimeout(() => {
-      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event("resize"));
     }, 100);
   }
 }
