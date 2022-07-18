@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035fe344_3eaed9c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-18T09:26:45Z",
+      "side": 1,
+      "message": "Nico, this one is still waiting for a little src/compiler rubber-stamp.",
+      "revId": "5bd09c17ab7bd722df02ea6f2968e41c117c9afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
