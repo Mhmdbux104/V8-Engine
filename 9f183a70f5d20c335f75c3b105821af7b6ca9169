@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2491a144_7fc48a05",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5581,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T18:22:43Z",
+      "side": 1,
+      "message": "On second thought, we can omit it for this CL and add it at a later time. Finishing sweeping will actually only be needed in practice once we sweep new space.\nEven then, we might want to finish sweeping only new space (other spaces shouldn\u0027t affect MinorMC).\nWe may also want to keep the call to `EnsureSweepingCompleted` before starting the GC (like we do now), in which case we will only need a DCHECK here.\nLet\u0027s skip this for now.",
+      "parentUuid": "aef2d0e4_f7f98a52",
+      "range": {
+        "startLine": 5581,
+        "startChar": 2,
+        "endLine": 5581,
+        "endChar": 28
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf34122f_1cd7381d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 33

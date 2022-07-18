@@ -16,6 +16,46 @@
       "message": "Resolving some comments",
       "revId": "c8ebae783f11b52657564a32a93e7b61dafea87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6f7e43_6ab8fdf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T18:22:43Z",
+      "side": 1,
+      "message": "lgtm % remaining comments",
+      "revId": "c8ebae783f11b52657564a32a93e7b61dafea87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e48120_ab51e0f8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5653,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T18:22:43Z",
+      "side": 1,
+      "message": "Assuming we\u0027ll go if Dominik\u0027s suggestion where `heap()-\u003eincremental_marking()` is used for both full GCs and minor GCs, this line should be enough here.\nThe TODO is not needed probably.",
+      "range": {
+        "startLine": 5653,
+        "startChar": 5,
+        "endLine": 5653,
+        "endChar": 55
+      },
+      "revId": "c8ebae783f11b52657564a32a93e7b61dafea87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
