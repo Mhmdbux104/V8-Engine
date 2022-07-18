@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aef2d0e4_f7f98a52",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5581,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "`EnsureSweepingCompleted` also finishes sweeping if it\u0027s still running, which is what we need here. The DCHECK is not enough.",
+      "parentUuid": "167ccb7f_983983f4",
+      "range": {
+        "startLine": 5581,
+        "startChar": 2,
+        "endLine": 5581,
+        "endChar": 28
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf34122f_1cd7381d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 33

@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83cedb5_969c0da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "This is already looking much better. Almost there, just a bit more cleaning up.\n\nI think we initially didn\u0027t have a clear boundary between \"let\u0027s create an interface incremental marking can use\" and \"let\u0027s reuse as much as possible to avoid duplicates\". I think Dominik phrased it well earlier that code reuse we can solve with composition, and thus CollectorBase should probably serve as the interface incremental marking operates on. I added some comments below to bring us a bit closer in that direction. Note that, even after these comments, CollectorBase is not a pure interface, but I think that\u0027s fine.",
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b4d7de_9009d01a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "nit: `DCHECK_EQ(GarbageCollector::MINOR_MARK_COMPACTOR, collector)` before returning.",
+      "range": {
+        "startLine": 485,
+        "startChar": 4,
+        "endLine": 485,
+        "endChar": 10
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73d4b27_a2d597c1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "I think we can do this in this CL as well.",
+      "range": {
+        "startLine": 505,
+        "startChar": 59,
+        "endLine": 505,
+        "endChar": 73
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a051b46_a868f5d3",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "This one is currently only used by full GCs.",
+      "range": {
+        "startLine": 387,
+        "startChar": 7,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4143afee_da365170",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "This one is also only used internally.",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 33
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ca2af8_64379a3f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "Fields should be below methods (we can keep this field where it originally was).",
+      "range": {
+        "startLine": 415,
+        "startChar": 34,
+        "endLine": 415,
+        "endChar": 50
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5012edd5_24bbdcdc",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T13:00:40Z",
+      "side": 1,
+      "message": "nit: It\u0027s better to avoid these kinds of changes that just move methods around without making an actual difference because it creates noise in the review.",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 2
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
