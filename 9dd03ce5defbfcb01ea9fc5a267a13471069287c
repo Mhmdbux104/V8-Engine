@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c5fc06_b64be34d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:05:40Z",
+      "side": 1,
+      "message": "this is interesting because it\u0027s slightly dangerous -- labels can be allocated on stack, which would make this copy actually unsafe (by the time the deferred code lambda is run, the label will be dead). In this particular case it happens to be safe because basic block labels are zone allocated. You should either DCHECK here in the constructor that this label isn\u0027t stack allocated, or even better make ToBoolean take BasicBlock inputs.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 80
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db53099c_de21a9e8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:05:40Z",
+      "side": 1,
+      "message": "As in, allow stack allocated inputs too? Interesting idea...",
+      "range": {
+        "startLine": 2260,
+        "startChar": 2,
+        "endLine": 2260,
+        "endChar": 57
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12c85d4_9e17ad7a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:05:40Z",
+      "side": 1,
+      "message": "don\u0027t you also need a fallthrough_when_false? though if you take the above suggestion to pass in BasicBlock* instead of Label*, you can move the fallthrough logic into ToBoolean",
+      "range": {
+        "startLine": 2265,
+        "startChar": 7,
+        "endLine": 2265,
+        "endChar": 28
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
