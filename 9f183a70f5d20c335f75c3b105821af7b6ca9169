@@ -559,6 +559,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ac9959_e9048375",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T07:55:29Z",
+      "side": 1,
+      "message": "That makes sense, done.",
+      "parentUuid": "6cb654ae_b76ecf9d",
+      "range": {
+        "startLine": 333,
+        "startChar": 13,
+        "endLine": 333,
+        "endChar": 42
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0769af6f_c8201624",
@@ -667,6 +691,30 @@
       "side": 1,
       "message": "I see now that it was only called from `ProcessMarkingWorklist` so we no longer actually need it here. We can remove it from the base class and make it specific to the subclass.",
       "parentUuid": "6cda83b8_fbd3faec",
+      "range": {
+        "startLine": 376,
+        "startChar": 7,
+        "endLine": 376,
+        "endChar": 25
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e62765e_18f1b644",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T07:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7695324_6e6e741f",
       "range": {
         "startLine": 376,
         "startChar": 7,
