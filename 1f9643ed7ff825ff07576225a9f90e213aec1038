@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11a4a84_d99ced9d",
+        "filename": "src/codegen/handler-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T09:57:27Z",
+      "side": 1,
+      "message": "any reason you don\u0027t ifdef away the entire constructor?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "1f9643ed7ff825ff07576225a9f90e213aec1038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
