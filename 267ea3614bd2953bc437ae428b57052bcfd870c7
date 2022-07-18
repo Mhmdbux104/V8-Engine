@@ -33,6 +33,23 @@
       "message": "LGTM, but you need an owner of src/heap to review.\nAdding Anton as owner of src/heap.",
       "revId": "267ea3614bd2953bc437ae428b57052bcfd870c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b1c5da_d796848f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-18T15:46:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "267ea3614bd2953bc437ae428b57052bcfd870c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
