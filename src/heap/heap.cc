@@ -2281,6 +2281,11 @@ size_t Heap::PerformGarbageCollection(
 
   GarbageCollectionPrologueInSafepoint();
 
+  // Publish collected typed slots with every GC since we are already in a
+  // safepoint. For correctness we would only need to do this for full GCs,
+  // since OLD_TO_SHARED is only used there.
+  SharedBarrier::PublishAll(this);
+
   if (new_space()) new_space()->Prologue();
 
   size_t start_young_generation_size =
@@ -5874,6 +5879,7 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
   }
 
   main_thread_local_heap()->SetUpMainThread();
+
   heap_allocator_.Setup();
 }
 
@@ -6075,8 +6081,11 @@ void Heap::TearDown() {
   safepoint()->AssertMainThreadIsOnlyThread();
   DCHECK(main_thread_local_heap()->unprotected_memory_chunks_.empty());
 
-  if (FLAG_concurrent_marking || FLAG_parallel_marking)
+  main_thread_local_heap()->shared_barrier()->Publish();
+
+  if (FLAG_concurrent_marking || FLAG_parallel_marking) {
     concurrent_marking_->Pause();
+  }
 
   // It's too late for Heap::Verify() here, as parts of the Isolate are
   // already gone by the time this is called.
@@ -7269,6 +7278,7 @@ void Heap::WriteBarrierForCodeSlow(Code code) {
        it.next()) {
     HeapObject target_object = it.rinfo()->target_object(cage_base);
     GenerationalBarrierForCode(code, it.rinfo(), target_object);
+    WriteBarrier::Shared(code, it.rinfo(), target_object);
     WriteBarrier::Marking(code, it.rinfo(), target_object);
   }
 }

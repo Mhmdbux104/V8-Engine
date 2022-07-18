@@ -18,6 +18,30 @@ class LocalHeap;
 class PagedSpace;
 class NewSpace;
 
+class SharedBarrier {
+ public:
+  explicit SharedBarrier(Heap*);
+  explicit SharedBarrier(LocalHeap*);
+  ~SharedBarrier();
+
+  void Write(Code host, RelocInfo*, HeapObject value);
+  void Publish();
+
+  bool IsPublished() const;
+
+  V8_EXPORT_PRIVATE static void PublishAll(Heap* heap);
+  V8_EXPORT_PRIVATE static bool IsPublished(Heap* heap);
+
+ private:
+  bool IsCurrentSharedBarrier() const;
+
+  std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
+                     MemoryChunk::Hasher>
+      typed_slots_map_;
+
+  Heap* const heap_;
+};
+
 class MarkingBarrier {
  public:
   explicit MarkingBarrier(Heap*);
@@ -59,9 +83,9 @@ class MarkingBarrier {
   template <typename TSlot>
   inline void MarkRange(HeapObject value, TSlot start, TSlot end);
 
-  Heap* heap_;
-  MarkCompactCollector* collector_;
-  IncrementalMarking* incremental_marking_;
+  Heap* const heap_;
+  MarkCompactCollector* const collector_;
+  IncrementalMarking* const incremental_marking_;
   MarkingWorklist::Local worklist_;
   MarkingState marking_state_;
   std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
@@ -69,8 +93,8 @@ class MarkingBarrier {
       typed_slots_map_;
   bool is_compacting_ = false;
   bool is_activated_ = false;
-  bool is_main_thread_barrier_;
-  bool is_shared_heap_;
+  const bool is_main_thread_barrier_;
+  const bool is_shared_heap_;
 };
 
 }  // namespace internal
