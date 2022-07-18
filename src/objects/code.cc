@@ -262,7 +262,17 @@ Address CodeDataContainer::OffHeapInstructionEnd(Isolate* isolate,
   return d.InstructionStartOfBuiltin(builtin_id()) +
          d.InstructionSizeOfBuiltin(builtin_id());
 }
-#endif
+
+bool CodeDataContainer::OffHeapBuiltinContains(Isolate* isolate,
+                                               Address pc) const {
+  DCHECK(is_off_heap_trampoline());
+  EmbeddedData d = EmbeddedData::GetEmbeddedDataForPC(isolate, pc);
+  Address start = d.InstructionStartOfBuiltin(builtin_id());
+  if (pc < start) return false;
+  size_t size = d.InstructionSizeOfBuiltin(builtin_id());
+  return pc < start + size;
+}
+#endif  // V8_EXTERNAL_CODE_SPACE
 
 // TODO(cbruni): Move to BytecodeArray
 int AbstractCode::SourcePosition(PtrComprCageBase cage_base, int offset) {
