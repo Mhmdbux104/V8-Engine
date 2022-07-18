@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af012a59_569775c0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-18T16:10:06Z",
+      "side": 1,
+      "message": "This implementation is the result of my low confidence in understanding what kinds of objects in the new script\u0027s object graph can point to SFIs. I know that the constant pools for BytecodeArrays can point to SFIs, but what other things can point to SFIs? I think there are nested FixedArrays within constant pools but I don\u0027t really know what they\u0027re for. Could ObjectBoilerplateDescriptions point to SFIs? How are class constructors, methods, private methods, and static intializers represented? What other things am I unaware of?\n\nI agree it would be much faster to only traverse the objects that could actually contain pointers to SFIs; I just didn\u0027t know which objects those are or whether such an implementation would be safe in the long term.\n\nI\u0027ll look into answering the questions above and simplifying this implementation. If you happen to already know the answers, please let me know 😊.",
+      "parentUuid": "14e9c14c_5d4a6f81",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 28
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0ac529b_9d9e62f4",
         "filename": "src/snapshot/code-serializer.h",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-18T10:59:30Z",
       "side": 1,
       "message": "I\u0027m allergic to unnecessary polymorphism, would it be possible to hoist BackgroundMergeTask into a separate header and use it here directly, without the interface?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17c5120_aae2c816",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-18T16:10:06Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "d0ac529b_9d9e62f4",
       "range": {
         "startLine": 83,
         "startChar": 4,
