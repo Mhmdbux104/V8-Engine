@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03408f58_7ff1e3bd",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T15:37:39Z",
+      "side": 1,
+      "message": "didn\u0027t notice in the original review, this fails to free the register when this isn\u0027t actually the end of the node\u0027s live range (and we need to spill). I\u0027ll send a fix.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 5
+      },
+      "revId": "0e6ba9661ec11cc176e21c2cbf0b6accce3cb520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
