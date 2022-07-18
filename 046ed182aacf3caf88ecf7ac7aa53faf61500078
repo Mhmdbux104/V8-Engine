@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd497c4_7ab4e3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-18T12:58:16Z",
+      "side": 1,
+      "message": "LGTM with a few comments. Thanks!",
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3027f65c_3db0ec39",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-18T12:58:16Z",
+      "side": 1,
+      "message": "Should this function maybe get removed in favor of the next one?",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3683d4c3_69d748dd",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-18T12:58:16Z",
+      "side": 1,
+      "message": "These two lines can be factored out of the `if`.",
+      "range": {
+        "startLine": 320,
+        "startChar": 10,
+        "endLine": 321,
+        "endChar": 47
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69140ff3_685bb792",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-18T12:58:16Z",
+      "side": 1,
+      "message": "This can be factored out of the `if` (three alternative control paths all end in this line).",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 45
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
