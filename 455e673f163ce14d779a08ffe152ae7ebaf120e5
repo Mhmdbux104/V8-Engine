@@ -50,6 +50,63 @@
       "message": "src/deoptimizer LGTM",
       "revId": "455e673f163ce14d779a08ffe152ae7ebaf120e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5820ff46_b94aea39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-07-18T16:23:07Z",
+      "side": 1,
+      "message": "Thanks, Igor!\nLGTM with nits.\n",
+      "revId": "455e673f163ce14d779a08ffe152ae7ebaf120e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017d95a3_c53b928d",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-07-18T16:23:07Z",
+      "side": 1,
+      "message": "nit: newline before closing namespace",
+      "revId": "455e673f163ce14d779a08ffe152ae7ebaf120e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4ffa41_a361f1b9",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-07-18T16:23:07Z",
+      "side": 1,
+      "message": "nit: `if constexpr (DEBUG_BOOL)`",
+      "range": {
+        "startLine": 486,
+        "startChar": 2,
+        "endLine": 486,
+        "endChar": 5
+      },
+      "revId": "455e673f163ce14d779a08ffe152ae7ebaf120e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
