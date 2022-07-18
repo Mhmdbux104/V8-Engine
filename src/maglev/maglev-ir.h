@@ -146,6 +146,7 @@ class CompactInterpreterFrameState;
   V(Float64Box)                   \
   V(CheckedFloat64Unbox)          \
   V(LogicalNot)                   \
+  V(ToBooleanLogicalNot)          \
   V(TaggedEqual)                  \
   V(TestInstanceOf)               \
   V(TestUndetectable)             \
@@ -1550,6 +1551,20 @@ class LogicalNot : public FixedInputValueNodeT<1, LogicalNot> {
 
  public:
   explicit LogicalNot(uint64_t bitfield) : Base(bitfield) {}
+
+  Input& value() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class ToBooleanLogicalNot
+    : public FixedInputValueNodeT<1, ToBooleanLogicalNot> {
+  using Base = FixedInputValueNodeT<1, ToBooleanLogicalNot>;
+
+ public:
+  explicit ToBooleanLogicalNot(uint64_t bitfield) : Base(bitfield) {}
 
   Input& value() { return Node::input(0); }
 

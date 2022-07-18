@@ -106,6 +106,7 @@ class MaglevGraphVerifier {
       case Opcode::kCreateClosure:
       case Opcode::kFastCreateClosure:
       case Opcode::kLogicalNot:
+      case Opcode::kToBooleanLogicalNot:
       case Opcode::kTestUndetectable:
       case Opcode::kReturn:
         DCHECK_EQ(node->input_count(), 1);

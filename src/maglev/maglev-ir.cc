@@ -1816,6 +1816,24 @@ void LogicalNot::GenerateCode(MaglevCodeGenState* code_gen_state,
   }
 }
 
+void ToBooleanLogicalNot::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(value());
+  DefineAsRegister(vreg_state, this);
+}
+void ToBooleanLogicalNot::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                       const ProcessingState& state) {
+  Register object = ToRegister(value());
+  Register return_value = ToRegister(result());
+  Label object_is_true, object_is_false, done;
+  ToBoolean(code_gen_state, object, &object_is_true, &object_is_false, true);
+  __ bind(&object_is_true);
+  __ LoadRoot(return_value, RootIndex::kFalseValue);
+  __ jmp(&done);
+  __ bind(&object_is_false);
+  __ LoadRoot(return_value, RootIndex::kTrueValue);
+  __ bind(&done);
+}
+
 void TaggedEqual::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(lhs());
   UseRegister(rhs());
