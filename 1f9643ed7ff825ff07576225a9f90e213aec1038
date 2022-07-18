@@ -22,6 +22,30 @@
       },
       "revId": "1f9643ed7ff825ff07576225a9f90e213aec1038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d35b5ea_e35314ce",
+        "filename": "src/codegen/handler-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-18T12:47:19Z",
+      "side": 1,
+      "message": "Mainly in order to avoid ifdefing on the caller side... But yes, maybe it\u0027s not that bad to do.",
+      "parentUuid": "b11a4a84_d99ced9d",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "1f9643ed7ff825ff07576225a9f90e213aec1038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
