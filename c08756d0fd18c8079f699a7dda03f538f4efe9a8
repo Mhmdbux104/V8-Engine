@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf7376d_d1a72f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-07-18T20:25:37Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nPPC and S390 pointer compression builds are failing during mksnapshot with a `Return code is -11` given the following flags:\n```\nv8_enable_pointer_compression \u003d true\nv8_enable_pointer_compression_shared_cage \u003d fals\n```\n(We don\u0027t support pointer cage yet) I was wondering if there are any changes we need to make?",
+      "revId": "c08756d0fd18c8079f699a7dda03f538f4efe9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
