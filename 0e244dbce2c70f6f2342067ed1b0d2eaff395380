@@ -16,6 +16,23 @@
       "message": "PTAL\nThanks!",
       "revId": "0e244dbce2c70f6f2342067ed1b0d2eaff395380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0892bd_25e68bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-18T08:49:03Z",
+      "side": 1,
+      "message": "Thanks for the CL desk. Feel free to land and maybe Alex can review afterwards.\n\nFor me most high-level design points are closed except the one about who owns the process pool and steers start-up and termination. But we can post-pone reworking this or making it more clear... or moving it into the doc... painting a pic potentially.",
+      "revId": "0e244dbce2c70f6f2342067ed1b0d2eaff395380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
