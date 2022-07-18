@@ -6,6 +6,7 @@
 
 #include <map>
 
+#include "src/heap/cppgc/member-storage.h"
 #include "src/heap/cppgc/platform.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -24,7 +25,7 @@
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/heap-page.h"
-#include "src/heap/cppgc/member.h"
+#include "src/heap/cppgc/member-storage.h"
 
 namespace cppgc {
 namespace internal {
