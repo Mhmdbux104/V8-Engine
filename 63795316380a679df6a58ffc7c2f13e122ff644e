@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b540ccd9_15ccb7a5",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-18T18:04:59Z",
+      "side": 1,
+      "message": "I\u0027m aware. Let\u0027s move it regardless to bring the CollectorBase a bit closer to a pure interface.",
+      "parentUuid": "5306e9b9_71c53e1b",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 33
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ca2af8_64379a3f",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 39
