@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6329d109_73fb760a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:59:30Z",
+      "side": 1,
+      "message": "Some high level comments before I look at the actual merging in detail.",
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e9c14c_5d4a6f81",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:59:30Z",
+      "side": 1,
+      "message": "at a first naive look, a full object visitor here feels like overkill, particularly since it will visit a bunch of objects that are unrelated and don\u0027t need updating. Have you tried a simpler, manual visitor which explicitly walks the known fields (weak sfi array on Script, feedback_metadata on SFI, etc)?",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 28
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ac529b_9d9e62f4",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:59:30Z",
+      "side": 1,
+      "message": "I\u0027m allergic to unnecessary polymorphism, would it be possible to hoist BackgroundMergeTask into a separate header and use it here directly, without the interface?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
