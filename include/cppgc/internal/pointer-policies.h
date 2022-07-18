@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "cppgc/internal/member-storage.h"
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/sentinel-pointer.h"
 #include "cppgc/source-location.h"
@@ -31,15 +32,34 @@ struct DijkstraWriteBarrierPolicy {
     // Since in initializing writes the source object is always white, having no
     // barrier doesn't break the tri-color invariant.
   }
+
   V8_INLINE static void AssigningBarrier(const void* slot, const void* value) {
-    WriteBarrier::Params params;
-    switch (WriteBarrier::GetWriteBarrierType(slot, value, params)) {
+    WriteBarrier::Params verification_params;
+    const WriteBarrier::Type type =
+        WriteBarrier::GetWriteBarrierType(slot, value, verification_params);
+    WriteBarrier(type, slot, value, verification_params);
+  }
+
+  V8_INLINE static void AssigningBarrier(const void* slot,
+                                         MemberStorage storage) {
+    WriteBarrier::Params verification_params;
+    const WriteBarrier::Type type =
+        WriteBarrier::GetWriteBarrierType(slot, storage, verification_params);
+    WriteBarrier(type, slot, storage.Load(), verification_params);
+  }
+
+ private:
+  V8_INLINE static void WriteBarrier(
+      WriteBarrier::Type type, const void* slot, const void* value,
+      const WriteBarrier::Params verification_params) {
+    switch (type) {
       case WriteBarrier::Type::kGenerational:
         WriteBarrier::GenerationalBarrier<
-            WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+            WriteBarrier::GenerationalBarrierType::kPreciseSlot>(
+            verification_params, slot);
         break;
       case WriteBarrier::Type::kMarking:
-        WriteBarrier::DijkstraMarkingBarrier(params, value);
+        WriteBarrier::DijkstraMarkingBarrier(verification_params, value);
         break;
       case WriteBarrier::Type::kNone:
         break;
@@ -50,6 +70,7 @@ struct DijkstraWriteBarrierPolicy {
 struct NoWriteBarrierPolicy {
   V8_INLINE static void InitializingBarrier(const void*, const void*) {}
   V8_INLINE static void AssigningBarrier(const void*, const void*) {}
+  V8_INLINE static void AssigningBarrier(const void*, MemberStorage) {}
 };
 
 class V8_EXPORT SameThreadEnabledCheckingPolicyBase {
