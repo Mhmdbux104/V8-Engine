@@ -63,6 +63,30 @@
       },
       "revId": "ebeb953387d28ca61e7bc03d331f3a3869cc9d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72176b40_471f1026",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-18T10:41:52Z",
+      "side": 1,
+      "message": "Yes, without the cast to super type, the typecast below doesn\u0027t even reach the wasm-gc-operator-reducer.cc but instead gets already converted to a typeguard (iirc) much earlier.",
+      "parentUuid": "d166fd16_ca67397b",
+      "range": {
+        "startLine": 485,
+        "startChar": 6,
+        "endLine": 485,
+        "endChar": 50
+      },
+      "revId": "ebeb953387d28ca61e7bc03d331f3a3869cc9d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
