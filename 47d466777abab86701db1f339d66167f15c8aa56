@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7918ef6e_95db10aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-18T13:17:56Z",
+      "side": 1,
+      "message": "generally lgtm % (slot-passing? + build.gn)",
+      "revId": "47d466777abab86701db1f339d66167f15c8aa56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a333798_d8bf2b80",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-18T13:17:56Z",
+      "side": 1,
+      "message": "If we have the reference to Member, maybe we could avoid this parameter and instead call Member::GetSlot().",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "47d466777abab86701db1f339d66167f15c8aa56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
