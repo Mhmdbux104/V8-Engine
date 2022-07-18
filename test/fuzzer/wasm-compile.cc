@@ -634,41 +634,18 @@ class WasmGenerator {
       Generate(sig->GetParam(i), data);
     }
     // Emit call.
-    // If the return types of the callee happen to match the return types of the
-    // caller, generate a tail call.
-    bool use_return_call = random_byte > 127;
-    if (use_return_call &&
-        std::equal(sig->returns().begin(), sig->returns().end(),
-                   builder_->signature()->returns().begin(),
-                   builder_->signature()->returns().end())) {
-      if (call_kind == kCallDirect) {
-        builder_->EmitWithU32V(kExprReturnCall, func_index);
-      } else if (call_kind == kCallIndirect) {
-        // This will not trap because table[func_index] always contains function
-        // func_index.
-        builder_->EmitI32Const(func_index);
-        builder_->EmitWithU32V(kExprReturnCallIndirect, sig_index);
-        // TODO(11954): Use other table indices too.
-        builder_->EmitByte(0);  // Table index.
-      } else {
-        GenerateRef(HeapType(sig_index), data);
-        builder_->Emit(kExprReturnCallRef);
-      }
-      return;
+    if (call_kind == kCallDirect) {
+      builder_->EmitWithU32V(kExprCallFunction, func_index);
+    } else if (call_kind == kCallIndirect) {
+      // This will not trap because table[func_index] always contains function
+      // func_index.
+      builder_->EmitI32Const(func_index);
+      builder_->EmitWithU32V(kExprCallIndirect, sig_index);
+      // TODO(11954): Use other table indices too.
+      builder_->EmitByte(0);  // Table index.
     } else {
-      if (call_kind == kCallDirect) {
-        builder_->EmitWithU32V(kExprCallFunction, func_index);
-      } else if (call_kind == kCallIndirect) {
-        // This will not trap because table[func_index] always contains function
-        // func_index.
-        builder_->EmitI32Const(func_index);
-        builder_->EmitWithU32V(kExprCallIndirect, sig_index);
-        // TODO(11954): Use other table indices too.
-        builder_->EmitByte(0);  // Table index.
-      } else {
-        GenerateRef(HeapType(sig_index), data);
-        builder_->Emit(kExprCallRef);
-      }
+      GenerateRef(HeapType(sig_index), data);
+      builder_->Emit(kExprCallRef);
     }
     if (sig->return_count() == 0 && wanted_kind != kWasmVoid) {
       // The call did not generate a value. Thus just generate it here.
