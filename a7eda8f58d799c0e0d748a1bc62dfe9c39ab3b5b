@@ -56,6 +56,30 @@
       },
       "revId": "a7eda8f58d799c0e0d748a1bc62dfe9c39ab3b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b54363_8c06c3d0",
+        "filename": "src/wasm/code-space-access.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-18T13:26:16Z",
+      "side": 1,
+      "message": "Ah, that\u0027s why clang-format formatted this so weirdly. Thanks, fixed.",
+      "parentUuid": "0905faf9_4c14e5f5",
+      "range": {
+        "startLine": 92,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "a7eda8f58d799c0e0d748a1bc62dfe9c39ab3b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
