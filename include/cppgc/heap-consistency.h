@@ -9,6 +9,8 @@
 
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/macros.h"
+#include "cppgc/member-storage.h"
+#include "cppgc/member.h"
 #include "cppgc/trace-trait.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -45,6 +47,14 @@ class HeapConsistency final {
   static V8_INLINE WriteBarrierType GetWriteBarrierType(
       const void* slot, const void* value, WriteBarrierParams& params) {
     return internal::WriteBarrier::GetWriteBarrierType(slot, value, params);
+  }
+
+  // TODO: Member -> BasicMember
+  template <typename T>
+  static V8_INLINE WriteBarrierType GetWriteBarrierType(
+      const void* slot, const Member<T>& value, WriteBarrierParams& params) {
+    return internal::WriteBarrier::GetWriteBarrierType(
+        slot, value.GetRawStorage(), params);
   }
 
   /**
