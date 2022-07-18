@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f6ac06_f1e41dcd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b4d7de_9009d01a",
+      "range": {
+        "startLine": 485,
+        "startChar": 4,
+        "endLine": 485,
+        "endChar": 10
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73d4b27_a2d597c1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45090e7d_f2ed3cf4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73d4b27_a2d597c1",
+      "range": {
+        "startLine": 505,
+        "startChar": 59,
+        "endLine": 505,
+        "endChar": 73
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a051b46_a868f5d3",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-18T13:00:40Z",
       "side": 1,
       "message": "This one is currently only used by full GCs.",
+      "range": {
+        "startLine": 387,
+        "startChar": 7,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a721d9d3_dbec7b26",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a051b46_a868f5d3",
       "range": {
         "startLine": 387,
         "startChar": 7,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5306e9b9_71c53e1b",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "It\u0027s the same code for both (modulo a branch for the trace event). I can move it to the derived classes, but this would duplicate code?",
+      "parentUuid": "4143afee_da365170",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 33
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ca2af8_64379a3f",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 39
@@ -123,6 +219,30 @@
       "writtenOn": "2022-07-18T13:00:40Z",
       "side": 1,
       "message": "Fields should be below methods (we can keep this field where it originally was).",
+      "range": {
+        "startLine": 415,
+        "startChar": 34,
+        "endLine": 415,
+        "endChar": 50
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc2746c_65d5fb33",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ca2af8_64379a3f",
       "range": {
         "startLine": 415,
         "startChar": 34,
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-18T13:00:40Z",
       "side": 1,
       "message": "nit: It\u0027s better to avoid these kinds of changes that just move methods around without making an actual difference because it creates noise in the review.",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 2
+      },
+      "revId": "63795316380a679df6a58ffc7c2f13e122ff644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438d0210_7c839379",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T15:03:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5012edd5_24bbdcdc",
       "range": {
         "startLine": 531,
         "startChar": 0,
