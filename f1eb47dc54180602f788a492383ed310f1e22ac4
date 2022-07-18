@@ -16,6 +16,24 @@
       "message": "Can we keep the code, and just make this false? Or introduce another kEnableReturnCalls which is set to false?\nAnd then we should add a TODO which links to the bug.",
       "revId": "f1eb47dc54180602f788a492383ed310f1e22ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b971a6_d5fffa90",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-07-18T13:35:54Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d386a115_6d23009d",
+      "revId": "f1eb47dc54180602f788a492383ed310f1e22ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
