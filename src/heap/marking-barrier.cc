@@ -40,7 +40,10 @@ MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
       is_main_thread_barrier_(false),
       is_shared_heap_(heap_->IsShared()) {}
 
-MarkingBarrier::~MarkingBarrier() { DCHECK(worklist_.IsLocalEmpty()); }
+MarkingBarrier::~MarkingBarrier() {
+  DCHECK(typed_slots_map_.empty());
+  DCHECK(worklist_.IsLocalEmpty());
+}
 
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
