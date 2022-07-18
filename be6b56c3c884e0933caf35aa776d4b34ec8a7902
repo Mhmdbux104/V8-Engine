@@ -16,6 +16,24 @@
       "message": "The commit message should just contain a description of the changes done in this CL, and not all git commit messages on the way. Could you adjust the commit message please, to the message that existed att the very beginning?",
       "revId": "be6b56c3c884e0933caf35aa776d4b34ec8a7902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37448ad4_2d5ef019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 55
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-18T08:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "542d07ee_83ee037a",
+      "revId": "be6b56c3c884e0933caf35aa776d4b34ec8a7902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
