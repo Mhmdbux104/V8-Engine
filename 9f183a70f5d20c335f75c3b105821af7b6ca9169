@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "167ccb7f_983983f4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5581,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T08:38:12Z",
+      "side": 1,
+      "message": "Is EnsureSweepingCompleted(kV8Only) fine here or would a DCHECK(!heap_-\u003emark_compact_collector()-\u003esweeping_in_progress()) be enough?",
+      "parentUuid": "f8c640bd_bb874cd2",
+      "range": {
+        "startLine": 5581,
+        "startChar": 2,
+        "endLine": 5581,
+        "endChar": 28
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf34122f_1cd7381d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 33
@@ -748,6 +772,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d4b20c_16012af6",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T08:38:12Z",
+      "side": 1,
+      "message": "You\u0027re right, they are only called from within the respective derived classes. I removed these from the base class.",
+      "parentUuid": "f58e83a1_57a510fb",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c92dc28_994880c1",
@@ -761,6 +809,30 @@
       "writtenOn": "2022-07-15T14:08:23Z",
       "side": 1,
       "message": "We can choose the sweeping_type_ based on the `GarbageCollector` type,. We don\u0027t necessarily need this as a field.\n(You can have constexpr method in the .cc file in an anonymous namespace that get the collector and returns the sweeping type).",
+      "range": {
+        "startLine": 423,
+        "startChar": 55,
+        "endLine": 423,
+        "endChar": 69
+      },
+      "revId": "9f183a70f5d20c335f75c3b105821af7b6ca9169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3aa022_3c5edd8e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-18T08:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c92dc28_994880c1",
       "range": {
         "startLine": 423,
         "startChar": 55,
