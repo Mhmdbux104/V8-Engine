@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59c1b16_928cbb93",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-18T18:13:38Z",
+      "side": 1,
+      "message": "No, it\u0027s still used in a bunch of places, and adding `NoTracer` to all of them is pointless churn.",
+      "parentUuid": "3027f65c_3db0ec39",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3683d4c3_69d748dd",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e47c3a_828c3345",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-18T18:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3683d4c3_69d748dd",
+      "range": {
+        "startLine": 320,
+        "startChar": 10,
+        "endLine": 321,
+        "endChar": 47
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69140ff3_685bb792",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-18T12:58:16Z",
       "side": 1,
       "message": "This can be factored out of the `if` (three alternative control paths all end in this line).",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 45
+      },
+      "revId": "046ed182aacf3caf88ecf7ac7aa53faf61500078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90238010_aba19a04",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-18T18:13:38Z",
+      "side": 1,
+      "message": "Done. (Can actually take this one step further and also consolidate with line 337.)",
+      "parentUuid": "69140ff3_685bb792",
       "range": {
         "startLine": 324,
         "startChar": 8,
