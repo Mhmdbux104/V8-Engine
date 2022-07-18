@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a4da5a_1eac112f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:20:59Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "e55acdfe43c8aed5202fd534d7d4d6da0e3a64c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7b10b34d_049bf613",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-07-18T10:17:56Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "e55acdfe43c8aed5202fd534d7d4d6da0e3a64c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00610b5d_bb2f5850",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-18T10:20:59Z",
+      "side": 1,
+      "message": "I wonder if this shouldn\u0027t be BranchIfTaggedEqual with an input that can be a RootConstant? Then we could maybe reuse that root if it\u0027s already in a register somewhere. Maybe something to investigate, see if we can see it make a difference on microbenchmarks?",
+      "range": {
+        "startLine": 2122,
+        "startChar": 5,
+        "endLine": 2122,
+        "endChar": 25
+      },
       "revId": "e55acdfe43c8aed5202fd534d7d4d6da0e3a64c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
