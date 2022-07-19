@@ -22,6 +22,30 @@
       },
       "revId": "13c6f9791096909b69f3ea18c44be2f79422e7aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63e19c2_64399d22",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-19T17:43:47Z",
+      "side": 1,
+      "message": "Good call, I\u0027ll do so. But it makes me wonder how did this work before the shared cage was added?",
+      "parentUuid": "29f89abb_d22334dd",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "13c6f9791096909b69f3ea18c44be2f79422e7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
