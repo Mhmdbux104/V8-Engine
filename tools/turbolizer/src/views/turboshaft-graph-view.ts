@@ -278,8 +278,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     // select existing edges
     const filteredEdges = [
-      ...this.graph.blocksEdges(edge => this.graph.isRendered()
-        && edge.source.visible && edge.target.visible)
+      ...this.graph.blocksEdges(edge => this.graph.isRendered())
     ];
 
     const selEdges = view.visibleEdges
@@ -310,7 +309,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     // select existing blocks
     const filteredBlocks = [
-      ...this.graph.blocks(block => this.graph.isRendered() && block.visible)
+      ...this.graph.blocks(block => this.graph.isRendered())
     ];
     const allBlocks = view.visibleBlocks
       .selectAll<SVGGElement, TurboshaftGraphBlock>(".turboshaft-block");
@@ -500,11 +499,13 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       const nodeY = state.showProperties && node.properties
         ? totalHeight - node.labelBox.height
         : totalHeight;
+
       nodeSvg
         .select(".inline-node-label")
         .classed("selected", node => state.selection.isSelected(node))
         .attr("dy", nodeY)
         .attr("visibility", !node.block.collapsed ? "visible" : "hidden");
+
       nodeSvg
         .select(".inline-node-properties")
         .attr("visibility", !node.block.collapsed && state.showProperties ? "visible" : "hidden");
@@ -525,8 +526,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     }
     if (block.outputs.length > 0) {
       const x = block.getOutputX();
-      const y = block.getHeight(this.state.showProperties)
-        + C.DEFAULT_NODE_BUBBLE_RADIUS;
+      const y = block.getHeight(this.state.showProperties) + C.DEFAULT_NODE_BUBBLE_RADIUS;
       svg.append("circle")
         .classed("filledBubbleStyle", true)
         .attr("id", `ob,${block.id}`)
@@ -542,8 +542,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       if (components[0] === "ob") {
         const from = view.graph.blockMap[components[1]];
         const x = from.getOutputX();
-        const y = from.getHeight(view.state.showProperties)
-          + C.DEFAULT_NODE_BUBBLE_RADIUS;
+        const y = from.getHeight(view.state.showProperties) + C.DEFAULT_NODE_BUBBLE_RADIUS;
         this.setAttribute("transform", `translate(${x},${y})`);
       }
     });
@@ -605,13 +604,9 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     view.focusOnSvg();
   }
 
-  // TODO (danylo boiko) Uncollapse all blocks
   private showAllBlocksAction(view: TurboshaftGraphView): void {
     for (const node of view.graph.blocks()) {
-      node.visible = true;
-    }
-    for (const edge of view.graph.blocksEdges()) {
-      edge.visible = true;
+      node.collapsed = false;
     }
     view.showVisible();
   }
