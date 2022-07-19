@@ -157,6 +157,30 @@
       },
       "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4505d1_af9c0049",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T08:11:41Z",
+      "side": 1,
+      "message": "I\u0027m just looking at the original code which had checks for both `if_false() \u003d\u003d next_block` and `if_true() !\u003d next_block`. Definitely the bytecode must fall through on one path, but I\u0027m not sure if we preserve that in the maglev IR, particularly with edge splitting (i.e. empty block insertion). I can\u0027t currently construct a counterexample, so you should at least DCHECK that one of `if_true` and `if_false` are a fallthrough.",
+      "parentUuid": "568b6ad2_b2b49dab",
+      "range": {
+        "startLine": 2265,
+        "startChar": 7,
+        "endLine": 2265,
+        "endChar": 28
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
