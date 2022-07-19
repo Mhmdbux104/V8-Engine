@@ -68,10 +68,14 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     this.show();
     this.addImgInput("layout", "layout graph",
       partial(this.layoutAction, this));
-    this.addImgInput("show-all", "show all blocks",
-      partial(this.showAllBlocksAction, this));
     this.addImgInput("zoom-selection", "zoom selection",
       partial(this.zoomSelectionAction, this));
+    this.addImgInput("show-all", "uncollapse all blocks",
+      partial(this.uncollapseAllBlocksAction, this));
+    this.addImgInput("hide-selected", "collapse selected blocks",
+      partial(this.changeSelectedCollapsingAction, this, true));
+    this.addImgInput("hide-unselected", "uncollapse selected blocks",
+      partial(this.changeSelectedCollapsingAction, this, false));
     this.addToggleImgInput("toggle-properties", "toggle properties",
       this.state.showProperties, partial(this.togglePropertiesAction, this));
     this.addToggleImgInput("toggle-cache-layout", "toggle saving graph layout",
@@ -104,7 +108,44 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   }
 
   public svgKeyDown(): void {
-    d3.event.preventDefault();
+    let eventHandled = true; // unless the below switch defaults
+    switch (d3.event.keyCode) {
+      case 38: // UP
+      case 40: // DOWN
+        this.showSelectionFrontierNodes(d3.event.keyCode == 38, undefined, true);
+        break;
+      case 65: // 'a'
+        this.selectAllNodes();
+        break;
+      case 79: // 'o'
+        this.selectNodesOfSelectedBlocks();
+        break;
+      case 82: // 'r'
+        if (!d3.event.ctrlKey && !d3.event.shiftKey) {
+          this.layoutAction(this);
+        } else {
+          eventHandled = false;
+        }
+        break;
+      case 83: // 's'
+        if (!d3.event.ctrlKey && !d3.event.shiftKey) {
+          this.changeSelectedCollapsingAction(this, true);
+        } else {
+          eventHandled = false;
+        }
+        break;
+      case 85: // 'u'
+        if (!d3.event.ctrlKey && !d3.event.shiftKey) {
+          this.changeSelectedCollapsingAction(this, false);
+        } else {
+          eventHandled = false;
+        }
+        break;
+      default:
+        eventHandled = false;
+        break;
+    }
+    if (eventHandled) d3.event.preventDefault();
   }
 
   public searchInputAction(searchInput: HTMLInputElement, e: KeyboardEvent, onlyVisible: boolean):
@@ -235,10 +276,9 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     if (!this.state.cacheLayout ||
       this.graph.graphPhase.stateType == GraphStateType.NeedToFullRebuild) {
       this.updateGraphStateType(GraphStateType.NeedToFullRebuild);
-      this.showAllBlocksAction(this);
-    } else {
-      this.showVisible();
     }
+
+    this.showVisible();
 
     const adaptedSelection = this.adaptSelection(rememberedSelection);
 
@@ -278,8 +318,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     // select existing edges
     const filteredEdges = [
-      ...this.graph.blocksEdges(edge => this.graph.isRendered()
-        && edge.source.visible && edge.target.visible)
+      ...this.graph.blocksEdges(_ => this.graph.isRendered())
     ];
 
     const selEdges = view.visibleEdges
@@ -310,7 +349,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     // select existing blocks
     const filteredBlocks = [
-      ...this.graph.blocks(block => this.graph.isRendered() && block.visible)
+      ...this.graph.blocks(_ => this.graph.isRendered())
     ];
     const allBlocks = view.visibleBlocks
       .selectAll<SVGGElement, TurboshaftGraphBlock>(".turboshaft-block");
@@ -500,11 +539,13 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       const nodeY = state.showProperties && node.properties
         ? totalHeight - node.labelBox.height
         : totalHeight;
+
       nodeSvg
         .select(".inline-node-label")
         .classed("selected", node => state.selection.isSelected(node))
         .attr("dy", nodeY)
         .attr("visibility", !node.block.collapsed ? "visible" : "hidden");
+
       nodeSvg
         .select(".inline-node-properties")
         .attr("visibility", !node.block.collapsed && state.showProperties ? "visible" : "hidden");
@@ -525,8 +566,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     }
     if (block.outputs.length > 0) {
       const x = block.getOutputX();
-      const y = block.getHeight(this.state.showProperties)
-        + C.DEFAULT_NODE_BUBBLE_RADIUS;
+      const y = block.getHeight(this.state.showProperties) + C.DEFAULT_NODE_BUBBLE_RADIUS;
       svg.append("circle")
         .classed("filledBubbleStyle", true)
         .attr("id", `ob,${block.id}`)
@@ -542,8 +582,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       if (components[0] === "ob") {
         const from = view.graph.blockMap[components[1]];
         const x = from.getOutputX();
-        const y = from.getHeight(view.state.showProperties)
-          + C.DEFAULT_NODE_BUBBLE_RADIUS;
+        const y = from.getHeight(view.state.showProperties) + C.DEFAULT_NODE_BUBBLE_RADIUS;
         this.setAttribute("transform", `translate(${x},${y})`);
       }
     });
@@ -605,19 +644,26 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     view.focusOnSvg();
   }
 
-  // TODO (danylo boiko) Uncollapse all blocks
-  private showAllBlocksAction(view: TurboshaftGraphView): void {
-    for (const node of view.graph.blocks()) {
-      node.visible = true;
+  private uncollapseAllBlocksAction(view: TurboshaftGraphView): void {
+    for (const block of view.graph.blocks()) {
+      block.collapsed = false;
     }
-    for (const edge of view.graph.blocksEdges()) {
-      edge.visible = true;
-    }
-    view.showVisible();
+    view.updateGraphVisibility();
+    view.focusOnSvg();
   }
 
   private zoomSelectionAction(view: TurboshaftGraphView): void {
     view.viewSelection();
+    view.focusOnSvg();
+  }
+
+  private changeSelectedCollapsingAction(view: TurboshaftGraphView, collapsed: boolean): void {
+    for (const key of view.state.blocksSelection.selectedKeys()) {
+      const block = view.graph.blockMap[key];
+      if (!block) continue;
+      block.collapsed = collapsed;
+    }
+    view.updateGraphVisibility();
     view.focusOnSvg();
   }
 
@@ -640,5 +686,25 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     view.state.cacheLayout = !view.state.cacheLayout;
     const element = document.getElementById("toggle-cache-layout");
     element.classList.toggle("button-input-toggled", view.state.cacheLayout);
+  }
+
+  // Hotkeys handlers
+  private selectAllNodes(): void {
+    if (!d3.event.shiftKey) {
+      this.state.selection.clear();
+    }
+    this.state.selection.select(this.graph.nodeMap, true);
+    this.updateGraphVisibility();
+  }
+
+  private selectNodesOfSelectedBlocks(): void {
+    let selectedNodes = new Array<TurboshaftGraphNode>();
+    for (const key of this.state.blocksSelection.selectedKeys()) {
+      const block = this.graph.blockMap[key];
+      if (!block) continue;
+      selectedNodes = selectedNodes.concat(block.nodes);
+    }
+    this.state.selection.select(selectedNodes, true);
+    this.updateGraphVisibility();
   }
 }

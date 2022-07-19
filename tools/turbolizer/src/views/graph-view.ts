@@ -304,9 +304,6 @@ export class GraphView extends MovableView<Graph> {
       case 80: // 'p'
         this.selectOrigins();
         break;
-      default:
-        eventHandled = false;
-        break;
       case 83: // 's'
         if (!d3.event.ctrlKey && !d3.event.shiftKey) {
           this.hideSelectedAction(this);
@@ -320,6 +317,9 @@ export class GraphView extends MovableView<Graph> {
         } else {
           eventHandled = false;
         }
+        break;
+      default:
+        eventHandled = false;
         break;
     }
     if (eventHandled) d3.event.preventDefault();
@@ -619,16 +619,6 @@ export class GraphView extends MovableView<Graph> {
     view.showVisible();
   }
 
-  private hideUnselectedAction(view: GraphView): void {
-    for (const node of view.graph.nodes()) {
-      if (!view.state.selection.isSelected(node)) {
-        node.visible = false;
-      }
-    }
-    view.updateGraphVisibility();
-    view.focusOnSvg();
-  }
-
   private hideSelectedAction(view: GraphView): void {
     for (const node of view.graph.nodes()) {
       if (view.state.selection.isSelected(node)) {
@@ -636,6 +626,16 @@ export class GraphView extends MovableView<Graph> {
       }
     }
     view.nodeSelectionHandler.clear();
+    view.focusOnSvg();
+  }
+
+  private hideUnselectedAction(view: GraphView): void {
+    for (const node of view.graph.nodes()) {
+      if (!view.state.selection.isSelected(node)) {
+        node.visible = false;
+      }
+    }
+    view.updateGraphVisibility();
     view.focusOnSvg();
   }
 
