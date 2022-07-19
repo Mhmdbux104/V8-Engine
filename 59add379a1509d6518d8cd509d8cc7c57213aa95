@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a6e1ea8_d262a3d0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15222,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-19T01:41:02Z",
+      "side": 1,
+      "message": "I have trouble about this. I open an issue in \nhttps://github.com/tc39/proposal-temporal/issues/2360\nand may related to \nhttps://github.com/tc39/proposal-temporal/issues/2195\n\nCould we land this cl first so I can push through other function first and then look at them together.",
+      "parentUuid": "98224e4b_02a13897",
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "377a5e41_0688a5da",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-12T18:36:40Z",
       "side": 1,
       "message": "Typo: s/differene_ns/difference_ns/",
+      "range": {
+        "startLine": 15392,
+        "startChar": 19,
+        "endLine": 15392,
+        "endChar": 31
+      },
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719ec2f0_d241d96b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15392,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-19T01:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377a5e41_0688a5da",
       "range": {
         "startLine": 15392,
         "startChar": 19,
