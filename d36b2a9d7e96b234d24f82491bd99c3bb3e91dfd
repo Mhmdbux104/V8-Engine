@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a636cb9_6fc8ff2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-19T12:23:30Z",
+      "side": 1,
+      "message": "Nice, thanks! LGTM with one nit.",
+      "revId": "d36b2a9d7e96b234d24f82491bd99c3bb3e91dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61111203_b07bb16c",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-19T12:23:30Z",
+      "side": 1,
+      "message": "nit: Please explain this is to handle capital letters as well.",
+      "range": {
+        "startLine": 786,
+        "startChar": 37,
+        "endLine": 786,
+        "endChar": 43
+      },
+      "revId": "d36b2a9d7e96b234d24f82491bd99c3bb3e91dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
