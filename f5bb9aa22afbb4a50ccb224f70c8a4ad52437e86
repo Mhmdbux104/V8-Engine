@@ -16,6 +16,98 @@
       "message": "PTAL again!",
       "revId": "f5bb9aa22afbb4a50ccb224f70c8a4ad52437e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90788738_287b1c6f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T09:30:29Z",
+      "side": 1,
+      "message": "can this chain of TryCasts be a switch instead? We could even add a macro\u0027ed switch over `CONSTANT_VALUE_NODE_LIST` and add a `ToBoolean` to all the constant nodes (since I could imagine us wanting to use this fast path when building branches)",
+      "range": {
+        "startLine": 1270,
+        "startChar": 38,
+        "endLine": 1270,
+        "endChar": 45
+      },
+      "revId": "f5bb9aa22afbb4a50ccb224f70c8a4ad52437e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4fffce_decd89fd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T09:30:29Z",
+      "side": 1,
+      "message": "why no `else { false }` cases here?",
+      "range": {
+        "startLine": 1285,
+        "startChar": 4,
+        "endLine": 1285,
+        "endChar": 5
+      },
+      "revId": "f5bb9aa22afbb4a50ccb224f70c8a4ad52437e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0daaa9bc_7e2e1f0f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T09:30:29Z",
+      "side": 1,
+      "message": "if we add `else` paths to the above, can we DCHECK(!IsConstantNode(node-\u003eopcode())`?",
+      "range": {
+        "startLine": 1298,
+        "startChar": 2,
+        "endLine": 1298,
+        "endChar": 3
+      },
+      "revId": "f5bb9aa22afbb4a50ccb224f70c8a4ad52437e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e88c9a_721832ed",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T09:30:29Z",
+      "side": 1,
+      "message": "also DCHECK for no constants here?",
+      "range": {
+        "startLine": 1314,
+        "startChar": 2,
+        "endLine": 1314,
+        "endChar": 16
+      },
+      "revId": "f5bb9aa22afbb4a50ccb224f70c8a4ad52437e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
