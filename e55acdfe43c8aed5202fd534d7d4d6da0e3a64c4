@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5b0d9809_fcfc4c38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T07:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a4da5a_1eac112f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "e55acdfe43c8aed5202fd534d7d4d6da0e3a64c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b10b34d_049bf613",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-18T10:20:59Z",
       "side": 1,
       "message": "I wonder if this shouldn\u0027t be BranchIfTaggedEqual with an input that can be a RootConstant? Then we could maybe reuse that root if it\u0027s already in a register somewhere. Maybe something to investigate, see if we can see it make a difference on microbenchmarks?",
+      "range": {
+        "startLine": 2122,
+        "startChar": 5,
+        "endLine": 2122,
+        "endChar": 25
+      },
+      "revId": "e55acdfe43c8aed5202fd534d7d4d6da0e3a64c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61564fe3_096118cb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T07:20:16Z",
+      "side": 1,
+      "message": "Yes, I could investigate that. It should affect register pressure though. We could also see if we can add the RootConstant input not loaded (not in a registered). Maybe `UseAny`? We can then check if the input is a RootConstant and emit `CompareRoot` in `GenerateCode`. Will think about it! Thanks.",
+      "parentUuid": "00610b5d_bb2f5850",
       "range": {
         "startLine": 2122,
         "startChar": 5,
