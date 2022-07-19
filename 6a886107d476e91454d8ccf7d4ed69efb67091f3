@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fcfcdc_572f264c",
+        "filename": "tools/turbolizer/src/turboshaft-graph-layout.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-19T12:06:58Z",
+      "side": 1,
+      "message": "top-down?",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "6a886107d476e91454d8ccf7d4ed69efb67091f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
