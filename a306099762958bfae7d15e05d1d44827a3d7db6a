@@ -39,6 +39,30 @@
       },
       "revId": "a306099762958bfae7d15e05d1d44827a3d7db6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d334988d_e9ecc43b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T09:19:07Z",
+      "side": 1,
+      "message": "Thanks! Using safe(ish) ZoneLabelRef now! 😊",
+      "parentUuid": "81b4349a_8591a559",
+      "range": {
+        "startLine": 1827,
+        "startChar": 8,
+        "endLine": 1827,
+        "endChar": 22
+      },
+      "revId": "a306099762958bfae7d15e05d1d44827a3d7db6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
