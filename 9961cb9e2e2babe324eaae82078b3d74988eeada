@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35d6fe04_fe41d175",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T12:47:28Z",
+      "side": 1,
+      "message": "I believe that the only thing that can contain SFIs is the constant pool, and that these are passed in to the various descriptors at class/object/array creation time. You could keep a debug-only ObjectVisitor to verify this.",
+      "parentUuid": "af012a59_569775c0",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 28
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0ac529b_9d9e62f4",
         "filename": "src/snapshot/code-serializer.h",
         "patchSetId": 11
