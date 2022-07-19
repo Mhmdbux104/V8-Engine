@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e3fcac4f_aec527f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-19T12:00:01Z",
+      "side": 1,
+      "message": "LGTM. Please wait for Michael\u0027s review too.",
+      "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77c921da_89dc66a9",
         "filename": "tools/testrunner/outproc/base.py",
         "patchSetId": 1
