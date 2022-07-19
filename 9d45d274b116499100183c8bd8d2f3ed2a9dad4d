@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "583ccead_2d841df0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-19T13:50:54Z",
+      "side": 1,
+      "message": "We need to have both at the same time while we translate from one to the other, otherwise the memory would be released too early.",
+      "parentUuid": "4aaca9d6_5632673e",
+      "range": {
+        "startLine": 2013,
+        "startChar": 8,
+        "endLine": 2013,
+        "endChar": 32
+      },
+      "revId": "9d45d274b116499100183c8bd8d2f3ed2a9dad4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b44b750_997667d6",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-11T12:39:43Z",
       "side": 1,
       "message": "nit: Maybe a short comment why we run DecompressionOptimization in a different order with the following phases when comparing with and without FLAG_turboshaft.",
+      "range": {
+        "startLine": 2941,
+        "startChar": 2,
+        "endLine": 2941,
+        "endChar": 24
+      },
+      "revId": "9d45d274b116499100183c8bd8d2f3ed2a9dad4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a26b92_5cc527cf",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-19T13:50:54Z",
+      "side": 1,
+      "message": "There is no reason other than that the order doesn\u0027t matter and that we haven\u0027t ported the condition duplication to Turboshaft.",
+      "parentUuid": "4b44b750_997667d6",
       "range": {
         "startLine": 2941,
         "startChar": 2,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16bd676b_4126ad58",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-19T13:50:54Z",
+      "side": 1,
+      "message": "It\u0027s just an estimate of how much memory we might need based on some measurements. We\u0027ll usually need significantly less that the number of operations in the graph, and allocating a small buffer is inefficient due to growing, so dividing by 8 is kind of a compromise. But `/ 4` or `/ 10` would work for too, for sure.",
+      "parentUuid": "6f0458fc_d0cf7848",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "9d45d274b116499100183c8bd8d2f3ed2a9dad4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7f74931_0912a10f",
         "filename": "src/compiler/turboshaft/decompression-optimization.cc",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-11T12:39:43Z",
       "side": 1,
       "message": "nit: If this is the back edge, please use the constant we introduced (`kLoopPhiBackEdgeIndex`?)",
+      "range": {
+        "startLine": 63,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "9d45d274b116499100183c8bd8d2f3ed2a9dad4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1271c839_c7493587",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-07-19T13:50:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7f74931_0912a10f",
       "range": {
         "startLine": 63,
         "startChar": 42,
