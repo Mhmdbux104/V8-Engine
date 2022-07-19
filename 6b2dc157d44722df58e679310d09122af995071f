@@ -16,6 +16,24 @@
       "message": "Looks like this check is missing in the new function and causes a segfault when calling OffHeapConstantPoolAddress.",
       "revId": "6b2dc157d44722df58e679310d09122af995071f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed2d823_cb9b99a0",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-19T12:41:10Z",
+      "side": 0,
+      "message": "Thanks! The fix is on the way: https://chromium-review.googlesource.com/c/v8/v8/+/3772004",
+      "parentUuid": "a4c5e91a_f6d29c17",
+      "revId": "6b2dc157d44722df58e679310d09122af995071f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
