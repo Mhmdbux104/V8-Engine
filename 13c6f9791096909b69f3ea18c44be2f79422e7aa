@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f89abb_d22334dd",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T17:42:00Z",
+      "side": 1,
+      "message": "should we not move this into GetIsolateFromHeapObject? There seem to be other RO space checks in other #ifdef branches there.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "13c6f9791096909b69f3ea18c44be2f79422e7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
