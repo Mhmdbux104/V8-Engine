@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b616ffb0_b937b42f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T07:52:08Z",
+      "side": 1,
+      "message": "Thanks! Using the ZoneLabelRef trick as discussed offline.",
+      "parentUuid": "33c5fc06_b64be34d",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 80
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db53099c_de21a9e8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956012c1_594bd98f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T07:52:08Z",
+      "side": 1,
+      "message": "Exactly! 😊",
+      "parentUuid": "db53099c_de21a9e8",
+      "range": {
+        "startLine": 2260,
+        "startChar": 2,
+        "endLine": 2260,
+        "endChar": 57
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12c85d4_9e17ad7a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-18T10:05:40Z",
       "side": 1,
       "message": "don\u0027t you also need a fallthrough_when_false? though if you take the above suggestion to pass in BasicBlock* instead of Label*, you can move the fallthrough logic into ToBoolean",
+      "range": {
+        "startLine": 2265,
+        "startChar": 7,
+        "endLine": 2265,
+        "endChar": 28
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568b6ad2_b2b49dab",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-19T07:52:08Z",
+      "side": 1,
+      "message": "Not really, ToBoolean can only fallthrough when true, since the checks are all the of form:\n```\nif \u003csomething\u003e jmp false.\n```\nIf all fail, then true! If the fallthrough boolean is not set, than we jump to the if_true-\u003elabel.\nA fallthrough when false would need a complete different ToBoolean. Not sure it would be worth it either.",
+      "parentUuid": "d12c85d4_9e17ad7a",
       "range": {
         "startLine": 2265,
         "startChar": 7,
