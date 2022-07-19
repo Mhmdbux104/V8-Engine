@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "072516db_f1fccdb8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-19T21:49:07Z",
+      "side": 1,
+      "message": "I don\u0027t understand, sorry, look at which together?\n\nI\u0027m finding this CL hard to digest for more reasons now (related to your issue 2360); I\u0027m inclined to wait for resolution to that before landing this. Or possibly splitting out the BalanceDuration change, as noted in my other comment.",
+      "parentUuid": "9a6e1ea8_d262a3d0",
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "377a5e41_0688a5da",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
