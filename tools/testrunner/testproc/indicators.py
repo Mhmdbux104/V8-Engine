@@ -248,6 +248,8 @@ class CompactProgressIndicator(ProgressIndicator):
             self.printFormatted('failure', test.expected_failure_reason)
         else:
           self.printFormatted('failure', "--- FAILED ---")
+      if result.error_details:
+        self.printFormatted('failure', result.error_details)
 
   def finished(self):
     self._print_progress('Done')
