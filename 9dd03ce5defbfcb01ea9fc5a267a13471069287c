@@ -181,6 +181,30 @@
       },
       "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b92110_2999333c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-19T09:06:46Z",
+      "side": 1,
+      "message": "Discussed offline, I misunderstood your reply -- lgtm with no comments then :)",
+      "parentUuid": "8d4505d1_af9c0049",
+      "range": {
+        "startLine": 2265,
+        "startChar": 7,
+        "endLine": 2265,
+        "endChar": 28
+      },
+      "revId": "9dd03ce5defbfcb01ea9fc5a267a13471069287c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
