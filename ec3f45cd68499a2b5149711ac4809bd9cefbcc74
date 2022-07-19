@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cc74d5_cc0076fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-19T13:47:43Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4f4f78_3002be84",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-19T13:47:43Z",
+      "side": 1,
+      "message": "nit: redundant here",
+      "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b68ebb_0859e6dd",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-19T13:47:43Z",
+      "side": 1,
+      "message": "nit: likely can also be removed",
+      "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
