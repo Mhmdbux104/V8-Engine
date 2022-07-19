@@ -46,6 +46,30 @@
       },
       "revId": "13c6f9791096909b69f3ea18c44be2f79422e7aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ce3ba7_619bfde3",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-19T17:46:13Z",
+      "side": 1,
+      "message": "More context: `V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE` relies in just masking to return the `Isolate*`, since the `Isolate*` is also the cage base. If we add the RO::Contains check, that\u0027s equivalent to always doing the slow path anyways, so there\u0027s not really any point in having a special fast path for `GetIsolateFromHeapObject`. This fast path existed before the shared cage, which is why I\u0027m wondering how did this used to work.",
+      "parentUuid": "d63e19c2_64399d22",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "13c6f9791096909b69f3ea18c44be2f79422e7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
