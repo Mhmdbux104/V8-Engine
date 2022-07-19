@@ -68,6 +68,7 @@ class V8_EXPORT Visitor {
    * \param member Reference retaining an object.
    */
   template <typename T>
+  V8_DEPRECATE_SOON("Do not use Trace() with raw pointers.")
   void Trace(const T* t) {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
