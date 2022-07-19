@@ -1264,7 +1264,40 @@ void MaglevGraphBuilder::VisitBitwiseNot() {
   VisitUnaryOperation<Operation::kBitwiseNot>();
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToBooleanLogicalNot)
+void MaglevGraphBuilder::VisitToBooleanLogicalNot() {
+  // Check if we already have a root constant.
+  ValueNode* value = GetAccumulatorTagged();
+  if (RootConstant* constant = value->TryCast<RootConstant>()) {
+    if (constant->index() == RootIndex::kTrueValue) {
+      SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+      return;
+    } else if (constant->index() == RootIndex::kFalseValue ||
+               constant->index() == RootIndex::kempty_string) {
+      SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+      return;
+    }
+  }
+  // Or number constants.
+  if (SmiConstant* constant = value->TryCast<SmiConstant>()) {
+    if (constant->value() == Smi::FromInt(0)) {
+      SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+      return;
+    }
+  }
+  if (Int32Constant* constant = value->TryCast<Int32Constant>()) {
+    if (constant->value() == 0) {
+      SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+      return;
+    }
+  }
+  if (Float64Constant* constant = value->TryCast<Float64Constant>()) {
+    if (constant->value() == 0.0 || std::isnan(constant->value())) {
+      SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+      return;
+    }
+  }
+  SetAccumulator(AddNewNode<ToBooleanLogicalNot>({value}));
+}
 
 void MaglevGraphBuilder::VisitLogicalNot() {
   // Invariant: accumulator must already be a boolean value.
@@ -1276,6 +1309,7 @@ void MaglevGraphBuilder::VisitLogicalNot() {
       DCHECK_EQ(constant->index(), RootIndex::kFalseValue);
       SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
     }
+    return;
   }
   SetAccumulator(AddNewNode<LogicalNot>({value}));
 }
