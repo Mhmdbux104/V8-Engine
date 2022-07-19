@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc8d500_7581a04b",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-19T08:48:26Z",
+      "side": 1,
+      "message": "Generally we should prefer including headers which define symbols used directly in the current file. In this case, these files are used interchangeably in tests. I will keep the change for now and we can decide to use one of them consistently.",
+      "parentUuid": "8c8a7a63_808f74e1",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 45
+      },
+      "revId": "d9a86dfc9fe41c8bbc3daaca1dc134fd31d0a8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e0391e_0b9c6a5f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-19T08:39:08Z",
       "side": 1,
       "message": "Same here, why not keep this as-is?",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d9a86dfc9fe41c8bbc3daaca1dc134fd31d0a8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7977c13f_b1096130",
+        "filename": "test/unittests/compiler/node-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-19T08:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e0391e_0b9c6a5f",
       "range": {
         "startLine": 9,
         "startChar": 10,
