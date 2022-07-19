@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b32383b_e070c24f",
+        "filename": "src/objects/code.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-19T13:11:00Z",
+      "side": 0,
+      "message": "These methods are only used from a couple of tests and it\u0027s totally fine there to use non-raw versions.",
+      "revId": "a7329344e52a0af3461aacaa8c538ddf8992e0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
