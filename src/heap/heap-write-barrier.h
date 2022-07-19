@@ -44,9 +44,6 @@ void CombinedEphemeronWriteBarrier(EphemeronHashTable object, ObjectSlot slot,
 // Generational write barrier.
 void GenerationalBarrierForCode(Code host, RelocInfo* rinfo, HeapObject object);
 
-// Shared heap write barrier.
-void SharedHeapBarrierForCode(Code host, RelocInfo* rinfo, HeapObject object);
-
 inline bool IsReadOnlyHeapObject(HeapObject object);
 
 class V8_EXPORT_PRIVATE WriteBarrier {
@@ -81,6 +78,9 @@ class V8_EXPORT_PRIVATE WriteBarrier {
 
  private:
   static inline base::Optional<Heap*> GetHeapIfMarking(HeapObject object);
+  static inline Heap* GetHeap(HeapObject object);
+
+  static inline void Shared(Code host, RelocInfo*, HeapObject value);
 
   static void MarkingSlow(Heap* heap, Code host, RelocInfo*, HeapObject value);
   static void MarkingSlow(Heap* heap, JSArrayBuffer host,
@@ -89,6 +89,10 @@ class V8_EXPORT_PRIVATE WriteBarrier {
                           int number_of_own_descriptors);
   static void MarkingSlowFromGlobalHandle(Heap* heap, HeapObject value);
   static void MarkingSlowFromInternalFields(Heap* heap, JSObject host);
+
+  static void SharedSlow(Heap* heap, Code host, RelocInfo*, HeapObject value);
+
+  friend class Heap;
 };
 
 }  // namespace internal
