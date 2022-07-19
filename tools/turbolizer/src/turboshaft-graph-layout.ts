@@ -90,22 +90,19 @@ export class TurboshaftGraphLayout {
   }
 
   private initWorkList(blocks: Array<TurboshaftGraphBlock>): void {
-    const workList: Array<TurboshaftGraphBlock> = blocks.slice();
+    const workList = blocks.slice();
     while (workList.length != 0) {
-      const block: TurboshaftGraphBlock = workList.pop();
+      const block = workList.pop();
       let changed = false;
       if (block.rank == C.MAX_RANK_SENTINEL) {
         block.rank = 1;
         changed = true;
       }
-      let begin = 0;
       let end = block.inputs.length;
-      if (block.type == TurboshaftGraphBlockType.Merge && block.inputs.length > 0) {
-        begin = block.inputs.length - 1;
-      } else if (block.hasBackEdges()) {
+      if (block.hasBackEdges()) {
         end = 1;
       }
-      for (let l = begin; l < end; ++l) {
+      for (let l = 0; l < end; ++l) {
         const input = block.inputs[l].source;
         if (input.visible && input.rank >= block.rank) {
           block.rank = input.rank + 1;
