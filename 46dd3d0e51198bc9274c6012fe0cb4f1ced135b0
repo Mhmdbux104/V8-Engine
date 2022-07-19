@@ -16,6 +16,23 @@
       "message": "Jakob: PTAL.\nNico: Please approve pipeline.cc.",
       "revId": "46dd3d0e51198bc9274c6012fe0cb4f1ced135b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809690bc_1fb839f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-19T06:57:21Z",
+      "side": 1,
+      "message": "pipeline.cc approved!",
+      "revId": "46dd3d0e51198bc9274c6012fe0cb4f1ced135b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
