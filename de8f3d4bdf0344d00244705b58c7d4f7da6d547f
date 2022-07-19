@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0e63e1_69a7337c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-19T04:58:10Z",
+      "side": 0,
+      "message": "This will introduce security cookie. We can just print enum value instead of enum string to avoid it.",
+      "revId": "de8f3d4bdf0344d00244705b58c7d4f7da6d547f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
