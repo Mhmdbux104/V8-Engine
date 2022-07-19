@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "daa78cafebd564f18fe1e798a7dc1edb3cb52d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7495a4eb_45a16369",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-07-19T16:23:50Z",
+      "side": 1,
+      "message": "Don\u0027t put it into the existing config, else you leak the flag everywhere.\n\nMake a dedicated config for the warning, and put it in `configs`, not `all_dependent_confgs`.",
+      "revId": "daa78cafebd564f18fe1e798a7dc1edb3cb52d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
