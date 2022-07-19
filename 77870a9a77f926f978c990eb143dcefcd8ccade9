@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c934f86b_8d5b3acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-07-19T13:14:28Z",
+      "side": 1,
+      "message": "Hi there,\n\nThis is a first step towards reducing the number of BTI instructions from baseline code. As discussed on https://bugs.chromium.org/p/v8/issues/detail?id\u003d13082 we want to more aggressively remove them, but I figured in the meantime this patch is a trivial fix that at least removes redundant ones.\n\nI logged baseline code sizes for 10 runs of speedometer2 (with 10 iterations each), and measured a 1.5-2% reduction in code size. That\u0027s quite nice for a trivial fix, I did not see any measurable performance improvements though, although I didn\u0027t really expect any.\n\nPTAL\n\nThanks,\nPierre",
+      "revId": "77870a9a77f926f978c990eb143dcefcd8ccade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
