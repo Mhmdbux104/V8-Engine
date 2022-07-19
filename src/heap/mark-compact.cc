@@ -5680,6 +5680,8 @@ void MinorMarkCompactCollector::Prepare() {
   if (!heap()->incremental_marking()->IsMarking()) {
     StartMarking();
   }
+
+  heap_->FreeLinearAllocationAreas();
 }
 
 void MinorMarkCompactCollector::StartMarking() {
