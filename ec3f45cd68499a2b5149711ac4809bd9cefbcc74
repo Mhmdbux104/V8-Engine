@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8380d36d_33fabcc5",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-19T13:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4f4f78_3002be84",
+      "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b68ebb_0859e6dd",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-19T13:47:43Z",
       "side": 1,
       "message": "nit: likely can also be removed",
+      "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4a5622_907d9e30",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-19T13:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b68ebb_0859e6dd",
       "revId": "ec3f45cd68499a2b5149711ac4809bd9cefbcc74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
