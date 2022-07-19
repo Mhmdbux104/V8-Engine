@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c921da_89dc66a9",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-19T08:04:52Z",
+      "side": 1,
+      "message": "This looks e.g. like this:\n\n```\nOutput does not match expectation:\n--- /usr/local/google/home/mliedtke/v8/v8/test/inspector/debugger/wasm-gc-breakpoints-expected.txt\n+++ \u003cactual\u003e\n@@ -6,7 +6,7 @@\n Setting breakpoint at offset 100 on script wasm://wasm/00670fd6\n Calling main()\n Paused:\n-Script wasm://wasm/00670fd6 byte offset 200: Wasm opcode 0x21 (kExprLocalSet)\n+Script wasm://wasm/00670fd6 byte offset 100: Wasm opcode 0x21 (kExprLocalSet)\n Scope:\n at $main (0:100):\n  - scope (wasm-expression-stack):\n\n```\n\nThe idea for the diff is that the test log actually contains an indication on why the test failed. I wasn\u0027t aware of the kind of tests and the log only contained the actual output which doesn\u0027t contain an error (as the wasm/js itself doesn\u0027t fail but the comparison between the actual output and the *-expected.txt file.\nI didn\u0027t know about the expected file and it took me quite some time to realize that the test doesn\u0027t test the code itself but the output produced by running the script.",
+      "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
