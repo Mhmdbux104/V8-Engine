@@ -39,6 +39,30 @@
       },
       "revId": "e235c5418f624c098420c0abaa9c1ce62c2ca36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddb9eb2_40dccc49",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-19T14:35:23Z",
+      "side": 1,
+      "message": "Actually, no. \nThere are a couple of cases when it\u0027s better to avoid unnecessary conversions between Code and CodeT:\n1) for GC purposes the code-by-pc lookup should return Code object because we need to \"react\" on Code object relocations: in order to update PCs on the call stack or for code move events logging (see LogEventListener::CodeMoveEvent()).\n2) if we already found a Code object then we can read some fields like source_position_table, kind or code size directly from there.",
+      "parentUuid": "cfc09d47_5f1f6099",
+      "range": {
+        "startLine": 52,
+        "startChar": 27,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "e235c5418f624c098420c0abaa9c1ce62c2ca36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
