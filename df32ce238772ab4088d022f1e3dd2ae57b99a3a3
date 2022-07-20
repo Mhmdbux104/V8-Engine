@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4567acb8_a48862eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-20T09:52:01Z",
+      "side": 1,
+      "message": "Nice idea! Thank. PTAL again!",
+      "revId": "df32ce238772ab4088d022f1e3dd2ae57b99a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783126fa_83477516",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-20T09:52:01Z",
+      "side": 1,
+      "message": "I could use Object::ToBoolean, but this need an Isolate. I think we have 3 options, I could maybe do in another CL.\n1: As it is, we actually have 2 ifs less here (Smi and UndefinedNull - since Undetectable already checks undef and null).\n2: Add a new ToBoolean to Object that does not depend on the isolate.\n3: Factor out all dependencies of Object::ToBoolean to use template\u003ctypename IsolateT\u003e instead. So that we can call from MaglevGraphBuilder with the LocalIsolate.\nWdyt?",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 14
+      },
+      "revId": "df32ce238772ab4088d022f1e3dd2ae57b99a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
