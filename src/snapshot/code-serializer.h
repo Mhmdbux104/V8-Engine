@@ -62,12 +62,26 @@ enum class SerializedCodeSanityCheckResult {
 class CodeSerializer : public Serializer {
  public:
   struct OffThreadDeserializeData {
+   public:
+    bool HasResult() const { return !maybe_result.is_null(); }
+    Handle<Script> GetOnlyScript(LocalHeap* heap);
+
    private:
     friend class CodeSerializer;
     MaybeHandle<SharedFunctionInfo> maybe_result;
     std::vector<Handle<Script>> scripts;
     std::unique_ptr<PersistentHandles> persistent_handles;
     SerializedCodeSanityCheckResult sanity_check_result;
+  };
+
+  // After deserialized code has been validated, an instance of this class can
+  // provide an alternative top-level SharedFunctionInfo which should be used
+  // instead. This provides an opportunity for completing a background merge at
+  // the right time.
+  class DeserializedCodeReplacer {
+   public:
+    virtual Handle<SharedFunctionInfo> ReplaceDeserializedCode(
+        Isolate* isolate, Handle<SharedFunctionInfo> toplevel_sfi) = 0;
   };
 
   CodeSerializer(const CodeSerializer&) = delete;
@@ -90,7 +104,8 @@ class CodeSerializer : public Serializer {
   FinishOffThreadDeserialize(Isolate* isolate, OffThreadDeserializeData&& data,
                              AlignedCachedData* cached_data,
                              Handle<String> source,
-                             ScriptOriginOptions origin_options);
+                             ScriptOriginOptions origin_options,
+                             DeserializedCodeReplacer* replacer = nullptr);
 
   uint32_t source_hash() const { return source_hash_; }
 
