@@ -16,6 +16,24 @@
       "message": "If you are touching heap/ code please wait for my review the next time.\n\nI still do not understand what we optimize here. ",
       "revId": "3d31f99124af6ccae8ee2416c49ae35ffbbeb992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cd4281_b04ebb9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-20T01:57:59Z",
+      "side": 1,
+      "message": "Really sorry for that, I thought the \"Ready\" status is enough.\n\nBefore this optimization, when LeftTrimFixedArray is called, the OnMoveEvent is also called every time. So I cache a single bool in isolate to indicate whether we need to call OnMoveEvent to avoid the certain overhead, just like the `is_logging_` in scavenger [1]. This cache will observe following logging state (the conditions in previous `Isolate::LogObjectRelocation`):\n```\nFLAG_verify_predictable \nv8_file_logger()-\u003eis_logging()\nis_profiling()\nv8_file_logger()-\u003eis_listening_to_code_events()\n(heap_profiler() !\u003d nullptr \u0026\u0026\n          heap_profiler()-\u003eis_tracking_object_moves()) \nheap()-\u003ehas_heap_object_allocation_tracker()\n```\nOnly when they change, we update the cache.\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/scavenger-inl.h;l\u003d108;drc\u003db3d1602272f13cebbfbc3389e6787e74af9a0794;bpv\u003d0;bpt\u003d1",
+      "parentUuid": "0367dc9e_d8c49c9e",
+      "revId": "3d31f99124af6ccae8ee2416c49ae35ffbbeb992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
