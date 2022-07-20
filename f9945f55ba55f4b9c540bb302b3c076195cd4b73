@@ -16,6 +16,46 @@
       "message": "Hello Maya, would you please review this change? I expect you\u0027re not very familiar with this code, but I tried to provide relevant info in the change description.",
       "revId": "f9945f55ba55f4b9c540bb302b3c076195cd4b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b62fd9_d0d40d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T08:28:05Z",
+      "side": 1,
+      "message": "Rubberstamp LGTM, thanks!",
+      "revId": "f9945f55ba55f4b9c540bb302b3c076195cd4b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c934443b_5c179ddb",
+        "filename": "tools/v8windbg/src/local-variables.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T08:28:05Z",
+      "side": 1,
+      "message": "nit: is it guaranteed that `instruction_offset \u003e\u003d v8_base.GetOffset()`?",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "f9945f55ba55f4b9c540bb302b3c076195cd4b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
