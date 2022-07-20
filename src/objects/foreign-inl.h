@@ -30,8 +30,13 @@ Address Foreign::foreign_address() const {
 
 Address Foreign::foreign_address_unchecked() const {
   Isolate* isolate = GetIsolateForSandbox(*this);
-  return ReadExternalPointerField<kAnyForeignTag>(kForeignAddressOffset,
-                                                  isolate);
+  if (map().is_sandboxed_foreign()) {
+    return ReadExternalPointerField<kAnyForeignTag>(kForeignAddressOffset,
+                                                    isolate);
+  } else {
+    return ReadExternalPointerField<kUnsandboxedExternalPointerTag>(
+        kForeignAddressOffset, isolate);
+  }
 }
 
 template <ExternalPointerTag tag>

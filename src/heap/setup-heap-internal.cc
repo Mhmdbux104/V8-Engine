@@ -130,7 +130,7 @@ AllocationResult Heap::AllocateMap(InstanceType instance_type,
   static_assert(LAST_JS_OBJECT_TYPE == LAST_TYPE);
   bool is_js_object = InstanceTypeChecker::IsJSObject(instance_type);
   bool is_wasm_object = false;
-#if V8_ENABLE_WEBASSEMBLY
+#ifdef V8_ENABLE_WEBASSEMBLY
   is_wasm_object =
       instance_type == WASM_STRUCT_TYPE || instance_type == WASM_ARRAY_TYPE;
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -382,6 +382,10 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_PRIMITIVE_MAP(SYMBOL_TYPE, Symbol::kSize, symbol,
                            Context::SYMBOL_FUNCTION_INDEX)
     ALLOCATE_MAP(FOREIGN_TYPE, Foreign::kSize, foreign)
+#if V8_ENABLE_SANDBOX
+    ALLOCATE_MAP(FOREIGN_TYPE, Foreign::kSize, sandboxed_foreign)
+    roots.sandboxed_foreign_map().set_is_sandboxed_foreign(true);
+#endif  // V8_ENABLE_SANDBOX
     ALLOCATE_MAP(MEGA_DOM_HANDLER_TYPE, MegaDomHandler::kSize, mega_dom_handler)
 
     ALLOCATE_PRIMITIVE_MAP(ODDBALL_TYPE, Oddball::kSize, boolean,
@@ -521,6 +525,15 @@ bool Heap::CreateInitialMaps() {
             wasm_resume_data)
     IF_WASM(ALLOCATE_MAP, WASM_TYPE_INFO_TYPE, kVariableSizeSentinel,
             wasm_type_info)
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+    if (IsSandboxedExternalPointerType(kWasmTypeInfoTag)) {
+      roots.wasm_type_info_map().set_is_sandboxed_foreign(true);
+    }
+    if (IsSandboxedExternalPointerType(kWasmInternalFunctionTag)) {
+      roots.wasm_internal_function_map().set_is_sandboxed_foreign(true);
+    }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
     ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
 
