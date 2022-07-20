@@ -1128,6 +1128,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<RawPtrT> LoadForeignForeignAddressPtr(TNode<Foreign> object,
                                               ExternalPointerTag tag) {
+    DCHECK(IsForeignExternalPointerType(tag));
     return LoadExternalPointerFromObject(object, Foreign::kForeignAddressOffset,
                                          tag);
   }

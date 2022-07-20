@@ -47,6 +47,8 @@ V8_EXPORT_PRIVATE void ManagedObjectFinalizer(
 // which will delete the C++ object when the reference count drops to 0.
 template <class CppType, ExternalPointerTag tag>
 class Managed : public Foreign {
+  static_assert(IsManagedExternalPointerType(tag));
+
  public:
   Managed() : Foreign() {}
   explicit Managed(Address ptr) : Foreign(ptr) {}
