@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b237b2f8_f77dec46",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-20T13:01:35Z",
+      "side": 1,
+      "message": "I don\u0027t know if this test was only about RTT or does it still make sense to test for both arrays using the same map object?",
+      "revId": "705d4fde9472e64bf175706eccf1dc6d8f1c4d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
