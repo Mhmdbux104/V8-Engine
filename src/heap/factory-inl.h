@@ -93,6 +93,11 @@ Handle<Foreign> Factory::NewForeign(Address addr) {
   // Statically ensure that it is safe to allocate foreigns in paged spaces.
   static_assert(Foreign::kSize <= kMaxRegularHeapObjectSize);
   Map map = *foreign_map();
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    map = *sandboxed_foreign_map();
+  }
+#endif  // V8_ENABLE_SANDBOX
   Foreign foreign = Foreign::cast(AllocateRawWithImmortalMap(
       map.instance_size(), AllocationType::kYoung, map));
   DisallowGarbageCollection no_gc;
