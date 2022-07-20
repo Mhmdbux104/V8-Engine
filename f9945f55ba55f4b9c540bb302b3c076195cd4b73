@@ -56,6 +56,30 @@
       },
       "revId": "f9945f55ba55f4b9c540bb302b3c076195cd4b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9c8e2b_c525638c",
+        "filename": "tools/v8windbg/src/local-variables.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-20T15:13:50Z",
+      "side": 1,
+      "message": "Yes, it is guaranteed. Good question! v8_base is the beginning of the module containing instruction_offset. I\u0027ve added a DCHECK to that effect.",
+      "parentUuid": "c934443b_5c179ddb",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "f9945f55ba55f4b9c540bb302b3c076195cd4b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
