@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f389241_7635a379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T07:29:23Z",
+      "side": 1,
+      "message": "Hi Clemens, could you PTAL at this small fix? Thanks!",
+      "revId": "f3be143dfa5a9a4fb703dba48077cfe4745059de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
