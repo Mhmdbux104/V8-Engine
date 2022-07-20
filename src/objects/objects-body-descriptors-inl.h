@@ -695,9 +695,16 @@ class Foreign::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
-    v->VisitExternalPointer(obj,
-                            obj.RawExternalPointerField(kForeignAddressOffset),
-                            kAnyForeignTag);
+    if (map.is_sandboxed_foreign()) {
+      DCHECK(V8_ENABLE_SANDBOX_BOOL);
+      v->VisitExternalPointer(
+          obj, obj.RawExternalPointerField(kForeignAddressOffset),
+          kAnyForeignTag);
+    } else {
+      v->VisitExternalPointer(
+          obj, obj.RawExternalPointerField(kForeignAddressOffset),
+          kUnsandboxedExternalPointerTag);
+    }
   }
 
   static inline int SizeOf(Map map, HeapObject object) { return kSize; }
