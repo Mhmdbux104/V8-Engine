@@ -16,6 +16,23 @@
       "message": "PTAL. We don\u0027t really want to support multiple flags per trial, since this makes the contradiction logic harder. --wasm-code-gc is on by default. If it weren\u0027t I assume this could also be solved by a flag implication from the stress flag to the other flag?\n\n",
       "revId": "8b114ecf582580fa7bc0e6e9f7635719929f0dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a160a4c_3e012ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-20T06:57:55Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "8b114ecf582580fa7bc0e6e9f7635719929f0dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
