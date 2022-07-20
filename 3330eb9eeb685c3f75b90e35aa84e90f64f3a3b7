@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459c991c_b9f55172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-20T13:24:24Z",
+      "side": 1,
+      "message": "All fixes were identical to the fixes applied elsewhere, so landing without another round of reviews.",
+      "revId": "3330eb9eeb685c3f75b90e35aa84e90f64f3a3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
