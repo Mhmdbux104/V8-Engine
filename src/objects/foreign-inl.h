@@ -23,6 +23,7 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(Foreign)
 
 template <ExternalPointerTag tag>
 Address Foreign::foreign_address() const {
+  static_assert(IsForeignExternalPointerType(tag));
   // TODO(saelo) the caller should pass in the Isolate instead.
   Isolate* isolate = GetIsolateForSandbox(*this);
   return ReadExternalPointerField<tag>(kForeignAddressOffset, isolate);
@@ -30,17 +31,25 @@ Address Foreign::foreign_address() const {
 
 Address Foreign::foreign_address_unchecked() const {
   Isolate* isolate = GetIsolateForSandbox(*this);
-  return ReadExternalPointerField<kAnyForeignTag>(kForeignAddressOffset,
-                                                  isolate);
+  if (map().is_sandboxed_foreign()) {
+    DCHECK(V8_ENABLE_SANDBOX_BOOL);
+    return ReadExternalPointerField<kAnyExternalPointerTag>(
+        kForeignAddressOffset, isolate);
+  } else {
+    return ReadExternalPointerField<kUnsandboxedExternalPointerTag>(
+        kForeignAddressOffset, isolate);
+  }
 }
 
 template <ExternalPointerTag tag>
 void Foreign::AllocateExternalPointerEntry(Isolate* isolate) {
+  static_assert(IsForeignExternalPointerType(tag));
   InitExternalPointerField<tag>(kForeignAddressOffset, isolate);
 }
 
 template <ExternalPointerTag tag>
 void Foreign::set_foreign_address(Isolate* isolate, Address value) {
+  static_assert(IsForeignExternalPointerType(tag));
   WriteExternalPointerField<tag>(kForeignAddressOffset, isolate, value);
 }
 

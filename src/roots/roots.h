@@ -151,6 +151,8 @@ class Symbol;
   V(Map, shared_string_map, SharedStringMap)                                   \
   V(Map, shared_thin_one_byte_string_map, SharedThinOneByteStringMap)          \
   V(Map, shared_thin_string_map, SharedThinStringMap)                          \
+  /* TODO(saelo): remove once all Foreigns are Sandboxed                    */ \
+  IF_SANDBOX(V, Map, sandboxed_foreign_map, SandboxedForeignMap)               \
   /* Oddball maps */                                                           \
   V(Map, undefined_map, UndefinedMap)                                          \
   V(Map, the_hole_map, TheHoleMap)                                             \

@@ -1086,6 +1086,13 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
       InstanceTypeChecker::IsCallHandlerInfo(instance_type)) {
     // Output raw data payload, if any.
     OutputRawData(slot.address());
+#ifdef V8_ENABLE_SANDBOX
+    if (tag == kUnknownExternalPointerTag) {
+      // We don't know the concrete tag so need to load it from the table.
+      ExternalPointerHandle handle = slot.load_handle();
+      tag = isolate()->external_pointer_table().GetTag(handle);
+    }
+#endif  // V8_ENABLE_SANDBOX
     Address value = slot.load(isolate(), tag);
     const bool sandboxify =
         V8_ENABLE_SANDBOX_BOOL && tag != kExternalPointerNullTag;

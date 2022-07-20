@@ -371,49 +371,46 @@ constexpr uint64_t kAllExternalPointerTypeTags[] = {
 
 // External pointer tags used by Foreign objects.
 // As Managed are also Foreigns, the Foreign range spans both groups.
-// For now, all Foreigns use the same tag, and the kAnyForeignTag can be used
-// when the concrete tag is unknown.
 #define FOREIGN_EXTERNAL_POINTER_TAGS(V)                        \
   V(kFirstForeignTag,                     unsandboxed, TAG(10)) \
-  V(kAnyForeignTag,                       unsandboxed, TAG(10)) \
   V(kGenericForeignTag,                   unsandboxed, TAG(10)) \
-  V(kWasmTypeInfoTag,                     unsandboxed, TAG(10)) \
-  V(kWasmExportedFunctionDataSigTag,      unsandboxed, TAG(10)) \
-  V(kWasmInternalFunctionTag,             unsandboxed, TAG(10)) \
-  V(kWasmContinuationObjectJmpbufTag,     unsandboxed, TAG(10)) \
-  V(kSyntheticModuleEvaluationStepsTag,   unsandboxed, TAG(10)) \
-  V(kInterceptorInfoGenericCallbackTag,   unsandboxed, TAG(10)) \
-  V(kCFunctionTag,                        unsandboxed, TAG(10)) \
-  V(kCFunctionInfoTag,                    unsandboxed, TAG(10)) \
-  V(kApiMessageCallbackTag,               unsandboxed, TAG(10)) \
-  V(kMicrotaskCallbackTag,                unsandboxed, TAG(10)) \
-  V(kMicrotaskCallbackDataTag,            unsandboxed, TAG(10)) \
-  V(kAccessCheckCallbackTag,              unsandboxed, TAG(10)) \
-  V(kAbortScriptExecutionCallbackTag,     unsandboxed, TAG(10))
+  V(kWasmTypeInfoTag,                     unsandboxed, TAG(11)) \
+  V(kWasmExportedFunctionDataSigTag,      unsandboxed, TAG(12)) \
+  V(kWasmInternalFunctionTag,             unsandboxed, TAG(13)) \
+  V(kWasmContinuationObjectJmpbufTag,     unsandboxed, TAG(14)) \
+  V(kSyntheticModuleEvaluationStepsTag,   unsandboxed, TAG(15)) \
+  V(kInterceptorInfoGenericCallbackTag,   unsandboxed, TAG(16)) \
+  V(kCFunctionTag,                        unsandboxed, TAG(17)) \
+  V(kCFunctionInfoTag,                    unsandboxed, TAG(18)) \
+  V(kApiMessageCallbackTag,               unsandboxed, TAG(19)) \
+  V(kMicrotaskCallbackTag,                unsandboxed, TAG(20)) \
+  V(kMicrotaskCallbackDataTag,            unsandboxed, TAG(21)) \
+  V(kAccessCheckCallbackTag,              unsandboxed, TAG(22)) \
+  V(kAbortScriptExecutionCallbackTag,     unsandboxed, TAG(23))
 
 // External pointer tags used by Managed objects.
 #define MANAGED_EXTERNAL_POINTER_TAGS(V)                        \
-  V(kFirstManagedTag,                     unsandboxed, TAG(10)) \
-  V(kGenericManagedTag,                   unsandboxed, TAG(10)) \
-  V(kIcuBreakIteratorTag,                 unsandboxed, TAG(10)) \
-  V(kIcuUnicodeStringTag,                 unsandboxed, TAG(10)) \
-  V(kIcuListFormatterTag,                 unsandboxed, TAG(10)) \
-  V(kIcuLocaleTag,                        unsandboxed, TAG(10)) \
-  V(kIcuSimpleDateFormatTag,              unsandboxed, TAG(10)) \
-  V(kIcuDateIntervalFormatTag,            unsandboxed, TAG(10)) \
-  V(kIcuRelativeDateTimeFormatterTag,     unsandboxed, TAG(10)) \
-  V(kIcuLocalizedNumberFormatterTag,      unsandboxed, TAG(10)) \
-  V(kIcuPluralRulesTag,                   unsandboxed, TAG(10)) \
-  V(kIcuCollatorTag,                      unsandboxed, TAG(10)) \
-  V(kDisplayNamesInternalTag,             unsandboxed, TAG(10)) \
-  V(kWasmNativeModuleTag,                 unsandboxed, TAG(10)) \
-  V(kWasmGlobalWasmCodeRefTag,            unsandboxed, TAG(10)) \
-  V(kWasmStackMemoryTag,                  unsandboxed, TAG(10)) \
-  V(kWasmStreamingTag,                    unsandboxed, TAG(10)) \
-  V(kWasmIftNativeAllocationsTag,         unsandboxed, TAG(10)) \
-  V(kWasmInstanceNativeAllocationsTag,    unsandboxed, TAG(10)) \
-  V(kLastManagedTag,                      unsandboxed, TAG(10)) \
-  V(kLastForeignTag,                      unsandboxed, TAG(10))
+  V(kFirstManagedTag,                     unsandboxed, TAG(30)) \
+  V(kGenericManagedTag,                   unsandboxed, TAG(30)) \
+  V(kIcuBreakIteratorTag,                 unsandboxed, TAG(31)) \
+  V(kIcuUnicodeStringTag,                 unsandboxed, TAG(32)) \
+  V(kIcuListFormatterTag,                 unsandboxed, TAG(33)) \
+  V(kIcuLocaleTag,                        unsandboxed, TAG(34)) \
+  V(kIcuSimpleDateFormatTag,              unsandboxed, TAG(35)) \
+  V(kIcuDateIntervalFormatTag,            unsandboxed, TAG(36)) \
+  V(kIcuRelativeDateTimeFormatterTag,     unsandboxed, TAG(37)) \
+  V(kIcuLocalizedNumberFormatterTag,      unsandboxed, TAG(38)) \
+  V(kIcuPluralRulesTag,                   unsandboxed, TAG(39)) \
+  V(kIcuCollatorTag,                      unsandboxed, TAG(40)) \
+  V(kDisplayNamesInternalTag,             unsandboxed, TAG(41)) \
+  V(kWasmNativeModuleTag,                 unsandboxed, TAG(42)) \
+  V(kWasmGlobalWasmCodeRefTag,            unsandboxed, TAG(43)) \
+  V(kWasmStackMemoryTag,                  unsandboxed, TAG(44)) \
+  V(kWasmStreamingTag,                    unsandboxed, TAG(45)) \
+  V(kWasmIftNativeAllocationsTag,         unsandboxed, TAG(46)) \
+  V(kWasmInstanceNativeAllocationsTag,    unsandboxed, TAG(47)) \
+  V(kLastManagedTag,                      unsandboxed, TAG(47)) \
+  V(kLastForeignTag,                      unsandboxed, TAG(47))
 
 // Other (non-shared) external pointer tags.
 #define MISC_EXTERNAL_POINTER_TAGS(V)                           \
@@ -453,21 +450,34 @@ constexpr uint64_t kAllExternalPointerTypeTags[] = {
 #define EXTERNAL_POINTER_TAG_ENUM(Name, State, Bits) Name = unsandboxed(Bits),
 #endif
 
+#define MAKE_TAG(HasMarkBit, TypeTag)                             \
+  ((static_cast<uint64_t>(TypeTag) << kExternalPointerTagShift) | \
+  (HasMarkBit ? kExternalPointerMarkBit : 0))
 enum ExternalPointerTag : uint64_t {
-  kExternalPointerNullTag =         0,
-  kUnsandboxedExternalPointerTag =  kExternalPointerNullTag,
+  // Empty tag value. Mostly used as placeholder.
+  kExternalPointerNullTag =        MAKE_TAG(0, 0b00000000),
+  // Tag to use for unsandboxed external pointers, which are still stored as
+  // raw pointers on the heap.
+  kUnsandboxedExternalPointerTag = MAKE_TAG(0, 0b00000000),
+  // External pointer tag that will match any external pointer. Use with care!
+  kAnyExternalPointerTag =         MAKE_TAG(1, 0b11111111),
+  // Tag to use when the concrete tag is unknown, for example when dealing with
+  // Foreigns. If the pointer still needs to be accessed, the concrete tag can
+  // be fetched from the external pointer table.
+  kUnknownExternalPointerTag =     MAKE_TAG(0, 0b00000001),
   // The free entry tag deliberately doesn't have the marking bit set.
-  kExternalPointerFreeEntryTag =    0b11111111ULL << kExternalPointerTagShift,
+  kExternalPointerFreeEntryTag =   MAKE_TAG(0, 0b11111111),
 
   ALL_EXTERNAL_POINTER_TAGS(EXTERNAL_POINTER_TAG_ENUM)
 };
 
-// clang-format on
-
+#undef MAKE_TAG
+#undef EXTERNAL_POINTER_TAG_ENUM
 #undef unsandboxed
 #undef sandboxed
 #undef TAG
-#undef EXTERNAL_POINTER_TAG_ENUM
+
+// clang-format on
 
 // True if the external pointer is sandboxed and so must be referenced through
 // an external pointer table.
@@ -485,12 +495,20 @@ V8_INLINE static constexpr bool IsSharedExternalPointerType(
 
 V8_INLINE static constexpr bool IsForeignExternalPointerType(
     ExternalPointerTag tag) {
-  return tag >= kFirstForeignTag && tag <= kLastForeignTag;
+  // During the external pointer sandboxing rollout we need to allow the
+  // kUnsandboxedExternalPointerTag here as well.
+  // TODO(saelo) remove once all Foreigns are sandboxed.
+  return !IsSandboxedExternalPointerType(tag) ||
+         (tag >= kFirstForeignTag && tag <= kLastForeignTag);
 }
 
 V8_INLINE static constexpr bool IsManagedExternalPointerType(
     ExternalPointerTag tag) {
-  return tag >= kFirstManagedTag && tag <= kLastManagedTag;
+  // During the external pointer sandboxing rollout we need to allow the
+  // kUnsandboxedExternalPointerTag here as well.
+  // TODO(saelo) remove once all Foreigns are sandboxed.
+  return !IsSandboxedExternalPointerType(tag) ||
+         (tag >= kFirstManagedTag && tag <= kLastManagedTag);
 }
 
 // Sanity checks.

@@ -1759,7 +1759,7 @@ void CodeDataContainer::CodeDataContainerPrint(std::ostream& os) {
 void Foreign::ForeignPrint(std::ostream& os) {
   PrintHeader(os, "Foreign");
   os << "\n - foreign address : "
-     << reinterpret_cast<void*>(foreign_address<kAnyForeignTag>());
+     << reinterpret_cast<void*>(foreign_address_unchecked());
   os << "\n";
 }
 
