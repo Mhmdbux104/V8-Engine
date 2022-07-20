@@ -90,7 +90,10 @@ specific_include_rules = {
   "builtins-trace\.cc": [
     "+protos/perfetto",
   ],
-  "system-jit-win\.cc": [
+  "etw-jit\.cc": [
     "+src/libplatform/tracing/recorder.h",
   ],
+  "etw-jit-metadata\.h": [
+    "+src/libplatform/tracing/etw-provider.h",
+  ]
 }
