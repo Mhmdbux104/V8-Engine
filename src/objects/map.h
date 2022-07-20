@@ -862,6 +862,12 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   inline void SetWasmByte1(uint8_t value);
   inline void SetWasmByte2(uint8_t value);
 
+  // Boolean field used to distinguish sandboxed from non-sandboxed Foreigns.
+  // Used only temporarily until all Foreigns are sandboxed. Internally, this
+  // reuses the is_undetectable bit.
+  // TODO(saelo) remove again once all Foreigns are sandboxed.
+  DECL_BOOLEAN_ACCESSORS(is_sandboxed_foreign)
+
  private:
   // This byte encodes either the instance size without the in-object slack or
   // the slack size in properties backing store.

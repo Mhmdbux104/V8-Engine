@@ -421,6 +421,15 @@ bool is_inbounds(float_t v) {
 #define IF_WASM(V, ...)
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+// Defines IF_SANDBOX, to be used in macro lists for elements that should only
+// be there if the sandbox is enabled.
+#if V8_ENABLE_SANDBOX
+// EXPAND is needed to work around MSVC's broken __VA_ARGS__ expansion.
+#define IF_SANDBOX(V, ...) EXPAND(V(__VA_ARGS__))
+#else
+#define IF_SANDBOX(V, ...)
+#endif  // V8_ENABLE_SANDBOX
+
 // Defines IF_TSAN, to be used in macro lists for elements that should only be
 // there if TSAN is enabled.
 #ifdef V8_IS_TSAN
