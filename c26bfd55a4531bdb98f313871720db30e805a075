@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93decc26_9cf6bde9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-20T08:11:09Z",
+      "side": 1,
+      "message": "Adding Igor to check whether it\u0027s safe here to not have a CodePageHeaderModificationScope.",
+      "revId": "c26bfd55a4531bdb98f313871720db30e805a075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
