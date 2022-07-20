@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc78c47_495f8d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T07:38:45Z",
+      "side": 1,
+      "message": "LGTM from my side, thanks!\n\nFor the arm64 failure, you need to add a specialization to AnyCTypeToTypedArray\u003cuint8_t\u003e and either test it locally with a simulator build, or ping the reviewers to trigger the trybots again.",
+      "revId": "5c58be73c2d3e4a0752df8619090cea83bd0ede8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4027485_98f9b4ad",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T07:38:45Z",
+      "side": 1,
+      "message": "nit: these values are not serialized so they can be reordered, please put kUint8 before kInt32.",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 10
+      },
+      "revId": "5c58be73c2d3e4a0752df8619090cea83bd0ede8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d1481a_af692b62",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-20T07:38:45Z",
+      "side": 1,
+      "message": "Maybe add some tests with more variety, e.g. that values outside of [0, 255] are properly truncated.",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "5c58be73c2d3e4a0752df8619090cea83bd0ede8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
