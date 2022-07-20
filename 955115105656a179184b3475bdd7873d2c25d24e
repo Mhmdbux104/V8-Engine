@@ -63,6 +63,30 @@
       },
       "revId": "955115105656a179184b3475bdd7873d2c25d24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6eecba_6b089980",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2022-07-20T06:41:15Z",
+      "side": 1,
+      "message": "Hey Camillo,\n\ndo you know why the v8_linux_64_header_includes_dbg is failing on #include \u003cwindows.h\u003e with fatal error: \u0027windows.h\u0027 file not found?\n\nAm I missing a rule in DEPS file?\n\nLink to Build: https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_header_includes_dbg/b8808169657570578433/overview",
+      "parentUuid": "46e014f5_85504c18",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "955115105656a179184b3475bdd7873d2c25d24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
