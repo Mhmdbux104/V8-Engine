@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b97fa62_1e811f65",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-07-20T14:43:52Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\ngcc (including in x64) is having a hard time compiling this with the following deduction error:\n```\ninitializing argument 2 of \u0027v8::internal::wasm::WasmSectionIterator(v8::internal::wasm::Decoder*, T)-\u003e v8::internal::wasm::WasmSectionIterator\u003cT\u003e [with T \u003d v8::internal::wasm::HexDumpModuleDis]\u0027\n```",
+      "revId": "7b4c2ff5a3330dbc6799f63bd4bfd9327308a192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
