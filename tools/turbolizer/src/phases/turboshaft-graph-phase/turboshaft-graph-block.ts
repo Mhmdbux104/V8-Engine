@@ -55,6 +55,12 @@ export class TurboshaftGraphBlock extends Node<TurboshaftGraphEdge<TurboshaftGra
     return this.width;
   }
 
+  public getCollapsedHeightSpace(): number {
+    return this.nodes.reduce<number>((accumulator: number, node: TurboshaftGraphNode) => {
+      return accumulator + node.getHeight(false);
+    }, this.labelBox.height);
+  }
+
   public getRankIndent() {
     return this.rank * (C.TURBOSHAFT_BLOCK_ROW_SEPARATION + 2 * C.DEFAULT_NODE_BUBBLE_RADIUS);
   }
