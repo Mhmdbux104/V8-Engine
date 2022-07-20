@@ -16,6 +16,23 @@
       "message": "The only remainders should be the rtt_canon usages themselves. They should be removed as well, correct?\nShould I also work on a change removing the given features from the function-body-decoder?",
       "revId": "71a982f87238e6d6aa2b5f4afc229615442d7090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a830dab3_2f7a72f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-20T12:12:19Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "71a982f87238e6d6aa2b5f4afc229615442d7090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
