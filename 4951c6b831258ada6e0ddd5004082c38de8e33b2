@@ -51,6 +51,24 @@
       "parentUuid": "eb737e97_98dcd1b7",
       "revId": "4951c6b831258ada6e0ddd5004082c38de8e33b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc76368_83291d42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-20T08:17:40Z",
+      "side": 1,
+      "message": "Ha, I think I see the problem. What\u0027s happening is kind of a memory leak: we don\u0027t pop all the values off the stack. But as no stack slots gets referenced sp-relative, it will not be noticed. I guess you could construct a stack overflow if you call the function in a loop. I\u0027m not sure if this is a good test though.",
+      "parentUuid": "f4e9d059_44c7a683",
+      "revId": "4951c6b831258ada6e0ddd5004082c38de8e33b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
