@@ -33,6 +33,24 @@
       "message": "Could we make a test that would fail with this issue?",
       "revId": "4951c6b831258ada6e0ddd5004082c38de8e33b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e9d059_44c7a683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-07-20T07:58:40Z",
+      "side": 1,
+      "message": "I am not sure how to check that the correct number of bytes is popped off, somehow things seem to run fine even when the number is off...\nI can try to make a test that reliably reproduces the alignment issue by triggering a GC at the right time.",
+      "parentUuid": "eb737e97_98dcd1b7",
+      "revId": "4951c6b831258ada6e0ddd5004082c38de8e33b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
