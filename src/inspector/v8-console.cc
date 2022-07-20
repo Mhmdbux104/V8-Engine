@@ -4,6 +4,8 @@
 
 #include "src/inspector/v8-console.h"
 
+#include <iostream>
+
 #include "include/v8-container.h"
 #include "include/v8-context.h"
 #include "include/v8-function.h"
@@ -185,7 +187,11 @@ enum InspectRequest { kRegular, kCopyToClipboard, kQueryObjects };
 
 }  // namespace
 
-V8Console::V8Console(V8InspectorImpl* inspector) : m_inspector(inspector) {}
+V8Console::V8Console(V8InspectorImpl* inspector) : m_inspector(inspector) {
+  v8::Isolate* isolate = inspector->isolate();
+  v8::HandleScope scope(isolate);
+  m_taskInfoKey.Reset(isolate, v8::Private::New(isolate));
+}
 
 void V8Console::Debug(const v8::debug::ConsoleCallArguments& info,
                       const v8::debug::ConsoleContext& consoleContext) {
@@ -586,6 +592,104 @@ void V8Console::cancelAsyncTask(
   m_asyncTaskIds.erase(taskId);
 }
 
+void V8Console::scheduleTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  v8::Isolate* isolate = info.GetIsolate();
+  v8::Local<v8::External> data = v8::External::New(isolate, this);
+  v8::Local<v8::ObjectTemplate> taskTemplate = v8::ObjectTemplate::New(isolate);
+  v8::Local<v8::FunctionTemplate> funcTemplate = v8::FunctionTemplate::New(
+      isolate, &V8Console::call<&V8Console::runTask>, data);
+  taskTemplate->Set(isolate, "run", funcTemplate);
+
+  v8::Local<v8::Object> task =
+      taskTemplate->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
+
+  v8::debug::ConsoleCallArguments args(info);
+  ConsoleHelper helper(args, v8::debug::ConsoleContext(), m_inspector);
+  String16 argName = helper.firstArgToString(String16());
+
+  auto taskInfo = std::make_unique<TaskInfo>(isolate, this, task);
+  void* taskId = taskInfo->Id();
+  auto [iter, inserted] = m_tasks.emplace(taskId, std::move(taskInfo));
+  CHECK(inserted);
+  StringView taskName = StringView(argName.characters16(), argName.length());
+  m_inspector->asyncTaskScheduled(taskName, taskId, /* recurring */ true);
+
+  info.GetReturnValue().Set(task);
+}
+
+void V8Console::runTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  v8::Isolate* isolate = info.GetIsolate();
+  if (info.Length() != 1 || !info[0]->IsFunction()) {
+    isolate->ThrowError("Only one function argument expected.");
+    return;
+  }
+  v8::Local<v8::Function> function = info[0].As<v8::Function>();
+
+  v8::Local<v8::Object> task = info.This();
+  v8::Local<v8::Value> maybeTaskExternal;
+  if (!task->GetPrivate(isolate->GetCurrentContext(),
+                        m_taskInfoKey.Get(isolate))
+           .ToLocal(&maybeTaskExternal)) {
+    // An exception is already thrown.
+    return;
+  }
+
+  if (!maybeTaskExternal->IsExternal()) {
+    isolate->ThrowError("'run' called with illegal receiver.");
+    return;
+  }
+
+  v8::Local<v8::External> taskExternal =
+      v8::Local<v8::External>::Cast(maybeTaskExternal);
+  TaskInfo* taskInfo = reinterpret_cast<TaskInfo*>(taskExternal->Value());
+
+  m_inspector->asyncTaskStarted(taskInfo->Id());
+  v8::Local<v8::Value> result;
+  if (function
+          ->Call(isolate->GetCurrentContext(), v8::Undefined(isolate), 0, {})
+          .ToLocal(&result)) {
+    info.GetReturnValue().Set(result);
+  }
+  m_inspector->asyncTaskFinished(taskInfo->Id());
+}
+
+void V8Console::cancelConsoleTask(TaskInfo* taskInfo) {
+  std::cerr << "[V8Console::cancelConsoleTask] running\n";
+  m_inspector->asyncTaskCanceled(taskInfo->Id());
+  m_tasks.erase(taskInfo->Id());
+}
+
+namespace {
+
+void cleanupTaskInfo(const v8::WeakCallbackInfo<TaskInfo>& info) {
+  TaskInfo* task = info.GetParameter();
+  CHECK(task);
+  task->Cancel();
+}
+
+}  // namespace
+
+TaskInfo::TaskInfo(v8::Isolate* isolate, V8Console* console,
+                   v8::Local<v8::Object> task)
+    : m_task(isolate, task), m_console(console) {
+  task->SetPrivate(isolate->GetCurrentContext(),
+                   console->m_taskInfoKey.Get(isolate),
+                   v8::External::New(isolate, this))
+      .Check();
+  m_task.SetWeak(this, cleanupTaskInfo, v8::WeakCallbackType::kParameter);
+}
+
+void TaskInfo::Cancel() {
+  // This method is called by the V8 GC as part of the WeakCallbackInfo.
+  // Don't call back into V8 or trigger GC from here!
+  m_task.Reset();
+
+  m_console->m_inspector->asyncTaskCanceled(Id());
+  m_console->m_tasks.erase(Id());
+
+  // `this` is no longer valid!
+}
+
 void V8Console::keysCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
                              int sessionId) {
   v8::Isolate* isolate = info.GetIsolate();
@@ -845,6 +949,14 @@ void V8Console::installAsyncStackTaggingAPI(v8::Local<v8::Context> context,
                               data, 0, v8::ConstructorBehavior::kThrow,
                               v8::SideEffectType::kHasSideEffect)
                 .ToLocalChecked())
+      .Check();
+  console
+      ->Set(
+          context, toV8StringInternalized(isolate, "scheduleTask"),
+          v8::Function::New(context, &V8Console::call<&V8Console::scheduleTask>,
+                            data, 0, v8::ConstructorBehavior::kThrow,
+                            v8::SideEffectType::kHasSideEffect)
+              .ToLocalChecked())
       .Check();
 }
 
