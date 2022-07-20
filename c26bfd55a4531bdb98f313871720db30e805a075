@@ -16,6 +16,24 @@
       "message": "Adding Igor to check whether it\u0027s safe here to not have a CodePageHeaderModificationScope.",
       "revId": "c26bfd55a4531bdb98f313871720db30e805a075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf668e1f_34e5f3cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-20T11:19:34Z",
+      "side": 1,
+      "message": "The CodePageHeaderModificationScope is necessary for the cases when we mark Code objects while not being inside of other modification scopes giving write access to the code page bodies.\nSince we don\u0027t embed Code objects into Code objects, I think we don\u0027t need CodePageHeaderModificationScope.\nWe can add a \n  DCHECK(!IsCodeSpaceObject(value));\nto WriteBarrier::Marking(Code host, RelocInfo* reloc_info, HeapObject value) and  WriteBarrier::Shared() to ensure that.",
+      "parentUuid": "93decc26_9cf6bde9",
+      "revId": "c26bfd55a4531bdb98f313871720db30e805a075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
