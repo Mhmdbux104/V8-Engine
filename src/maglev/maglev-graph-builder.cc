@@ -1264,7 +1264,23 @@ void MaglevGraphBuilder::VisitBitwiseNot() {
   VisitUnaryOperation<Operation::kBitwiseNot>();
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToBooleanLogicalNot)
+void MaglevGraphBuilder::VisitToBooleanLogicalNot() {
+  ValueNode* value = GetAccumulatorTagged();
+  switch (value->opcode()) {
+#define CASE(Name)                                                             \
+  case Opcode::k##Name: {                                                      \
+    RootIndex idx = value->Cast<Name>()->ToBoolean() ? RootIndex::kTrueValue   \
+                                                     : RootIndex::kFalseValue; \
+    SetAccumulator(GetRootConstant(idx));                                      \
+    break;                                                                     \
+  }
+    CONSTANT_VALUE_NODE_LIST(CASE)
+#undef CASE
+    default:
+      SetAccumulator(AddNewNode<ToBooleanLogicalNot>({value}));
+      break;
+  }
+}
 
 void MaglevGraphBuilder::VisitLogicalNot() {
   // Invariant: accumulator must already be a boolean value.
@@ -1276,6 +1292,7 @@ void MaglevGraphBuilder::VisitLogicalNot() {
       DCHECK_EQ(constant->index(), RootIndex::kFalseValue);
       SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
     }
+    return;
   }
   SetAccumulator(AddNewNode<LogicalNot>({value}));
 }
