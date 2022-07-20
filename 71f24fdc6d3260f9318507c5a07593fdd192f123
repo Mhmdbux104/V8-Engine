@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd60e174_3a7f7ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-20T11:39:06Z",
+      "side": 1,
+      "message": "PTAL. The builders will fail for now... but I\u0027ll use them with led or on tryserver.",
+      "revId": "71f24fdc6d3260f9318507c5a07593fdd192f123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
