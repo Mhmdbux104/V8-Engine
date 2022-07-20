@@ -253,6 +253,11 @@ void CreateMapForType(Isolate* isolate, const WasmModule* module,
       break;
     case TypeDefinition::kFunction:
       map = CreateFuncRefMap(isolate, module, rtt_parent, instance);
+#ifdef V8_ENABLE_SANDBOX
+      if (IsSandboxedExternalPointerType(kWasmInternalFunctionTag)) {
+        map->set_is_sandboxed_foreign(true);
+      }
+#endif  // V8_ENABLE_SANDBOX
       break;
   }
   if (FLAG_wasm_type_canonicalization) {

@@ -490,6 +490,24 @@ void Map::SetWasmByte2(uint8_t value) {
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+bool Map::is_sandboxed_foreign() const {
+  DCHECK(
+#if V8_ENABLE_WEBASSEMBLY
+      IsWasmInternalFunctionMap() || IsWasmTypeInfoMap() ||
+#endif
+      IsForeignMap());
+  return is_undetectable();
+}
+
+void Map::set_is_sandboxed_foreign(bool value) {
+  DCHECK(
+#if V8_ENABLE_WEBASSEMBLY
+      IsWasmInternalFunctionMap() || IsWasmTypeInfoMap() ||
+#endif
+      IsForeignMap());
+  set_is_undetectable(value);
+}
+
 byte Map::bit_field() const {
   // TODO(solanes, v8:7790, v8:11353): Make this non-atomic when TSAN sees the
   // map's store synchronization.
