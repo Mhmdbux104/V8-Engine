@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a91088_f3779d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-20T08:51:12Z",
+      "side": 1,
+      "message": "I added it to the JSON now for any failed test case.",
+      "revId": "9f5eae79f980921f839760dbcd5047b2d99ee883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d0e67f_96571ac7",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-20T08:51:12Z",
+      "side": 1,
+      "message": "I moved this one up (compared to the previous patchset), so that the command to run the test is still at the end of the output. (As that is probably what you\u0027re most interested in if a test fails.)",
+      "revId": "9f5eae79f980921f839760dbcd5047b2d99ee883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
