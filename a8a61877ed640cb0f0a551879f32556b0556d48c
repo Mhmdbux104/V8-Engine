@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1235987a_c42af55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-20T07:07:14Z",
+      "side": 1,
+      "message": "The CL also broke performance tests: https://ci.chromium.org/p/v8-internal/g/ci/console\n\nReverting SGTM (without knowing more context from the original CL).",
+      "revId": "a8a61877ed640cb0f0a551879f32556b0556d48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
