@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.",
       "revId": "a5d6eba2b0c72398f7a7daeff291abb5f9e11c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24fd18e_9372256c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-20T08:05:14Z",
+      "side": 1,
+      "message": "LGTM with an optional nit.",
+      "revId": "a5d6eba2b0c72398f7a7daeff291abb5f9e11c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a847c28_2be3fa4d",
+        "filename": "test/mjsunit/wasm/stringrefs-invalid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-20T08:05:14Z",
+      "side": 1,
+      "message": "nit: could have used `new RegExp` and `enableMessage` here like in line 25. Fine either way though.",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 77
+      },
+      "revId": "a5d6eba2b0c72398f7a7daeff291abb5f9e11c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
