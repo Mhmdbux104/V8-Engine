@@ -126,5 +126,24 @@ TEST_F(BitVectorTest, Resize) {
   EXPECT_TRUE(!v.Contains(243));
 }
 
+TEST_F(BitVectorTest, BigBitVectorIterator) {
+  BitVector v(500, zone());
+  v.Add(27);
+  v.Add(300);
+  v.Add(499);
+  auto iter = v.begin();
+  auto end = v.end();
+  EXPECT_NE(iter, end);
+  EXPECT_EQ(27, *iter);
+  ++iter;
+  EXPECT_NE(iter, end);
+  EXPECT_EQ(300, *iter);
+  ++iter;
+  EXPECT_NE(iter, end);
+  EXPECT_EQ(499, *iter);
+  ++iter;
+  EXPECT_EQ(iter, end);
+}
+
 }  // namespace internal
 }  // namespace v8
