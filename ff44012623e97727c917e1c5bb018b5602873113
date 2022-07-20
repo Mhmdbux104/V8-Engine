@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "163ab352_feb8ab81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-07-20T22:14:18Z",
+      "side": 1,
+      "message": "Hi, I replied on the bug tracker. Changing to uint8_t sounds like a simple workaround, I prepared the change.",
+      "parentUuid": "9f1fa2ec_cb580f56",
+      "revId": "ff44012623e97727c917e1c5bb018b5602873113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a92f662_d5f9553d",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 6
