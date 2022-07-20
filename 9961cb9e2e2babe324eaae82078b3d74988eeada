@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f466f3_c7996b57",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-20T22:23:23Z",
+      "side": 1,
+      "message": "Updated, thanks. I like your idea of a debug-only ObjectVisitor.",
+      "parentUuid": "35d6fe04_fe41d175",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 28
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ac529b_9d9e62f4",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "Good idea, thanks!",
       "parentUuid": "d0ac529b_9d9e62f4",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "9961cb9e2e2babe324eaae82078b3d74988eeada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8e37a9_1c621b1f",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-20T22:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17c5120_aae2c816",
       "range": {
         "startLine": 83,
         "startChar": 4,
