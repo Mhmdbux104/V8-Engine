@@ -31,6 +31,7 @@ export const SESSION_STORAGE_PREFIX = "ranges-setting-";
 export const INTERVAL_TEXT_FOR_NONE = "none";
 export const INTERVAL_TEXT_FOR_CONST = "const";
 export const INTERVAL_TEXT_FOR_STACK = "stack:";
+export const HISTORY_ID = "history";
 export const MULTIVIEW_ID = "multiview";
 export const RESIZER_RANGES_ID = "resizer-ranges";
 export const SHOW_HIDE_RANGES_ID = "show-hide-ranges";
