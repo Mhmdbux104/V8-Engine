@@ -242,6 +242,8 @@ class DisassemblyCollector {
   virtual void ReserveLineCount(size_t count) = 0;
   virtual void AddLine(const char* src, size_t length,
                        uint32_t bytecode_offset) = 0;
+  // Expected format of the vector: [start1, end1, start2, end2, ...].
+  virtual void SetFunctionBodyOffsets(std::vector<int>&& offsets) = 0;
 };
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -258,9 +260,6 @@ class WasmScript : public Script {
 
   std::pair<int, int> GetFunctionRange(int function_index) const;
   int GetContainingFunction(int byte_offset) const;
-  // For N functions, {starts} will have N+1 entries: the last is the offset of
-  // the first byte after the end of the last function.
-  void GetAllFunctionStarts(std::vector<int>& starts) const;
 
   void Disassemble(DisassemblyCollector* collector);
 

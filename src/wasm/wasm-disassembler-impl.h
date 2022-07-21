@@ -90,7 +90,8 @@ class V8_EXPORT_PRIVATE FunctionBodyDisassembler
         names_(names) {}
 
   void DecodeAsWat(MultiLineStringBuilder& out, Indentation indentation,
-                   FunctionHeader include_header = kPrintHeader);
+                   FunctionHeader include_header = kPrintHeader,
+                   uint32_t* first_instruction_offset = nullptr);
 
   void DecodeGlobalInitializer(StringBuilder& out);
 
@@ -143,6 +144,8 @@ class ModuleDisassembler {
                                              IndexAsComment index_as_comment);
   V8_EXPORT_PRIVATE void PrintModule(Indentation indentation);
 
+  std::vector<int> FunctionBodyOffsets();
+
  private:
   void PrintImportName(const WasmImport& import);
   void PrintExportName(ImportExportKindCode kind, uint32_t index);
@@ -165,6 +168,8 @@ class ModuleDisassembler {
   const byte* start_;
   Zone zone_;
   std::unique_ptr<OffsetsProvider> offsets_;
+  ByteOffsets byte_offsets_;
+  std::vector<int> function_body_offsets_;
 };
 
 }  // namespace wasm

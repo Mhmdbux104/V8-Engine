@@ -26,6 +26,7 @@ void Disassemble(const WasmModule* module, ModuleWireBytes wire_bytes,
   ModuleDisassembler md(out, module, names, wire_bytes,
                         ModuleDisassembler::kIncludeByteOffsets, &allocator);
   md.PrintModule({0, 2});
+  collector->SetFunctionBodyOffsets(md.FunctionBodyOffsets());
   out.ToDisassemblyCollector(collector);
 }
 
@@ -149,7 +150,8 @@ void PrintSignatureOneLine(StringBuilder& out, const FunctionSig* sig,
 
 void FunctionBodyDisassembler::DecodeAsWat(MultiLineStringBuilder& out,
                                            Indentation indentation,
-                                           FunctionHeader include_header) {
+                                           FunctionHeader include_header,
+                                           uint32_t* first_instruction_offset) {
   out_ = &out;
   int base_indentation = indentation.current();
   // Print header.
@@ -184,6 +186,7 @@ void FunctionBodyDisassembler::DecodeAsWat(MultiLineStringBuilder& out,
   }
   consume_bytes(locals_length);
   out.set_current_line_bytecode_offset(pc_offset());
+  if (first_instruction_offset) *first_instruction_offset = pc_offset();
 
   // Main loop.
   while (pc_ < end_) {
@@ -670,7 +673,8 @@ ModuleDisassembler::ModuleDisassembler(MultiLineStringBuilder& out,
       wire_bytes_(wire_bytes),
       start_(wire_bytes_.start()),
       zone_(allocator, "disassembler zone"),
-      offsets_(new OffsetsProvider()) {
+      offsets_(new OffsetsProvider()),
+      byte_offsets_(byte_offsets) {
   if (byte_offsets == kIncludeByteOffsets) {
     offsets_->CollectOffsets(module, wire_bytes_.start(), wire_bytes_.end(),
                              allocator);
@@ -678,6 +682,10 @@ ModuleDisassembler::ModuleDisassembler(MultiLineStringBuilder& out,
 }
 
 ModuleDisassembler::~ModuleDisassembler() = default;
+
+std::vector<int> ModuleDisassembler::FunctionBodyOffsets() {
+  return std::move(function_body_offsets_);
+}
 
 void ModuleDisassembler::PrintTypeDefinition(uint32_t type_index,
                                              Indentation indentation,
@@ -920,6 +928,11 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
   if (out_.length() != 0) out_.NextLine(0);
 
   // XI. Code / function bodies.
+  if (byte_offsets_ == kIncludeByteOffsets) {
+    size_t num_defined_functions =
+        module_->functions.size() - module_->num_imported_functions;
+    function_body_offsets_.reserve(num_defined_functions * 2);
+  }
   for (uint32_t i = module_->num_imported_functions;
        i < module_->functions.size(); i++) {
     const WasmFunction* func = &module_->functions[i];
@@ -935,7 +948,13 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
     FunctionBodyDisassembler d(&zone_, module_, i, &detected, func->sig,
                                code.begin(), code.end(), func->code.offset(),
                                names_);
-    d.DecodeAsWat(out_, indentation, FunctionBodyDisassembler::kSkipHeader);
+    uint32_t first_instruction_offset;
+    d.DecodeAsWat(out_, indentation, FunctionBodyDisassembler::kSkipHeader,
+                  &first_instruction_offset);
+    if (byte_offsets_ == kIncludeByteOffsets) {
+      function_body_offsets_.push_back(first_instruction_offset);
+      function_body_offsets_.push_back(d.pc_offset());
+    }
   }
 
   // XII. Data

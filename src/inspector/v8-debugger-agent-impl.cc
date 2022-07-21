@@ -1177,7 +1177,16 @@ class DisassemblyCollectorImpl final : public v8::debug::DisassemblyCollector {
     total_number_of_lines_++;
   }
 
+  // Expected format of the vector: [start1, end1, start2, end2, ...].
+  void SetFunctionBodyOffsets(std::vector<int>&& offsets) override {
+    function_body_offsets_ = offsets;
+  }
+
   size_t total_number_of_lines() { return total_number_of_lines_; }
+
+  std::vector<int> FunctionBodyOffsets() {
+    return std::move(function_body_offsets_);
+  }
 
   bool HasNextChunk() { return reading_chunk_index_ < chunks_.size(); }
   DisassemblyChunk NextChunk() {
@@ -1194,6 +1203,7 @@ class DisassemblyCollectorImpl final : public v8::debug::DisassemblyCollector {
   size_t reading_chunk_index_ = 0;
   size_t total_number_of_lines_ = 0;
   std::vector<DisassemblyChunk> chunks_;
+  std::vector<int> function_body_offsets_;
 };
 
 Response V8DebuggerAgentImpl::disassembleWasmModule(
@@ -1217,10 +1227,8 @@ Response V8DebuggerAgentImpl::disassembleWasmModule(
   script->Disassemble(collector.get());
   *out_totalNumberOfLines =
       static_cast<int>(collector->total_number_of_lines());
-  std::vector<int> functionBodyOffsets;
-  script->GetAllFunctionStarts(functionBodyOffsets);
   *out_functionBodyOffsets =
-      std::make_unique<protocol::Array<int>>(std::move(functionBodyOffsets));
+      std::make_unique<protocol::Array<int>>(collector->FunctionBodyOffsets());
   // Even an empty module would disassemble to "(module)", never to zero lines.
   DCHECK(collector->HasNextChunk());
   DisassemblyChunk chunk(collector->NextChunk());
