@@ -16,6 +16,23 @@
       "message": "removing the review +1 since the scope of the change expanded",
       "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e450e0_dfeaf8a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-21T08:58:37Z",
+      "side": 1,
+      "message": "As I mention in Bug: v8:13056, currently I only do this optimization when the pointer is used only once, because instructions with complex addressing mode is longer than the ones with simple addressing mode, and it might have longer instructions latency in some CPUs.\n\nBut I think it could be a trade-off to just keep all the pointers in compressed form. This might be able to half the interpreter frame size. WDYT?",
+      "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
