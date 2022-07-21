@@ -955,7 +955,7 @@ class Platform {
    *
    * Embedder overrides of this function must NOT call back into V8.
    */
-  V8_DEPRECATE_SOON("Use the method with informative parameter")
+  V8_DEPRECATED("Use the method with informative parameter")
   virtual bool OnCriticalMemoryPressure(size_t length) { return false; }
 
   /**
