@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b9e79b_424ffd56",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 55
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-21T11:21:41Z",
+      "side": 1,
+      "message": "I think some bugs sneaked in here. Can it be that due to the decoupling of indicators from test processors, some of these functions were disconnected?\n\nE.g. I\u0027m not seeing the list of processes anymore on sigterm on numfuzz, but I think previously it was there. That makes debugging hangs harder.\n\nAlso not sure about the _on_heartbeat above. Did that get lost?",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "b3477fdd012fb35b5b6ce09e39be46147168d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
