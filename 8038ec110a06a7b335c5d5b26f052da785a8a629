@@ -97,6 +97,30 @@
       },
       "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eea60a2_99411a49",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-21T07:56:13Z",
+      "side": 1,
+      "message": "Michael and Liviu, could you revisit the changes and check if the JSON output is fine this way?",
+      "parentUuid": "f2a56c8a_fb46e853",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 60
+      },
+      "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
