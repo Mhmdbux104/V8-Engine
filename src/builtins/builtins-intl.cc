@@ -193,11 +193,6 @@ V8_WARN_UNUSED_RESULT Object DateTimeFormatRange(
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, end_date,
                                      Object::ToNumber(isolate, end_date));
   double y = end_date->Number();
-  // 7. If x is greater than y, throw a RangeError exception.
-  if (x > y) {
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
-  }
 
   // 8. Return ? FormatDateTimeRange(dtf, x, y)
   // OR
