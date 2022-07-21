@@ -87,6 +87,24 @@
       "parentUuid": "049ffc36_d621e666",
       "revId": "bb11dd17794195e29c088fa3e80c43c1346adf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f19d51_0e996e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T11:35:46Z",
+      "side": 1,
+      "message": "I think a ToString with const char* for InstanceType runs into an issue that we want API instance types to print their value, which means an int-\u003estring conversion. OTOH here we know that it\u0027s not an API object, so we could add a non-API ToString for InstanceType.",
+      "parentUuid": "88b49b3f_d46df188",
+      "revId": "bb11dd17794195e29c088fa3e80c43c1346adf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
