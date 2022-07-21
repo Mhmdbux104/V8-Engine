@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8720cb4_4e4bde16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T17:01:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9d9416a79556dfe91289586a902a3b8af3031952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adde1ef_504e53da",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T17:01:52Z",
+      "side": 1,
+      "message": "Just reordered the checks: All JSXxx are JSObjects.",
+      "revId": "9d9416a79556dfe91289586a902a3b8af3031952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a0801f_7ee461d4",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T17:01:52Z",
+      "side": 1,
+      "message": "This is a new condition.",
+      "range": {
+        "startLine": 852,
+        "startChar": 13,
+        "endLine": 852,
+        "endChar": 68
+      },
+      "revId": "9d9416a79556dfe91289586a902a3b8af3031952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
