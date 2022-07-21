@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0bea8b_9a7cc6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-07-21T12:07:47Z",
+      "side": 1,
+      "message": "Thanks again, still LGTM from my side!\n@Toon if you\u0027re fine with this CL, could you also trigger CQ, as the author is not a committer? Thanks!",
+      "revId": "5da042935edee7154bad4a8fb9fb5df2bc697909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
