@@ -297,9 +297,11 @@ class WasmSectionIterator {
   }
 };
 
+#ifndef V8_CC_GNU
 // Add an explicit template deduction guide for {WasmSectionIterator}.
 template <class T>
 WasmSectionIterator(Decoder*, T) -> WasmSectionIterator<T>;
+#endif  // V8_CC_GNU
 
 // The main logic for decoding the bytes of a module.
 template <class Tracer>
