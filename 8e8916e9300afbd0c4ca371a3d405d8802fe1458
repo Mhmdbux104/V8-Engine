@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b90326_841963ce",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-21T17:10:21Z",
+      "side": 0,
+      "message": "I guess in the next step the `_static` variants will have to be renamed to reflect the latest spec?",
+      "revId": "8e8916e9300afbd0c4ca371a3d405d8802fe1458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ad3286_9e800a4c",
+        "filename": "test/mjsunit/wasm/gc-nominal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-21T17:10:21Z",
+      "side": 0,
+      "message": "This test case is the same as the test case above (since replacing the usage of the rtt-versions with the static ones), so it can be removed.",
+      "revId": "8e8916e9300afbd0c4ca371a3d405d8802fe1458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
