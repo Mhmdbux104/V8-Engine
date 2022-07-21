@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb10141_0689d172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T12:03:09Z",
+      "side": 1,
+      "message": "In case it was missed/unclear, I want to emphasize that PagedNewSpace preallocates the pages for our target capacity, but it doesn\u0027t allocate a new LAB. A LAB will currently be allocated on the next allocation from the space. This is a diff between PagedNewSpace and SemiSpaceNewSpace.",
+      "revId": "cbac4fc611523b33b4872545564a1a0a08f4126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
