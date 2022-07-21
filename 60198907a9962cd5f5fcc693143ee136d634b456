@@ -33,6 +33,24 @@
       "message": "As I mention in Bug: v8:13056, currently I only do this optimization when the pointer is used only once, because instructions with complex addressing mode is longer than the ones with simple addressing mode, and it might have longer instructions latency in some CPUs.\n\nBut I think it could be a trade-off to just keep all the pointers in compressed form. This might be able to half the interpreter frame size. WDYT?",
       "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13183bc_3ac6ca72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T09:00:23Z",
+      "side": 1,
+      "message": "It\u0027s something we considered in the past, but decided that frame size is less important than runtime performance, so we prefer to lean towards minimising decompressions.",
+      "parentUuid": "c2e450e0_dfeaf8a5",
+      "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
