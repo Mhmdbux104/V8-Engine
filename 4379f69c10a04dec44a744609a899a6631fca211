@@ -16,6 +16,103 @@
       "message": "ptal",
       "revId": "4379f69c10a04dec44a744609a899a6631fca211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869d92af_495ebec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T10:34:01Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f877200d_afaa79ce",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4769,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T10:34:01Z",
+      "side": 1,
+      "message": "Please add a comment why we are not using the cache in this case.",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4daa70ed_6de6e323",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T10:34:01Z",
+      "side": 1,
+      "message": "Please rename it to something like NormalizeAndCopyAsPrototype or CopyNormalizedAsPrototype to make it distinguishable from the other two *AsPrototype cases in the logs.",
+      "range": {
+        "startLine": 4771,
+        "startChar": 51,
+        "endLine": 4771,
+        "endChar": 71
+      },
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df001972_792ce249",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4772,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T10:34:01Z",
+      "side": 1,
+      "message": "Nit: this #if is not necessary given that you are using DCHECK below.",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c599dbc8_96bf11e6",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-21T10:34:01Z",
+      "side": 1,
+      "message": "While you are here: isolate",
+      "range": {
+        "startLine": 4822,
+        "startChar": 31,
+        "endLine": 4822,
+        "endChar": 51
+      },
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
