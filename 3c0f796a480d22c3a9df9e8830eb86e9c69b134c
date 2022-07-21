@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce60fc4_980db9ca",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Removed. Updated to using only TO_PAGE instead of both TO_PAGE and FROM_PAGE at the same time.",
+      "parentUuid": "137e3212_729b371a",
+      "range": {
+        "startLine": 188,
+        "startChar": 38,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74b5847_8299b03f",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-12T08:07:28Z",
       "side": 1,
       "message": "nit: let\u0027s introduce a variable for this here.",
+      "range": {
+        "startLine": 981,
+        "startChar": 37,
+        "endLine": 981,
+        "endChar": 52
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033cb4e5_e10a2eae",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74b5847_8299b03f",
       "range": {
         "startLine": 981,
         "startChar": 37,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c4f7c6_6204d25b",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f22822f9_fd907025",
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87b041a_c15c442a",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-07-12T08:07:28Z",
       "side": 1,
       "message": "can this be inlined in `TryExpand()` below? Both calls actually may fail to expand, so the naming feels a little off.",
+      "range": {
+        "startLine": 381,
+        "startChar": 22,
+        "endLine": 381,
+        "endChar": 28
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb4587a_8cbf40e7",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Expand is overridden by compaction space to keep track of new pages. It also doesn\u0027t allocate a new LAB, which I think is useful. I\u0027ll rename it to `TryExpandImpl` for better naming, but I think we should keep them separate.",
+      "parentUuid": "b87b041a_c15c442a",
       "range": {
         "startLine": 381,
         "startChar": 22,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea358f0_9b33c26e",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6d9b2d_128dcc44",
+      "range": {
+        "startLine": 393,
+        "startChar": 59,
+        "endLine": 393,
+        "endChar": 75
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a5f0ba_218389f9",
@@ -157,6 +271,24 @@
       "writtenOn": "2022-07-13T10:00:49Z",
       "side": 1,
       "message": "Not sure whether this is going to be a problem: With the paged NewSpace, we don\u0027t cache pages in the pool anymore when releasing pages here. But the old NewSpace implementation does so. I guess it doesn\u0027t help much with ptr compression, so might only show up with non-ptr compression builds.",
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4646148_8f20de10",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "I\u0027m intentionally leaving this as is for now. I plan to address how/when we release/reuse pages when as part of the sweeping work.",
+      "parentUuid": "48a5f0ba_218389f9",
       "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b92cb65_a54d4aad",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "Revised to never allocate new pages during allocation. All pages are allocated in advance now.",
+      "parentUuid": "3b9b36de_a4592921",
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd33ae88_b9b3aa8f",
@@ -191,6 +341,30 @@
       "writtenOn": "2022-07-12T08:07:28Z",
       "side": 1,
       "message": "What does this mean? Have you measured this? I\u0027d just keep the revisit sentence.",
+      "range": {
+        "startLine": 1036,
+        "startChar": 5,
+        "endLine": 1036,
+        "endChar": 15
+      },
+      "revId": "3c0f796a480d22c3a9df9e8830eb86e9c69b134c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a72563_1997553c",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T08:25:19Z",
+      "side": 1,
+      "message": "I meant that since we don\u0027t sweep new space yet, sweeping on allocation for new space doesn\u0027t make sense since it won\u0027t do anything. Updated the comment.",
+      "parentUuid": "cd33ae88_b9b3aa8f",
       "range": {
         "startLine": 1036,
         "startChar": 5,
