@@ -73,3 +73,13 @@ class ProgressProc(base.TestProcObserver):
   def finished(self):
     for proc in self.procs:
       proc.finished()
+
+  def _on_heartbeat(self):
+    for proc in self.procs:
+      proc._on_heartbeat()
+
+  def _on_event(self, event):
+    for proc in self.procs:
+      proc._on_event(event)
+
+

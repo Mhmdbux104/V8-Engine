@@ -36,6 +36,11 @@ class ProgressIndicator():
   def finished(self):
     pass
 
+  def _on_heartbeat(self):
+    pass
+
+  def _on_event(self, event):
+    pass
 
 class SimpleProgressIndicator(ProgressIndicator):
 
