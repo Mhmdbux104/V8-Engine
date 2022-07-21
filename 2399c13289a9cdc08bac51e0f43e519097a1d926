@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae03d41_6d2db243",
+        "filename": "src/codegen/riscv/riscv64/assembler-riscv64.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-21T13:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206404cd_3fa96712",
+      "revId": "2399c13289a9cdc08bac51e0f43e519097a1d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9a119af_611a666d",
