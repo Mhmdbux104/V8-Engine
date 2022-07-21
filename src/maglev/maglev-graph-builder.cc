@@ -688,7 +688,17 @@ void MaglevGraphBuilder::VisitTestUndefined() {
   SetAccumulator(AddNewNode<TaggedEqual>({value, undefined_constant}));
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(TestTypeOf)
+void MaglevGraphBuilder::VisitTestTypeOf() {
+  using LiteralFlag = interpreter::TestTypeOfFlags::LiteralFlag;
+  LiteralFlag literal = interpreter::TestTypeOfFlags::Decode(GetFlagOperand(0));
+  if (literal == LiteralFlag::kOther) {
+    SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+    return;
+  }
+  ValueNode* value = GetAccumulatorTagged();
+  // TODO(victorgomes): Add fast path for constants.
+  SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
+}
 
 bool MaglevGraphBuilder::TryBuildPropertyCellAccess(
     const compiler::GlobalAccessFeedback& global_access_feedback) {
