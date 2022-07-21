@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454ad486_ad4c4ab3",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T11:59:14Z",
+      "side": 1,
+      "message": "Yes, we should",
+      "parentUuid": "400db31b_1766838a",
+      "range": {
+        "startLine": 903,
+        "startChar": 2,
+        "endLine": 903,
+        "endChar": 23
+      },
+      "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e04a52_86f5a004",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-21T11:50:54Z",
       "side": 1,
       "message": "It\u0027s not a \"semispace\" anymore.",
+      "range": {
+        "startLine": 929,
+        "startChar": 16,
+        "endLine": 929,
+        "endChar": 25
+      },
+      "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dde5252_afef726a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-21T11:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e04a52_86f5a004",
       "range": {
         "startLine": 929,
         "startChar": 16,
