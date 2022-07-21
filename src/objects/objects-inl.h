@@ -124,6 +124,10 @@ bool Object::IsNullOrUndefined(Isolate* isolate) const {
   return IsNullOrUndefined(ReadOnlyRoots(isolate));
 }
 
+bool Object::IsNullOrUndefined(LocalIsolate* local_isolate) const {
+  return IsNullOrUndefined(ReadOnlyRoots(local_isolate));
+}
+
 bool Object::IsNullOrUndefined(ReadOnlyRoots roots) const {
   return IsNull(roots) || IsUndefined(roots);
 }
@@ -143,6 +147,19 @@ bool Object::IsPrivateSymbol() const {
 
 bool Object::IsNoSharedNameSentinel() const {
   return *this == SharedFunctionInfo::kNoSharedNameSentinel;
+}
+
+template <typename IsolateT>
+V8_EXPORT_PRIVATE bool Object::BooleanValue(IsolateT* isolate) {
+  if (IsSmi()) return Smi::ToInt(*this) != 0;
+  DCHECK(IsHeapObject());
+  if (IsBoolean()) return IsTrue(isolate);
+  if (IsNullOrUndefined(isolate)) return false;
+  if (IsUndetectable()) return false;  // Undetectable object is false.
+  if (IsString()) return String::cast(*this).length() != 0;
+  if (IsHeapNumber()) return DoubleToBoolean(HeapNumber::cast(*this).value());
+  if (IsBigInt()) return BigInt::cast(*this).ToBoolean();
+  return true;
 }
 
 template <class T,
