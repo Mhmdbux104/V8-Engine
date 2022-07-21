@@ -39,6 +39,53 @@
       },
       "revId": "df32ce238772ab4088d022f1e3dd2ae57b99a3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ab42d3_cbce9a12",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T09:56:56Z",
+      "side": 1,
+      "message": "I like option 3, I think in fact all you need is `Object::BooleanValue`.",
+      "parentUuid": "783126fa_83477516",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 14
+      },
+      "revId": "df32ce238772ab4088d022f1e3dd2ae57b99a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf467c5_a52458d5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T09:56:56Z",
+      "side": 1,
+      "message": "can you add a TODO to reuse the RootConstant for the case when it\u0027s already True/FalseValue?",
+      "range": {
+        "startLine": 689,
+        "startChar": 20,
+        "endLine": 689,
+        "endChar": 31
+      },
+      "revId": "df32ce238772ab4088d022f1e3dd2ae57b99a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
