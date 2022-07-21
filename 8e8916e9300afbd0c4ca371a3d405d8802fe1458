@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c1f101_1cf76d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-21T11:59:30Z",
+      "side": 1,
+      "message": "[WIP] It is not yet clear if this can be merged without hurting any users of the wasm-gc prototype.",
+      "revId": "8e8916e9300afbd0c4ca371a3d405d8802fe1458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
