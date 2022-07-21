@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a7391a_effc2dca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-21T12:48:20Z",
+      "side": 1,
+      "message": "The difference compared to the initial CL is in JSTypedLowering::LowerJSToObject instead of setting the node\u0027s type to Type::Receiver(), I set it to the type given to the original node by the typer.\n\nPTAL, thanks",
+      "revId": "a9d5ac64737dcf4e6c27ad395366f9c031b75264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
