@@ -74,6 +74,30 @@
       },
       "revId": "8ae3893bd9c2614b0d8019b79fb2c498d34a05b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36917e9b_fb4d89d4",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T08:35:41Z",
+      "side": 1,
+      "message": "Here\u0027s an idea -- could we add a `CompressedRegister` type that is a simple wrapper around Register, but would allow us to statically know whether the contents are compressed or not? Then you could simplify the awkward naming around `CompressedFieldOperand` and `LoadCompressedPointerFieldFromCompressedAddress`, and instead use overloading.",
+      "parentUuid": "9f30aeb7_f9be4842",
+      "range": {
+        "startLine": 938,
+        "startChar": 15,
+        "endLine": 938,
+        "endChar": 37
+      },
+      "revId": "8ae3893bd9c2614b0d8019b79fb2c498d34a05b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
