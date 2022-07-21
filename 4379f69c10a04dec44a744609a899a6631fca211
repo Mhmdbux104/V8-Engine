@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f062b73d_d710c6a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-21T10:58:15Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f877200d_afaa79ce",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-07-21T10:34:01Z",
       "side": 1,
       "message": "Please add a comment why we are not using the cache in this case.",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64e8aaa_1a5eb128",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4769,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-21T10:58:15Z",
+      "side": 1,
+      "message": "Added this:\n      // First normalize to ensure all JSFunctions are DATA_CONSTANT. Don\u0027t use\n      // the cache, since we\u0027re going to use the normalized version directly,\n      // without making a copy.",
+      "parentUuid": "f877200d_afaa79ce",
       "revId": "4379f69c10a04dec44a744609a899a6631fca211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3690871_f15af5b5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-21T10:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daa70ed_6de6e323",
+      "range": {
+        "startLine": 4771,
+        "startChar": 51,
+        "endLine": 4771,
+        "endChar": 71
+      },
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df001972_792ce249",
@@ -92,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7d9130_fce35284",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-21T10:58:15Z",
+      "side": 1,
+      "message": "I was just being overzealous not referring to things which don\u0027t exist (even inside a DCHECK) but ok ok I removed it :)",
+      "parentUuid": "df001972_792ce249",
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c599dbc8_96bf11e6",
@@ -105,6 +182,30 @@
       "writtenOn": "2022-07-21T10:34:01Z",
       "side": 1,
       "message": "While you are here: isolate",
+      "range": {
+        "startLine": 4822,
+        "startChar": 31,
+        "endLine": 4822,
+        "endChar": 51
+      },
+      "revId": "4379f69c10a04dec44a744609a899a6631fca211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ee2ae9_9a25b0b8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-21T10:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c599dbc8_96bf11e6",
       "range": {
         "startLine": 4822,
         "startChar": 31,
