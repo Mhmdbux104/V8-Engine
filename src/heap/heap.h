@@ -1073,9 +1073,7 @@ class Heap {
   // ===========================================================================
 
   // Used for query incremental marking status in generated code.
-  Address* IsMarkingFlagAddress() {
-    return reinterpret_cast<Address*>(&is_marking_flag_);
-  }
+  bool* IsMarkingFlagAddress();
 
   void ClearRecordedSlot(HeapObject object, ObjectSlot slot);
   void ClearRecordedSlotRange(Address start, Address end);
@@ -2139,9 +2137,7 @@ class Heap {
 
   bool IsStressingScavenge();
 
-  void SetIsMarkingFlag(bool value) {
-    is_marking_flag_ = static_cast<uint8_t>(value);
-  }
+  void SetIsMarkingFlag(bool value);
 
   ExternalMemoryAccounting external_memory_;
 
