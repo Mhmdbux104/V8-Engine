@@ -16,6 +16,24 @@
       "message": "I didn\u0027t remove any wasm-opcodes.h. As there is also a link to some internal enums (e.g. `kExprStructNewWithRtt` vs. `kStructNewWithRtt`) and basically the non rtt opcode maps to the \"withRtt\" expression in internal processing (also as the RTT becomes explicit after decoding), I\u0027m unsure if there should be anything removed.\nOn the other hand, the external facing opcodes (e.g. `0xfb07`) can\u0027t be used any more, so maybe they should be removed from the code as well?",
       "revId": "b2125e176eb6b858e9eb5d7a283ee71243f00cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c978858c_9b795ef5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1548737
+      },
+      "writtenOn": "2022-07-21T12:41:34Z",
+      "side": 0,
+      "message": "Never mind, there is a lot that can be removed as there is only one variant now internally. I tested it out for struct.new_with_rtt and it makes sense to remove the superfluous opcodes completely, I guess.",
+      "parentUuid": "2878a73b_3a415407",
+      "revId": "b2125e176eb6b858e9eb5d7a283ee71243f00cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
