@@ -939,18 +939,6 @@ class Platform {
 
   /**
    * Enables the embedder to respond in cases where V8 can't allocate large
-   * blocks of memory. V8 retries the failed allocation once after calling this
-   * method. On success, execution continues; otherwise V8 exits with a fatal
-   * error.
-   * Embedder overrides of this function must NOT call back into V8.
-   */
-  virtual void OnCriticalMemoryPressure() {
-    // TODO(bbudge) Remove this when embedders override the following method.
-    // See crbug.com/634547.
-  }
-
-  /**
-   * Enables the embedder to respond in cases where V8 can't allocate large
    * memory regions. The |length| parameter is the amount of memory needed.
    * Returns true if memory is now available. Returns false if no memory could
    * be made available. V8 will retry allocations until this method returns
