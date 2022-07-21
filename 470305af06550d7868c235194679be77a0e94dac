@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd7fc2a_aaa7bbad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-21T12:30:07Z",
+      "side": 1,
+      "message": "THanks!",
+      "revId": "470305af06550d7868c235194679be77a0e94dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea9bef6_05efd1b3",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-21T12:30:07Z",
+      "side": 1,
+      "message": "Fly-by: Haven\u0027t paid attention to this before. This is a cyclic dependency that I\u0027d like to avoid if possible.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "470305af06550d7868c235194679be77a0e94dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
