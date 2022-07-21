@@ -16,6 +16,69 @@
       "message": "ptal again.\n\nThe revisions in this CL include:\n(1) PagedNewSpace preallocates all its pages.\n(2) Removed max capacity from PagedSpaceBase\n(3) Using only Page::TO_SPACE to mark pages in new space instead of both Page::TO_SPACE and Page::FROM_SPACE at the same time.",
       "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69df354f_67c60d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-21T11:50:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400db31b_1766838a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-21T11:50:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check the return value?",
+      "range": {
+        "startLine": 903,
+        "startChar": 2,
+        "endLine": 903,
+        "endChar": 23
+      },
+      "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e04a52_86f5a004",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-21T11:50:54Z",
+      "side": 1,
+      "message": "It\u0027s not a \"semispace\" anymore.",
+      "range": {
+        "startLine": 929,
+        "startChar": 16,
+        "endLine": 929,
+        "endChar": 25
+      },
+      "revId": "5b87264317c1bd2a4f25de10007c480007ec0af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
