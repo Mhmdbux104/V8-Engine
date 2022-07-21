@@ -173,6 +173,199 @@ class ConcurrentMarkingVisitorUtility {
   };
 };
 
+class YoungGenerationConcurrentMarkingVisitor final
+    : public YoungGenerationMarkingVisitorBase<
+          YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState> {
+ public:
+  YoungGenerationConcurrentMarkingVisitor(
+      Heap* heap, Isolate* isolate, ConcurrentMarkingState* marking_state,
+      MarkingWorklists::Local* worklists_local,
+      MemoryChunkDataMap* memory_chunk_data)
+      : YoungGenerationMarkingVisitorBase<
+            YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState>(
+            isolate, marking_state, worklists_local),
+        marking_state_(heap->isolate(), memory_chunk_data),
+        memory_chunk_data_(memory_chunk_data) {}
+
+  bool is_shared_heap() { return false; }
+  void SynchronizePageAccess(HeapObject heap_object) {
+#ifdef THREAD_SANITIZER
+    // This is needed because TSAN does not process the memory fence
+    // emitted after page initialization.
+    BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
+#endif
+  }
+
+  template <typename T>
+  static V8_INLINE T Cast(HeapObject object) {
+    return T::cast(object);
+  }
+
+  // Requried by utility functions
+  void MarkObject(HeapObject host, HeapObject object) {
+    MarkObjectViaMarkingWorklist(object);  // Not sure if this works.
+  }
+
+  // HeapVisitor overrides to implement the snapshotting protocol.
+
+  bool AllowDefaultJSObjectVisit() { return false; }
+
+  int VisitJSObject(Map map, JSObject object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+  int VisitJSObjectFast(Map map, JSObject object) {
+    return VisitJSObjectSubclassFast(map, object);
+  }
+
+  int VisitJSExternalObject(Map map, JSExternalObject object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+#if V8_ENABLE_WEBASSEMBLY
+  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+  int VisitConsString(Map map, ConsString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSlicedString(Map map, SlicedString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitThinString(Map map, ThinString object) {
+    return VisitFullyWithSnapshot(map, object);
+  }
+
+  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+  }
+
+  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
+    if (!ShouldVisit(object)) return 0;
+    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+  }
+
+  // int VisitMapPointer() {return 0;} // TODO(v8:13012)
+
+  // HeapVisitor override.
+  bool ShouldVisit(HeapObject object) {  // TODO(v8:13012): NewSpaceVisitor
+                                         // might also override this. -- check
+    return marking_state_.GreyToBlack(object);
+  }
+
+  bool ShouldVisitUnaccounted(HeapObject object) {
+    return marking_state_.GreyToBlackUnaccounted(object);
+  }
+
+  template <typename TSlot>  // not needed
+  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {
+    MarkCompactCollector::RecordSlot(object, slot, target);
+  }
+
+ private:
+  template <typename T>
+  int VisitJSObjectSubclassFast(Map map, T object) {
+    using TBodyDescriptor = typename T::FastBodyDescriptor;
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass<
+        YoungGenerationConcurrentMarkingVisitor, T, TBodyDescriptor>(this, map,
+                                                                     object);
+  }
+
+  template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
+  int VisitJSObjectSubclass(Map map, T object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass<
+        YoungGenerationConcurrentMarkingVisitor, T, TBodyDescriptor>(this, map,
+                                                                     object);
+  }
+
+  template <typename T>  // probably needed -- add in follow-up cl
+  int VisitLeftTrimmableArray(Map map, T object) {
+    // The length() function checks that the length is a Smi.
+    // This is not necessarily the case if the array is being left-trimmed.
+    Object length = object.unchecked_length(kAcquireLoad);
+    // No accounting here to avoid re-reading the length which could already
+    // contain a non-SMI value when left-trimming happens concurrently.
+    if (!ShouldVisitUnaccounted(object)) return 0;
+    // The cached length must be the actual length as the array is not black.
+    // Left trimming marks the array black before over-writing the length.
+    DCHECK(length.IsSmi());
+    int size = T::SizeFor(Smi::ToInt(length));
+    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
+                                      size);
+    VisitMapPointer(object);
+    T::BodyDescriptor::IterateBody(map, object, size, this);
+    return size;
+  }
+
+  template <typename T>
+  int VisitFullyWithSnapshot(Map map, T object) {
+    using TBodyDescriptor = typename T::BodyDescriptor;
+    int size = TBodyDescriptor::SizeOf(map, object);
+    const SlotSnapshot& snapshot =
+        MakeSlotSnapshot<T, TBodyDescriptor>(map, object, size);
+    if (!ShouldVisit(object)) return 0;
+    ConcurrentMarkingVisitorUtility::VisitPointersInSnapshot<
+        YoungGenerationConcurrentMarkingVisitor>(this, object, snapshot);
+    return size;
+  }
+
+  template <typename T, typename TBodyDescriptor>
+  const SlotSnapshot& MakeSlotSnapshot(Map map, T object, int size) {
+    ConcurrentMarkingVisitorUtility::SlotSnapshottingVisitor visitor(
+        &slot_snapshot_, cage_base(), code_cage_base());
+    visitor.VisitPointer(object, object.map_slot());
+    TBodyDescriptor::IterateBody(map, object, size, &visitor);
+    return slot_snapshot_;
+  }
+
+  // no need
+  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
+    if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target))
+      return;
+
+    MarkCompactCollector::RecordRelocSlotInfo info =
+        MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
+
+    MemoryChunkData& data = (*memory_chunk_data_)[info.memory_chunk];
+    if (!data.typed_slots) {
+      data.typed_slots.reset(new TypedSlots());
+    }
+    data.typed_slots->Insert(info.slot_type, info.offset);
+  }
+
+  ConcurrentMarkingState* marking_state() { return &marking_state_; }
+
+  TraceRetainingPathMode retaining_path_mode() {
+    return TraceRetainingPathMode::kDisabled;
+  }
+
+  ConcurrentMarkingState marking_state_;
+  MemoryChunkDataMap* memory_chunk_data_;
+  SlotSnapshot slot_snapshot_;
+};
+
 class ConcurrentMarkingVisitor final
     : public MarkingVisitorBase<ConcurrentMarkingVisitor,
                                 ConcurrentMarkingState> {
