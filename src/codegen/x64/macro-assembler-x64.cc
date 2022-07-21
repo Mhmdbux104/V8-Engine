@@ -212,6 +212,12 @@ void TurboAssembler::LoadTaggedPointerField(Register destination,
   }
 }
 
+void TurboAssembler::LoadCompressedPointerField(Register destination,
+                                                Operand field_operand) {
+  DCHECK(COMPRESS_POINTERS_BOOL);
+  movl(destination, field_operand);
+}
+
 #ifdef V8_MAP_PACKING
 void TurboAssembler::UnpackMapWord(Register r) {
   // Clear the top two bytes (which may include metadata). Must be in sync with
@@ -238,6 +244,12 @@ void TurboAssembler::LoadAnyTaggedField(Register destination,
   } else {
     mov_tagged(destination, field_operand);
   }
+}
+
+void TurboAssembler::LoadAnyCompressedField(Register destination,
+                                            Operand field_operand) {
+  DCHECK(COMPRESS_POINTERS_BOOL);
+  movl(destination, field_operand);
 }
 
 void TurboAssembler::PushTaggedPointerField(Operand field_operand,
