@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "eab02332bc8965b45d4ea27bec95ff0c57c7169c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744066ca_40eec62c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T09:05:57Z",
+      "side": 1,
+      "message": "can you also add a TODO to add a Branch version of this (that doesn\u0027t need to materialise the actual boolean value)?",
+      "range": {
+        "startLine": 691,
+        "startChar": 25,
+        "endLine": 691,
+        "endChar": 40
+      },
+      "revId": "eab02332bc8965b45d4ea27bec95ff0c57c7169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1d5443_e78eae6b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T09:05:57Z",
+      "side": 1,
+      "message": "neat",
+      "range": {
+        "startLine": 1869,
+        "startChar": 4,
+        "endLine": 1869,
+        "endChar": 48
+      },
+      "revId": "eab02332bc8965b45d4ea27bec95ff0c57c7169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
