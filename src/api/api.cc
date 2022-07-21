@@ -5436,6 +5436,41 @@ Local<v8::Value> Function::GetBoundFunction() const {
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(self->GetIsolate()));
 }
 
+bool Function::IsNopFunction() const {
+  // TODO(yyanagisawa) implement pass-through case.
+  auto self = Utils::OpenHandle(this);
+  if (!self->IsJSFunction()) {
+    return false;
+  }
+  i::SharedFunctionInfo sfi = i::JSFunction::cast(*self).shared();
+  i::Isolate* i_isolate = sfi.GetIsolate();
+  i::IsCompiledScope is_compiled_scope(sfi.is_compiled_scope(i_isolate));
+  if (!i::Compiler::Compile(i_isolate, i::handle(sfi, i_isolate),
+                            i::Compiler::CLEAR_EXCEPTION, &is_compiled_scope)) {
+    return false;
+  }
+  if (!sfi.HasBytecodeArray()) {
+    return false;
+  }
+  i::Handle<i::BytecodeArray> bytecode_array(sfi.GetBytecodeArray(i_isolate),
+                                             i_isolate);
+  i::interpreter::BytecodeArrayIterator it(bytecode_array, 0);
+  int cnt = 0;
+  for (; !it.done(); it.Advance()) {
+    if (cnt == 0 &&
+        it.current_bytecode() == i::interpreter::Bytecode::kLdaUndefined) {
+      cnt++;
+      continue;
+    } else if (cnt == 1 &&
+               it.current_bytecode() == i::interpreter::Bytecode::kReturn) {
+      return true;
+    }
+    break;
+  }
+
+  return false;
+}
+
 MaybeLocal<String> v8::Function::FunctionProtoToString(Local<Context> context) {
   PREPARE_FOR_EXECUTION(context, Function, FunctionProtoToString, String);
   auto self = Utils::OpenHandle(this);
