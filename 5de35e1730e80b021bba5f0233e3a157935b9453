@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36e2b6b_b0e41c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "Ok, I\u0027m reasonably convinced that the merging logic is sound, so just some code comments and I think this is ready to land.",
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1772804d_2f16dd0d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "can you wrap this in an `#ifdef DEBUG` (and make the appropriate changes elsewhere where needed)?",
+      "range": {
+        "startLine": 1628,
+        "startChar": 6,
+        "endLine": 1628,
+        "endChar": 28
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0502c105_928b3ea4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "can you add a note that you are enqueuing these here rather than inside of VisitPointers, because their instance type doesn\u0027t include enough context about their use?",
+      "range": {
+        "startLine": 1641,
+        "startChar": 8,
+        "endLine": 1641,
+        "endChar": 18
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05080d35_5134029f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "can you iterate the Map as well please? Maps can contain pointers to JSFunctions (for the constructor and prototype)",
+      "range": {
+        "startLine": 1647,
+        "startChar": 14,
+        "endLine": 1647,
+        "endChar": 25
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65a9e61_5bf50816",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "add a comment that it\u0027s safe to use the HeapObject as a key because we disallow GC.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 21,
+        "endLine": 1717,
+        "endChar": 31
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacf51ac_118d8aaa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "bail out early if the forwarding table is empty, or DCHECK that it\u0027s not.",
+      "range": {
+        "startLine": 1884,
+        "startChar": 7,
+        "endLine": 1884,
+        "endChar": 32
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be734e1_dc7b60bc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "remind me in what cases this happens? something boilerplate related?",
+      "range": {
+        "startLine": 1910,
+        "startChar": 11,
+        "endLine": 1910,
+        "endChar": 54
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048c859b_2ea2f4f2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-21T10:39:25Z",
+      "side": 1,
+      "message": "you could simplify the GC logic by turning this into a Handle to a FixedArray matching the `shared_function_infos` array, and index into it by `shared-\u003efunction_literal_id()`. Or, if you\u0027re worried about sparse mappings, a `std::unordered_map\u003cint, Handle\u003cSharedFunctionInfo\u003e\u003e` keyed by `function_literal_id`",
+      "range": {
+        "startLine": 1929,
+        "startChar": 6,
+        "endLine": 1929,
+        "endChar": 23
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
