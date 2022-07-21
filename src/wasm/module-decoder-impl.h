@@ -297,9 +297,11 @@ class WasmSectionIterator {
   }
 };
 
+#ifdef __clang__
 // Add an explicit template deduction guide for {WasmSectionIterator}.
 template <class T>
 WasmSectionIterator(Decoder*, T) -> WasmSectionIterator<T>;
+#endif  // __clang__
 
 // The main logic for decoding the bytes of a module.
 template <class Tracer>
