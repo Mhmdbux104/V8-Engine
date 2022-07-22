@@ -18,6 +18,7 @@ class PageBackend;
 class VisitorFactory {
  public:
   static constexpr Visitor::Key CreateKey() { return {}; }
+  static constexpr RootVisitor::Key CreateRootKey() { return {}; }
 };
 
 // Base visitor that is allowed to create a public cppgc::Visitor object and
@@ -34,11 +35,15 @@ class VisitorBase : public cppgc::Visitor {
 
   VisitorBase(const VisitorBase&) = delete;
   VisitorBase& operator=(const VisitorBase&) = delete;
+};
 
-  template <typename Persistent>
-  void TraceRootForTesting(const Persistent& p, const SourceLocation& loc) {
-    TraceRoot(p, loc);
-  }
+class RootVisitorBase : public cppgc::RootVisitor {
+ public:
+  RootVisitorBase() : cppgc::RootVisitor(VisitorFactory::CreateRootKey()) {}
+  ~RootVisitorBase() override = default;
+
+  RootVisitorBase(const RootVisitorBase&) = delete;
+  RootVisitorBase& operator=(const RootVisitorBase&) = delete;
 };
 
 // Regular visitor that additionally allows for conservative tracing.

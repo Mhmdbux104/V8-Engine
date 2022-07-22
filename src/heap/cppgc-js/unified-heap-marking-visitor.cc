@@ -65,20 +65,22 @@ MutatorUnifiedHeapMarkingVisitor::MutatorUnifiedHeapMarkingVisitor(
     : UnifiedHeapMarkingVisitorBase(heap, marking_state,
                                     unified_heap_marking_state) {}
 
-void MutatorUnifiedHeapMarkingVisitor::VisitRoot(const void* object,
-                                                 TraceDescriptor desc,
-                                                 const SourceLocation&) {
-  this->Visit(object, desc);
-}
+// void MutatorUnifiedHeapMarkingVisitor::VisitRoot(const void* object,
+//                                                  TraceDescriptor desc,
+//                                                  const SourceLocation&) {
+//   this->Visit(object, desc);
+// }
 
-void MutatorUnifiedHeapMarkingVisitor::VisitWeakRoot(const void* object,
-                                                     TraceDescriptor desc,
-                                                     WeakCallback weak_callback,
-                                                     const void* weak_root,
-                                                     const SourceLocation&) {
-  static_cast<MutatorMarkingState&>(marking_state_)
-      .InvokeWeakRootsCallbackIfNeeded(object, desc, weak_callback, weak_root);
-}
+// void MutatorUnifiedHeapMarkingVisitor::VisitWeakRoot(const void* object,
+//                                                      TraceDescriptor desc,
+//                                                      WeakCallback
+//                                                      weak_callback, const
+//                                                      void* weak_root, const
+//                                                      SourceLocation&) {
+//   static_cast<MutatorMarkingState&>(marking_state_)
+//       .InvokeWeakRootsCallbackIfNeeded(object, desc, weak_callback,
+//       weak_root);
+// }
 
 ConcurrentUnifiedHeapMarkingVisitor::ConcurrentUnifiedHeapMarkingVisitor(
     HeapBase& heap, Heap* v8_heap,
