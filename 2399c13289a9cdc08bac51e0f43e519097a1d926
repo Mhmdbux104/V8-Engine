@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590e1c7e_3391ea68",
+        "filename": "src/codegen/riscv/riscv32/macro-assembler-riscv32.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-22T07:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48e1604_38d232b9",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "2399c13289a9cdc08bac51e0f43e519097a1d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206404cd_3fa96712",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-07-20T12:56:08Z",
       "side": 1,
       "message": "code-generator-riscv64 is mostly the same, module pointer width operators. Please unify and abstract over the word specific operations.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "2399c13289a9cdc08bac51e0f43e519097a1d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cca3041_276bb62d",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv32.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-22T07:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a119af_611a666d",
       "range": {
         "startLine": 33,
         "startChar": 1,
