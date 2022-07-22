@@ -103,15 +103,18 @@ namespace internal {
   HR(wasm_cache_count, V8.WasmCacheCount, 0, 100, 101)                         \
   SANDBOXED_HISTOGRAM_LIST(HR)
 
-#ifdef V8_ENABLE_SANDBOX
-#define SANDBOXED_HISTOGRAM_LIST(HR)                                          \
-  /* Number of in-use external pointers in the external pointer table */      \
-  /* Counted after sweeping the table at the end of mark-compact GC */        \
-  HR(sandboxed_external_pointers_count, V8.SandboxedExternalPointersCount, 0, \
-     kMaxSandboxedExternalPointers, 101)
+#ifdef V8_COMPRESS_POINTERS
+// TODO(v8:10391): V8.SandboxedExternalPointersCount may be misleadingly named
+// as the external pointer table is also used under pointer compression to ease
+// alignment restrictions.
+#define SANDBOXED_HISTOGRAM_LIST(HR)                                     \
+  /* Number of in-use external pointers in the external pointer table */ \
+  /* Counted after sweeping the table at the end of mark-compact GC */   \
+  HR(external_pointers_count, V8.SandboxedExternalPointersCount, 0,      \
+     kMaxExternalPointers, 101)
 #else
 #define SANDBOXED_HISTOGRAM_LIST(HR)
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
 #define NESTED_TIMED_HISTOGRAM_LIST(HT)                                       \
   /* Timer histograms, not thread safe: HT(name, caption, max, unit) */       \
