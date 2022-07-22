@@ -747,12 +747,17 @@ class WasmApiFunctionRef
 
 class WasmInternalFunction
     : public TorqueGeneratedWasmInternalFunction<WasmInternalFunction,
-                                                 Foreign> {
+                                                 HeapObject> {
  public:
   // Returns a handle to the corresponding WasmInternalFunction if {external} is
   // a WasmExternalFunction, or an empty handle otherwise.
   static MaybeHandle<WasmInternalFunction> FromExternal(Handle<Object> external,
                                                         Isolate* isolate);
+
+  inline Address call_target(Isolate* isolate) const;
+  inline void set_call_target(Isolate* isolate, Address address);
+
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
 
   // Dispatched behavior.
   DECL_PRINTER(WasmInternalFunction)

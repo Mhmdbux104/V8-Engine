@@ -286,6 +286,22 @@ WasmExportedFunction::WasmExportedFunction(Address ptr) : JSFunction(ptr) {
 }
 CAST_ACCESSOR(WasmExportedFunction)
 
+// WasmInternalFunction
+Address WasmInternalFunction::call_target(Isolate* isolate) const {
+  return ReadExternalPointerField<kWasmInternalFunctionTag>(kCallTargetOffset,
+                                                            isolate);
+}
+
+void WasmInternalFunction::AllocateExternalPointerEntries(Isolate* isolate) {
+  InitExternalPointerField<kWasmInternalFunctionTag>(kCallTargetOffset,
+                                                     isolate);
+}
+
+void WasmInternalFunction::set_call_target(Isolate* isolate, Address value) {
+  WriteExternalPointerField<kWasmInternalFunctionTag>(kCallTargetOffset,
+                                                      isolate, value);
+}
+
 // WasmFunctionData
 ACCESSORS(WasmFunctionData, internal, WasmInternalFunction, kInternalOffset)
 

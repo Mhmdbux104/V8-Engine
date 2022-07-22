@@ -1619,6 +1619,13 @@ void CodeStubAssembler::StoreExternalPointerToObject(TNode<HeapObject> object,
   StoreObjectFieldNoWriteBarrier<RawPtrT>(object, offset, pointer);
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadWasmInternalFunctionCallTargetPtr(
+    TNode<WasmInternalFunction> object) {
+  return LoadExternalPointerFromObject(object,
+                                       WasmInternalFunction::kCallTargetOffset,
+                                       kWasmInternalFunctionTag);
+}
+
 TNode<Object> CodeStubAssembler::LoadFromParentFrame(int offset) {
   TNode<RawPtrT> frame_pointer = LoadParentFramePointer();
   return LoadFullTagged(frame_pointer, IntPtrConstant(offset));
