@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "548ece82c5adedfe6c0d25047a6421fd00d0c30e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19da2015_32f109c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-07-22T07:26:19Z",
+      "side": 1,
+      "message": "LGTM % 1 comment",
+      "revId": "548ece82c5adedfe6c0d25047a6421fd00d0c30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69613e8_0ddde5df",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-07-22T07:26:19Z",
+      "side": 1,
+      "message": "Are these leftovers? I don\u0027t see implementations/uses for `CodeDataContainer::GetSafepointEntry` and `CodeDataContainer::GetMaglevSafepointEntry`.",
+      "revId": "548ece82c5adedfe6c0d25047a6421fd00d0c30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
