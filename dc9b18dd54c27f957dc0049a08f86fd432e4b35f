@@ -16,6 +16,23 @@
       "message": "Nice, thanks!\n\nAt least some of the failures will be fixed if you `git rebase-update` and resolve the conflicts.",
       "revId": "dc9b18dd54c27f957dc0049a08f86fd432e4b35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbce96b8_ae2029f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-22T10:11:37Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "dc9b18dd54c27f957dc0049a08f86fd432e4b35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
