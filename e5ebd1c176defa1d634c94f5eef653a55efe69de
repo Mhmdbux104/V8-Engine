@@ -134,6 +134,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5f19d1a_933bac78",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-22T12:01:21Z",
+      "side": 1,
+      "message": "nit: or at least const 😊",
+      "parentUuid": "9bbfddb6_2af8717f",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "790587e2_af8cecdb",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 4
