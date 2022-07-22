@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8e1bc20_4984fd8f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "I\u0027m happy to, but I\u0027m curious to know more about the reason. I expect that the compiler and/or linker will discard this class in release builds, since it\u0027s only called if FLAG_enable_slow_asserts is true, and in release builds, FLAG_enable_slow_asserts is a constexpr bool.",
+      "parentUuid": "1772804d_2f16dd0d",
+      "range": {
+        "startLine": 1628,
+        "startChar": 6,
+        "endLine": 1628,
+        "endChar": 28
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0502c105_928b3ea4",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 15
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-21T10:39:25Z",
       "side": 1,
       "message": "can you add a note that you are enqueuing these here rather than inside of VisitPointers, because their instance type doesn\u0027t include enough context about their use?",
+      "range": {
+        "startLine": 1641,
+        "startChar": 8,
+        "endLine": 1641,
+        "endChar": 18
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f430d6e4_26ae804a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0502c105_928b3ea4",
       "range": {
         "startLine": 1641,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d3bb7f_91334738",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "Great catch! I forgot that IterateBody excludes the map.",
+      "parentUuid": "05080d35_5134029f",
+      "range": {
+        "startLine": 1647,
+        "startChar": 14,
+        "endLine": 1647,
+        "endChar": 25
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65a9e61_5bf50816",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-21T10:39:25Z",
       "side": 1,
       "message": "add a comment that it\u0027s safe to use the HeapObject as a key because we disallow GC.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 21,
+        "endLine": 1717,
+        "endChar": 31
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bda02c_04674ef5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65a9e61_5bf50816",
       "range": {
         "startLine": 1717,
         "startChar": 21,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f7e48b_efa40b76",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "cacf51ac_118d8aaa",
+      "range": {
+        "startLine": 1884,
+        "startChar": 7,
+        "endLine": 1884,
+        "endChar": 32
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be734e1_dc7b60bc",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb72bd4_54045fd9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "The case I ran into in testing was for declaring global functions. Here\u0027s the bytecode for the script `function f() {}`:\n\n    @    0 : 13 00             LdaConstant [0]\n    @    2 : c4                Star0\n    @    3 : 19 fe f9          Mov \u003cclosure\u003e, r1\n    @    6 : 65 59 01 fa 02    CallRuntime [DeclareGlobals], r0-r1\n    @   11 : 0e                LdaUndefined\n    @   12 : a9                Return\n    Constant pool (size \u003d 1)\n    000000B900253745: [FixedArray] in OldSpace\n     - map: 0x00b900002229 \u003cMap(FIXED_ARRAY_TYPE)\u003e\n     - length: 1\n               0: 0x00b9002536fd \u003cFixedArray[2]\u003e\n\nThe FixedArray in the constant pool contains the SharedFunctionInfo for the function `f` and the feedback index for the global declaration. Such a FixedArray could of course be much longer in a script which declares many globals.",
+      "parentUuid": "1be734e1_dc7b60bc",
+      "range": {
+        "startLine": 1910,
+        "startChar": 11,
+        "endLine": 1910,
+        "endChar": 54
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048c859b_2ea2f4f2",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-07-21T10:39:25Z",
       "side": 1,
       "message": "you could simplify the GC logic by turning this into a Handle to a FixedArray matching the `shared_function_infos` array, and index into it by `shared-\u003efunction_literal_id()`. Or, if you\u0027re worried about sparse mappings, a `std::unordered_map\u003cint, Handle\u003cSharedFunctionInfo\u003e\u003e` keyed by `function_literal_id`",
+      "range": {
+        "startLine": 1929,
+        "startChar": 6,
+        "endLine": 1929,
+        "endChar": 23
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16796e02_f2dd22b5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-07-22T20:18:34Z",
+      "side": 1,
+      "message": "Great point, thanks! I\u0027m very happy to get rid of the GC epilogue callbacks 😊.",
+      "parentUuid": "048c859b_2ea2f4f2",
       "range": {
         "startLine": 1929,
         "startChar": 6,
