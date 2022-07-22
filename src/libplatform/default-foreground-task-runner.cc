@@ -27,11 +27,35 @@ DefaultForegroundTaskRunner::DefaultForegroundTaskRunner(
     : idle_task_support_(idle_task_support), time_function_(time_function) {}
 
 void DefaultForegroundTaskRunner::Terminate() {
-  base::MutexGuard guard(&lock_);
-  terminated_ = true;
-
+  {
+    base::MutexGuard guard(&lock_);
+    terminated_ = true;
+  }
   // Drain the task queues.
-  while (!task_queue_.empty()) task_queue_.pop_front();
+  // We have to do this lock dance here to avoid a lock order inversion warning
+  // of TSAN: during initialization, the WasmEngine lock gets taken before the
+  // TaskRunner lock. The TaskRunner lock is taken during WasmEngine
+  // initialization when the ForegroundTaskRunner gets acquire. During shutdown,
+  // the TaskRunner lock gets taken before the WasmEngine lock. The WasmEngine
+  // lock gets taken in the destructor of the LogCode task.
+  // In the code below we make sure that the destructor of the task gets
+  // executed outside the TaskRunner lock.
+  while (true) {
+    std::unique_ptr<Task> task;
+    {
+      base::MutexGuard guard(&lock_);
+      if (task_queue_.empty()) break;
+      task = std::move(task_queue_.front().second);
+      task_queue_.pop_front();
+    }
+    // Reset the unique_ptr just for readability, to show that the task gets
+    // deallocated here.
+    task.reset();
+  }
+
+  // TODO(v8): If it ever becomes necessary, do the same lock dance for delayed
+  // tasks and idle tasks as above.
+  base::MutexGuard guard(&lock_);
   while (!delayed_task_queue_.empty()) delayed_task_queue_.pop();
   while (!idle_task_queue_.empty()) idle_task_queue_.pop();
 }
