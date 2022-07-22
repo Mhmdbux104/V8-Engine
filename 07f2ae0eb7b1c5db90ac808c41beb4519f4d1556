@@ -33,6 +33,24 @@
       "message": "Do you have an estimate of the impact this has on bytecode compilation time? In general we\u0027ve avoided having post-hoc passes over the bytecode.",
       "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06ddda2_08910a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-07-22T09:21:56Z",
+      "side": 1,
+      "message": "I limited the compexity to the range of the allocation scope of the most likely elide register. Since we will release temp registers regularly for each statement, this range is normally with small size. The patch is a partial addition to the existing register optimizer.\n\nI didnot test the bytecode compilation time specifically. Do you have a recommend benchmark? In our local test, I do see some improvements on Speedometer2 for performance. I will double check.",
+      "parentUuid": "baa61b3c_5d19cb1c",
+      "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
