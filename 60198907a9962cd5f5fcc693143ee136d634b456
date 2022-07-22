@@ -51,6 +51,24 @@
       "parentUuid": "c2e450e0_dfeaf8a5",
       "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d311d6b_b193d36d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-22T11:46:19Z",
+      "side": 1,
+      "message": "I think reducing frame size can benefit memory cache and might bring improvement to runtime performance. This might be one of the reason why pointer compression bring improvement to the benchmarks even though it introduces extra decompression.\n\nAccording to some materials (https://www.agner.org/optimize/instruction_tables.pdf), complex addressing mode seems to have same instruction latency as simple addressing mode on modern CPUs. If that is true, expanding this optimization to wider scope seems to be possible.",
+      "parentUuid": "c13183bc_3ac6ca72",
+      "revId": "60198907a9962cd5f5fcc693143ee136d634b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
