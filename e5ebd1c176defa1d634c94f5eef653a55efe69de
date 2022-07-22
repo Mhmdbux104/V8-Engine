@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8522cde_e4eaa7a1",
+        "filename": "include/cppgc/liveness-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-22T12:20:31Z",
+      "side": 1,
+      "message": "Thanks...but oh my...\n\nSo, I removed the branch in `HandleWeak` that would bail out on the sentinel, which would mean we preserve the sentintel and not clear it.\n\nI think we have the following semantics:\n1. For `WeakMember` (and persistent) we were using `HandleWeak` which would preserve the sentinel and _not_ clear it.\n2. `Livenessbroker` would report a `WeakMember` with a sentinel pointer as dead though.\n3. For `UntracedMember`, we also report a sentinel as dead.\n\nSo, we diverge in how we treat sentinels in custom callbacks (using `LivenessBroker` explicitly) and the GC.\n\nNeed to check the details there...",
+      "parentUuid": "9d3e9a37_2f609f40",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1f527c4_25d61ae5",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 4
