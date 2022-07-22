@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2aa54513_2f84059d",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-22T09:43:34Z",
+      "side": 0,
+      "message": "Yes, we will need some follow-up renamings.",
+      "parentUuid": "57b90326_841963ce",
+      "revId": "8e8916e9300afbd0c4ca371a3d405d8802fe1458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97ad3286_9e800a4c",
         "filename": "test/mjsunit/wasm/gc-nominal.js",
         "patchSetId": 1
