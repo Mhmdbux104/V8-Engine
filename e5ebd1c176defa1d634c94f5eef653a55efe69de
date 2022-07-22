@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f7b0d6_aef0ed91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-22T11:08:50Z",
+      "side": 1,
+      "message": "ptal, I came across this when looking at our `Trace()` methods. It\u0027s an almost mechanical refactoring.",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
