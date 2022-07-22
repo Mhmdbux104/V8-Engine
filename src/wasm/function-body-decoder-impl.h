@@ -27,6 +27,24 @@
 #include "src/wasm/wasm-opcodes.h"
 #include "src/wasm/wasm-subtyping.h"
 
+// Set exactly one of these to 1 and all others to 0:
+#define NNL_0 0   // No NNLs.
+#define NNL_1A 0  // "End-of-block" semantics.
+#define NNL_1B 0  // Control flow aware, with annotations.
+#define NNL_1C 1  // Control flow aware, inferred.
+#define NNL_6A 0  // "local.get_or_trap+NNL", with 1a-like optimization.
+#define NNL_6C 0  // "local.get_or_trap+NNL", with 1c-style inference.
+#define NNL_6D 0  // "local.get_or_trap+NNL", checking at runtime.
+
+#define TRACE_NNL 0
+
+// clang-format off
+static_assert(
+    NNL_0 + NNL_1A + NNL_1B + NNL_1C + NNL_6A + NNL_6C + NNL_6D == 1 &&
+    NNL_0 | NNL_1A | NNL_1B | NNL_1C | NNL_6A | NNL_6C | NNL_6D == 1,
+    "Exactly one NNL behavior must be selected");
+// clang-format on
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -581,11 +599,59 @@ struct BlockTypeImmediate {
   ValueType type = kWasmVoid;
   uint32_t sig_index = 0;
   const FunctionSig* sig = nullptr;
+#if NNL_1B
+  uint32_t num_initialized_locals = 0;
+  const byte* initialized_locals = nullptr;
+#endif
 
   BlockTypeImmediate(const WasmFeatures& enabled, Decoder* decoder,
                      const byte* pc, const WasmModule* module) {
     int64_t block_type =
         decoder->read_i33v<validate>(pc, &length, "block type");
+#if NNL_1B
+    bool read_locals_list = false;
+    uint32_t block_type_offset = 0;
+    uint32_t block_type_length = 0;
+    // TODO(jkummerow): Define a constant for this if it ever ships.
+    if (block_type == -0x3f) {
+      read_locals_list = true;
+      block_type_offset = length;
+      block_type = decoder->read_i33v<validate>(
+          pc + block_type_offset, &block_type_length, "block type");
+    } else {
+      block_type_length = length;
+      length = 0;
+    }
+    if (block_type < 0) {
+      // All valid negative types are 1 byte in length, so we check against the
+      // minimum 1-byte LEB128 value.
+      constexpr int64_t min_1_byte_leb128 = -64;
+      if (!VALIDATE(block_type >= min_1_byte_leb128)) {
+        DecodeError<validate>(decoder, pc + block_type_offset,
+                              "invalid block type %" PRId64, block_type);
+        return;
+      }
+      if (static_cast<ValueTypeCode>(block_type & 0x7F) != kVoidCode) {
+        type = value_type_reader::read_value_type<validate>(
+            decoder, pc + block_type_offset, &block_type_length, module,
+            enabled);
+      }
+    } else {
+      type = kWasmBottom;
+      sig_index = static_cast<uint32_t>(block_type);
+    }
+    length += block_type_length;
+    if (read_locals_list) {
+      uint32_t l;
+      num_initialized_locals = decoder->read_u32v<validate>(pc + length, &l);
+      length += l;
+      initialized_locals = pc + length;
+      for (uint32_t i = 0; i < num_initialized_locals; i++) {
+        decoder->read_u32v<validate>(pc + length, &l);
+        length += l;
+      }
+    }
+#else
     if (block_type < 0) {
       // All valid negative types are 1 byte in length, so we check against the
       // minimum 1-byte LEB128 value.
@@ -602,6 +668,7 @@ struct BlockTypeImmediate {
       type = kWasmBottom;
       sig_index = static_cast<uint32_t>(block_type);
     }
+#endif
   }
 
   uint32_t in_arity() const {
@@ -901,6 +968,159 @@ struct Merge {
   }
 };
 
+#if NNL_1B || NNL_1C || NNL_6C
+
+// Keeps track of the non-defaultable locals that have been initialized on
+// every incoming path.
+// We assume that this is an empty set for most control merge points, so this
+// class is optimized to be as lean as possible in that common case (just one
+// intptr_t).
+// If the need arises, we could save memory for the case of a single local
+// by employing a tagging scheme on {ptr_}, making use of the fact that the
+// allocated {ool_storage()} will always be an aligned pointer.
+class InitializedLocals {
+ public:
+#if NNL_1B
+  void Initialize(uint16_t num_locals, const byte* start, Decoder* decoder,
+                  Zone* zone) {
+    if (num_locals == 0) {
+      ptr_ = 0;
+      return;
+    }
+    uint16_t* storage = zone->NewArray<uint16_t>(num_locals + 1);
+    storage[0] = num_locals;
+    uint32_t total_length = 0;
+    for (uint16_t i = 0; i < num_locals; i++) {
+      uint32_t l;
+      uint32_t local = decoder->read_u32v<Decoder::ValidateFlag::kNoValidation>(
+          start + total_length, &l);
+      storage[i + 1] = static_cast<uint16_t>(local);
+      total_length += l;
+    }
+    ptr_ = reinterpret_cast<intptr_t>(storage);
+  }
+
+  bool Check(const ZoneVector<bool>& initialized_locals) {
+    DCHECK(!is_uninitialized());
+    if (ptr_ == 0) return true;
+    uint16_t* storage = ool_storage();
+    uint32_t count = storage[0];
+    for (uint32_t i = 0; i < count; i++) {
+      if (!initialized_locals[storage[i + 1]]) {
+        return false;
+      }
+    }
+    return true;
+  }
+#endif  // NNL_1B
+
+#if NNL_1C || NNL_6C
+  void NotifyIncomingPath(const ZoneVector<uint32_t>& initializer_stack,
+                          size_t start,
+                          const ZoneVector<bool>& initialized_locals) {
+    // If there are already no candidates left, there's nothing to do.
+    if (ptr_ == 0) {
+#if TRACE_NNL
+      PrintF("FLOWNN nothing to do\n");
+#endif  // TRACE_NNL
+      return;
+    }
+    // If there are no initialized locals on this incoming path, remember that.
+    if (initializer_stack.size() == start) {
+#if TRACE_NNL
+      if (ptr_ != -1) PrintF("FLOWNN dropping straight to 0\n");
+      if (ptr_ == -1) PrintF("FLOWNN initializing to 0\n");
+#endif  // TRACE_NNL
+      ptr_ = 0;
+      return;
+    }
+    if (is_uninitialized()) {
+      Initialize(initializer_stack, start);
+    } else {
+      Update(initialized_locals);
+    }
+  }
+#endif  // NNL_1C || NNL_6C
+
+  // Some blocks (function body, one-armed if) just shouldn't bother.
+  void Disable() { ptr_ = 0; }
+
+  uint32_t count() const {
+    // If a block's end is unreachable, {is_uninitialized()} may be true here.
+    if (ptr_ <= 0) return 0;
+    return ool_storage()[0];
+  }
+  uint32_t get(uint32_t index) const {
+    DCHECK(index < count());
+    return ool_storage()[index + 1];
+  }
+
+ private:
+#if NNL_1C || NNL_6C
+  void Initialize(const ZoneVector<uint32_t>& initialized_locals,
+                  size_t start) {
+    DCHECK(is_uninitialized() && initialized_locals.size() != start);
+    // The set of locals that's initialized on the first encountered incoming
+    // path is an upper bound of all locals that are initialized on all paths.
+    // So remember this set; we'll shrink it later as needed.
+    size_t count = initialized_locals.size() - start;
+#if TRACE_NNL
+    PrintF("FLOWNN initializing with %zu\n", count);
+#endif
+    Zone* zone = initialized_locals.get_allocator().zone();
+    uint16_t* storage = zone->NewArray<uint16_t>(count + 1);
+    storage[0] = static_cast<uint16_t>(count);
+    for (size_t i = 0; i < count; i++) {
+      storage[i + 1] = static_cast<uint16_t>(initialized_locals[start + i]);
+    }
+    ptr_ = reinterpret_cast<intptr_t>(storage);
+    DCHECK_GT(ptr_, 0);
+  }
+
+  void Update(const ZoneVector<bool>& initialized_locals) {
+    DCHECK(!is_uninitialized());
+    // For each local that's considered initialized so far, check if it's
+    // also initialized on the new incoming path. Forget it otherwise.
+    uint16_t* storage = ool_storage();
+    uint32_t count = storage[0];
+    for (uint32_t i = 0; i < count;) {
+      if (initialized_locals[storage[i + 1]]) {
+        i++;  // Move on to next candidate.
+        continue;
+      }
+      // Forget {candidate} by overwriting it with the last candidate and
+      // dropping the last storage slot.
+      storage[i + 1] = storage[count--];
+    }
+#if TRACE_NNL
+    if (storage[0] != count) {
+      PrintF("FLOWNN dropping from %d to %d\n", storage[0], count);
+    } else {
+      PrintF("FLOWNN no updates in Update\n");
+    }
+#endif  // TRACE_NNL
+    storage[0] = count;
+    if (count == 0) ptr_ = 0;
+  }
+#endif  // NNL_1C || NNL_6C
+
+  bool is_uninitialized() const { return ptr_ == -1; }
+
+  static_assert(kV8MaxWasmFunctionLocals <=
+                std::numeric_limits<uint16_t>::max());
+  uint16_t* ool_storage() {
+    DCHECK_GT(ptr_, 0);
+    return reinterpret_cast<uint16_t*>(ptr_);
+  }
+  const uint16_t* ool_storage() const {
+    DCHECK_GT(ptr_, 0);
+    return reinterpret_cast<const uint16_t*>(ptr_);
+  }
+
+  intptr_t ptr_{-1};
+};
+#endif  // NNL_1B || NNL_1C
+
 enum ControlKind : uint8_t {
   kControlIf,
   kControlIfElse,
@@ -924,27 +1144,38 @@ enum Reachability : uint8_t {
 template <typename Value, Decoder::ValidateFlag validate>
 struct ControlBase : public PcForErrors<validate> {
   ControlKind kind = kControlBlock;
-  uint32_t stack_depth = 0;   // Stack height at the beginning of the construct.
+  Reachability reachability = kReachable;
+  uint32_t stack_depth = 0;  // Stack height at the beginning of the construct.
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
   uint32_t init_stack_depth = 0;  // Height of "locals initialization" stack
                                   // at the beginning of the construct.
+#endif
   int32_t previous_catch = -1;  // Depth of the innermost catch containing this
                                 // 'try'.
-  Reachability reachability = kReachable;
 
   // Values merged into the start or end of this control construct.
   Merge<Value> start_merge;
   Merge<Value> end_merge;
+#if NNL_1B || NNL_1C || NNL_6C
+  InitializedLocals end_initialized;
+#endif
 
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(ControlBase);
 
-  ControlBase(ControlKind kind, uint32_t stack_depth, uint32_t init_stack_depth,
+  ControlBase(ControlKind kind, uint32_t stack_depth,
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+              uint32_t init_stack_depth,
+#endif
               const uint8_t* pc, Reachability reachability)
       : PcForErrors<validate>(pc),
         kind(kind),
-        stack_depth(stack_depth),
-        init_stack_depth(init_stack_depth),
         reachability(reachability),
-        start_merge(reachability == kReachable) {}
+        stack_depth(stack_depth),
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+        init_stack_depth(init_stack_depth),
+#endif
+        start_merge(reachability == kReachable) {
+  }
 
   // Check whether the current block is reachable.
   bool reachable() const { return reachability == kReachable; }
@@ -1219,8 +1450,6 @@ class WasmDecoder : public Decoder {
               const byte* end, uint32_t buffer_offset = 0)
       : Decoder(start, end, buffer_offset),
         local_types_(zone),
-        initialized_locals_(zone),
-        locals_initializers_stack_(zone),
         module_(module),
         enabled_(enabled),
         detected_(detected),
@@ -1556,6 +1785,21 @@ class WasmDecoder : public Decoder {
   }
 
   bool Validate(const byte* pc, BlockTypeImmediate<validate>& imm) {
+#if NNL_1B
+    if (validate) {
+      uint32_t total_length = 0;
+      for (uint32_t i = 0; i < imm.num_initialized_locals; i++) {
+        uint32_t l;
+        uint32_t local = this->read_u32v<validate>(
+            imm.initialized_locals + total_length, &l);
+        if (!VALIDATE(local < num_locals())) {
+          DecodeError(pc, "invalid local index: %u", local);
+          return false;
+        }
+        total_length += l;
+      }
+    }
+#endif  // NNL_1B
     if (imm.type != kWasmBottom) return true;
     if (!VALIDATE(module_->has_signature(imm.sig_index))) {
       DecodeError(pc, "block type index %u is not a signature definition",
@@ -2402,47 +2646,6 @@ class WasmDecoder : public Decoder {
     // clang-format on
   }
 
-  bool is_local_initialized(uint32_t local_index) {
-    return initialized_locals_[local_index];
-  }
-
-  void set_local_initialized(uint32_t local_index) {
-    if (!enabled_.has_nn_locals()) return;
-    // This implicitly covers defaultable locals too (which are always
-    // initialized).
-    if (is_local_initialized(local_index)) return;
-    initialized_locals_[local_index] = true;
-    locals_initializers_stack_.push_back(local_index);
-  }
-
-  uint32_t locals_initialization_stack_depth() const {
-    return static_cast<uint32_t>(locals_initializers_stack_.size());
-  }
-
-  void RollbackLocalsInitialization(uint32_t previous_stack_height) {
-    if (!enabled_.has_nn_locals()) return;
-    while (locals_initializers_stack_.size() > previous_stack_height) {
-      uint32_t local_index = locals_initializers_stack_.back();
-      locals_initializers_stack_.pop_back();
-      initialized_locals_[local_index] = false;
-    }
-  }
-
-  void InitializeInitializedLocalsTracking(int non_defaultable_locals) {
-    initialized_locals_.assign(num_locals_, false);
-    // Parameters count as initialized...
-    const uint32_t num_params = static_cast<uint32_t>(sig_->parameter_count());
-    for (uint32_t i = 0; i < num_params; i++) {
-      initialized_locals_[i] = true;
-    }
-    // ...and so do defaultable locals.
-    for (uint32_t i = num_params; i < num_locals_; i++) {
-      if (local_types_[i].is_defaultable()) initialized_locals_[i] = true;
-    }
-    if (non_defaultable_locals == 0) return;
-    locals_initializers_stack_.reserve(non_defaultable_locals);
-  }
-
   // The {Zone} is implicitly stored in the {ZoneAllocator} which is part of
   // this {ZoneVector}. Hence save one field and just get it from there if
   // needed (see {zone()} accessor below).
@@ -2451,17 +2654,6 @@ class WasmDecoder : public Decoder {
   // Cached value, for speed (yes, it's measurably faster to load this value
   // than to load the start and end pointer from a vector, subtract and shift).
   uint32_t num_locals_ = 0;
-
-  // Indicates whether the local with the given index is currently initialized.
-  // Entries for defaultable locals are meaningless; we have a bit for each
-  // local because we expect that the effort required to densify this bit
-  // vector would more than offset the memory savings.
-  ZoneVector<bool> initialized_locals_;
-  // Keeps track of initializing assignments to non-defaultable locals that
-  // happened, so they can be discarded at the end of the current block.
-  // Contains no duplicates, so the size of this stack is bounded (and pre-
-  // allocated) to the number of non-defaultable locals in the function.
-  ZoneVector<uint32_t> locals_initializers_stack_;
 
   const WasmModule* module_;
   const WasmFeatures enabled_;
@@ -2519,7 +2711,12 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
                                              body.sig, body.start, body.end,
                                              body.offset),
         interface_(std::forward<InterfaceArgs>(interface_args)...),
-        control_(zone) {}
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+        initialized_locals_(zone),
+        locals_initializers_stack_(zone),
+#endif
+        control_(zone) {
+  }
 
   Interface& interface() { return interface_; }
 
@@ -2536,19 +2733,22 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     this->DecodeLocals(this->pc(), &locals_length);
     if (this->failed()) return TraceFailed();
     this->consume_bytes(locals_length);
-    int non_defaultable = 0;
+#if NNL_0
     for (uint32_t index = params_count; index < this->num_locals(); index++) {
-      if (!VALIDATE(this->enabled_.has_nn_locals() ||
-                    this->enabled_.has_unsafe_nn_locals() ||
-                    this->local_type(index).is_defaultable())) {
+      if (!VALIDATE(this->local_type(index).is_defaultable())) {
         this->DecodeError(
             "Cannot define function-level local of non-defaultable type %s",
             this->local_type(index).name().c_str());
         return this->TraceFailed();
       }
+    }
+#elif NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+    int non_defaultable = 0;
+    for (uint32_t index = params_count; index < this->num_locals(); index++) {
       if (!this->local_type(index).is_defaultable()) non_defaultable++;
     }
     this->InitializeInitializedLocalsTracking(non_defaultable);
+#endif
 
     // Cannot use CALL_INTERFACE_* macros because control is empty.
     interface().StartFunction(this);
@@ -2639,6 +2839,66 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return this->pc_offset() - locals_offset_;
   }
 
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+  bool is_local_initialized(uint32_t local_index) {
+    if (!has_nondefaultable_locals_) return true;
+    return initialized_locals_[local_index];
+  }
+
+  void set_local_initialized(uint32_t local_index) {
+    if (!has_nondefaultable_locals_) return;
+    // This implicitly covers defaultable locals too (which are always
+    // initialized).
+    if (is_local_initialized(local_index)) return;
+    initialized_locals_[local_index] = true;
+    locals_initializers_stack_.push_back(local_index);
+  }
+
+  uint32_t locals_initialization_stack_depth() const {
+    return static_cast<uint32_t>(locals_initializers_stack_.size());
+  }
+
+  void RollbackLocalsInitialization(Control* c) {
+    if (!has_nondefaultable_locals_) return;
+    uint32_t previous_stack_height = c->init_stack_depth;
+    while (locals_initializers_stack_.size() > previous_stack_height) {
+      uint32_t local_index = locals_initializers_stack_.back();
+      locals_initializers_stack_.pop_back();
+      initialized_locals_[local_index] = false;
+    }
+  }
+
+#if NNL_1B || NNL_1C || NNL_6C
+  void PropagateInitializedLocals(Control* c) {
+    if (!has_nondefaultable_locals_) return;
+    const InitializedLocals& newly_initialized = c->end_initialized;
+    for (uint32_t i = 0; i < newly_initialized.count(); i++) {
+      uint32_t local_index = newly_initialized.get(i);
+      DCHECK(!is_local_initialized(local_index));
+      initialized_locals_[local_index] = true;
+      locals_initializers_stack_.push_back(local_index);
+    }
+  }
+#endif
+
+  void InitializeInitializedLocalsTracking(int non_defaultable_locals) {
+    has_nondefaultable_locals_ = non_defaultable_locals > 0;
+    if (!has_nondefaultable_locals_) return;
+    initialized_locals_.assign(this->num_locals_, false);
+    // Parameters count as initialized...
+    const size_t num_params = this->sig_->parameter_count();
+    for (size_t i = 0; i < num_params; i++) {
+      initialized_locals_[i] = true;
+    }
+    // ...and so do defaultable locals.
+    for (size_t i = num_params; i < this->num_locals_; i++) {
+      if (this->local_types_[i].is_defaultable()) initialized_locals_[i] = true;
+    }
+    if (non_defaultable_locals == 0) return;
+    locals_initializers_stack_.reserve(non_defaultable_locals);
+  }
+#endif  // NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+
   void DecodeFunctionBody() {
     TRACE("wasm-decode %p...%p (module+%u, %d bytes)\n", this->start(),
           this->end(), this->pc_offset(),
@@ -2648,9 +2908,13 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     {
       DCHECK(control_.empty());
       constexpr uint32_t kStackDepth = 0;
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
       constexpr uint32_t kInitStackDepth = 0;
       control_.emplace_back(kControlBlock, kStackDepth, kInitStackDepth,
                             this->pc_, kReachable);
+#else
+      control_.emplace_back(kControlBlock, kStackDepth, this->pc_, kReachable);
+#endif
       Control* c = &control_.back();
       if (decoding_mode == kFunctionBody) {
         InitMerge(&c->start_merge, 0, [](uint32_t) -> Value { UNREACHABLE(); });
@@ -2666,6 +2930,12 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
         c->end_merge.arity = 1;
         c->end_merge.vals.first = Value{this->pc_, this->sig_->GetReturn(0)};
       }
+#if NNL_1B || NNL_1C || NNL_6C
+      if (this->enabled_.has_nn_locals()) {
+        // Nothing comes after this branch, so don't waste time on tracking.
+        c->end_initialized.Disable();
+      }
+#endif
       CALL_INTERFACE_IF_OK_AND_REACHABLE(StartFunctionBody, c);
     }
 
@@ -2739,12 +3009,31 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   Value* stack_capacity_end_ = nullptr;
   ASSERT_TRIVIALLY_COPYABLE(Value);
 
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+  // Indicates whether the local with the given index is currently initialized.
+  // Entries for defaultable locals are meaningless; we have a bit for each
+  // local because we expect that the effort required to densify this bit
+  // vector would more than offset the memory savings.
+  ZoneVector<bool> initialized_locals_;
+  // Keeps track of initializing assignments to non-defaultable locals that
+  // happened, so they can be discarded at the end of the current block.
+  // Contains no duplicates, so the size of this stack is bounded (and pre-
+  // allocated) to the number of non-defaultable locals in the function.
+  ZoneVector<uint32_t> locals_initializers_stack_;
+#endif
+
   // stack of blocks, loops, and ifs.
   ZoneVector<Control> control_;
 
   // Controls whether code should be generated for the current block (basically
   // a cache for {ok() && control_.back().reachable()}).
   bool current_code_reachable_and_ok_ = true;
+
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+  // Performance optimization: bail out of any functions dealing with non-
+  // defaultable locals early when there are no such locals anyway.
+  bool has_nondefaultable_locals_ = true;
+#endif
 
   // Depth of the current try block.
   int32_t current_catch_ = -1;
@@ -2971,6 +3260,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     DCHECK_LE(stack_ + c->stack_depth, stack_end_);
     stack_end_ = stack_ + c->stack_depth;
     c->reachability = control_at(1)->innerReachability();
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+    RollbackLocalsInitialization(c);
+#endif
     const WasmTagSig* sig = imm.tag->sig;
     EnsureStackSpace(static_cast<int>(sig->parameter_count()));
     for (ValueType type : sig->parameters()) Push(CreateValue(type));
@@ -3022,6 +3314,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     FallThrough();
     c->kind = kControlTryCatchAll;
     c->reachability = control_at(1)->innerReachability();
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+    RollbackLocalsInitialization(c);
+#endif
     current_catch_ = c->previous_catch;  // Pop try scope.
     CALL_INTERFACE_IF_OK_AND_PARENT_REACHABLE(CatchAll, c);
     stack_end_ = stack_ + c->stack_depth;
@@ -3157,6 +3452,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     c->kind = kControlIfElse;
     CALL_INTERFACE_IF_OK_AND_PARENT_REACHABLE(Else, c);
     if (c->reachable()) c->end_merge.reached = true;
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+    RollbackLocalsInitialization(c);
+#endif
     PushMergeValues(c, &c->start_merge);
     c->reachability = control_at(1)->innerReachability();
     current_code_reachable_and_ok_ = this->ok() && c->reachable();
@@ -3444,12 +3742,36 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   V8_INLINE DECODE(LocalGet) {
     IndexImmediate<validate> imm(this, this->pc_ + 1, "local index");
     if (!this->ValidateLocal(this->pc_ + 1, imm)) return 0;
-    if (!VALIDATE(!this->enabled_.has_nn_locals() ||
-                  this->is_local_initialized(imm.index))) {
+#if NNL_1A || NNL_1B || NNL_1C
+    if (!VALIDATE(this->is_local_initialized(imm.index))) {
       this->DecodeError(this->pc_, "uninitialized non-defaultable local: %u",
                         imm.index);
       return 0;
     }
+#elif NNL_6A || NNL_6C
+    // Null-check if we can't statically prove that the local is initialized.
+    if (this->local_type(imm.index).is_non_nullable() &&
+        !this->is_local_initialized(imm.index)) {
+      Value nullable_val =
+          CreateValue(this->local_type(imm.index).AsNullable());
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(LocalGet, &nullable_val, imm);
+      Value value = CreateValue(this->local_type(imm.index));
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAsNonNull, nullable_val, &value);
+      Push(value);
+      return 1 + imm.length;
+    }
+#elif NNL_6D
+    // Null-check if the local is non-nullable.
+    if (this->local_type(imm.index).is_non_nullable()) {
+      Value nullable_val =
+          CreateValue(this->local_type(imm.index).AsNullable());
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(LocalGet, &nullable_val, imm);
+      Value value = CreateValue(this->local_type(imm.index));
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAsNonNull, nullable_val, &value);
+      Push(value);
+      return 1 + imm.length;
+    }
+#endif
     Value value = CreateValue(this->local_type(imm.index));
     CALL_INTERFACE_IF_OK_AND_REACHABLE(LocalGet, &value, imm);
     Push(value);
@@ -3462,7 +3784,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     Value value = Peek(0, 0, this->local_type(imm.index));
     CALL_INTERFACE_IF_OK_AND_REACHABLE(LocalSet, value, imm);
     Drop(value);
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
     this->set_local_initialized(imm.index);
+#endif
     return 1 + imm.length;
   }
 
@@ -3475,7 +3799,9 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     CALL_INTERFACE_IF_OK_AND_REACHABLE(LocalTee, value, &result, imm);
     Drop(value);
     Push(result);
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
     this->set_local_initialized(imm.index);
+#endif
     return 1 + imm.length;
   }
 
@@ -3879,6 +4205,10 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     InitMerge(&c->end_merge, imm.out_arity(), [pc, &imm](uint32_t i) {
       return Value{pc, imm.out_type(i)};
     });
+#if NNL_1B
+    c->end_initialized.Initialize(imm.num_initialized_locals,
+                                  imm.initialized_locals, this, this->zone());
+#endif
     InitMerge(&c->start_merge, imm.in_arity(), [&imm, args](uint32_t i) {
       // The merge needs to be instantiated with Values of the correct
       // type, even if the actual Value is bottom/unreachable or has
@@ -3982,9 +4312,13 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     uint32_t stack_depth =
         stack_size() >= drop_values ? stack_size() - drop_values : 0;
     stack_depth = std::max(stack_depth, control_.back().stack_depth);
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
     uint32_t init_stack_depth = this->locals_initialization_stack_depth();
     control_.emplace_back(kind, stack_depth, init_stack_depth, this->pc_,
                           reachability);
+#else
+    control_.emplace_back(kind, stack_depth, this->pc_, reachability);
+#endif
     current_code_reachable_and_ok_ = this->ok() && reachability == kReachable;
     return &control_.back();
   }
@@ -4005,7 +4339,12 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     if (!c->is_loop() || c->unreachable()) {
       PushMergeValues(c, &c->end_merge);
     }
-    this->RollbackLocalsInitialization(c->init_stack_depth);
+#if NNL_1A || NNL_1B || NNL_1C || NNL_6A || NNL_6C
+    if (!c->is_loop()) RollbackLocalsInitialization(c);
+#endif
+#if NNL_1B || NNL_1C || NNL_6C
+    PropagateInitializedLocals(c);
+#endif
 
     bool parent_reached =
         c->reachable() || c->end_merge.reached || c->is_onearmed_if();
@@ -5952,6 +6291,15 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   bool TypeCheckOneArmedIf(Control* c) {
     static_assert(validate, "Call this function only within VALIDATE");
     DCHECK(c->is_onearmed_if());
+#if NNL_1C || NNL_6C
+    // The (virtual) empty else-branch doesn't initialize any locals.
+    c->end_initialized.Disable();
+#elif NNL_1B
+    if (c->end_initialized.count() > 0) {
+      this->DecodeError(c->pc(), "one-armed if can't initialize any locals");
+      return false;
+    }
+#endif
     if (c->end_merge.arity != c->start_merge.arity) {
       this->DecodeError(c->pc(),
                         "start-arity and end-arity of one-armed if must match");
@@ -5971,6 +6319,17 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
 
   bool TypeCheckFallThru() {
     static_assert(validate, "Call this function only within VALIDATE");
+#if NNL_1C || NNL_6C
+    if (current_code_reachable_and_ok_) {
+      control_.back().end_initialized.NotifyIncomingPath(
+          locals_initializers_stack_, control_.back().init_stack_depth,
+          initialized_locals_);
+    }
+#elif NNL_1B
+    if (current_code_reachable_and_ok_) {
+      control_.back().end_initialized.Check(initialized_locals_);
+    }
+#endif
     return TypeCheckStackAgainstMerge<kStrictCounting, true, kFallthroughMerge>(
         0, &control_.back().end_merge);
   }
@@ -5988,6 +6347,16 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
   template <bool push_branch_values>
   bool TypeCheckBranch(Control* c, uint32_t drop_values) {
     static_assert(validate, "Call this function only within VALIDATE");
+#if NNL_1C || NNL_6C
+    if (current_code_reachable_and_ok_ && !c->is_loop()) {
+      c->end_initialized.NotifyIncomingPath(
+          locals_initializers_stack_, c->init_stack_depth, initialized_locals_);
+    }
+#elif NNL_1B
+    if (current_code_reachable_and_ok_ && !c->is_loop()) {
+      c->end_initialized.Check(initialized_locals_);
+    }
+#endif
     return TypeCheckStackAgainstMerge<kNonStrictCounting, push_branch_values,
                                       kBranchMerge>(drop_values, c->br_merge());
   }

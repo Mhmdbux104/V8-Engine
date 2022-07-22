@@ -3637,11 +3637,13 @@ TEST_F(FunctionBodyDecoderTest, NonDefaultableLocal) {
 
 TEST_F(FunctionBodyDecoderTest, AllowingNonDefaultableLocals) {
   WASM_FEATURE_SCOPE(typed_funcref);
+  WASM_FEATURE_SCOPE(eh);
   WASM_FEATURE_SCOPE(nn_locals);
   byte struct_type_index = builder.AddStruct({F(kWasmI32, true)});
   ValueType rep = ref(struct_type_index);
   FunctionSig sig(0, 1, &rep);
   AddLocals(rep, 2);
+  byte ex = builder.AddException(sigs.v_v());
   // Declaring non-defaultable locals is fine.
   ExpectValidates(&sig, {});
   // Loading from an uninitialized non-defaultable local fails.
@@ -3660,13 +3662,78 @@ TEST_F(FunctionBodyDecoderTest, AllowingNonDefaultableLocals) {
   ExpectValidates(&sig, {WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
                          WASM_BLOCK(WASM_LOCAL_GET(1), WASM_DROP),
                          WASM_LOCAL_GET(1), WASM_DROP});
-  // Initialization status is forgotten at the end of a block.
+  // Initialization status is preserved at the end of a block if all paths
+  // through the block initialize the local.
+  ExpectValidates(&sig,
+                  {WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                   WASM_BLOCK(WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
+                   WASM_LOCAL_GET(1), WASM_DROP, WASM_LOCAL_GET(2), WASM_DROP});
+  ExpectValidates(&sig,
+                  {WASM_BLOCK(WASM_LOCAL_SET(1, WASM_LOCAL_GET(0))),
+                   WASM_IF_ELSE(WASM_ZERO, WASM_LOCAL_SET(2, WASM_LOCAL_GET(0)),
+                                WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
+                   WASM_LOCAL_GET(1), WASM_DROP, WASM_LOCAL_GET(2), WASM_DROP});
+  ExpectValidates(&sig, {WASM_LOOP(WASM_LOCAL_SET(1, WASM_LOCAL_GET(0))),
+                         WASM_LOCAL_GET(1), WASM_DROP});
+  ExpectValidates(
+      &sig,
+      {WASM_BLOCK(WASM_BLOCK(WASM_IF(WASM_ZERO, WASM_BR(1)),
+                             WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)), WASM_BR(1)),
+                  WASM_THROW(ex)),
+       WASM_LOCAL_GET(1), WASM_DROP});
+  // Initialization status is forgotten at the end of a block if not all paths
+  // reaching the block's end initialize the local.
   ExpectFailure(&sig,
-                {WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
-                 WASM_BLOCK(WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
+                {WASM_BLOCK(WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)), WASM_BR(0),
+                            WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
                  WASM_LOCAL_GET(1), WASM_DROP,   // OK
                  WASM_LOCAL_GET(2), WASM_DROP},  // Error
                 kAppendEnd, "uninitialized non-defaultable local: 2");
+  ExpectFailure(&sig,
+                {WASM_IF(WASM_ZERO, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0))),
+                 WASM_LOCAL_GET(1), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 1");
+  ExpectFailure(&sig,
+                {WASM_IF_ELSE(WASM_ONE, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                              WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
+                 WASM_LOCAL_GET(1), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 1");
+  ExpectFailure(&sig,
+                {WASM_IF_ELSE(WASM_ONE, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                              WASM_LOCAL_SET(2, WASM_LOCAL_GET(0))),
+                 WASM_LOCAL_GET(2), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 2");
+  // When a try-block without a catch reaches its end, that means there was
+  // no exception and initialization status carries forward.
+  ExpectValidates(&sig,
+                  {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                   kExprEnd, WASM_LOCAL_GET(1), WASM_DROP});
+  // If any number of catch/catchAll blocks are present, then locals must be
+  // initialized in all of them (similar to if-else).
+  ExpectValidates(
+      &sig, {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+             kExprCatch, ex, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)), kExprEnd,
+             kExprTry, kVoidCode, WASM_LOCAL_SET(2, WASM_LOCAL_GET(0)),
+             kExprCatchAll, WASM_LOCAL_SET(2, WASM_LOCAL_GET(0)), kExprEnd,
+             WASM_LOCAL_GET(1), WASM_DROP, WASM_LOCAL_GET(2), WASM_DROP});
+  ExpectValidates(
+      &sig, {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+             kExprCatch, ex, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+             kExprCatchAll, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)), kExprEnd,
+             WASM_LOCAL_GET(1), WASM_DROP});
+  ExpectFailure(&sig,
+                {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                 kExprCatch, ex, kExprEnd, WASM_LOCAL_GET(1), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 1");
+  ExpectFailure(&sig,
+                {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                 kExprCatchAll, kExprEnd, WASM_LOCAL_GET(1), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 1");
+  ExpectFailure(&sig,
+                {kExprTry, kVoidCode, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                 kExprCatch, ex, WASM_LOCAL_SET(1, WASM_LOCAL_GET(0)),
+                 kExprCatchAll, kExprEnd, WASM_LOCAL_GET(1), WASM_DROP},
+                kAppendEnd, "uninitialized non-defaultable local: 1");
 }
 
 TEST_F(FunctionBodyDecoderTest, UnsafeNonDefaultableLocals) {
