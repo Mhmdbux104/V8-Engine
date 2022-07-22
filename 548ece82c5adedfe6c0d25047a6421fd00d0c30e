@@ -50,6 +50,24 @@
       "message": "Are these leftovers? I don\u0027t see implementations/uses for `CodeDataContainer::GetSafepointEntry` and `CodeDataContainer::GetMaglevSafepointEntry`.",
       "revId": "548ece82c5adedfe6c0d25047a6421fd00d0c30e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac889320_a41f5d32",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-22T12:22:03Z",
+      "side": 1,
+      "message": "They were leftovers in the original CL because I tried to inline them into CodeLookupResult::Get[Maglev]SafepointEntry(). But it didn\u0027t work for MSVC - it didn\u0027t allow to assign [Maglev]SafepointTable values in CodeLookupResult::Get[Maglev]SafepointEntry().\n\nSo, I fixed the build issue and now these methods are implemented and used.",
+      "parentUuid": "a69613e8_0ddde5df",
+      "revId": "548ece82c5adedfe6c0d25047a6421fd00d0c30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
