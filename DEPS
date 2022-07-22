@@ -91,9 +91,9 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + 'd115b033c4e53666b535cbd1985ffe60badad082',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'be25fb29453a7ef10560a09bae91a22c589800c0',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'd98ebc53dda65979cb9bddc65b14635a1d059a5f',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'a4506d5d63a5a13a8c9ae8b29f67f7e3c3bc192b',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'a657f8c643ec2dce61b46f668c38d43d0530f320',
   'buildtools/clang_format/script':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git' + '@' + '8b525d2747f2584fc35d8c7e612e66f377858df7',
   'buildtools/linux64': {
