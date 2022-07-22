@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de06972_c43868b5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-22T06:00:26Z",
+      "side": 1,
+      "message": "I think it would be good to port some or all tests from generic-wrapper.js to test the stack switching wrapper. The code here looks convincing, but it\u0027s untested right now, and it\u0027s so easy to get wrong. Also the platform ports will get it wrong, or the refactoring to torque.",
+      "revId": "50c5f842d1c07149939ebb8ec20aa6f0b5818b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
