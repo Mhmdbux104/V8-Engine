@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5f1761_3dd90f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-22T17:30:20Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "cff1e01b611306805275cf7676e3402bdee6c03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b9644d_d148da07",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-22T17:30:20Z",
+      "side": 1,
+      "message": "Drive-by cleanup: putting smaller-than-32bit fields together so they can be packed more densely.",
+      "range": {
+        "startLine": 927,
+        "startChar": 2,
+        "endLine": 927,
+        "endChar": 41
+      },
+      "revId": "cff1e01b611306805275cf7676e3402bdee6c03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e999f3d9_6b5317e4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-22T17:30:20Z",
+      "side": 1,
+      "message": "The only change aside from moving this code around was adding these early bailouts wherever they make a difference. This measurably reduces the impact of this patch on Wasm-MVP-level modules that don\u0027t have any NNLs.",
+      "range": {
+        "startLine": 2583,
+        "startChar": 4,
+        "endLine": 2583,
+        "endChar": 49
+      },
+      "revId": "cff1e01b611306805275cf7676e3402bdee6c03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

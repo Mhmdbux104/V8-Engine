@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3522e158_7bc59fe9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-22T17:30:20Z",
+      "side": 0,
+      "message": "These fields (and the methods below) have been pushed down into the `WasmFullDecoder` subclass.",
+      "range": {
+        "startLine": 1222,
+        "startChar": 8,
+        "endLine": 1223,
+        "endChar": 41
+      },
+      "revId": "73812f968e60415be65179d33b0b9219860ccc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
