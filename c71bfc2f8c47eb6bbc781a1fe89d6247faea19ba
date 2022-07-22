@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07666d6f_7bfcbcad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-22T08:48:51Z",
+      "side": 1,
+      "message": "Looks like bbudge left an incomplete API migration behind. Main embedders still use the old API, so let\u0027s deprecate the new one. Actual deprecation and removal are already prepared (to land after a branch cut each), see dependency chain.",
+      "revId": "c71bfc2f8c47eb6bbc781a1fe89d6247faea19ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
