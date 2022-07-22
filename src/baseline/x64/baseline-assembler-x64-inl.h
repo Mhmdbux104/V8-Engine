@@ -9,6 +9,7 @@
 #include "src/baseline/baseline-assembler.h"
 #include "src/codegen/x64/register-x64.h"
 #include "src/objects/feedback-vector.h"
+#include "src/objects/literal-objects-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -374,6 +375,49 @@ void BaselineAssembler::StoreTaggedFieldNoWriteBarrier(Register target,
   __ StoreTaggedField(FieldOperand(target, offset), value);
 }
 
+void BaselineAssembler::LoadTaggedPointerField(CompressedRegister output,
+                                               Register source, int offset) {
+  __ LoadTaggedPointerField(output, FieldOperand(source, offset));
+}
+
+void BaselineAssembler::LoadTaggedPointerField(CompressedRegister output,
+                                               CompressedRegister source,
+                                               int offset) {
+  __ LoadTaggedPointerField(output, FieldOperand(source, offset));
+}
+
+void BaselineAssembler::LoadTaggedPointerField(Register output,
+                                               CompressedRegister source,
+                                               int offset) {
+  __ LoadTaggedPointerField(output, FieldOperand(source, offset));
+}
+
+void BaselineAssembler::LoadTaggedAnyField(Register output,
+                                           CompressedRegister source,
+                                           int offset) {
+  __ LoadAnyTaggedField(output, FieldOperand(source, offset));
+}
+
+void BaselineAssembler::LoadTaggedAnyField(CompressedRegister output,
+                                           CompressedRegister source,
+                                           int offset) {
+  __ LoadAnyTaggedField(output, FieldOperand(source, offset));
+}
+
+void BaselineAssembler::LoadFixedArrayElement(Register output,
+                                              CompressedRegister array,
+                                              int32_t index) {
+  LoadTaggedAnyField(output, array,
+                     FixedArray::kHeaderSize + index * kTaggedSize);
+}
+
+void BaselineAssembler::LoadFixedArrayElement(CompressedRegister output,
+                                              CompressedRegister array,
+                                              int32_t index) {
+  LoadTaggedAnyField(output, array,
+                     FixedArray::kHeaderSize + index * kTaggedSize);
+}
+
 void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
                                                 Register feedback_vector,
                                                 FeedbackSlot slot,
@@ -405,10 +449,20 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFunction(feedback_cell);
-  LoadTaggedPointerField(feedback_cell, feedback_cell,
-                         JSFunction::kFeedbackCellOffset);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
-          Immediate(weight));
+  if (COMPRESS_POINTERS_BOOL) {
+    // Decompresses pointer by complex addressing mode.
+    CompressedRegister& compressed =
+        static_cast<CompressedRegister&>(feedback_cell);
+    LoadTaggedPointerField(compressed, feedback_cell,
+                           JSFunction::kFeedbackCellOffset);
+    __ addl(FieldOperand(compressed, FeedbackCell::kInterruptBudgetOffset),
+            Immediate(weight));
+  } else {
+    __ mov_tagged(feedback_cell,
+                  FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+            Immediate(weight));
+  }
   if (skip_interrupt_label) {
     DCHECK_LT(weight, 0);
     __ j(greater_equal, skip_interrupt_label);
@@ -421,11 +475,174 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFunction(feedback_cell);
-  LoadTaggedPointerField(feedback_cell, feedback_cell,
-                         JSFunction::kFeedbackCellOffset);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
-          weight);
+  if (COMPRESS_POINTERS_BOOL) {
+    // Decompresses pointer by complex addressing mode.
+    CompressedRegister& compressed =
+        static_cast<CompressedRegister&>(feedback_cell);
+    LoadTaggedPointerField(compressed, feedback_cell,
+                           JSFunction::kFeedbackCellOffset);
+    __ addl(FieldOperand(compressed, FeedbackCell::kInterruptBudgetOffset),
+            weight);
+  } else {
+    __ mov_tagged(feedback_cell,
+                  FieldOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
+    __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+            weight);
+  }
   if (skip_interrupt_label) __ j(greater_equal, skip_interrupt_label);
+}
+
+void BaselineAssembler::LdaContextSlot(Register context, uint32_t index,
+                                       uint32_t depth) {
+  if (COMPRESS_POINTERS_BOOL) {
+    // [context] is coming from interpreter frame so it is already decompressed.
+    // In order to make use of complex addressing mode, any intermediate context
+    // pointer is loaded in compressed form.
+    if (depth == 0) {
+      LoadTaggedAnyField(kInterpreterAccumulatorRegister, context,
+                         Context::OffsetOfElementAt(index));
+    } else {
+      CompressedRegister& compressed =
+          static_cast<CompressedRegister&>(context);
+      LoadTaggedPointerField(compressed, context, Context::kPreviousOffset);
+      depth -= 1;
+      for (; depth > 0; --depth) {
+        LoadTaggedPointerField(compressed, compressed,
+                               Context::kPreviousOffset);
+      }
+      LoadTaggedAnyField(kInterpreterAccumulatorRegister, compressed,
+                         Context::OffsetOfElementAt(index));
+    }
+  } else {
+    for (; depth > 0; --depth) {
+      LoadTaggedPointerField(context, context, Context::kPreviousOffset);
+    }
+    LoadTaggedAnyField(kInterpreterAccumulatorRegister, context,
+                       Context::OffsetOfElementAt(index));
+  }
+}
+
+void BaselineAssembler::StaContextSlot(Register context, Register value,
+                                       uint32_t index, uint32_t depth) {
+  if (COMPRESS_POINTERS_BOOL) {
+    // [context] is coming from interpreter frame so it is already decompressed.
+    // In order to make use of complex addressing mode, any intermediate context
+    // pointer is loaded in compressed form.
+    if (depth > 0) {
+      CompressedRegister& compressed =
+          static_cast<CompressedRegister&>(context);
+      LoadTaggedPointerField(compressed, context, Context::kPreviousOffset);
+      depth -= 1;
+      for (; depth > 0; --depth) {
+        LoadTaggedPointerField(compressed, compressed,
+                               Context::kPreviousOffset);
+      }
+      // Decompress tagged pointer.
+      __ addq(compressed, kPtrComprCageBaseRegister);
+    }
+    StoreTaggedFieldWithWriteBarrier(context, Context::OffsetOfElementAt(index),
+                                     value);
+  } else {
+    for (; depth > 0; --depth) {
+      LoadTaggedPointerField(context, context, Context::kPreviousOffset);
+    }
+    StoreTaggedFieldWithWriteBarrier(context, Context::OffsetOfElementAt(index),
+                                     value);
+  }
+}
+
+void BaselineAssembler::LdaModuleVariable(Register context, int cell_index,
+                                          uint32_t depth) {
+  if (COMPRESS_POINTERS_BOOL) {
+    // [context] is coming from interpreter frame so it is already decompressed.
+    // In order to make use of complex addressing mode, any intermediate context
+    // pointer is loaded in compressed form.
+    CompressedRegister& compressed = static_cast<CompressedRegister&>(context);
+    if (depth == 0) {
+      LoadTaggedPointerField(compressed, context, Context::kExtensionOffset);
+    } else {
+      LoadTaggedPointerField(compressed, context, Context::kPreviousOffset);
+      depth -= 1;
+      for (; depth > 0; --depth) {
+        LoadTaggedPointerField(compressed, compressed,
+                               Context::kPreviousOffset);
+      }
+      LoadTaggedPointerField(compressed, compressed, Context::kExtensionOffset);
+    }
+    if (cell_index > 0) {
+      LoadTaggedPointerField(compressed, compressed,
+                             SourceTextModule::kRegularExportsOffset);
+      // The actual array index is (cell_index - 1).
+      cell_index -= 1;
+    } else {
+      LoadTaggedPointerField(compressed, compressed,
+                             SourceTextModule::kRegularImportsOffset);
+      // The actual array index is (-cell_index - 1).
+      cell_index = -cell_index - 1;
+    }
+    LoadFixedArrayElement(compressed, compressed, cell_index);
+    LoadTaggedAnyField(kInterpreterAccumulatorRegister, compressed,
+                       Cell::kValueOffset);
+  } else {
+    for (; depth > 0; --depth) {
+      LoadTaggedPointerField(context, context, Context::kPreviousOffset);
+    }
+    LoadTaggedPointerField(context, context, Context::kExtensionOffset);
+    if (cell_index > 0) {
+      LoadTaggedPointerField(context, context,
+                             SourceTextModule::kRegularExportsOffset);
+      // The actual array index is (cell_index - 1).
+      cell_index -= 1;
+    } else {
+      LoadTaggedPointerField(context, context,
+                             SourceTextModule::kRegularImportsOffset);
+      // The actual array index is (-cell_index - 1).
+      cell_index = -cell_index - 1;
+    }
+    LoadFixedArrayElement(context, context, cell_index);
+    LoadTaggedAnyField(kInterpreterAccumulatorRegister, context,
+                       Cell::kValueOffset);
+  }
+}
+
+void BaselineAssembler::StaModuleVariable(Register context, Register value,
+                                          int cell_index, uint32_t depth) {
+  if (COMPRESS_POINTERS_BOOL) {
+    // [context] is coming from interpreter frame so it is already decompressed.
+    // In order to make use of complex addressing mode, any intermediate context
+    // pointer is loaded in compressed form.
+    CompressedRegister& compressed = static_cast<CompressedRegister&>(context);
+    if (depth == 0) {
+      LoadTaggedPointerField(compressed, context, Context::kExtensionOffset);
+    } else {
+      LoadTaggedPointerField(compressed, context, Context::kPreviousOffset);
+      depth -= 1;
+      for (; depth > 0; --depth) {
+        LoadTaggedPointerField(compressed, compressed,
+                               Context::kPreviousOffset);
+      }
+      LoadTaggedPointerField(compressed, compressed, Context::kExtensionOffset);
+    }
+    LoadTaggedPointerField(compressed, compressed,
+                           SourceTextModule::kRegularExportsOffset);
+
+    // The actual array index is (cell_index - 1).
+    cell_index -= 1;
+    LoadFixedArrayElement(context, compressed, cell_index);
+    StoreTaggedFieldWithWriteBarrier(context, Cell::kValueOffset, value);
+  } else {
+    for (; depth > 0; --depth) {
+      LoadTaggedPointerField(context, context, Context::kPreviousOffset);
+    }
+    LoadTaggedPointerField(context, context, Context::kExtensionOffset);
+    LoadTaggedPointerField(context, context,
+                           SourceTextModule::kRegularExportsOffset);
+
+    // The actual array index is (cell_index - 1).
+    cell_index -= 1;
+    LoadFixedArrayElement(context, context, cell_index);
+    StoreTaggedFieldWithWriteBarrier(context, Cell::kValueOffset, value);
+  }
 }
 
 void BaselineAssembler::AddSmi(Register lhs, Smi rhs) {
