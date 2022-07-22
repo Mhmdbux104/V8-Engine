@@ -50,6 +50,24 @@
       "message": "Note that the roll was reverted in the meantime. Could you just add it back to this CL?",
       "revId": "0b33ab7287211cf437404ce6896f2e48294a9776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e48ac0e_20be21d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-22T12:25:34Z",
+      "side": 1,
+      "message": "Exactly!",
+      "parentUuid": "b240e965_b1888a57",
+      "revId": "0b33ab7287211cf437404ce6896f2e48294a9776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
