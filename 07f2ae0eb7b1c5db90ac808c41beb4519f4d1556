@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c3bacc_2dcc76e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-07-22T08:27:25Z",
+      "side": 1,
+      "message": "Hi Leszek, Could you help take a look at this optimization?\n\nNot sure why the pinpoint kept failed, I may check later.",
+      "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
