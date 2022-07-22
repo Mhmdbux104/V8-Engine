@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea1b7ac_d7afb277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-22T11:56:50Z",
+      "side": 1,
+      "message": "The DCHECK is when allocating from the free list. Semi space doesn\u0027t use a free list so it\u0027s not a problem.",
+      "parentUuid": "d201e5ac_7eab4b06",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "55c43065e0451854504b62a9a30456a0111a157f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "894fac78_f5f7f95e",
