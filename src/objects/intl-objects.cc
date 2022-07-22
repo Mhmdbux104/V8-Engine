@@ -2941,5 +2941,117 @@ Handle<String> Intl::SourceString(Isolate* isolate, FormatRangeSource source) {
   }
 }
 
+Handle<String> Intl::DefaultTimeZone(Isolate* isolate) {
+  icu::UnicodeString id;
+  {
+    std::unique_ptr<icu::TimeZone> tz(icu::TimeZone::createDefault());
+    tz->getID(id);
+  }
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString canonical;
+  icu::TimeZone::getCanonicalID(id, canonical, status);
+  DCHECK(U_SUCCESS(status));
+  return Intl::ToString(isolate, canonical).ToHandleChecked();
+}
+
+namespace {
+
+const icu::BasicTimeZone* CreateBasicTimeZoneFromIndex(
+    int32_t time_zone_index) {
+  DCHECK_NE(time_zone_index, 0);
+  return static_cast<const icu::BasicTimeZone*>(
+      icu::TimeZone::createTimeZone(icu::UnicodeString(
+          Intl::TimeZoneIdFromIndex(time_zone_index).c_str(), -1, US_INV)));
+}
+
+}  // namespace
+
+Maybe<int64_t> Intl::GetTimeZoneOffsetTransitionMilliseconds(
+    Isolate* isolate, int32_t time_zone_index, int64_t time_ms,
+    Intl::Transition transition) {
+  std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
+      CreateBasicTimeZoneFromIndex(time_zone_index));
+
+  icu::TimeZoneTransition icu_transition;
+
+  UBool found = false;
+  if (transition == Intl::Transition::kNext) {
+    found = basic_time_zone->getNextTransition(time_ms, false, icu_transition);
+  } else {
+    found =
+        basic_time_zone->getPreviousTransition(time_ms, false, icu_transition);
+  }
+  if (!found) {
+    return Nothing<int64_t>();
+  }
+  int64_t result = icu_transition.getTime();
+  return Just(result);
+}
+
+Maybe<std::vector<int64_t>> Intl::GetTimeZonePossibleOffsetMilliseconds(
+    Isolate* isolate, int32_t time_zone_index, int64_t time_ms) {
+  std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
+      CreateBasicTimeZoneFromIndex(time_zone_index));
+  int32_t raw_offset;
+  int32_t dst_offset;
+  UErrorCode status = U_ZERO_ERROR;
+  basic_time_zone->getOffsetFromLocal(time_ms, UCAL_TZ_LOCAL_FORMER,
+                                      UCAL_TZ_LOCAL_FORMER, raw_offset,
+                                      dst_offset, status);
+  DCHECK(U_SUCCESS(status));
+  int32_t offset_former = raw_offset + dst_offset;
+
+  basic_time_zone->getOffsetFromLocal(time_ms, UCAL_TZ_LOCAL_LATTER,
+                                      UCAL_TZ_LOCAL_LATTER, raw_offset,
+                                      dst_offset, status);
+  DCHECK(U_SUCCESS(status));
+  int32_t offset_latter = raw_offset + dst_offset;
+
+  // This function may return the result in one of the following three
+  // condiction:
+  // 1. While time_ms fall into the daylight saving time change moment that
+  //    skipped one (or two or even six, in some Time Zone) hours later in local
+  //    time: [],
+  // 2. In other moment not during daylight saving time change:
+  //    [offset_former], and
+  // 3. when time_ms fall into they daylight saving time change hour which
+  //    the clock time roll back one (or two or six, in some Time Zone) hour:
+  //    [offset_former, offset_later]
+
+  std::vector<int64_t> result;
+  if (offset_former < offset_latter) {
+    // a positive time zone transition (e.g. when the daylight saving time
+    // starts or the time zone offset is increased due to a time zone rule
+    // change).
+    return Just(result);
+  }
+
+  result.push_back(offset_former);
+
+  if (offset_former > offset_latter) {
+    // When the input represents a local time repeating multiple times at a
+    // negative time zone transition (e.g. when the daylight saving time ends
+    // or the time zone offset is decreased due to a time zone rule change).
+    result.push_back(offset_latter);
+  }
+  return Just(result);
+}
+
+Maybe<int64_t> Intl::GetTimeZoneOffsetMilliseconds(Isolate* isolate,
+                                                   int32_t time_zone_index,
+                                                   int64_t time_ms) {
+  std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
+      CreateBasicTimeZoneFromIndex(time_zone_index));
+  int32_t raw_offset;
+  int32_t dst_offset;
+  UErrorCode status = U_ZERO_ERROR;
+  basic_time_zone->getOffsetFromLocal(time_ms, UCAL_TZ_LOCAL_FORMER,
+                                      UCAL_TZ_LOCAL_FORMER, raw_offset,
+                                      dst_offset, status);
+  DCHECK(U_SUCCESS(status));
+  int64_t result = raw_offset + dst_offset;
+  return Just(result);
+}
+
 }  // namespace internal
 }  // namespace v8
