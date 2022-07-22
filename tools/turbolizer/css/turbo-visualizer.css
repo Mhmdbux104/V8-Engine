@@ -755,3 +755,10 @@ div.highlight-gap-instructions [data-instruction-kind="deoptimization-exits"] {
 div.highlight-gap-instructions [data-instruction-kind].selected {
   background-color: yellow;
 }
+
+svg.history-svg-container {
+  position: absolute;
+  z-index: 20;
+  border-radius: 8px;
+  background: #f1f1f1;
+}
