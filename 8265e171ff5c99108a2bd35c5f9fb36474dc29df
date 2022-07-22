@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8265e171ff5c99108a2bd35c5f9fb36474dc29df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e16dcad_e7546e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-22T07:16:23Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "8265e171ff5c99108a2bd35c5f9fb36474dc29df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995dc547_92fa1bf0",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-22T07:16:23Z",
+      "side": 1,
+      "message": "200 buckets seems excessive. Looking at other histograms that use the same resolution (like \"V8.GCBackgroundMarking\"), we get ms-granularity up to 19ms, and then is switches to buckets of 2ms.\n\nChrome\u0027s default UMA_HISTOGRAM_TIMES also supports times up to 10 seconds, and uses 50 buckets. This will still give 1ms buckets up to 8ms, then a few 2ms buckets, then going to 3ms. That seems to be a more reasonable choice.\n(see https://source.chromium.org/chromium/chromium/src/+/main:base/metrics/histogram_macros.h;l\u003d227;drc\u003d36308c8bcfa576ee2926db5fbe12d3777e463e19)",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 80
+      },
+      "revId": "8265e171ff5c99108a2bd35c5f9fb36474dc29df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
