@@ -16,6 +16,57 @@
       "message": "ptal, I came across this when looking at our `Trace()` methods. It\u0027s an almost mechanical refactoring.",
       "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f29994b_bcbd0397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-22T11:57:34Z",
+      "side": 1,
+      "message": "Generally lgtm. I don\u0027t see much harm in having those unreachable definitions though.",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af12dbe_287b8bbb",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-22T11:57:34Z",
+      "side": 1,
+      "message": "Can we move it to internal::?",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbfddb6_2af8717f",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-07-22T11:57:34Z",
+      "side": 1,
+      "message": "nit: can be static",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
