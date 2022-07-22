@@ -39,6 +39,30 @@
       },
       "revId": "a9d5ac64737dcf4e6c27ad395366f9c031b75264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b555e362_9962e893",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-22T08:08:49Z",
+      "side": 1,
+      "message": "Yeah, fair point. I think I had something else there initially but some other change then led to this which is indeed the same as before. Changed it.",
+      "parentUuid": "43ba4a23_da5da0b9",
+      "range": {
+        "startLine": 1227,
+        "startChar": 2,
+        "endLine": 1229,
+        "endChar": 60
+      },
+      "revId": "a9d5ac64737dcf4e6c27ad395366f9c031b75264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
