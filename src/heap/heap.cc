@@ -2418,7 +2418,7 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
     if (FLAG_concurrent_marking &&
         client->heap()->incremental_marking()->IsMarking()) {
-      client->heap()->concurrent_marking()->RescheduleJobIfNeeded();
+      client->heap()->concurrent_marking()->RescheduleJobIfNeeded(collector);
     }
   });
 
