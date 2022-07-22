@@ -16,6 +16,24 @@
       "message": "You don\u0027t actually need to use a loop if you\u0027re just checking 2 bytecodes. You can do the following instead:\n\n```  \n  if (it.current_bytecode() !\u003d i::...LdaUndefined) return false;\n  it.Advance();\n  DCHECK(!it.done());\n  if (it.current_bytecode() !\u003d i:...kReturn) return false;\n  DCHECK(it.done());\n  return true;```",
       "revId": "61d69fc10ed9777b585eb8bcf8ebb77786af7002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c67a0e_d743f1f6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5459,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2022-07-22T00:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88eb3fdb_b22228e4",
+      "revId": "61d69fc10ed9777b585eb8bcf8ebb77786af7002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
