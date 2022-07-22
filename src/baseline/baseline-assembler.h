@@ -170,6 +170,26 @@ class BaselineAssembler {
                                     int32_t index);
   inline void LoadPrototype(Register prototype, Register object);
 
+// Loads compressed pointer or loads from compressed pointer. This is because
+// X64 supports complex addressing mode, pointer decompression can be done by
+// [%compressed_base + %r1 + K].
+#if V8_TARGET_ARCH_X64
+  inline void LoadTaggedPointerField(CompressedRegister output, Register source,
+                                     int offset);
+  inline void LoadTaggedPointerField(CompressedRegister output,
+                                     CompressedRegister source, int offset);
+  inline void LoadTaggedPointerField(Register output, CompressedRegister source,
+                                     int offset);
+  inline void LoadTaggedAnyField(Register output, CompressedRegister source,
+                                 int offset);
+  inline void LoadTaggedAnyField(CompressedRegister output,
+                                 CompressedRegister source, int offset);
+  inline void LoadFixedArrayElement(Register output, CompressedRegister array,
+                                    int32_t index);
+  inline void LoadFixedArrayElement(CompressedRegister output,
+                                    CompressedRegister array, int32_t index);
+#endif
+
   // Falls through and sets scratch_and_result to 0 on failure, jumps to
   // on_result on success.
   inline void TryLoadOptimizedOsrCode(Register scratch_and_result,
@@ -183,6 +203,14 @@ class BaselineAssembler {
       int32_t weight, Label* skip_interrupt_label);
   inline void AddToInterruptBudgetAndJumpIfNotExceeded(
       Register weight, Label* skip_interrupt_label);
+
+  inline void LdaContextSlot(Register context, uint32_t index, uint32_t depth);
+  inline void StaContextSlot(Register context, Register value, uint32_t index,
+                             uint32_t depth);
+  inline void LdaModuleVariable(Register context, int cell_index,
+                                uint32_t depth);
+  inline void StaModuleVariable(Register context, Register value,
+                                int cell_index, uint32_t depth);
 
   inline void AddSmi(Register lhs, Smi rhs);
   inline void SmiUntag(Register value);
