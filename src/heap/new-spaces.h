@@ -302,7 +302,7 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 #endif
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
-  virtual void ClearUnusedObjectStartBitmaps() = 0;
+  virtual void ClearUnusedObjectStartBitmaps() {}
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
   virtual iterator begin() = 0;
@@ -678,7 +678,7 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
 
   // Return the available bytes without growing.
   // TODO(v8:12612): Rethink this method. In SemiSpaceNewSpace available memory
-  // was continous memory. With PagedNewSpace it is the sum of blocks in the
+  // was contiguous memory. With PagedNewSpace it is the sum of blocks in the
   // freelist. Available() returning X does not guarantee that an object of size
   // lower than X can be allocated without growing as it might still not fit in
   // any block in the freelist.
