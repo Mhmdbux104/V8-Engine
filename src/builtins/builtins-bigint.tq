@@ -13,6 +13,8 @@ extern macro BigIntBuiltinsAssembler::CppAbsoluteAddAndCanonicalize(
     MutableBigInt, BigIntBase, BigIntBase): void;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteSubAndCanonicalize(
     MutableBigInt, BigIntBase, BigIntBase): void;
+extern macro BigIntBuiltinsAssembler::CppAbsoluteMulAndCanonicalize(
+    MutableBigInt, BigIntBase, BigIntBase): bool;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteCompare(
     BigIntBase, BigIntBase): int32;
 
@@ -120,6 +122,38 @@ macro MutableBigIntAbsoluteAdd(implicit context: Context)(
   return Convert<BigInt>(result);
 }
 
+macro MutableBigIntAbsoluteMul(implicit context: Context)(
+    xBigint: BigInt, yBigint: BigInt, resultSign: uint32):
+    BigInt labels BigIntTooBig,
+    TerminationRequested {
+  let xlength = ReadBigIntLength(xBigint);
+  let ylength = ReadBigIntLength(yBigint);
+
+  let x = xBigint;
+  let y = yBigint;
+  if (xlength < ylength) {
+    // Swap x and y so that x is longer.
+    x = yBigint;
+    y = xBigint;
+    const tempLength = xlength;
+    xlength = ylength;
+    ylength = tempLength;
+  }
+
+  // case: x * 0n
+  if (ylength == 0) {
+    return y;
+  }
+
+  // case: x * y
+  const result = AllocateEmptyBigIntNoThrow(resultSign, xlength + ylength)
+      otherwise BigIntTooBig;
+  if (!CppAbsoluteMulAndCanonicalize(result, x, y)) {
+    goto TerminationRequested;
+  }
+  return Convert<BigInt>(result);
+}
+
 macro BigIntAddImpl(implicit context: Context)(x: BigInt, y: BigInt): BigInt
     labels BigIntTooBig {
   const xsign = ReadBigIntSign(x);
@@ -201,6 +235,54 @@ builtin BigIntSubtract(implicit context: Context)(
     ThrowTypeError(MessageTemplate::kBigIntMixedTypes);
   } label BigIntTooBig {
     ThrowRangeError(MessageTemplate::kBigIntTooBig);
+  }
+}
+
+macro BigIntMultiplyImpl(implicit context: Context)(x: BigInt, y: BigInt):
+    BigInt labels BigIntTooBig, TerminationRequested {
+  const xsign = ReadBigIntSign(x);
+  const ysign = ReadBigIntSign(y);
+  if (xsign != ysign) {
+    // x * (-y) == -(x * y)
+    // (-x) * y == -(x * y)
+    return MutableBigIntAbsoluteMul(x, y, kNegativeSign) otherwise BigIntTooBig,
+           TerminationRequested;
+  }
+
+  // x * y == x * y
+  // (-x) * (-y) == x * y
+  return MutableBigIntAbsoluteMul(x, y, kPositiveSign) otherwise BigIntTooBig,
+         TerminationRequested;
+}
+
+builtin BigIntMultiplyNoThrow(implicit context: Context)(
+    x: BigInt, y: BigInt): Numeric {
+  try {
+    return BigIntMultiplyImpl(x, y) otherwise BigIntTooBig,
+           TerminationRequested;
+  } label BigIntTooBig {
+    // Smi sentinal 0 is used to signal BigIntTooBig exception.
+    return Convert<Smi>(0);
+  } label TerminationRequested {
+    // Smi sentinal 1 is used to signal TerminationRequested exception.
+    return Convert<Smi>(1);
+  }
+}
+
+builtin BigIntMultiply(implicit context: Context)(
+    xNum: Numeric, yNum: Numeric): BigInt {
+  try {
+    const x = Cast<BigInt>(xNum) otherwise MixedTypes;
+    const y = Cast<BigInt>(yNum) otherwise MixedTypes;
+
+    return BigIntMultiplyImpl(x, y) otherwise BigIntTooBig,
+           TerminationRequested;
+  } label MixedTypes {
+    ThrowTypeError(MessageTemplate::kBigIntMixedTypes);
+  } label BigIntTooBig {
+    ThrowRangeError(MessageTemplate::kBigIntTooBig);
+  } label TerminationRequested {
+    ThrowTerminationRequested();
   }
 }
 

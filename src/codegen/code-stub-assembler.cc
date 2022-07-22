@@ -6109,6 +6109,11 @@ void CodeStubAssembler::ThrowTypeError(TNode<Context> context,
   Unreachable();
 }
 
+void CodeStubAssembler::ThrowTerminationRequested(TNode<Context> context) {
+  CallRuntime(Runtime::kThrowTerminationRequested, context);
+  Unreachable();
+}
+
 TNode<HeapObject> CodeStubAssembler::GetPendingMessage() {
   TNode<ExternalReference> pending_message = ExternalConstant(
       ExternalReference::address_of_pending_message(isolate()));
