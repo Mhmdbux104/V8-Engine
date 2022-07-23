@@ -228,6 +228,10 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
               "The minimum reservation size for a sandbox must be larger than "
               "the pointer compression cage contained within it.");
 
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_COMPRESS_POINTERS
+
 // The size of the virtual memory reservation for an external pointer table.
 // This determines the maximum number of entries in a table. Using a maximum
 // size allows omitting bounds checks on table accesses if the indices are
@@ -236,19 +240,18 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
 static const size_t kExternalPointerTableReservationSize = 128 * MB;
 
 // The maximum number of entries in an external pointer table.
-static const size_t kMaxSandboxedExternalPointers =
+static const size_t kMaxExternalPointers =
     kExternalPointerTableReservationSize / kApiSystemPointerSize;
 
 // The external pointer table indices stored in HeapObjects as external
 // pointers are shifted to the left by this amount to guarantee that they are
 // smaller than the maximum table size.
 static const uint32_t kExternalPointerIndexShift = 8;
-static_assert((1 << (32 - kExternalPointerIndexShift)) ==
-                  kMaxSandboxedExternalPointers,
+static_assert((1 << (32 - kExternalPointerIndexShift)) == kMaxExternalPointers,
               "kExternalPointerTableReservationSize and "
               "kExternalPointerIndexShift don't match");
 
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
 // A ExternalPointerHandle represents a (opaque) reference to an external
 // pointer that can be stored inside the sandbox. A ExternalPointerHandle has
@@ -322,23 +325,25 @@ constexpr uint64_t kExternalPointerTagShift = 48;
 // These tags must have 8 zeros and 8 ones, see comment above.
 // New entries should be added with state "sandboxed".
 #define SHARED_EXTERNAL_POINTER_TAGS(V)                              \
-  V(kWaiterQueueNodeTag,            unsandboxed, 0b1100000000111111) \
+  V(kWaiterQueueNodeTag,            sandboxed,   0b1100000000111111) \
   V(kExternalStringResourceTag,     unsandboxed, 0b1100000001011111) \
   V(kExternalStringResourceDataTag, unsandboxed, 0b1100000001101111)
 
 constexpr uint64_t kSharedExternalObjectMask = MAKE_TAG(0b1100000000000000);
 constexpr uint64_t kSharedExternalObjectTag  = MAKE_TAG(0b1100000000000000);
 
-// When the sandbox is enabled, external pointers marked as "sandboxed" above
-// use the external pointer table (i.e. are sandboxed). This allows a gradual
-// rollout of external pointer sandboxing. If V8_SANDBOXED_EXTERNAL_POINTERS is
-// defined, all external pointers are sandboxed. If the sandbox is off, no
-// external pointers are sandboxed.
+// When the external pointer table is available (i.e. when pointer compression
+// is enabled), external pointers marked as "sandboxed" above can use the
+// external pointer table (e.g. for sandboxing or relaxing alignment). This
+// allows a gradual rollout of external pointer table usage. If
+// V8_SANDBOXED_EXTERNAL_POINTERS is defined, all external pointers are
+// sandboxed via the external pointer table. If the pointer compression is off,
+// no external pointers can use the external pointer table.
 #define sandboxed(X) MAKE_TAG(X)
 #define unsandboxed(X) kUnsandboxedExternalPointerTag
 #if defined(V8_SANDBOXED_EXTERNAL_POINTERS)
 #define EXTERNAL_POINTER_TAG_ENUM(Name, State, Bits) Name = sandboxed(Bits),
-#elif defined(V8_ENABLE_SANDBOX)
+#elif defined(V8_COMPRESS_POINTERS)
 #define EXTERNAL_POINTER_TAG_ENUM(Name, State, Bits) Name = State(Bits),
 #else
 #define EXTERNAL_POINTER_TAG_ENUM(Name, State, Bits) Name = unsandboxed(Bits),
@@ -471,7 +476,7 @@ class Internals {
       kIsolateFastCCallCallerPcOffset + kApiSystemPointerSize;
   static const int kIsolateLongTaskStatsCounterOffset =
       kIsolateFastApiCallTargetOffset + kApiSystemPointerSize;
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
   static const int kIsolateExternalPointerTableOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateSharedExternalPointerTableAddressOffset =
