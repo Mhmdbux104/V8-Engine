@@ -361,6 +361,23 @@ class Intl {
   // TimeZone name.
   static int32_t GetTimeZoneIndex(Isolate* isolate, Handle<String> identifier);
 
+  enum class Transition { kNext, kPrevious };
+
+  // Functions to support Temporal
+  V8_WARN_UNUSED_RESULT static Maybe<int64_t>
+  GetTimeZoneOffsetTransitionMilliseconds(Isolate* isolate,
+                                          int32_t time_zone_index,
+                                          int64_t time_ms,
+                                          Transition transition);
+
+  static Handle<String> DefaultTimeZone(Isolate* isolate);
+
+  V8_WARN_UNUSED_RESULT static Maybe<int64_t> GetTimeZoneOffsetMilliseconds(
+      Isolate* isolate, int32_t time_zone_index, int64_t millisecond);
+
+  static std::vector<int64_t> GetTimeZonePossibleOffsetMilliseconds(
+      Isolate* isolate, int32_t time_zone_index, int64_t time_ms);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> CanonicalizeTimeZoneName(
       Isolate* isolate, Handle<String> identifier);
 
