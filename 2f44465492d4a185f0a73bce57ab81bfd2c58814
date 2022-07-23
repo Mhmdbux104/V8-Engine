@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb947d2_cdc4540f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-23T06:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04458f87_0140e985",
+      "revId": "2f44465492d4a185f0a73bce57ab81bfd2c58814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e003dd4_e343a10f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-19T21:49:07Z",
       "side": 1,
       "message": "This looks unrelated to since/until for PlainDateTime/ZonedDateTime. I get that it\u0027s related to a common underlying problem but its inclusion here is confusing. What would be clearer is an a first change that amends BalanceDuration and uses it in DifferenceInstant, and then this change that uses that new specialized BalanceDuration.",
+      "revId": "2f44465492d4a185f0a73bce57ab81bfd2c58814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4715bac5_1b8ac7b5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17333,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-07-23T06:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e003dd4_e343a10f",
       "revId": "2f44465492d4a185f0a73bce57ab81bfd2c58814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
