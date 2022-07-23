@@ -33,7 +33,6 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   visibleEdges: d3.Selection<any, TurboshaftGraphEdge<TurboshaftGraphBlock>, any, any>;
   visibleBubbles: d3.Selection<any, any, any, any>;
   blockDrag: d3.DragBehavior<any, TurboshaftGraphBlock, TurboshaftGraphBlock>;
-  hoveredNodeIdentifier: string;
 
   constructor(idOrContainer: string | HTMLElement, broker: SelectionBroker,
               showPhaseByName: (name: string) => void, toolbox: HTMLElement) {
