@@ -27,6 +27,9 @@ enum class ResizableFlag : uint8_t { kNotResizable, kResizable };
 // Whether the backing store memory is initialied to zero or not.
 enum class InitializedFlag : uint8_t { kUninitialized, kZeroInitialized };
 
+// Whether this is a Wasm memory64 backing store.
+enum class MemoryIndexType : uint8_t { kMemory32, kMemory64 };
+
 // Internal information for shared wasm memories. E.g. contains
 // a list of all memory objects (across all isolates) that share this
 // backing store.
