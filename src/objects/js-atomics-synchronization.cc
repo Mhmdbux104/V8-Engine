@@ -28,7 +28,7 @@ class V8_NODISCARD WaiterQueueNode final {
   template <typename T>
   static typename T::StateT EncodeHead(Isolate* requester,
                                        WaiterQueueNode* head) {
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+#ifdef V8_COMPRESS_POINTERS
     if (head == nullptr) return 0;
     auto state = static_cast<typename T::StateT>(
         requester->InsertWaiterQueueNodeIntoSharedExternalPointerTable(
@@ -46,10 +46,7 @@ class V8_NODISCARD WaiterQueueNode final {
   template <typename T>
   static WaiterQueueNode* DestructivelyDecodeHead(Isolate* requester,
                                                   typename T::StateT state) {
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-    ExternalPointer_t ptr =
-        static_cast<ExternalPointer_t>(state & T::kWaiterQueueHeadMask);
-    if (ptr == 0) return nullptr;
+#ifdef V8_COMPRESS_POINTERS
     ExternalPointerHandle handle =
         static_cast<ExternalPointerHandle>(state & T::kWaiterQueueHeadMask);
     if (handle == 0) return nullptr;
@@ -134,8 +131,7 @@ Handle<JSAtomicsMutex> JSAtomicsMutex::Create(Isolate* isolate) {
   auto* factory = isolate->factory();
   Handle<Map> map = isolate->js_atomics_mutex_map();
   Handle<JSAtomicsMutex> mutex = Handle<JSAtomicsMutex>::cast(
-      factory->NewSystemPointerAlignedJSObjectFromMap(
-          map, AllocationType::kSharedOld));
+      factory->NewJSObjectFromMap(map, AllocationType::kSharedOld));
   mutex->set_state(kUnlocked);
   mutex->set_owner_thread_id(ThreadId::Invalid().ToInteger());
   return mutex;
