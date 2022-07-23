@@ -53,6 +53,8 @@ class WasmModuleObject;
 
 enum class SharedFlag : uint8_t;
 
+enum class MemoryIndexType : uint8_t;
+
 template <class CppType>
 class Managed;
 
@@ -262,12 +264,13 @@ class WasmMemoryObject
   inline bool has_maximum_pages();
 
   V8_EXPORT_PRIVATE static MaybeHandle<WasmMemoryObject> New(
-      Isolate* isolate, Handle<JSArrayBuffer> buffer, int maximum);
+      Isolate* isolate, Handle<JSArrayBuffer> buffer, int maximum,
+      MemoryIndexType index_type = MemoryIndexType::kMemory32);
 
-  V8_EXPORT_PRIVATE static MaybeHandle<WasmMemoryObject> New(Isolate* isolate,
-                                                             int initial,
-                                                             int maximum,
-                                                             SharedFlag shared);
+  V8_EXPORT_PRIVATE static MaybeHandle<WasmMemoryObject> New(
+      Isolate* isolate, int initial, int maximum,
+      SharedFlag shared = SharedFlag::kNotShared,
+      MemoryIndexType index_type = MemoryIndexType::kMemory32);
 
   static constexpr int kNoMaximum = -1;
 
