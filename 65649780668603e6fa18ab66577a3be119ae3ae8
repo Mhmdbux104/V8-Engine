@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486e730f_aed2ff03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-24T21:00:56Z",
+      "side": 1,
+      "message": "This split makes sense to me. Likely we will later realize there are other things we can also move to ConcurrentMarkingVisitorUtility, but the split doesn\u0027t need to be 100% yet.\n\nlgtm.\n\nDominik, ptal as well.",
+      "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280557bf_a45a9c81",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-24T21:00:56Z",
+      "side": 1,
+      "message": "Why is this one still needed?\nIt\u0027s private so can\u0027t we always call `ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass` instead?",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
