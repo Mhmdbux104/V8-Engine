@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a10addd_a042b871",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-24T09:38:22Z",
+      "side": 1,
+      "message": "I would prefer to have the empty impl in PagedSpaceForNewSpace with an override in PagedNewSpace.\n\n(I interpret the empty impl here as saying that this is the default behavior but I don\u0027t think we actually have a \"default\".)",
+      "range": {
+        "startLine": 305,
+        "startChar": 47,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "0edc9811641a5e57caa238c76aabbfa4a2efc112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
