@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34589b88_049fea03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-25T07:36:11Z",
+      "side": 1,
+      "message": "Thanks for the comments",
+      "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280557bf_a45a9c81",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-07-24T21:00:56Z",
       "side": 1,
       "message": "Why is this one still needed?\nIt\u0027s private so can\u0027t we always call `ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass` instead?",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edcc05f_80a155f0",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-25T07:36:11Z",
+      "side": 1,
+      "message": "It\u0027s called from a couple of places in marking-visitor-inl.h via CRTP (e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;l\u003d302). The function can be accessed from MarkingVisitorBase due to \u0027friend class\u0027 in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/concurrent-marking.cc;l\u003d350 .\n\nIf we move ConcurrentMarkingVisitorUtility to concurrent-marking.h, we should be able to use ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass also in marking-visitor-inl.h.",
+      "parentUuid": "280557bf_a45a9c81",
       "range": {
         "startLine": 331,
         "startChar": 6,
