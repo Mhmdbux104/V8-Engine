@@ -30,18 +30,18 @@ namespace internal {
 size_t MemoryAllocator::commit_page_size_ = 0;
 size_t MemoryAllocator::commit_page_size_bits_ = 0;
 
-MemoryAllocator::MemoryAllocator(Isolate* isolate,
+MemoryAllocator::MemoryAllocator(Heap* heap,
                                  v8::PageAllocator* code_page_allocator,
                                  size_t capacity)
-    : isolate_(isolate),
-      data_page_allocator_(isolate->page_allocator()),
+    : heap_(heap),
+      data_page_allocator_(heap->isolate()->page_allocator()),
       code_page_allocator_(code_page_allocator),
       capacity_(RoundUp(capacity, Page::kPageSize)),
       size_(0),
       size_executable_(0),
       lowest_ever_allocated_(static_cast<Address>(-1ll)),
       highest_ever_allocated_(kNullAddress),
-      unmapper_(isolate->heap(), this) {
+      unmapper_(heap, this) {
   DCHECK_NOT_NULL(code_page_allocator);
 }
 
@@ -295,9 +295,8 @@ Address MemoryAllocator::AllocateAlignedMemory(
 }
 
 Address MemoryAllocator::HandleAllocationFailure(Executability executable) {
-  Heap* heap = isolate_->heap();
-  if (!heap->deserialization_complete()) {
-    heap->FatalProcessOutOfMemory(
+  if (!heap_->deserialization_complete()) {
+    heap_->FatalProcessOutOfMemory(
         executable == EXECUTABLE
             ? "Executable MemoryChunk allocation failed during deserialization."
             : "MemoryChunk allocation failed during deserialization.");
@@ -354,8 +353,8 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
   // the deterministic behaviour of the BoundedPageAllocator.
   void* address_hint = nullptr;
 #else
-  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
-                                      MemoryChunk::kAlignment);
+  void* address_hint =
+      AlignedAddress(heap_->GetRandomMmapAddr(), MemoryChunk::kAlignment);
 #endif
 
   VirtualMemory reservation;
@@ -391,7 +390,7 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
     }
   }
 
-  LOG(isolate_,
+  LOG(heap_->isolate(),
       NewEvent("MemoryChunk", reinterpret_cast<void*>(base), chunk_size));
 
   Address area_start = base + MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
@@ -419,8 +418,8 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
     DCHECK_EQ(chunk->address() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
 
-    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !isolate_->jitless()) {
-      DCHECK(isolate_->RequiresCodeRange());
+    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !heap_->isolate()->jitless()) {
+      DCHECK(heap_->isolate()->RequiresCodeRange());
       reservation->DiscardSystemPages(chunk->area_end(), page_size);
     } else {
       reservation->SetPermissions(chunk->area_end(), page_size,
@@ -476,7 +475,7 @@ void MemoryAllocator::UnregisterReadOnlyPage(ReadOnlyPage* page) {
 
 void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
   DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
-  LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
+  LOG(heap_->isolate(), DeleteEvent("MemoryChunk", chunk));
 
   UnregisterSharedBasicMemoryChunk(chunk);
 
@@ -495,10 +494,10 @@ void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
 
 void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
   DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
-  LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
+  LOG(heap_->isolate(), DeleteEvent("MemoryChunk", chunk));
   UnregisterMemoryChunk(chunk);
-  isolate_->heap()->RememberUnmappedPage(reinterpret_cast<Address>(chunk),
-                                         chunk->IsEvacuationCandidate());
+  heap_->RememberUnmappedPage(reinterpret_cast<Address>(chunk),
+                              chunk->IsEvacuationCandidate());
   chunk->SetFlag(MemoryChunk::PRE_FREED);
 }
 
@@ -525,6 +524,10 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode, MemoryChunk* chunk) {
+  if (chunk->IsLargePage())
+    heap_->NotifyLargePageDestroyed(static_cast<LargePage*>(chunk));
+  else
+    heap_->NotifyNormalPageDestroyed(static_cast<Page*>(chunk));
   switch (mode) {
     case FreeMode::kImmediately:
       PreFreeMemory(chunk);
@@ -571,7 +574,7 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
   if (!chunk_info) return nullptr;
 
   Page* page = new (chunk_info->start) Page(
-      isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
+      heap_, space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
@@ -579,6 +582,7 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
 #endif  // DEBUG
 
   space->InitializePage(page);
+  heap_->NotifyNormalPageCreated(page);
   return page;
 }
 
@@ -589,9 +593,9 @@ ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space) {
       AllocateUninitializedChunk(space, size, NOT_EXECUTABLE,
                                  PageSize::kRegular);
   if (!chunk_info) return nullptr;
-  return new (chunk_info->start) ReadOnlyPage(
-      isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
-      chunk_info->area_end, std::move(chunk_info->reservation));
+  return new (chunk_info->start)
+      ReadOnlyPage(heap_, space, chunk_info->size, chunk_info->area_start,
+                   chunk_info->area_end, std::move(chunk_info->reservation));
 }
 
 std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping>
@@ -610,13 +614,14 @@ LargePage* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
   if (!chunk_info) return nullptr;
 
   LargePage* page = new (chunk_info->start) LargePage(
-      isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
+      heap_, space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
   if (page->executable()) RegisterExecutableMemoryChunk(page);
 #endif  // DEBUG
 
+  heap_->NotifyLargePageCreated(page);
   return page;
 }
 
@@ -694,10 +699,10 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
   const Address code_area = start + code_area_offset;
   const Address post_guard_page = start + chunk_size - guard_size;
 
-  bool jitless = isolate_->jitless();
+  bool jitless = heap_->isolate()->jitless();
 
   if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
-    DCHECK(isolate_->RequiresCodeRange());
+    DCHECK(heap_->isolate()->RequiresCodeRange());
     // Commit the header, from start to pre-code guard page.
     // We have to commit it as executable becase otherwise we'll not be able
     // to change permissions to anything else.

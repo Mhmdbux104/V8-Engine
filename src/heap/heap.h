@@ -97,6 +97,7 @@ class HeapObjectsFilter;
 class HeapStats;
 class Isolate;
 class JSFinalizationRegistry;
+class LargePage;
 class LinearAllocationArea;
 class LocalEmbedderHeapTracer;
 class LocalHeap;
@@ -1682,6 +1683,16 @@ class Heap {
     return (current_gc_flags_ & kReduceMemoryFootprintMask) != 0;
   }
 
+  // Return the normal or large page that contains this address, if it is owned
+  // by this heap, otherwise a nullptr.
+  inline MemoryChunk* LookupPageContaining(Address addr) const;
+
+  // Insert and remove normal and large pages that are owned by this heap.
+  void NotifyNormalPageCreated(Page* page);
+  void NotifyNormalPageDestroyed(Page* page);
+  void NotifyLargePageCreated(LargePage* page);
+  void NotifyLargePageDestroyed(LargePage* page);
+
  private:
   class AllocationTrackerForDebugging;
 
@@ -2337,6 +2348,12 @@ class Heap {
   std::unique_ptr<LocalEmbedderHeapTracer> local_embedder_heap_tracer_;
   std::unique_ptr<AllocationTrackerForDebugging>
       allocation_tracker_for_debugging_;
+
+  // Normal and large pages owned by this heap are stored here, to be used
+  // during conservative stack scanning.
+  std::unordered_set<Page*> normal_pages_;
+  std::set<LargePage*> large_pages_;
+  mutable base::Mutex pages_mutex_;
 
   // This object controls virtual space reserved for code on the V8 heap. This
   // is only valid for 64-bit architectures where kRequiresCodeRange.

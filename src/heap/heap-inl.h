@@ -645,6 +645,28 @@ uintptr_t Heap::code_page_collection_memory_modification_scope_depth() {
   return local_heap->code_page_collection_memory_modification_scope_depth_;
 }
 
+inline MemoryChunk* Heap::LookupPageContaining(Address addr) const {
+  base::MutexGuard guard(&pages_mutex_);
+  BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(addr);
+  if (auto it = normal_pages_.find(static_cast<Page*>(chunk));
+      it != normal_pages_.end()) {
+    // The chunk is a normal page.
+    DCHECK_LE(chunk->address(), addr);
+    DCHECK_GT(chunk->area_end(), addr);
+    if (chunk->Contains(addr)) return *it;
+  } else if (auto it = large_pages_.upper_bound(static_cast<LargePage*>(chunk));
+             it != large_pages_.begin()) {
+    // The chunk could be inside a large page.
+    DCHECK_IMPLIES(it != large_pages_.end(), addr < (*it)->address());
+    auto* large_page = *std::next(it, -1);
+    DCHECK_NOT_NULL(large_page);
+    DCHECK_LE(large_page->address(), addr);
+    if (large_page->Contains(addr)) return large_page;
+  }
+  // Not found in any page.
+  return nullptr;
+}
+
 CodeSpaceMemoryModificationScope::~CodeSpaceMemoryModificationScope() {
   if (heap_->write_protect_code_memory()) {
     heap_->decrement_code_space_memory_modification_scope_depth();

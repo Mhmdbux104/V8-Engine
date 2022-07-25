@@ -5716,7 +5716,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 
   // Set up memory allocator.
   memory_allocator_.reset(
-      new MemoryAllocator(isolate_, code_page_allocator, MaxReserved()));
+      new MemoryAllocator(this, code_page_allocator, MaxReserved()));
 
   mark_compact_collector_.reset(new MarkCompactCollector(this));
 
@@ -7597,6 +7597,38 @@ CppClassNamesAsHeapObjectNameScope::CppClassNamesAsHeapObjectNameScope(
 
 CppClassNamesAsHeapObjectNameScope::~CppClassNamesAsHeapObjectNameScope() =
     default;
+
+void Heap::NotifyNormalPageCreated(Page* page) {
+  DCHECK(page);
+  base::MutexGuard guard(&pages_mutex_);
+  auto result = normal_pages_.insert(page);
+  USE(result);
+  DCHECK(result.second);
+}
+
+void Heap::NotifyNormalPageDestroyed(Page* page) {
+  DCHECK(page);
+  base::MutexGuard guard(&pages_mutex_);
+  auto size = normal_pages_.erase(page);
+  USE(size);
+  DCHECK_EQ(1u, size);
+}
+
+void Heap::NotifyLargePageCreated(LargePage* page) {
+  DCHECK(page);
+  base::MutexGuard guard(&pages_mutex_);
+  auto result = large_pages_.insert(page);
+  USE(result);
+  DCHECK(result.second);
+}
+
+void Heap::NotifyLargePageDestroyed(LargePage* page) {
+  DCHECK(page);
+  base::MutexGuard guard(&pages_mutex_);
+  auto size = large_pages_.erase(page);
+  USE(size);
+  DCHECK_EQ(1u, size);
+}
 
 }  // namespace internal
 }  // namespace v8
