@@ -1093,8 +1093,10 @@ void CodeDataContainer::CodeDataContainerVerify(Isolate* isolate) {
 #ifdef V8_EXTERNAL_CODE_SPACE
       // kind and builtin_id() getters are not available on CodeDataContainer
       // when external code space is not enabled.
-      CHECK_EQ(code().kind(), kind());
-      CHECK_EQ(code().builtin_id(), builtin_id());
+      if (!V8_REMOVE_BUILTINS_CODE_OBJECTS || !is_off_heap_trampoline()) {
+        CHECK_EQ(code().kind(), kind());
+        CHECK_EQ(code().builtin_id(), builtin_id());
+      }
 #endif  // V8_EXTERNAL_CODE_SPACE
       CHECK_EQ(code().code_data_container(kAcquireLoad), *this);
 
@@ -1547,7 +1549,7 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
 
       bool is_compiled = latin1_code.IsCodeT();
       if (is_compiled) {
-        CHECK_EQ(FromCodeT(CodeT::cast(latin1_code)).builtin_id(),
+        CHECK_EQ(CodeT::cast(latin1_code).builtin_id(),
                  Builtin::kRegExpExperimentalTrampoline);
         CHECK_EQ(uc16_code, latin1_code);
 
