@@ -348,6 +348,7 @@ class Graph {
       : operations_(graph_zone, initial_capacity),
         bound_blocks_(graph_zone),
         all_blocks_(graph_zone),
+        op_to_block_(initial_capacity, graph_zone),
         graph_zone_(graph_zone),
         source_positions_(graph_zone) {}
 
@@ -355,6 +356,7 @@ class Graph {
   void Reset() {
     operations_.Reset();
     bound_blocks_.clear();
+    op_to_block_.clear();
     source_positions_.Reset();
     next_block_ = 0;
   }
@@ -396,6 +398,22 @@ class Graph {
   }
 
   OpIndex Index(const Operation& op) const { return operations_.Index(op); }
+
+  void SetBlockForOp(BlockIndex block, OpIndex op) {
+    if (V8_UNLIKELY(op_to_block_.size() <= op.id())) {
+      op_to_block_.resize(op.id());
+    }
+    op_to_block_[op.id()] = block;
+  }
+
+  BlockIndex GetBlockIndexForOp(OpIndex op) {
+    DCHECK_LT(op.id(), op_to_block_.size());
+    return op_to_block_[op.id()];
+  }
+  BlockIndex GetBlockIndexForOp(const Operation& op) {
+    DCHECK_LT(Index(op).id(), op_to_block_.size());
+    return op_to_block_[Index(op).id()];
+  }
 
   OperationStorageSlot* Allocate(size_t slot_count) {
     return operations_.Allocate(slot_count);
@@ -466,6 +484,10 @@ class Graph {
   void Finalize(Block* block) {
     DCHECK(!block->end_.valid());
     block->end_ = next_operation_index();
+    // Upading mapping from Operations to Blocks for the Operations in {block}.
+    for (const Operation& op : operations(*block)) {
+      SetBlockForOp(block->index(), Index(op));
+    }
   }
 
   OpIndex next_operation_index() const { return operations_.EndIndex(); }
@@ -608,6 +630,7 @@ class Graph {
   OperationBuffer operations_;
   ZoneVector<Block*> bound_blocks_;
   ZoneVector<Block*> all_blocks_;
+  ZoneVector<BlockIndex> op_to_block_;
   size_t next_block_ = 0;
   Zone* graph_zone_;
   GrowingSidetable<SourcePosition> source_positions_;
