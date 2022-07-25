@@ -1384,6 +1384,11 @@ void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
 #ifdef ENABLE_DISASSEMBLER
       Code::cast(*code).Disassemble(nullptr, stream, isolate_);
 #endif
+    } else if (V8_REMOVE_BUILTINS_CODE_OBJECTS &&
+               code->IsCodeDataContainer(cage_base)) {
+#ifdef ENABLE_DISASSEMBLER
+      // TODO(ishell): support disassembling of Code-less builtins.
+#endif
     } else {
       BytecodeArray::cast(*code).Disassemble(stream);
     }
@@ -2230,12 +2235,15 @@ void V8FileLogger::UpdateIsLogging(bool value) {
   isolate_->UpdateLogObjectRelocation();
 }
 
-void ExistingCodeLogger::LogCodeObject(Object object) {
+void ExistingCodeLogger::LogCodeObject(AbstractCode object) {
   HandleScope scope(isolate_);
-  Handle<AbstractCode> abstract_code(AbstractCode::cast(object), isolate_);
+  Handle<AbstractCode> abstract_code(object, isolate_);
   CodeTag tag = CodeTag::kStub;
   const char* description = "Unknown code from before profiling";
-  switch (abstract_code->kind(isolate_)) {
+  PtrComprCageBase cage_base(isolate_);
+  // We are not supposed to log code creation events for builtin code objects.
+  DCHECK(!object.IsCodeDataContainer(cage_base));
+  switch (abstract_code->kind(cage_base)) {
     case CodeKind::INTERPRETED_FUNCTION:
     case CodeKind::TURBOFAN:
     case CodeKind::BASELINE:
@@ -2251,17 +2259,31 @@ void ExistingCodeLogger::LogCodeObject(Object object) {
       break;
     case CodeKind::BYTECODE_HANDLER:
       description =
-          isolate_->builtins()->name(abstract_code->GetCode().builtin_id());
+          isolate_->builtins()->name(abstract_code->builtin_id(cage_base));
       tag = CodeTag::kBytecodeHandler;
       break;
     case CodeKind::BUILTIN:
-      if (Code::cast(object).is_interpreter_trampoline_builtin() &&
-          ToCodeT(Code::cast(object)) !=
+      // TODO(ishell): enable this block once we stop creating builtin
+      // trampoline Code objects.
+      if ((false) && V8_REMOVE_BUILTINS_CODE_OBJECTS) {
+        // When V8_REMOVE_BUILTINS_CODE_OBJECTS is enabled we don't create Code
+        // objects for regular builtins, so if we ever see a BUILTIN Code
+        // object then it must be a manually created trampoline for
+        // InterpreterEntryTrampoline builtin because of enabled
+        // --interpreted-frames-native-stack flag.
+        // We log this later using LogCompiledFunctions.
+        DCHECK(FLAG_interpreted_frames_native_stack);
+        DCHECK(abstract_code->is_interpreter_trampoline_builtin(cage_base));
+        DCHECK_NE(abstract_code->ToCodeT(cage_base),
+                  *BUILTIN_CODE(isolate_, InterpreterEntryTrampoline));
+        return;
+      }
+      if (abstract_code->is_interpreter_trampoline_builtin(cage_base) &&
+          abstract_code->ToCodeT(cage_base) !=
               *BUILTIN_CODE(isolate_, InterpreterEntryTrampoline)) {
         return;
       }
-      description =
-          isolate_->builtins()->name(abstract_code->GetCode().builtin_id());
+      description = Builtins::name(abstract_code->builtin_id(cage_base));
       tag = CodeTag::kBuiltin;
       break;
     case CodeKind::WASM_FUNCTION:
@@ -2296,20 +2318,28 @@ void ExistingCodeLogger::LogCodeObjects() {
   Heap* heap = isolate_->heap();
   HeapObjectIterator iterator(heap);
   DisallowGarbageCollection no_gc;
+  PtrComprCageBase cage_base(isolate_);
   for (HeapObject obj = iterator.Next(); !obj.is_null();
        obj = iterator.Next()) {
-    if (obj.IsCode()) LogCodeObject(obj);
-    if (obj.IsBytecodeArray()) LogCodeObject(obj);
+    InstanceType instance_type = obj.map(cage_base).instance_type();
+    if (InstanceTypeChecker::IsCode(instance_type) ||
+        InstanceTypeChecker::IsBytecodeArray(instance_type)) {
+      LogCodeObject(AbstractCode::cast(obj));
+    }
   }
 }
 
 void ExistingCodeLogger::LogBuiltins() {
+  if (V8_REMOVE_BUILTINS_CODE_OBJECTS) return;
   Builtins* builtins = isolate_->builtins();
   DCHECK(builtins->is_initialized());
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
-    Code code = FromCodeT(builtins->code(builtin));
-    LogCodeObject(code);
+    CodeT code = builtins->code(builtin);
+    AbstractCode abstract_code = V8_REMOVE_BUILTINS_CODE_OBJECTS
+                                     ? AbstractCode::cast(code)
+                                     : AbstractCode::cast(FromCodeT(code));
+    LogCodeObject(abstract_code);
   }
 }
 
