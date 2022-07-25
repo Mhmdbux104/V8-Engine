@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384651a1_96acd496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-07-25T08:10:38Z",
+      "side": 1,
+      "message": "PTAL, we can land once the tests are removed upstream: https://crrev.com/c/3779887\n\nI\u0027ll flip the flag on by default in a standalone CL.",
+      "revId": "8f0ebfa43f027da3c2a09b16a76bf65030d684d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
