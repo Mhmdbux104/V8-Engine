@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284efbe8_616aed47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T21:50:07Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a485c27_c61cfbcb",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T21:50:07Z",
+      "side": 1,
+      "message": "Would it make sense for `FindBasePtrForMarking` to be a method of `Heap` instead of `mark_compact_collector`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 57,
+        "endLine": 29,
+        "endChar": 78
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7169970b_c93bc12d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T21:50:07Z",
+      "side": 1,
+      "message": "`LookupChunkContainingAddress` since it returns a MemoryChunk?",
+      "range": {
+        "startLine": 1688,
+        "startChar": 22,
+        "endLine": 1688,
+        "endChar": 42
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65aac3f0_4614b379",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T21:50:07Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 14
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8beb8c96_7cf9422f",
+        "filename": "test/unittests/heap/marking-inner-pointer-resolution-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T21:50:07Z",
+      "side": 1,
+      "message": "Nit: a test containing both large and normal pages where finding the object means the algorithm searched among the right set of pages? (compared to having only a single non-empty set)",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 6
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
