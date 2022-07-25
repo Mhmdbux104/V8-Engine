@@ -1604,8 +1604,49 @@ void MaglevGraphBuilder::VisitTestInstanceOf() {
 
 MAGLEV_UNIMPLEMENTED_BYTECODE(TestIn)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToName)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToNumber)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToNumeric)
+
+void MaglevGraphBuilder::VisitToNumber() {
+  // ToNumber <slot>
+  ValueNode* value = GetAccumulatorTagged();
+  FeedbackSlot slot = GetSlotOperand(0);
+  switch (broker()->GetFeedbackForBinaryOperation(
+      compiler::FeedbackSource(feedback(), slot))) {
+    case BinaryOperationHint::kSignedSmall:
+    case BinaryOperationHint::kSignedSmallInputs:
+      AddNewNode<CheckSmi>({value});
+      break;
+    case BinaryOperationHint::kNumber:
+      SetAccumulator(AddNewNode<ToNumberOrNumericWhereHintIsNumber>(
+          {value}, Object::Conversion::kToNumber));
+      break;
+    default:
+      SetAccumulator(AddNewNode<ToNumberOrNumeric>(
+          {GetContext(), value}, Object::Conversion::kToNumber));
+      break;
+  }
+}
+void MaglevGraphBuilder::VisitToNumeric() {
+  // ToNumeric <slot>
+  ValueNode* value = GetAccumulatorTagged();
+  FeedbackSlot slot = GetSlotOperand(0);
+  switch (broker()->GetFeedbackForBinaryOperation(
+      compiler::FeedbackSource(feedback(), slot))) {
+    case BinaryOperationHint::kSignedSmall:
+    case BinaryOperationHint::kSignedSmallInputs:
+      AddNewNode<CheckSmi>({value});
+      break;
+    case BinaryOperationHint::kNumber:
+    case BinaryOperationHint::kBigInt:
+      SetAccumulator(AddNewNode<ToNumberOrNumericWhereHintIsNumber>(
+          {value}, Object::Conversion::kToNumeric));
+      break;
+    default:
+      SetAccumulator(AddNewNode<ToNumberOrNumeric>(
+          {GetContext(), value}, Object::Conversion::kToNumeric));
+      break;
+  }
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToObject)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToString)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CreateRegExpLiteral)

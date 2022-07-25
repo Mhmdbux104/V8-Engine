@@ -111,6 +111,7 @@ class MaglevGraphVerifier {
       case Opcode::kTestUndetectable:
       case Opcode::kTestTypeOf:
       case Opcode::kThrowReferenceErrorIfHole:
+      case Opcode::kToNumberOrNumericWhereHintIsNumber:
       case Opcode::kReturn:
         DCHECK_EQ(node->input_count(), 1);
         CheckValueInputIs(node, 0, ValueRepresentation::kTagged);
@@ -150,6 +151,7 @@ class MaglevGraphVerifier {
       // TODO(victorgomes): Can we check that second input is a Smi?
       case Opcode::kStoreTaggedFieldWithWriteBarrier:
       case Opcode::kLoadNamedGeneric:
+      case Opcode::kToNumberOrNumeric:
         DCHECK_EQ(node->input_count(), 2);
         CheckValueInputIs(node, 0, ValueRepresentation::kTagged);
         CheckValueInputIs(node, 1, ValueRepresentation::kTagged);
