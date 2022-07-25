@@ -135,6 +135,23 @@
       "message": "ptal.\n\nI think this solution is relatively clean and simple, but let me know if you there\u0027s a better way.",
       "revId": "55c43065e0451854504b62a9a30456a0111a157f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b2af04_fbf5aada",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-25T07:02:56Z",
+      "side": 1,
+      "message": "Nit: I think we can use DCHECK_NOT_NULL() instead.",
+      "revId": "55c43065e0451854504b62a9a30456a0111a157f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
