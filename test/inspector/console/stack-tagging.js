@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-async-stack-tagging-api
-
 const { session, contextGroup, Protocol } = InspectorTest.start('Stack tagging API works');
 
 session.setupScriptMap();

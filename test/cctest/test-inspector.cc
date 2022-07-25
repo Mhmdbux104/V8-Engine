@@ -256,7 +256,6 @@ TEST(NoConsoleAPIForUntrustedClient) {
 }
 
 TEST(ApiCreatedTasksAreCleanedUp) {
-  i::FLAG_experimental_async_stack_tagging_api = true;
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope handle_scope(isolate);
