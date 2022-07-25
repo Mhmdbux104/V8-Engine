@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66355e9_55f81c1e",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-25T13:34:58Z",
+      "side": 1,
+      "message": "\"Just\" the really large change in Blink",
+      "parentUuid": "a1f527c4_25d61ae5",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1af12dbe_287b8bbb",
@@ -135,6 +159,24 @@
       "writtenOn": "2022-07-22T11:57:34Z",
       "side": 1,
       "message": "Can we move it to internal::?",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f1b2ab_23770af2",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-25T13:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af12dbe_287b8bbb",
       "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ece4c5_3e0ab581",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-25T13:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f19d1a_933bac78",
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "790587e2_af8cecdb",
@@ -187,6 +247,30 @@
       "writtenOn": "2022-07-22T12:00:47Z",
       "side": 1,
       "message": "leftover?",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 56
+      },
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37569ebd_66702866",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-25T13:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790587e2_af8cecdb",
       "range": {
         "startLine": 377,
         "startChar": 2,
