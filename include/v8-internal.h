@@ -228,6 +228,10 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
               "The minimum reservation size for a sandbox must be larger than "
               "the pointer compression cage contained within it.");
 
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_COMPRESS_POINTERS
+
 // The size of the virtual memory reservation for an external pointer table.
 // This determines the maximum number of entries in a table. Using a maximum
 // size allows omitting bounds checks on table accesses if the indices are
@@ -236,19 +240,18 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
 static const size_t kExternalPointerTableReservationSize = 128 * MB;
 
 // The maximum number of entries in an external pointer table.
-static const size_t kMaxSandboxedExternalPointers =
+static const size_t kMaxExternalPointers =
     kExternalPointerTableReservationSize / kApiSystemPointerSize;
 
 // The external pointer table indices stored in HeapObjects as external
 // pointers are shifted to the left by this amount to guarantee that they are
 // smaller than the maximum table size.
 static const uint32_t kExternalPointerIndexShift = 8;
-static_assert((1 << (32 - kExternalPointerIndexShift)) ==
-                  kMaxSandboxedExternalPointers,
+static_assert((1 << (32 - kExternalPointerIndexShift)) == kMaxExternalPointers,
               "kExternalPointerTableReservationSize and "
               "kExternalPointerIndexShift don't match");
 
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
 // A ExternalPointerHandle represents a (opaque) reference to an external
 // pointer that can be stored inside the sandbox. A ExternalPointerHandle has
@@ -321,19 +324,31 @@ constexpr uint64_t kExternalPointerTagShift = 48;
 // distinguish shared from non-shared tags.
 // These tags must have 8 zeros and 8 ones, see comment above.
 // New entries should be added with state "sandboxed".
-#define SHARED_EXTERNAL_POINTER_TAGS(V)                              \
-  V(kWaiterQueueNodeTag,            unsandboxed, 0b1100000000111111) \
-  V(kExternalStringResourceTag,     unsandboxed, 0b1100000001011111) \
-  V(kExternalStringResourceDataTag, unsandboxed, 0b1100000001101111)
+#define SHARED_EXTERNAL_POINTER_TAGS(V)                               \
+  V(kExternalStringResourceTag,      unsandboxed, 0b1100000001011111) \
+  V(kExternalStringResourceDataTag,  unsandboxed, 0b1100000001101111)
 
 constexpr uint64_t kSharedExternalObjectMask = MAKE_TAG(0b1100000000000000);
 constexpr uint64_t kSharedExternalObjectTag  = MAKE_TAG(0b1100000000000000);
 
+// External pointers that use the external pointer table when compressing
+// pointers to ease alignment restrictions, regardless of whether the sandbox is
+// enabled.
+#define IF_COMPRESS_POINTERS_SHARED_EXTERNAL_POINTER_TAGS(V)          \
+  V(kWaiterQueueNodeTag,                          0b1100000000111111)
+
 // When the sandbox is enabled, external pointers marked as "sandboxed" above
-// use the external pointer table (i.e. are sandboxed). This allows a gradual
-// rollout of external pointer sandboxing. If V8_SANDBOXED_EXTERNAL_POINTERS is
-// defined, all external pointers are sandboxed. If the sandbox is off, no
-// external pointers are sandboxed.
+// use the external pointer table with a non-null tag (i.e. are sandboxed). This
+// allows a gradual rollout of external pointer sandboxing. If
+// V8_SANDBOXED_EXTERNAL_POINTERS is defined, all external pointers are
+// sandboxed.
+//
+// If the sandbox is off and pointer compression is on, external pointers in
+// IF_COMPRESSING_POINTERS_EXTERNAL_POINTER_TAGS above use the external pointer
+// table.
+//
+// If the sandbox is off and pointer compression is also off, no external
+// pointers are sandboxed with per-type tags.
 #define sandboxed(X) MAKE_TAG(X)
 #define unsandboxed(X) kUnsandboxedExternalPointerTag
 #if defined(V8_SANDBOXED_EXTERNAL_POINTERS)
@@ -343,6 +358,13 @@ constexpr uint64_t kSharedExternalObjectTag  = MAKE_TAG(0b1100000000000000);
 #else
 #define EXTERNAL_POINTER_TAG_ENUM(Name, State, Bits) Name = unsandboxed(Bits),
 #endif
+#ifdef V8_COMPRESS_POINTERS
+#define COMPRESS_POINTERS_EXTERNAL_POINTER_TAG_ENUM(Name, Bits) \
+  Name = sandboxed(Bits),
+#else
+#define COMPRESS_POINTERS_EXTERNAL_POINTER_TAG_ENUM(Name, Bits) \
+  Name = unsandboxed(Bits),
+#endif
 
 enum ExternalPointerTag : uint64_t {
   kExternalPointerNullTag =         MAKE_TAG(0b0000000000000000),
@@ -351,6 +373,8 @@ enum ExternalPointerTag : uint64_t {
 
   EXTERNAL_POINTER_TAGS(EXTERNAL_POINTER_TAG_ENUM)
   SHARED_EXTERNAL_POINTER_TAGS(EXTERNAL_POINTER_TAG_ENUM)
+  IF_COMPRESS_POINTERS_SHARED_EXTERNAL_POINTER_TAGS(
+    COMPRESS_POINTERS_EXTERNAL_POINTER_TAG_ENUM)
 };
 
 // clang-format on
@@ -383,12 +407,15 @@ V8_INLINE static constexpr bool IsSharedExternalPointerType(
                 !IsSharedExternalPointerType(Tag));
 
 SHARED_EXTERNAL_POINTER_TAGS(CHECK_SHARED_EXTERNAL_POINTER_TAGS)
+IF_COMPRESS_POINTERS_SHARED_EXTERNAL_POINTER_TAGS(
+    CHECK_SHARED_EXTERNAL_POINTER_TAGS)
 EXTERNAL_POINTER_TAGS(CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS)
 
 #undef CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS
 #undef CHECK_SHARED_EXTERNAL_POINTER_TAGS
 
 #undef SHARED_EXTERNAL_POINTER_TAGS
+#undef IF_COMPRESS_POINTERS_SHARED_EXTERNAL_POINTER_TAGS
 #undef EXTERNAL_POINTER_TAGS
 
 // {obj} must be the raw tagged pointer representation of a HeapObject
@@ -471,7 +498,7 @@ class Internals {
       kIsolateFastCCallCallerPcOffset + kApiSystemPointerSize;
   static const int kIsolateLongTaskStatsCounterOffset =
       kIsolateFastApiCallTargetOffset + kApiSystemPointerSize;
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
   static const int kIsolateExternalPointerTableOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateSharedExternalPointerTableAddressOffset =
