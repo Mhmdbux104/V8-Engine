@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "15400307ac8c2bb7168952be43a16a6861cd8c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f617742d_ef99fd20",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-25T09:41:41Z",
+      "side": 1,
+      "message": "CheckHeapObject? Or is this not necessary?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 53,
+        "endLine": 1330,
+        "endChar": 63
+      },
+      "revId": "15400307ac8c2bb7168952be43a16a6861cd8c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0c107c_eb2b1f07",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-25T09:41:41Z",
+      "side": 1,
+      "message": "this is a bit of a scary overload, kind of looks like \"store to register index\". Maybe keep `iterator_.GetRegisterOperand(operand_index)` visible in VisitGetSuperConstructor to keep this unambiguous? Or rename this helper (e.g. StoreRegisterOperand)",
+      "range": {
+        "startLine": 524,
+        "startChar": 7,
+        "endLine": 524,
+        "endChar": 20
+      },
+      "revId": "15400307ac8c2bb7168952be43a16a6861cd8c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
