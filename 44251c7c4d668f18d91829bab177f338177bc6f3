@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85dd8eb1_f8a54a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T18:23:05Z",
+      "side": 1,
+      "message": "The next CL in the chain (see the upper right hand \"Relation chain\" CL list) actually enables the indirection for WaiterQueueNodes, this CL is purely about lifting out the table for ease of review. The plan is to land the two CLs back-to-back.\n\n\u003e Instead, it might be better (at least for now, until we have more use cases) to force all code that wants to use the table outside of the sandbox to access it directly, like the WaiterQueueNodes are already doing.\n\n+1 to this idea, that was also my intention with this CL. I\u0027ll also add a comment to that effect.\n\nI ended up enabling the tag for the WaiterQueueNode because of the GC marked bit, which kExternalPointerNullTag doesn\u0027t have. I suppose we need a separate tag to enforce that something *shouldn\u0027t* be going into the pointer table?",
+      "parentUuid": "4f27e962_0d922247",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6498970f_8a1e8a9b",
         "filename": "include/v8-internal.h",
         "patchSetId": 5
