@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f82b01_229bb1d4",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-25T13:25:23Z",
+      "side": 1,
+      "message": "We could use the same node as well, but properties would be `OpProperties::JSCall | OpProperties::DeferredCall();`. Which is maybe a good reason not to join these two nodes?\nWe could also call `ToNumberOrNumericWithDeferredCall`?",
+      "range": {
+        "startLine": 1673,
+        "startChar": 6,
+        "endLine": 1673,
+        "endChar": 40
+      },
+      "revId": "ce4d6776777a063f3d839e62d310a22ed736570e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
