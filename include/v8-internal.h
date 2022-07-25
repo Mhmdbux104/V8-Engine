@@ -228,6 +228,10 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
               "The minimum reservation size for a sandbox must be larger than "
               "the pointer compression cage contained within it.");
 
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_COMPRESS_POINTERS
+
 // The size of the virtual memory reservation for an external pointer table.
 // This determines the maximum number of entries in a table. Using a maximum
 // size allows omitting bounds checks on table accesses if the indices are
@@ -236,19 +240,18 @@ static_assert(kSandboxMinimumReservationSize > kPtrComprCageReservationSize,
 static const size_t kExternalPointerTableReservationSize = 128 * MB;
 
 // The maximum number of entries in an external pointer table.
-static const size_t kMaxSandboxedExternalPointers =
+static const size_t kMaxExternalPointers =
     kExternalPointerTableReservationSize / kApiSystemPointerSize;
 
 // The external pointer table indices stored in HeapObjects as external
 // pointers are shifted to the left by this amount to guarantee that they are
 // smaller than the maximum table size.
 static const uint32_t kExternalPointerIndexShift = 8;
-static_assert((1 << (32 - kExternalPointerIndexShift)) ==
-                  kMaxSandboxedExternalPointers,
+static_assert((1 << (32 - kExternalPointerIndexShift)) == kMaxExternalPointers,
               "kExternalPointerTableReservationSize and "
               "kExternalPointerIndexShift don't match");
 
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
 // A ExternalPointerHandle represents a (opaque) reference to an external
 // pointer that can be stored inside the sandbox. A ExternalPointerHandle has
@@ -360,12 +363,25 @@ constexpr uint64_t kAllExternalPointerTypeTags[] = {
 // shared external pointer table associated with that Isolate, where they can
 // be accessed from multiple threads at the same time. The objects referenced
 // in this way must therefore always be thread-safe.
+<<<<<<< HEAD
 #define SHARED_EXTERNAL_POINTER_TAGS(V)                        \
   V(kFirstSharedTag,                      unsandboxed, TAG(0)) \
   V(kWaiterQueueNodeTag,                  unsandboxed, TAG(0)) \
   V(kExternalStringResourceTag,           unsandboxed, TAG(1)) \
   V(kExternalStringResourceDataTag,       unsandboxed, TAG(2)) \
   V(kLastSharedTag,                       unsandboxed, TAG(2))
+=======
+// The second most significant bit indicates that a tag is shared. If we ever
+// can't afford to reserve the bit to indicate shared tags, the only invariant
+// is that kSharedExternalObjectMask and kSharedExternalObjectTag can
+// distinguish shared from non-shared tags.
+// These tags must have 8 zeros and 8 ones, see comment above.
+// New entries should be added with state "sandboxed".
+#define SHARED_EXTERNAL_POINTER_TAGS(V)                              \
+  V(kWaiterQueueNodeTag,            unsandboxed, 0b1100000000111111) \
+  V(kExternalStringResourceTag,     unsandboxed, 0b1100000001011111) \
+  V(kExternalStringResourceDataTag, unsandboxed, 0b1100000001101111)
+>>>>>>> 4c0cb17fa7 (Always sandbox waiter queue nodes)
 
 // External pointers using these tags are kept in a per-Isolate external
 // pointer table and can only be accessed when this Isolate is active.
@@ -539,7 +555,7 @@ class Internals {
       kIsolateFastCCallCallerPcOffset + kApiSystemPointerSize;
   static const int kIsolateLongTaskStatsCounterOffset =
       kIsolateFastApiCallTargetOffset + kApiSystemPointerSize;
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
   static const int kIsolateExternalPointerTableOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateSharedExternalPointerTableAddressOffset =
