@@ -56,6 +56,30 @@
       },
       "revId": "8265e171ff5c99108a2bd35c5f9fb36474dc29df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f65139c_d55498ce",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-25T09:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "995dc547_92fa1bf0",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 80
+      },
+      "revId": "8265e171ff5c99108a2bd35c5f9fb36474dc29df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
