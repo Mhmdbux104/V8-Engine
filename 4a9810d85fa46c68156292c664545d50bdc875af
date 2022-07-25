@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d24058_c89a9f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2022-07-25T23:40:53Z",
+      "side": 1,
+      "message": "BTW, third_party/google_benchmark/README.v8 has a linger reference to checkout_google_benchmark.",
+      "revId": "4a9810d85fa46c68156292c664545d50bdc875af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
