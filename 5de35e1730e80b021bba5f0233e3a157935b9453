@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e391e9_e021f334",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-25T10:49:10Z",
+      "side": 1,
+      "message": "It probably should, but I trust the preprocessor more than the linker (esp. with symbol visibility etc)",
+      "parentUuid": "a8e1bc20_4984fd8f",
+      "range": {
+        "startLine": 1628,
+        "startChar": 6,
+        "endLine": 1628,
+        "endChar": 28
+      },
+      "revId": "5de35e1730e80b021bba5f0233e3a157935b9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0502c105_928b3ea4",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 15
