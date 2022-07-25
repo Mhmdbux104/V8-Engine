@@ -22,6 +22,30 @@
       },
       "revId": "0edc9811641a5e57caa238c76aabbfa4a2efc112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84dd5a9f_1cb06c2e",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-25T09:04:43Z",
+      "side": 1,
+      "message": "Please, check that I understood correctly what you meant. :-)",
+      "parentUuid": "0a10addd_a042b871",
+      "range": {
+        "startLine": 305,
+        "startChar": 47,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "0edc9811641a5e57caa238c76aabbfa4a2efc112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
