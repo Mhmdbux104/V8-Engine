@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f4ef26_3a5e5a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T23:23:51Z",
+      "side": 1,
+      "message": "So I can\u0027t use the null tag because the \"black allocation\" scheme requires the marked bit to be set. It\u0027s fine to do this at the call sites for WaiterQueueNode explicitly currently, but it feels kludgy.",
+      "parentUuid": "85dd8eb1_f8a54a66",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6498970f_8a1e8a9b",
         "filename": "include/v8-internal.h",
         "patchSetId": 5
@@ -49,6 +67,24 @@
       "writtenOn": "2022-07-25T08:38:31Z",
       "side": 1,
       "message": "I think this probably needs to stay `V8_ENABLE_SANDBOX` since we don\u0027t want to use sandboxing for all the other external pointers (which will soon be switched to `sandboxed`)",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f36175_dd2eee03",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6498970f_8a1e8a9b",
       "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38217536_2e4ded74",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b4f003_f5abdcff",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01f06ba8_8bded28b",
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bb5251_7a2e07a4",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f06ba8_8bded28b",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea5bf545_ea9987f9",
@@ -100,6 +172,24 @@
       "writtenOn": "2022-07-25T08:38:31Z",
       "side": 1,
       "message": "Will 4KB work for systems with larger page sizes (I think M1-based Macs have 16KB pages)? I think it\u0027d cause this DCHECK to fail: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d72;drc\u003d8adc9cb73b65f12d089dabbad06a9fb7446e478f",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e862db2e_f14f52a3",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-25T23:23:51Z",
+      "side": 1,
+      "message": "Ah good catch, bumped to 16.",
+      "parentUuid": "ea5bf545_ea9987f9",
       "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
