@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f27e962_0d922247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-25T08:38:31Z",
+      "side": 1,
+      "message": "Nice! Is this CL already supposed to enable the pointer table indirection for the WaiterQueueNodes? From what I can tell, those are still behind sandbox macros, so shouldn\u0027t be using the table just yet: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-atomics-synchronization.cc;l\u003d49\n\nIn general, we need to figure out how we want to enable the pointer table indirection when the sandbox is not active. The external pointer accessor code is currently behind V8_ENABLE_SANDBOX: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-inl.h so marking entries as sandboxed won\u0027t cause them to use the table. We could put the code behind V8_COMPRESS_POINTERS, then introduce some kind of `always_sandboxed` macro (in addition to `unsandboxed` and `sandboxed`), But I\u0027m not sure that\u0027s the right approach. The ability to enable/disable the table indirection per tag was only meant for the transition period, until all external pointers are sandboxed.\nInstead, it might be better (at least for now, until we have more use cases) to force all code that wants to use the table outside of the sandbox to access it directly, like the WaiterQueueNodes are already doing (e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-atomics-synchronization.cc;l\u003d49), instead of using those accessors. When the sandbox is not enabled, all tags will be the null tag (kExternalPointerNullTag), and so the compiler should be able to remove the type check completely, saving a few instructions. WDYT?",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6498970f_8a1e8a9b",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-25T08:38:31Z",
+      "side": 1,
+      "message": "I think this probably needs to stay `V8_ENABLE_SANDBOX` since we don\u0027t want to use sandboxing for all the other external pointers (which will soon be switched to `sandboxed`)",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b4f003_f5abdcff",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-25T08:38:31Z",
+      "side": 1,
+      "message": "Now that you\u0027re here, I\u0027m wondering if we can just drop this `COMPRESS_POINTERS_HISTOGRAM_LIST` macro and always include the external_pointers_count histogram. I think it\u0027s cheap enough and e.g. Wasm histograms, which would be behind V8_ENABLE_WEBASSEMBLY, are also always enabled.",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f06ba8_8bded28b",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-25T08:38:31Z",
+      "side": 1,
+      "message": "Nit: Maybe \"objects outside the V8 heap\" or so?",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5bf545_ea9987f9",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-25T08:38:31Z",
+      "side": 1,
+      "message": "Will 4KB work for systems with larger page sizes (I think M1-based Macs have 16KB pages)? I think it\u0027d cause this DCHECK to fail: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d72;drc\u003d8adc9cb73b65f12d089dabbad06a9fb7446e478f",
+      "revId": "44251c7c4d668f18d91829bab177f338177bc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
