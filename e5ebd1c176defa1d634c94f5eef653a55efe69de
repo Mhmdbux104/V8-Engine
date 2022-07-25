@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f15598_a973e99a",
+        "filename": "include/cppgc/liveness-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-25T13:35:28Z",
+      "side": 1,
+      "message": "This was resolved in a different CL now.",
+      "parentUuid": "c8522cde_e4eaa7a1",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "e5ebd1c176defa1d634c94f5eef653a55efe69de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1f527c4_25d61ae5",
