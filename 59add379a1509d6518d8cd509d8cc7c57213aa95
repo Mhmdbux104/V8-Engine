@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c145401d_c947da81",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-25T23:17:14Z",
+      "side": 1,
+      "message": "I\u0027d still like your thoughts on better-documenting why this function uses all three of BigInt, int64_t, and double (from my original comment).",
+      "parentUuid": "b971c357_e6b5e86d",
+      "revId": "59add379a1509d6518d8cd509d8cc7c57213aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "377a5e41_0688a5da",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
