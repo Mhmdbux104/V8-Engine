@@ -309,7 +309,8 @@ constexpr uint64_t kExternalPointerTagShift = 48;
   V(kCallHandlerInfoJsCallbackTag,   unsandboxed, 0b1000000011111110) \
   V(kAccessorInfoGetterTag,          unsandboxed, 0b1000000100111111) \
   V(kAccessorInfoJsGetterTag,        unsandboxed, 0b1000000101011111) \
-  V(kAccessorInfoSetterTag,          unsandboxed, 0b1000000101101111)
+  V(kAccessorInfoSetterTag,          unsandboxed, 0b1000000101101111) \
+  V(kWasmInternalFunctionTag,          sandboxed, 0b1000000101110111)
 
 // Shared external pointers are owned by the shared Isolate and stored in the
 // shared external pointer table associated with that Isolate, where they can
