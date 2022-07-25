@@ -273,6 +273,7 @@ class CodeDataContainer : public HeapObject {
   friend Factory;
   friend FactoryBase<Factory>;
   friend FactoryBase<LocalFactory>;
+  friend class CodeLookupResult;
 
   OBJECT_CONSTRUCTORS(CodeDataContainer, HeapObject);
 };
@@ -927,6 +928,7 @@ class CodeLookupResult {
   // It's not safe to be used from GC because conversion to Code might perform
   // a map check.
   inline Code ToCode() const;
+  inline Code ToCodeForPrinting() const;
 
   // Helper method, coverts the successful lookup result to CodeT object.
   // It's not safe to be used from GC because conversion to CodeT might perform
@@ -1044,6 +1046,7 @@ class AbstractCode : public HeapObject {
   inline bool IsCodeT(PtrComprCageBase cage_base) const;
   inline bool IsBytecodeArray(PtrComprCageBase cage_base) const;
 
+  inline Code ToCode(PtrComprCageBase cage_base);
   inline CodeT ToCodeT(PtrComprCageBase cage_base);
 
   inline Code GetCode();

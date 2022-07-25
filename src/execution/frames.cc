@@ -597,6 +597,11 @@ CodeLookupResult StackFrame::LookupCodeT() const {
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
                            CodeLookupResult lookup_result) const {
+  if (lookup_result.IsCodeDataContainer()) {
+    // When iterating PCs on the stack there's no need to process embedded
+    // builtins' since they are not movable.
+    return;
+  }
   Code holder = lookup_result.ToCode();
   Address old_pc = ReadPC(pc_address);
   DCHECK(ReadOnlyHeap::Contains(holder) ||
@@ -619,6 +624,31 @@ void StackFrame::SetReturnAddressLocationResolver(
   DCHECK_NULL(return_address_location_resolver_);
   return_address_location_resolver_ = resolver;
 }
+
+namespace {
+
+template <typename CodeOrCodeT>
+inline StackFrame::Type ComputeBuiltinFrameType(CodeOrCodeT code) {
+  if (code.is_interpreter_trampoline_builtin() ||
+      // Frames for baseline entry trampolines on the stack are still
+      // interpreted frames.
+      code.is_baseline_trampoline_builtin()) {
+    return StackFrame::INTERPRETED;
+  }
+  if (code.is_baseline_leave_frame_builtin()) {
+    return StackFrame::BASELINE;
+  }
+  if (code.is_turbofanned()) {
+    // TODO(bmeurer): We treat frames for BUILTIN Code objects as
+    // OptimizedFrame for now (all the builtins with JavaScript
+    // linkage are actually generated with TurboFan currently, so
+    // this is sound).
+    return StackFrame::TURBOFAN;
+  }
+  return StackFrame::BUILTIN;
+}
+
+}  // namespace
 
 StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
                                          State* state) {
@@ -681,24 +711,13 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       switch (lookup_result.kind()) {
         case CodeKind::BUILTIN: {
           if (StackFrame::IsTypeMarker(marker)) break;
-          CodeT code_obj = lookup_result.ToCodeT();
-          if (code_obj.is_interpreter_trampoline_builtin() ||
-              // Frames for baseline entry trampolines on the stack are still
-              // interpreted frames.
-              code_obj.is_baseline_trampoline_builtin()) {
-            return INTERPRETED;
+          // We can't use lookup_result.ToCodeT() because we might in the
+          // middle of GC.
+          if (lookup_result.IsCodeDataContainer()) {
+            return ComputeBuiltinFrameType(
+                CodeT::cast(lookup_result.code_data_container()));
           }
-          if (code_obj.is_baseline_leave_frame_builtin()) {
-            return BASELINE;
-          }
-          if (code_obj.is_turbofanned()) {
-            // TODO(bmeurer): We treat frames for BUILTIN Code objects as
-            // OptimizedFrame for now (all the builtins with JavaScript
-            // linkage are actually generated with TurboFan currently, so
-            // this is sound).
-            return TURBOFAN;
-          }
-          return BUILTIN;
+          return ComputeBuiltinFrameType(lookup_result.code());
         }
         case CodeKind::BASELINE:
           return BASELINE;
@@ -1357,10 +1376,10 @@ Code StubFrame::unchecked_code() const {
 }
 
 int StubFrame::LookupExceptionHandlerInTable() {
-  Code code = LookupCode();
+  CodeLookupResult code = LookupCodeT();
   DCHECK(code.is_turbofanned());
   DCHECK_EQ(code.kind(), CodeKind::BUILTIN);
-  HandlerTable table(code);
+  HandlerTable table(code.ToCodeT());
   int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
   return table.LookupReturn(pc_offset);
 }
@@ -1926,7 +1945,7 @@ int TurbofanFrame::LookupExceptionHandlerInTable(
   // to use FrameSummary to find the corresponding code offset in unoptimized
   // code to perform prediction there.
   DCHECK_NULL(prediction);
-  Code code = LookupCode();
+  CodeT code = LookupCodeT().ToCodeT();
   HandlerTable table(code);
   int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
   DCHECK_NULL(data);  // Data is not used and will not return a value.
@@ -1946,7 +1965,7 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
   DCHECK(is_optimized());
 
   JSFunction opt_function = function();
-  Code code = FromCodeT(opt_function.code());
+  CodeT code = opt_function.code();
 
   // The code object may have been replaced by lazy deoptimization. Fall
   // back to a slow search in this case to find the original optimized
@@ -1955,7 +1974,7 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
     CodeLookupResult lookup_result =
         isolate()->heap()->GcSafeFindCodeForInnerPointer(pc());
     CHECK(lookup_result.IsFound());
-    code = lookup_result.ToCode();
+    code = lookup_result.ToCodeT();
   }
   DCHECK(!code.is_null());
   DCHECK(CodeKindCanDeoptimize(code.kind()));
