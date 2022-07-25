@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3651c74_501d473b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-25T15:40:53Z",
+      "side": 1,
+      "message": "I guess we could move this into `for(:phis){}` if we\u0027d make sure we have a valid/not-valid live-range until we\u0027ve allocated phis? Or perhaps a different getter (phis/all_phis() or live_phis()/phis())",
+      "revId": "d0f10df94a99b82b9a57c6ee5e8fff57bb40912b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
