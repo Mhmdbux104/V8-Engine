@@ -520,6 +520,11 @@ class MaglevGraphBuilder {
     current_interpreter_frame_.set(target, value);
   }
 
+  template <typename NodeT>
+  void StoreRegister(int operand_index, NodeT* value) {
+    StoreRegister(iterator_.GetRegisterOperand(operand_index), value);
+  }
+
   CheckpointedInterpreterState GetLatestCheckpointedState() {
     if (!latest_checkpointed_state_) {
       latest_checkpointed_state_.emplace(
