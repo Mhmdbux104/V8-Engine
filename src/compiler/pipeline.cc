@@ -3326,6 +3326,10 @@ void Pipeline::GenerateCodeForWasmFunction(
       pipeline.Run<WasmGCOptimizationPhase>(module);
       pipeline.RunPrintAndVerify(WasmGCOptimizationPhase::phase_name(), true);
     }
+  }
+
+  // typed_funcref uses AssertNotNull nodes.
+  if (FLAG_experimental_wasm_typed_funcref) {
     pipeline.Run<WasmGCLoweringPhase>();
     pipeline.RunPrintAndVerify(WasmGCLoweringPhase::phase_name(), true);
   }
