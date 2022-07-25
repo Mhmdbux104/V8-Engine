@@ -95,13 +95,14 @@ struct LivenessAnalyzer : AnalyzerBase {
   }
 };
 
+enum class VisitOrder { kNatural, kDominator };
+
 template <class Analyzer, class Assembler>
 class OptimizationPhase {
  private:
   struct Impl;
 
  public:
-  enum class VisitOrder { kNatural, kDominator };
   static void Run(Graph* input, Zone* phase_zone,
                   VisitOrder visit_order = VisitOrder::kNatural) {
     Impl phase{*input, phase_zone, visit_order};
@@ -179,12 +180,14 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
 
   template <bool trace_reduction>
   void VisitBlock(const Block& input_block) {
+    assembler.EnterBlock(input_block);
     current_input_block = &input_block;
     if constexpr (trace_reduction) {
       std::cout << PrintAsBlockHeader{input_block} << "\n";
     }
     if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
       if constexpr (trace_reduction) TraceBlockUnreachable();
+      assembler.ExitBlock(input_block);
       return;
     }
     assembler.current_block()->SetDeferred(input_block.IsDeferred());
@@ -226,6 +229,7 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
       }
       op_mapping[index.id()] = new_index;
     }
+    assembler.ExitBlock(input_block);
     if constexpr (trace_reduction) TraceBlockFinished();
   }
 
