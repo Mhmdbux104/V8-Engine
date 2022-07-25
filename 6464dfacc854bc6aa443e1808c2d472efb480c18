@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5325a16_e5d7238c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-25T16:20:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee446a82_3a52bef0",
+      "range": {
+        "startLine": 1614,
+        "startChar": 30,
+        "endLine": 1614,
+        "endChar": 48
+      },
+      "revId": "6464dfacc854bc6aa443e1808c2d472efb480c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cec9d3d_5c8560aa",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d703e75b_1c2d5e10",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-25T16:20:04Z",
+      "side": 1,
+      "message": "I forgot this! Thanks!",
+      "parentUuid": "2cec9d3d_5c8560aa",
+      "range": {
+        "startLine": 2084,
+        "startChar": 21,
+        "endLine": 2084,
+        "endChar": 39
+      },
+      "revId": "6464dfacc854bc6aa443e1808c2d472efb480c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e61c98_3bb1e654",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-25T14:16:01Z",
       "side": 1,
       "message": "also here -- which maybe is an interesting point, it might be better to eager deopt for JSReceiver in the HintIsNumber case so that we know that we\u0027re not calling into user code (which could, e.g. invalidate protectors and maps)",
+      "range": {
+        "startLine": 2130,
+        "startChar": 40,
+        "endLine": 2130,
+        "endChar": 58
+      },
+      "revId": "6464dfacc854bc6aa443e1808c2d472efb480c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12ea499_1971c88d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-25T16:20:04Z",
+      "side": 1,
+      "message": "Using eager deopt and calling the node: CheckNumber.",
+      "parentUuid": "29e61c98_3bb1e654",
       "range": {
         "startLine": 2130,
         "startChar": 40,
