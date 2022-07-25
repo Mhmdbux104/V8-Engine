@@ -97,6 +97,30 @@
       },
       "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1408196a_5b1832d0",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-25T11:42:25Z",
+      "side": 1,
+      "message": "`MarkingVisitorBase` doesn\u0027t know whether it\u0027s concurrent or not and so it shouldn\u0027t call into `ConcurrentMarkingVisitorUtility` directly. It\u0027s ok to leave this as is.",
+      "parentUuid": "7edcc05f_80a155f0",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "65649780668603e6fa18ab66577a3be119ae3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
