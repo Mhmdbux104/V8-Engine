@@ -191,6 +191,8 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     auto op_range = input_graph.operations(input_block);
     for (auto it = op_range.begin(); it != op_range.end(); ++it) {
       const Operation& op = *it;
+      DCHECK_EQ(input_graph.GetBlockIndexForOp(input_graph.Index(op)),
+                input_block.index());
       OpIndex index = it.Index();
       if (V8_UNLIKELY(!input_graph.source_positions().empty())) {
         assembler.SetCurrentSourcePosition(
