@@ -2071,6 +2071,92 @@ void TestTypeOf::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ bind(&done);
 }
 
+void ToNumber::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(value_input());
+  DefineSameAsFirst(vreg_state, this);
+}
+void ToNumber::GenerateCode(MaglevCodeGenState* code_gen_state,
+                            const ProcessingState& state) {
+  Label done;
+  Register value = ToRegister(value_input());
+  // If {value} is a Smi or a HeapNumber, we're done.
+  __ JumpIfSmi(value, &done);
+  __ CompareRoot(FieldOperand(value, HeapObject::kMapOffset),
+                 RootIndex::kHeapNumberMap);
+  // Otherwise call builtin in deferred code.
+  JumpToDeferredIf(
+      not_equal, code_gen_state,
+      [](MaglevCodeGenState* code_gen_state, Label* return_label,
+         Register value, ToNumber* node) {
+        {
+          RegisterSnapshot snapshot = node->register_snapshot();
+          // {{value}} does not need to be saved, since it is also the
+          // return value.
+          snapshot.live_registers.clear(value);
+          SaveRegisterStateForCall save_register_state(code_gen_state,
+                                                       snapshot);
+          __ Move(kContextRegister, code_gen_state->native_context().object());
+          __ Move(NonNumberToNumberDescriptor::GetRegisterParameter(
+                      NonNumberToNumberDescriptor::kInput),
+                  value);
+          __ CallBuiltin(Builtin::kNonNumberToNumber);
+          if (value != kReturnRegister0) {
+            // Set return value.
+            __ Move(value, kReturnRegister0);
+          }
+          save_register_state.DefineSafepoint();
+        }
+        __ jmp(return_label);
+      },
+      value, this);
+  __ bind(&done);
+}
+
+void ToNumeric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(value_input());
+  DefineSameAsFirst(vreg_state, this);
+}
+void ToNumeric::GenerateCode(MaglevCodeGenState* code_gen_state,
+                             const ProcessingState& state) {
+  Label done;
+  Register value = ToRegister(value_input());
+  // If {value} is a Smi, a HeapNumber or a BigInt, we're done.
+  __ JumpIfSmi(value, &done);
+  __ CompareRoot(FieldOperand(value, HeapObject::kMapOffset),
+                 RootIndex::kHeapNumberMap);
+  __ j(equal, &done);
+  __ LoadMap(kScratchRegister, value);
+  __ cmpw(FieldOperand(kScratchRegister, Map::kInstanceTypeOffset),
+          Immediate(BIGINT_TYPE));
+  // Otherwise call builtin in deferred code.
+  JumpToDeferredIf(
+      not_equal, code_gen_state,
+      [](MaglevCodeGenState* code_gen_state, Label* return_label,
+         Register value, ToNumeric* node) {
+        {
+          RegisterSnapshot snapshot = node->register_snapshot();
+          // {{value}} does not need to be saved, since it is also the
+          // return value.
+          snapshot.live_registers.clear(value);
+          SaveRegisterStateForCall save_register_state(code_gen_state,
+                                                       snapshot);
+          __ Move(kContextRegister, code_gen_state->native_context().object());
+          __ Move(NonNumberToNumericDescriptor::GetRegisterParameter(
+                      NonNumberToNumericDescriptor::kInput),
+                  value);
+          __ CallBuiltin(Builtin::kNonNumberToNumeric);
+          if (value != kReturnRegister0) {
+            // Set return value.
+            __ Move(value, kReturnRegister0);
+          }
+          save_register_state.DefineSafepoint();
+        }
+        __ jmp(return_label);
+      },
+      value, this);
+  __ bind(&done);
+}
+
 void ChangeInt32ToFloat64::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);

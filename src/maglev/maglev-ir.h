@@ -152,6 +152,8 @@ class CompactInterpreterFrameState;
   V(TestInstanceOf)               \
   V(TestUndetectable)             \
   V(TestTypeOf)                   \
+  V(ToNumeric)                    \
+  V(ToNumber)                     \
   CONSTANT_VALUE_NODE_LIST(V)     \
   INT32_OPERATIONS_NODE_LIST(V)   \
   FLOAT64_OPERATIONS_NODE_LIST(V) \
@@ -1644,6 +1646,36 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
 
  private:
   interpreter::TestTypeOfFlags::LiteralFlag literal_;
+};
+
+class ToNumber : public FixedInputValueNodeT<1, ToNumber> {
+  using Base = FixedInputValueNodeT<1, ToNumber>;
+
+ public:
+  explicit ToNumber(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+
+  Input& value_input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class ToNumeric : public FixedInputValueNodeT<1, ToNumeric> {
+  using Base = FixedInputValueNodeT<1, ToNumeric>;
+
+ public:
+  explicit ToNumeric(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+
+  Input& value_input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {

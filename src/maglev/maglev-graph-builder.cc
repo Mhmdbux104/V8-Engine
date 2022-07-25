@@ -1604,8 +1604,38 @@ void MaglevGraphBuilder::VisitTestInstanceOf() {
 
 MAGLEV_UNIMPLEMENTED_BYTECODE(TestIn)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToName)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToNumber)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ToNumeric)
+
+void MaglevGraphBuilder::VisitToNumber() {
+  // ToNumber <slot>
+  FeedbackSlot slot = GetSlotOperand(0);
+  switch (broker()->GetFeedbackForBinaryOperation(
+      compiler::FeedbackSource(feedback(), slot))) {
+    case BinaryOperationHint::kSignedSmall:
+    case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kNumber:
+      // Do nothing, since value is already in the accumulator.
+      break;
+    default:
+      ValueNode* value = GetAccumulatorTagged();
+      SetAccumulator(AddNewNode<ToNumber>({value}));
+  }
+}
+void MaglevGraphBuilder::VisitToNumeric() {
+  // ToNumeric <slot>
+  FeedbackSlot slot = GetSlotOperand(0);
+  switch (broker()->GetFeedbackForBinaryOperation(
+      compiler::FeedbackSource(feedback(), slot))) {
+    case BinaryOperationHint::kSignedSmall:
+    case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kNumber:
+      // Do nothing, since value is already in the accumulator.
+      break;
+    default:
+      ValueNode* value = GetAccumulatorTagged();
+      SetAccumulator(AddNewNode<ToNumeric>({value}));
+  }
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToObject)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ToString)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CreateRegExpLiteral)
