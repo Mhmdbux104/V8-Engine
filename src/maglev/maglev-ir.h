@@ -116,45 +116,47 @@ class CompactInterpreterFrameState;
   V(RootConstant)                   \
   V(SmiConstant)
 
-#define VALUE_NODE_LIST(V)        \
-  V(Call)                         \
-  V(Construct)                    \
-  V(CreateEmptyArrayLiteral)      \
-  V(CreateArrayLiteral)           \
-  V(CreateShallowArrayLiteral)    \
-  V(CreateObjectLiteral)          \
-  V(CreateShallowObjectLiteral)   \
-  V(CreateFunctionContext)        \
-  V(CreateClosure)                \
-  V(FastCreateClosure)            \
-  V(InitialValue)                 \
-  V(LoadTaggedField)              \
-  V(LoadDoubleField)              \
-  V(LoadGlobal)                   \
-  V(LoadNamedGeneric)             \
-  V(SetNamedGeneric)              \
-  V(DefineNamedOwnGeneric)        \
-  V(StoreInArrayLiteralGeneric)   \
-  V(GetKeyedGeneric)              \
-  V(SetKeyedGeneric)              \
-  V(DefineKeyedOwnGeneric)        \
-  V(Phi)                          \
-  V(RegisterInput)                \
-  V(CheckedSmiTag)                \
-  V(CheckedSmiUntag)              \
-  V(CheckedInternalizedString)    \
-  V(ChangeInt32ToFloat64)         \
-  V(Float64Box)                   \
-  V(CheckedFloat64Unbox)          \
-  V(LogicalNot)                   \
-  V(ToBooleanLogicalNot)          \
-  V(TaggedEqual)                  \
-  V(TestInstanceOf)               \
-  V(TestUndetectable)             \
-  V(TestTypeOf)                   \
-  CONSTANT_VALUE_NODE_LIST(V)     \
-  INT32_OPERATIONS_NODE_LIST(V)   \
-  FLOAT64_OPERATIONS_NODE_LIST(V) \
+#define VALUE_NODE_LIST(V)              \
+  V(Call)                               \
+  V(Construct)                          \
+  V(CreateEmptyArrayLiteral)            \
+  V(CreateArrayLiteral)                 \
+  V(CreateShallowArrayLiteral)          \
+  V(CreateObjectLiteral)                \
+  V(CreateShallowObjectLiteral)         \
+  V(CreateFunctionContext)              \
+  V(CreateClosure)                      \
+  V(FastCreateClosure)                  \
+  V(InitialValue)                       \
+  V(LoadTaggedField)                    \
+  V(LoadDoubleField)                    \
+  V(LoadGlobal)                         \
+  V(LoadNamedGeneric)                   \
+  V(SetNamedGeneric)                    \
+  V(DefineNamedOwnGeneric)              \
+  V(StoreInArrayLiteralGeneric)         \
+  V(GetKeyedGeneric)                    \
+  V(SetKeyedGeneric)                    \
+  V(DefineKeyedOwnGeneric)              \
+  V(Phi)                                \
+  V(RegisterInput)                      \
+  V(CheckedSmiTag)                      \
+  V(CheckedSmiUntag)                    \
+  V(CheckedInternalizedString)          \
+  V(ChangeInt32ToFloat64)               \
+  V(Float64Box)                         \
+  V(CheckedFloat64Unbox)                \
+  V(LogicalNot)                         \
+  V(ToBooleanLogicalNot)                \
+  V(TaggedEqual)                        \
+  V(TestInstanceOf)                     \
+  V(TestUndetectable)                   \
+  V(TestTypeOf)                         \
+  V(ToNumberOrNumeric)                  \
+  V(ToNumberOrNumericWhereHintIsNumber) \
+  CONSTANT_VALUE_NODE_LIST(V)           \
+  INT32_OPERATIONS_NODE_LIST(V)         \
+  FLOAT64_OPERATIONS_NODE_LIST(V)       \
   GENERIC_OPERATIONS_NODE_LIST(V)
 
 #define GAP_MOVE_NODE_LIST(V) \
@@ -1644,6 +1646,50 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
 
  private:
   interpreter::TestTypeOfFlags::LiteralFlag literal_;
+};
+
+class ToNumberOrNumeric : public FixedInputValueNodeT<2, ToNumberOrNumeric> {
+  using Base = FixedInputValueNodeT<2, ToNumberOrNumeric>;
+
+ public:
+  explicit ToNumberOrNumeric(uint64_t bitfield, Object::Conversion mode)
+      : Base(bitfield), mode_(mode) {}
+
+  // The implementation currently calls runtime.
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  Input& context() { return Node::input(0); }
+  Input& value_input() { return Node::input(1); }
+  Object::Conversion mode() const { return mode_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const Object::Conversion mode_;
+};
+
+class ToNumberOrNumericWhereHintIsNumber
+    : public FixedInputValueNodeT<1, ToNumberOrNumericWhereHintIsNumber> {
+  using Base = FixedInputValueNodeT<1, ToNumberOrNumericWhereHintIsNumber>;
+
+ public:
+  explicit ToNumberOrNumericWhereHintIsNumber(uint64_t bitfield,
+                                              Object::Conversion mode)
+      : Base(bitfield), mode_(mode) {}
+
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+
+  Input& value_input() { return Node::input(0); }
+  Object::Conversion mode() const { return mode_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const Object::Conversion mode_;
 };
 
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
