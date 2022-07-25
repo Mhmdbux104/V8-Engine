@@ -29,7 +29,6 @@ namespace v8 {
 namespace internal {
 
 class Heap;
-class Isolate;
 class ReadOnlyPage;
 
 // ----------------------------------------------------------------------------
@@ -177,7 +176,7 @@ class MemoryAllocator {
   V8_EXPORT_PRIVATE static base::AddressRegion ComputeDiscardMemoryArea(
       Address addr, size_t size);
 
-  V8_EXPORT_PRIVATE MemoryAllocator(Isolate* isolate,
+  V8_EXPORT_PRIVATE MemoryAllocator(Heap* heap,
                                     v8::PageAllocator* code_page_allocator,
                                     size_t max_capacity);
 
@@ -370,7 +369,7 @@ class MemoryAllocator {
   }
 #endif  // DEBUG
 
-  Isolate* isolate_;
+  Heap* heap_;
 
   // Page allocator used for allocating data pages. Depending on the
   // configuration it may be a page allocator instance provided by
