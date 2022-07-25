@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2222cb7e_a0185c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-25T12:37:23Z",
+      "side": 1,
+      "message": "Checking numbers of the perf bots:\n- Epic: 450k more code (0.35%)\n- Photoshop: 646k less code (also 0.35%)\n- Unity: 30.6k more code (0.08%)\n\nNo observable effect on compilation speed or execution performance.\n\nSo there seem to be situations where we can avoid spilling and save code size, and other situations where we now need a REX prefix byte for using the upper registers. Overall this looks fine, as a next step we could look into prefering lower registers if available.",
+      "revId": "c1d5c1c5aa972933523c57f910488bf12655dea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
