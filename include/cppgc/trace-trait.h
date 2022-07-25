@@ -12,6 +12,7 @@
 
 namespace cppgc {
 
+class RootVisitor;
 class Visitor;
 
 namespace internal {
@@ -32,6 +33,8 @@ struct TraceTraitImpl;
  * \param object The object to invoke tracing on.
  */
 using TraceCallback = void (*)(Visitor* visitor, const void* object);
+
+using TraceRootCallback = void (*)(RootVisitor&, const void* object);
 
 /**
  * Describes how to trace an object, i.e., how to visit all Oilpan-relevant

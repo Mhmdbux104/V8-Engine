@@ -84,7 +84,7 @@ using LocalizedCrossThreadPersistent = internal::BasicCrossThreadPersistent<
     T, internal::StrongCrossThreadPersistentPolicy,
     internal::KeepLocationPolicy, internal::DisabledCheckingPolicy>;
 
-class RootVisitor final : public VisitorBase {
+class RootVisitor final : public RootVisitorBase {
  public:
   RootVisitor() = default;
 
@@ -101,7 +101,7 @@ class RootVisitor final : public VisitorBase {
  protected:
   void VisitRoot(const void* t, TraceDescriptor desc,
                  const SourceLocation&) final {
-    desc.callback(this, desc.base_object_payload);
+    desc.callback(nullptr, desc.base_object_payload);
   }
   void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback callback,
                      const void* object, const SourceLocation&) final {
@@ -747,7 +747,7 @@ TEST_F(PersistentTest, TraceStrong) {
   {
     GCed::trace_call_count = 0;
     RootVisitor v;
-    GetRegion<Persistent>(heap).Trace(&v);
+    GetRegion<Persistent>(heap).Iterate(v);
     EXPECT_EQ(kItems, GCed::trace_call_count);
     EXPECT_EQ(kItems, GetRegion<Persistent>(heap).NodesInUse());
   }
@@ -758,7 +758,7 @@ TEST_F(PersistentTest, TraceStrong) {
     vec[kItems / 4].Clear();
     vec[kItems - 1].Clear();
     RootVisitor v;
-    GetRegion<Persistent>(heap).Trace(&v);
+    GetRegion<Persistent>(heap).Iterate(v);
     EXPECT_EQ(kItems - 4, GCed::trace_call_count);
     EXPECT_EQ(kItems - 4, GetRegion<Persistent>(heap).NodesInUse());
   }
@@ -766,7 +766,7 @@ TEST_F(PersistentTest, TraceStrong) {
     GCed::trace_call_count = 0;
     vec.clear();
     RootVisitor v;
-    GetRegion<Persistent>(heap).Trace(&v);
+    GetRegion<Persistent>(heap).Iterate(v);
     EXPECT_EQ(0u, GCed::trace_call_count);
     EXPECT_EQ(0u, GetRegion<Persistent>(heap).NodesInUse());
   }
@@ -781,7 +781,7 @@ TEST_F(PersistentTest, TraceWeak) {
   }
   GCed::trace_call_count = 0;
   RootVisitor v;
-  GetRegion<WeakPersistent>(heap).Trace(&v);
+  GetRegion<WeakPersistent>(heap).Iterate(v);
   const auto& callbacks = v.WeakCallbacks();
   EXPECT_EQ(kItems, callbacks.size());
   EXPECT_EQ(kItems, GetRegion<WeakPersistent>(heap).NodesInUse());
@@ -927,7 +927,7 @@ TEST_F(PersistentTest, LocalizedPersistent) {
 
 namespace {
 
-class ExpectingLocationVisitor final : public VisitorBase {
+class ExpectingLocationVisitor final : public RootVisitorBase {
  public:
   explicit ExpectingLocationVisitor(const SourceLocation& expected_location)
       : expected_loc_(expected_location) {}
@@ -960,7 +960,7 @@ TEST_F(PersistentTest, PersistentTraceLocation) {
 #endif  // !CCPPGC_SUPPORTS_SOURCE_LOCATION
     LocalizedPersistent<GCed> p = gced;
     ExpectingLocationVisitor visitor(expected_loc);
-    visitor.TraceRootForTesting(p, p.Location());
+    visitor.Trace(p);
   }
 }
 
