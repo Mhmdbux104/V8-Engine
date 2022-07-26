@@ -350,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a0fbd16_2bc56272",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T19:31:33Z",
+      "side": 1,
+      "message": "I think it\u0027s useful either way.",
+      "parentUuid": "2c5c793a_3d5c9dc1",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 14
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8beb8c96_7cf9422f",
         "filename": "test/unittests/heap/marking-inner-pointer-resolution-unittest.cc",
         "patchSetId": 2
