@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9fbc7c54162ae9517d48fcb9e4c9b31e7635deb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1665c31b_b343b711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-26T15:26:38Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "9fbc7c54162ae9517d48fcb9e4c9b31e7635deb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f84cbb0_edf22ac6",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-26T15:26:38Z",
+      "side": 1,
+      "message": "What about?\n```\nMachineRepresentation default_repr \u003d std::is_same_v\u003cdecltype(reg), Register\u003e\n                                          ? MachineRepresentation::kTagged\n                                          : MachineRepresentation::kFloat64;\n\nMachineRepresentation mach_repr \u003d node \u003d\u003d nullptr\n                                          ? default_repr\n                                          : node-\u003eGetMachineRepresentation();\n```\nSo we have the _correct_ representation. Wdyt?",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1501,
+        "endChar": 76
+      },
+      "revId": "9fbc7c54162ae9517d48fcb9e4c9b31e7635deb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
