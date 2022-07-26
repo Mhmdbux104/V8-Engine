@@ -7,6 +7,7 @@
 
 #include "src/base/logging.h"
 #include "src/common/globals.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/concurrent-allocator-inl.h"
 #include "src/heap/heap-allocator.h"
 #include "src/heap/large-spaces.h"
@@ -168,6 +169,7 @@ AllocationResult HeapAllocator::AllocateRaw(int size_in_bytes,
                                             AllocationType type,
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment) {
+  // AllocationResult res;
   switch (type) {
     case AllocationType::kYoung:
       return AllocateRaw<AllocationType::kYoung>(size_in_bytes, origin,
@@ -178,6 +180,8 @@ AllocationResult HeapAllocator::AllocateRaw(int size_in_bytes,
     case AllocationType::kCode:
       return AllocateRaw<AllocationType::kCode>(size_in_bytes, origin,
                                                 alignment);
+      // printf("HeapAllocator::AllocateRaw --- res = 0x%lx\n",
+      // res.ToAddress()); return res;
     case AllocationType::kMap:
       return AllocateRaw<AllocationType::kMap>(size_in_bytes, origin,
                                                alignment);

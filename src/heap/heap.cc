@@ -3114,7 +3114,10 @@ static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
   switch (alignment) {
     case kTaggedAligned:
-      return 0;
+      if (V8_COMPRESS_POINTERS_8GB_BOOL)
+        return kDoubleSize - kTaggedSize;
+      else
+        return 0;
     case kDoubleAligned:
     case kDoubleUnaligned:
       return kDoubleSize - kTaggedSize;
@@ -3125,7 +3128,8 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 
 // static
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
-  if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
+  if ((V8_COMPRESS_POINTERS_8GB_BOOL || alignment == kDoubleAligned) &&
+      (address & kDoubleAlignmentMask) != 0)
     return kTaggedSize;
   if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)
     return kDoubleSize - kTaggedSize;  // No fill if double is always aligned.

@@ -2146,7 +2146,11 @@ TEST(TestAlignedOverAllocation) {
   // page and empty free list.
   heap::AbandonCurrentlyFreeMemory(heap->old_space());
   // Allocate a dummy object to properly set up the linear allocation info.
-  AllocationResult dummy = heap->old_space()->AllocateRawUnaligned(kTaggedSize);
+  AllocationResult dummy =
+      V8_COMPRESS_POINTERS_8GB_BOOL
+          ? heap->old_space()->AllocateRawAligned(kTaggedSize, kTaggedAligned)
+          : heap->old_space()->AllocateRawUnaligned(kTaggedSize);
+
   CHECK(!dummy.IsFailure());
   heap->CreateFillerObjectAt(dummy.ToObjectChecked().address(), kTaggedSize);
 

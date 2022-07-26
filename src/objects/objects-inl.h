@@ -1011,6 +1011,10 @@ AllocationAlignment HeapObject::RequiredAlignment(Map map) {
 
 bool HeapObject::CheckRequiredAlignment(PtrComprCageBase cage_base) const {
   AllocationAlignment alignment = HeapObject::RequiredAlignment(map(cage_base));
+  // if (Heap::GetFillToAlign(address(), alignment))
+  //   printf("HeapObject::CheckRequiredAlignment --- addr = 0x%lX; align =
+  //   %d\n",
+  //          address(), alignment);
   CHECK_EQ(0, Heap::GetFillToAlign(address(), alignment));
   return true;
 }

@@ -960,6 +960,7 @@ Node* CodeAssembler::Projection(int index, Node* value) {
 TNode<HeapObject> CodeAssembler::OptimizedAllocate(
     TNode<IntPtrT> size, AllocationType allocation,
     AllowLargeObjects allow_large_objects) {
+  Comment("=== OptimizedAllocate ===");
   return UncheckedCast<HeapObject>(raw_assembler()->OptimizedAllocate(
       size, allocation, allow_large_objects));
 }

@@ -2370,6 +2370,8 @@ IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag(2);
 
+  Comment("=== CreateObjectLiteral clone ===");
+
   Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred);
   // No feedback, so handle it as a slow case.
   GotoIf(IsUndefined(feedback_vector), &if_not_fast_clone);
@@ -2381,6 +2383,7 @@ IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
 
   BIND(&if_fast_clone);
   {
+    Comment("=== fast clone ===");
     // If we can do a fast clone do the fast-path in CreateShallowObjectLiteral.
     ConstructorBuiltinsAssembler constructor_assembler(state());
     TNode<HeapObject> result = constructor_assembler.CreateShallowObjectLiteral(
@@ -2391,6 +2394,7 @@ IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
 
   BIND(&if_not_fast_clone);
   {
+    Comment("=== slow clone ===");
     // If we can't do a fast clone, call into the runtime.
     TNode<ObjectBoilerplateDescription> object_boilerplate_description =
         CAST(LoadConstantPoolEntryAtOperandIndex(0));

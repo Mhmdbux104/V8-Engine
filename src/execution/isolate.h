@@ -39,6 +39,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/debug-objects.h"
 #include "src/objects/js-objects.h"
+#include "src/roots/roots.h"
 #include "src/runtime/runtime.h"
 #include "src/utils/allocation.h"
 

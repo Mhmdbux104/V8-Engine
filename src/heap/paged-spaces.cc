@@ -371,6 +371,7 @@ Page* PagedSpaceBase::Expand() {
   Page* page = heap()->memory_allocator()->AllocatePage(
       MemoryAllocator::AllocationMode::kRegular, this, executable());
   if (page == nullptr) return nullptr;
+  // printf("PagedSpaceBase::Expand --- page = 0x%lx\n", page->address());
   ConcurrentAllocationMutex guard(this);
   AddPage(page);
   Free(page->area_start(), page->area_size(),

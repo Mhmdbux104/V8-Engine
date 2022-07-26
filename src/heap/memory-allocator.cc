@@ -380,6 +380,9 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
       // first.
       ZapBlock(base, MemoryChunkLayout::CodePageGuardStartOffset(), kZapValue);
       // Now zap object area.
+      // printf("MemoryAllocator::AllocateUninitializedChunk --- base = 0x%lx;
+      // start = 0x%lx\n",
+      //   base, base + MemoryChunkLayout::ObjectStartOffsetInCodePage());
       ZapBlock(base + MemoryChunkLayout::ObjectStartOffsetInCodePage(),
                area_size, kZapValue);
     } else {

@@ -7,6 +7,7 @@
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
@@ -36,8 +37,13 @@ template <AllocationType allocation>
 Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumber() {
   static_assert(HeapNumber::kSize <= kMaxRegularHeapObjectSize);
   Map map = read_only_roots().heap_number_map();
-  HeapObject result = AllocateRawWithImmortalMap(HeapNumber::kSize, allocation,
-                                                 map, kDoubleUnaligned);
+  HeapObject result =
+      V8_COMPRESS_POINTERS_8GB_BOOL
+          ? AllocateRawWithImmortalMap(HeapNumber::kSize, allocation, map,
+                                       kTaggedAligned)
+          : AllocateRawWithImmortalMap(HeapNumber::kSize, allocation, map,
+                                       kDoubleUnaligned);
+
   return handle(HeapNumber::cast(result), isolate());
 }
 
@@ -216,8 +222,15 @@ Handle<ByteArray> FactoryBase<Impl>::NewByteArray(int length,
   }
   if (length == 0) return impl()->empty_byte_array();
   int size = ByteArray::SizeFor(length);
-  HeapObject result = AllocateRawWithImmortalMap(
-      size, allocation, read_only_roots().byte_array_map());
+  // HeapObject result = AllocateRawWithImmortalMap(
+  //     size, allocation, read_only_roots().byte_array_map());
+  HeapObject result =
+      V8_COMPRESS_POINTERS_8GB_BOOL
+          ? AllocateRawWithImmortalMap(size, allocation,
+                                       read_only_roots().byte_array_map(),
+                                       kDoubleAligned)
+          : AllocateRawWithImmortalMap(size, allocation,
+                                       read_only_roots().byte_array_map());
   DisallowGarbageCollection no_gc;
   ByteArray array = ByteArray::cast(result);
   array.set_length(length);
@@ -238,8 +251,15 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   DCHECK(!Heap::InYoungGeneration(*constant_pool));
 
   int size = BytecodeArray::SizeFor(length);
-  HeapObject result = AllocateRawWithImmortalMap(
-      size, AllocationType::kOld, read_only_roots().bytecode_array_map());
+  // HeapObject result = AllocateRawWithImmortalMap(
+  //     size, AllocationType::kOld, read_only_roots().bytecode_array_map());
+  HeapObject result =
+      V8_COMPRESS_POINTERS_8GB_BOOL
+          ? AllocateRawWithImmortalMap(size, AllocationType::kOld,
+                                       read_only_roots().bytecode_array_map(),
+                                       kDoubleAligned)
+          : AllocateRawWithImmortalMap(size, AllocationType::kOld,
+                                       read_only_roots().bytecode_array_map());
   DisallowGarbageCollection no_gc;
   BytecodeArray instance = BytecodeArray::cast(result);
   instance.set_length(length);

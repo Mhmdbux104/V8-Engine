@@ -4,6 +4,8 @@
 
 #include "src/heap/new-spaces.h"
 
+#include <cstdio>
+
 #include "src/common/globals.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
@@ -516,10 +518,36 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
             current_address < top());
 
       HeapObject object = HeapObject::FromAddress(current_address);
+      // fprintf(stderr, "before check top = 0x%lX; crt_addr = 0x%lX\n", top(),
+      // current_address); if (V8_COMPRESS_POINTERS_8GB_BOOL &&
+      //     (current_address & kDoubleAlignmentMask)) {
+      //   if (!object.IsFreeSpaceOrFiller() && !object.IsAllocationMemento())
+      //     current_address =
+      //         (current_address + kDoubleAlignmentMask) & -kDoubleAlignment;
+      //   else
+      //     current_address += object.Size(cage_base);
+
+      //   // fprintf(stderr, "after check top = 0x%lX; crt_addr = 0x%lX; size =
+      //   %d; free = %d; filler = %d\n",
+      //   //   top(), current_address, object.Size(cage_base),
+      //   object.IsFreeSpace(),
+      //   //   object.IsFiller());
+      //   continue;
+      // }
 
       // The first word should be a map, and we expect all map pointers to
       // be in map space or read-only space.
       Map map = object.map(cage_base);
+
+      // fprintf(stderr, "addr = 0x%lx\n", current_address);
+      // if (map.IsAllocationMemento(cage_base))
+      //   printf(
+      //       "top = 0x%lX; crt_addr = 0x%lX; JS func = %d; JS args = %d; "
+      //       "FixedArray = %d; FixedArrayMap = %d\n",
+      //       top(), current_address, map.IsJSFunctionMap(),
+      //       map.IsJSArgumentsObjectMap(), map.IsFixedArray(),
+      //       map.IsFixedArrayMap());
+
       CHECK(map.IsMap(cage_base));
       CHECK(ReadOnlyHeap::Contains(map) ||
             isolate->heap()->space_for_maps()->Contains(map));

@@ -23,6 +23,7 @@
 #include "src/objects/js-regexp.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
+#include "src/roots/roots.h"
 
 namespace unibrow {
 enum class Utf8Variant : uint8_t;

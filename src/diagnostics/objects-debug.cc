@@ -179,7 +179,12 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
   VerifyPointer(isolate, map(cage_base));
   CHECK(map(cage_base).IsMap(cage_base));
 
-  CHECK(CheckRequiredAlignment(isolate));
+  // TD: fillers need not be aligned. Free space  = large filler, more than 2PF.
+  // IS: It could be useful to use kUnaligned for this, maybe.
+  // This will require changes to HeapObject::RequiredAlignment, which will slow
+  // down because now it doens't need to inspect the object.
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL || !IsFreeSpaceOrFiller(cage_base))
+    CHECK(CheckRequiredAlignment(isolate));
 
   switch (map(cage_base).instance_type()) {
 #define STRING_TYPE_CASE(TYPE, size, name, CamelName) case TYPE:
@@ -1140,6 +1145,8 @@ void Code::CodeVerify(Isolate* isolate) {
   CHECK_LE(unwinding_info_offset(), MetadataSize());
 #if !defined(_MSC_VER) || defined(__clang__)
   // See also: PlatformEmbeddedFileWriterWin::AlignToCodeAlignment.
+  // if (!ReadOnlyHeap::Contains(*this))
+  //   printf("Code::CodeVerify --- instr start = 0x%lx\n", InstructionStart());
   CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
                 IsAligned(InstructionStart(), kCodeAlignment));
 #endif  // !defined(_MSC_VER) || defined(__clang__)

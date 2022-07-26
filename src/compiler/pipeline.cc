@@ -2140,8 +2140,8 @@ struct WasmOptimizationPhase {
       AddReducer(data, &graph_reducer, &common_reducer);
       AddReducer(data, &graph_reducer, &value_numbering);
       if (FLAG_experimental_wasm_gc) {
-        AddReducer(data, &graph_reducer, &load_elimination);
-        AddReducer(data, &graph_reducer, &escape);
+        // AddReducer(data, &graph_reducer, &load_elimination);
+        // AddReducer(data, &graph_reducer, &escape);
       }
       graph_reducer.ReduceGraph();
     }

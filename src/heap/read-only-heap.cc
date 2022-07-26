@@ -9,6 +9,7 @@
 
 #include "src/base/lazy-instance.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/heap-write-barrier-inl.h"
@@ -297,6 +298,13 @@ HeapObject ReadOnlyHeapObjectIterator::Next() {
       continue;
     }
     HeapObject object = HeapObject::FromAddress(current_addr_);
+    if (V8_COMPRESS_POINTERS_8GB_BOOL &&
+        (current_addr_ & kDoubleAlignmentMask) && !object.IsFreeSpace()) {
+      current_addr_ =
+          (current_addr_ + kDoubleAlignmentMask) & -kDoubleAlignment;
+      continue;
+    }
+
     const int object_size = object.Size();
     current_addr_ += object_size;
 

@@ -80,6 +80,7 @@ Node* RawMachineAssembler::RelocatableIntPtrConstant(intptr_t value,
 Node* RawMachineAssembler::OptimizedAllocate(
     Node* size, AllocationType allocation,
     AllowLargeObjects allow_large_objects) {
+  Comment("=== RawMachineAssembler::OptimizedAllocate ===");
   return AddNode(
       simplified()->AllocateRaw(Type::Any(), allocation, allow_large_objects),
       size);
