@@ -4,13 +4,14 @@
 
 from contextlib import contextmanager
 from testrunner.local.command import AndroidOSContext, LinuxContext, WindowsContext
+from testrunner.local.fuchsia.presence import getFuchsiaContextClass
 
 
 # TODO(liviurau): Add documentation with diagrams to describe how context and
 # its components gets initialized and eventually teared down and how does it
 # interact with both tests and underlying platform specific concerns.
 def find_os_context_factory(target_os):
-  registry = dict(android=AndroidOSContext, windows=WindowsContext)
+  registry = dict(android=AndroidOSContext, windows=WindowsContext, fuchsia=getFuchsiaContextClass())
   default = LinuxContext
   return registry.get(target_os, default)
 
