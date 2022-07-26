@@ -5756,8 +5756,10 @@ class LiftoffCompiler {
   }
 
   void I31GetS(FullDecoder* decoder, const Value& input, Value* result) {
-    LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
+    LiftoffRegList pinned;
+    LiftoffRegister src = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister dst = pinned.set(__ GetUnusedRegister(kGpReg, {}, pinned));
+    MaybeEmitNullCheck(decoder, src.gp(), pinned, input.type);
     if (SmiValuesAre31Bits()) {
       __ emit_i32_sari(dst.gp(), src.gp(), kSmiTagSize);
     } else {
@@ -5768,8 +5770,10 @@ class LiftoffCompiler {
   }
 
   void I31GetU(FullDecoder* decoder, const Value& input, Value* result) {
-    LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
+    LiftoffRegList pinned;
+    LiftoffRegister src = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister dst = pinned.set(__ GetUnusedRegister(kGpReg, {}, pinned));
+    MaybeEmitNullCheck(decoder, src.gp(), pinned, input.type);
     if (SmiValuesAre31Bits()) {
       __ emit_i32_shri(dst.gp(), src.gp(), kSmiTagSize);
     } else {
