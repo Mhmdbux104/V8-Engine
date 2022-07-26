@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f7cf29_d059c236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2022-07-26T12:57:20Z",
+      "side": 1,
+      "message": "\u003e Patch Set 5:\n\u003e \n\u003e 📍 Job complete.\n\u003e \n\u003e See results at: https://pinpoint-dot-chromeperf.appspot.com/job/1767a523aa0000\n\nLooks like the CL has no effect at all on Pinpoint. Maybe the profile is not picked up by a Chrome build?",
+      "revId": "3e6ad9f2b602083b39631981380f4a19086fe60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
