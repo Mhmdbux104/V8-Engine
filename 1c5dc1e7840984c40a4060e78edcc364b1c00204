@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b0bdf5b_0b217b69",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T07:53:23Z",
+      "side": 1,
+      "message": "Unrelated for this CL: Can we remove the OSB?",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a485c27_c61cfbcb",
         "filename": "src/heap/conservative-stack-visitor.cc",
         "patchSetId": 2
@@ -67,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20e34d70_4a317bb7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T07:53:23Z",
+      "side": 1,
+      "message": "I think we can pass `const Page\u0026` to signal a non-null page ref here.",
+      "range": {
+        "startLine": 7601,
+        "startChar": 35,
+        "endLine": 7601,
+        "endChar": 39
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7169970b_c93bc12d",
         "filename": "src/heap/heap.h",
         "patchSetId": 2
@@ -90,6 +136,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c64ddb2_19776893",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T07:53:23Z",
+      "side": 1,
+      "message": "I know I have suggested heap keeping track here but looking at the CL, it seems like `MemoryAllocator` is the right place.",
+      "range": {
+        "startLine": 1691,
+        "startChar": 7,
+        "endLine": 1691,
+        "endChar": 30
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65aac3f0_4614b379",
         "filename": "src/heap/memory-allocator.h",
         "patchSetId": 2
@@ -101,6 +170,30 @@
       "writtenOn": "2022-07-25T21:50:07Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 14
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47588b06_1f6faa2d",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T07:53:23Z",
+      "side": 1,
+      "message": "(Either way, I like it because we are trying to eliminate Heap -\u003e Isolate backrefs)",
+      "parentUuid": "65aac3f0_4614b379",
       "range": {
         "startLine": 372,
         "startChar": 2,
