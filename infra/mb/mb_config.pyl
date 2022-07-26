@@ -72,6 +72,8 @@
       'V8 Linux64 - heap sandbox - debug - builder': 'debug_x64_heap_sandbox',
       'V8 Linux64 - internal snapshot - builder': 'release_x64_internal',
       'V8 Linux64 - debug - header includes - builder': 'debug_x64_header_includes',
+      'V8 Linux64 - Sandbox Off - debug builder': 'debug_x64_sandbox_off',
+      'V8 Linux64 - Sandbox Off - builder': 'release_x64_sandbox_off',
       'V8 Linux64 - shared - builder': 'release_x64_shared_verify_heap',
       'V8 Linux64 - verify csa - builder': 'release_x64_verify_csa',
       'V8 Linux64 - no wasm - builder': 'release_x64_webassembly_disabled',
@@ -228,6 +230,7 @@
           'release_simulate_arm64_pointer_compression',
       'v8_linux64_cppgc_non_default_dbg_ng': 'debug_x64_non_default_cppgc',
       'v8_linux64_dbg_ng': 'debug_x64_trybot',
+      'v8_linux64_sandbox_off_dbg_ng': 'debug_x64_trybot_sandbox_off',
       'v8_linux64_dict_tracking_dbg_ng': 'debug_x64_dict_tracking_trybot',
       'v8_linux64_disable_runtime_call_stats_rel_ng': 'release_x64_disable_runtime_call_stats',
       'v8_linux64_external_code_space_dbg_ng': 'debug_x64_external_code_space',
@@ -245,6 +248,7 @@
       'v8_linux64_perfetto_dbg_ng': 'debug_x64_perfetto',
       'v8_linux64_pointer_compression_rel_ng': 'release_x64_pointer_compression',
       'v8_linux64_rel_ng': 'release_x64_test_features_trybot',
+      'v8_linux64_sandbox_off_rel_ng': 'release_x64_test_features_trybot_sandbox_off',
       'v8_linux64_shared_compile_rel': 'release_x64_shared_verify_heap',
       'v8_linux64_single_generation_dbg_ng': 'debug_x64_single_generation',
       'v8_linux64_no_wasm_compile_rel': 'release_x64_webassembly_disabled',
@@ -331,7 +335,7 @@
     'default_release_arm64': [
       'release', 'simulate_arm64'],
     'release_arm64_sample': [
-      'release', 'arm64', 'sample'],
+      'release', 'arm64', 'v8_enable_sandbox', 'sample'],
     'default_debug_mipsel': [
       'debug', 'simulate_mipsel', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_mipsel': [
@@ -381,13 +385,13 @@
     'default_release_s390x_sim': [
       'release', 'simulate_s390x'],
     'default_debug_x64': [
-      'debug', 'x64', 'v8_enable_slow_dchecks', 'v8_full_debug'],
+      'debug', 'x64', 'v8_enable_sandbox', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_x64': [
-      'debug', 'x64', 'v8_enable_slow_dchecks'],
+      'debug', 'x64', 'v8_enable_sandbox', 'v8_enable_slow_dchecks'],
     'default_release_x64': [
-      'release', 'x64'],
+      'release', 'x64', 'v8_enable_sandbox'],
     'release_x64_sample': [
-      'release', 'x64', 'sample'],
+      'release', 'x64', 'v8_enable_sandbox', 'sample'],
     'default_debug_x86': [
       'debug', 'x86', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_x86': [
@@ -454,26 +458,26 @@
 
     # Debug configs for arm.
     'debug_android_arm64': [
-      'debug_bot', 'arm64', 'android', 'minimal_symbols'],
+      'debug_bot', 'arm64', 'v8_enable_sandbox', 'android', 'minimal_symbols'],
     'debug_arm': [
       'debug_bot', 'arm', 'hard_float'],
     'debug_arm64': [
-      'debug_bot', 'arm64'],
+      'debug_bot', 'arm64', 'v8_enable_sandbox'],
     'full_debug_arm64': [
-      'debug_bot', 'arm64', 'v8_full_debug'],
+      'debug_bot', 'arm64', 'v8_enable_sandbox', 'v8_full_debug'],
 
     # Release configs for arm.
     'release_arm': [
       'release_bot', 'arm', 'hard_float'],
     'release_arm64': [
-      'release_bot', 'arm64'],
+      'release_bot', 'arm64', 'v8_enable_sandbox'],
     'release_arm64_hard_float': [
-      'release_bot', 'arm64', 'hard_float'],
+      'release_bot', 'arm64', 'v8_enable_sandbox', 'hard_float'],
     'release_android_arm': [
       'release_bot', 'arm', 'android', 'minimal_symbols',
       'android_strip_outputs'],
     'release_android_arm64': [
-      'release_bot', 'arm64', 'android', 'minimal_symbols',
+      'release_bot', 'arm64', 'v8_enable_sandbox', 'android', 'minimal_symbols',
       'android_strip_outputs'],
 
     # Official configs for arm
@@ -483,136 +487,144 @@
       'release_bot', 'arm', 'android', 'minimal_symbols',
       'android_strip_outputs', 'official', 'disable_pgo'],
     'official_android_arm64': [
-      'release_bot', 'arm64', 'android', 'minimal_symbols',
+      'release_bot', 'arm64', 'v8_enable_sandbox', 'android', 'minimal_symbols',
       'android_strip_outputs', 'official', 'disable_pgo'],
     'official_mac_arm64': [
-      'release_bot', 'arm64', 'official', 'disable_pgo'],
+      'release_bot', 'arm64', 'v8_enable_sandbox', 'official', 'disable_pgo'],
 
     # Release configs for x64.
     'release_x64': [
-      'release_bot', 'x64'],
+      'release_bot', 'x64', 'v8_enable_sandbox'],
     'release_x64_asan': [
-      'release_bot', 'x64', 'asan', 'lsan'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'lsan'],
     'release_x64_asan_minimal_symbols': [
-      'release_bot', 'x64', 'asan', 'lsan', 'minimal_symbols'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'lsan', 'minimal_symbols'],
     'release_x64_asan_no_lsan': [
-      'release_bot', 'x64', 'asan'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan'],
     'release_x64_asan_no_lsan_verify_heap': [
-      'release_bot', 'x64', 'asan', 'v8_verify_heap'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'v8_verify_heap'],
     'release_x64_asan_no_lsan_verify_heap': [
-      'release_bot', 'x64', 'asan', 'v8_verify_heap'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'v8_verify_heap'],
     'release_x64_asan_no_lsan_verify_heap_dchecks': [
-      'release_bot', 'x64', 'asan', 'dcheck_always_on',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'dcheck_always_on',
       'v8_enable_slow_dchecks', 'v8_verify_heap'],
     'release_x64_asan_symbolized_verify_heap': [
-      'release_bot', 'x64', 'asan', 'lsan', 'symbolized',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'lsan', 'symbolized',
       'v8_verify_heap'],
     'release_x64_cfi': [
-      'release_bot', 'x64', 'cfi'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'cfi'],
     'release_x64_cfi_clusterfuzz': [
-      'release_bot', 'x64', 'cfi_clusterfuzz'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'cfi_clusterfuzz'],
     'release_x64_fuzzilli': [
-      'release_bot', 'x64', 'dcheck_always_on', 'v8_enable_slow_dchecks',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'dcheck_always_on', 'v8_enable_slow_dchecks',
       'v8_verify_heap', 'v8_verify_csa', 'fuzzilli'],
     'release_x64_msvc': [
-      'release_bot_no_goma', 'x64', 'minimal_symbols', 'msvc'],
+      'release_bot_no_goma', 'x64', 'v8_enable_sandbox', 'minimal_symbols', 'msvc'],
     'release_x64_correctness_fuzzer' : [
-      'release_bot', 'x64', 'v8_correctness_fuzzer'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'v8_correctness_fuzzer'],
     'release_x64_disable_runtime_call_stats': [
-      'release_bot', 'x64', 'v8_disable_runtime_call_stats'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'v8_disable_runtime_call_stats'],
     'release_x64_fuchsia': [
-      'release_bot', 'x64', 'fuchsia'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'fuchsia'],
     'release_x64_fuchsia_trybot': [
-      'release_trybot', 'x64', 'fuchsia'],
+      'release_trybot', 'x64', 'v8_enable_sandbox', 'fuchsia'],
     'release_x64_gcc': [
-      'release_bot_no_goma', 'x64', 'gcc', 'lld', 'no_custom_libcxx'],
+      'release_bot_no_goma', 'x64', 'v8_enable_sandbox', 'gcc', 'lld', 'no_custom_libcxx'],
     'release_x64_gcc_coverage': [
-      'release_bot_no_goma', 'x64', 'coverage', 'gcc', 'lld',
+      'release_bot_no_goma', 'x64', 'v8_enable_sandbox', 'coverage', 'gcc', 'lld',
       'no_custom_libcxx', 'no_sysroot'],
     'release_x64_ios_simulator': [
-      'release_bot', 'x64', 'ios_simulator'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'ios_simulator'],
     'release_x64_internal': [
-      'release_bot', 'x64', 'v8_snapshot_internal'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'v8_snapshot_internal'],
     'release_x64_minimal_symbols': [
-      'release_bot', 'x64', 'minimal_symbols'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'minimal_symbols'],
     'release_x64_minimal_symbols_reclient': [
-      'release_bot_reclient', 'x64', 'minimal_symbols'],
+      'release_bot_reclient', 'x64', 'v8_enable_sandbox', 'minimal_symbols'],
     'release_x64_pointer_compression': [
-      'release_bot', 'x64', 'dcheck_always_on', 'v8_enable_slow_dchecks', 'v8_enable_javascript_promise_hooks',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'dcheck_always_on', 'v8_enable_slow_dchecks', 'v8_enable_javascript_promise_hooks',
       'v8_disable_pointer_compression'],
     'release_x64_pointer_compression_without_dchecks': [
-      'release_bot', 'x64', 'v8_disable_pointer_compression'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'v8_disable_pointer_compression'],
     'release_x64_reclient': [
-      'release_bot_reclient', 'x64'],
+      'release_bot_reclient', 'x64', 'v8_enable_sandbox'],
+    'release_x64_sandbox_off': [
+      'release_bot', 'x64', 'v8_disable_sandbox'],
     'release_x64_trybot': [
-      'release_trybot', 'x64'],
+      'release_trybot', 'x64', 'v8_enable_sandbox'],
     'release_x64_test_features_trybot': [
-      'release_trybot', 'x64', 'v8_enable_test_features'],
+      'release_trybot', 'x64', 'v8_enable_sandbox', 'v8_enable_test_features'],
+    'release_x64_test_features_trybot_sandbox_off': [
+      'release_trybot', 'x64', 'v8_disable_sandbox', 'v8_enable_test_features'],
     'release_x64_tsan': [
-      'release_bot', 'x64', 'tsan'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'tsan'],
     'release_x64_tsan_no_cm': [
-      'release_bot', 'x64', 'tsan', 'disable_concurrent_marking'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'tsan', 'disable_concurrent_marking'],
     'release_x64_tsan_minimal_symbols': [
-      'release_bot', 'x64', 'tsan', 'minimal_symbols'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'tsan', 'minimal_symbols'],
     'release_x64_ubsan': [
-      'release_bot', 'x64', 'ubsan'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'ubsan'],
     'release_x64_ubsan_minimal_symbols': [
-      'release_bot', 'x64', 'ubsan', 'minimal_symbols'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'ubsan', 'minimal_symbols'],
     'release_x64_ubsan_recover': [
-      'release_bot', 'x64', 'ubsan_recover'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'ubsan_recover'],
     'release_x64_shared_verify_heap': [
-      'release_bot', 'x64', 'shared', 'v8_verify_heap'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'shared', 'v8_verify_heap'],
     'release_x64_verify_csa': [
-      'release_bot', 'x64', 'dcheck_always_on',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'dcheck_always_on',
       'v8_enable_slow_dchecks', 'v8_verify_csa'],
     'release_x64_webassembly_disabled': [
-      'release_bot', 'x64', 'webassembly_disabled'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'webassembly_disabled'],
     'release_x64_asan_sandbox_testing': [
-      'release_bot', 'x64', 'asan', 'symbolized', 'v8_enable_sandbox_future',
+      'release_bot', 'x64', 'v8_enable_sandbox', 'asan', 'symbolized', 'v8_enable_sandbox_future',
       'v8_expose_memory_corruption_api'],
 
     # Official configs for x64.
     'official_x64': [
-      'release_bot', 'x64', 'official', 'disable_pgo'],
+      'release_bot', 'x64', 'v8_enable_sandbox', 'official', 'disable_pgo'],
 
     # Debug configs for x64.
     'debug_x64': [
-      'debug_bot', 'x64'],
+      'debug_bot', 'x64', 'v8_enable_sandbox'],
     'debug_x64_asan': [
-      'debug_bot', 'x64', 'asan', 'lsan'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'asan', 'lsan'],
     'debug_x64_asan_no_lsan_static': [
       'debug', 'static', 'goma', 'v8_enable_slow_dchecks', 'v8_optimized_debug',
-      'x64', 'asan'],
+      'x64', 'v8_enable_sandbox', 'asan'],
     'debug_x64_custom': [
-      'debug_bot', 'x64', 'v8_snapshot_custom'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_snapshot_custom'],
     'debug_x64_external_code_space': [
-      'debug_bot', 'x64', 'external_code_space'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'external_code_space'],
     'debug_x64_fuchsia': [
-      'debug_bot', 'x64', 'fuchsia'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'fuchsia'],
     'debug_x64_gcc': [
-      'debug_bot_no_goma', 'x64', 'gcc', 'lld', 'no_custom_libcxx'],
+      'debug_bot_no_goma', 'x64', 'v8_enable_sandbox', 'gcc', 'lld', 'no_custom_libcxx'],
     'debug_x64_header_includes': [
-      'debug_bot', 'x64', 'v8_check_header_includes'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_check_header_includes'],
     'debug_x64_heap_sandbox': [
-      'debug_bot', 'x64', 'v8_enable_sandbox_future', 'v8_expose_memory_corruption_api'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_enable_sandbox_future', 'v8_expose_memory_corruption_api'],
     'debug_x64_heap_sandbox_arm64_sim': [
       'debug_bot', 'simulate_arm64', 'v8_enable_sandbox_future', 'v8_expose_memory_corruption_api'],
     'debug_x64_minimal_symbols': [
-      'debug_bot', 'x64', 'minimal_symbols'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'minimal_symbols'],
     'debug_x64_non_default_cppgc': [
-      'debug_bot', 'x64', 'non_default_cppgc'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'non_default_cppgc'],
     'debug_x64_perfetto': [
-      'debug_bot', 'x64', 'perfetto'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'perfetto'],
+    'debug_x64_sandbox_off': [
+      'debug_bot', 'x64', 'v8_disable_sandbox'],
     'debug_x64_single_generation': [
-      'debug_bot', 'x64', 'v8_enable_single_generation'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_enable_single_generation'],
     'debug_x64_trybot': [
-      'debug_trybot', 'x64'],
+      'debug_trybot', 'x64', 'v8_enable_sandbox'],
+    'debug_x64_trybot_sandbox_off': [
+      'debug_trybot', 'x64', 'v8_disable_sandbox'],
     'debug_x64_dict_tracking_trybot': [
-      'debug_trybot', 'x64', 'v8_enable_dict_property_const_tracking'],
+      'debug_trybot', 'x64', 'v8_enable_sandbox', 'v8_enable_dict_property_const_tracking'],
     'debug_x64_trybot_custom': [
-      'debug_trybot', 'x64', 'v8_snapshot_custom'],
+      'debug_trybot', 'x64', 'v8_enable_sandbox', 'v8_snapshot_custom'],
     'full_debug_x64': [
-      'debug_bot', 'x64', 'v8_full_debug'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_full_debug'],
 
     # Debug configs for x86.
     'debug_x86': [
@@ -936,6 +948,14 @@
 
     'v8_disable_runtime_call_stats': {
       'gn_args': 'v8_enable_runtime_call_stats=false',
+    },
+
+    'v8_disable_sandbox': {
+      'gn_args': 'v8_enable_sandbox=false',
+    },
+
+    'v8_enable_sandbox': {
+      'gn_args': 'v8_enable_sandbox=true',
     },
 
     'v8_enable_sandbox_future': {
