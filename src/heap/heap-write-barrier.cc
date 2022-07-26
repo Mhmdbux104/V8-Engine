@@ -101,6 +101,21 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
   return 0;
 }
 
+int WriteBarrier::SharedFromCode(Address raw_host, Address raw_slot) {
+  HeapObject host = HeapObject::cast(Object(raw_host));
+  Isolate* isolate = GetIsolateFromWritableObject(host);
+  MaybeObjectSlot slot(raw_slot);
+  MaybeObject value = slot.load(isolate);
+  HeapObject heap_object;
+
+  if (value.GetHeapObject(&heap_object)) {
+    Heap::SharedHeapBarrierSlow(host, raw_slot, heap_object);
+  }
+
+  // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
+  return 0;
+}
+
 #ifdef ENABLE_SLOW_DCHECKS
 bool WriteBarrier::IsImmortalImmovableHeapObject(HeapObject object) {
   BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromHeapObject(object);

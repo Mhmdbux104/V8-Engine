@@ -120,6 +120,8 @@ class BasicMemoryChunk {
 
   static constexpr MainThreadFlags kIsLargePageMask = LARGE_PAGE;
 
+  static constexpr MainThreadFlags kInSharedHeap = IN_SHARED_HEAP;
+
   static constexpr MainThreadFlags kSkipEvacuationSlotsRecordingMask =
       MainThreadFlags(kEvacuationCandidateMask) |
       MainThreadFlags(kIsInYoungGenerationMask);
