@@ -65,7 +65,7 @@ class V8_NODISCARD TestMemoryAllocatorScope {
     // of MemoryAllocator will change them.
     isolate->GetCodePages()->swap(code_pages_);
     isolate->heap()->memory_allocator_.reset(new MemoryAllocator(
-        isolate,
+        isolate->heap(),
         page_allocator != nullptr ? page_allocator : isolate->page_allocator(),
         max_capacity));
     if (page_allocator != nullptr) {
