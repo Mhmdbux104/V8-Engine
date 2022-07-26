@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "663795b6_5585025e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T10:53:04Z",
+      "side": 1,
+      "message": "Incorporated Dominik\u0027s comments.",
+      "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "617b6e0a_f2ff75f4",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8041b391_6df97ccb",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T10:53:04Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "617b6e0a_f2ff75f4",
+      "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741eee28_5cc7b66c",
@@ -65,6 +100,24 @@
       "writtenOn": "2022-07-26T10:29:38Z",
       "side": 1,
       "message": "I guess we don\u0027t need to add this TODO here as well.",
+      "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6782cfa_5b323b9d",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T10:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741eee28_5cc7b66c",
       "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
