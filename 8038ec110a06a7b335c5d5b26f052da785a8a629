@@ -145,6 +145,30 @@
       },
       "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0931a887_3767aeed",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-26T12:11:02Z",
+      "side": 1,
+      "message": "Thanks Liviu!",
+      "parentUuid": "f5375ae8_c79a5ae2",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 60
+      },
+      "revId": "8038ec110a06a7b335c5d5b26f052da785a8a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
