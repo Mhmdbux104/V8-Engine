@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d57299a_8af7d2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-26T05:41:02Z",
+      "side": 1,
+      "message": "PTAL again, I think this works now.",
+      "revId": "523742e29c6d01760061b574f4eb30534e868913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb84676f_c3f57d0c",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-26T05:41:02Z",
+      "side": 1,
+      "message": "Drive-by fix to test that the mark bit isn\u0027t set. Otherwise `kAnyExternalPointerTag` is also considered `is_free`.",
+      "revId": "523742e29c6d01760061b574f4eb30534e868913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
