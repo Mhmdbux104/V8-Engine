@@ -16,6 +16,24 @@
       "message": "Hi Leszek, Thanks for your reminder, I\u0027m working on narrowing down the cause of this problem, but I didn\u0027t find `V8 Mac - arm64 - release` try job when I click `CHOOSE TRYJOBS`, if there any way for me to run this job to verify my fix works?",
       "revId": "2253d9c523a7eb52d08831df35e88d6907014409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919ea56d_887e6f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-26T08:37:43Z",
+      "side": 1,
+      "message": "The names are a bit different on the CQ. I think these are the bots you are looking for: \"v8_mac_arm64_rel_ng\" and \"v8_mac_arm64_dbg_ng\".\nYou can include this line in the CL description footer (of the reland) to automatically include them:\nCq-Include-Trybots: luci.v8.try:v8_mac_arm64_rel_ng,v8_mac_arm64_dbg_ng",
+      "parentUuid": "caa214b0_3dfd1faf",
+      "revId": "2253d9c523a7eb52d08831df35e88d6907014409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
