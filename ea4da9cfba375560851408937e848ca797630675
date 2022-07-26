@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43df13b3_a0b558e3",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T08:53:41Z",
+      "side": 1,
+      "message": "The FullGC equivalent does a bit more than that (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;drc\u003d40c209a9c365ebb9f16fb99dfe78c7fe768b9594;l\u003d26).",
+      "revId": "ea4da9cfba375560851408937e848ca797630675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
