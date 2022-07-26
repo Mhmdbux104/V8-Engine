@@ -33,6 +33,24 @@
       "message": "Drive-by fix to test that the mark bit isn\u0027t set. Otherwise `kAnyExternalPointerTag` is also considered `is_free`.",
       "revId": "523742e29c6d01760061b574f4eb30534e868913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae0735c_15f545b7",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-26T17:17:07Z",
+      "side": 1,
+      "message": "Nit: is this still needed? It may be good to keep it as it was since we don\u0027t actually want any external pointers to be tagged with `kAnyExternalPointerTag` (that should just be used when accessing external pointers in a generic way when not knowing the tag)",
+      "parentUuid": "eb84676f_c3f57d0c",
+      "revId": "523742e29c6d01760061b574f4eb30534e868913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

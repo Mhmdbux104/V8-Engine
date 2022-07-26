@@ -16,6 +16,23 @@
       "message": "After discussion offline with saelo@, went back to original approach for gating the `sandboxed`/`unsandboxed` macros under `V8_COMPRESS_POINTERS`. The tags will become available when `V8_COMPRESS_POINTERS \u0026\u0026 !V8_ENABLE_SANDBOX`, but they can only be used with the table explicitly.",
       "revId": "5ed58b175ba12e718569c29c03add2dd68113c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1379541e_efcc42be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-26T17:17:07Z",
+      "side": 1,
+      "message": "Looks good, just one nit. Thanks!",
+      "revId": "5ed58b175ba12e718569c29c03add2dd68113c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
