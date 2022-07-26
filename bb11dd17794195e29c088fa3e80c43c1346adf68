@@ -105,6 +105,24 @@
       "parentUuid": "88b49b3f_d46df188",
       "revId": "bb11dd17794195e29c088fa3e80c43c1346adf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6d9537_0016b94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-26T08:24:21Z",
+      "side": 1,
+      "message": "Sorry for the previous wrong conclusion, this seems to be a common problem instead of MSVC specific.\nI have reported this to LLVM [1].\n\nAnd I have upload a new patch which support print enum string, please take a look.\n\n[1] https://github.com/llvm/llvm-project/issues/56718",
+      "parentUuid": "85f19d51_0e996e5f",
+      "revId": "bb11dd17794195e29c088fa3e80c43c1346adf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
