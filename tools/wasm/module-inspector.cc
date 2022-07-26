@@ -48,6 +48,9 @@ int PrintHelp(char** argv) {
             << " --full-hexdump\n"
             << "     Dump full module in annotated hex format\n"
 
+            << " --strip OUTFILE\n"
+            << "     Write the module without its Name section to OUTFILE\n"
+
             << "The module name must be a file name.\n";
   return 1;
 }
@@ -723,7 +726,6 @@ class FormatConverter {
   void SectionStats() {
     DCHECK(ok_);
     Decoder decoder(start(), end());
-    static constexpr int kModuleHeaderSize = 8;
     decoder.consume_bytes(kModuleHeaderSize, "module header");
 
     uint32_t module_size = static_cast<uint32_t>(end() - start());
@@ -747,6 +749,52 @@ class FormatConverter {
       std::cout << std::fixed << std::setprecision(1) << std::setw(4)
                 << 100.0 * length / module_size;
       std::cout << "% of total\n";
+    }
+  }
+
+  class Output {
+   public:
+    explicit Output(const char* filename) {
+      if (strcmp(filename, "-") == 0) {
+        mode_ = kStdout;
+      } else {
+        mode_ = kFile;
+        filestream_.emplace(filename, std::ios::out | std::ios::binary);
+        if (!filestream_->is_open()) {
+          std::cerr << "Failed to open " << filename << " for writing!\n";
+        }
+      }
+    }
+    ~Output() {
+      if (mode_ == kFile) filestream_->close();
+    }
+
+    bool ok() { return mode_ != kError; }
+
+    std::ostream& get() {
+      return mode_ == kFile ? filestream_.value() : std::cout;
+    }
+
+   private:
+    enum Mode { kFile, kStdout, kError };
+    base::Optional<std::ofstream> filestream_;
+    Mode mode_;
+  };
+
+  void Strip(const char* outfile) {
+    DCHECK(ok_);
+    Output out(outfile);
+    if (!out.ok()) return;
+    std::ostream& f = out.get();
+    Decoder decoder(start(), end());
+    f.write(reinterpret_cast<const char*>(decoder.pc()), kModuleHeaderSize);
+    decoder.consume_bytes(kModuleHeaderSize);
+    NoTracer no_tracer;
+    for (WasmSectionIterator it(&decoder, no_tracer); it.more();
+         it.advance(true)) {
+      if (it.section_code() == kNameSectionCode) continue;
+      f.write(reinterpret_cast<const char*>(it.section_start()),
+              it.section_length());
     }
   }
 
@@ -815,6 +863,7 @@ class FormatConverter {
   }
 
  private:
+  static constexpr int kModuleHeaderSize = 8;
   byte* start() { return raw_bytes_.data(); }
   byte* end() { return start() + raw_bytes_.size(); }
   const WasmModule* module() { return module_.get(); }
@@ -972,10 +1021,12 @@ enum class Action {
   kFullHexdump,
   kSingleWat,
   kSingleHexdump,
+  kStrip,
 };
 
 struct Options {
   const char* filename = nullptr;
+  const char* outfile = nullptr;
   Action action = Action::kUnset;
   int func_index = -1;
 };
@@ -1027,6 +1078,11 @@ void HexdumpForModule(const Options& options) {
   sb.DumpToStdout();
 }
 
+void Strip(const Options& options) {
+  FormatConverter fc(options.filename);
+  if (fc.ok()) fc.Strip(options.outfile);
+}
+
 bool ParseInt(char* s, int* out) {
   char* end;
   if (s[0] == '\0') return false;
@@ -1070,10 +1126,25 @@ int ParseOptions(int argc, char** argv, Options* options) {
       }
     } else if (strncmp(argv[i], "--single-hexdump=", 17) == 0) {
       if (!ParseInt(argv[i] + 17, &options->func_index)) return PrintHelp(argv);
+    } else if (strcmp(argv[i], "--strip") == 0) {
+      options->action = Action::kStrip;
     } else if (options->filename != nullptr) {
       return PrintHelp(argv);
     } else {
       options->filename = argv[i];
+    }
+
+    if (options->action == Action::kStrip) {
+      if (i < argc - 1) {
+        options->outfile = argv[++i];
+#if V8_OS_POSIX
+      } else if (!isatty(STDOUT_FILENO)) {
+        // When piping the output, specifying it as "-" is optional.
+        options->outfile = "-";
+#endif
+      } else {
+        return PrintHelp(argv);
+      }
     }
   }
 #if V8_OS_POSIX
@@ -1108,6 +1179,7 @@ int main(int argc, char** argv) {
     case Action::kSingleHexdump:    HexdumpForFunction(options); break;
     case Action::kFullWat:          WatForModule(options);       break;
     case Action::kFullHexdump:      HexdumpForModule(options);   break;
+    case Action::kStrip:            Strip(options);              break;
     case Action::kUnset:            UNREACHABLE();
       // clang-format on
   }
