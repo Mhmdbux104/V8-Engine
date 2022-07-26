@@ -141,6 +141,24 @@ in_category(
 )
 
 in_category(
+    "Sandbox Off Linux64",
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 - Sandbox Off",
+        triggering_policy = greedy_batching_of_1,
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        properties = {"track_build_dependencies": True, "binary_size_tracking": {"category": "linux64", "binary": "d8"}},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 - Sandbox Off - debug",
+        triggering_policy = greedy_batching_of_1,
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        gclient_vars = [GCLIENT_VARS.JSFUNFUZZ],
+        use_goma = GOMA.DEFAULT,
+    ),
+)
+
+in_category(
     "Fuchsia",
     main_multibranch_builder(
         name = "V8 Fuchsia - builder",

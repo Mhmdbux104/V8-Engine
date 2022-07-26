@@ -135,6 +135,14 @@ try_ng_pair(
 )
 
 try_ng_pair(
+    name = "v8_linux64_sandbox_off_dbg",
+    cq_properties = CQ.BLOCK,
+    cq_branch_properties = CQ.BLOCK,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    use_goma = GOMA.DEFAULT,
+)
+
+try_ng_pair(
     name = "v8_linux64_dbg",
     cq_properties = CQ.BLOCK,
     cq_branch_properties = CQ.BLOCK,
@@ -225,6 +233,14 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux64_pointer_compression_rel",
+    cq_properties = CQ.BLOCK,
+    cq_branch_properties = CQ.BLOCK,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    use_goma = GOMA.DEFAULT,
+)
+
+try_ng_pair(
+    name = "v8_linux64_sandbox_off_rel",
     cq_properties = CQ.BLOCK,
     cq_branch_properties = CQ.BLOCK,
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
