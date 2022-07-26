@@ -2362,6 +2362,16 @@ void JSObject::EnsureWritableFastElements(Handle<JSObject> object) {
   object->set_elements(*writable_elems);
 }
 
+static const char* InstanceTypeToString(InstanceType instance_type) {
+  std::stringstream ss;
+  ss << instance_type;
+  const size_t size = ss.str().size();
+  char* ret = new char[size + 1];
+  memcpy(ret, ss.str().c_str(), size);
+  ret[size] = '\0';
+  return ret;
+}
+
 int JSObject::GetHeaderSize(InstanceType type,
                             bool function_has_prototype_slot) {
   switch (type) {
@@ -2535,9 +2545,7 @@ int JSObject::GetHeaderSize(InstanceType type,
       if (InstanceTypeChecker::IsJSApiObject(type)) {
         return JSObject::kHeaderSize;
       }
-      std::stringstream ss;
-      ss << type;
-      FATAL("unexpected instance type: %s\n", ss.str().c_str());
+      FATAL("unexpected instance type: %s\n", InstanceTypeToString(type));
     }
   }
 }
