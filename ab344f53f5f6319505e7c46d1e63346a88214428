@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9204df76_ec6d530e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-26T14:20:11Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one nit.",
+      "revId": "ab344f53f5f6319505e7c46d1e63346a88214428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e0844b2_0f54c880",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-07-26T12:53:18Z",
       "side": 1,
       "message": "This is consistent with the bottom type below. Still I\u0027m unsure:\nIs this code unreachable? If yes, should we instead use `UNREACHABLE`?\nOr should we just be defensive here and return the void type? It\u0027s semantically not right though.",
+      "revId": "ab344f53f5f6319505e7c46d1e63346a88214428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc97fbe0_c921e3c3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-26T14:20:11Z",
+      "side": 1,
+      "message": "I think we cannot use `UNREACHABLE` in constexpr functions. This code should be unreachable though, so it\u0027s ok to return `kVoidCode`.\n\nAlso, I have a nit: you can put all `kVoidCode` cases together at the end.",
+      "parentUuid": "7e0844b2_0f54c880",
       "revId": "ab344f53f5f6319505e7c46d1e63346a88214428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
