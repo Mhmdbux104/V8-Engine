@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ea4a2d_e3d9599e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T16:45:59Z",
+      "side": 1,
+      "message": "Incorporated Omer\u0027s comments.",
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc66a774_22d24519",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-07-26T14:07:22Z",
       "side": 1,
       "message": "Will this method be used?\nIn the previous CL you mentioned a similar method for ConcurrentMarkingVisitor was needed since it\u0027s called from marking-visitor-inl.h. I think that should not apply to this visitor.",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761ef301_07fda636",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T16:45:59Z",
+      "side": 1,
+      "message": "You\u0027re right, unlike in the previous CL, this method is not called via CRTP, so it can be removed.",
+      "parentUuid": "dc66a774_22d24519",
       "range": {
         "startLine": 331,
         "startChar": 6,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e620a2_c92a5882",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T16:45:59Z",
+      "side": 1,
+      "message": "I guess it could work. Added it again % VisitMapPointer.",
+      "parentUuid": "797fe104_14ce381a",
+      "range": {
+        "startLine": 339,
+        "startChar": 23,
+        "endLine": 339,
+        "endChar": 32
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e00a339f_559927ff",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-07-26T14:07:22Z",
       "side": 1,
       "message": "Looking at the equivalent methods in ConcurrentMarkingVisitor, I don\u0027t think these ones will ever be called (same for RecordSlot above). Are they needed here?",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 0
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71dc4fb_ad8032de",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-07-26T16:45:59Z",
+      "side": 1,
+      "message": "Agree, these shouldn\u0027t be called for MinorMC. The empty RecordSlot method should still be required because ConcurrentMarkingVisitorUtility::VisitPointersInSnapshot calls it.\nRemoved RecordRelocSlot + retaining_path_mode.",
+      "parentUuid": "e00a339f_559927ff",
       "range": {
         "startLine": 342,
         "startChar": 0,
