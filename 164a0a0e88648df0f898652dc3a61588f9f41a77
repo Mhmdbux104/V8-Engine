@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ee9e75_6d5323a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-26T10:59:16Z",
+      "side": 1,
+      "message": "Had another chat with Jakob. Let\u0027s keep the approach with returning the sentinel and throw from the Torque builtin.",
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d82e1ef_29050329",
@@ -77,6 +94,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "Currently, we already trigger termination in bigint.cc, so all the additional logic to terminate from here seems unnecessary.",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 32
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc3ee30_d90c2c81",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-26T10:59:16Z",
+      "side": 1,
+      "message": "Let\u0027s keep this and remove the one in bigint.cc.",
+      "parentUuid": "9fee7d7f_78ec75e2",
       "range": {
         "startLine": 285,
         "startChar": 4,
@@ -202,6 +243,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66053658_c6956b66",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-26T10:59:16Z",
+      "side": 1,
+      "message": "Let\u0027s keep this.",
+      "parentUuid": "afb13b54_db8c25e9",
+      "range": {
+        "startLine": 1628,
+        "startChar": 0,
+        "endLine": 1628,
+        "endChar": 4
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a37d6e_0ffb2550",
@@ -220,6 +285,29 @@
         "startChar": 2,
         "endLine": 1634,
         "endChar": 42
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889fa2fd_57eeedf0",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-26T10:59:16Z",
+      "side": 1,
+      "message": "Remove this, as we are handling this in the torque builtin.",
+      "range": {
+        "startLine": 1644,
+        "startChar": 4,
+        "endLine": 1644,
+        "endChar": 34
       },
       "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
