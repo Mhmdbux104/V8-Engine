@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cf5b47_88e18d56",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:41:01Z",
+      "side": 1,
+      "message": "This file is already quite big. If there\u0027s going to be a lot more added as part of supporting Intl for Temporal, a new .cc file seems like the right thing to me, perhaps `intl-support.cc` or `temporal-intl-support.cc`. \n\nThoughts?",
+      "revId": "e816077592cb121252b745b41b2b80e034725c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b554515b_adc4f7a6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:41:01Z",
+      "side": 1,
+      "message": "It feels like a version of this documentation ought to be in the header file to explain the std::vector return value.",
+      "revId": "e816077592cb121252b745b41b2b80e034725c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8703c602_fcbb775b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9667,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:41:01Z",
+      "side": 1,
+      "message": "This can be on the previous line with the declaration.",
+      "revId": "e816077592cb121252b745b41b2b80e034725c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedabda7_962a6977",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9727,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:41:01Z",
+      "side": 1,
+      "message": "DCHECK",
+      "range": {
+        "startLine": 9727,
+        "startChar": 2,
+        "endLine": 9727,
+        "endChar": 10
+      },
+      "revId": "e816077592cb121252b745b41b2b80e034725c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
