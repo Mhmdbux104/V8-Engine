@@ -551,7 +551,9 @@ class ValueType {
       case kVoid:
         return kVoidCode;
       case kRtt:
-        return kRttCode;
+        // The RTT value type can not be used in WebAssembly and is a
+        // compiler-internal type only.
+        return kVoidCode;
 #define NUMERIC_TYPE_CASE(kind, ...) \
   case k##kind:                      \
     return k##kind##Code;
