@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6153fe0_a8cdb3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-26T12:27:59Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is useful when you have a module with a Name section, and you want to measure how well it compresses without its Name section.",
+      "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
