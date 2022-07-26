@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48826285_3ce1ab0c",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d82e1ef_29050329",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 3
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "993ff9be_4888dac3",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "I think we don\u0027t need/use this version, so we can remove it. Then there is no need anymore to split the implementation in Multiply, MultiplyImpl and MutableBigIntAbsoluteMul, but you can just put all the logic into the BigIntMultiply.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 57
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20e9ee4_a7dba8c2",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993ff9be_4888dac3",
       "range": {
         "startLine": 258,
         "startChar": 0,
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c121fb_c996a51a",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc3ee30_d90c2c81",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 32
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6de730_85b8bf89",
@@ -141,6 +213,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "We have to remove this, because our builtin can actually throw.",
+      "range": {
+        "startLine": 4414,
+        "startChar": 28,
+        "endLine": 4414,
+        "endChar": 46
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7509e1c8_565af3e0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4414,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6de730_85b8bf89",
       "range": {
         "startLine": 4414,
         "startChar": 28,
@@ -174,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "893c3ebd_ee867d53",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4415,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7c7303_dcff0562",
+      "range": {
+        "startLine": 4415,
+        "startChar": 2,
+        "endLine": 4415,
+        "endChar": 15
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe82b884_514fc1f0",
@@ -197,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b7ef27_f7fbf372",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe82b884_514fc1f0",
+      "range": {
+        "startLine": 4418,
+        "startChar": 2,
+        "endLine": 4447,
+        "endChar": 20
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72535e7f_0e62ee26",
@@ -210,6 +354,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "Remove this branch for now (just always lower to BigIntMultiply) and let\u0027s look into this optimization in a follow up CL, because this requires some more thoughts and testing.",
+      "range": {
+        "startLine": 3228,
+        "startChar": 6,
+        "endLine": 3235,
+        "endChar": 16
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a37ede3_1b4d3b3f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72535e7f_0e62ee26",
       "range": {
         "startLine": 3228,
         "startChar": 6,
@@ -267,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588682f4_4ae5b9fd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb13b54_db8c25e9",
+      "range": {
+        "startLine": 1628,
+        "startChar": 0,
+        "endLine": 1628,
+        "endChar": 4
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a37d6e_0ffb2550",
@@ -280,6 +472,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "Remove this comment",
+      "range": {
+        "startLine": 1634,
+        "startChar": 2,
+        "endLine": 1634,
+        "endChar": 42
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b69e2c0_b2b37e60",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a37d6e_0ffb2550",
       "range": {
         "startLine": 1634,
         "startChar": 2,
@@ -313,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7082711e_8331a65a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889fa2fd_57eeedf0",
+      "range": {
+        "startLine": 1644,
+        "startChar": 4,
+        "endLine": 1644,
+        "endChar": 34
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d298ad_6d73e84a",
@@ -326,6 +566,30 @@
       "writtenOn": "2022-07-26T10:37:24Z",
       "side": 1,
       "message": "Change those into 1 line: assertEquals(12, fn(3n, 4n));\nSame below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "164a0a0e88648df0f898652dc3a61588f9f41a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db16d50_1943f4d7",
+        "filename": "test/mjsunit/compiler/bigint-multiply.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-26T12:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d298ad_6d73e84a",
       "range": {
         "startLine": 13,
         "startChar": 0,
