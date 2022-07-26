@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd850f4b_46699c6e",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-26T07:34:55Z",
+      "side": 1,
+      "message": "We need the mark bits, so I think it should be tied to the GC rather than the overall heap.",
+      "parentUuid": "4a485c27_c61cfbcb",
+      "range": {
+        "startLine": 29,
+        "startChar": 57,
+        "endLine": 29,
+        "endChar": 78
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7169970b_c93bc12d",
         "filename": "src/heap/heap.h",
         "patchSetId": 2
