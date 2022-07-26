@@ -1598,7 +1598,8 @@ void Int32DivideWithOverflow::GenerateCode(MaglevCodeGenState* code_gen_state,
   // TODO(leszeks): peephole optimise division by a constant.
   __ idivl(right);
   __ cmpl(rdx, Immediate(0));
-  EmitEagerDeoptIf(equal, code_gen_state, DeoptimizeReason::kNotInt32, this);
+  EmitEagerDeoptIf(not_equal, code_gen_state, DeoptimizeReason::kNotInt32,
+                   this);
 }
 
 void Int32BitwiseAnd::AllocateVreg(MaglevVregAllocationState* vreg_state) {
