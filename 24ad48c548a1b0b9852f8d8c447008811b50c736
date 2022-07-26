@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58d6dda_f642c120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "You can add notry to such CLs.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "402a2d72_ef673053",
@@ -14,6 +37,121 @@
       "writtenOn": "2022-07-26T12:52:12Z",
       "side": 1,
       "message": "I did not add anything to the `PRESUBMIT` since `contradicts` is optional.",
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff860f6_ff3f93ce",
+        "filename": "tools/clusterfuzz/trials/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "Please call this file README.md and check it with some online md preview.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 36
+      },
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588fb3b5_4e588873",
+        "filename": "tools/clusterfuzz/trials/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "Please update https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/trials/PRESUBMIT.py to check the new optional key/value properly, to avoid any errors later on the clusterfuzz side.",
+      "range": {
+        "startLine": 5,
+        "startChar": 83,
+        "endLine": 5,
+        "endChar": 122
+      },
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59670309_b3b98542",
+        "filename": "tools/clusterfuzz/trials/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "I\u0027d mention that this is optional.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9209f73_077ffaf6",
+        "filename": "tools/clusterfuzz/trials/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this sentence is necessary.",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ef81b2_758918ca",
+        "filename": "tools/clusterfuzz/trials/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-26T13:44:50Z",
+      "side": 1,
+      "message": "This is also not relevant. It ends in .json, so that should be clear. Also we check it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
       "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
