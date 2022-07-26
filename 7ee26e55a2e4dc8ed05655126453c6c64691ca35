@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617b6e0a_f2ff75f4",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-26T10:29:38Z",
+      "side": 1,
+      "message": "Maybe define VisitMapPointer() with UNREACHABLE() and add that comment there?",
+      "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741eee28_5cc7b66c",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-07-26T10:29:38Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need to add this TODO here as well.",
+      "revId": "7ee26e55a2e4dc8ed05655126453c6c64691ca35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
