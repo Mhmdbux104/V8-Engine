@@ -69,6 +69,24 @@
       "parentUuid": "d06ddda2_08910a37",
       "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f3eef9_70b4ce0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-07-26T07:34:23Z",
+      "side": 1,
+      "message": "Hi Leszek, I actually observed %1~1.5 improvement on TGL and ADL respectively. But because the variance is also big at %0.85 ~ %1 sometimes, I\u0027m not that sure.\nRegarding the bytecode compilation time, I checked V8 runtime tracing. It shows 20% more CompileIgnition time, which is around 0.21% of mainthread total time. The javascript execution time reduced at ~0.26%. This may indicate that the stack holes are common in Speedometer2. There\u0027re also cases containing multiple holes that are not resolved in this patch.\n\nI think the stack frame size should impact performance w.r.t the cache utilization. Besides stack frames, there\u0027re also other data, like JS objects in heap, the generated code etc. that will share and compete the cache space.\n\nWe\u0027re now thinking of an easier method to only switch the maximum index slots with the holes. We may store the register location beforehand and track the holes, then do a one time switch at the end. HDYT?",
+      "parentUuid": "8fa62fb3_a4121d56",
+      "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
