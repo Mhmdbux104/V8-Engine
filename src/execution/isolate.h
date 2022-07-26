@@ -1981,7 +1981,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   ExternalPointerHandle InsertWaiterQueueNodeIntoSharedExternalPointerTable(
-      Address node);
+      Address node, ExternalPointerTag tag);
 #endif  // V8_COMPRESS_POINTERS
 
   struct PromiseHookFields {

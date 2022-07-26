@@ -5782,7 +5782,8 @@ void Isolate::DetachFromSharedIsolate() {
 
 #ifdef V8_COMPRESS_POINTERS
 ExternalPointerHandle
-Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(Address node) {
+Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(
+    Address node, ExternalPointerTag tag) {
   DCHECK_NE(kNullAddress, node);
   ExternalPointerHandle handle;
   if (waiter_queue_node_external_pointer_.IsJust()) {
@@ -5792,7 +5793,7 @@ Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(Address node) {
     waiter_queue_node_external_pointer_ = Just(handle);
   }
   DCHECK_NE(0, handle);
-  shared_external_pointer_table().Set(handle, node, kWaiterQueueNodeTag);
+  shared_external_pointer_table().Set(handle, node, tag);
   return handle;
 }
 #endif  // V8_COMPRESS_POINTERS
