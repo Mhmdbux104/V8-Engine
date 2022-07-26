@@ -38,15 +38,19 @@ bool ScavengeJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {
 }
 
 void ScavengeJob::ScheduleTaskIfNeeded(Heap* heap) {
-  if (FLAG_scavenge_task && !task_pending_ && !heap->IsTearingDown() &&
-      YoungGenerationSizeTaskTriggerReached(heap)) {
-    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
-    auto taskrunner =
-        V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
-    if (taskrunner->NonNestableTasksEnabled()) {
-      taskrunner->PostNonNestableTask(
-          std::make_unique<Task>(heap->isolate(), this));
-      task_pending_ = true;
+  if (!heap->IsTearingDown() && YoungGenerationSizeTaskTriggerReached(heap)) {
+    if (FLAG_minor_mc) {
+      heap->isolate()->PrintWithTimestamp(
+          "ScavengeJob::ScheduleTaskIfNeeded -- FLAG_minor_mc\n");
+    } else if (FLAG_scavenge_task && !task_pending_) {
+      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
+      auto taskrunner =
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
+      if (taskrunner->NonNestableTasksEnabled()) {
+        taskrunner->PostNonNestableTask(
+            std::make_unique<Task>(heap->isolate(), this));
+        task_pending_ = true;
+      }
     }
   }
 }
