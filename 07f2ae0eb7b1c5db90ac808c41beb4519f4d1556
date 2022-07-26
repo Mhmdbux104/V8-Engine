@@ -87,6 +87,24 @@
       "parentUuid": "8fa62fb3_a4121d56",
       "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515704d8_96553352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-26T09:41:26Z",
+      "side": 1,
+      "message": "What are TGL and ADL?\n\nI\u0027m a bit wary of the numbers you\u0027re quoting, they sound like they could be within noise. Have you tried performing multiple runs and doing a statistical analysis? A 20% regression in compile time is significant, especially in the real world which doesn\u0027t have the \"warm up\" that is present in benchmarks.\n\nAlso, I\u0027m generally having a hard time understanding exactly how this patch works -- do you have a design doc or write up of the intended behaviour, ideally with a step-by-step example of how the elision candidates are found and patched?",
+      "parentUuid": "90f3eef9_70b4ce0d",
+      "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
