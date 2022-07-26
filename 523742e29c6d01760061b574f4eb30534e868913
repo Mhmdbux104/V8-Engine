@@ -51,6 +51,24 @@
       "parentUuid": "eb84676f_c3f57d0c",
       "revId": "523742e29c6d01760061b574f4eb30534e868913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db66219_75763c52",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-07-26T18:32:05Z",
+      "side": 1,
+      "message": "Sure, removed.",
+      "parentUuid": "5ae0735c_15f545b7",
+      "revId": "523742e29c6d01760061b574f4eb30534e868913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
