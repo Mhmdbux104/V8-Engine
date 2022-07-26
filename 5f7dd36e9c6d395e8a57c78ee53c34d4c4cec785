@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ea024f_ddee8202",
+        "filename": "src/baseline/x64/baseline-assembler-x64-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-26T04:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d3b069_e43fb720",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 15
+      },
+      "revId": "5f7dd36e9c6d395e8a57c78ee53c34d4c4cec785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3dcf872_240a100c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-25T12:00:04Z",
       "side": 1,
       "message": "don\u0027t use a subclass here, because that will let you (accidentally) use a TaggedRegister where you meant to use a register. Instead, wrap Register to make the conversions explicit, e.g.\n\n```\n   class TaggedRegister {\n     public:\n       explicit TaggedRegister(Register reg) : reg_(reg);\n       Register reg() { return reg_; }\n     private:\n       Register reg_;\n   }\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "5f7dd36e9c6d395e8a57c78ee53c34d4c4cec785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d92858a_6183096a",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-07-26T04:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3dcf872_240a100c",
       "range": {
         "startLine": 76,
         "startChar": 0,
