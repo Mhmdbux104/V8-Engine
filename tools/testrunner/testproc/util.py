@@ -33,6 +33,20 @@ def list_processes_linux():
     return []
 
 
+def list_processes_windows():
+  """Returns list of tuples (pid, command) of processes running in the same out
+  directory as this checkout.
+  """
+  try:
+    cmd = 'PowerShell.exe -Command "& {Get-CimInstance Win32_Process | Select-Object -Property ProcessId, Path, CommandLine | Format-Table}"'
+    output = subprocess.check_output(cmd, shell=True, text=True) or ''
+    table = [line.split() for line in output.splitlines()]
+    processes = [(int(row[0]), row[2]) for row in table ] #if row[1].startswith(OUT_DIR)
+    return processes
+  except:
+    return []
+
+
 def kill_processes_linux():
   """Kill stray processes on the system that started in the same out directory.
 

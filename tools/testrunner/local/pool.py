@@ -13,6 +13,8 @@ from contextlib import contextmanager
 from multiprocessing import Process, Queue
 from queue import Empty
 from . import utils
+import sys
+from testrunner.local.context import os_context
 
 
 def setup_testing():
@@ -116,7 +118,35 @@ def without_sig():
     signal.signal(signal.SIGTERM, term_handler)
 
 
-class Pool():
+class ContextPool():
+
+  def init(self, num_workers, heartbeat_timeout=1, notify_fun=None):
+    """
+    Delayed initialization. At context creation time we have no access to the
+    below described parameters.
+    Args:
+      num_workers: Number of worker processes to run in parallel.
+      heartbeat_timeout: Timeout in seconds for waiting for results. Each time
+          the timeout is reached, a heartbeat is signalled and timeout is reset.
+      notify_fun: Callable called to signale some events like termination. The
+          event name is passed as string.
+    """
+    pass
+
+  def add_jobs(self, jobs):
+    pass
+
+  def results(self, requirement):
+    pass
+
+  def abort(self):
+    pass
+
+
+ProcessContext = collections.namedtuple('ProcessContext', ['result_reduction'])
+
+
+class DefaultExecutionPool(ContextPool):
   """Distributes tasks to a number of worker processes.
   New tasks can be added dynamically even after the workers have been started.
   Requirement: Tasks can only be added from the parent process, e.g. while
@@ -126,16 +156,8 @@ class Pool():
   # Necessary to not overflow the queue's pipe if a keyboard interrupt happens.
   BUFFER_FACTOR = 4
 
-  def __init__(self, num_workers, heartbeat_timeout=1, notify_fun=None):
-    """
-    Args:
-      num_workers: Number of worker processes to run in parallel.
-      heartbeat_timeout: Timeout in seconds for waiting for results. Each time
-          the timeout is reached, a heartbeat is signalled and timeout is reset.
-      notify_fun: Callable called to signale some events like termination. The
-          event name is passed as string.
-    """
-    self.num_workers = num_workers
+  def __init__(self, os_context=None):
+    self.os_context = os_context
     self.processes = []
     self.terminated = False
     self.abort_now = False
@@ -148,14 +170,36 @@ class Pool():
     # allowed to remove items from the done_queue and to add items to the
     # work_queue.
     self.processing_count = 0
-    self.heartbeat_timeout = heartbeat_timeout
-    self.notify = notify_fun or (lambda x: x)
 
     # Disable sigint and sigterm to prevent subprocesses from capturing the
     # signals.
     with without_sig():
       self.work_queue = Queue()
       self.done_queue = Queue()
+
+  def init(self, num_workers, heartbeat_timeout=1, notify_fun=None):
+    """
+    Args:
+      num_workers: Number of worker processes to run in parallel.
+      heartbeat_timeout: Timeout in seconds for waiting for results. Each time
+          the timeout is reached, a heartbeat is signalled and timeout is reset.
+      notify_fun: Callable called to signale some events like termination. The
+          event name is passed as string.
+    """
+    self.num_workers = num_workers
+    self.heartbeat_timeout = heartbeat_timeout
+    self.notify = notify_fun or (lambda x: x)
+
+  def add_jobs(self, jobs):
+    self.add(jobs)
+
+  def results(self, requirement):
+    return self.imap_unordered(
+        fn=run_job,
+        gen=[],
+        process_context_fn=ProcessContext,
+        process_context_args=[requirement],
+    )
 
   def imap_unordered(self, fn, gen,
                      process_context_fn=None, process_context_args=None):
@@ -256,10 +300,7 @@ class Pool():
 
   def _terminate_processes(self):
     for p in self.processes:
-      if utils.IsWindows():
-        taskkill_windows(p, verbose=True, force=False)
-      else:
-        os.kill(p.pid, signal.SIGTERM)
+      self.os_context.terminate_process(p)
 
   def _terminate(self):
     """Terminates execution and cleans up the queues.
@@ -323,30 +364,22 @@ class Pool():
         return MaybeResult.create_heartbeat()
 
 
+class SingleThreadedExecutionPool(ContextPool):
+
+  def init(self, jobs, notify_fun):
+    self.work_queue = []
+
+  def add_jobs(self, jobs):
+    for j in jobs:
+      self.work_queue.append(j)
+
+  def results(self, requirement):
+    while self.work_queue:
+      job = self.work_queue.pop()
+      yield MaybeResult.create_result(job.run(ProcessContext(requirement)))
+
+
 # Global function for multiprocessing, because pickling a static method doesn't
 # work on Windows.
 def run_job(job, process_context):
   return job.run(process_context)
-
-
-ProcessContext = collections.namedtuple('ProcessContext', ['result_reduction'])
-
-
-class DefaultExecutionPool():
-
-  def init(self, jobs, notify_fun):
-    self._pool = Pool(jobs, notify_fun=notify_fun)
-
-  def add_jobs(self, jobs):
-    self._pool.add(jobs)
-
-  def results(self, requirement):
-    return self._pool.imap_unordered(
-        fn=run_job,
-        gen=[],
-        process_context_fn=ProcessContext,
-        process_context_args=[requirement],
-    )
-
-  def abort(self):
-    self._pool.abort()

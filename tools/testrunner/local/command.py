@@ -15,6 +15,8 @@ from ..local.android import (Driver, CommandFailedException, TimeoutException)
 from ..objects import output
 from ..local.pool import DefaultExecutionPool, AbortException,\
   taskkill_windows
+from testrunner.testproc.util import list_processes_linux,\
+  list_processes_windows
 
 BASE_DIR = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), '..' , '..', '..'))
@@ -311,11 +313,41 @@ class DefaultOSContext():
 
   def __init__(self, command, pool=None):
     self.command = command
-    self.pool = pool or DefaultExecutionPool()
+    self.pool = pool or DefaultExecutionPool(self)
 
   @contextmanager
   def context(self, options):
     yield
+
+  def list_processes(self):
+    return []
+
+  def terminate_process(self, process):
+    pass
+
+
+class LinuxContext(DefaultOSContext):
+
+  def __init__(self):
+    super(LinuxContext, self).__init__(PosixCommand)
+
+  def list_processes(self):
+    return list_processes_linux()
+
+  def terminate_process(self, process):
+    os.kill(process.pid, signal.SIGTERM)
+
+
+class WindowsContext(DefaultOSContext):
+
+  def __init__(self):
+    super(WindowsContext, self).__init__(WindowsCommand)
+
+  def list_processes(self):
+    return list_processes_windows()
+
+  def terminate_process(self, process):
+    taskkill_windows(process, verbose=True, force=False)
 
 
 class AndroidOSContext(DefaultOSContext):
@@ -332,26 +364,7 @@ class AndroidOSContext(DefaultOSContext):
       AndroidCommand.driver.tear_down()
 
 
-# TODO(liviurau): Add documentation with diagrams to describe how context and
-# its components gets initialized and eventually teared down and how does it
-# interact with both tests and underlying platform specific concerns.
-def find_os_context_factory(target_os):
-  registry = dict(
-      android=AndroidOSContext,
-      windows=lambda: DefaultOSContext(WindowsCommand))
-  default = lambda: DefaultOSContext(PosixCommand)
-  return registry.get(target_os, default)
-
-
-@contextmanager
-def os_context(target_os, options):
-  factory = find_os_context_factory(target_os)
-  context = factory()
-  with context.context(options):
-    yield context
-
-
-# Deprecated : use os_context
+# Deprecated : use context.os_context
 def setup(target_os, device):
   """Set the Command class to the OS-specific version."""
   global Command
@@ -364,7 +377,7 @@ def setup(target_os, device):
     Command = PosixCommand
 
 
-# Deprecated : use os_context
+# Deprecated : use context.os_context
 def tear_down():
   """Clean up after using commands."""
   if Command == AndroidCommand:
