@@ -296,6 +296,73 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
 #endif  // V8_ENABLE_SANDBOX
 };
 
+template <typename ConcreteVisitor, typename MarkingState>
+class YoungGenerationMarkingVisitorBase
+    : public NewSpaceVisitor<
+          ConcreteVisitor> {  // When used in main thread, concrete should be
+                              // YoungGenerationMarkingVisitor.
+ public:
+  YoungGenerationMarkingVisitorBase(Isolate* isolate,
+                                    MarkingWorklists::Local* worklists_local);
+
+  void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // Code slots never appear in new space because CodeDataContainers, the
+    // only object that can contain code pointers, are always allocated in
+    // the old space.
+    UNREACHABLE();
+  }
+
+  void VisitPointer(HeapObject host, ObjectSlot slot) final {
+    VisitPointerImpl(host, slot);
+  }
+
+  void VisitPointer(HeapObject host, MaybeObjectSlot slot) final {
+    VisitPointerImpl(host, slot);
+  }
+
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
+    UNREACHABLE();
+  }
+
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
+    UNREACHABLE();
+  }
+
+  int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
+
+ protected:
+  ConcreteVisitor* concrete_visitor() {
+    return static_cast<ConcreteVisitor*>(this);
+  }
+
+  void MarkObjectViaMarkingWorklist(HeapObject object);
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
+    for (TSlot slot = start; slot < end; ++slot) {
+      VisitPointer(host, slot);
+    }
+  }
+
+  template <typename TSlot>
+  void VisitPointerImpl(HeapObject host, TSlot slot);
+
+  MarkingWorklists::Local* worklists_local_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
