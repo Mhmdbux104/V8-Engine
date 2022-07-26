@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52198178_75458d80",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5395,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 0,
+      "message": "Can we keep the inlining? Since the methods are still all defined in *.h files, the compiler should be able to inline imo.",
+      "range": {
+        "startLine": 5395,
+        "startChar": 2,
+        "endLine": 5395,
+        "endChar": 11
+      },
+      "revId": "dc0be4e3768bfa7e5c5b3b2ca4f7d8c54558bace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefcc4fc_663ebe3b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5451,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 0,
+      "message": "nit: This part of the comment still applies.",
+      "range": {
+        "startLine": 5451,
+        "startChar": 6,
+        "endLine": 5451,
+        "endChar": 41
+      },
+      "revId": "dc0be4e3768bfa7e5c5b3b2ca4f7d8c54558bace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

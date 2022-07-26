@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ceedb18_858ea683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc66a774_22d24519",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 1,
+      "message": "Will this method be used?\nIn the previous CL you mentioned a similar method for ConcurrentMarkingVisitor was needed since it\u0027s called from marking-visitor-inl.h. I think that should not apply to this visitor.",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797fe104_14ce381a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 1,
+      "message": "Why can\u0027t we have the same implementation as in ConcurrentMarkingVisitor?\nDo you think that one will work here as well?",
+      "range": {
+        "startLine": 339,
+        "startChar": 23,
+        "endLine": 339,
+        "endChar": 32
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00a339f_559927ff",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-07-26T14:07:22Z",
+      "side": 1,
+      "message": "Looking at the equivalent methods in ConcurrentMarkingVisitor, I don\u0027t think these ones will ever be called (same for RecordSlot above). Are they needed here?",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 0
+      },
+      "revId": "436ccb711a3d8eea051849bf4ee2e3bc77166f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
