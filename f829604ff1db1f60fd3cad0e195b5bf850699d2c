@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2457525_3f8cf58f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-26T11:36:42Z",
+      "side": 1,
+      "message": "can you make this share its implementation with operator\u003c\u003c(ostream\u0026,InstanceType)? I know this is just for a FATAL, but I don\u0027t like how this leaks memory.",
+      "range": {
+        "startLine": 2365,
+        "startChar": 19,
+        "endLine": 2365,
+        "endChar": 39
+      },
+      "revId": "f829604ff1db1f60fd3cad0e195b5bf850699d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
