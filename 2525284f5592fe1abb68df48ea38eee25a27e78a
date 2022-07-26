@@ -16,6 +16,40 @@
       "message": "PTAL.\n\nThis is useful when you have a module with a Name section, and you want to measure how well it compresses without its Name section.",
       "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1019c2_f3f599b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-26T13:16:52Z",
+      "side": 1,
+      "message": "The code looks fine. I don\u0027t agree with the design choice to pass a filename with the `strip` parameter. Also writing to stdout if `--strip` is the last parameter does not look like a good design decision. If you have reasons to do it this way, then the CL looks good to me.",
+      "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf5d6e_e6f86760",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-26T13:16:52Z",
+      "side": 1,
+      "message": "I think having a separate `-o` parameter would be better. It would be more expected behavior, at least for me. I would not expect that I have to provide a filename with `--strip`. Also, a generic output parameter `-o` would allow you to do multiple transformations at once.\n\nWait, do you need the output file because the output here is binary, so just writing it to stdout is weird? And if you add a `-o` parameter, you would have to change all other modes to also write to the file defined by `-o` instead of stdout?",
+      "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
