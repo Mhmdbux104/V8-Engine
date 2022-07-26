@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018c5f59_37155374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:22:04Z",
+      "side": 1,
+      "message": "Isolate looks good to me, but I have a nit and a question.",
+      "revId": "009a302866f08888b410b4136a31c5299e61615b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1d4c8e_fc01d290",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-07-26T19:22:04Z",
+      "side": 1,
+      "message": "Please add a comment here, i.e.:\n\n`#else  // !V8_COMPRESS_POINTERS`",
+      "revId": "009a302866f08888b410b4136a31c5299e61615b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
