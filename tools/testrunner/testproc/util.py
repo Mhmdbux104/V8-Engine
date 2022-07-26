@@ -32,6 +32,23 @@ def list_processes_linux():
   except:
     return []
 
+def list_processes_windows():
+  """Returns list of tuples (pid, command) of processes running in the same out
+  directory as this checkout.
+  """
+  try:
+    cmd = 'tasklist /L /FO table /NH'
+    output = subprocess.check_output(cmd, shell=True, text=True) or ''
+    table = [line.split() for line in output.splitlines()]
+    processes = [
+      (int(row[1]), " ".join(row[1:]))
+      for row in table
+    ]
+    # Filter strange process with name as out dir.
+    return processes
+  except:
+    return []
+
 
 def kill_processes_linux():
   """Kill stray processes on the system that started in the same out directory.
