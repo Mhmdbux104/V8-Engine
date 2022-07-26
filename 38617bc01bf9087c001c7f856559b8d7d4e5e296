@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d53e5c_fb3c6130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-26T10:43:02Z",
+      "side": 1,
+      "message": "+mlippautz for src/heap",
+      "revId": "38617bc01bf9087c001c7f856559b8d7d4e5e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a9bb10_fdd23213",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-07-26T09:17:27Z",
       "side": 1,
       "message": "can you add copy/move operator\u003d overloads here too?",
+      "range": {
+        "startLine": 510,
+        "startChar": 2,
+        "endLine": 510,
+        "endChar": 11
+      },
+      "revId": "38617bc01bf9087c001c7f856559b8d7d4e5e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4872c15e_0ef5ef47",
+        "filename": "include/v8config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-26T10:43:02Z",
+      "side": 1,
+      "message": "Oh, good point. Done.",
+      "parentUuid": "21a9bb10_fdd23213",
       "range": {
         "startLine": 510,
         "startChar": 2,
