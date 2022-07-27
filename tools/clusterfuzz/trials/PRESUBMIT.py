@@ -21,9 +21,10 @@ def _CheckTrialsConfig(input_api, output_api):
     with open(f.AbsoluteLocalPath()) as j:
       try:
         trials = json.load(j)
+        trial_mandatory_properties = {'app_args', 'app_name', 'probability'}
+        trial_optional_properties = {'contradicts'}
         for trial in trials:
-          if not all(
-              k in trial for k in ('app_args', 'app_name', 'probability')):
+          if not set(trial.keys()).difference(trial_mandatory_properties).issubset(trial_optional_properties):
             results.append('trial {} is not configured correctly'.format(trial))
           if trial['app_name'] != 'd8':
             results.append('trial {} has an incorrect app_name'.format(trial))
@@ -36,6 +37,9 @@ def _CheckTrialsConfig(input_api, output_api):
             results.append(
                 'trial {} should have a non-empty string for app_args'.format(
                     trial))
+          if trial.get('contradicts', None):
+            if not isinstance(trial['contradicts'], list) or not all(isinstance(cont, str) for cont in trial['contradicts']):
+              results.append('trial {} contradicts is not a list of strings'.format(trial))
       except Exception as e:
         results.append(
             'JSON validation failed for %s. Error:\n%s' % (f.LocalPath(), e))
