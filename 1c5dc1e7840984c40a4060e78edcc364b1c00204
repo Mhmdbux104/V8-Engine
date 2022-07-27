@@ -372,6 +372,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef1b86f_e43c7197",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-27T10:47:55Z",
+      "side": 1,
+      "message": "OK, then I\u0027m reverting this change, on the grounds that it\u0027s not necessary.",
+      "parentUuid": "4a0fbd16_2bc56272",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 14
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8beb8c96_7cf9422f",
