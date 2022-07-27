@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed0a8aa_786a9224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T16:00:10Z",
+      "side": 1,
+      "message": "LGTM, nice work!",
+      "revId": "e8cb09319f88807043f560d05f538dbf99501ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc2e0ef_1be7d93a",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T16:00:10Z",
+      "side": 1,
+      "message": "As discussed offline: this seems surprising; Nico will verify whether it is indeed safe/correct.",
+      "range": {
+        "startLine": 1614,
+        "startChar": 38,
+        "endLine": 1614,
+        "endChar": 46
+      },
+      "revId": "e8cb09319f88807043f560d05f538dbf99501ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398c432e_82f25d3c",

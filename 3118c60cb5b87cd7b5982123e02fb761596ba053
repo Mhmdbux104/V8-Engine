@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1de0af7_8236019e",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T16:00:10Z",
+      "side": 0,
+      "message": "It\u0027s fine for now, but as a general rule, I\u0027d recommend to do unrelated changes (such as \"use BigInt Torque builtins on 32-bit platforms\" and \"introduce Torque builtin for BigInt multiplication\") as separate CLs, to make it easier to narrow down the cause of any unexpected negative impact (e.g. if you get a crash, or a performance regression).",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 41
+      },
+      "revId": "3118c60cb5b87cd7b5982123e02fb761596ba053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
