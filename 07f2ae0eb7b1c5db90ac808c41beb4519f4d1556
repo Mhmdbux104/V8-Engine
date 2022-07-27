@@ -105,6 +105,24 @@
       "parentUuid": "90f3eef9_70b4ce0d",
       "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13631070_27ede992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-07-27T09:23:38Z",
+      "side": 1,
+      "message": "Hi Leszek,\nTGL is short for TigerLake, Intel\u0027s 11th Gen processor, and ADL is Alder Lake, the 12th-Gen processor. Sorry for the confusion, the short names seem only used internally.\n\nYes, the data was based on 5 runs, choosing the median value and calculated the standard deviation. If I increase to 10 runs, it seems not reproducible as the variance also grows. It might be within the noise as the patch also introduces compile time regressions and not optimized with Chrome\u0027s PGO.\n\nI will create a design doc with examples to describe the details and provide some options for discussion.",
+      "parentUuid": "515704d8_96553352",
+      "revId": "07f2ae0eb7b1c5db90ac808c41beb4519f4d1556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
