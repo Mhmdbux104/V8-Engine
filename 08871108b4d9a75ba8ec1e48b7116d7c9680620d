@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef464b35_e1189762",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5761,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-27T15:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0c6c00_aedc2741",
+      "range": {
+        "startLine": 5761,
+        "startChar": 26,
+        "endLine": 5761,
+        "endChar": 79
+      },
+      "revId": "08871108b4d9a75ba8ec1e48b7116d7c9680620d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6911ca7a_73c44dd3",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-27T14:09:37Z",
       "side": 1,
       "message": "nit: outdated. Same in line 205.",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 21
+      },
+      "revId": "08871108b4d9a75ba8ec1e48b7116d7c9680620d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d94e87a_acff9fba",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-07-27T15:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6911ca7a_73c44dd3",
       "range": {
         "startLine": 199,
         "startChar": 9,
