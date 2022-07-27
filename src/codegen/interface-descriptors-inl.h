@@ -226,17 +226,20 @@ constexpr RegList WriteBarrierDescriptor::ComputeSavedRegisters(
     Register object, Register slot_address) {
   DCHECK(!AreAliased(object, slot_address));
   RegList saved_registers;
-#if V8_TARGET_ARCH_X64
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM || \
+    V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
   // Only push clobbered registers.
   if (object != ObjectRegister()) saved_registers.set(ObjectRegister());
-  if (slot_address != no_reg && slot_address != SlotAddressRegister()) {
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
+  DCHECK_NE(slot_address, no_reg);
+#else
+  DCHECK_EQ(slot_address, no_reg);
+#endif
+  // Some architectures have the slot_address not in a Register but in an
+  // Operand. In that case the slot address register will always be saved.
+  if (slot_address != SlotAddressRegister()) {
     saved_registers.set(SlotAddressRegister());
   }
-#elif V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_LOONG64 || \
-    V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
-  if (object != ObjectRegister()) saved_registers.set(ObjectRegister());
-  // The slot address is always clobbered.
-  saved_registers.set(SlotAddressRegister());
 #else
   // TODO(cbruni): Enable callee-saved registers for other platforms.
   // This is a temporary workaround to prepare code for callee-saved registers.
