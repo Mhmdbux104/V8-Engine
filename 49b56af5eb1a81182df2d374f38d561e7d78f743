@@ -134,6 +134,76 @@
       },
       "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c26368_0fd79278",
+        "filename": "src/wasm/baseline/riscv32/liftoff-assembler-riscv32.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-07-27T13:09:08Z",
+      "side": 1,
+      "message": "True for a bunch of functions. But there are quite a few which just differ in operators which could use the word size operations.\n\nJust two example after quickly skimming the code: StoreTaggedPointer, CalculateActualAddress, etc.",
+      "parentUuid": "c6d6ed4e_dc45c335",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e245d7b_93f0bfc6",
+        "filename": "src/wasm/baseline/riscv32/liftoff-assembler-riscv32.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-07-27T13:09:08Z",
+      "side": 1,
+      "message": "Example: This implementation should also work on 64 bit, right?",
+      "range": {
+        "startLine": 525,
+        "startChar": 23,
+        "endLine": 525,
+        "endChar": 41
+      },
+      "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02cca6b_163ec1b6",
+        "filename": "src/wasm/baseline/riscv32/liftoff-assembler-riscv32.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-07-27T13:09:08Z",
+      "side": 1,
+      "message": "Example: This implementation should also work on 64 bit, right?",
+      "range": {
+        "startLine": 708,
+        "startChar": 16,
+        "endLine": 708,
+        "endChar": 38
+      },
+      "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
