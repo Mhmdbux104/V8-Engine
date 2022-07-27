@@ -16,6 +16,23 @@
       "message": "@Leszek Please take a look at src/runtime",
       "revId": "e8cb09319f88807043f560d05f538dbf99501ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573c8a4d_bccd022b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-07-27T14:46:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e8cb09319f88807043f560d05f538dbf99501ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
