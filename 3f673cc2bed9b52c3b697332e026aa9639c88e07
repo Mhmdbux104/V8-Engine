@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b559bb_a3b6a3b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-27T14:33:49Z",
+      "side": 1,
+      "message": "All the occurrences of TerminateExecution have been renamed.",
+      "revId": "3f673cc2bed9b52c3b697332e026aa9639c88e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
