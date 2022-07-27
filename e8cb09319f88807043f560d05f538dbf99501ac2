@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "28edd14f_1a719bb5",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-07-27T15:02:50Z",
+      "side": 1,
+      "message": "It actually returns `false` for TerminateExecution, but I don\u0027t know why there are two `return false`.",
+      "parentUuid": "398c432e_82f25d3c",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "e8cb09319f88807043f560d05f538dbf99501ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38b88f1c_c5840bda",
