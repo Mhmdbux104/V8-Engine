@@ -63,6 +63,30 @@
       },
       "revId": "0b8d891f56437ad2c15a8510fde75feeb81bb8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4d994c_71b6739b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-07-27T08:40:11Z",
+      "side": 1,
+      "message": "Thanks for the review. Should I wait for Samuel\u0027s comment before submit?",
+      "parentUuid": "4922c434_2db316e1",
+      "range": {
+        "startLine": 2366,
+        "startChar": 19,
+        "endLine": 2366,
+        "endChar": 39
+      },
+      "revId": "0b8d891f56437ad2c15a8510fde75feeb81bb8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
