@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cb2a0c_c77e6025",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-07-27T13:03:03Z",
+      "side": 1,
+      "message": "Ack, marking this as resolved.",
+      "parentUuid": "0ddcbf22_6327b42e",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "1c5dc1e7840984c40a4060e78edcc364b1c00204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a485c27_c61cfbcb",
