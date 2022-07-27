@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c513f37e_b2845c51",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv32.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-27T03:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "528ddae9_4bf0a0d3",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c079ff_6a722477",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-26T08:06:12Z",
       "side": 1,
       "message": "Can also merge this one with liftoff-assembler-riscv64.h?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "49b56af5eb1a81182df2d374f38d561e7d78f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45581ce_6f86928e",
+        "filename": "src/wasm/baseline/riscv32/liftoff-assembler-riscv32.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-07-27T03:13:43Z",
+      "side": 1,
+      "message": "Liftoff has many differs between 64 and 32 becasue we nedd process liftoff pair regitser on 32 bit.",
+      "parentUuid": "95c079ff_6a722477",
       "range": {
         "startLine": 1,
         "startChar": 0,
