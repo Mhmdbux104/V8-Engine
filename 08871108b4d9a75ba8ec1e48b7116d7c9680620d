@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ad2495_c561569f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T14:09:37Z",
+      "side": 1,
+      "message": "LGTM with a question.\n\nBefore landing this, please make sure that the Binaryen update to stop using the shorthands has rolled out widely enough to avoid breakage.",
+      "revId": "08871108b4d9a75ba8ec1e48b7116d7c9680620d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0c6c00_aedc2741",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5761,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T14:09:37Z",
+      "side": 1,
+      "message": "Is this change necessary?\nWhile I agree that the old code looks weird, it actually serves a purpose: it tries to perform i31 untagging as a single right-shift instruction, which is only possible when `dst \u003d\u003d src`, which the new code prevents from ever happening.",
+      "range": {
+        "startLine": 5761,
+        "startChar": 26,
+        "endLine": 5761,
+        "endChar": 79
+      },
+      "revId": "08871108b4d9a75ba8ec1e48b7116d7c9680620d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6911ca7a_73c44dd3",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T14:09:37Z",
+      "side": 1,
+      "message": "nit: outdated. Same in line 205.",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 21
+      },
+      "revId": "08871108b4d9a75ba8ec1e48b7116d7c9680620d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
