@@ -34,6 +34,24 @@
       "parentUuid": "3646b436_a66a7b55",
       "revId": "eb89d2c92f1fca517b8d27ed8f718ac85dbdaaed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17c0f1c_a972dce3",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-07-27T07:38:59Z",
+      "side": 0,
+      "message": "Ah yes, good point. There\u0027s a pretty good chance that we will want to define/measure this in some other way or at some other point in time once the ExternalPointerTable is more mature. So let\u0027s leave it like this for now.",
+      "parentUuid": "e55f2293_8fb90539",
+      "revId": "eb89d2c92f1fca517b8d27ed8f718ac85dbdaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
