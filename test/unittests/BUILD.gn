@@ -4,24 +4,6 @@
 
 import("../../gni/v8.gni")
 
-if (is_fuchsia) {
-  import("//build/config/fuchsia/rules.gni")
-
-  cr_fuchsia_package("v8_unittests_pkg") {
-    testonly = true
-    binary = ":unittests"
-    manifest = "../../gni/v8.cmx"
-    package_name_override = "v8_unittests"
-  }
-
-  fuchsia_test_runner("v8_unittests_fuchsia") {
-    testonly = true
-    use_cfv2 = false
-    package = ":v8_unittests_pkg"
-    package_name = "v8_unittests"
-  }
-}
-
 config("gcc_warnings_not_errors") {
   if (!is_clang && !is_win) {
     cflags = [
@@ -504,7 +486,6 @@ v8_source_set("unittests_sources") {
   if (v8_enable_webassembly) {
     sources += [
       "../../test/common/wasm/wasm-macro-gen.h",
-      "api/api-wasm-unittest.cc",
       "asmjs/asm-scanner-unittest.cc",
       "asmjs/asm-types-unittest.cc",
       "compiler/int64-lowering-unittest.cc",

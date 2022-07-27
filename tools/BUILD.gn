@@ -66,4 +66,8 @@ group("v8_testrunner") {
       "../third_party/llvm/projects/compiler-rt/lib/sanitizer_common/scripts/sancov.py",
     ]
   }
+
+  if (is_fuchsia) {
+    data_deps += [ "//build/config/fuchsia:deployment_resources" ]
+  }
 }
