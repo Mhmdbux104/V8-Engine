@@ -33,6 +33,23 @@
       "message": "ptal.\n\nThibaud, I assume WasmContinuationObject are not always long leaving. Please let me know if that\u0027s not the case.",
       "revId": "62eade27cf4c820b676dc974f06c292c3fb0ef1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287d6dda_7e81a532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-27T07:17:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "62eade27cf4c820b676dc974f06c292c3fb0ef1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
