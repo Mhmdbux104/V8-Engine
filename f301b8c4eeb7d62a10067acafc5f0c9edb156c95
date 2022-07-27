@@ -87,6 +87,24 @@
       "parentUuid": "fbabadfd_88ceab89",
       "revId": "f301b8c4eeb7d62a10067acafc5f0c9edb156c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15bfad3_c22f3013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-27T16:05:43Z",
+      "side": 1,
+      "message": "Yes, I am also waiting for node-ci to get updated, for this CL: https://crrev.com/c/3762578\n\nI uploaded a CL now to move the node revision forward: https://crrev.com/c/3789743",
+      "parentUuid": "f0626014_076282d5",
+      "revId": "f301b8c4eeb7d62a10067acafc5f0c9edb156c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
