@@ -155,13 +155,15 @@ class JSArrayBuffer
   class BodyDescriptor;
 
  private:
+#if defined(V8_ENABLE_SANDBOX)
+  inline ExternalPointerHandle* extension_handle_location() const;
+#else
   inline ArrayBufferExtension** extension_location() const;
-
 #if V8_COMPRESS_POINTERS
   static const int kUninitializedTagMask = 1;
-
   inline uint32_t* extension_lo() const;
   inline uint32_t* extension_hi() const;
+#endif
 #endif
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)
