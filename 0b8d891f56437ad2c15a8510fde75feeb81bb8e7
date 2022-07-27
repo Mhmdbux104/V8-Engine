@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205fb6f7_3bbe1d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-27T08:18:23Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "0b8d891f56437ad2c15a8510fde75feeb81bb8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae78180_6766a292",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-27T08:18:23Z",
+      "side": 1,
+      "message": "nit: \"NonAPIInstanceTypeToString\" and DCHECK that `!InstanceTypeChecker::IsJSApiObject(type)`",
+      "range": {
+        "startLine": 2366,
+        "startChar": 19,
+        "endLine": 2366,
+        "endChar": 39
+      },
+      "revId": "0b8d891f56437ad2c15a8510fde75feeb81bb8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
