@@ -50,6 +50,24 @@
       "message": "I think having a separate `-o` parameter would be better. It would be more expected behavior, at least for me. I would not expect that I have to provide a filename with `--strip`. Also, a generic output parameter `-o` would allow you to do multiple transformations at once.\n\nWait, do you need the output file because the output here is binary, so just writing it to stdout is weird? And if you add a `-o` parameter, you would have to change all other modes to also write to the file defined by `-o` instead of stdout?",
       "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f7473c_f69f621f",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-27T18:14:29Z",
+      "side": 1,
+      "message": "\u003e I think having a separate `-o` parameter would be better.\n\nThat\u0027s an excellent idea! Done.\n\n\u003e Also, a generic output parameter `-o` would allow you to do multiple transformations at once.\n\nNot with the current infrastructure, but potentially in the future.\n\n\u003e Wait, do you need the output file because the output here is binary, so just writing it to stdout is weird?\n\nYes, that was the idea.\n\n\u003e And if you add a `-o` parameter, you would have to change all other modes to also write to the file defined by `-o` instead of stdout?\n\nYes, it\u0027s a medium-sized diff, but you asked for it so you get to review it 😊",
+      "parentUuid": "9fbf5d6e_e6f86760",
+      "revId": "2525284f5592fe1abb68df48ea38eee25a27e78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
