@@ -247,7 +247,7 @@ class StandardRunnerTest(TestRunnerTest):
       result.stdout_includes('Command: fake_wrapper ')
       result.stdout_includes(
           '===\n'
-          '=== 3 tests failed\n'
+          '=== 4 tests failed\n'
           '===\n'
           '>>> 7 base tests produced 7 (100%) non-filtered tests\n'
           '>>> 7 tests ran\n'
