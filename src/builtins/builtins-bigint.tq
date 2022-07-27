@@ -13,6 +13,8 @@ extern macro BigIntBuiltinsAssembler::CppAbsoluteAddAndCanonicalize(
     MutableBigInt, BigIntBase, BigIntBase): void;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteSubAndCanonicalize(
     MutableBigInt, BigIntBase, BigIntBase): void;
+extern macro BigIntBuiltinsAssembler::CppAbsoluteMulAndCanonicalize(
+    MutableBigInt, BigIntBase, BigIntBase): bool;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteCompare(
     BigIntBase, BigIntBase): int32;
 
@@ -201,6 +203,44 @@ builtin BigIntSubtract(implicit context: Context)(
     ThrowTypeError(MessageTemplate::kBigIntMixedTypes);
   } label BigIntTooBig {
     ThrowRangeError(MessageTemplate::kBigIntTooBig);
+  }
+}
+
+builtin BigIntMultiply(implicit context: Context)(
+    xNum: Numeric, yNum: Numeric): BigInt {
+  try {
+    const x = Cast<BigInt>(xNum) otherwise MixedTypes;
+    const y = Cast<BigInt>(yNum) otherwise MixedTypes;
+
+    const xlength = ReadBigIntLength(x);
+    const ylength = ReadBigIntLength(y);
+
+    // case: 0n * y
+    if (xlength == 0) {
+      return x;
+    }
+
+    // case: x * 0n
+    if (ylength == 0) {
+      return y;
+    }
+
+    // case: x * y
+    const xsign = ReadBigIntSign(x);
+    const ysign = ReadBigIntSign(y);
+    const resultSign = (xsign != ysign) ? kNegativeSign : kPositiveSign;
+    const result = AllocateEmptyBigIntNoThrow(resultSign, xlength + ylength)
+        otherwise BigIntTooBig;
+    if (!CppAbsoluteMulAndCanonicalize(result, x, y)) {
+      goto TerminationRequested;
+    }
+    return Convert<BigInt>(result);
+  } label MixedTypes {
+    ThrowTypeError(MessageTemplate::kBigIntMixedTypes);
+  } label BigIntTooBig {
+    ThrowRangeError(MessageTemplate::kBigIntTooBig);
+  } label TerminationRequested {
+    TerminateExecution();
   }
 }
 
