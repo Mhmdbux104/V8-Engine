@@ -2542,20 +2542,11 @@ void MacroAssembler::AssertGeneratorObject(Register object) {
 
   Label do_check;
   // Check if JSGeneratorObject
-  CmpInstanceType(map, JS_GENERATOR_OBJECT_TYPE);
-  j(equal, &do_check);
-
-  // Check if JSAsyncFunctionObject
-  CmpInstanceType(map, JS_ASYNC_FUNCTION_OBJECT_TYPE);
-  j(equal, &do_check);
-
-  // Check if JSAsyncGeneratorObject
-  CmpInstanceType(map, JS_ASYNC_GENERATOR_OBJECT_TYPE);
-
-  bind(&do_check);
+  CmpInstanceTypeRange(map, kScratchRegister, FIRST_JS_GENERATOR_OBJECT_TYPE,
+                       LAST_JS_GENERATOR_OBJECT_TYPE);
   // Restore generator object to register and perform assertion
   Pop(object);
-  Check(equal, AbortReason::kOperandIsNotAGeneratorObject);
+  Check(below_equal, AbortReason::kOperandIsNotAGeneratorObject);
 }
 
 void MacroAssembler::AssertUndefinedOrAllocationSite(Register object) {
