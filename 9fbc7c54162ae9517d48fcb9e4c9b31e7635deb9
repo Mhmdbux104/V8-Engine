@@ -56,6 +56,30 @@
       },
       "revId": "9fbc7c54162ae9517d48fcb9e4c9b31e7635deb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9773f666_bd50b00b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-27T08:20:21Z",
+      "side": 1,
+      "message": "Good question -- that\u0027s still not necessarily right because the incoming node might have Int32 repr when node \u003d\u003d nullptr. We could instead delay the calculation of the repr (and operand) until we know either node or incoming?",
+      "parentUuid": "5f84cbb0_edf22ac6",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1501,
+        "endChar": 76
+      },
+      "revId": "9fbc7c54162ae9517d48fcb9e4c9b31e7635deb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
