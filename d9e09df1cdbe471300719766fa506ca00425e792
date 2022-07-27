@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1b45ee_bcc11acc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-27T14:32:46Z",
+      "side": 1,
+      "message": "There\u0027s a recommended limit of 72 chars per line. So just\n[cleanup] Use CmpInstanceTypeRange in MacroAssembler",
+      "revId": "d9e09df1cdbe471300719766fa506ca00425e792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b4c752_b9cc3d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-27T14:32:46Z",
+      "side": 1,
+      "message": "lgtm with a nit modulo ia32 redness",
+      "revId": "d9e09df1cdbe471300719766fa506ca00425e792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
