@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "62c9d23a_bf371b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-28T10:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbc6988_b41bc9d1",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "911d8639beb11af6d428a93fe721d4e4ac5753e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d0a85209_840e1388",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2022-07-28T10:21:11Z",
       "side": 1,
       "message": "LGTM.\n\nI think reasonable arguments can be made both ways here: on the one hand, eagerly compiling huge functions avoids longer pauses for lazy compilation; on the other hand, the impact of lazy compilation on fast startup is particularly big for huge functions...",
+      "revId": "911d8639beb11af6d428a93fe721d4e4ac5753e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d950280_2d974bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-07-28T10:30:18Z",
+      "side": 1,
+      "message": "This change is not meant as an optimization, it fixes a crash. With lazy compilation the number of outstanding baseline units is not set up correctly. Hmm, I guess I should add a regression test...",
+      "parentUuid": "e857709f_d08643c5",
       "revId": "911d8639beb11af6d428a93fe721d4e4ac5753e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
