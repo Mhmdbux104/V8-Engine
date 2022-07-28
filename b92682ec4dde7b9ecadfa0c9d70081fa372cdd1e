@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5841ae38_163a6c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-28T09:54:54Z",
+      "side": 1,
+      "message": "Etienne, PTAL, and can you confirm that CreateJob()-\u003eJoin() does the same as PostJob()-\u003eJoin(), in particular that we get parallel execution?",
+      "revId": "b92682ec4dde7b9ecadfa0c9d70081fa372cdd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
