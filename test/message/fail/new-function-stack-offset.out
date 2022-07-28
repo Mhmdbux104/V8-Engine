@@ -1,0 +1,6 @@
+undefined:1: Error
+throw new Error()
+^
+Error
+    at eval (eval at <anonymous> (*%(basename)s:5:1), <anonymous>:1:7)
+    at *%(basename)s:5:34
