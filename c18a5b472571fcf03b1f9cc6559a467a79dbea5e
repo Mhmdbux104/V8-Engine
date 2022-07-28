@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "c18a5b472571fcf03b1f9cc6559a467a79dbea5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e88354b_08228e42",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-28T08:25:46Z",
+      "side": 1,
+      "message": "do we have a LoadRoot that loads a compressed value?",
+      "range": {
+        "startLine": 1981,
+        "startChar": 5,
+        "endLine": 1981,
+        "endChar": 13
+      },
+      "revId": "c18a5b472571fcf03b1f9cc6559a467a79dbea5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
