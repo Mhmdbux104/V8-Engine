@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1137401_4e665e7c",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T09:47:15Z",
+      "side": 1,
+      "message": "Since this eats resources of our windows bot pool, it\u0027d be great to not really need this amount of time...",
+      "revId": "3a89cb9d2beb67f914e0bbc27bbbc8236c67c50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
