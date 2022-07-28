@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "a9093f27463d91d52b474353cc8867c58169407e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4e83b7_8a9ea528",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T14:31:29Z",
+      "side": 1,
+      "message": "nit: drop trial_ prefix. It\u0027s redundant and just makes lines longer.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "a9093f27463d91d52b474353cc8867c58169407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606d4ab8_deae66b9",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T14:31:29Z",
+      "side": 1,
+      "message": "nit: This still has 4-space indent.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 80
+      },
+      "revId": "a9093f27463d91d52b474353cc8867c58169407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

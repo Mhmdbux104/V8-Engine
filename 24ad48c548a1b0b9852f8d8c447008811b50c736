@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dccf524f_5049555a",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T14:31:29Z",
+      "side": 1,
+      "message": "Indeed my suggestion doesn\u0027t work.\n\nThere\u0027s still a semantic difference.\n\nThe old version demanded that all (\u0027app_args\u0027, \u0027app_name\u0027, \u0027probability\u0027) are in the trial keys. But it didn\u0027t prevent any additional useless keys.\n\nThe new version now prevents useless keys, but doesn\u0027t demand the mandatory properties to actually be there.\n\nBut it\u0027d fail below when accessing them, so indirectly it\u0027s still checked.\n\nHere another attempt of getting both checks and staying somewhat readable (pseudo code):\n\nall_properties \u003d mandatory_properties + optional_properties\ntrial_keys \u003d set(trial.keys())\n\nassert that trial_mandatory_properties.issubset(trial_keys)\nassert that trial_keys.is_subset(all_properties)",
+      "parentUuid": "ada2982a_37ba9789",
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ff860f6_ff3f93ce",
         "filename": "tools/clusterfuzz/trials/README",
         "patchSetId": 1
