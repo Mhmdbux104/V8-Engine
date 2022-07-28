@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d64d35_b2deed18",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T11:47:18Z",
+      "side": 1,
+      "message": "Probably will require 2 shards like the other debug builder...",
+      "range": {
+        "startLine": 1583,
+        "startChar": 25,
+        "endLine": 1583,
+        "endChar": 39
+      },
+      "revId": "5d6ac27b4da68cac980ff6c661debcb93df252e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
