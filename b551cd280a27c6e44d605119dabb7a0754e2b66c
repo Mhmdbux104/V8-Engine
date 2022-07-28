@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2fd713_e5801460",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-28T14:58:45Z",
+      "side": 1,
+      "message": "Changing the signature to expose the error message to the caller.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d981e7cd_20094fb4",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-28T14:58:45Z",
+      "side": 1,
+      "message": "There are some types that can\u0027t be tested here:\n- i8\n- i16\n- ref null (as it requires a second byte with the actual type?)\n- ref (same)\n\nFor i8 and i16 we could create negative test cases to ensure a proper error is created and it doesn\u0027t crash.\nfor ref and ref null it would be ideal to reuse the existing tests. Should I invest the time on figuring that out? Not sure if it\u0027s already covered somewhere.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b040c6_2a76de97",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-28T14:58:45Z",
+      "side": 1,
+      "message": "This helped me a lot as it provides output like:\n`invalid value type \u0027stringref\u0027, enable with --experimental-wasm-stringref at offset 2` vs. having to use the debugger to get to the error message to understand what\u0027s going on.",
+      "range": {
+        "startLine": 2230,
+        "startChar": 0,
+        "endLine": 2231,
+        "endChar": 50
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8179d6c1_fe082752",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-28T14:58:45Z",
+      "side": 1,
+      "message": "This is repeated multiple times. The alternative would be to enable it for all `WasmSignatureDecodeTest`s in line 2225. How do you feel?",
+      "range": {
+        "startLine": 2257,
+        "startChar": 0,
+        "endLine": 2260,
+        "endChar": 32
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0027ca50_b11a10f8",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-28T14:58:45Z",
+      "side": 1,
+      "message": "What\u0027s the difference between the gc feature and the gc flag `v8::internal::FLAG_experimental_wasm_gc`? Setting the flag via `FLAG_SCOPE` didn\u0027t enable the feature if I saw it correctly in the debugger.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
