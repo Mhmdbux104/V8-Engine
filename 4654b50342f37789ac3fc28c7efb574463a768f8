@@ -22,6 +22,52 @@
       },
       "revId": "4654b50342f37789ac3fc28c7efb574463a768f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eccbaa_1ec6642a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T11:38:41Z",
+      "side": 1,
+      "message": "Why are you re-testing every possible feature? This sort of testing creates a test-matrix explosion. We only want basic testing for non-default configuration.\n\nNo-sandbox \u003d\u003d not the default, e.g. not what we ship. Please only test v8testing here, with no specific variants.",
+      "range": {
+        "startLine": 506,
+        "startChar": 6,
+        "endLine": 521,
+        "endChar": 47
+      },
+      "revId": "4654b50342f37789ac3fc28c7efb574463a768f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183e0e3c_180d4d0c",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T11:38:41Z",
+      "side": 1,
+      "message": "weird naming - on other builders we usually use lower caps, e.g. see builder just above this one.\n\nI also think we mostly prepend \"no\" to invert meaning. E.g.\nno sandbox",
+      "range": {
+        "startLine": 1425,
+        "startChar": 16,
+        "endLine": 1425,
+        "endChar": 27
+      },
+      "revId": "4654b50342f37789ac3fc28c7efb574463a768f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
