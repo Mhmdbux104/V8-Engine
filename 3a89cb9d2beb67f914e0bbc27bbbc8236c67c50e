@@ -16,6 +16,24 @@
       "message": "Since this eats resources of our windows bot pool, it\u0027d be great to not really need this amount of time...",
       "revId": "3a89cb9d2beb67f914e0bbc27bbbc8236c67c50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586ff471_7dd78404",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2022-07-28T10:16:39Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. I\u0027ve lowered it to 2.5h instead, given the typical build passes hopefully the extra 30m is enough.",
+      "parentUuid": "d1137401_4e665e7c",
+      "revId": "3a89cb9d2beb67f914e0bbc27bbbc8236c67c50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
