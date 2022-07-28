@@ -85,6 +85,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d881d1ae_86cc76f4",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T12:51:23Z",
+      "side": 1,
+      "message": "no strong opinion here. I think it would have sufficed to just add \u0027contradicts\u0027 to this tuple here. Isn\u0027t it the same outcome?\n\nI don\u0027t necessarily find the right side easier to read.",
+      "revId": "24ad48c548a1b0b9852f8d8c447008811b50c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ff860f6_ff3f93ce",
         "filename": "tools/clusterfuzz/trials/README",
         "patchSetId": 1
