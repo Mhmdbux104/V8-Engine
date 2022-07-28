@@ -33,6 +33,24 @@
       "message": "You could store the last `Jump*` in `Process(Jump*` into the `UseMarkingProcessor` and here use `last_jump-\u003eid()` instead of `kInvalidNodeId`. That avoids the branch later.",
       "revId": "8a81c9b71641d0acb6455a3b50c084a95b4631da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cdd80d_e17ddf20",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-28T14:05:43Z",
+      "side": 1,
+      "message": "I could also merge the numbering processor into this processor and access the current node_id_ directly...\n\nFollowup work.",
+      "parentUuid": "8810f4c4_e615ba1c",
+      "revId": "8a81c9b71641d0acb6455a3b50c084a95b4631da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
