@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b754945_6784df48",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "Should these classes not live in this file? They also have functionality in them now that is not strictly command related, e.g. listing processes. Maybe move and reference to the different command types instead which are passed in the constructors. Or are there other connections between those classes and the command file?",
+      "range": {
+        "startLine": 6,
+        "startChar": 37,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a46efeb_1412750a",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "nit: context.context sounds like one of the things should get a more specific name...",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cdd0df_e99cb24b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "nit: signal",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 44
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2cf0025_a583a295",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "What about abort? E.g. I think abort is called when an interrupt of sigterm signal is caught. It should shut down everything. E.g. break in the loop below in \"results\".",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 33
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5703d1fe_265e17f5",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "What are those params and why can the other params to init now just be ignored? E.g. hearbeat timeout?",
+      "range": {
+        "startLine": 350,
+        "startChar": 16,
+        "endLine": 350,
+        "endChar": 33
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52358b6_26320323",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "This should be initialized in __init__",
+      "range": {
+        "startLine": 351,
+        "startChar": 3,
+        "endLine": 351,
+        "endChar": 23
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0295f6a3_a31d8c6c",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "if jobs are iterable, maybe just:\nwork_queue.extend(jobs)",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 31
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aaf49c_6a2de5b6",
+        "filename": "tools/testrunner/local/pool_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "Maybe add a simple test for the single threaded pool? I assume it should be able to do everything the default pool can do?\n\nNote also that your change has slightly shifted the interface. E.g. now there\u0027s the high-level \"results\" function. Principally I\u0027d say that that one now should get tested and not the now more internal imap_unordered.",
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717a950c_d5508da7",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T10:50:41Z",
+      "side": 1,
+      "message": "Don\u0027t forget to also include numfuzz trybots. You could make it a standard to include them via CL description and let them block the CL. This would make it clear that they are tested.",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 27
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
