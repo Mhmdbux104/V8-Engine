@@ -2005,6 +2005,51 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
   i::Handle<i::JSFunction> result =
       i::WasmJSFunction::New(i_isolate, sig, callable, i::wasm::kNoSuspend);
+
+  if (i::FLAG_experimental_wasm_stack_switching) {
+    // Third optional "Usage" argument:
+    // enum Position { "first", "last" , "none" }
+    // dictionary Usage {
+    //   Position suspending = "none";
+    //   Position promising = "none";
+    // }.
+    if (!args[2]->IsNullOrUndefined() && !args[2]->IsObject()) {
+      thrower.TypeError("Argument 2 is not an object");
+      return;
+    }
+    if (args[2]->IsObject()) {
+      Local<Context> context = isolate->GetCurrentContext();
+      Local<Object> usage_obj = Local<Object>::Cast(args[2]);
+      // Suspending flag.
+      Local<String> suspending_str = v8_str(isolate, "suspending");
+      Local<String> first_str = v8_str(isolate, "first");
+      Local<String> last_str = v8_str(isolate, "last");
+      Local<String> none_str = v8_str(isolate, "none");
+      v8::MaybeLocal<v8::Value> maybe_suspending =
+          usage_obj->Get(context, suspending_str);
+      v8::Local<Value> suspending_value;
+      v8::Local<String> suspending_str_value;
+      if (maybe_suspending.ToLocal(&suspending_value) &&
+          suspending_value->ToString(context).ToLocal(&suspending_str_value)) {
+        if (!suspending_str_value->StringEquals(first_str) &&
+            !suspending_str_value->StringEquals(last_str) &&
+            !suspending_str_value->StringEquals(none_str)) {
+          thrower.TypeError(
+              "JS Promise Integration: Expected suspender "
+              "position to be \"first\", \"last\" or \"none\"");
+          return;
+        } else if (!suspending_str_value->StringEquals(first_str)) {
+          UNIMPLEMENTED();
+        }
+        auto data = i::WasmJSFunctionData::cast(
+            result->shared().function_data(kAcquireLoad));
+        data.set_suspend(i::wasm::kSuspend);
+        i::WasmApiFunctionRef::cast(data.internal().ref())
+            .set_suspend(i::wasm::kSuspend);
+      }
+    }
+  }
+
   args.GetReturnValue().Set(Utils::ToLocal(result));
 }
 
@@ -2042,22 +2087,6 @@ void WebAssemblyFunctionType(const v8::FunctionCallbackInfo<v8::Value>& args) {
     }
   } else if (i::WasmJSFunction::IsWasmJSFunction(*arg0)) {
     sig = i::Handle<i::WasmJSFunction>::cast(arg0)->GetSignature(&zone);
-    auto wasm_js_function = i::Handle<i::WasmJSFunction>::cast(arg0);
-    if (wasm_js_function->shared().wasm_js_function_data().suspend()) {
-      // If this function is the result of calling
-      // WebAssembly.suspendOnReturnedPromise(), it takes an extra suspender
-      // parameter which will be consumed by the wasm-to-JS wrapper.
-      size_t param_count = sig->parameter_count();
-      i::wasm::FunctionSig::Builder builder(&zone, 1, param_count + 1);
-      builder.AddParam(internal::wasm::kWasmAnyRef);
-      for (size_t i = 0; i < param_count; ++i) {
-        builder.AddParam(sig->GetParam(i));
-      }
-      DCHECK_EQ(1, sig->return_count());
-      DCHECK_EQ(i::wasm::kWasmAnyRef, sig->GetReturn(0));
-      builder.AddReturn(i::wasm::kWasmAnyRef);
-      sig = builder.Build();
-    }
   } else {
     thrower.TypeError("Argument 0 must be a WebAssembly.Function");
     return;
@@ -2779,42 +2808,6 @@ void WebAssemblyReturnPromiseOnSuspend(
   args.GetReturnValue().Set(Utils::ToLocal(result));
 }
 
-// WebAssembly.suspendOnReturnedPromise(Function) -> Function
-void WebAssemblySuspendOnReturnedPromise(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
-  v8::Isolate* isolate = args.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ScheduledErrorThrower thrower(i_isolate,
-                                "WebAssembly.suspendOnReturnedPromise()");
-  if (!args[0]->IsObject()) {
-    thrower.TypeError("Argument 0 must be a WebAssembly.Function");
-    return;
-  }
-  i::Zone zone(i_isolate->allocator(), ZONE_NAME);
-  const i::wasm::FunctionSig* sig;
-  i::Handle<i::Object> arg0 = Utils::OpenHandle(*args[0]);
-
-  if (i::WasmExportedFunction::IsWasmExportedFunction(*arg0)) {
-    // TODO(thibaudm): Suspend on wrapped wasm-to-wasm calls too.
-    UNIMPLEMENTED();
-  } else if (!i::WasmJSFunction::IsWasmJSFunction(*arg0)) {
-    thrower.TypeError("Argument 0 must be a WebAssembly.Function");
-    return;
-  }
-  sig = i::Handle<i::WasmJSFunction>::cast(arg0)->GetSignature(&zone);
-  if (sig->return_count() != 1 || sig->GetReturn(0) != i::wasm::kWasmAnyRef) {
-    thrower.TypeError("Expected a WebAssembly.Function with return type %s",
-                      i::wasm::kWasmAnyRef.name().c_str());
-    return;
-  }
-
-  auto callable = handle(
-      i::Handle<i::WasmJSFunction>::cast(arg0)->GetCallable(), i_isolate);
-  i::Handle<i::JSFunction> result =
-      i::WasmJSFunction::New(i_isolate, sig, callable, i::wasm::kSuspend);
-  args.GetReturnValue().Set(Utils::ToLocal(result));
-}
 }  // namespace
 
 // TODO(titzer): we use the API to create the function template because the
@@ -3114,8 +3107,6 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
                      WasmSuspenderObject::kHeaderSize, "WebAssembly.Suspender");
     InstallFunc(isolate, webassembly, "returnPromiseOnSuspend",
                 WebAssemblyReturnPromiseOnSuspend, 1);
-    InstallFunc(isolate, webassembly, "suspendOnReturnedPromise",
-                WebAssemblySuspendOnReturnedPromise, 1);
   }
 
   // Setup Function
