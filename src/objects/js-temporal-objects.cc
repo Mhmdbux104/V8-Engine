@@ -59,25 +59,9 @@ enum class Unit {
  */
 
 // Struct
-struct DateRecordCommon {
-  int32_t year;
-  int32_t month;
-  int32_t day;
-};
-
-struct TimeRecordCommon {
-  int32_t hour;
-  int32_t minute;
-  int32_t second;
-  int32_t millisecond;
-  int32_t microsecond;
-  int32_t nanosecond;
-};
-
-struct DateTimeRecordCommon {
-  DateRecordCommon date;
-  TimeRecordCommon time;
-};
+using temporal::DateRecordCommon;
+using temporal::DateTimeRecordCommon;
+using temporal::TimeRecordCommon;
 
 struct DateRecord {
   DateRecordCommon date;
@@ -18262,6 +18246,22 @@ MaybeHandle<Oddball> IsInvalidTemporalCalendarField(
     return isolate->factory()->true_value();
   }
   return isolate->factory()->false_value();
+}
+
+// #sec-temporal-getbuiltincalendar
+MaybeHandle<JSTemporalCalendar> GetBuiltinCalendar(Isolate* isolate,
+                                                   Handle<String> id) {
+  return JSTemporalCalendar::Constructor(isolate, CONSTRUCTOR(calendar),
+                                         CONSTRUCTOR(calendar), id);
+}
+
+// A simple conviention function to avoid the need to unnecessarily exposing
+// the definiation of enum Disambiguation.
+MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantForCompatible(
+    Isolate* isolate, Handle<JSReceiver> time_zone,
+    Handle<JSTemporalPlainDateTime> date_time, const char* method_name) {
+  return BuiltinTimeZoneGetInstantFor(isolate, time_zone, date_time,
+                                      Disambiguation::kCompatible, method_name);
 }
 
 }  // namespace temporal
