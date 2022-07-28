@@ -45,7 +45,7 @@ void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject object,
     CodeKind code_kind = abstract_code.kind(cage_base);
     isolate->code_kind_statistics()[static_cast<int>(code_kind)] +=
         abstract_code.Size(cage_base);
-    CodeStatistics::CollectCodeCommentStatistics(object, isolate);
+    CodeStatistics::CollectCodeCommentStatistics(abstract_code, isolate);
 #endif
   }
 }
@@ -197,12 +197,16 @@ void CodeStatistics::CollectCommentStatistics(Isolate* isolate,
 }
 
 // Collects code comment statistics.
-void CodeStatistics::CollectCodeCommentStatistics(HeapObject obj,
+void CodeStatistics::CollectCodeCommentStatistics(AbstractCode obj,
                                                   Isolate* isolate) {
-  // Bytecode objects do not contain RelocInfo. Only process code objects
-  // for code comment statistics.
-  if (!obj.IsCode()) {
-    DCHECK(obj.IsBytecodeArray());
+  // Bytecode objects do not contain RelocInfo. Off-heap builtins might contain
+  // comments but they are a part of binary so it doesn't make sense to account
+  // them in the stats.
+  // Only process code objects for code comment statistics.
+  PtrComprCageBase cage_base(isolate);
+  if (!obj.IsCode(cage_base)) {
+    DCHECK(obj.IsBytecodeArray(cage_base) ||
+           (V8_REMOVE_BUILTINS_CODE_OBJECTS && obj.IsCodeT(cage_base)));
     return;
   }
 
