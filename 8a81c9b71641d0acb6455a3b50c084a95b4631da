@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "8a81c9b71641d0acb6455a3b50c084a95b4631da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8810f4c4_e615ba1c",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-07-28T13:54:00Z",
+      "side": 1,
+      "message": "You could store the last `Jump*` in `Process(Jump*` into the `UseMarkingProcessor` and here use `last_jump-\u003eid()` instead of `kInvalidNodeId`. That avoids the branch later.",
+      "revId": "8a81c9b71641d0acb6455a3b50c084a95b4631da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
