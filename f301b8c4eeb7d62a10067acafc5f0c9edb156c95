@@ -105,6 +105,24 @@
       "parentUuid": "f0626014_076282d5",
       "revId": "f301b8c4eeb7d62a10067acafc5f0c9edb156c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b77f7da_66abbdda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-28T11:43:48Z",
+      "side": 1,
+      "message": "Node is updated now; triggering another dry run here.",
+      "parentUuid": "a15bfad3_c22f3013",
+      "revId": "f301b8c4eeb7d62a10067acafc5f0c9edb156c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
