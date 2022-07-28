@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "4740a6d655e5fd331e0bf01bdf94dafe3a63caee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd6e6d7_aaacbd68",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-28T10:26:13Z",
+      "side": 1,
+      "message": "can you add a test which exercises this speculative path?",
+      "range": {
+        "startLine": 972,
+        "startChar": 10,
+        "endLine": 972,
+        "endChar": 33
+      },
+      "revId": "4740a6d655e5fd331e0bf01bdf94dafe3a63caee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
