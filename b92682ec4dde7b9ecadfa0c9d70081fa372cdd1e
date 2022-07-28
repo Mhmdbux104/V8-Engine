@@ -16,6 +16,41 @@
       "message": "Etienne, PTAL, and can you confirm that CreateJob()-\u003eJoin() does the same as PostJob()-\u003eJoin(), in particular that we get parallel execution?",
       "revId": "b92682ec4dde7b9ecadfa0c9d70081fa372cdd1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6cddb2_cb22ad87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-07-28T15:42:16Z",
+      "side": 1,
+      "message": "LGTM (I have permission to +1 in v8 though)",
+      "revId": "b92682ec4dde7b9ecadfa0c9d70081fa372cdd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaf5170_862a1936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2022-07-28T15:42:16Z",
+      "side": 1,
+      "message": "Yes CreateJob()-\u003eJoin() is equivalent, but slightly less wasteful, especially if there\u0027s little work to do.",
+      "parentUuid": "5841ae38_163a6c1c",
+      "revId": "b92682ec4dde7b9ecadfa0c9d70081fa372cdd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
