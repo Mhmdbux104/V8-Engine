@@ -23,6 +23,10 @@
 
 namespace v8_inspector {
 
+#if defined(V8_USE_PERFETTO)
+namespace perfetto = v8::perfetto;
+#endif
+
 namespace {
 
 String16 consoleAPITypeValue(ConsoleAPIType type) {

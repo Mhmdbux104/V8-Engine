@@ -9,10 +9,6 @@
 
 #if defined(V8_USE_PERFETTO)
 
-// Exports tracks events into the v8 namespace to avoid conflicts with embedders
-// like Chrome.
-#define PERFETTO_TRACK_EVENT_NAMESPACE v8
-
 // Export trace categories and the track event data source in components builds.
 #define PERFETTO_COMPONENT_EXPORT V8_EXPORT_PRIVATE
 
@@ -21,12 +17,9 @@
 
 #include "perfetto/tracing.h"
 
-// Trace category prefixes used in tests.
-PERFETTO_DEFINE_TEST_CATEGORY_PREFIXES("v8-cat", "cat", "v8.Test2");
-
 // List of categories used by built-in V8 trace events.
 // clang-format off
-PERFETTO_DEFINE_CATEGORIES(
+PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE(v8,
     perfetto::Category("cppgc"),
     perfetto::Category("v8"),
     perfetto::Category("v8.console"),

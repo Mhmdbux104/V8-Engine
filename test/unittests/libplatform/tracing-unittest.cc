@@ -15,11 +15,18 @@
 #include "protos/perfetto/trace/trace.pb.h"  // nogncheck
 #include "src/libplatform/tracing/trace-event-listener.h"
 #include "src/tracing/traced-value.h"
+
+PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE(v8_test, perfetto::Category("v8"),
+                                        perfetto::Category("cat"));
 #endif  // V8_USE_PERFETTO
 
 namespace v8 {
 namespace platform {
 namespace tracing {
+
+#ifdef V8_USE_PERFETTO
+namespace perfetto = v8_test::perfetto;
+#endif  // V8_USE_PERFETTO
 
 class PlatformTracingTest : public TestWithPlatform {};
 
@@ -876,3 +883,7 @@ TEST_F(PlatformTracingTest, JsonIntegrationTest) {
 }  // namespace tracing
 }  // namespace platform
 }  // namespace v8
+
+#if defined(V8_USE_PERFETTO)
+PERFETTO_TRACK_EVENT_STATIC_STORAGE_IN_NAMESPACE(v8_test);
+#endif

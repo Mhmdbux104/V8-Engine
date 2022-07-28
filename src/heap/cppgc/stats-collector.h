@@ -22,6 +22,10 @@
 namespace cppgc {
 namespace internal {
 
+#if defined(V8_USE_PERFETTO)
+namespace perfetto = v8::perfetto;
+#endif
+
 // Histogram scopes contribute to histogram as well as to traces and metrics.
 // Other scopes contribute only to traces and metrics.
 #define CPPGC_FOR_ALL_HISTOGRAM_SCOPES(V) \

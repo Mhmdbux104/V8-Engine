@@ -22,6 +22,11 @@ using v8_crdtp::json::ConvertCBORToJSON;
 using v8_crdtp::json::ConvertJSONToCBOR;
 
 namespace v8_inspector {
+
+#if defined(V8_USE_PERFETTO)
+namespace perfetto = v8::perfetto;
+#endif
+
 namespace {
 
 static const char kId[] = "id";

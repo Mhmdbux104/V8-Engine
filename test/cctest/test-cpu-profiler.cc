@@ -2848,7 +2848,8 @@ using v8::platform::tracing::TraceObject;
 
 namespace {
 
-#ifdef V8_USE_PERFETTO
+// #ifdef V8_USE_PERFETTO
+#if 0
 class CpuProfilerListener : public platform::tracing::TraceEventListener {
  public:
   void ProcessPacket(const ::perfetto::protos::TracePacket& packet) {
@@ -2933,6 +2934,7 @@ class CpuProfileEventChecker : public v8::platform::tracing::TraceWriter {
 
 }  // namespace
 
+#if 0
 TEST(TracingCpuProfiler) {
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
@@ -3009,6 +3011,7 @@ TEST(TracingCpuProfiler) {
       ->Initialize(nullptr);
 #endif  // !V8_USE_PERFETTO
 }
+#endif
 
 TEST(Issue763073) {
   class AllowNativesSyntax {

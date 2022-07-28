@@ -54,6 +54,10 @@
 
 namespace v8_inspector {
 
+#if defined(V8_USE_PERFETTO)
+namespace perfetto = v8::perfetto;
+#endif
+
 namespace V8RuntimeAgentImplState {
 static const char customObjectFormatterEnabled[] =
     "customObjectFormatterEnabled";
