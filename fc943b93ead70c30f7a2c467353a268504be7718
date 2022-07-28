@@ -39,6 +39,30 @@
       },
       "revId": "fc943b93ead70c30f7a2c467353a268504be7718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11963ec6_14512199",
+        "filename": "test/mjsunit/maglev/super-ic.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-28T13:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d95d4e_5e0af95d",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "fc943b93ead70c30f7a2c467353a268504be7718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
