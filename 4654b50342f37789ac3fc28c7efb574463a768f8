@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5ff40b_26c22100",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-28T11:34:15Z",
+      "side": 1,
+      "message": "Please just enable the sandbox in the mixins that are used everywhere, e.g. in release and debug. Then you can have a debug_no_sandbox special for the builders that keep it off.\n\nrelease_bot_no_goma is a similar example, since goma is on by default but off on some specific builders only.",
+      "range": {
+        "startLine": 338,
+        "startChar": 7,
+        "endLine": 338,
+        "endChar": 14
+      },
+      "revId": "4654b50342f37789ac3fc28c7efb574463a768f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
