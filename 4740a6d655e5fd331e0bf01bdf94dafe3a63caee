@@ -39,6 +39,30 @@
       },
       "revId": "4740a6d655e5fd331e0bf01bdf94dafe3a63caee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21a08f1_407a05b8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-28T12:51:43Z",
+      "side": 1,
+      "message": "test/mjsunit/es6/super-ic.js should already test this. I\u0027m adding a simpler maglev test though.\nHowever, indeed I\u0027ve got it wrong. I just printed the maglev graph and checked, but it actually deopts due to wrong map.\nI am loading the {lookup_start_object} directly in the graph builder and added a check to see if the code is_maglevved! Now it seems to work! 😊",
+      "parentUuid": "1dd6e6d7_aaacbd68",
+      "range": {
+        "startLine": 972,
+        "startChar": 10,
+        "endLine": 972,
+        "endChar": 33
+      },
+      "revId": "4740a6d655e5fd331e0bf01bdf94dafe3a63caee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
