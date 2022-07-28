@@ -133,6 +133,7 @@ class CompactInterpreterFrameState;
   V(LoadDoubleField)              \
   V(LoadGlobal)                   \
   V(LoadNamedGeneric)             \
+  V(LoadNamedFromSuperGeneric)    \
   V(SetNamedGeneric)              \
   V(DefineNamedOwnGeneric)        \
   V(StoreInArrayLiteralGeneric)   \
@@ -2300,6 +2301,38 @@ class LoadNamedGeneric : public FixedInputValueNodeT<2, LoadNamedGeneric> {
   static constexpr int kContextIndex = 0;
   static constexpr int kObjectIndex = 1;
   Input& context() { return input(kContextIndex); }
+  Input& object_input() { return input(kObjectIndex); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  const compiler::NameRef name_;
+  const compiler::FeedbackSource feedback_;
+};
+
+class LoadNamedFromSuperGeneric
+    : public FixedInputValueNodeT<3, LoadNamedFromSuperGeneric> {
+  using Base = FixedInputValueNodeT<3, LoadNamedFromSuperGeneric>;
+
+ public:
+  explicit LoadNamedFromSuperGeneric(uint64_t bitfield,
+                                     const compiler::NameRef& name,
+                                     const compiler::FeedbackSource& feedback)
+      : Base(bitfield), name_(name), feedback_(feedback) {}
+
+  // The implementation currently calls runtime.
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  compiler::NameRef name() const { return name_; }
+  compiler::FeedbackSource feedback() const { return feedback_; }
+
+  static constexpr int kContextIndex = 0;
+  static constexpr int kReceiverIndex = 1;
+  static constexpr int kObjectIndex = 2;
+  Input& context() { return input(kContextIndex); }
+  Input& receiver_input() { return input(kReceiverIndex); }
   Input& object_input() { return input(kObjectIndex); }
 
   void AllocateVreg(MaglevVregAllocationState*);
