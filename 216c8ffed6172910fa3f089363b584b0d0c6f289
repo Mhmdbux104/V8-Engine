@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b49a053_c2c17687",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-29T14:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bfbdc6_511d61a4",
+      "range": {
+        "startLine": 146,
+        "startChar": 29,
+        "endLine": 146,
+        "endChar": 40
+      },
+      "revId": "216c8ffed6172910fa3f089363b584b0d0c6f289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2dec3a_9be734bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T12:36:29Z",
       "side": 1,
       "message": "Generally don\u0027t copy stuff from the existing main release/debug builders. They are not useful as blue prints for features builders, since they test a lot of one-off stuff.\n\nE.g. drop those properties. We don\u0027t want to measure build dependencies or binary size for the no-sandbox build. We only want to test that it doesn\u0027t break.",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 121
+      },
+      "revId": "216c8ffed6172910fa3f089363b584b0d0c6f289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035bcc27_fce17c01",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-29T14:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2dec3a_9be734bd",
       "range": {
         "startLine": 149,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9366f69b_b15ee2c8",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-29T14:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c346b0_3a100267",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 48
+      },
+      "revId": "216c8ffed6172910fa3f089363b584b0d0c6f289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21510c73_e6940670",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-28T12:36:29Z",
       "side": 1,
       "message": "Never add new builders directly to CQ. If the plan is to add them to CQ, start with an experiment and watch builders first.\n\nI think in the bug is described that the builders should be opt-in for now?\n\nNote also that you can _never_ add a new builder directly as blocking to the branch CQ, since on the release branches the mb_configs for that builder don\u0027t exist. It would take ~3 milestones until this could be switched.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 36
+      },
+      "revId": "216c8ffed6172910fa3f089363b584b0d0c6f289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8e1aa5_a476fd1b",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-07-29T14:47:04Z",
+      "side": 1,
+      "message": "Done \u0026 Ack",
+      "parentUuid": "21510c73_e6940670",
       "range": {
         "startLine": 139,
         "startChar": 4,
