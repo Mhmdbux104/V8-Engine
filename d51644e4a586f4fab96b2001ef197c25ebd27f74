@@ -762,6 +762,24 @@
       "parentUuid": "9ac5f4ed_a393e874",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54997521_9e1073cf",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193847ab_85a83657",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
