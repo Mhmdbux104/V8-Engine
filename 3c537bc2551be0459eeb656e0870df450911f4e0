@@ -33,6 +33,23 @@
       "message": "For the reland let\u0027s start with only one builder to check that the workflow works.",
       "revId": "3c537bc2551be0459eeb656e0870df450911f4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d65600_655cb1d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-07-29T07:22:49Z",
+      "side": 1,
+      "message": "I assume this wasn\u0027t accompanied by an mb_config change: https://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d848?q\u003dmb_config Some thoughts:\n\nThe control of goma/reclient in MB and GN makes this a somewhat non-atomic change. We need to change the infra/config side, to instruct the recipes and we need to update MB. This is non-trivial with V8\u0027s release branches, since beta/stable/extended share builder configs and mb configs in V8.\n\nHow was this done in Chromium? Was it an atomic change there?\n\nIf there\u0027s no solution yet, we could try to change the recipes to dynamically read the information from gn and first then set up goma/reclient stuff (then it would be source-repo controlled).\n\nAlternatively we could attempt to remove the goma/reclient info from MB/GN and let the recipe overwrite this data when calling gn. Then it would be infra/config controlled.\n\nIf we don\u0027t do either, I think we need to land infra/config changes in sync with source mb_config.pyl changes (with a small potential breakage and disruption window) and we need to backmerge all mb_config.pyl changes to beta/stable/extended.\n\nWas there any document where we could drop these thoughts?\n",
+      "revId": "3c537bc2551be0459eeb656e0870df450911f4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
