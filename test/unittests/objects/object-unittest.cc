@@ -690,5 +690,30 @@ TEST_F(ObjectTest, ConstructorInstanceTypes) {
   }
 }
 
+TEST_F(ObjectTest, AddDataPropertyNameCollision) {
+  v8::HandleScope scope(isolate());
+
+  Factory* factory = i_isolate()->factory();
+  Handle<JSObject> object =
+      factory->NewJSObject(i_isolate()->object_function());
+
+  Handle<String> key = factory->NewStringFromStaticChars("key_string");
+  Handle<Object> value(Smi::FromInt(static_cast<int>(0)), i_isolate());
+
+  LookupIterator it(i_isolate(), object, key, object,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+
+  CHECK(Object::AddDataProperty(&it, value, NONE,
+                                Just(ShouldThrow::kThrowOnError),
+                                StoreOrigin::kNamed)
+            .IsJust());
+  EXPECT_DEATH_IF_SUPPORTED(
+      Object::AddDataProperty(
+          &it, factory->NewStringFromAsciiChecked("corrupt"), NONE,
+          Just(ShouldThrow::kThrowOnError), StoreOrigin::kNamed)
+          .IsJust(),
+      "");
+}
+
 }  // namespace internal
 }  // namespace v8
