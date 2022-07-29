@@ -439,3 +439,29 @@ function testMemoryGrowPreservesDataMemOpBase(size, load_fn, store_fn) {
     assertEquals(-1, result);
   }
 })();
+
+(function testGrowFromNearlyMaximum() {
+  print(arguments.callee.name);
+  // Regression test for https://crbug.com/1347668.
+  const builder = genMemoryGrowBuilder();
+  // The maximum needs to be >1GB, so we do not reserve everything upfront.
+  const GB = 1024 * 1024 * 1024;
+  const max_pages = 1 * GB / kPageSize + 10;
+
+  builder.addMemory(0, max_pages);
+  let module;
+  try {
+    module = builder.instantiate();
+  } catch (e) {
+    // Allow the test to fail with OOM.
+    const is_oom =
+        (e instanceof RangeError) && e.message.includes('Out of memory');
+    if (!is_oom) throw e;
+  }
+  const grow = module.exports.grow_memory;
+
+  assertEquals(0, grow(max_pages - 1));
+  assertEquals(max_pages - 1, grow(1));
+  assertEquals(max_pages, grow(0));
+  assertEquals(-1, grow(1));  // Fails.
+})();
