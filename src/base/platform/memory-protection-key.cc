@@ -41,6 +41,11 @@
 namespace v8 {
 namespace base {
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+int MemoryProtectionKey::memory_protection_key_ =
+    MemoryProtectionKey::kNoMemoryProtectionKey;
+#endif
+
 namespace {
 using pkey_alloc_t = int (*)(unsigned, unsigned);
 using pkey_free_t = int (*)(int);
@@ -54,9 +59,7 @@ pkey_mprotect_t pkey_mprotect = nullptr;
 pkey_get_t pkey_get = nullptr;
 pkey_set_t pkey_set = nullptr;
 
-#ifdef DEBUG
-bool pkey_api_initialized = false;
-#endif
+bool pkey_initialized = false;
 
 int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -80,8 +83,8 @@ int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
 }  // namespace
 
 void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
-  // Flip {pkey_api_initialized} (in debug mode) and check the new value.
-  DCHECK_EQ(true, pkey_api_initialized = !pkey_api_initialized);
+  if (pkey_initialized) return;
+  pkey_initialized = true;
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   // PKU was broken on Linux kernels before 5.13 (see
   // https://lore.kernel.org/all/20210623121456.399107624@linutronix.de/).
@@ -118,6 +121,11 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
   pkey_mprotect = reinterpret_cast<pkey_mprotect_t>(pkey_mprotect_ptr);
   pkey_get = reinterpret_cast<pkey_get_t>(pkey_get_ptr);
   pkey_set = reinterpret_cast<pkey_set_t>(pkey_set_ptr);
+
+  memory_protection_key_ = base::MemoryProtectionKey::AllocateKey();
+  DCHECK(memory_protection_key_ > 0 ||
+         memory_protection_key_ ==
+             base::MemoryProtectionKey::kNoMemoryProtectionKey);
 #endif
 }
 
@@ -136,7 +144,7 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
 // static
 DISABLE_CFI_ICALL
 int MemoryProtectionKey::AllocateKey() {
-  DCHECK(pkey_api_initialized);
+  DCHECK(pkey_initialized);
   if (!pkey_alloc) return kNoMemoryProtectionKey;
 
   // If there is support in glibc, try to allocate a new key.
@@ -147,28 +155,28 @@ int MemoryProtectionKey::AllocateKey() {
   // (the latter is the authorative source):
   // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
   static_assert(kNoMemoryProtectionKey == -1);
-  return pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  return pkey_alloc(/* flags, unused */ 0, kDisableWrite);
 }
 
 // static
 DISABLE_CFI_ICALL
-void MemoryProtectionKey::FreeKey(int key) {
-  DCHECK(pkey_api_initialized);
+void MemoryProtectionKey::FreeKey() {
+  DCHECK(pkey_initialized);
   // Only free the key if one was allocated.
-  if (key == kNoMemoryProtectionKey) return;
+  if (memory_protection_key_ == kNoMemoryProtectionKey) return;
 
   // On platforms without PKU support, we should have already returned because
   // the key must be {kNoMemoryProtectionKey}.
   DCHECK_NOT_NULL(pkey_free);
-  CHECK_EQ(/* success */ 0, pkey_free(key));
+  CHECK_EQ(/* success */ 0, pkey_free(memory_protection_key_));
 }
 
 // static
 DISABLE_CFI_ICALL
 bool MemoryProtectionKey::SetPermissionsAndKey(
     v8::PageAllocator* page_allocator, base::AddressRegion region,
-    v8::PageAllocator::Permission page_permissions, int key) {
-  DCHECK(pkey_api_initialized);
+    v8::PageAllocator::Permission page_permissions) {
+  DCHECK(pkey_initialized);
 
   void* address = reinterpret_cast<void*>(region.begin());
   size_t size = region.size();
@@ -184,7 +192,7 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 
     int protection = GetProtectionFromMemoryPermission(page_permissions);
 
-    int ret = pkey_mprotect(address, size, protection, key);
+    int ret = pkey_mprotect(address, size, protection, memory_protection_key_);
 
     if (ret == 0 && page_permissions == PageAllocator::kNoAccess) {
       // Similar to {OS::SetPermissions}, also discard the pages after switching
@@ -194,41 +202,48 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 
     return ret == /* success */ 0;
   }
-
-  // If there is no runtime support for {pkey_mprotect()}, no key should have
-  // been allocated in the first place.
-  DCHECK_EQ(kNoMemoryProtectionKey, key);
-
-  // Without PKU support, fallback to regular {mprotect()}.
-  return page_allocator->SetPermissions(address, size, page_permissions);
+  UNREACHABLE();
 }
 
 // static
 DISABLE_CFI_ICALL
-void MemoryProtectionKey::SetPermissionsForKey(int key,
-                                               Permission permissions) {
-  DCHECK(pkey_api_initialized);
-  DCHECK_NE(kNoMemoryProtectionKey, key);
+void MemoryProtectionKey::SetPermissionsForKey(Permission permissions) {
+  DCHECK(pkey_initialized);
+  DCHECK_NE(kNoMemoryProtectionKey, memory_protection_key_);
 
   // If a valid key was allocated, {pkey_set()} must also be available.
   DCHECK_NOT_NULL(pkey_set);
 
-  CHECK_EQ(0 /* success */, pkey_set(key, permissions));
+  CHECK_EQ(0 /* success */, pkey_set(memory_protection_key_, permissions));
 }
 
 // static
 DISABLE_CFI_ICALL
-MemoryProtectionKey::Permission MemoryProtectionKey::GetKeyPermission(int key) {
-  DCHECK(pkey_api_initialized);
-  DCHECK_NE(kNoMemoryProtectionKey, key);
+MemoryProtectionKey::Permission MemoryProtectionKey::GetKeyPermission() {
+  DCHECK(pkey_initialized);
+  DCHECK_NE(kNoMemoryProtectionKey, memory_protection_key_);
 
   // If a valid key was allocated, {pkey_get()} must also be available.
   DCHECK_NOT_NULL(pkey_get);
 
-  int permission = pkey_get(key);
+  int permission = pkey_get(memory_protection_key_);
   CHECK(permission == kNoRestrictions || permission == kDisableAccess ||
         permission == kDisableWrite);
   return static_cast<Permission>(permission);
+}
+
+// static
+DISABLE_CFI_ICALL
+int MemoryProtectionKey::GetProtectionKey() {
+  DCHECK(pkey_initialized);
+  return memory_protection_key_;
+}
+
+DISABLE_CFI_ICALL
+bool MemoryProtectionKey::IsSupported() {
+  static_assert(base::MemoryProtectionKey::kNoMemoryProtectionKey == -1);
+  DCHECK(pkey_initialized);
+  return memory_protection_key_ >= 0;
 }
 
 }  // namespace base

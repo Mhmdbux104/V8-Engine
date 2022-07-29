@@ -64,7 +64,7 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   // if the key is reused and pages with that key are still accessable, this
   // might be a security issue. See
   // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
-  static void FreeKey(int key);
+  static void FreeKey();
 
   // Associates a memory protection {key} with the given {region}.
   // If {key} is {kNoMemoryProtectionKey} this behaves like "plain"
@@ -79,14 +79,25 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   // key, use {SetPermissionsForKey()} instead.
   static bool SetPermissionsAndKey(
       v8::PageAllocator* page_allocator, base::AddressRegion region,
-      v8::PageAllocator::Permission page_permissions, int key);
+      v8::PageAllocator::Permission page_permissions);
 
   // Set the key's permissions. {key} must be valid, i.e. not
   // {kNoMemoryProtectionKey}.
-  static void SetPermissionsForKey(int key, Permission permissions);
+  static void SetPermissionsForKey(Permission permissions);
 
   // Get the permissions of the protection key {key} for the current thread.
-  static Permission GetKeyPermission(int key);
+  static Permission GetKeyPermission();
+
+  // Get the memory protection key
+  static int GetProtectionKey();
+
+  // Returns true if current configuration supports fast write-protection of
+  // executable pages.
+  static bool IsSupported();
+
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+  static int memory_protection_key_;
+#endif
 };
 
 }  // namespace base
