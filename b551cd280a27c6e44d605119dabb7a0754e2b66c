@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e488574_1cb6876e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-07-29T14:59:19Z",
+      "side": 1,
+      "message": "Yeah, we want to receive the argument as a reference (or r-value reference), but we don\u0027t want to store it in the `Result` as a reference, right? So should we actually return a `Result\u003cstd::decay_t\u003cT\u003e\u003e`?\n\nAlso, the `std::move` in `toResult` should be a `std::forward\u003cT\u003e`, which we can also fix if we decide to fix anything there.",
+      "parentUuid": "b87b500f_75cd622f",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
