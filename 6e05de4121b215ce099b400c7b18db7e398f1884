@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac14125a_768f3fb3",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2022-07-29T12:43:59Z",
+      "side": 1,
+      "message": "So, I\u0027m not so sure it\u0027s that simple.\n\nThere\u0027s an open bug on the cryptic error we\u0027re getting here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d857548\n\nI commented there with a log.  I think C++20 may change the rules on when an inline function\u0027s definition is required to be more strict, and the only other possible fix here is to move the definitions for these out of the -inl.h files into the class declarations.  I didn\u0027t try that so I don\u0027t know how possible it is; it would be very easy to get circular includes trying to fix this.\n\nI used this fix because it duplicates the previous fix for this kind of error (by tikuta@) and it makes sense to me.  It would be nice to know if it actually has any effect on the generated code before dismissing it.  That said, I can take a shot at manually inlining these if you prefer.\n\nOr if you actually understand the error message here and why it\u0027s triggering more, please do enlighten me :)",
+      "parentUuid": "97cb2eca_3363d516",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1b7a24f_0eada6d8",
         "filename": "src/heap/objects-visiting.h",
         "patchSetId": 1
