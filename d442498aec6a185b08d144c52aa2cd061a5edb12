@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbc2e16_cc58771d",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-29T11:01:06Z",
+      "side": 1,
+      "message": "Correct, ideally we wouldn\u0027t need it but we don\u0027t have the id available yet at LoopUsedNodes creation time.",
+      "parentUuid": "67f05d06_19deefe1",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5f1d6c_9c7aa69a",
@@ -111,6 +135,30 @@
       "writtenOn": "2022-07-29T10:35:48Z",
       "side": 1,
       "message": "What happens if we hadn\u0027t visit any node in {header} yet? Is that possible? Can we not set it in PreProcessBasicBlock?",
+      "range": {
+        "startLine": 168,
+        "startChar": 41,
+        "endLine": 168,
+        "endChar": 76
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f176e2_f506405f",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-29T11:01:06Z",
+      "side": 1,
+      "message": "It\u0027s not possible, the first thing we visit after creating LoopUsedNodes in PreProcessBasicBlock is the first node in the header so by construction we can\u0027t visit any other node in between.",
+      "parentUuid": "101ed83c_478aa475",
       "range": {
         "startLine": 168,
         "startChar": 41,
