@@ -86,9 +86,7 @@ void ExternalPointerTable::TearDown() {
 
 Address ExternalPointerTable::Get(ExternalPointerHandle handle,
                                   ExternalPointerTag tag) const {
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
+  uint32_t index = handle_to_index(handle);
   Address entry = load_atomic(index);
   DCHECK(!is_free(entry));
 
@@ -101,9 +99,7 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   DCHECK_EQ(0, value & kExternalPointerTagMask);
   DCHECK(is_marked(tag));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
+  uint32_t index = handle_to_index(handle);
   store_atomic(index, value | tag);
 }
 
@@ -113,15 +109,18 @@ Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
   DCHECK_EQ(0, value & kExternalPointerTagMask);
   DCHECK(is_marked(tag));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
+  uint32_t index = handle_to_index(handle);
   Address entry = exchange_atomic(index, value | tag);
   DCHECK(!is_free(entry));
   return entry & ~tag;
 }
 
-ExternalPointerHandle ExternalPointerTable::Allocate() {
+ExternalPointerHandle ExternalPointerTable::AllocateEntry() {
+  return AllocateInternal();
+}
+
+ExternalPointerHandle ExternalPointerTable::AllocateInternal(
+    bool may_grow_table, uint32_t max_index) {
   DCHECK(is_initialized());
 
   uint32_t index;
@@ -134,6 +133,8 @@ ExternalPointerHandle ExternalPointerTable::Allocate() {
     // thread to read a freelist entry before it has been properly initialized.
     uint32_t freelist_head = base::Acquire_Load(&freelist_head_);
     if (!freelist_head) {
+      if (!may_grow_table) return kNullExternalPointerHandle;
+
       // Freelist is empty. Need to take the lock, then attempt to grow the
       // table if no other thread has done it in the meantime.
       base::MutexGuard guard(mutex_);
@@ -152,23 +153,37 @@ ExternalPointerHandle ExternalPointerTable::Allocate() {
     DCHECK_LT(freelist_head, capacity_);
     index = freelist_head;
 
-    // The next free element is stored in the lower 32 bits of the entry.
-    uint32_t new_freelist_head = static_cast<uint32_t>(load_atomic(index));
+    if (max_index && index > max_index) return kNullExternalPointerHandle;
+
+    Address entry = load_atomic(index);
+    uint32_t new_freelist_head = extract_next_entry_from_freelist_entry(entry);
 
     uint32_t old_val = base::Relaxed_CompareAndSwap(
         &freelist_head_, freelist_head, new_freelist_head);
     success = old_val == freelist_head;
   }
 
-  return index << kExternalPointerIndexShift;
+  return index_to_handle(index);
+}
+
+uint32_t ExternalPointerTable::FreelistSize() {
+  Address entry = 0;
+  while (!is_free(entry)) {
+    uint32_t freelist_head = base::Relaxed_Load(&freelist_head_);
+    if (!freelist_head) {
+      return 0;
+    }
+    entry = load_atomic(freelist_head);
+  }
+  uint32_t freelist_size = extract_freelist_size_from_freelist_entry(entry);
+  DCHECK_LE(freelist_size, capacity_);
+  return freelist_size;
 }
 
 void ExternalPointerTable::Mark(ExternalPointerHandle handle) {
   static_assert(sizeof(base::Atomic64) == sizeof(Address));
 
-  uint32_t index = handle >> kExternalPointerIndexShift;
-  DCHECK_LT(index, capacity_);
-
+  uint32_t index = handle_to_index(handle);
   base::Atomic64 old_val = load_atomic(index);
   DCHECK(!is_free(old_val));
   base::Atomic64 new_val = set_mark_bit(old_val);
@@ -181,6 +196,61 @@ void ExternalPointerTable::Mark(ExternalPointerHandle handle) {
   base::Atomic64 val = base::Relaxed_CompareAndSwap(ptr, old_val, new_val);
   DCHECK((val == old_val) || is_marked(val));
   USE(val);
+}
+
+// bool ExternalPointerTable::StartCompactingIfNeeded();
+bool ExternalPointerTable::NeedsCompacting() {
+  // Current (somewhat arbitrary) heuristic: need compacting if the table is
+  // more than 1MB in size and is at least 25% empty.
+  constexpr uint32_t threshold_capacity = (1 * MB) / kSystemPointerSize;
+  double free_ratio =
+      static_cast<double>(FreelistSize()) / static_cast<double>(capacity_);
+  return (capacity_ >= threshold_capacity) && (free_ratio >= 0.25);
+}
+
+// TODO(saelo) merge with NeedsCompacting since the two are somewhat dependent
+// on each other (should only compact if we can compact at least one block)?
+void ExternalPointerTable::StartCompacting() {
+  DCHECK(NeedsCompacting());
+  uint32_t freelist_size = FreelistSize();
+  uint32_t num_entries_to_free = freelist_size / 2;
+  num_entries_to_free = RoundDown(num_entries_to_free, kBlockSize);
+  uint32_t start_of_compaction_area = capacity_ - num_entries_to_free;
+  // This can still fail if allocations happen between NeedsCompacting and
+  // StartCompacting => merge into one routine?
+  DCHECK_LT(start_of_compaction_area, capacity_);
+  first_handle_to_compact_ = index_to_handle(start_of_compaction_area);
+}
+
+void ExternalPointerTable::StopCompacting() {
+  DCHECK(IsCompacting());
+  first_handle_to_compact_ = 0;
+}
+
+// TODO(saelo) merge into Mark()?
+void ExternalPointerTable::MaybeMarkEntryForCompaction(
+    Address handle_location, ExternalPointerHandle handle) {
+  DCHECK(IsCompacting());
+  // Table compaction: if this entry should be relocated to a lower index (as
+  // determined by the threshold index), allocate a new entry for it - which
+  // most of the time should be at a smaller index as the freelist is sorted -
+  // then write the address of the slot into the new entry. During sweeping,
+  // the entry will be relocated and the slot updated to contain the new
+  // handle. See also the comment in the header file for more information about
+  // the table compaciton algorithm.
+  if (handle >= first_handle_to_compact_) {
+    // The new entry is only useful for compaction if it is below the compaction
+    // threshold.
+    uint32_t max_index = handle_to_index(first_handle_to_compact_) - 1;
+    ExternalPointerHandle new_handle = AllocateInternal(false, max_index);
+    if (new_handle) {
+      DCHECK_LT(new_handle, first_handle_to_compact_);
+      uint32_t index = handle_to_index(new_handle);
+      // No need for an atomic store as the entry will only be accessed during
+      // sweeping.
+      store(index, make_relocation_entry(handle_location));
+    }
+  }
 }
 
 }  // namespace internal

@@ -68,9 +68,12 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
  public:
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
   // Asserted to be equal to the actual size in external-pointer-table.cc.
-  static int constexpr kSize = 3 * kSystemPointerSize;
+  static int constexpr kSize = 4 * kSystemPointerSize;
 
   ExternalPointerTable() = default;
+
+  ExternalPointerTable(const ExternalPointerTable&) = delete;
+  ExternalPointerTable& operator=(const ExternalPointerTable&) = delete;
 
   // Initializes this external pointer table by reserving the backing memory
   // and initializing the freelist.
@@ -102,23 +105,44 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // Allocates a new entry in the external pointer table. The caller must
   // initialize the entry afterwards through set(). In particular, the caller is
   // responsible for setting the mark bit of the new entry.
-  // TODO(saelo) this can fail, in which case we should probably do GC + retry.
   //
   // This method is atomic and can be called from background threads.
-  inline ExternalPointerHandle Allocate();
+  inline ExternalPointerHandle AllocateEntry();
+
+  // Determines the size of the freelist.
+  // The freelist entries encode the freelist size and the next entry on the
+  // list, so this routine fetches the first entry on the freelist and returns
+  // the size encoded in it.
+  inline uint32_t FreelistSize();
 
   // Marks the specified entry as alive.
   //
   // This method is atomic and can be called from background threads.
   inline void Mark(ExternalPointerHandle index);
 
-  // Frees unmarked entries.
+  // Frees unmarked entries and finishes table compaction (if running).
   //
   // This method must only be called while mutator threads are stopped as it is
   // not safe to allocate table entries while the table is being swept.
   //
   // Returns the number of live entries after sweeping.
   uint32_t Sweep(Isolate* isolate);
+
+  // Table compaction.
+  // ... TODO describe how algorithm works
+  //
+
+  // Heuristics to determine whether the table should be compacted.
+  inline bool NeedsCompacting();
+
+  inline void StartCompacting();
+
+  inline void StopCompacting();
+
+  bool IsCompacting() { return first_handle_to_compact_ != 0; }
+
+  inline void MaybeMarkEntryForCompaction(Address handle_location,
+                                          ExternalPointerHandle handle);
 
  private:
   // Required for Isolate::CheckIsolateLayout().
@@ -144,11 +168,37 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // Returns true if this external pointer table has been initialized.
   bool is_initialized() { return buffer_ != kNullAddress; }
 
+  // Entry allocation.
+  //
+  // Can be configured to fail (by returning kNullExternalPointerHandle) if the
+  // freelist is empty or if the allocated entry would be above the provided
+  // max_index. This is useful for compaction. See MaybeMarkEntryForCompaction.
+  // If the max_index is zero, it is ignored. If may_grow_table is true, the
+  // table will be grown if the freelist is empty.
+  //
+  // This method is atomic and can be called from background threads.
+  inline ExternalPointerHandle AllocateInternal(bool may_grow_table = true,
+                                                uint32_t max_index = 0);
+
   // Extends the table and adds newly created entries to the freelist. Returns
   // the new freelist head. When calling this method, mutex_ must be locked.
-  //
-  // TODO(saelo) this can fail, deal with that appropriately.
+  // If the table cannot be grown, either because it is already at its maximum
+  // size or because the memory for it could not be allocated, this method will
+  // fail with an OOM crash.
   uint32_t Grow();
+
+  inline uint32_t handle_to_index(ExternalPointerHandle handle) const {
+    uint32_t index = handle >> kExternalPointerIndexShift;
+    DCHECK_EQ(handle, index << kExternalPointerIndexShift);
+    DCHECK_LT(index, capacity_);
+    return index;
+  }
+
+  inline ExternalPointerHandle index_to_handle(uint32_t index) const {
+    ExternalPointerHandle handle = index << kExternalPointerIndexShift;
+    DCHECK_EQ(index, handle >> kExternalPointerIndexShift);
+    return handle;
+  }
 
   // Computes the address of the specified entry.
   inline Address entry_address(uint32_t index) const {
@@ -218,10 +268,48 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
            kExternalPointerFreeEntryTag;
   }
 
-  static Address make_freelist_entry(uint32_t current_freelist_head) {
-    // The next freelist entry is stored in the lower 32 bits of the entry.
-    Address entry = current_freelist_head;
-    return entry | kExternalPointerFreeEntryTag;
+  static uint32_t extract_next_entry_from_freelist_entry(Address entry) {
+    // See make_freelist_entry below.
+    return static_cast<uint32_t>(entry) & 0x00ffffff;
+  }
+
+  static uint32_t extract_freelist_size_from_freelist_entry(Address entry) {
+    // See make_freelist_entry below.
+    return static_cast<uint32_t>(entry >> 24) & 0x00ffffff;
+  }
+
+  static Address make_freelist_entry(uint32_t current_freelist_head,
+                                     uint32_t current_freelist_size) {
+    // The next freelist entry is stored in the lower 24 bits of the entry. The
+    // freelist size is stored in the next 24 bits. If we ever need larger
+    // tables, and therefore larger indices to encode the next free entry, we
+    // can make the freelist size an approximation and drop some of the bottom
+    // bits of the value when encoding it.
+    // We could also keep the freelist size as an additional uint32_t member,
+    // but encoding it in this way saves one atomic compare-exchange on every
+    // entry allocation.
+    static_assert(kMaxExternalPointers <= (1ULL << 24));
+    static_assert(kExternalPointerFreeEntryTag >= (1ULL << 48));
+    DCHECK_LT(current_freelist_head, kMaxExternalPointers);
+    DCHECK_LT(current_freelist_size, kMaxExternalPointers);
+
+    Address entry = current_freelist_size;
+    entry <<= 24;
+    entry |= current_freelist_head;
+    entry |= kExternalPointerFreeEntryTag;
+    return entry;
+  }
+
+  static bool is_relocation_entry(Address entry) {
+    return (entry & kRelocationEntryTag) == kRelocationEntryTag;
+  }
+
+  static Address extract_handle_location_from_relocation_entry(Address entry) {
+    return entry & ~kRelocationEntryTag;
+  }
+
+  static Address make_relocation_entry(Address handle_location) {
+    return handle_location | kRelocationEntryTag;
   }
 
   // The buffer backing this table. This is const after initialization. Should
@@ -240,6 +328,9 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // IsolateData), it cannot directly contain a Mutex and so instead contains a
   // pointer to one.
   base::Mutex* mutex_ = nullptr;
+
+  uint32_t first_handle_to_compact_ = 0;
+  uint32_t padding_ = 0;
 };
 
 }  // namespace internal

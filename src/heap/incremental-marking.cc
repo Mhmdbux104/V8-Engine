@@ -263,6 +263,10 @@ void IncrementalMarking::StartMarking() {
   is_compacting_ = collector_->StartCompaction(
       MarkCompactCollector::StartCompactionMode::kIncremental);
 
+  if (heap_->isolate()->external_pointer_table().NeedsCompacting()) {
+    heap_->isolate()->external_pointer_table().StartCompacting();
+  }
+
   auto embedder_flags = heap_->flags_for_embedder_tracer();
   {
     TRACE_GC(heap()->tracer(),

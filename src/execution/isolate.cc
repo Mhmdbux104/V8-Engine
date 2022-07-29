@@ -5793,7 +5793,7 @@ Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(Address node) {
   if (waiter_queue_node_external_pointer_.IsJust()) {
     handle = waiter_queue_node_external_pointer_.FromJust();
   } else {
-    handle = shared_external_pointer_table().Allocate();
+    handle = shared_external_pointer_table().AllocateEntry();
     waiter_queue_node_external_pointer_ = Just(handle);
   }
   DCHECK_NE(0, handle);

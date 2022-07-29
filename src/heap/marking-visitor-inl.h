@@ -147,11 +147,13 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitExternalPointer(
 #ifdef V8_ENABLE_SANDBOX
   if (IsSandboxedExternalPointerType(tag)) {
     ExternalPointerHandle handle = slot.load_handle();
-    if (IsSharedExternalPointerType(tag)) {
-      shared_external_pointer_table_->Mark(handle);
-    } else {
-      external_pointer_table_->Mark(handle);
+    ExternalPointerTable* table = IsSharedExternalPointerType(tag)
+                                      ? shared_external_pointer_table_
+                                      : external_pointer_table_;
+    if (table->IsCompacting()) {
+      table->MaybeMarkEntryForCompaction(slot.address(), handle);
     }
+    table->Mark(handle);
   }
 #endif  // V8_ENABLE_SANDBOX
 }
