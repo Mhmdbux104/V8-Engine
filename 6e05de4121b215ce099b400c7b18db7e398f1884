@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82f4ef62_d9a4d088",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2022-07-29T13:28:10Z",
+      "side": 1,
+      "message": "Yeah, I just took a shot at inlining locally, and after a lot of transitive inlining, things blew up into circular includes :(\n\nDo you have a way to check if this patch is actually a performance loss?  I\u0027d be a bit surprised if it is, honestly.",
+      "parentUuid": "ac14125a_768f3fb3",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1b7a24f_0eada6d8",
         "filename": "src/heap/objects-visiting.h",
         "patchSetId": 1
