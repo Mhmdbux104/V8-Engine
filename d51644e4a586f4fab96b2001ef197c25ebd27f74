@@ -215,6 +215,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bcbc8c7_534dd497",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-29T09:08:00Z",
+      "side": 1,
+      "message": "here and elsewhere: Would this be clearer when using the IsAligned func from macros.h?",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 46
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd904af7_bcf7425e",
         "filename": "src/heap/read-only-heap.cc",
         "patchSetId": 1

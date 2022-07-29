@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1796f9c1_048b1a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-07-29T09:08:00Z",
+      "side": 1,
+      "message": "otherwise looks good (aside the things Igor already commented on)",
+      "revId": "f81c9617e8d523dfea31c1873c2b89d7dfc44beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
