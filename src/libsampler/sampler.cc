@@ -7,6 +7,10 @@
 #include "include/v8-isolate.h"
 #include "include/v8-unwinder.h"
 
+// #if V8_HAS_PKU_JIT_WRITE_PROTECT
+// #include "src/common/code-memory-access-inl.h"
+// #endif
+
 #ifdef USE_SIGNALS
 
 #include <errno.h>
@@ -381,6 +385,7 @@ void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
   if (signal != SIGPROF) return;
   v8::RegisterState state;
   FillRegisterState(context, &state);
+  //{ internal::RwxMemoryWriteScope reset_pku_scope("For Singnal reset PKU."); }
   SamplerManager::instance()->DoSample(state);
 }
 
