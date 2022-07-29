@@ -91,7 +91,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + 'd115b033c4e53666b535cbd1985ffe60badad082',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'ce68e6e467653d095c4e1b23c09505fc6796d800',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '1fd509001790a871dc487ff4a679e179f58efd0b',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'af18ab7c6f3abdf4828c2f6bc80d44ca99ec7132',
   'buildtools/clang_format/script':
@@ -286,9 +286,9 @@ deps = {
       'condition': 'checkout_android',
   },
   'third_party/zlib':
-    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '64bbf988543996eb8df9a86877b32917187eba8f',
+    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + 'c4e126880ba30375c69a4ddf2d42274da1600f67',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '37aede243e72f07fc1644c379924dd0f802484c9',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'b11b8b482f214d8b2e278e2337796d7bdd74fb36',
   'tools/luci-go': {
       'packages': [
         {
