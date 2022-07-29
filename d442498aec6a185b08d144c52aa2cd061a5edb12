@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d169e32_06698fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-07-29T09:32:21Z",
+      "side": 1,
+      "message": "Moving reviewer because OOO. LMK if you want me to go into more detail on this one, it\u0027s a bit funky.",
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
