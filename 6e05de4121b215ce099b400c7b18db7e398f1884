@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678f3e8c_d79dbff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-29T14:06:13Z",
+      "side": 1,
+      "message": "lgtm, let\u0027s try and wait for perf regressions",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97cb2eca_3363d516",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "Yeah, I just took a shot at inlining locally, and after a lot of transitive inlining, things blew up into circular includes :(\n\nDo you have a way to check if this patch is actually a performance loss?  I\u0027d be a bit surprised if it is, honestly.",
       "parentUuid": "ac14125a_768f3fb3",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4bf7dd_10ce56bf",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-29T14:06:13Z",
+      "side": 1,
+      "message": "\u003e Yeah, I just took a shot at inlining locally, and after a lot of transitive inlining, things blew up into circular includes :(\n\u003e \n\u003e Do you have a way to check if this patch is actually a performance loss?  I\u0027d be a bit surprised if it is, honestly.\n\nNot at all! I was merely suggesting to include the inline header because that\u0027s what is usually missing. I was not dismissing it at all but merely tried to suggest the standard way to handle this.\n\nI think we all agree by now that the inline headers are a historic relic and we\u0027d rather not have them. Unfortunately, it\u0027s not mechanical as we already know that we would otherwise have cyclic deps that require rewiring :/",
+      "parentUuid": "82f4ef62_d9a4d088",
       "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
