@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f51906_2b783c28",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-07-29T15:59:22Z",
+      "side": 1,
+      "message": "The reason why I didn\u0027t make it as DEBUG only is that in some case, I found in some test case, it will call `NewDefaultPlatform` more than once, so I have to use this keep PKU just was initialized once.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57af2b22_e53fc560",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-07-29T15:59:22Z",
+      "side": 1,
+      "message": "We use `if` instead of using `DCHECK` here, because in some test case, it will not call `NewDefaultPlatform`, so the `DCHECK` will failed.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067b84dd_a2c66a5f",
+        "filename": "src/base/platform/memory-protection-key.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-07-29T15:59:22Z",
+      "side": 1,
+      "message": "The reason I moved `memory_protection_key_` into base:: layer is that I initialize PKU in `NewDefaultPlatform`, which can\u0027t build with `src/commom` file.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d91105_0ce85cf4",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-07-29T15:59:22Z",
+      "side": 1,
+      "message": "It looks like PKU have to be initialized before creating child thread, so I put it here, but it will bring some side effect, which needs additional code modification, please see other comments.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abac537d_35b33157",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-07-29T15:59:22Z",
+      "side": 1,
+      "message": "From linux manual `Each time a signal handler is invoked (including nested signals), the thread is temporarily given a new, default set of protection key rights that override the rights from the interrupted context. This means that applications must re-establish their desired protection key rights upon entering a signal handler if the desired rights differ from the defaults. The rights of any interrupted context are restored when the signal handler returns.`, so we have to reset pku in signal handler.",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 80
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
