@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e298b6e_fbac8107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786ac07a_37c1b68c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "I don\u0027t think `std::move` is useful for a pointer.",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
@@ -14,6 +54,24 @@
       "writtenOn": "2022-07-28T14:58:45Z",
       "side": 1,
       "message": "Changing the signature to expose the error message to the caller.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79abe397_abadd810",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd2fd713_e5801460",
       "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +93,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e67b242_b8a1a48e",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "Fine to keep what you have; at least it tests all the one-byte type encodings now. For reftypes we probably have sufficient implicit coverage as a side effect of any test that uses reftypes.",
+      "parentUuid": "d981e7cd_20094fb4",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b040c6_2a76de97",
@@ -48,6 +124,30 @@
       "writtenOn": "2022-07-28T14:58:45Z",
       "side": 1,
       "message": "This helped me a lot as it provides output like:\n`invalid value type \u0027stringref\u0027, enable with --experimental-wasm-stringref at offset 2` vs. having to use the debugger to get to the error message to understand what\u0027s going on.",
+      "range": {
+        "startLine": 2230,
+        "startChar": 0,
+        "endLine": 2231,
+        "endChar": 50
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5a5fae_7e3dad76",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06b040c6_2a76de97",
       "range": {
         "startLine": 2230,
         "startChar": 0,
@@ -81,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb45fabb_528e57fb",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "I don\u0027t mind either way. With the explicit scopes, the `WasmSignatureDecodeTest` class remains more generic (and could e.g. be used for testing that a flagged feature fails to decode when the flag isn\u0027t present); on the other hand as long as we don\u0027t actually need that flexibility, moving them up would avoid repetition. Fine to keep as-is, fine to change if you prefer.",
+      "parentUuid": "8179d6c1_fe082752",
+      "range": {
+        "startLine": 2257,
+        "startChar": 0,
+        "endLine": 2260,
+        "endChar": 32
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0027ca50_b11a10f8",
@@ -94,6 +218,24 @@
       "writtenOn": "2022-07-28T14:58:45Z",
       "side": 1,
       "message": "What\u0027s the difference between the gc feature and the gc flag `v8::internal::FLAG_experimental_wasm_gc`? Setting the flag via `FLAG_SCOPE` didn\u0027t enable the feature if I saw it correctly in the debugger.",
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437433d8_47a77085",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:39:49Z",
+      "side": 1,
+      "message": "See the definition of `WASM_FEATURE_SCOPE`: it directly changes `this-\u003eenabled_features_`.\nI guess using the flag doesn\u0027t have an effect in this case because there\u0027s no mechanism that would watch `FLAG_*` changes and update `this-\u003eenabled_features_` accordingly.",
+      "parentUuid": "0027ca50_b11a10f8",
       "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
