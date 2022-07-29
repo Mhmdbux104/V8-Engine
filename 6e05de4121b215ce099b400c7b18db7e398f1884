@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd733303_0c1113cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-29T08:00:45Z",
+      "side": 1,
+      "message": "Thanks for working on the C++20 support!",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cb2eca_3363d516",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-29T08:00:45Z",
+      "side": 1,
+      "message": "Uh, V8 still usese inline headers... :/ \n\nThis is defined here and we should probably include the right inline header wherever this is failing?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;l\u003d603?q\u003dVisitPointerImpl\u0026ss\u003dchromium",
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b7a24f_0eada6d8",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-07-29T08:00:45Z",
+      "side": 1,
+      "message": "Similarly, it\u0027s in the inline header: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/objects-visiting-inl.h;drc\u003d4702f5797b0a7897d164dec87bf9eae51208b284;bpv\u003d1;bpt\u003d1;l\u003d92?q\u003dVisitMapPointer\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "6e05de4121b215ce099b400c7b18db7e398f1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
