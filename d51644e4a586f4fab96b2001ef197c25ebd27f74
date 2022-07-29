@@ -1,0 +1,306 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dda4a68_d699c71c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please tag the CLs with [ptr-compr-8gb]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ca28bc_0d6a9ee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please remove this part (the git history + the bug ID will help to track it down).",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb60c1a_f0defb96",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please remove this include. VSCode adds these includes automatically but globals.h is implicitly included into 99% of sources through other header files.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add22ffb_f086615e",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please modify the meaning of kDoubleUnaligned when your mode is enabled instead of modifying the call sites. Since in 8GB mode all the objects must be allocated at 8 byte aligned.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d851e981_a47e7a15",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "It looks like you flag should be handled inside AllocateRawWithImmortalMap() rather than here.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bb2474_3e1477a0",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec24832_055bdb37",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please introduce a temporary k8GbHeapObjectAlignment constant in globals.h with respective comment instead. \nIn the follow-up CLs the goal would be to try to alter the existing kObjectAlignment constant and use it here instead of this temporary one.",
+      "range": {
+        "startLine": 3125,
+        "startChar": 15,
+        "endLine": 3125,
+        "endChar": 26
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b45c0f_3ffce9da",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "The style guide suggests that in case \"then\" block returns the result then instead of having \"else\" block the code should be put after \"if\".",
+      "range": {
+        "startLine": 3126,
+        "startChar": 6,
+        "endLine": 3126,
+        "endChar": 10
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a043b6c7_8a3c253b",
+        "filename": "src/heap/paged-spaces-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please add\n  // TODO(teodutu): remove the need for this special case by ensuring that the allocation top stays properly aligned after allocations.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a3b240_9ec64b79",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd904af7_bcf7425e",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please consider using RoundUp\u003calignment\u003e() here.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6cd36e2_5238955e",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "It might be better to RoundUp the object_size to k8GbHeapObjectAlignment here instead of adding the block above.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ebd7d5_b52c7558",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please introduce k8GbHeapObjectAlignmentMask.",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 76
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d5f625_ed26d02b",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d368e7_f458018a",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aea52e5_7a9ccecc",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T08:37:01Z",
+      "side": 1,
+      "message": "Please add\n  // TODO(teodutu): remove the need for this special case by ensuring that all object sizes are properly aligned.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
