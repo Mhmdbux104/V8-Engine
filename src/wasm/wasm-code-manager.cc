@@ -2109,6 +2109,20 @@ size_t WasmCodeManager::EstimateNativeModuleCodeSize(
 }
 
 // static
+size_t WasmCodeManager::EstimateNativeModuleCodeSizeFromSerializedBytes(
+    size_t serialized_bytes, int num_imported_functions) {
+  const size_t size_of_imports = kImportSize * num_imported_functions;
+
+  // The serialized bytes contain mostly code, but also relocation info,
+  // source position, and others. Thuse we just take the serialized bytes as
+  // a slight overapproximation for the needed code space. This will
+  // automatically leave some slack for additional lazily compiled functions.
+  const size_t size_for_code = serialized_bytes;
+
+  return size_of_imports + size_for_code;
+}
+
+// static
 size_t WasmCodeManager::EstimateNativeModuleMetaDataSize(
     const WasmModule* module) {
   size_t wasm_module_estimate = EstimateStoredSize(module);

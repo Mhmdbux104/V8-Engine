@@ -1053,6 +1053,10 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
                                              int code_section_length,
                                              bool include_liftoff,
                                              DynamicTiering dynamic_tiering);
+  // Estimate the needed code space from the serialized bytes.
+  static size_t EstimateNativeModuleCodeSizeFromSerializedBytes(
+      size_t serialized_bytes, int num_imported_functions);
+
   // Estimate the size of meta data needed for the NativeModule, excluding
   // generated code. This data still be stored on the C++ heap.
   static size_t EstimateNativeModuleMetaDataSize(const WasmModule* module);
