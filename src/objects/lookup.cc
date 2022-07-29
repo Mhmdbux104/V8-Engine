@@ -579,7 +579,7 @@ void LookupIterator::PrepareTransitionToDataProperty(
          (GetAccessors()->IsAccessorInfo(isolate_) &&
           AccessorInfo::cast(*GetAccessors()).is_special_data_property()));
   DCHECK_NE(INTEGER_INDEXED_EXOTIC, state_);
-  DCHECK(state_ == NOT_FOUND || !HolderIsReceiverOrHiddenPrototype());
+  CHECK(state_ == NOT_FOUND || !HolderIsReceiverOrHiddenPrototype());
 
   Handle<Map> map(receiver->map(isolate_), isolate_);
 
