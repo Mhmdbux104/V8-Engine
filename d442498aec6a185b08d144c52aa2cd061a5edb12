@@ -16,6 +16,132 @@
       "message": "Moving reviewer because OOO. LMK if you want me to go into more detail on this one, it\u0027s a bit funky.",
       "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725adb9f_1efa9420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "I think I understood the gist of it! :)",
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1937d946_8ac36c55",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "Add a DCHECK that loop_used_nodes_ is not empty!",
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f05d06_19deefe1",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "Is this just a cache for the first node id in {header}?",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5f1d6c_9c7aa69a",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "I guess if that\u0027s not null, it means that the node is being used as an input by a node inside a loop, is that it?\nIf yes, it took me a while to figure this out, maybe we should add a comment?",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101ed83c_478aa475",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "What happens if we hadn\u0027t visit any node in {header} yet? Is that possible? Can we not set it in PreProcessBasicBlock?",
+      "range": {
+        "startLine": 168,
+        "startChar": 41,
+        "endLine": 168,
+        "endChar": 76
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216b9687_59d0e40d",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-07-29T10:35:48Z",
+      "side": 1,
+      "message": "We know the node is being used inside a loop, so if id is smaller than the smallest id inside the loop, then it must have come before the loop. Is that it? Don\u0027t know if it is worth a little comment as well! 😊",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 54
+      },
+      "revId": "d442498aec6a185b08d144c52aa2cd061a5edb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
