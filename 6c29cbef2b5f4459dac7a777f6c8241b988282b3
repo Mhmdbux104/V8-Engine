@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this whole code meaningless by now, because we shipped dynamic tiering?",
       "revId": "6c29cbef2b5f4459dac7a777f6c8241b988282b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca274f7b_523220f2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T10:21:52Z",
+      "side": 1,
+      "message": "Looks like in the default configuration this code is indeed not needed any more; but dynamic tiering can still be disabled via flags, so I\u0027m not sure we should rip it out just yet.",
+      "parentUuid": "105ea5f7_e3e772f0",
+      "revId": "6c29cbef2b5f4459dac7a777f6c8241b988282b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
