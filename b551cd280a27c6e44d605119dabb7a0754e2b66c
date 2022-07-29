@@ -209,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f083b8_e8c0e1bd",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-29T15:57:39Z",
+      "side": 1,
+      "message": "`std::forward\u003cT\u003e` doesn\u0027t work because `Result(T\u0026\u0026)` isn\u0027t a universal reference (T is part of the class, not the constructor). So if you call `toResult` with an lvalue reference, with the forward it will call `Result(myLValueReference)` but the constructor needs an rvalue reference.",
+      "parentUuid": "8cfad207_a8fa7c57",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
