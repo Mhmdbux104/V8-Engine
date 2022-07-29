@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "293f68d3_e312df97",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T09:32:26Z",
+      "side": 1,
+      "message": "Well, ok... Let\u0027s leave them.\nMaybe once we have this include everywhere they\u0027ll not be that annoying anymore ))",
+      "parentUuid": "2d99858e_5f95e686",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "add22ffb_f086615e",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 1
@@ -226,6 +244,30 @@
       "writtenOn": "2022-07-29T09:08:00Z",
       "side": 1,
       "message": "here and elsewhere: Would this be clearer when using the IsAligned func from macros.h?",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 46
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0c5752_2a59ce12",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T09:32:26Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4bcbc8c7_534dd497",
       "range": {
         "startLine": 302,
         "startChar": 8,
