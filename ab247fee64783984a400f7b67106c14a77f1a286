@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e2fd0f_8c6a1d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T13:26:31Z",
+      "side": 1,
+      "message": "lgtm with last nit\nDominik, PTAL @ heap",
+      "revId": "ab247fee64783984a400f7b67106c14a77f1a286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cf1d66_0192dff1",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T13:26:31Z",
+      "side": 1,
+      "message": "Please use {} here. See https://google.github.io/styleguide/cppguide.html#Conditionals",
+      "revId": "ab247fee64783984a400f7b67106c14a77f1a286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
