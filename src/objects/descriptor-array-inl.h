@@ -246,14 +246,29 @@ void DescriptorArray::Append(Descriptor* desc) {
   uint32_t hash = desc->GetKey()->hash();
 
   int insertion;
+  Name key;
 
   for (insertion = descriptor_number; insertion > 0; --insertion) {
-    Name key = GetSortedKey(insertion - 1);
+    key = GetSortedKey(insertion - 1);
     if (key.hash() <= hash) break;
     SetSortedKey(insertion, GetSortedKeyIndex(insertion - 1));
   }
 
   SetSortedKey(insertion, descriptor_number);
+
+#ifdef DEBUG
+  if (V8_UNLIKELY(insertion <= 0)) {
+    return;
+  }
+
+  if (V8_UNLIKELY(key.hash() == hash)) {
+    for (int i = insertion; i > 0; --i) {
+      key = GetSortedKey(i - 1);
+      if (key.hash() < hash) break;
+      DCHECK(key != *desc->GetKey());
+    }
+  }
+#endif
 }
 
 void DescriptorArray::SwapSortedKeys(int first, int second) {
