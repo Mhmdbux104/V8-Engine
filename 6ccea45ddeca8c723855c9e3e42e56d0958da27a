@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a091a22_86f0ba95",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T17:36:34Z",
+      "side": 1,
+      "message": "The ResetPKUPermissionsForThreadSpawning does not access thread_local data which we have in RwxMemoryWriteScope, so there\u0027s no need to create a ForTesting class, you can use ResetPKUPermissionsForThreadSpawning from the tests directly.",
+      "revId": "6ccea45ddeca8c723855c9e3e42e56d0958da27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

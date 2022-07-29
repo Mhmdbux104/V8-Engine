@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16c4e44a_9b7fb6a5",
+        "filename": "src/base/platform/memory-protection-key.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T17:36:34Z",
+      "side": 1,
+      "message": "Moving the key here seems wrong to me. Please read the comment in NewDefaultPlatform.",
+      "parentUuid": "067b84dd_a2c66a5f",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89d91105_0ce85cf4",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 8
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2bac973_68b66f32",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T17:36:34Z",
+      "side": 1,
+      "message": "Unfortunately this is not the bottleneck, the platform instance and thread pools can be created by the embedders even before V8 is initialized.\nSee https://source.chromium.org/chromium/chromium/src/+/main:gin/v8_initializer.cc;l\u003d372;drc\u003d4702f5797b0a7897d164dec87bf9eae51208b284;bpv\u003d1;bpt\u003d1\n\nBut what\u0027s the actual issue? \nAre we not allowed to access any PKU-protected memory from the threads created before the key is allocated?\nOr we are not allowed to change permissions of PKU keys created after thread initialization?\nOr is it about inheriting wrong PKU state by the threads created earlier? \n\nWould it solve the issue if thread would ensure the PKU state of RwxMemoryWriteScope::memory_protection_key() is set to default kDisableWrite state?\n\nIIUC this issue is similar to what ResetPKUPermissionsForThreadSpawning is trying to solve but in this case the inherited permissions are kDisableAccess. \nCould you please check what\u0027s the result of base::MemoryProtectionKey::GetKeyPermission(memory_protection_key()) if you keep this call in V8::Initialize()?",
+      "parentUuid": "89d91105_0ce85cf4",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abac537d_35b33157",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 8
@@ -106,6 +154,30 @@
       "writtenOn": "2022-07-29T15:59:22Z",
       "side": 1,
       "message": "From linux manual `Each time a signal handler is invoked (including nested signals), the thread is temporarily given a new, default set of protection key rights that override the rights from the interrupted context. This means that applications must re-establish their desired protection key rights upon entering a signal handler if the desired rights differ from the defaults. The rights of any interrupted context are restored when the signal handler returns.`, so we have to reset pku in signal handler.",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 80
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0b420e_c9a9932e",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T17:36:34Z",
+      "side": 1,
+      "message": "Does this mean that we loose even a read access to the code pages?\nI did a quick look and didn\u0027t find any attempts to modify or read the code from the DoSample() rather than collecting PCs of active functions from the stack.\n\nDo we really need the PKU scope here? I guess you hit an access violation somewhere. If yes, where does it happen?",
+      "parentUuid": "abac537d_35b33157",
       "range": {
         "startLine": 388,
         "startChar": 4,
