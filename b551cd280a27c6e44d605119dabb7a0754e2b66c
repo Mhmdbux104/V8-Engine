@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd7235b_5f2fb219",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-29T10:54:57Z",
+      "side": 1,
+      "message": "I totally agree, the issue however is the signature of the `toResult` function:\n`template \u003ctypename T\u003e Result\u003cT\u003e toResult(T\u0026\u0026 val)`. It uses a universal reference and derives the return type from it. So not moving causes the return type to be `Result\u003cFunctionSig*\u0026\u003e` which is certainly not desired. I\u0027ll just skip the temporary variable then to hide this implementation detail.",
+      "parentUuid": "786ac07a_37c1b68c",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
