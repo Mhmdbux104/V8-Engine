@@ -53,18 +53,6 @@ class V8_NODISCARD RwxMemoryWriteScope {
   RwxMemoryWriteScope(const RwxMemoryWriteScope&) = delete;
   RwxMemoryWriteScope& operator=(const RwxMemoryWriteScope&) = delete;
 
-  // Returns true if current configuration supports fast write-protection of
-  // executable pages.
-  V8_INLINE static bool IsSupported();
-
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
-  static int memory_protection_key() { return memory_protection_key_; }
-
-  static void InitializeMemoryProtectionKey();
-
-  static bool IsPKUWritable();
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
-
  private:
   friend class CodePageCollectionMemoryModificationScope;
   friend class CodePageMemoryModificationScope;
@@ -82,13 +70,6 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // This counter is used for supporting scope reentrance.
   static thread_local int code_space_write_nesting_level_;
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
-
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
-  static int memory_protection_key_;
-#if DEBUG
-  static bool pkey_initialized;
-#endif
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 };
 
 // This class is a no-op version of the RwxMemoryWriteScope class above.
