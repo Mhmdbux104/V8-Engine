@@ -1453,6 +1453,38 @@ Reduction MachineOperatorReducer::ReduceWord64Comparisons(Node* node) {
     }
   }
 
+  // K0 < (y >> K1) => (K0 << K1) < y   if only zeros shifted out and (K0 << K1)
+  // not overflow.
+  if (m.left().HasResolvedValue() &&
+      m.right().op() == machine()->Word64SarShiftOutZeros()) {
+    Int64BinopMatcher mright(m.right().node());
+    if (mright.right().HasResolvedValue()) {
+      int64_t left = m.left().ResolvedValue();
+      int64_t right_right = mright.right().ResolvedValue();
+      if ((left >= 0 && left < INT64_MAX >> right_right) ||
+          (left < 0 && left > INT64_MIN >> right_right)) {
+        node->ReplaceInput(0, Int64Constant(left << right_right));
+        node->ReplaceInput(1, mright.left().node());
+      }
+    }
+  }
+
+  // (y >> K0) < K1 => y < (K1 << K0)   if only zeros shifted out and (K1 << K0)
+  // not overflow.
+  if (m.left().op() == machine()->Word64SarShiftOutZeros() &&
+      m.right().HasResolvedValue()) {
+    Int64BinopMatcher mleft(m.left().node());
+    if (mleft.right().HasResolvedValue()) {
+      int64_t left_right = mleft.right().ResolvedValue();
+      int64_t right = m.right().ResolvedValue();
+      if ((right >= 0 && right < INT64_MAX >> left_right) ||
+          (right < 0 && right > INT64_MIN >> left_right)) {
+        node->ReplaceInput(0, mleft.left().node());
+        node->ReplaceInput(1, Int64Constant(right << left_right));
+      }
+    }
+  }
+
   return NoChange();
 }
 
