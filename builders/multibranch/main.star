@@ -141,6 +141,22 @@ in_category(
 )
 
 in_category(
+    "Linux64 no sandbox",
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 - no sandbox",
+        triggering_policy = greedy_batching_of_1,
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 - no sandbox - debug",
+        triggering_policy = greedy_batching_of_1,
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        use_goma = GOMA.DEFAULT,
+    ),
+)
+
+in_category(
     "Fuchsia",
     main_multibranch_builder(
         name = "V8 Fuchsia - builder",
