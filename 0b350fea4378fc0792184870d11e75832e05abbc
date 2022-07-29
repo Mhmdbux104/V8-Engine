@@ -16,6 +16,23 @@
       "message": "Hi, I have confirmed locally that this fixes the regression https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1330410, though it seems difficult to write a V8 test for it because the the bug requires a specific timing of GC that\u0027s difficult to reproduce. Can you take a look at the reland? Thanks!",
       "revId": "0b350fea4378fc0792184870d11e75832e05abbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b02945_7f2ab303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-07-29T12:08:25Z",
+      "side": 1,
+      "message": "LGTM.\n\nNote: when creating relands like this one, it is good practice to upload the original (rebased) patch as the first patch set, then any fixes/edits as additional patch sets, to make it easy to view the diff to what was reviewed before.",
+      "revId": "0b350fea4378fc0792184870d11e75832e05abbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
