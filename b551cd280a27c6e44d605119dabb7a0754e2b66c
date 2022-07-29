@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87b500f_75cd622f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-29T14:39:45Z",
+      "side": 1,
+      "message": "Hm, from my understanding the universal reference is there to prevent accidental copies which makes a lot of sense for most types.\nNow, semantically we probably also don\u0027t want `Result\u003cconst FunctionSig*\u003e` but `Result\u003cconst FunctionSig\u0026\u003e` which is just as impossible as `std::optional\u003cT\u0026\u003e` iiuc. So I guess one could add an overload `Result\u003cT*\u003e Decoder::toResult(T*)` but that would be specific to pointers, Result\u003cint\u003e would still require a temporary. And then the question is how relevant it is to have types in the result that you\u0027d prefer to copy instead of moving it. And I guess, that\u0027s quite rare.\n\nIf you have an idea how we could improve the `toResult`, I\u0027d be interested and happy to explore it and create the change!",
+      "parentUuid": "516c5807_302d0f89",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
