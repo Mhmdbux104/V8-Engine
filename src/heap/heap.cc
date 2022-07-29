@@ -3121,10 +3121,8 @@ static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
   switch (alignment) {
     case kTaggedAligned:
-      if (V8_COMPRESS_POINTERS_8GB_BOOL)
-        return kDoubleSize - kTaggedSize;
-      else
-        return 0;
+      if (V8_COMPRESS_POINTERS_8GB_BOOL) return kDoubleSize - kTaggedSize;
+      return 0;
     case kDoubleAligned:
     case kDoubleUnaligned:
       return kDoubleSize - kTaggedSize;
