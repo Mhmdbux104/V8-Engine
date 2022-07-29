@@ -1931,8 +1931,7 @@ void WasmCodeManager::Commit(base::AddressRegion region) {
         ":0x%" PRIxPTR "\n",
         region.begin(), region.end());
     success = base::MemoryProtectionKey::SetPermissionsAndKey(
-        GetPlatformPageAllocator(), region, permission,
-        RwxMemoryWriteScope::memory_protection_key());
+        GetPlatformPageAllocator(), region, permission);
 #else
     UNREACHABLE();
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -2135,7 +2134,7 @@ size_t WasmCodeManager::EstimateNativeModuleMetaDataSize(
 // static
 bool WasmCodeManager::HasMemoryProtectionKeySupport() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  return RwxMemoryWriteScope::IsSupported();
+  return base::MemoryProtectionKey::IsSupported();
 #else
   return false;
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -2149,7 +2148,8 @@ bool WasmCodeManager::MemoryProtectionKeysEnabled() {
 // static
 bool WasmCodeManager::MemoryProtectionKeyWritable() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  return RwxMemoryWriteScope::IsPKUWritable();
+  return base::MemoryProtectionKey::GetKeyPermission() ==
+         base::MemoryProtectionKey::kNoRestrictions;
 #else
   return false;
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -2185,8 +2185,7 @@ base::AddressRegion WasmCodeManager::AllocateAssemblerBufferSpace(int size) {
     auto region =
         base::AddressRegionOf(reinterpret_cast<uint8_t*>(mapped), size);
     CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
-        page_allocator, region, PageAllocator::kReadWrite,
-        RwxMemoryWriteScope::memory_protection_key()));
+        page_allocator, region, PageAllocator::kReadWrite));
     return region;
   }
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
