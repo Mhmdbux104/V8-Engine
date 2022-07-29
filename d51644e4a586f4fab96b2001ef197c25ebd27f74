@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acebde8_1943b88c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dda4a68_d699c71c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ca28bc_0d6a9ee8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Please remove this part (the git history + the bug ID will help to track it down).",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85a1bd6_f30aee12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ca28bc_0d6a9ee8",
       "range": {
         "startLine": 15,
         "startChar": 35,
@@ -100,6 +148,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b9d8c2_ecfd2b94",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb60c1a_f0defb96",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add22ffb_f086615e",
@@ -113,6 +179,24 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Please modify the meaning of kDoubleUnaligned when your mode is enabled instead of modifying the call sites. Since in 8GB mode all the objects must be allocated at 8 byte aligned.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b88807_0634a7d9",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done. Now all all allocations, including previously tagged unaligned ones are aligned to 8 bytes.",
+      "parentUuid": "add22ffb_f086615e",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +218,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b677a7_8bf3b78c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d851e981_a47e7a15",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bb2474_3e1477a0",
@@ -151,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953c7f81_4c7550de",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bb2474_3e1477a0",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec24832_055bdb37",
@@ -164,6 +284,30 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Please introduce a temporary k8GbHeapObjectAlignment constant in globals.h with respective comment instead. \nIn the follow-up CLs the goal would be to try to alter the existing kObjectAlignment constant and use it here instead of this temporary one.",
+      "range": {
+        "startLine": 3125,
+        "startChar": 15,
+        "endLine": 3125,
+        "endChar": 26
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415f844c_a719fd4e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec24832_055bdb37",
       "range": {
         "startLine": 3125,
         "startChar": 15,
@@ -197,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdcc12a_41f0eb05",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b45c0f_3ffce9da",
+      "range": {
+        "startLine": 3126,
+        "startChar": 6,
+        "endLine": 3126,
+        "endChar": 10
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a043b6c7_8a3c253b",
@@ -214,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08cc686_0416f24f",
+        "filename": "src/heap/paged-spaces-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a043b6c7_8a3c253b",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a3b240_9ec64b79",
@@ -227,6 +413,24 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23ab436_83b109ff",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a3b240_9ec64b79",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -278,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d2c827_7668a278",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0c5752_2a59ce12",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 46
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd904af7_bcf7425e",
@@ -295,6 +523,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d633f8_a4b0d4ab",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd904af7_bcf7425e",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6cd36e2_5238955e",
@@ -308,6 +554,24 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "It might be better to RoundUp the object_size to k8GbHeapObjectAlignment here instead of adding the block above.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f9f7f7_ccb2b0c0",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Then what if the object_size is not 8-byte aligned, but the object is followed by free space? Aligning the object_size will make the sweep skip the free space map and see the rest as a heap corruption. This usually happens at the last element on a page. Concretely, this causes an error when mksnapshot performs GC.",
+      "parentUuid": "a6cd36e2_5238955e",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -335,6 +599,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d989cd_cf7225e8",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ebd7d5_b52c7558",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 76
+      },
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d5f625_ed26d02b",
@@ -348,6 +636,24 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd1daa7_7ff3ec90",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d5f625_ed26d02b",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -369,6 +675,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d43275_796bad00",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15d368e7_f458018a",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aea52e5_7a9ccecc",
@@ -382,6 +706,24 @@
       "writtenOn": "2022-07-29T08:37:01Z",
       "side": 1,
       "message": "Please add\n  // TODO(teodutu): remove the need for this special case by ensuring that all object sizes are properly aligned.",
+      "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac5f4ed_a393e874",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-07-29T12:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aea52e5_7a9ccecc",
       "revId": "d51644e4a586f4fab96b2001ef197c25ebd27f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
