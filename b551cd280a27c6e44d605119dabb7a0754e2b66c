@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32437af_337d57dd",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-07-29T15:44:03Z",
+      "side": 1,
+      "message": "`std::decay_t` works, I can append that to my new change. I can also replace the move with forward but will have to put the decayed type into the forward. I played around with it and it seems to do what it should but so far I have never used a different type in forward than the type used for the universal reference.\n(Well, basically the last 3 years I had to use C++03, so if I did, it\u0027s too long ago to remember.)\nThe change can be found here: https://chromium-review.googlesource.com/c/v8/v8/+/3793709/2..3\n\nOn the new comment: return `decoder.toResult\u003cconst FunctionSig*\u003e(sig);` doesn\u0027t work because similar to above this will make the signature of toResult be `Result\u003cconst FunctionSig*\u003e Decoder::toResult(const FunctionSig*\u0026\u0026)` and then we once again need a move to be able to call it as the signature expects an rvalue reference.",
+      "parentUuid": "a6442aa1_0bb0a72b",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
