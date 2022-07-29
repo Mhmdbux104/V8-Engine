@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6479872_448b3177",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T12:28:33Z",
+      "side": 1,
+      "message": "Please remove spurious modifications in this file.",
+      "revId": "1f8313219f2f2f9e0a5b994c8859073c24026425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c440dddb_f63403dd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T12:28:33Z",
+      "side": 1,
+      "message": "k8GbObjectAlignment\n\nBut you didn\u0027t define it yet.\n\nAssuming the meaning \"object alignment for 8Gb pointer compressed heap\" the \"kObjectAlignment8GbHeap\" might be even better than k8GbObjectAlignment or k8GbHeapObjectAlignment.",
+      "range": {
+        "startLine": 2130,
+        "startChar": 30,
+        "endLine": 2130,
+        "endChar": 41
+      },
+      "revId": "1f8313219f2f2f9e0a5b994c8859073c24026425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9dd0b2_9ebd0a0d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-07-29T12:28:33Z",
+      "side": 1,
+      "message": "k8GbObjectAlignment",
+      "range": {
+        "startLine": 2152,
+        "startChar": 46,
+        "endLine": 2152,
+        "endChar": 57
+      },
+      "revId": "1f8313219f2f2f9e0a5b994c8859073c24026425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
