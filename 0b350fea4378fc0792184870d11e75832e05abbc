@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a7c774_d3517c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-07-29T11:41:07Z",
+      "side": 1,
+      "message": "Hi, I have confirmed locally that this fixes the regression https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1330410, though it seems difficult to write a V8 test for it because the the bug requires a specific timing of GC that\u0027s difficult to reproduce. Can you take a look at the reland? Thanks!",
+      "revId": "0b350fea4378fc0792184870d11e75832e05abbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
