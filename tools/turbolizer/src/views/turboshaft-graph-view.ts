@@ -4,7 +4,7 @@
 
 import * as C from "../common/constants";
 import * as d3 from "d3";
-import { copyToClipboard, partial, storageSetItem } from "../common/util";
+import { copyToClipboard, partial, storageGetItem, storageSetItem } from "../common/util";
 import { MovableView } from "./movable-view";
 import { SelectionBroker } from "../selection/selection-broker";
 import { SelectionMap } from "../selection/selection-map";
@@ -86,6 +86,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     this.phaseName = data.name;
     const adaptedSelection = this.createGraph(data, rememberedSelection);
+    this.addCustomDataSelect();
     this.broker.addNodeHandler(this.nodeSelectionHandler);
     this.broker.addBlockHandler(this.blockSelectionHandler);
 
@@ -322,6 +323,32 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     this.panZoom.translateExtent(extent);
     this.minScale();
     console.timeEnd(layoutMessage);
+  }
+
+  private addCustomDataSelect(): void {
+    const keys = Array.from(this.graph.graphPhase.customData.nodes.keys());
+    if (keys.length == 0) return;
+
+    const select = document.createElement("select") as HTMLSelectElement;
+    select.className = "graph-toolbox-item";
+    select.title = "Choose custom data";
+
+    for (const key of keys) {
+      const option = document.createElement("option");
+      option.text = key;
+      select.add(option);
+    }
+
+    const storageKey = `${this.phaseName}-selected-custom-data`;
+    const indexOfSelected = keys.indexOf(storageGetItem(storageKey, null, false));
+    if (indexOfSelected != -1) select.selectedIndex = indexOfSelected;
+
+    select.onchange = function (this: HTMLSelectElement) {
+      const selectedCustomData = select.options[this.selectedIndex].text;
+      storageSetItem(storageKey, selectedCustomData);
+    };
+
+    this.toolbox.appendChild(select);
   }
 
   private updateBlockLocation(block: TurboshaftGraphBlock): void {
