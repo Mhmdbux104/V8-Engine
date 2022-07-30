@@ -85,8 +85,8 @@ g.turboshaft-node.output .inline-node-label tspan {
   fill: var(--output);
 }
 
-#layout-type-select {
-  box-sizing: border-box;
+#custom-data-select {
   height: 1.5em;
-  margin-left: 5px;
+  margin: 0 3px;
 }
+

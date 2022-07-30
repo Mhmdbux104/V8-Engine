@@ -6,9 +6,11 @@ import { GraphStateType, Phase, PhaseType } from "../phase";
 import { TurboshaftGraphNode } from "./turboshaft-graph-node";
 import { TurboshaftGraphEdge } from "./turboshaft-graph-edge";
 import { TurboshaftGraphBlock } from "./turboshaft-graph-block";
+import { DataTarget, TurboshaftCustomDataPhase } from "../turboshaft-custom-data-phase";
 
 export class TurboshaftGraphPhase extends Phase {
   data: TurboshaftGraphData;
+  customData: TurboshaftCustomData;
   stateType: GraphStateType;
   nodeIdToNodeMap: Array<TurboshaftGraphNode>;
   blockIdToBlockMap: Array<TurboshaftGraphBlock>;
@@ -53,7 +55,7 @@ export class TurboshaftGraphPhase extends Phase {
     for (const nodeJson of nodesJson) {
       const block = this.blockIdToBlockMap[nodeJson.block_id];
       const node = new TurboshaftGraphNode(nodeJson.id, nodeJson.title,
-        block, nodeJson.op_properties_type, nodeJson.properties);
+        block, nodeJson.op_properties_type);
       block.nodes.push(node);
       this.data.nodes.push(node);
       this.nodeIdToNodeMap[node.identifier()] = node;
@@ -87,5 +89,35 @@ export class TurboshaftGraphData {
     this.nodes = new Array<TurboshaftGraphNode>();
     this.edges = new Array<TurboshaftGraphEdge<TurboshaftGraphNode>>();
     this.blocks = new Array<TurboshaftGraphBlock>();
+  }
+}
+
+export class TurboshaftCustomData {
+  nodes: Map<string, TurboshaftCustomDataPhase>;
+  blocks: Map<string, TurboshaftCustomDataPhase>;
+
+  constructor() {
+    this.nodes = new Map<string, TurboshaftCustomDataPhase>();
+    this.blocks = new Map<string, TurboshaftCustomDataPhase>();
+  }
+
+  public addCustomData(customDataPhase: TurboshaftCustomDataPhase): void {
+    switch (customDataPhase.dataTarget) {
+      case DataTarget.Nodes:
+        this.nodes.set(customDataPhase.name, customDataPhase);
+        break;
+      case DataTarget.Blocks:
+        this.blocks.set(customDataPhase.name, customDataPhase);
+        break;
+      default:
+        throw "Unsupported turboshaft custom data target type";
+    }
+  }
+
+  public slice(): TurboshaftCustomData {
+    const customData = new TurboshaftCustomData();
+    customData.nodes = new Map(Array.from(this.nodes).slice());
+    customData.blocks = new Map(Array.from(this.blocks).slice());
+    return customData;
   }
 }
