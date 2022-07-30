@@ -4,7 +4,7 @@
 
 import * as C from "../common/constants";
 import * as d3 from "d3";
-import { copyToClipboard, partial, storageSetItem } from "../common/util";
+import { copyToClipboard, partial, storageGetItem, storageSetItem } from "../common/util";
 import { MovableView } from "./movable-view";
 import { SelectionBroker } from "../selection/selection-broker";
 import { SelectionMap } from "../selection/selection-map";
@@ -67,6 +67,11 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   public initializeContent(data: TurboshaftGraphPhase, rememberedSelection: SelectionStorage):
     void {
     this.show();
+
+    this.phaseName = data.name;
+    const adaptedSelection = this.createGraph(data, rememberedSelection);
+    this.addCustomDataSelect();
+
     this.addImgInput("layout", "layout graph",
       partial(this.layoutAction, this));
     this.addImgInput("show-all", "uncollapse all blocks",
@@ -79,13 +84,9 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       partial(this.changeSelectedCollapsingAction, this, false));
     this.addImgInput("zoom-selection", "zoom selection",
       partial(this.zoomSelectionAction, this));
-    this.addToggleImgInput("toggle-properties", "toggle properties",
-      this.state.showProperties, partial(this.togglePropertiesAction, this));
     this.addToggleImgInput("toggle-cache-layout", "toggle saving graph layout",
       this.state.cacheLayout, partial(this.toggleLayoutCachingAction, this));
 
-    this.phaseName = data.name;
-    const adaptedSelection = this.createGraph(data, rememberedSelection);
     this.broker.addNodeHandler(this.nodeSelectionHandler);
     this.broker.addBlockHandler(this.blockSelectionHandler);
 
@@ -322,6 +323,37 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     this.panZoom.translateExtent(extent);
     this.minScale();
     console.timeEnd(layoutMessage);
+  }
+
+  private addCustomDataSelect(): void {
+    const keys = Array.from(this.graph.graphPhase.customData.nodes.keys());
+    if (keys.length == 0) return;
+
+    const select = document.createElement("select") as HTMLSelectElement;
+    select.setAttribute("id", "custom-data-select");
+    select.setAttribute("className", "graph-toolbox-item");
+    select.setAttribute("title", "custom data");
+
+    const checkBox = this.createImgToggleInput("toggle-properties", "toggle custom data visibility",
+      this.state.showProperties, partial(this.togglePropertiesAction, this));
+
+    for (const key of keys) {
+      const option = document.createElement("option");
+      option.text = key;
+      select.add(option);
+    }
+
+    const storageKey = `${this.phaseName}-selected-custom-data`;
+    const indexOfSelected = keys.indexOf(storageGetItem(storageKey, null, false));
+    if (indexOfSelected != -1) select.selectedIndex = indexOfSelected;
+
+    select.onchange = function (this: HTMLSelectElement) {
+      const selectedCustomData = select.options[this.selectedIndex].text;
+      storageSetItem(storageKey, selectedCustomData);
+    };
+
+    this.toolbox.appendChild(select);
+    this.toolbox.appendChild(checkBox);
   }
 
   private updateBlockLocation(block: TurboshaftGraphBlock): void {
