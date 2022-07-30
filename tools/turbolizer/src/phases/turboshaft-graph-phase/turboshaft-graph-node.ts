@@ -37,7 +37,7 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
     return Math.max(this.inputs.length * C.NODE_INPUT_WIDTH, this.labelBox.width);
   }
 
-  public initDisplayLabel() {
+  public initDisplayLabel(): void {
     this.displayLabel = this.getInlineLabel();
     this.labelBox = measureText(this.displayLabel);
   }
