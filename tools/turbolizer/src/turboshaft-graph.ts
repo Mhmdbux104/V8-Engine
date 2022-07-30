@@ -4,19 +4,25 @@
 
 import * as C from "./common/constants";
 import { MovableContainer } from "./movable-container";
-import { TurboshaftGraphPhase } from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
 import { TurboshaftGraphNode } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
 import { TurboshaftGraphBlock } from "./phases/turboshaft-graph-phase/turboshaft-graph-block";
 import { TurboshaftGraphEdge } from "./phases/turboshaft-graph-phase/turboshaft-graph-edge";
+import {
+  TurboshaftCustomData,
+  TurboshaftGraphPhase
+} from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
+import { DataTarget } from "./phases/turboshaft-custom-data-phase";
 
 export class TurboshaftGraph extends MovableContainer<TurboshaftGraphPhase> {
   blockMap: Array<TurboshaftGraphBlock>;
   nodeMap: Array<TurboshaftGraphNode>;
+  customData: TurboshaftCustomData;
 
   constructor(graphPhase: TurboshaftGraphPhase) {
     super(graphPhase);
     this.blockMap = graphPhase.blockIdToBlockMap;
     this.nodeMap = graphPhase.nodeIdToNodeMap;
+    this.customData = graphPhase.customData;
   }
 
   public *blocks(func = (b: TurboshaftGraphBlock) => true) {
@@ -78,6 +84,15 @@ export class TurboshaftGraph extends MovableContainer<TurboshaftGraphPhase> {
       [this.minGraphX - this.width / 2, this.minGraphY - this.height / 2],
       [this.maxGraphX + this.width / 2, this.maxGraphY + this.height / 2]
     ];
+  }
+
+  public getCustomData(dataTarget: DataTarget, customData: string, key: number): string {
+    switch (dataTarget) {
+      case DataTarget.Nodes:
+        return this.customData.nodes.get(customData).data[key];
+      case DataTarget.Blocks:
+        return this.customData.blocks.get(customData).data[key];
+    }
   }
 
   public getRanksMaxBlockHeight(showProperties: boolean): Array<number> {
