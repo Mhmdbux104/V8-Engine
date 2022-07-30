@@ -26,18 +26,15 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
     this.visible = true;
   }
 
-  public getHeight(showProperties: boolean): number {
-    if (this.properties && showProperties) {
-      return this.labelBox.height + this.propertiesBox.height;
-    }
-    return this.labelBox.height;
+  public getHeight(showCustomData: boolean): number {
+    return showCustomData ? this.labelBox.height * 2 : this.labelBox.height;
   }
 
   public getWidth(): number {
     return Math.max(this.inputs.length * C.NODE_INPUT_WIDTH, this.labelBox.width);
   }
 
-  public initDisplayLabel() {
+  public initDisplayLabel(): void {
     this.displayLabel = this.getInlineLabel();
     this.labelBox = measureText(this.displayLabel);
   }
