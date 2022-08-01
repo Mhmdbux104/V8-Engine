@@ -233,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a228bcd_70589c61",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-01T15:50:22Z",
+      "side": 1,
+      "message": "Yeah, the constructor will need to accept any type.\nI just found out that this all used to work, until it was \"simplified\" by Manos: https://crrev.com/c/3734810\n\nLet\u0027s continue the discussion on https://crrev.com/c/3792115, and I\u0027ll include Manos and Andreas.",
+      "parentUuid": "96f083b8_e8c0e1bd",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "b551cd280a27c6e44d605119dabb7a0754e2b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2fd713_e5801460",
