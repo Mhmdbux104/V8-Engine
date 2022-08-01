@@ -245,6 +245,7 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
 // static
 Handle<FeedbackVector> FeedbackVector::New(
     Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    Handle<FeedbackCell> feedback_cell,
     Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
     IsCompiledScope* is_compiled_scope) {
   DCHECK(is_compiled_scope->is_compiled());
@@ -254,8 +255,8 @@ Handle<FeedbackVector> FeedbackVector::New(
                                              isolate);
   const int slot_count = feedback_metadata->slot_count();
 
-  Handle<FeedbackVector> vector =
-      factory->NewFeedbackVector(shared, closure_feedback_cell_array);
+  Handle<FeedbackVector> vector = factory->NewFeedbackVector(
+      shared, feedback_cell, closure_feedback_cell_array);
 
   DCHECK_EQ(vector->length(), slot_count);
 
@@ -346,8 +347,10 @@ Handle<FeedbackVector> NewFeedbackVectorForTesting(
       ClosureFeedbackCellArray::New(isolate, shared);
 
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
-  return FeedbackVector::New(isolate, shared, closure_feedback_cell_array,
-                             &is_compiled_scope);
+  Handle<FeedbackCell> feedback_cell = isolate->factory()->NewNoClosuresCell(
+      isolate->factory()->undefined_value());
+  return FeedbackVector::New(isolate, shared, feedback_cell,
+                             closure_feedback_cell_array, &is_compiled_scope);
 }
 
 }  // namespace

@@ -564,6 +564,11 @@ ExternalReference ExternalReference::address_of_FLAG_trace_osr() {
   return ExternalReference(&FLAG_trace_osr);
 }
 
+ExternalReference ExternalReference::
+    address_of_FLAG_executed_bytecode_size_reattributed_to_caller() {
+  return ExternalReference(&FLAG_executed_bytecode_size_reattributed_to_caller);
+}
+
 ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {
   return ExternalReference(&FLAG_builtin_subclassing);
 }

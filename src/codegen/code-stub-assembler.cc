@@ -8158,6 +8158,15 @@ TNode<RawPtr<Uint16T>> CodeStubAssembler::ExternalTwoByteStringGetChars(
                     std::make_pair(MachineType::AnyTagged(), string)));
 }
 
+TNode<RawPtr<Int32T>>
+CodeStubAssembler::AddressOfFlagExecutedBytecodeSizeReattributedToCaller() {
+  static_assert(sizeof(int) == sizeof(int32_t));
+  TNode<RawPtrT> ptr = ExternalConstant(
+      ExternalReference::
+          address_of_FLAG_executed_bytecode_size_reattributed_to_caller());
+  return ReinterpretCast<RawPtr<Int32T>>(ptr);
+}
+
 TNode<RawPtr<Uint8T>> CodeStubAssembler::IntlAsciiCollationWeightsL1() {
 #ifdef V8_INTL_SUPPORT
   TNode<RawPtrT> ptr =

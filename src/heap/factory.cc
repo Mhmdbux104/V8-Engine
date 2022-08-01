@@ -499,7 +499,7 @@ Handle<ClosureFeedbackCellArray> Factory::NewClosureFeedbackCellArray(
 }
 
 Handle<FeedbackVector> Factory::NewFeedbackVector(
-    Handle<SharedFunctionInfo> shared,
+    Handle<SharedFunctionInfo> shared, Handle<FeedbackCell> feedback_cell,
     Handle<ClosureFeedbackCellArray> closure_feedback_cell_array) {
   int length = shared->feedback_metadata().slot_count();
   DCHECK_LE(0, length);
@@ -518,6 +518,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector.reset_osr_state();
   vector.reset_flags();
   vector.set_closure_feedback_cell_array(*closure_feedback_cell_array);
+  vector.set_feedback_cell(*feedback_cell);
 
   // TODO(leszeks): Initialize based on the feedback metadata.
   MemsetTagged(ObjectSlot(vector.slots_start()), *undefined_value(), length);

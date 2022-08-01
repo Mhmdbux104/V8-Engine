@@ -3041,6 +3041,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtr<Uint16T>> ExternalTwoByteStringGetChars(
       TNode<ExternalTwoByteString> string);
 
+  TNode<RawPtr<Int32T>> AddressOfFlagExecutedBytecodeSizeReattributedToCaller();
+
   TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL1();
   TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL3();
 

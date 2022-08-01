@@ -88,6 +88,9 @@ macro SetCallFeedbackContent(implicit context: Context)(
   ReportFeedbackUpdate(feedbackVector, slotId, 'Call:SetCallFeedbackContent');
 }
 
+extern macro AddressOfFlagExecutedBytecodeSizeReattributedToCaller():
+    RawPtr<int32>;
+
 macro CollectCallFeedback(
     maybeTarget: JSAny, maybeReceiver: Lazy<JSAny>, context: Context,
     maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
@@ -104,7 +107,21 @@ macro CollectCallFeedback(
   try {
     const feedback: MaybeObject =
         LoadFeedbackVectorSlot(feedbackVector, slotId);
-    if (IsMonomorphic(feedback, maybeTarget)) return;
+    if (IsMonomorphic(feedback, maybeTarget)) {
+      const callee = Cast<JSFunction>(maybeTarget) otherwise return;
+      const calleeFeedbackCell = callee.feedback_cell;
+      const calleeFeedbackVector =
+          Cast<FeedbackVector>(calleeFeedbackCell.value) otherwise return;
+      if (feedbackVector.profiler_ticks >=
+          calleeFeedbackVector.profiler_ticks + 2)
+        return;
+      const transferAmount:
+          int32 = *torque_internal::unsafe::NewOffHeapReference(
+              AddressOfFlagExecutedBytecodeSizeReattributedToCaller());
+      feedbackVector.feedback_cell.interrupt_budget -= transferAmount;
+      calleeFeedbackCell.interrupt_budget += transferAmount;
+      return;
+    }
     if (IsMegamorphic(feedback)) return;
     if (IsUninitialized(feedback)) goto TryInitializeAsMonomorphic;
 

@@ -306,6 +306,7 @@ class FeedbackVector
 
   V8_EXPORT_PRIVATE static Handle<FeedbackVector> New(
       Isolate* isolate, Handle<SharedFunctionInfo> shared,
+      Handle<FeedbackCell> feedback_cell,
       Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
       IsCompiledScope* is_compiled_scope);
 
