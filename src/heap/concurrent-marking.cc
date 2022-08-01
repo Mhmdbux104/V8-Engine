@@ -233,8 +233,10 @@ class YoungGenerationConcurrentMarkingVisitor final
 
   // Used by utility functions
   void MarkObject(HeapObject host, HeapObject object) {
-    SynchronizePageAccess(object);
-    MarkObjectViaMarkingWorklist(object);
+    if (Heap::InYoungGeneration(object)) {
+      SynchronizePageAccess(object);
+      MarkObjectViaMarkingWorklist(object);
+    }
   }
 
   // HeapVisitor overrides to implement the snapshotting protocol.
@@ -277,6 +279,21 @@ class YoungGenerationConcurrentMarkingVisitor final
                                                                   object);
   }
 
+  int VisitJSDataView(Map map, JSDataView object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+  int VisitJSFunction(Map map, JSFunction object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
+  int VisitJSTypedArray(Map map, JSTypedArray object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
   int VisitConsString(Map map, ConsString object) {
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
@@ -303,21 +320,14 @@ class YoungGenerationConcurrentMarkingVisitor final
   }
 
   void VisitMapPointer(HeapObject host) {
-    // ShouldVisitMapPointer(): Implemented by NewSpaceVisitor (return false).
-    // VisitMapPointer(): Should never be called, because HeapVisitor bails out
-    // if !ShouldVisitMapPointer().
-    UNREACHABLE();
+    // Should be called only from ConcurrentMarkingVisitorUtility.
   }
 
   // HeapVisitor override.
 
-  bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
-  }
+  bool ShouldVisit(HeapObject object) { return true; }
 
-  bool ShouldVisitUnaccounted(HeapObject object) {
-    return marking_state_.GreyToBlackUnaccounted(object);
-  }
+  bool ShouldVisitUnaccounted(HeapObject object) { return true; }
 
   template <typename TSlot>
   void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {}
