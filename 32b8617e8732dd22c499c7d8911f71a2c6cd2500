@@ -16,6 +16,92 @@
       "message": "PTAL, thanks",
       "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e26593_a560da68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:12:24Z",
+      "side": 1,
+      "message": "CL looks good, just a few minor comments.\n\nCould you maybe add a test that covers this change?\n\nThanks",
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86227dfa_71d98b6a",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:12:24Z",
+      "side": 1,
+      "message": "This could be increased for int64_t, I guess?",
+      "range": {
+        "startLine": 1342,
+        "startChar": 28,
+        "endLine": 1342,
+        "endChar": 30
+      },
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453237ea_c3d11d87",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:12:24Z",
+      "side": 1,
+      "message": "nit: Maybe name this `k` to reflect the above comment.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 12,
+        "endLine": 1469,
+        "endChar": 17
+      },
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0295ef2a_d7c33639",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:12:24Z",
+      "side": 1,
+      "message": "nit: Similarly, this could be `n`.",
+      "range": {
+        "startLine": 1471,
+        "startChar": 11,
+        "endLine": 1471,
+        "endChar": 16
+      },
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
