@@ -86,6 +86,24 @@
       "parentUuid": "560b94cc_348b3e78",
       "revId": "3c537bc2551be0459eeb656e0870df450911f4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc1f36c_45ca4bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2022-08-01T09:03:16Z",
+      "side": 1,
+      "message": "If I\u0027m understanding correctly, the problem with submitting mb and infra/config together is that the beta/stable/extended branches will still be broken unless we backmerge mb_config.pyl changes to those branches.\n\nSo either we do the backmerges, or we modify the recipe to read config from MB.\n\nI\u0027ve started writing go/reclient-v8-migration-guide#heading\u003dh.ow62yiruh267 to collect the answer for this.",
+      "parentUuid": "a67c886c_579743dc",
+      "revId": "3c537bc2551be0459eeb656e0870df450911f4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
