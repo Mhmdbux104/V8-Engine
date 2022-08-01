@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dabefbc5_8eed9785",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-01T02:59:50Z",
+      "side": 1,
+      "message": "Yes exactly, I suppose the root casue is \u0027inheriting wrong PKU state by the threads created earlier\u0027, and what we want to do is keep the default permission for each thread as kDisableWrite.\nIt\u0027s `kDisableWrite` in `V8::Initialize()` now, because we initialize PKU in `NewDefaultPlatform`.\nI understand you would like find a suitable way to initialize or reset the PKU permission in each child thread instead of inheriting `kDisableWrite` from parent thread?",
+      "parentUuid": "b2bac973_68b66f32",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abac537d_35b33157",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 8
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Does this mean that we loose even a read access to the code pages?\nI did a quick look and didn\u0027t find any attempts to modify or read the code from the DoSample() rather than collecting PCs of active functions from the stack.\n\nDo we really need the PKU scope here? I guess you hit an access violation somewhere. If yes, where does it happen?",
       "parentUuid": "abac537d_35b33157",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 80
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1130dc79_b3f9bedb",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-01T02:59:50Z",
+      "side": 1,
+      "message": "Yes, we will loose even read access in signal handler. In smapling, I found it may invoke `memcmp` for memory which was pointed by register pc pointer.\nFor example,  in `test-cpu-profiler/FunctionCallSample`, the call stack is `DoSample()`-\u003e`SampleStack()`-\u003e`Init()`-\u003e`GetStackSample()`-\u003e`IsNoFrameRegion()`-\u003e`memcmp()`, I\u0027m not very clear about why it need to access the pc pointer, maybe it want to get the js function call stack information?",
+      "parentUuid": "af0b420e_c9a9932e",
       "range": {
         "startLine": 388,
         "startChar": 4,

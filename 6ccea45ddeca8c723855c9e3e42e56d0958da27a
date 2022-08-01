@@ -16,6 +16,24 @@
       "message": "The ResetPKUPermissionsForThreadSpawning does not access thread_local data which we have in RwxMemoryWriteScope, so there\u0027s no need to create a ForTesting class, you can use ResetPKUPermissionsForThreadSpawning from the tests directly.",
       "revId": "6ccea45ddeca8c723855c9e3e42e56d0958da27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96710787_5d8b6bc7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-01T02:59:50Z",
+      "side": 1,
+      "message": "Yes, you are right, but if I didn\u0027t add the `ResetPKUPermissionsForThreadSpawningForTesting` here, it looks like some bots will failed in `Link ./cctest`, it said can\u0027t find symbol `ResetPKUPermissionsForThreadSpawning`, the root cause may be the build component policy?",
+      "parentUuid": "1a091a22_86f0ba95",
+      "revId": "6ccea45ddeca8c723855c9e3e42e56d0958da27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
