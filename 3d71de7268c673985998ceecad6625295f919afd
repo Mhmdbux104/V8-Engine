@@ -52,6 +52,24 @@
       "parentUuid": "b4ae4910_b7d4d8ee",
       "revId": "3d71de7268c673985998ceecad6625295f919afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6e3e1d_acf789bb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-01T10:35:32Z",
+      "side": 1,
+      "message": "Also, we only serialize optimized code, but all the unoptimized code that is needed (e.g. code that gets executed exactly once) should still fit into the code space I guess.",
+      "parentUuid": "a49b637d_539c4c78",
+      "revId": "3d71de7268c673985998ceecad6625295f919afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
