@@ -1004,6 +1004,7 @@ DEFINE_BOOL(wasm_write_protect_code_memory, true,
 DEFINE_BOOL(wasm_memory_protection_keys, true,
             "protect wasm code memory with PKU if available (takes precedence "
             "over --wasm-write-protect-code-memory)")
+DEFINE_BOOL(test_pku_support, false, "fail if PKU is not available")
 DEFINE_DEBUG_BOOL(trace_wasm_serialization, false,
                   "trace serialization/deserialization")
 DEFINE_BOOL(wasm_async_compilation, true,

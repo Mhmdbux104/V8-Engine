@@ -87,6 +87,10 @@ class V8_BASE_EXPORT MemoryProtectionKey {
 
   // Get the permissions of the protection key {key} for the current thread.
   static Permission GetKeyPermission(int key);
+
+  // Call before {InitializeMemoryProtectionKeySupport}. Will fail if PKU is not
+  // available on this machine.
+  static void FailIfPKUNotAvailable();
 };
 
 }  // namespace base
