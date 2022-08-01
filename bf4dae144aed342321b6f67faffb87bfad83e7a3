@@ -33,6 +33,24 @@
       "message": "Two questions about this test:\n• in which way would it fail (or otherwise notify us) if we accidentally did eagerly compile the huge function?\n• when the test doesn\u0027t fail, how much time does it need on a slow configuration (such as a simulator build with slow DCHECKs and a sanitizer)?\n\nI\u0027d be fine with not having this test if you conclude that it\u0027s not a particularly useful way to spend try bot time.",
       "revId": "bf4dae144aed342321b6f67faffb87bfad83e7a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f7107a_1098c534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-01T10:28:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this test is particularly useful. It tests for a bug in special handling of a corner case that may never exist again in the future. If you are okay with it I will delete the test.",
+      "parentUuid": "f0b7a968_1dfca443",
+      "revId": "bf4dae144aed342321b6f67faffb87bfad83e7a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
