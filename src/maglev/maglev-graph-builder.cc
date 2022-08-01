@@ -1438,6 +1438,15 @@ void MaglevGraphBuilder::VisitGetSuperConstructor() {
   StoreRegister(iterator_.GetRegisterOperand(0), map_proto);
 }
 
+void MaglevGraphBuilder::VisitGetFunctionKind() {
+  /*ValueNode* active_function = GetAccumulatorTagged();
+  ValueNode* map =
+      AddNewNode<LoadTaggedField>({active_function}, HeapObject::kMapOffset);
+  ValueNode* map_proto =
+      AddNewNode<LoadTaggedField>({map}, Map::kPrototypeOffset);
+  StoreRegister(iterator_.GetRegisterOperand(0), map_proto);*/
+}
+
 void MaglevGraphBuilder::InlineCallFromRegisters(
     int argc_count, ConvertReceiverMode receiver_mode,
     compiler::JSFunctionRef function) {

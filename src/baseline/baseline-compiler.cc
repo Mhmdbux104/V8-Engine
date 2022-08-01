@@ -1132,6 +1132,13 @@ void BaselineCompiler::VisitGetSuperConstructor() {
   StoreRegister(0, prototype);
 }
 
+void BaselineCompiler::VisitGetFunctionKind() {
+  /*BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  Register prototype = scratch_scope.AcquireScratch();
+  __ LoadPrototype(prototype, kInterpreterAccumulatorRegister);
+  StoreRegister(0, prototype);*/
+}
+
 namespace {
 constexpr Builtin ConvertReceiverModeToCompactBuiltin(
     ConvertReceiverMode mode) {

@@ -1350,6 +1350,17 @@ IGNITION_HANDLER(GetSuperConstructor, InterpreterAssembler) {
   Dispatch();
 }
 
+// GetFunctionKind
+//
+// Get the function kind from the object referenced by the accumulator.
+// The result is stored in register |reg|.
+IGNITION_HANDLER(GetFunctionKind, InterpreterAssembler) {
+  TNode<JSFunction> active_function = CAST(GetAccumulator());
+  TNode<Object> result = GetFunctionKind(active_function);
+  StoreRegisterAtOperandIndex(result, 0);
+  Dispatch();
+}
+
 class InterpreterJSCallAssembler : public InterpreterAssembler {
  public:
   InterpreterJSCallAssembler(CodeAssemblerState* state, Bytecode bytecode,
@@ -2761,7 +2772,9 @@ IGNITION_HANDLER(ThrowSuperAlreadyCalledIfNotHole, InterpreterAssembler) {
 // Throws an exception if the value in |constructor| is not in fact a
 // constructor.
 IGNITION_HANDLER(ThrowIfNotSuperConstructor, InterpreterAssembler) {
+  Print("ThrowIfNotSuperConstructor");
   TNode<HeapObject> constructor = CAST(LoadRegisterAtOperandIndex(0));
+  Print(constructor);
   TNode<Context> context = GetContext();
 
   Label is_not_constructor(this, Label::kDeferred);

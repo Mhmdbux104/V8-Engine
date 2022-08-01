@@ -5626,6 +5626,8 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
     // Check if the constructor is in fact a constructor.
     builder()->ThrowIfNotSuperConstructor(constructor);
 
+    // FIXME: how to write a conditional???
+
     // Now pass that array to %reflect_construct.
     RegisterList construct_args = register_allocator()->NewRegisterList(3);
     builder()->StoreAccumulatorInRegister(construct_args[1]);
@@ -5638,6 +5640,19 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
 
     // Check if the constructor is in fact a constructor.
     builder()->ThrowIfNotSuperConstructor(constructor);
+
+    BytecodeLabel done;
+    // Read the ctor type... if it's default ctor, go to done.
+    builder()->LoadAccumulatorWithRegister(constructor);
+
+    Register function_kind = register_allocator()->NewRegister();
+    builder()->GetFunctionKind(function_kind);
+    //builder()->JumpIfFalse();
+    // FIXME: or... iterate until we find a non-default ctor?
+
+
+    // FIXME: how to write a conditional???
+    // FIXME: here
 
     // The new target is loaded into the accumulator from the
     // {new.target} variable.
@@ -5660,6 +5675,8 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
       // and come up with a better way.
       builder()->Construct(constructor, args_regs, feedback_slot_index);
     }
+
+    builder()->Bind(&done);
   }
 
   // Explicit calls to the super constructor using super() perform an

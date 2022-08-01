@@ -2849,6 +2849,19 @@ TNode<BoolT> CodeStubAssembler::IsGeneratorFunction(
       static_cast<uint32_t>(FunctionKind::kConciseGeneratorMethod));
 }
 
+TNode<Object> CodeStubAssembler::GetFunctionKind(
+    TNode<JSFunction> function) {
+  const TNode<SharedFunctionInfo> shared_function_info =
+      LoadObjectField<SharedFunctionInfo>(
+          function, JSFunction::kSharedFunctionInfoOffset);
+
+  const TNode<Uint32T> function_kind =
+      DecodeWord32<SharedFunctionInfo::FunctionKindBits>(
+          LoadObjectField<Uint32T>(shared_function_info,
+                                   SharedFunctionInfo::kFlagsOffset));
+  return ChangeUint32ToTagged(function_kind);
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSFunctionWithPrototypeSlot(
     TNode<HeapObject> object) {
   // Only JSFunction maps may have HasPrototypeSlotBit set.
