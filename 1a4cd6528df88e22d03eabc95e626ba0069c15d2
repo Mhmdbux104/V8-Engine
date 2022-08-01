@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de4c884f_b3125dc7",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-01T18:08:35Z",
+      "side": 1,
+      "message": "Does that better convey that it can also be a base ptr? \n\n(Totally open on naming here but we should pick something that conveys the right message.)",
+      "parentUuid": "8adeb2d9_c809dc54",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "303bcf9e_64e5998b",
         "filename": "src/heap/cppgc/object-size-trait.cc",
         "patchSetId": 4

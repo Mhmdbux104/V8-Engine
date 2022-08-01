@@ -87,6 +87,30 @@
       },
       "revId": "c34f7b6673de755b8b7adb2e74ab0797b71b2647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e20382_f9936747",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-01T18:08:35Z",
+      "side": 1,
+      "message": "Missed the comment. I realize that this changed (we clear individual bits instead of the whole bitmap). Will check later.",
+      "parentUuid": "6f8d4684_18f930e1",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "c34f7b6673de755b8b7adb2e74ab0797b71b2647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
