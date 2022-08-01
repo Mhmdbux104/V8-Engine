@@ -70,6 +70,24 @@
       "parentUuid": "a49b637d_539c4c78",
       "revId": "3d71de7268c673985998ceecad6625295f919afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a12c88_83117598",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-01T10:35:33Z",
+      "side": 1,
+      "message": "Oh right, we have both lazy and Liftoff functions during deserialization. Maybe we can include their respective number in the header of the serialized blob and use it for this estimation...\nI\u0027ll think about this more and upload another patchset.",
+      "parentUuid": "a49b637d_539c4c78",
+      "revId": "3d71de7268c673985998ceecad6625295f919afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
