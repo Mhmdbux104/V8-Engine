@@ -94,17 +94,19 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
   int kernel, major, minor;
   // Conservatively return if the release does not match the format we expect.
   if (sscanf(uname_buffer.release, "%d.%d.%d", &kernel, &major, &minor) != 3) {
-    return;
+    FATAL("Unexpected kernel release format: %s\n", uname_buffer.release);
   }
   bool kernel_has_pkru_fix =
       kernel > 5 || (kernel == 5 && major >= 13) ||   // anything >= 5.13
       (kernel == 5 && major == 4 && minor >= 182) ||  // 5.4 >= 5.4.182
       (kernel == 5 && major == 10 && minor >= 103);   // 5.10 >= 5.10.103
-  if (!kernel_has_pkru_fix) return;
+  if (!kernel_has_pkru_fix) {
+    FATAL("Kernel %s is too old\n", uname_buffer.release);
+  }
 
   // Try to find the pkey functions in glibc.
   void* pkey_alloc_ptr = dlsym(RTLD_DEFAULT, "pkey_alloc");
-  if (!pkey_alloc_ptr) return;
+  CHECK_NOT_NULL(pkey_alloc_ptr);
 
   // If {pkey_alloc} is available, the others must also be available.
   void* pkey_free_ptr = dlsym(RTLD_DEFAULT, "pkey_free");
@@ -147,7 +149,9 @@ int MemoryProtectionKey::AllocateKey() {
   // (the latter is the authorative source):
   // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
   static_assert(kNoMemoryProtectionKey == -1);
-  return pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  int key = pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  CHECK_NE(kNoMemoryProtectionKey, key);
+  return key;
 }
 
 // static

@@ -507,8 +507,10 @@
   },
   'v8_linux64_rel_ng_triggered': {
     'swarming_dimensions' : {
-      'cpu': 'x86-64-avx2',
+      'cpu': 'x86-64',
       'os': 'Ubuntu-18.04',
+      'pool': 'chromium.tests.gpu',
+      'gpu': '8086:9bc5-20.0.8',
     },
     'tests': [
       # TODO(machenbach): Add benchmarks.
