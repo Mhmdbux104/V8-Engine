@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b757a00_2c3b9fac",
+        "filename": "test/mjsunit/regress/regress-v8-13097.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T13:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4a4964_32292022",
+      "revId": "4375427f6bee99bb26a9e4b360701dda118839f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08058ede_04332a1c",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-01T11:49:11Z",
       "side": 1,
       "message": "Is it on purpose that the same test is executed 3 times?\nMy first intuition would be you execute it multiple times to test that the test succeeds with the regexp interpreter and the compiler. But executing it 2 times would be enough for that? Just curious if I am missing something.",
+      "revId": "4375427f6bee99bb26a9e4b360701dda118839f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93d2920_2d44f5e6",
+        "filename": "test/mjsunit/regress/regress-v8-13097.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T13:02:13Z",
+      "side": 1,
+      "message": "Indeed twice should be enough - I\u0027ll remove #3.",
+      "parentUuid": "08058ede_04332a1c",
       "revId": "4375427f6bee99bb26a9e4b360701dda118839f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
