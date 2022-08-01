@@ -39,6 +39,30 @@
       },
       "revId": "c34f7b6673de755b8b7adb2e74ab0797b71b2647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b485cafe_4ec7aaed",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 1,
+      "message": "As long as this not used for cross thread persistents (as is the case right now), I think this is fine.",
+      "parentUuid": "d96a4195_6bcdd832",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "c34f7b6673de755b8b7adb2e74ab0797b71b2647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

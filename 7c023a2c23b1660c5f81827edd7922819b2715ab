@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b71f3e9_3140aaab",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 0,
+      "message": "This DCHECK should already have failed if we were ever returning the wrong header (bot obviously not in production).",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 11
+      },
+      "revId": "7c023a2c23b1660c5f81827edd7922819b2715ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

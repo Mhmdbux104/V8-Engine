@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4a3f72_e094a2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303bcf9e_64e5998b",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 1,
+      "message": "I believe this is currently only called from main thread (although it\u0027s reachable from the api so it can easily change) so this is fine for now, but in general you could also get a non-null header that doesn\u0027t contain the address.",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a031b8_5bf1cb78",
+        "filename": "src/heap/cppgc/trace-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 1,
+      "message": "nit: Should we cache this to avoid 2 atomic loads (that the compiler can\u0027t merge)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766fadfd_1578769a",
+        "filename": "src/heap/cppgc/trace-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T15:46:48Z",
+      "side": 1,
+      "message": "nit: Introduce HeapObjectHeader::Contains? I think we have similar checks elsewhere as well.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
