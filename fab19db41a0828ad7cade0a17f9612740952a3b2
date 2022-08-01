@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ffbd6b_9fc298e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:26:50Z",
+      "side": 1,
+      "message": "Looks pretty good so far, just a few minor details.",
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c2b98f_eaede5ed",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:26:50Z",
+      "side": 1,
+      "message": "nit: You can put `Operator::kNoDeopt` here directly.",
+      "range": {
+        "startLine": 4436,
+        "startChar": 32,
+        "endLine": 4436,
+        "endChar": 42
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c7de34_fb08ac2d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:26:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this is correct. Can you please recheck this.",
+      "range": {
+        "startLine": 4437,
+        "startChar": 51,
+        "endLine": 4437,
+        "endChar": 52
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521f2281_01d81584",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4439,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-01T15:26:50Z",
+      "side": 1,
+      "message": "What is this argument?",
+      "range": {
+        "startLine": 4439,
+        "startChar": 15,
+        "endLine": 4439,
+        "endChar": 31
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
