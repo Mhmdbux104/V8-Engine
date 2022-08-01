@@ -16,6 +16,29 @@
       "message": "Hello Leszek, would you please review this change? Thanks!",
       "revId": "69ae1e59e80fd1025eed4a98e2bd17c0e265d81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c54ab06_326cc083",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:27:37Z",
+      "side": 1,
+      "message": "DCHECK somewhere in here that `!background_merge_task_.HasPendingForegroundWork()`? Maybe also in the destructor of the task?",
+      "range": {
+        "startLine": 2154,
+        "startChar": 28,
+        "endLine": 2154,
+        "endChar": 44
+      },
+      "revId": "69ae1e59e80fd1025eed4a98e2bd17c0e265d81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
