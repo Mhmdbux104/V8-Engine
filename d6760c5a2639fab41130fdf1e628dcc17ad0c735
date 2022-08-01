@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "349626e7_96f5b630",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-01T09:59:35Z",
+      "side": 1,
+      "message": "Yes, I think the right way to go is to ensure that the jobs that need read access to code space pages (various GC jobs, background compilation jobs, etc.) should take care of resetting the permissions to `kDisableWrite`. \n\nAnother thing: In order to be able to ensure correctness of the implementation of PKU machinery on non-PKU configurations we could introduce a debug-only thread_local variable representing current PKU state for a thread and DCHECK that the key is in \"accessible\" state whenever we access code space pages.\nUnfortunately, there\u0027s no single bottleneck for such a check for read-only code page accesses but we could at least start with adding it to `RwxMemoryWriteScope` constructor (i.e. before switching to kNoRestrictions state the thread must have had at least `kDisableWrite` access).",
+      "parentUuid": "dabefbc5_8eed9785",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abac537d_35b33157",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 8
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Yes, we will loose even read access in signal handler. In smapling, I found it may invoke `memcmp` for memory which was pointed by register pc pointer.\nFor example,  in `test-cpu-profiler/FunctionCallSample`, the call stack is `DoSample()`-\u003e`SampleStack()`-\u003e`Init()`-\u003e`GetStackSample()`-\u003e`IsNoFrameRegion()`-\u003e`memcmp()`, I\u0027m not very clear about why it need to access the pc pointer, maybe it want to get the js function call stack information?",
       "parentUuid": "af0b420e_c9a9932e",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 80
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddd0f57_7cb5f389",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-01T09:59:35Z",
+      "side": 1,
+      "message": "If that\u0027s the case then I think `SamplerManager::DoSample(...)` is a better place for resetting PKU permissions to `kDisableWrite`.",
+      "parentUuid": "1130dc79_b3f9bedb",
       "range": {
         "startLine": 388,
         "startChar": 4,

@@ -34,6 +34,24 @@
       "parentUuid": "1a091a22_86f0ba95",
       "revId": "6ccea45ddeca8c723855c9e3e42e56d0958da27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9943b362_d847b71e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-01T09:59:35Z",
+      "side": 1,
+      "message": "This issue should be fixed by adding V8_EXPORT_PRIVATE to ResetPKUPermissionsForThreadSpawning\u0027s ctor/dtor.",
+      "parentUuid": "96710787_5d8b6bc7",
+      "revId": "6ccea45ddeca8c723855c9e3e42e56d0958da27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
