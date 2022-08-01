@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "47f84beffc50c54533257310f5e71defcfa3e0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03025217_041c7299",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-01T08:36:39Z",
+      "side": 1,
+      "message": "New multibranch bots always need a first milestone flag, as usual. Otherwise all older branches just break.\n\nPlease also don\u0027t add new bots with tree closing. Please add a temporary no-tree-close flag and switch once bots are shown to be stable.",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "47f84beffc50c54533257310f5e71defcfa3e0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
