@@ -1308,11 +1308,6 @@ class WasmGraphBuildingInterface {
         br_depth, false);
   }
 
-  void RefIsFunc(FullDecoder* decoder, const Value& object, Value* result) {
-    SetAndTypeNode(result,
-                   builder_->RefIsFunc(object.node, object.type.is_nullable()));
-  }
-
   void RefAsFunc(FullDecoder* decoder, const Value& object, Value* result) {
     TFNode* cast_object = builder_->RefAsFunc(
         object.node, object.type.is_nullable(), decoder->position());

@@ -710,7 +710,6 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   V(BrOnCastStatic, 0xfb46, _, "br_on_cast_static")                            \
   V(BrOnCastStaticFail, 0xfb47, _, "br_on_cast_static_fail")                   \
   V(RefCastNopStatic, 0xfb48, _, "ref.cast_nop_static")                        \
-  V(RefIsFunc, 0xfb50, _, "ref.is_func")                                       \
   V(RefIsData, 0xfb51, _, "ref.is_data")                                       \
   V(RefIsI31, 0xfb52, _, "ref.is_i31")                                         \
   V(RefIsArray, 0xfb53, _, "ref.is_array")                                     \

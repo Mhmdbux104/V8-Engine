@@ -1089,7 +1089,6 @@ struct ControlBase : public PcForErrors<validate> {
     uint32_t depth)                                                            \
   F(BrOnCastFail, const Value& obj, const Value& rtt,                          \
     Value* result_on_fallthrough, uint32_t depth)                              \
-  F(RefIsFunc, const Value& object, Value* result)                             \
   F(RefIsData, const Value& object, Value* result)                             \
   F(RefIsI31, const Value& object, Value* result)                              \
   F(RefIsArray, const Value& object, Value* result)                            \
@@ -2072,7 +2071,6 @@ class WasmDecoder : public Decoder {
           case kExprRefAsI31:
           case kExprRefIsArray:
           case kExprRefIsData:
-          case kExprRefIsFunc:
           case kExprRefIsI31:
             return length;
           case kExprStringNewWtf16:
@@ -4952,7 +4950,6 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
     return opcode_length;                                                      \
   }
         ABSTRACT_TYPE_CHECK(Data)
-        ABSTRACT_TYPE_CHECK(Func)
         ABSTRACT_TYPE_CHECK(I31)
         ABSTRACT_TYPE_CHECK(Array)
 #undef ABSTRACT_TYPE_CHECK
