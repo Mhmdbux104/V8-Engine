@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9a6302_49435cc1",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-08-01T15:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00497f12_f9aa3d66",
+      "range": {
+        "startLine": 448,
+        "startChar": 47,
+        "endLine": 448,
+        "endChar": 49
+      },
+      "revId": "2dd417f0a609954f6abfde9a9754f58540c84b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8ef6dc_dff82fc8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-01T15:35:17Z",
       "side": 1,
       "message": "congratulations, you\u0027ve won the \"while you\u0027re here\" chain award. While you\u0027re here, I\u0027m reasonably certain that this can change to 32,32 for nice and fast int32_t aligned access and no masking cost (with `static_assert(RepresentationField::kLastUsedBit \u003c 32)`). I did some code archaeology and the reason for this particular offset and width is a long out-of-date refactoring.",
+      "range": {
+        "startLine": 592,
+        "startChar": 47,
+        "endLine": 592,
+        "endChar": 49
+      },
+      "revId": "2dd417f0a609954f6abfde9a9754f58540c84b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b51f49_3b01e221",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-08-01T15:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8ef6dc_dff82fc8",
       "range": {
         "startLine": 592,
         "startChar": 47,
