@@ -323,10 +323,10 @@ void RegExpMacroAssemblerPPC::CheckNotBackReferenceIgnoreCase(
     // Compute new value of character position after the matched part.
     __ sub(current_input_offset(), r5, end_of_input_address());
     if (read_backward) {
-      __ LoadU64(r3,
-                 register_location(start_reg));  // Index of start of capture
-      __ LoadU64(r4,
-                 register_location(start_reg + 1));  // Index of end of capture
+      __ LoadU64(r3, register_location(start_reg),
+                 r0);  // Index of start of capture
+      __ LoadU64(r4, register_location(start_reg + 1),
+                 r0);  // Index of end of capture
       __ add(current_input_offset(), current_input_offset(), r3);
       __ sub(current_input_offset(), current_input_offset(), r4);
     }
@@ -440,9 +440,10 @@ void RegExpMacroAssemblerPPC::CheckNotBackReference(int start_reg,
   // Move current character position to position after match.
   __ sub(current_input_offset(), r5, end_of_input_address());
   if (read_backward) {
-    __ LoadU64(r3, register_location(start_reg));  // Index of start of capture
-    __ LoadU64(r4,
-               register_location(start_reg + 1));  // Index of end of capture
+    __ LoadU64(r3, register_location(start_reg),
+               r0);  // Index of start of capture
+    __ LoadU64(r4, register_location(start_reg + 1),
+               r0);  // Index of end of capture
     __ add(current_input_offset(), current_input_offset(), r3);
     __ sub(current_input_offset(), current_input_offset(), r4);
   }
@@ -1139,7 +1140,7 @@ void RegExpMacroAssemblerPPC::WriteStackPointerToRegister(int reg) {
   __ mov(r4, Operand(ref));
   __ LoadU64(r4, MemOperand(r4));
   __ SubS64(r3, backtrack_stackpointer(), r4);
-  __ StoreU64(r3, register_location(reg));
+  __ StoreU64(r3, register_location(reg), r0);
 }
 
 void RegExpMacroAssemblerPPC::ReadStackPointerFromRegister(int reg) {
@@ -1147,7 +1148,7 @@ void RegExpMacroAssemblerPPC::ReadStackPointerFromRegister(int reg) {
       ExternalReference::address_of_regexp_stack_memory_top_address(isolate());
   __ mov(r3, Operand(ref));
   __ LoadU64(r3, MemOperand(r3));
-  __ LoadU64(backtrack_stackpointer(), register_location(reg));
+  __ LoadU64(backtrack_stackpointer(), register_location(reg), r0);
   __ AddS64(backtrack_stackpointer(), backtrack_stackpointer(), r3);
 }
 
