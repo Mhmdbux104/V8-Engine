@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25967486_6cea7315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-01T10:35:15Z",
+      "side": 1,
+      "message": "`GenerateRef` was already extended to support externref in a previous change, so this seems to be the only change missing to use externref in the fuzzer where generic types are allowed.\nExternref may only be used with nullable refs as the fuzzer does not know how to generate a non-null extern value. Should this be adapted? I guess for this the fuzzer would need an instance of some external reference, which probably then would have to be passed in via the main function which the parser generates and either stored in a global or be propagated to any function using it. Which sounds like a larger fuzzer change.",
+      "revId": "afe3fef7c7161ddc744689b43afcb21559a9cae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
