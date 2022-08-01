@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f93461_36a25869",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab9fd9b_488e4f3d",
+      "range": {
+        "startLine": 1035,
+        "startChar": 15,
+        "endLine": 1037,
+        "endChar": 55
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc8d056_90f370ea",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-27T13:33:13Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 1041,
+        "startChar": 15,
+        "endLine": 1042,
+        "endChar": 55
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190dfba0_050cd75b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc8d056_90f370ea",
       "range": {
         "startLine": 1041,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2907b9_07a78871",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0369ea64_00df07e1",
+      "range": {
+        "startLine": 98,
+        "startChar": 24,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece5d659_f95c8d0c",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "306e7e25_64c0a3e7",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece5d659_f95c8d0c",
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c53946e_ec72bcd0",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-07-27T13:33:13Z",
       "side": 1,
       "message": "nit: Could you move the decrement into the loop?",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16385f0_5124e86f",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c53946e_ec72bcd0",
       "range": {
         "startLine": 109,
         "startChar": 13,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e87245_084b723d",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Good catch, thanks! :)",
+      "parentUuid": "b15da829_383638ab",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cff76ef_c9a89cc1",
@@ -163,6 +301,30 @@
       "writtenOn": "2022-07-27T13:33:13Z",
       "side": 1,
       "message": "It should actually be enough to check that `can_read`, `can_write` and `is_block_terminator` are `false`. In other words, `can_abort`-only nodes such as `DeoptimizeIfOp` should be ok to be eliminated. Maybe add a new derived flag for this in `OpProperties`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 41
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd79e7d_d91514c0",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cff76ef_c9a89cc1",
       "range": {
         "startLine": 129,
         "startChar": 19,
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b49e0f2_8acffeaa",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve investigated this a bit, and 75% looks reasonable.",
+      "parentUuid": "1320a413_dfa40b94",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d180cf87_4664091e",
@@ -209,6 +395,24 @@
       "writtenOn": "2022-07-27T13:33:13Z",
       "side": 1,
       "message": "Maybe add a comment that it\u0027s necessary to re-hash the table going through the old data with increasing depth so that resetting doesn\u0027t introduce gaps in front of moved entries? That\u0027s not so obvious.",
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3863a6be_deb89260",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "d180cf87_4664091e",
       "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ccacb2_eaa5884c",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc58201_7e1c86fc",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59083cb_2bbdc879",
@@ -249,6 +477,30 @@
       "writtenOn": "2022-07-27T13:33:13Z",
       "side": 1,
       "message": "`V8_LIKELY`?",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 35
+      },
+      "revId": "5a312eaa8481efb8b421690bb52256d64aec653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdedc9d_360572bc",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-01T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e59083cb_2bbdc879",
       "range": {
         "startLine": 213,
         "startChar": 11,
