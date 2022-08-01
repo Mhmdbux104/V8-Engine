@@ -1961,7 +1961,7 @@ DEFINE_BOOL(minor_mc, false, "perform young generation mark compact GCs")
 DEFINE_IMPLICATION(minor_mc, separate_gc_phases)
 
 //
-// Dev shell flags
+// Dev shell flags.
 //
 
 DEFINE_BOOL(help, false, "Print usage message, including flags, on console")
