@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6239e1e0_3cd16963",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T13:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a781eeb0_e76022fa",
+      "range": {
+        "startLine": 2277,
+        "startChar": 12,
+        "endLine": 2277,
+        "endChar": 36
+      },
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f64c971_5d048a03",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-01T12:29:22Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d90e303_e19ef2c7",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T13:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f64c971_5d048a03",
       "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd744d33_43e67695",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T13:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8da225_087ddcbb",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0906de_023713ea",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-08-01T12:29:22Z",
       "side": 1,
       "message": "Oh I see, is there a name conflict with the ToString class? Hmm I wish we could solve that through overload resolution.",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a14c1d_79528ef5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T13:04:14Z",
+      "side": 1,
+      "message": "This function is used only once (in line 222). I think it is okay to rename it.",
+      "parentUuid": "7d0906de_023713ea",
       "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
