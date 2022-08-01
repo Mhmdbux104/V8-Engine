@@ -5,6 +5,7 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/concurrent-marking.h"
@@ -54,6 +55,7 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
 IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
     : heap_(heap),
       collector_(heap->mark_compact_collector()),
+      minor_collector_(heap->minor_mark_compact_collector()),
       weak_objects_(weak_objects),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold),
@@ -124,7 +126,8 @@ bool IncrementalMarking::IsBelowActivationThresholds() const {
          heap_->EmbedderSizeOfObjects() <= kEmbedderActivationThreshold;
 }
 
-void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
+void IncrementalMarking::Start(GarbageCollector garbage_collector,
+                               GarbageCollectionReason gc_reason) {
   DCHECK(!collector_->sweeping_in_progress());
   DCHECK(!heap_->IsShared());
 
@@ -174,11 +177,14 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
 
-  StartMarking();
+  StartMarking(garbage_collector);
 
   heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
                                            &new_generation_observer_);
-  incremental_marking_job()->Start(heap_);
+
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    incremental_marking_job()->Start(heap_);
+  }
 }
 
 bool IncrementalMarking::WhiteToGreyAndPush(HeapObject obj) {
@@ -229,20 +235,32 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
   IncrementalMarking* const incremental_marking_;
 };
 
-void IncrementalMarking::MarkRoots() {
+base::EnumSet<SkipRoot> IncrementalMarking::GetEnumSet(
+    GarbageCollector garbage_collector) {
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack, SkipRoot::kMainThreadHandles, SkipRoot::kWeak};
+  } else {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack,         SkipRoot::kMainThreadHandles,
+        SkipRoot::kWeak,          SkipRoot::kExternalStringTable,
+        SkipRoot::kGlobalHandles, SkipRoot::kOldGeneration};
+  }
+}
+
+void IncrementalMarking::MarkRoots(GarbageCollector garbage_collector) {
   IncrementalMarkingRootMarkingVisitor visitor(heap_);
   CodePageHeaderModificationScope rwx_write_scope(
       "Marking of builtins table entries require write access to Code page "
       "header");
-  heap_->IterateRoots(
-      &visitor,
-      base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kMainThreadHandles,
-                              SkipRoot::kWeak});
+  heap_->IterateRoots(&visitor, GetEnumSet(garbage_collector));
 }
 
-void IncrementalMarking::MarkRootsForTesting() { MarkRoots(); }
+void IncrementalMarking::MarkRootsForTesting() {
+  MarkRoots(GarbageCollector::MARK_COMPACTOR);
+}
 
-void IncrementalMarking::StartMarking() {
+void IncrementalMarking::StartMarking(GarbageCollector garbage_collector) {
   if (heap_->isolate()->serializer_enabled()) {
     // Black allocation currently starts when we start incremental marking,
     // but we cannot enable black allocation while deserializing. Hence, we
@@ -260,36 +278,48 @@ void IncrementalMarking::StartMarking() {
 
   heap_->InvokeIncrementalMarkingPrologueCallbacks();
 
-  is_compacting_ = collector_->StartCompaction(
-      MarkCompactCollector::StartCompactionMode::kIncremental);
+  auto embedder_flags = EmbedderHeapTracer::TraceFlags::kNoFlags;
 
-  auto embedder_flags = heap_->flags_for_embedder_tracer();
-  {
-    TRACE_GC(heap()->tracer(),
-             GCTracer::Scope::MC_INCREMENTAL_EMBEDDER_PROLOGUE);
-    // PrepareForTrace should be called before visitor initialization in
-    // StartMarking. It is only used with CppHeap.
-    heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
+  is_compacting_ = false;
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    is_compacting_ = collector_->StartCompaction(
+        MarkCompactCollector::StartCompactionMode::kIncremental);
+
+    embedder_flags =
+        heap_->flags_for_embedder_tracer();  // can probably leave this as-is
+    {
+      TRACE_GC(heap()->tracer(),
+               GCTracer::Scope::MC_INCREMENTAL_EMBEDDER_PROLOGUE);
+      // PrepareForTrace should be called before visitor initialization in
+      // StartMarking. It is only used with CppHeap.
+      heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
+    }
+    collector_->StartMarking();
+  } else {
+    minor_collector_->StartMarking();
   }
-
-  collector_->StartMarking();
 
   SetState(MARKING);
 
   MarkingBarrier::ActivateAll(heap(), is_compacting_);
   GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
-  heap_->isolate()->compilation_cache()->MarkCompactPrologue();
+  heap_->isolate()
+      ->compilation_cache()
+      ->MarkCompactPrologue();  // not sure about this
 
-  StartBlackAllocation();
+  StartBlackAllocation();  // not sure about this
 
-  {
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);
-    MarkRoots();
+    MarkRoots(garbage_collector);
+  } else {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
+    MarkRoots(garbage_collector);
   }
 
   if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
-    heap_->concurrent_marking()->ScheduleJob();
+    heap_->concurrent_marking()->ScheduleJob(garbage_collector);
   }
 
   // Ready to start incremental marking.
@@ -297,7 +327,7 @@ void IncrementalMarking::StartMarking() {
     heap()->isolate()->PrintWithTimestamp("[IncrementalMarking] Running\n");
   }
 
-  {
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
     // TracePrologue may call back into V8 in corner cases, requiring that
     // marking (including write barriers) is fully set up.
     TRACE_GC(heap()->tracer(),
@@ -869,7 +899,8 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
     }
     if (FLAG_concurrent_marking) {
       local_marking_worklists()->ShareWork();
-      heap_->concurrent_marking()->RescheduleJobIfNeeded();
+      heap_->concurrent_marking()->RescheduleJobIfNeeded(
+          GarbageCollector::MARK_COMPACTOR);
     }
   }
   if (state_ == MARKING) {

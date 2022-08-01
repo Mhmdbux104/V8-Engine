@@ -104,7 +104,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool CanBeStarted() const;
 
-  void Start(GarbageCollectionReason gc_reason);
+  void Start(GarbageCollector garbage_collector,
+             GarbageCollectionReason gc_reason);
   // Returns true if incremental marking was running and false otherwise.
   bool Stop();
 
@@ -178,7 +179,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     IncrementalMarking* incremental_marking_;
   };
 
-  void StartMarking();
+  void StartMarking(GarbageCollector garbage_collector);
 
   bool ShouldDoEmbedderStep();
   StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
@@ -213,7 +214,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
   void MarkingComplete(CompletionAction action);
-  void MarkRoots();
+  base::EnumSet<SkipRoot> GetEnumSet(GarbageCollector garbage_collector);
+  void MarkRoots(GarbageCollector garbage_collector);
 
   void AdvanceOnAllocation();
 
@@ -235,6 +237,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   Heap* const heap_;
   MarkCompactCollector* const collector_;
+  MinorMarkCompactCollector* const minor_collector_;
+
   WeakObjects* weak_objects_;
 
   double start_time_ms_ = 0.0;
