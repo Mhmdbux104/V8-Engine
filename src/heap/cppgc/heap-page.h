@@ -49,20 +49,33 @@ class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
   // The counter is update after sweeping.
   size_t AllocatedBytesAtLastGC() const;
 
-  // |address| must refer to real object.
-  template <AccessMode = AccessMode::kNonAtomic>
-  HeapObjectHeader& ObjectHeaderFromInnerAddress(void* address) const;
-  template <AccessMode = AccessMode::kNonAtomic>
-  const HeapObjectHeader& ObjectHeaderFromInnerAddress(
-      const void* address) const;
+  // `address_maybe_pointing_to_the_middle_of_object` must refer to an object
+  // allocated with `MakeGarbageCollected()`. The function is not
+  // thread-safe. Always returns a valid header.
+  inline HeapObjectHeader& ObjectHeaderFromInnerAddress(
+      void* address_maybe_pointing_to_the_middle_of_object) const;
+  inline const HeapObjectHeader& ObjectHeaderFromInnerAddress(
+      const void* address_maybe_pointing_to_the_middle_of_object) const;
 
-  // |address| is guaranteed to point into the page but not payload. Returns
-  // nullptr when pointing into free list entries and the valid header
-  // otherwise. The function is not thread-safe and cannot be called when
-  // e.g. sweeping is in progress.
-  HeapObjectHeader* TryObjectHeaderFromInnerAddress(void* address) const;
+  // `address_maybe_pointing_to_the_middle_of_object` must refer to an object
+  // allocated with `MakeGarbageCollected)()`. Thread-safe but may return an
+  // invalid header as the object start bit is not strongly synchronized with
+  // other threads. Callers need to check the returned header for consistency.
+  template <AccessMode = AccessMode::kNonAtomic>
+  HeapObjectHeader* TryObjectHeaderFromInnerAddress(
+      void* address_maybe_pointing_to_the_middle_of_object) const;
+  template <AccessMode = AccessMode::kNonAtomic>
   const HeapObjectHeader* TryObjectHeaderFromInnerAddress(
-      const void* address) const;
+      const void* address_maybe_pointing_to_the_middle_of_object) const;
+
+  // `in_page_address` must  point into the page but not necessarily into the
+  // payload. Returns nullptr when pointing into free list entries and the
+  // valid header otherwise. The function is not thread-safe and can also not be
+  // used while the object start bitmap is regenerated during sweeping.
+  HeapObjectHeader* TryObjectHeaderFromInPageAddress(
+      void* in_page_address) const;
+  const HeapObjectHeader* TryObjectHeaderFromInPageAddress(
+      const void* in_page_address) const;
 
   // SynchronizedLoad and SynchronizedStore are used to sync pages after they
   // are allocated. std::atomic_thread_fence is sufficient in practice but is
@@ -97,6 +110,10 @@ class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
   BasePage(HeapBase&, BaseSpace&, PageType);
 
  private:
+  template <AccessMode mode = AccessMode::kNonAtomic>
+  static const HeapObjectHeader* ObjectHeaderFromInnerAddressImpl(
+      const BasePage*, const void*);
+
   BaseSpace& space_;
   PageType type_;
   bool contains_young_objects_ = false;
@@ -274,41 +291,65 @@ const BasePage* BasePage::FromPayload(const void* payload) {
   return static_cast<const BasePage*>(BasePageHandle::FromPayload(payload));
 }
 
-template <AccessMode mode = AccessMode::kNonAtomic>
-const HeapObjectHeader* ObjectHeaderFromInnerAddressImpl(const BasePage* page,
-                                                         const void* address) {
+// static
+template <AccessMode mode>
+const HeapObjectHeader* BasePage::ObjectHeaderFromInnerAddressImpl(
+    const BasePage* page,
+    const void* address_maybe_pointing_to_the_middle_of_object) {
   if (page->is_large()) {
     return LargePage::From(page)->ObjectHeader();
   }
   const PlatformAwareObjectStartBitmap& bitmap =
       NormalPage::From(page)->object_start_bitmap();
   const HeapObjectHeader* header =
-      bitmap.FindHeader<mode>(static_cast<ConstAddress>(address));
-  DCHECK_LT(address, reinterpret_cast<ConstAddress>(header) +
-                         header->AllocatedSize<AccessMode::kAtomic>());
+      bitmap.FindHeader<mode>(static_cast<ConstAddress>(
+          address_maybe_pointing_to_the_middle_of_object));
+  DCHECK_LT(address_maybe_pointing_to_the_middle_of_object,
+            reinterpret_cast<ConstAddress>(header) +
+                header->AllocatedSize<AccessMode::kAtomic>());
   return header;
 }
 
-template <AccessMode mode>
-HeapObjectHeader& BasePage::ObjectHeaderFromInnerAddress(void* address) const {
-  return const_cast<HeapObjectHeader&>(
-      ObjectHeaderFromInnerAddress<mode>(const_cast<const void*>(address)));
+HeapObjectHeader& BasePage::ObjectHeaderFromInnerAddress(
+    void* address_maybe_pointing_to_the_middle_of_object) const {
+  return const_cast<HeapObjectHeader&>(ObjectHeaderFromInnerAddress(
+      const_cast<const void*>(address_maybe_pointing_to_the_middle_of_object)));
+}
+
+const HeapObjectHeader& BasePage::ObjectHeaderFromInnerAddress(
+    const void* address_maybe_pointing_to_the_middle_of_object) const {
+  const HeapObjectHeader* header = ObjectHeaderFromInnerAddressImpl(
+      this, address_maybe_pointing_to_the_middle_of_object);
+  DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex());
+  return *header;
 }
 
 template <AccessMode mode>
-const HeapObjectHeader& BasePage::ObjectHeaderFromInnerAddress(
-    const void* address) const {
-  // This method might be called for |address| found via a Trace method of
-  // another object. If |address| is on a newly allocated page , there will
-  // be no sync between the page allocation and a concurrent marking thread,
-  // resulting in a race with page initialization (specifically with writing
-  // the page |type_| field). This can occur when tracing a Member holding a
-  // reference to a mixin type
+HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
+    void* address_maybe_pointing_to_the_middle_of_object) const {
+  return const_cast<HeapObjectHeader*>(TryObjectHeaderFromInnerAddress<mode>(
+      const_cast<const void*>(address_maybe_pointing_to_the_middle_of_object)));
+}
+
+template <AccessMode mode>
+const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
+    const void* address_maybe_pointing_to_the_middle_of_object) const {
+  // This method might be called for
+  // `address_maybe_pointing_to_the_middle_of_object` found via a `Trace()`
+  // method of another object.
+  //
+  // If `address_maybe_pointing_to_the_middle_of_object` is on a newly allocated
+  // page , there will be no sync between the page allocation and a concurrent
+  // marking thread, resulting in a race with page initialization (specifically
+  // with writing the page |type_| field). This can occur when tracing a Member
+  // holding a reference to a mixin type
   SynchronizedLoad();
-  const HeapObjectHeader* header =
-      ObjectHeaderFromInnerAddressImpl<mode>(this, address);
-  DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex<mode>());
-  return *header;
+  // In addition, the object start bitmap may return spurious entries as the
+  // object start bit is not strongly synchronized with other threads. Callers
+  // need to handle such cases.
+  const HeapObjectHeader* header = ObjectHeaderFromInnerAddressImpl<mode>(
+      this, address_maybe_pointing_to_the_middle_of_object);
+  return header;
 }
 
 }  // namespace internal

@@ -110,9 +110,9 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
       if (!backend->Lookup(static_cast<ConstAddress>(object))) continue;
 
       const auto* header =
-          BasePage::FromPayload(object)->TryObjectHeaderFromInnerAddress(
+          BasePage::FromPayload(object)->TryObjectHeaderFromInPageAddress(
               object);
-      // TryObjectHeaderFromInnerAddress returns nullptr for freelist entries.
+      // TryObjectHeaderFromInPageAddress returns nullptr for freelist entries.
       EXPECT_EQ(nullptr, header);
     }
   }
