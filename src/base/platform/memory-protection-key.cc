@@ -54,9 +54,9 @@ pkey_mprotect_t pkey_mprotect = nullptr;
 pkey_get_t pkey_get = nullptr;
 pkey_set_t pkey_set = nullptr;
 
-#ifdef DEBUG
 bool pkey_api_initialized = false;
-#endif
+
+bool fail_on_missing_pku_support = false;
 
 int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -81,7 +81,7 @@ int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
 
 void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
   // Flip {pkey_api_initialized} (in debug mode) and check the new value.
-  DCHECK_EQ(true, pkey_api_initialized = !pkey_api_initialized);
+  CHECK_EQ(true, pkey_api_initialized = !pkey_api_initialized);
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   // PKU was broken on Linux kernels before 5.13 (see
   // https://lore.kernel.org/all/20210623121456.399107624@linutronix.de/).
@@ -94,17 +94,28 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
   int kernel, major, minor;
   // Conservatively return if the release does not match the format we expect.
   if (sscanf(uname_buffer.release, "%d.%d.%d", &kernel, &major, &minor) != 3) {
+    if (fail_on_missing_pku_support) {
+      FATAL("Unexpected kernel release format: %s\n", uname_buffer.release);
+    }
     return;
   }
   bool kernel_has_pkru_fix =
       kernel > 5 || (kernel == 5 && major >= 13) ||   // anything >= 5.13
       (kernel == 5 && major == 4 && minor >= 182) ||  // 5.4 >= 5.4.182
       (kernel == 5 && major == 10 && minor >= 103);   // 5.10 >= 5.10.103
-  if (!kernel_has_pkru_fix) return;
+  if (!kernel_has_pkru_fix) {
+    if (fail_on_missing_pku_support) {
+      FATAL("Kernel %s is too old\n", uname_buffer.release);
+    }
+    return;
+  }
 
   // Try to find the pkey functions in glibc.
   void* pkey_alloc_ptr = dlsym(RTLD_DEFAULT, "pkey_alloc");
-  if (!pkey_alloc_ptr) return;
+  if (!pkey_alloc_ptr) {
+    if (fail_on_missing_pku_support) FATAL("pkey_alloc not found in glibc");
+    return;
+  }
 
   // If {pkey_alloc} is available, the others must also be available.
   void* pkey_free_ptr = dlsym(RTLD_DEFAULT, "pkey_free");
@@ -136,7 +147,7 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
 // static
 DISABLE_CFI_ICALL
 int MemoryProtectionKey::AllocateKey() {
-  DCHECK(pkey_api_initialized);
+  CHECK(pkey_api_initialized);
   if (!pkey_alloc) return kNoMemoryProtectionKey;
 
   // If there is support in glibc, try to allocate a new key.
@@ -147,19 +158,23 @@ int MemoryProtectionKey::AllocateKey() {
   // (the latter is the authorative source):
   // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
   static_assert(kNoMemoryProtectionKey == -1);
-  return pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  int key = pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  if (fail_on_missing_pku_support && key == kNoMemoryProtectionKey) {
+    FATAL("Fail to allocate protection key via pkey_alloc");
+  }
+  return key;
 }
 
 // static
 DISABLE_CFI_ICALL
 void MemoryProtectionKey::FreeKey(int key) {
-  DCHECK(pkey_api_initialized);
+  CHECK(pkey_api_initialized);
   // Only free the key if one was allocated.
   if (key == kNoMemoryProtectionKey) return;
 
   // On platforms without PKU support, we should have already returned because
   // the key must be {kNoMemoryProtectionKey}.
-  DCHECK_NOT_NULL(pkey_free);
+  CHECK_NOT_NULL(pkey_free);
   CHECK_EQ(/* success */ 0, pkey_free(key));
 }
 
@@ -168,7 +183,7 @@ DISABLE_CFI_ICALL
 bool MemoryProtectionKey::SetPermissionsAndKey(
     v8::PageAllocator* page_allocator, base::AddressRegion region,
     v8::PageAllocator::Permission page_permissions, int key) {
-  DCHECK(pkey_api_initialized);
+  CHECK(pkey_api_initialized);
 
   void* address = reinterpret_cast<void*>(region.begin());
   size_t size = region.size();
@@ -179,8 +194,8 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
     // TODO(dlehmann): Move this block into its own function at the right
     // abstraction boundary (likely some static method in platform.h {OS})
     // once the whole PKU code is moved into base/platform/.
-    DCHECK_EQ(0, region.begin() % page_allocator->CommitPageSize());
-    DCHECK_EQ(0, size % page_allocator->CommitPageSize());
+    CHECK_EQ(0, region.begin() % page_allocator->CommitPageSize());
+    CHECK_EQ(0, size % page_allocator->CommitPageSize());
 
     int protection = GetProtectionFromMemoryPermission(page_permissions);
 
@@ -197,7 +212,7 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 
   // If there is no runtime support for {pkey_mprotect()}, no key should have
   // been allocated in the first place.
-  DCHECK_EQ(kNoMemoryProtectionKey, key);
+  CHECK_EQ(kNoMemoryProtectionKey, key);
 
   // Without PKU support, fallback to regular {mprotect()}.
   return page_allocator->SetPermissions(address, size, page_permissions);
@@ -207,11 +222,11 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 DISABLE_CFI_ICALL
 void MemoryProtectionKey::SetPermissionsForKey(int key,
                                                Permission permissions) {
-  DCHECK(pkey_api_initialized);
-  DCHECK_NE(kNoMemoryProtectionKey, key);
+  CHECK(pkey_api_initialized);
+  CHECK_NE(kNoMemoryProtectionKey, key);
 
   // If a valid key was allocated, {pkey_set()} must also be available.
-  DCHECK_NOT_NULL(pkey_set);
+  CHECK_NOT_NULL(pkey_set);
 
   CHECK_EQ(0 /* success */, pkey_set(key, permissions));
 }
@@ -219,16 +234,21 @@ void MemoryProtectionKey::SetPermissionsForKey(int key,
 // static
 DISABLE_CFI_ICALL
 MemoryProtectionKey::Permission MemoryProtectionKey::GetKeyPermission(int key) {
-  DCHECK(pkey_api_initialized);
-  DCHECK_NE(kNoMemoryProtectionKey, key);
+  CHECK(pkey_api_initialized);
+  CHECK_NE(kNoMemoryProtectionKey, key);
 
   // If a valid key was allocated, {pkey_get()} must also be available.
-  DCHECK_NOT_NULL(pkey_get);
+  CHECK_NOT_NULL(pkey_get);
 
   int permission = pkey_get(key);
   CHECK(permission == kNoRestrictions || permission == kDisableAccess ||
         permission == kDisableWrite);
   return static_cast<Permission>(permission);
+}
+// static
+void MemoryProtectionKey::FailIfPKUNotAvailable() {
+  CHECK(!pkey_api_initialized);
+  fail_on_missing_pku_support = true;
 }
 
 }  // namespace base

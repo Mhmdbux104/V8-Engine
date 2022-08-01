@@ -342,6 +342,19 @@ TEST_P(ParameterizedMemoryProtectionTestWithSignalHandling, TestSignalHandler) {
 }
 #endif  // V8_OS_POSIX && !V8_OS_FUCHSIA
 
+class TestPKUSupport : public ::testing::Test {};
+
+TEST(TestPKUSupport, TestPKUSupport) {
+  base::MemoryProtectionKey::FailIfPKUNotAvailable();
+  std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform(
+      0, v8::platform::IdleTaskSupport::kEnabled);
+  CHECK_NOT_NULL(platform);
+  v8::V8::InitializePlatform(platform.get());
+  v8::V8::Initialize();
+  v8::V8::Dispose();
+  v8::V8::DisposePlatform();
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
