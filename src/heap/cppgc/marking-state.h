@@ -431,7 +431,7 @@ void MutatorMarkingState::InvokeWeakRootsCallbackIfNeeded(
     const void* parameter) {
   // Since weak roots are only traced at the end of marking, we can execute
   // the callback instead of registering it.
-#if DEBUG
+#ifdef DEBUG
   const HeapObjectHeader& header =
       HeapObjectHeader::FromObject(desc.base_object_payload);
   DCHECK_IMPLIES(header.IsInConstruction(),

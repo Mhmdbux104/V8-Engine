@@ -90,7 +90,7 @@ int CodeAssemblerState::parameter_count() const {
 
 CodeAssembler::~CodeAssembler() = default;
 
-#if DEBUG
+#ifdef DEBUG
 void CodeAssemblerState::PrintCurrentBlock(std::ostream& os) {
   raw_assembler_->PrintCurrentBlock(os);
 }
@@ -101,7 +101,7 @@ bool CodeAssemblerState::InsideBlock() { return raw_assembler_->InsideBlock(); }
 void CodeAssemblerState::SetInitialDebugInformation(const char* msg,
                                                     const char* file,
                                                     int line) {
-#if DEBUG
+#ifdef DEBUG
   AssemblerDebugInfo debug_info = {msg, file, line};
   raw_assembler_->SetCurrentExternalSourcePosition({file, line});
   raw_assembler_->SetInitialDebugInformation(debug_info);
@@ -548,7 +548,7 @@ const std::vector<FileAndLine>& CodeAssembler::GetMacroSourcePositionStack()
 
 void CodeAssembler::Bind(Label* label) { return label->Bind(); }
 
-#if DEBUG
+#ifdef DEBUG
 void CodeAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
   return label->Bind(debug_info);
 }
@@ -1368,7 +1368,7 @@ class CodeAssemblerVariable::Impl : public ZoneObject {
  public:
   explicit Impl(MachineRepresentation rep, CodeAssemblerState::VariableId id)
       :
-#if DEBUG
+#ifdef DEBUG
         debug_info_(AssemblerDebugInfo(nullptr, nullptr, -1)),
 #endif
         value_(nullptr),
@@ -1376,7 +1376,7 @@ class CodeAssemblerVariable::Impl : public ZoneObject {
         var_id_(id) {
   }
 
-#if DEBUG
+#ifdef DEBUG
   AssemblerDebugInfo debug_info() const { return debug_info_; }
   void set_debug_info(AssemblerDebugInfo debug_info) {
     debug_info_ = debug_info;
@@ -1413,7 +1413,7 @@ CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
   Bind(initial_value);
 }
 
-#if DEBUG
+#ifdef DEBUG
 CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
                                              AssemblerDebugInfo debug_info,
                                              MachineRepresentation rep)
@@ -1441,7 +1441,7 @@ CodeAssemblerVariable::~CodeAssemblerVariable() {
 void CodeAssemblerVariable::Bind(Node* value) { impl_->value_ = value; }
 
 Node* CodeAssemblerVariable::value() const {
-#if DEBUG
+#ifdef DEBUG
   if (!IsBound()) {
     std::stringstream str;
     str << "#Use of unbound variable:"
@@ -1465,7 +1465,7 @@ bool CodeAssemblerVariable::IsBound() const { return impl_->value_ != nullptr; }
 
 std::ostream& operator<<(std::ostream& os,
                          const CodeAssemblerVariable::Impl& impl) {
-#if DEBUG
+#ifdef DEBUG
   AssemblerDebugInfo info = impl.debug_info();
   if (info.name) os << "V" << info;
 #endif  // DEBUG
@@ -1534,7 +1534,7 @@ void CodeAssemblerLabel::MergeVariables() {
           // the variable after the label bind (it's not possible to add phis to
           // the bound label after the fact, just make sure to list the variable
           // in the label's constructor's list of merged variables).
-#if DEBUG
+#ifdef DEBUG
           if (find_if(i->second.begin(), i->second.end(),
                       [node](Node* e) -> bool { return node != e; }) !=
               i->second.end()) {
@@ -1555,7 +1555,7 @@ void CodeAssemblerLabel::MergeVariables() {
   }
 }
 
-#if DEBUG
+#ifdef DEBUG
 void CodeAssemblerLabel::Bind(AssemblerDebugInfo debug_info) {
   if (bound_) {
     std::stringstream str;
@@ -1602,7 +1602,7 @@ void CodeAssemblerLabel::UpdateVariablesAfterBind() {
   for (auto var : variable_phis_) {
     CodeAssemblerVariable::Impl* var_impl = var.first;
     auto i = variable_merges_.find(var_impl);
-#if DEBUG
+#ifdef DEBUG
     bool not_found = i == variable_merges_.end();
     if (not_found || i->second.size() != merge_count_) {
       std::stringstream str;

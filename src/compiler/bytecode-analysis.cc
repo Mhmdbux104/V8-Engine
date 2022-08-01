@@ -811,7 +811,7 @@ std::ostream& BytecodeAnalysis::PrintLivenessTo(std::ostream& os) const {
   return os;
 }
 
-#if DEBUG
+#ifdef DEBUG
 bool BytecodeAnalysis::ResumeJumpTargetsAreValid() {
   bool valid = true;
 

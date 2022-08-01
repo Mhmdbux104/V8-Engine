@@ -291,7 +291,7 @@ class GCedHolder : public GarbageCollected<GCedHolder> {
 
 }  // namespace
 
-#if DEBUG
+#ifdef DEBUG
 #ifdef CPPGC_VERIFY_HEAP
 
 TEST_F(PrefinalizerDeathTest, PrefinalizerCanRewireGraphWithDeadObjects) {

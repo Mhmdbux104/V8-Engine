@@ -805,7 +805,7 @@ void BytecodeGraphBuilder::Environment::Merge(
   for (int i = 0; i < register_count(); i++) {
     int index = register_base() + i;
     if (liveness == nullptr || liveness->RegisterIsLive(i)) {
-#if DEBUG
+#ifdef DEBUG
       // We only do these DCHECKs when we are not in the resume path of a
       // generator -- this is, when either there is no generator state at all,
       // or the generator state is not the constant "executing" value.

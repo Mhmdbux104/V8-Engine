@@ -66,7 +66,7 @@ void AsmJsScanner::Next() {
     return;
   }
 
-#if DEBUG
+#ifdef DEBUG
   if (FLAG_trace_asm_scanner) {
     if (Token() == kDouble) {
       PrintF("%lf ", AsDouble());
@@ -172,7 +172,7 @@ void AsmJsScanner::Rewind() {
 
 void AsmJsScanner::ResetLocals() { local_names_.clear(); }
 
-#if DEBUG
+#ifdef DEBUG
 // Only used for debugging.
 std::string AsmJsScanner::Name(token_t token) const {
   if (token >= 32 && token < 127) {

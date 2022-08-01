@@ -15,7 +15,7 @@ thread_local int RwxMemoryWriteScope::code_space_write_nesting_level_ = 0;
 int RwxMemoryWriteScope::memory_protection_key_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
 
-#if DEBUG
+#ifdef DEBUG
 bool RwxMemoryWriteScope::pkey_initialized = false;
 #endif
 

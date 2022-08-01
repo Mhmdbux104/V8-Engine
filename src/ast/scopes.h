@@ -1294,7 +1294,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   bool should_eager_compile_ : 1;
   // Set to true after we have finished lazy parsing the scope.
   bool was_lazily_parsed_ : 1;
-#if DEBUG
+#ifdef DEBUG
   bool is_being_lazily_parsed_ : 1;
 #endif
   bool is_skipped_function_ : 1;

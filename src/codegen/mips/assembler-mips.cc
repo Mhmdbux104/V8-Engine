@@ -1723,7 +1723,7 @@ void Assembler::bnezc(Register rs, int32_t offset) {
 }
 
 void Assembler::j(int32_t target) {
-#if DEBUG
+#ifdef DEBUG
   // Get pc of delay slot.
   uint32_t ipc = reinterpret_cast<uint32_t>(pc_ + 1 * kInstrSize);
   bool in_range = ((ipc ^ static_cast<uint32_t>(target)) >>

@@ -74,7 +74,7 @@ void VisitRememberedSlots(const std::set<void*>& slots, const HeapBase& heap,
     // Slot could be updated to nullptr or kSentinelPointer by the mutator.
     if (value == kSentinelPointer || value == nullptr) continue;
 
-#if DEBUG
+#ifdef DEBUG
     // Check that the slot can not point to a freed object.
     HeapObjectHeader& header =
         BasePage::FromPayload(value)->ObjectHeaderFromInnerAddress(value);

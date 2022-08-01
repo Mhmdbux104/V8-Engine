@@ -458,12 +458,12 @@ void NewSpace::MaybeFreeUnusedLab(LinearAllocationArea info) {
     linear_area_original_data_.set_original_top_release(allocation_info_.top());
   }
 
-#if DEBUG
+#ifdef DEBUG
   VerifyTop();
 #endif
 }
 
-#if DEBUG
+#ifdef DEBUG
 void NewSpace::VerifyTop() const {
   SpaceWithLinearArea::VerifyTop();
 
@@ -684,7 +684,7 @@ void SemiSpaceNewSpace::UpdateInlineAllocationLimit(size_t min_size) {
   allocation_info_.SetLimit(new_limit);
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
-#if DEBUG
+#ifdef DEBUG
   VerifyTop();
 #endif
 }
@@ -744,7 +744,7 @@ void SemiSpaceNewSpace::FreeLinearAllocationArea() {
   UpdateInlineAllocationLimit(0);
 }
 
-#if DEBUG
+#ifdef DEBUG
 void SemiSpaceNewSpace::VerifyTop() const {
   NewSpace::VerifyTop();
 

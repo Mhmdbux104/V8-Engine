@@ -7828,7 +7828,7 @@ var source =
 "    }\n" +
 "  }\n" +
 "\n" +
-"#if DEBUG\n" +
+"#ifdef DEBUG\n" +
 "  if (marray != chunks) {\n" +
 "    /* final element must have exactly exhausted chunk */\n" +
 "    if (element_size != 0)\n" +
@@ -9097,7 +9097,7 @@ assertEquals(25640, hebrew.length, "hebrew utf8 in source");
 assertEquals(31082, japanese.length, "japanese utf8 in source");
 assertEquals(12291, korean.length, "korean utf8 in source");
 assertEquals(13851, persian.length, "persian utf8 in source");
-assertEquals(177473, source.length, "source utf8 in source");
+assertEquals(177476, source.length, "source utf8 in source");
 assertEquals(18315, thai.length, "thai utf8 in source");
 
 munged_sizes = new Array(17197, 2511, 2645, 3820, 3086, 2609,

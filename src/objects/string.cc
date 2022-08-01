@@ -1623,7 +1623,7 @@ Handle<String> SeqString::Truncate(Handle<SeqString> string, int new_length) {
     new_size = SeqTwoByteString::SizeFor(new_length);
   }
 
-#if DEBUG
+#ifdef DEBUG
   Address start_of_string = string->address();
   DCHECK(IsAligned(start_of_string, kObjectAlignment));
   DCHECK(IsAligned(start_of_string + new_size, kObjectAlignment));
@@ -1714,7 +1714,7 @@ int ExternalString::ExternalPayloadSize() const {
 
 FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)
     : Relocatable(isolate), str_(str), length_(str->length()) {
-#if DEBUG
+#ifdef DEBUG
   // Check that this constructor is called only from the main thread.
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
 #endif

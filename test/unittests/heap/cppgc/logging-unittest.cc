@@ -32,7 +32,7 @@ TEST(LoggingTest, Pass) {
 }
 
 TEST(LoggingTest, Fail) {
-#if DEBUG
+#ifdef DEBUG
   EXPECT_DEATH_IF_SUPPORTED(CPPGC_DCHECK(false), "");
 #endif
   EXPECT_DEATH_IF_SUPPORTED(CPPGC_CHECK(false), "");
@@ -50,7 +50,7 @@ TEST(LoggingTest, ConstexprContext) {
 }
 #endif
 
-#if DEBUG && !defined(OFFICIAL_BUILD)
+#if defined(DEBUG) && !defined(OFFICIAL_BUILD)
 TEST(LoggingTest, Message) {
   using ::testing::ContainsRegex;
   EXPECT_DEATH_IF_SUPPORTED(CPPGC_DCHECK(5 == 7),

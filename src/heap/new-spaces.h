@@ -250,7 +250,7 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   void ResetParkedAllocationBuffers();
 
-#if DEBUG
+#ifdef DEBUG
   void VerifyTop() const override;
 #endif  // DEBUG
 
@@ -437,7 +437,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
     return to_space_.minimum_capacity();
   }
 
-#if DEBUG
+#ifdef DEBUG
   void VerifyTop() const final;
 #endif  // DEBUG
 
@@ -701,7 +701,7 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
     return paged_space_.MaximumCapacity();
   }
 
-#if DEBUG
+#ifdef DEBUG
   void VerifyTop() const final { NewSpace::VerifyTop(); }
 #endif  // DEBUG
 

@@ -626,7 +626,7 @@ void Heap::IncrementCodePageCollectionMemoryModificationScopeDepth() {
   LocalHeap* local_heap = isolate()->CurrentLocalHeap();
   local_heap->code_page_collection_memory_modification_scope_depth_++;
 
-#if DEBUG
+#ifdef DEBUG
   // Maximum number of nested scopes.
   static constexpr int kMaxCodePageCollectionMemoryModificationScopeDepth = 2;
   DCHECK_LE(local_heap->code_page_collection_memory_modification_scope_depth_,

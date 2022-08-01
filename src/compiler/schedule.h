@@ -60,7 +60,7 @@ class V8_EXPORT_PRIVATE BasicBlock final
   BasicBlock& operator=(const BasicBlock&) = delete;
 
   Id id() const { return id_; }
-#if DEBUG
+#ifdef DEBUG
   void set_debug_info(AssemblerDebugInfo debug_info) {
     debug_info_ = debug_info;
   }
@@ -185,7 +185,7 @@ class V8_EXPORT_PRIVATE BasicBlock final
 
   BasicBlockVector successors_;
   BasicBlockVector predecessors_;
-#if DEBUG
+#ifdef DEBUG
   AssemblerDebugInfo debug_info_;
 #endif
   Id id_;

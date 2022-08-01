@@ -306,7 +306,7 @@ Object SwissNameDictionary::ValueAt(InternalIndex entry) {
 }
 
 base::Optional<Object> SwissNameDictionary::TryValueAt(InternalIndex entry) {
-#if DEBUG
+#ifdef DEBUG
   Isolate* isolate;
   GetIsolateFromHeapObject(*this, &isolate);
   DCHECK_NE(isolate, nullptr);

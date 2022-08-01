@@ -98,7 +98,7 @@ inline constexpr LiftoffCondition Flip(LiftoffCondition cond) {
 class LiftoffAssembler;
 class FreezeCacheState {
  public:
-#if DEBUG
+#ifdef DEBUG
   explicit FreezeCacheState(LiftoffAssembler& assm);
   ~FreezeCacheState();
 
@@ -256,7 +256,7 @@ class LiftoffAssembler : public TurboAssembler {
     LiftoffRegList last_spilled_regs;
     Register cached_instance = no_reg;
     Register cached_mem_start = no_reg;
-#if DEBUG
+#ifdef DEBUG
     uint32_t frozen = 0;
 #endif
 
@@ -730,7 +730,7 @@ class LiftoffAssembler : public TurboAssembler {
 
   void MoveToReturnLocations(const FunctionSig*,
                              compiler::CallDescriptor* descriptor);
-#if DEBUG
+#ifdef DEBUG
   void SetCacheStateFrozen() { cache_state_.frozen++; }
   void UnfreezeCacheState() {
     DCHECK_GT(cache_state_.frozen, 0);
@@ -1678,7 +1678,7 @@ class LiftoffAssembler : public TurboAssembler {
 
 std::ostream& operator<<(std::ostream& os, LiftoffAssembler::VarState);
 
-#if DEBUG
+#ifdef DEBUG
 inline FreezeCacheState::FreezeCacheState(LiftoffAssembler& assm)
     : assm_(assm) {
   assm.SetCacheStateFrozen();
@@ -1847,7 +1847,7 @@ class LiftoffStackSlots {
   LiftoffAssembler* const asm_;
 };
 
-#if DEBUG
+#ifdef DEBUG
 bool CheckCompatibleStackSlotTypes(ValueKind a, ValueKind b);
 #endif
 

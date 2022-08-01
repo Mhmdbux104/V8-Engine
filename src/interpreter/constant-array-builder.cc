@@ -64,7 +64,7 @@ const ConstantArrayBuilder::Entry& ConstantArrayBuilder::ConstantArraySlice::At(
   return constants_[index - start_index()];
 }
 
-#if DEBUG
+#ifdef DEBUG
 template <typename IsolateT>
 void ConstantArrayBuilder::ConstantArraySlice::CheckAllElementsAreUnique(
     IsolateT* isolate) const {
@@ -192,7 +192,7 @@ Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(IsolateT* isolate) {
     DCHECK_EQ(slice->reserved(), 0);
     DCHECK(array_index == 0 ||
            base::bits::IsPowerOfTwo(static_cast<uint32_t>(array_index)));
-#if DEBUG
+#ifdef DEBUG
     // Different slices might contain the same element due to reservations, but
     // all elements within a slice should be unique.
     slice->CheckAllElementsAreUnique(isolate);

@@ -805,7 +805,7 @@ void SetInstanceMemory(Handle<WasmInstanceObject> instance,
 
   instance->SetRawMemory(reinterpret_cast<byte*>(buffer->backing_store()),
                          buffer->byte_length());
-#if DEBUG
+#ifdef DEBUG
   if (!FLAG_mock_arraybuffer_allocator) {
     // To flush out bugs earlier, in DEBUG mode, check that all pages of the
     // memory are accessible by reading and writing one byte on each page.

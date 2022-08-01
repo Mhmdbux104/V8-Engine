@@ -43,12 +43,12 @@ class ObjectStartBitmapVerifier
 
  public:
   void Verify(RawHeap& heap) {
-#if DEBUG
+#ifdef DEBUG
     Traverse(heap);
 #endif  // DEBUG
   }
   void Verify(NormalPage& page) {
-#if DEBUG
+#ifdef DEBUG
     Traverse(page);
 #endif  // DEBUG
   }

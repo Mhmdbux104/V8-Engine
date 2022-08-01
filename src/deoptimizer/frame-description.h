@@ -24,7 +24,7 @@ namespace internal {
 class RegisterValues {
  public:
   intptr_t GetRegister(unsigned n) const {
-#if DEBUG
+#ifdef DEBUG
     // This convoluted DCHECK is needed to work around a gcc problem that
     // improperly detects an array bounds overflow in optimized debug builds
     // when using a plain DCHECK.

@@ -143,7 +143,7 @@ base::Optional<BailoutReason> InstructionSelector::SelectInstructions() {
     }
     EndBlock(RpoNumber::FromInt(block->rpo_number()));
   }
-#if DEBUG
+#ifdef DEBUG
   sequence()->ValidateSSA();
 #endif
   return base::nullopt;

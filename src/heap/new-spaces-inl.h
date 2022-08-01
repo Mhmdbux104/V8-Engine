@@ -62,7 +62,7 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin,
     int* out_max_aligned_size) {
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
-#if DEBUG
+#ifdef DEBUG
   VerifyTop();
 #endif  // DEBUG
 

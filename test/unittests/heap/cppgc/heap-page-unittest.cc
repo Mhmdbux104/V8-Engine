@@ -225,7 +225,7 @@ TEST_F(PageTest, LargePageCreationDestruction) {
   EXPECT_EQ(nullptr, backend->Lookup(page->PayloadStart()));
 }
 
-#if DEBUG
+#ifdef DEBUG
 TEST_F(PageTest, UnsweptPageDestruction) {
   RawHeap& heap = GetRawHeap();
   {

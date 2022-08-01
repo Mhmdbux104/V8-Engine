@@ -183,7 +183,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
 #undef ENTRY_TAG
     } tag_;
 
-#if DEBUG
+#ifdef DEBUG
     // Required by CheckAllElementsAreUnique().
     friend struct ConstantArraySlice;
 #endif
@@ -205,7 +205,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
     Entry& At(size_t index);
     const Entry& At(size_t index) const;
 
-#if DEBUG
+#ifdef DEBUG
     template <typename IsolateT>
     void CheckAllElementsAreUnique(IsolateT* isolate) const;
 #endif

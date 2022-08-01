@@ -150,7 +150,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
   void Analyze();
   void PushLoop(int loop_header, int loop_end);
 
-#if DEBUG
+#ifdef DEBUG
   bool ResumeJumpTargetsAreValid();
   bool ResumeJumpTargetLeavesResolveSuspendIds(
       int parent_offset,

@@ -702,7 +702,7 @@ base::Optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
 
 String::FlatContent String::GetFlatContent(
     const DisallowGarbageCollection& no_gc) {
-#if DEBUG
+#ifdef DEBUG
   // Check that this method is called only from the main thread.
   {
     Isolate* isolate;
@@ -1192,7 +1192,7 @@ const uint8_t* ExternalOneByteString::GetChars(
       // avoid this call.
       return reinterpret_cast<const uint8_t*>(res->cached_data());
     }
-#if DEBUG
+#ifdef DEBUG
     // Check that this method is called only from the main thread if we have an
     // uncached string with an uncacheable resource.
     {
@@ -1262,7 +1262,7 @@ const uint16_t* ExternalTwoByteString::GetChars(
       // avoid this call.
       return res->cached_data();
     }
-#if DEBUG
+#ifdef DEBUG
     // Check that this method is called only from the main thread if we have an
     // uncached string with an uncacheable resource.
     {

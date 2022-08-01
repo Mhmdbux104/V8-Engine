@@ -118,7 +118,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // Approximate amount of physical memory committed for this space.
   size_t CommittedPhysicalMemory() const override;
 
-#if DEBUG
+#ifdef DEBUG
   void VerifyCommittedPhysicalMemory() const;
 #endif  // DEBUG
 

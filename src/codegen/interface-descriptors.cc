@@ -125,7 +125,7 @@ bool CallInterfaceDescriptor::IsValidFloatParameterRegister(Register reg) {
 #endif
 }
 
-#if DEBUG
+#ifdef DEBUG
 template <typename DerivedDescriptor>
 void StaticCallInterfaceDescriptor<DerivedDescriptor>::Verify(
     CallInterfaceDescriptorData* data) {}

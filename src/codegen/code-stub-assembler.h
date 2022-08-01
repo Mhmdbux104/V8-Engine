@@ -1023,7 +1023,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   IntPtrConstant(higher_limit - lower_limit));
   }
 
-#if DEBUG
+#ifdef DEBUG
   void Bind(Label* label, AssemblerDebugInfo debug_info);
 #endif  // DEBUG
   void Bind(Label* label);

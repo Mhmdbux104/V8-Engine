@@ -1902,7 +1902,7 @@ class DictionaryElementsAccessor
 
   static void ValidateContents(JSObject holder, size_t length) {
     DisallowGarbageCollection no_gc;
-#if DEBUG
+#ifdef DEBUG
     DCHECK_EQ(holder.map().elements_kind(), DICTIONARY_ELEMENTS);
     if (!FLAG_enable_slow_asserts) return;
     ReadOnlyRoots roots = holder.GetReadOnlyRoots();
@@ -2156,7 +2156,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
   }
 
   static void ValidateContents(JSObject holder, size_t length) {
-#if DEBUG
+#ifdef DEBUG
     Isolate* isolate = holder.GetIsolate();
     Heap* heap = isolate->heap();
     FixedArrayBase elements = holder.elements();

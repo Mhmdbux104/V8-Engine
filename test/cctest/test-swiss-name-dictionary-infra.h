@@ -50,7 +50,7 @@ static const std::vector<int> capacities_for_slow_sanitizer_tests =
 // maximum capacities in debug mode.
 // TODO(v8:11330) Revisit this once the actual CSA/Torque versions are run by
 // the test suite, which will speed things up.
-#if DEBUG
+#ifdef DEBUG
 static const std::vector<int> capacities_for_slow_debug_tests = {4, 8, 16, 128,
                                                                  1024};
 #else

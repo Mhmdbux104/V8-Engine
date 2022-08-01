@@ -17,7 +17,7 @@ namespace v8 {
 namespace internal {
 
 void Object::VerifyApiCallResultType() {
-#if DEBUG
+#ifdef DEBUG
   if (IsSmi()) return;
   DCHECK(IsHeapObject());
   if (!(IsString() || IsSymbol() || IsJSReceiver() || IsHeapNumber() ||

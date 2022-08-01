@@ -1209,7 +1209,7 @@ void LiftoffAssembler::MoveToReturnLocations(
   // original state in case it is needed after the current instruction
   // (conditional branch).
   CacheState saved_state;
-#if DEBUG
+#ifdef DEBUG
   uint32_t saved_state_frozenness = cache_state_.frozen;
   cache_state_.frozen = 0;
 #endif
@@ -1265,7 +1265,7 @@ void LiftoffAssembler::MoveToReturnLocations(
     }
   }
   cache_state()->Steal(saved_state);
-#if DEBUG
+#ifdef DEBUG
   cache_state_.frozen = saved_state_frozenness;
 #endif
 }
@@ -1410,7 +1410,7 @@ std::ostream& operator<<(std::ostream& os, VarState slot) {
   UNREACHABLE();
 }
 
-#if DEBUG
+#ifdef DEBUG
 bool CheckCompatibleStackSlotTypes(ValueKind a, ValueKind b) {
   if (is_object_reference(a)) {
     // Since Liftoff doesn't do accurate type tracking (e.g. on loop back

@@ -10623,7 +10623,7 @@ std::unique_ptr<PersistentHandles> HandleScopeImplementer::DetachPersistent(
   do {
     block_start = blocks_.back();
     ph->blocks_.push_back(blocks_.back());
-#if DEBUG
+#ifdef DEBUG
     ph->ordered_blocks_.insert(blocks_.back());
 #endif
     blocks_.pop_back();

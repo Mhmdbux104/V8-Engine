@@ -23,7 +23,7 @@ void CodeObjectRegistry::RegisterNewlyAllocatedCodeObject(Address code) {
 void CodeObjectRegistry::ReinitializeFrom(std::vector<Address>&& code_objects) {
   base::RecursiveMutexGuard guard(&code_object_registry_mutex_);
 
-#if DEBUG
+#ifdef DEBUG
   Address last_start = kNullAddress;
   for (Address object_start : code_objects) {
     DCHECK_LT(last_start, object_start);

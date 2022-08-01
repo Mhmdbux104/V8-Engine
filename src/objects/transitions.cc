@@ -497,7 +497,7 @@ Map TransitionsAccessor::GetMigrationTarget() {
 // static
 void TransitionsAccessor::ReplaceTransitions(Isolate* isolate, Handle<Map> map,
                                              MaybeObject new_transitions) {
-#if DEBUG
+#ifdef DEBUG
   if (GetEncoding(isolate, map) == kFullTransitionArray) {
     CheckNewTransitionsAreConsistent(
         isolate, map, new_transitions->GetHeapObjectAssumeStrong());

@@ -1044,7 +1044,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   void Comment(const std::string& msg);
   void StaticAssert(Node* value, const char* source);
 
-#if DEBUG
+#ifdef DEBUG
   void Bind(RawMachineLabel* label, AssemblerDebugInfo info);
   void SetInitialDebugInformation(AssemblerDebugInfo info);
   void PrintCurrentBlock(std::ostream& os);

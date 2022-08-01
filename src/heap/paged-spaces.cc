@@ -257,7 +257,7 @@ void PagedSpaceBase::DecrementCommittedPhysicalMemory(size_t decrement_value) {
   DCHECK_GT(old_value, old_value - decrement_value);
 }
 
-#if DEBUG
+#ifdef DEBUG
 void PagedSpaceBase::VerifyCommittedPhysicalMemory() const {
   heap()->safepoint()->AssertActive();
   size_t size = 0;

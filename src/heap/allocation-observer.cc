@@ -11,7 +11,7 @@ namespace v8 {
 namespace internal {
 
 void AllocationCounter::AddAllocationObserver(AllocationObserver* observer) {
-#if DEBUG
+#ifdef DEBUG
   auto it = std::find_if(observers_.begin(), observers_.end(),
                          [observer](const AllocationObserverCounter& aoc) {
                            return aoc.observer_ == observer;
