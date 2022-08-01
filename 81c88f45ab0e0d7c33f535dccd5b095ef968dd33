@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "81c88f45ab0e0d7c33f535dccd5b095ef968dd33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3a7bb4_c9cd826b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T14:43:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "81c88f45ab0e0d7c33f535dccd5b095ef968dd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a414381_fdd697e6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-01T14:43:38Z",
+      "side": 1,
+      "message": "Alternatively, you can gate the call to `VisitMapPointer` behind `ShouldVisitMapPointer` like we for most other object visitation methods (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/objects-visiting-inl.h;drc\u003d8a59678b8335ae8c3fa237317aa8ae6cb281efa2;l\u003d134).",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 66
+      },
+      "revId": "81c88f45ab0e0d7c33f535dccd5b095ef968dd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
