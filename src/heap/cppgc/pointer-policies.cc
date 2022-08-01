@@ -66,7 +66,7 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
   } else {
     // Mixin case. Access the ObjectStartBitmap atomically since sweeping can be
     // in progress.
-    header = &base_page->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(ptr);
+    header = &base_page->ObjectHeaderFromInnerAddress(ptr);
     DCHECK_LE(header->ObjectStart(), ptr);
     DCHECK_GT(header->ObjectEnd(), ptr);
   }

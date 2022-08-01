@@ -23,11 +23,11 @@ size_t BaseObjectSizeTrait::GetObjectSizeForGarbageCollectedMixin(
     const void* address) {
   // `address` is guaranteed to be on a normal page because large object mixins
   // are not supported.
-  const auto& header =
+  const auto* header =
       BasePage::FromPayload(address)
-          ->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(address);
-  DCHECK(!header.IsLargeObject<AccessMode::kAtomic>());
-  return header.ObjectSize<AccessMode::kAtomic>();
+          ->TryObjectHeaderFromInnerAddress<AccessMode::kAtomic>(address);
+  DCHECK(!header->IsLargeObject<AccessMode::kAtomic>());
+  return header->ObjectSize<AccessMode::kAtomic>();
 }
 
 }  // namespace internal

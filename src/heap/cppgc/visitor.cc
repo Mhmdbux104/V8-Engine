@@ -81,7 +81,7 @@ void ConservativeTracingVisitor::TryTracePointerConservatively(
 
   DCHECK_EQ(&heap_, &page->heap());
 
-  auto* header = page->TryObjectHeaderFromInnerAddress(pointer);
+  auto* header = page->TryObjectHeaderFromInPageAddress(pointer);
 
   if (!header) return;
 

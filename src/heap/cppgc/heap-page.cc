@@ -94,21 +94,22 @@ size_t BasePage::AllocatedBytesAtLastGC() const {
                     : NormalPage::From(this)->AllocatedBytesAtLastGC();
 }
 
-HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
-    void* address) const {
-  return const_cast<HeapObjectHeader*>(
-      TryObjectHeaderFromInnerAddress(const_cast<const void*>(address)));
+HeapObjectHeader* BasePage::TryObjectHeaderFromInPageAddress(
+    void* in_page_address) const {
+  return const_cast<HeapObjectHeader*>(TryObjectHeaderFromInPageAddress(
+      const_cast<const void*>(in_page_address)));
 }
 
-const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
-    const void* address) const {
+const HeapObjectHeader* BasePage::TryObjectHeaderFromInPageAddress(
+    const void* in_page_address) const {
   if (is_large()) {
     if (!LargePage::From(this)->PayloadContains(
-            static_cast<ConstAddress>(address)))
+            static_cast<ConstAddress>(in_page_address)))
       return nullptr;
   } else {
     const NormalPage* normal_page = NormalPage::From(this);
-    if (!normal_page->PayloadContains(static_cast<ConstAddress>(address)))
+    if (!normal_page->PayloadContains(
+            static_cast<ConstAddress>(in_page_address)))
       return nullptr;
     // Check that the space has no linear allocation buffer.
     DCHECK(!NormalPageSpace::From(normal_page->space())
@@ -118,7 +119,7 @@ const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
 
   // |address| is on the heap, so we FromInnerAddress can get the header.
   const HeapObjectHeader* header =
-      ObjectHeaderFromInnerAddressImpl(this, address);
+      ObjectHeaderFromInnerAddressImpl(this, in_page_address);
   if (header->IsFree()) return nullptr;
   DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex());
   return header;
