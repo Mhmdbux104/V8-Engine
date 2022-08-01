@@ -16,6 +16,23 @@
       "message": "PTAL! I initially wanted to have a ConditionalThrow node, but the differences made the GenerateCode in the node looked like a spaggethi of ifs for each of the 4 cases. So I decided to use a single node for each of them instead.",
       "revId": "879aff4e3606d054d41eea3d2b1871a5cdf9eae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14dcff2c_5e5efd7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T08:51:56Z",
+      "side": 1,
+      "message": "PTAL!",
+      "revId": "879aff4e3606d054d41eea3d2b1871a5cdf9eae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
