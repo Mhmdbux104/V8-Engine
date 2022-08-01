@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d7ca932_a331774e",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-01T16:19:50Z",
+      "side": 1,
+      "message": "The trait itself is used from the concurrent marker [1]. We never have mixins there though, so we are fine in practice.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/heap/collection_support/heap_vector_backing.h;drc\u003dddce2fc4e67fd4500d29cbe5f4993b3fb8e4e2ba;bpv\u003d1;bpt\u003d1;l\u003d159?q\u003dBaseObjectSizeTrait\u0026ss\u003dchromium",
+      "parentUuid": "303bcf9e_64e5998b",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99a031b8_5bf1cb78",
         "filename": "src/heap/cppgc/trace-trait.cc",
         "patchSetId": 4
