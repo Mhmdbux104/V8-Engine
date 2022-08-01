@@ -295,6 +295,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d64ce42a_104e0350",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T15:19:40Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "476bfeeb_cb65bb51",
+      "range": {
+        "startLine": 328,
+        "startChar": 64,
+        "endLine": 328,
+        "endChar": 78
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88dfe74e_a024218e",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 1
@@ -353,6 +377,30 @@
       "side": 1,
       "message": "not a bad idea -- followup?",
       "parentUuid": "51e3bb90_c86ceac8",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 80
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77811de1_5cfb889e",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-01T15:19:40Z",
+      "side": 1,
+      "message": "Sg. Maybe add a TODO in line 564 so that we can remember. Since it is not urgent.",
+      "parentUuid": "8d3de8ec_c6ca7611",
       "range": {
         "startLine": 565,
         "startChar": 0,
