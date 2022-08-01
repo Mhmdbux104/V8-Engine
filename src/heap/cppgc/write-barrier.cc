@@ -170,9 +170,8 @@ void WriteBarrier::GenerationalBarrierForSourceObjectSlow(
 
   auto& heap = HeapBase::From(*heap_handle);
 
-  auto& object_header =
-      BasePage::FromInnerAddress(&heap, inner_pointer)
-          ->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(inner_pointer);
+  auto& object_header = BasePage::FromInnerAddress(&heap, inner_pointer)
+                            ->ObjectHeaderFromInnerAddress(inner_pointer);
 
   // Record the source object.
   heap.remembered_set().AddSourceObject(
