@@ -16,6 +16,80 @@
       "message": "PTAL!",
       "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a781eeb0_e76022fa",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T12:29:22Z",
+      "side": 1,
+      "message": "ToNameDescriptor (assuming torque auto-gens these descriptors). Similar below.",
+      "range": {
+        "startLine": 2277,
+        "startChar": 12,
+        "endLine": 2277,
+        "endChar": 36
+      },
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f64c971_5d048a03",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T12:29:22Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8da225_087ddcbb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T12:29:22Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0906de_023713ea",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-01T12:29:22Z",
+      "side": 1,
+      "message": "Oh I see, is there a name conflict with the ToString class? Hmm I wish we could solve that through overload resolution.",
+      "revId": "5e87b387ebcd9130caeaa4137552c9cc02b3783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
