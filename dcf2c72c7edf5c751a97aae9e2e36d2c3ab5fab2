@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8c5fe479_a9042c27",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdbc032_9ca6bd96",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b4af0a8b_884de115",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 1
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff28860_6d2d9571",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "true, it\u0027s left over from the old code. removed.",
+      "parentUuid": "d0d9826a_8cd9e604",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 80
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4001ed3_233ab083",
@@ -117,6 +165,30 @@
       "writtenOn": "2022-08-01T15:02:03Z",
       "side": 1,
       "message": "Should {node} be a ConstantNode here? Should we add a DCHECK?",
+      "range": {
+        "startLine": 227,
+        "startChar": 57,
+        "endLine": 227,
+        "endChar": 61
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab850bb8_7c753ff2",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "Nice idea, added.",
+      "parentUuid": "f4001ed3_233ab083",
       "range": {
         "startLine": 227,
         "startChar": 57,
@@ -150,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1d253e_3c5cd33e",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "Done as above.",
+      "parentUuid": "6aa2d6ab_5ab1c5e1",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 70
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f2de31c_e1ae18d4",
@@ -163,6 +259,30 @@
       "writtenOn": "2022-08-01T15:02:03Z",
       "side": 1,
       "message": "Why do we need SourceT here? Debugging?",
+      "range": {
+        "startLine": 328,
+        "startChar": 64,
+        "endLine": 328,
+        "endChar": 78
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476bfeeb_cb65bb51",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "No, this actually lets this function be reused for both registers and stack slots (since it\u0027s called by ContinueEmitMoveChain where chain start won\u0027t equal source)",
+      "parentUuid": "8f2de31c_e1ae18d4",
       "range": {
         "startLine": 328,
         "startChar": 64,
@@ -209,6 +329,30 @@
       "writtenOn": "2022-08-01T15:02:03Z",
       "side": 1,
       "message": "I think we invoke EmitBlockEndGapMoves for every block, right?\nShould we have ParallelMoveResolver objects as members of  MaglevCodeGeneratingNodeProcessor? So that we avoid re-allocating the vector and the maps. We would need a reset() call here.",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 80
+      },
+      "revId": "dcf2c72c7edf5c751a97aae9e2e36d2c3ab5fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3de8ec_c6ca7611",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-01T15:12:29Z",
+      "side": 1,
+      "message": "not a bad idea -- followup?",
+      "parentUuid": "51e3bb90_c86ceac8",
       "range": {
         "startLine": 565,
         "startChar": 0,
