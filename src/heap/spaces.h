@@ -320,7 +320,7 @@ class Page : public MemoryChunk {
   template <RememberedSetType remembered_set>
   void AssertNoTypedSlotsInFreeMemory(
       const TypedSlotSet::FreeRangesMap& ranges) {
-#if DEBUG
+#ifdef DEBUG
     TypedSlotSet* typed_slot_set = this->typed_slot_set<OLD_TO_OLD>();
     if (typed_slot_set != nullptr) {
       typed_slot_set->AssertNoInvalidSlots(ranges);
@@ -628,7 +628,7 @@ class SpaceWithLinearArea : public Space {
                                 AllocationOrigin origin,
                                 int* out_max_aligned_size) = 0;
 
-#if DEBUG
+#ifdef DEBUG
   V8_EXPORT_PRIVATE virtual void VerifyTop() const;
 #endif  // DEBUG
 

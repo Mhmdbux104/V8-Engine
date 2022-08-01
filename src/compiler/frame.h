@@ -117,7 +117,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
 
   void AlignSavedCalleeRegisterSlots(int alignment = kDoubleSize) {
     DCHECK(!frame_aligned_);
-#if DEBUG
+#ifdef DEBUG
     spill_slots_finished_ = true;
 #endif
     DCHECK(base::bits::IsPowerOfTwo(alignment));
@@ -129,7 +129,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
 
   void AllocateSavedCalleeRegisterSlots(int count) {
     DCHECK(!frame_aligned_);
-#if DEBUG
+#ifdef DEBUG
     spill_slots_finished_ = true;
 #endif
     slot_allocator_.AllocateUnaligned(count);
@@ -190,7 +190,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   AlignedSlotAllocator slot_allocator_;
   BitVector* allocated_registers_;
   BitVector* allocated_double_registers_;
-#if DEBUG
+#ifdef DEBUG
   bool spill_slots_finished_ = false;
   bool frame_aligned_ = false;
 #endif

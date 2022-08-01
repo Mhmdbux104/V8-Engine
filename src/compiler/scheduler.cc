@@ -703,7 +703,7 @@ class SpecialRPONumberer : public ZoneObject {
 
   // Print and verify the special reverse-post-order.
   void PrintAndVerifySpecialRPO() {
-#if DEBUG
+#ifdef DEBUG
     if (FLAG_trace_turbo_scheduler) PrintRPO();
     VerifySpecialRPO();
 #endif
@@ -1029,7 +1029,7 @@ class SpecialRPONumberer : public ZoneObject {
     }
   }
 
-#if DEBUG
+#ifdef DEBUG
   void PrintRPO() {
     StdoutStream os;
     os << "RPO with " << loops_.size() << " loops";
@@ -1461,7 +1461,7 @@ class ScheduleEarlyNodeVisitor {
     }
   }
 
-#if DEBUG
+#ifdef DEBUG
   bool InsideSameDominatorChain(BasicBlock* b1, BasicBlock* b2) {
     BasicBlock* dominator = BasicBlock::GetCommonDominator(b1, b2);
     return dominator == b1 || dominator == b2;

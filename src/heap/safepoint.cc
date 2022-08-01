@@ -372,7 +372,7 @@ void GlobalSafepoint::EnterGlobalSafepointScope(Isolate* initiator) {
     client.safepoint()->InitiateGlobalSafepointScope(initiator, &client);
   }
 
-#if DEBUG
+#ifdef DEBUG
   for (const PerClientSafepointData& client : clients) {
     DCHECK_EQ(client.isolate()->shared_isolate(), shared_isolate_);
     DCHECK(client.heap()->deserialization_complete());

@@ -94,7 +94,7 @@ TEST_F(UnifiedHeapTest, WriteBarrierV8ToCppReference) {
   EXPECT_EQ(0u, Wrappable::destructor_callcount);
 }
 
-#if DEBUG
+#ifdef DEBUG
 namespace {
 class Unreferenced : public cppgc::GarbageCollected<Unreferenced> {
  public:

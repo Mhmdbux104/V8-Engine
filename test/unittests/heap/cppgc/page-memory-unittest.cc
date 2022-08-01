@@ -64,7 +64,7 @@ TEST(PageMemoryTest, Construct) {
   EXPECT_EQ(dummy + kOverallSize - 1, page_memory.writeable_region().end());
 }
 
-#if DEBUG
+#ifdef DEBUG
 
 TEST(PageMemoryDeathTest, ConstructNonContainedRegions) {
   constexpr size_t kOverallSize = 17;

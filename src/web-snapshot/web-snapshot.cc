@@ -2253,7 +2253,7 @@ void WebSnapshotDeserializer::CollectBuiltinObjects() {
   // TODO(v8:11525): Look up the builtin objects from the global object.
   builtin_object_name_to_object_ =
       ObjectHashTable::New(isolate_, kBuiltinObjectCount);
-#if DEBUG
+#ifdef DEBUG
   int i = 0;
 #endif
   IterateBuiltinObjects([&](Handle<String> name, Handle<HeapObject> object) {
@@ -2263,7 +2263,7 @@ void WebSnapshotDeserializer::CollectBuiltinObjects() {
     // We preallocated the correct size, so the hash table doesn't grow.
     DCHECK_EQ(*new_builtin_object_name_to_object,
               *builtin_object_name_to_object_);
-#if DEBUG
+#ifdef DEBUG
     ++i;
 #endif
   });

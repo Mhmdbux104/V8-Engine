@@ -4098,7 +4098,7 @@ double Heap::MonotonicallyIncreasingTimeInMs() const {
          static_cast<double>(base::Time::kMillisecondsPerSecond);
 }
 
-#if DEBUG
+#ifdef DEBUG
 void Heap::VerifyNewSpaceTop() {
   if (!new_space()) return;
   new_space()->VerifyTop();
@@ -4579,7 +4579,7 @@ void Heap::Verify() {
 
   VerifyInvalidatedObjectSize();
 
-#if DEBUG
+#ifdef DEBUG
   VerifyCommittedPhysicalMemory();
 #endif  // DEBUG
 }

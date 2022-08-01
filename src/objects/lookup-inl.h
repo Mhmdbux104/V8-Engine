@@ -234,7 +234,7 @@ void LookupIterator::UpdateProtector(Isolate* isolate, Handle<Object> receiver,
   ReadOnlyRoots roots(isolate);
   bool maybe_protector = roots.IsNameForProtector(*name);
 
-#if DEBUG
+#ifdef DEBUG
   bool debug_maybe_protector =
       *name == roots.constructor_string() || *name == roots.next_string() ||
       *name == roots.resolve_string() || *name == roots.then_string() ||

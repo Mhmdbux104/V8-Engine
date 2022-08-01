@@ -262,7 +262,7 @@ void ProcessorImpl::DivideBurnikelZiegler(RWDigits Q, RWDigits R, Digits A,
     if (should_terminate()) return;
   }
   // 9. Return Q = [Q_(t-2), ..., Q_0] and R = R_0 * 2^(-sigma).
-#if DEBUG
+#ifdef DEBUG
   for (int i = 0; i < digit_shift; i++) {
     DCHECK(Ri[i] == 0);
   }

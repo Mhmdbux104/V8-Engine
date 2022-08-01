@@ -4773,7 +4773,7 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
   } else {
     Handle<Map> new_map;
     if (enable_setup_mode && PrototypeBenefitsFromNormalization(object)) {
-#if DEBUG
+#ifdef DEBUG
       Handle<Map> old_map = handle(object->map(isolate), isolate);
 #endif  // DEBUG
       // First normalize to ensure all JSFunctions are DATA_CONSTANT. Don't use

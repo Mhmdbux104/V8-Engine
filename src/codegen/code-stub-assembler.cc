@@ -1173,7 +1173,7 @@ TNode<BoolT> CodeStubAssembler::WordIsAligned(TNode<WordT> word,
                 Uint32Constant(static_cast<uint32_t>(alignment) - 1)));
 }
 
-#if DEBUG
+#ifdef DEBUG
 void CodeStubAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
   CodeAssembler::Bind(label, debug_info);
 }

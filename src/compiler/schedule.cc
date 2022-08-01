@@ -27,7 +27,7 @@ BasicBlock::BasicBlock(Zone* zone, Id id)
       nodes_(zone),
       successors_(zone),
       predecessors_(zone),
-#if DEBUG
+#ifdef DEBUG
       debug_info_(AssemblerDebugInfo(nullptr, nullptr, -1)),
 #endif
       id_(id) {
@@ -108,7 +108,7 @@ void BasicBlock::Print() { StdoutStream{} << *this << "\n"; }
 
 std::ostream& operator<<(std::ostream& os, const BasicBlock& block) {
   os << "id:" << block.id();
-#if DEBUG
+#ifdef DEBUG
   AssemblerDebugInfo info = block.debug_info();
   if (info.name) os << info;
   // Print predecessor blocks for better debugging.
@@ -223,7 +223,7 @@ void Schedule::AddGoto(BasicBlock* block, BasicBlock* succ) {
   AddSuccessor(block, succ);
 }
 
-#if DEBUG
+#ifdef DEBUG
 namespace {
 
 bool IsPotentiallyThrowingCall(IrOpcode::Value opcode) {

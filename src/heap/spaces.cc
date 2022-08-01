@@ -379,7 +379,7 @@ void SpaceWithLinearArea::MarkLabStartInitialized() {
   if (identity() == NEW_SPACE) {
     heap()->new_space()->MoveOriginalTopForward();
 
-#if DEBUG
+#ifdef DEBUG
     heap()->VerifyNewSpaceTop();
 #endif
   }
@@ -420,7 +420,7 @@ void SpaceWithLinearArea::InvokeAllocationObservers(
     }
     heap_->CreateFillerObjectAt(soon_object, static_cast<int>(size_in_bytes));
 
-#if DEBUG
+#ifdef DEBUG
     // Ensure that allocation_info_ isn't modified during one of the
     // AllocationObserver::Step methods.
     LinearAllocationArea saved_allocation_info = allocation_info_;
@@ -441,7 +441,7 @@ void SpaceWithLinearArea::InvokeAllocationObservers(
                      allocation_counter_.NextBytes());
 }
 
-#if DEBUG
+#ifdef DEBUG
 void SpaceWithLinearArea::VerifyTop() const {
   // Ensure validity of LAB: start <= top <= limit
   DCHECK_LE(allocation_info_.start(), allocation_info_.top());

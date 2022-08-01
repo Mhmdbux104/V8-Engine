@@ -144,14 +144,14 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
                                  Map migration_target);
   Map GetMigrationTarget();
 
-#if DEBUG || OBJECT_PRINT
+#if defined(DEBUG) || OBJECT_PRINT
   void PrintTransitions(std::ostream& os);
   static void PrintOneTransition(std::ostream& os, Name key, Map target);
   void PrintTransitionTree();
   void PrintTransitionTree(std::ostream& os, int level,
                            DisallowGarbageCollection* no_gc);
 #endif
-#if DEBUG
+#ifdef DEBUG
   static void CheckNewTransitionsAreConsistent(Isolate* isolate,
                                                Handle<Map> map,
                                                Object transitions);

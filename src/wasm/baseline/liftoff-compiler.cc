@@ -1035,7 +1035,7 @@ class LiftoffCompiler {
   void FinishFunction(FullDecoder* decoder) {
     if (DidAssemblerBailout(decoder)) return;
     __ AlignFrameSize();
-#if DEBUG
+#ifdef DEBUG
     int frame_size = __ GetTotalFrameSize();
 #endif
     for (OutOfLineCode& ool : out_of_line_code_) {

@@ -24,7 +24,7 @@ namespace bigint {
 namespace {
 
 void DcheckIntegerPartRange(Digits X, digit_t min, digit_t max) {
-#if DEBUG
+#ifdef DEBUG
   digit_t integer_part = X.msd();
   DCHECK(integer_part >= min);
   DCHECK(integer_part <= max);
@@ -332,7 +332,7 @@ void ProcessorImpl::DivideBarrett(RWDigits Q, RWDigits R, Digits A, Digits B) {
       int to_copy = std::min(qi_len, target.len());
       for (int j = 0; j < to_copy; j++) target[j] = Qi[j];
       for (int j = to_copy; j < target.len(); j++) target[j] = 0;
-#if DEBUG
+#ifdef DEBUG
       for (int j = to_copy; j < Qi.len(); j++) {
         DCHECK(Qi[j] == 0);
       }

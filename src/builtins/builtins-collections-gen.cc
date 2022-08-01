@@ -191,7 +191,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(
   {
     TNode<JSArray> initial_entries_jsarray =
         UncheckedCast<JSArray>(initial_entries);
-#if DEBUG
+#ifdef DEBUG
     CSA_DCHECK(this, IsFastJSArrayWithNoCustomIteration(
                          context, initial_entries_jsarray));
     TNode<Map> original_initial_entries_map = LoadMap(initial_entries_jsarray);
@@ -205,7 +205,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(
 
     if (variant == kMap || variant == kWeakMap) {
       BIND(&if_may_have_side_effects);
-#if DEBUG
+#ifdef DEBUG
       {
         // Check that add/set function has not been modified.
         Label if_not_modified(this), if_modified(this);
@@ -248,7 +248,7 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
   CSA_DCHECK(
       this, HasInitialCollectionPrototype(variant, native_context, collection));
 
-#if DEBUG
+#ifdef DEBUG
   TNode<Map> original_collection_map = LoadMap(CAST(collection));
   TNode<Map> original_fast_js_array_map = LoadMap(fast_jsarray);
 #endif
@@ -296,7 +296,7 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
     }
   }
   BIND(&exit);
-#if DEBUG
+#ifdef DEBUG
   CSA_DCHECK(this,
              TaggedEqual(original_collection_map, LoadMap(CAST(collection))));
   CSA_DCHECK(this,

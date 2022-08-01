@@ -7828,7 +7828,7 @@ var source =
 "    }\n" +
 "  }\n" +
 "\n" +
-"#if DEBUG\n" +
+"#ifdef DEBUG\n" +
 "  if (marray != chunks) {\n" +
 "    /* final element must have exactly exhausted chunk */\n" +
 "    if (element_size != 0)\n" +

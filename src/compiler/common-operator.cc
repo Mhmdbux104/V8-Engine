@@ -217,7 +217,7 @@ std::ostream& operator<<(std::ostream& os,
 SparseInputMask::InputIterator::InputIterator(
     SparseInputMask::BitMaskType bit_mask, Node* parent)
     : bit_mask_(bit_mask), parent_(parent), real_index_(0) {
-#if DEBUG
+#ifdef DEBUG
   if (bit_mask_ != SparseInputMask::kDenseBitMask) {
     DCHECK_EQ(base::bits::CountPopulation(bit_mask_) -
                   base::bits::CountPopulation(kEndMarker),
@@ -1383,7 +1383,7 @@ const Operator* CommonOperatorBuilder::StateValues(int arguments,
     }
   }
 
-#if DEBUG
+#ifdef DEBUG
   DCHECK(bitmask.IsDense() || bitmask.CountReal() == arguments);
 #endif
 
@@ -1397,7 +1397,7 @@ const Operator* CommonOperatorBuilder::StateValues(int arguments,
 
 const Operator* CommonOperatorBuilder::TypedStateValues(
     const ZoneVector<MachineType>* types, SparseInputMask bitmask) {
-#if DEBUG
+#ifdef DEBUG
   DCHECK(bitmask.IsDense() ||
          bitmask.CountReal() == static_cast<int>(types->size()));
 #endif

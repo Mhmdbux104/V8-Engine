@@ -565,7 +565,7 @@ void AdjustStackPointerForTailCall(
   }
 }
 
-#if DEBUG
+#ifdef DEBUG
 bool VerifyOutputOfAtomicPairInstr(ArmOperandConverter* converter,
                                    const Instruction* instr, Register low,
                                    Register high) {

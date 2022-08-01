@@ -725,7 +725,7 @@ class Heap {
 
   V8_EXPORT_PRIVATE double MonotonicallyIncreasingTimeInMs() const;
 
-#if DEBUG
+#ifdef DEBUG
   void VerifyNewSpaceTop();
 #endif  // DEBUG
 

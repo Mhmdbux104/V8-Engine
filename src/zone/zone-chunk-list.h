@@ -190,7 +190,7 @@ class ZoneChunkListIterator
   void Advance(int amount) {
     // Move forwards.
     DCHECK_GE(amount, 0);
-#if DEBUG
+#ifdef DEBUG
     ZoneChunkListIterator clone(*this);
     for (int i = 0; i < amount; ++i) {
       ++clone;
@@ -206,7 +206,7 @@ class ZoneChunkListIterator
       DCHECK(position_ == 0 || current_);
     }
 
-#if DEBUG
+#ifdef DEBUG
     DCHECK_EQ(clone, *this);
 #endif
   }

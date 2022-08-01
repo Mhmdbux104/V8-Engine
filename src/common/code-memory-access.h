@@ -85,7 +85,7 @@ class V8_NODISCARD RwxMemoryWriteScope {
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key_;
-#if DEBUG
+#ifdef DEBUG
   static bool pkey_initialized;
 #endif
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT

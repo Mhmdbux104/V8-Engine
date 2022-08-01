@@ -36,7 +36,7 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
   DCHECK_GE(offset, 0);
   DCHECK_IMPLIES(remembered_set_type_ != OLD_TO_OLD, offset > 0);
 
-#if DEBUG
+#ifdef DEBUG
   if (current_.is_live) {
     HeapObject object = HeapObject::FromAddress(current_.address);
     DCHECK_EQ(object.Size(), current_.size);

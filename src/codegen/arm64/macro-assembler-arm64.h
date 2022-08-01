@@ -17,7 +17,7 @@
 
 // Simulator specific helpers.
 #if USE_SIMULATOR
-#if DEBUG
+#ifdef DEBUG
 #define ASM_LOCATION(message) __ Debug("LOCATION: " message, __LINE__, NO_PARAM)
 #define ASM_LOCATION_IN_ASSEMBLER(message) \
   Debug("LOCATION: " message, __LINE__, NO_PARAM)
@@ -150,7 +150,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
  public:
   using TurboAssemblerBase::TurboAssemblerBase;
 
-#if DEBUG
+#ifdef DEBUG
   void set_allow_macro_instructions(bool value) {
     allow_macro_instructions_ = value;
   }
@@ -1489,7 +1489,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallPrintf(int arg_count = 0, const CPURegister* args = nullptr);
 
  private:
-#if DEBUG
+#ifdef DEBUG
   // Tell whether any of the macro instruction can be used. When false the
   // MacroAssembler will assert if a method which can emit a variable number
   // of instructions is called.
@@ -2169,7 +2169,7 @@ class V8_NODISCARD UseScratchRegisterScope {
   void Include(const CPURegList& list) { available_->Combine(list); }
   void IncludeFP(const CPURegList& list) { availablefp_->Combine(list); }
   void Exclude(const CPURegList& list) {
-#if DEBUG
+#ifdef DEBUG
     CPURegList copy(list);
     while (!copy.IsEmpty()) {
       const CPURegister& reg = copy.PopHighestIndex();
@@ -2179,7 +2179,7 @@ class V8_NODISCARD UseScratchRegisterScope {
     available_->Remove(list);
   }
   void ExcludeFP(const CPURegList& list) {
-#if DEBUG
+#ifdef DEBUG
     CPURegList copy(list);
     while (!copy.IsEmpty()) {
       const CPURegister& reg = copy.PopHighestIndex();

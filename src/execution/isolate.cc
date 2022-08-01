@@ -5767,7 +5767,7 @@ void Isolate::AttachToSharedIsolate() {
     shared_isolate_->global_safepoint()->AppendClient(this);
   }
 
-#if DEBUG
+#ifdef DEBUG
   attached_to_shared_isolate_ = true;
 #endif  // DEBUG
 }
@@ -5780,7 +5780,7 @@ void Isolate::DetachFromSharedIsolate() {
     shared_isolate_ = nullptr;
   }
 
-#if DEBUG
+#ifdef DEBUG
   attached_to_shared_isolate_ = false;
 #endif  // DEBUG
 }

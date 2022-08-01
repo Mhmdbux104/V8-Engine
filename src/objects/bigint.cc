@@ -192,7 +192,7 @@ MaybeHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate, int length,
   Handle<MutableBigInt> result =
       Cast(isolate->factory()->NewBigInt(length, allocation));
   result->initialize_bitfield(false, length);
-#if DEBUG
+#ifdef DEBUG
   result->InitializeDigits(length, 0xBF);
 #endif
   return result;
@@ -1003,7 +1003,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
                                             (string_size - needed_size));
     }
   }
-#if DEBUG
+#ifdef DEBUG
   // Verify that all characters have been written.
   DCHECK(result->length() == chars_written);
   DisallowGarbageCollection no_gc;

@@ -71,7 +71,7 @@ class ControlPathState {
                                                  : 0;
   }
 
-#if DEBUG
+#ifdef DEBUG
   bool BlocksAndStatesInvariant();
 #endif
 
@@ -187,7 +187,7 @@ void ControlPathState<NodeState, node_uniqueness>::ResetToCommonAncestor(
   SLOW_DCHECK(BlocksAndStatesInvariant());
 }
 
-#if DEBUG
+#ifdef DEBUG
 template <typename NodeState, NodeUniqueness node_uniqueness>
 bool ControlPathState<NodeState, node_uniqueness>::BlocksAndStatesInvariant() {
   PersistentMap<NodeWithPathDepth, NodeState> states_copy(states_);

@@ -2325,7 +2325,7 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
     if (result.result_tier == ExecutionTier::kLiftoff) {
       int index = result.func_index;
       int* slots = &module()->functions[index].feedback_slots;
-#if DEBUG
+#ifdef DEBUG
       int current_value = base::Relaxed_Load(slots);
       DCHECK(current_value == 0 ||
              current_value == result.feedback_vector_slots);

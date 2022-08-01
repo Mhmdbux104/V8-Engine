@@ -16,7 +16,7 @@ Frame::Frame(int fixed_frame_size_in_slots)
 }
 
 void Frame::AlignFrame(int alignment) {
-#if DEBUG
+#ifdef DEBUG
   spill_slots_finished_ = true;
   frame_aligned_ = true;
 #endif

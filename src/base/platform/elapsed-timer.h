@@ -48,7 +48,7 @@ class ElapsedTimer final {
     return !start_ticks_.IsNull();
   }
 
-#if DEBUG
+#ifdef DEBUG
   bool IsPaused() const { return paused_; }
 #endif
 

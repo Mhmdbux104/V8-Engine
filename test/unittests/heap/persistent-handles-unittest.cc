@@ -100,7 +100,7 @@ TEST_F(PersistentHandlesTest, Iterate) {
     ph = persistent_scope.Detach();
   }
 
-#if DEBUG
+#ifdef DEBUG
   CHECK(ph->Contains(verify_handle.location()));
 #else
   USE(verify_handle);

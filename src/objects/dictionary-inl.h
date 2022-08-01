@@ -45,7 +45,7 @@ Object Dictionary<Derived, Shape>::ValueAt(PtrComprCageBase cage_base,
 template <typename Derived, typename Shape>
 base::Optional<Object> Dictionary<Derived, Shape>::TryValueAt(
     InternalIndex entry) {
-#if DEBUG
+#ifdef DEBUG
   Isolate* isolate;
   GetIsolateFromHeapObject(*this, &isolate);
   DCHECK_NE(isolate, nullptr);

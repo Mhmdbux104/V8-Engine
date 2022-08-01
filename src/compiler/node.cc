@@ -422,8 +422,7 @@ void Node::RemoveUse(Use* use) {
   }
 }
 
-
-#if DEBUG
+#ifdef DEBUG
 void Node::Verify() {
   // Check basic validity of input data structures.
   fflush(stdout);

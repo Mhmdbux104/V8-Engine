@@ -267,7 +267,7 @@ class V8_NODISCARD ShouldBeZeroOnReturnScope final {
 Object StackGuard::HandleInterrupts() {
   TRACE_EVENT0("v8.execute", "V8.HandleInterrupts");
 
-#if DEBUG
+#ifdef DEBUG
   isolate_->heap()->VerifyNewSpaceTop();
 #endif
 

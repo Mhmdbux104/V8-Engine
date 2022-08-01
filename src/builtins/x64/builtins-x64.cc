@@ -4679,7 +4679,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ Cmp(Operand(rdi, 0), factory->the_hole_value());
   __ j(not_equal, &promote_scheduled_exception);
 
-#if DEBUG
+#ifdef DEBUG
   // Check if the function returned a valid JavaScript value.
   Label ok;
   Register return_value = rax;

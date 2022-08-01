@@ -658,7 +658,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   const std::vector<FileAndLine>& GetMacroSourcePositionStack() const;
 
   void Bind(Label* label);
-#if DEBUG
+#ifdef DEBUG
   void Bind(Label* label, AssemblerDebugInfo debug_info);
 #endif  // DEBUG
   void Goto(Label* label);
@@ -1402,7 +1402,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerVariable {
                                  MachineRepresentation rep);
   CodeAssemblerVariable(CodeAssembler* assembler, MachineRepresentation rep,
                         Node* initial_value);
-#if DEBUG
+#ifdef DEBUG
   CodeAssemblerVariable(CodeAssembler* assembler, AssemblerDebugInfo debug_info,
                         MachineRepresentation rep);
   CodeAssemblerVariable(CodeAssembler* assembler, AssemblerDebugInfo debug_info,
@@ -1437,7 +1437,7 @@ class TypedCodeAssemblerVariable : public CodeAssemblerVariable {
                               initial_value) {}
   explicit TypedCodeAssemblerVariable(CodeAssembler* assembler)
       : CodeAssemblerVariable(assembler, PhiMachineRepresentationOf<T>) {}
-#if DEBUG
+#ifdef DEBUG
   TypedCodeAssemblerVariable(AssemblerDebugInfo debug_info,
                              CodeAssembler* assembler)
       : CodeAssemblerVariable(assembler, debug_info,
@@ -1502,7 +1502,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerLabel {
   friend class CodeAssembler;
 
   void Bind();
-#if DEBUG
+#ifdef DEBUG
   void Bind(AssemblerDebugInfo debug_info);
 #endif  // DEBUG
   void UpdateVariablesAfterBind();
@@ -1606,7 +1606,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   const char* name() const { return name_; }
   int parameter_count() const;
 
-#if DEBUG
+#ifdef DEBUG
   void PrintCurrentBlock(std::ostream& os);
 #endif  // DEBUG
   bool InsideBlock();

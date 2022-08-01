@@ -523,7 +523,7 @@ char* ToStringFormatter::ProcessLevel(RecursionLevel* level, Digits chunk,
     if (processor_->should_terminate()) return out;
   }
   RightShift(right, right, level->leading_zero_shift_);
-#if DEBUG
+#ifdef DEBUG
   Digits left_test = left;
   left_test.Normalize();
   DCHECK(left_test.len() <= level->divisor_.len());
@@ -555,7 +555,7 @@ void ProcessorImpl::ToString(char* out, int* out_length, Digits X, int radix,
 // Factored out so that tests can call it.
 void ProcessorImpl::ToStringImpl(char* out, int* out_length, Digits X,
                                  int radix, bool sign, bool fast) {
-#if DEBUG
+#ifdef DEBUG
   for (int i = 0; i < *out_length; i++) out[i] = kStringZapValue;
 #endif
   ToStringFormatter formatter(X, radix, sign, out, *out_length, this);

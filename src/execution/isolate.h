@@ -2451,7 +2451,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       Nothing<ExternalPointerHandle>();
 #endif
 
-#if DEBUG
+#ifdef DEBUG
   // Set to true once during isolate initialization right when attaching to the
   // shared isolate. If there was no shared isolate given it will still be set
   // to true. After this point invocations of shared_isolate() are valid.

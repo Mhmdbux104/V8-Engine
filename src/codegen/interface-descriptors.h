@@ -489,7 +489,7 @@ class StaticCallInterfaceDescriptor : public CallInterfaceDescriptor {
   explicit StaticCallInterfaceDescriptor(CallDescriptors::Key key)
       : CallInterfaceDescriptor(key) {}
 
-#if DEBUG
+#ifdef DEBUG
   // Overwritten in DerivedDescriptor.
   static void Verify(CallInterfaceDescriptorData* data);
   // Verify that the CallInterfaceDescriptorData contains the default
@@ -1128,7 +1128,7 @@ class WriteBarrierDescriptor final
   static constexpr inline Register ValueRegister();
   static constexpr inline RegList ComputeSavedRegisters(
       Register object, Register slot_address = no_reg);
-#if DEBUG
+#ifdef DEBUG
   static void Verify(CallInterfaceDescriptorData* data);
 #endif
 };

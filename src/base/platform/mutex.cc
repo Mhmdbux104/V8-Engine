@@ -6,7 +6,7 @@
 
 #include <errno.h>
 
-#if DEBUG
+#ifdef DEBUG
 #include <unordered_set>
 #endif  // DEBUG
 
@@ -17,7 +17,7 @@
 namespace v8 {
 namespace base {
 
-#if DEBUG
+#ifdef DEBUG
 namespace {
 // Used for asserts to guarantee we are not re-locking a mutex on the same
 // thread. If this thread has only one held shared mutex (common case), we use

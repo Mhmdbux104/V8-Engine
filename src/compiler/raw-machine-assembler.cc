@@ -805,7 +805,7 @@ void RawMachineAssembler::Bind(RawMachineLabel* label) {
   current_block_->set_deferred(label->deferred_);
 }
 
-#if DEBUG
+#ifdef DEBUG
 void RawMachineAssembler::Bind(RawMachineLabel* label,
                                AssemblerDebugInfo info) {
   if (current_block_ != nullptr) {
@@ -868,7 +868,7 @@ Node* RawMachineAssembler::MakeNode(const Operator* op, int input_count,
 }
 
 RawMachineLabel::~RawMachineLabel() {
-#if DEBUG
+#ifdef DEBUG
   if (bound_ == used_) return;
   std::stringstream str;
   if (bound_) {
