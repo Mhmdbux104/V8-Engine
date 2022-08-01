@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc715e6_f5252d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-01T12:21:09Z",
+      "side": 1,
+      "message": "How does this work with Turbofan in generated code? AFAIR Turbofan doesn\u0027t support alignment. Does this require more work? What might help here is the --no-inline-new flag. This should disable the allocation fast path in Turbofan and force all allocations to go through the C++ slow path (where allocation alignment already works).\n\nI think it would also be good to check alignment in the heap verifier (probably doesn\u0027t work yet due to Turbofan but with --no-inline-new it should).\n\nI was thinking whether it\u0027s better to align HeapObject::Sizes and continue to use the unaligned code path for allocations instead of forcing alignment for the 8G cage. Some comments sound like this your goal as well, is this the case?\n",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8331d6b0_ee78aa24",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-01T12:21:09Z",
+      "side": 1,
+      "message": "Nit: stale?",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c324d2_1f9cb76d",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-01T12:21:09Z",
+      "side": 1,
+      "message": "AFAIU with the current implementation all objects need to aligned except for one_pointer_filler_map. Could we here just check for that particular map/object? All the other object should be properly aligned and can be handled by the already existing code.",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
