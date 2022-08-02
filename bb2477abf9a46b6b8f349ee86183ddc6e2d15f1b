@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97eaf12_2acfcf3a",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-02T11:02:01Z",
+      "side": 1,
+      "message": "It seems I\u0027m using the words \"compacting\" and \"defragmenting\" somewhat interchangeably in comments. Should I just use one of them, if so, which one?",
+      "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c652fc64_53875119",
         "filename": "src/sandbox/external-pointer-table.h",
         "patchSetId": 4
