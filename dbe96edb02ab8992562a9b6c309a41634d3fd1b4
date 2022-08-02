@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e8e766_d5642174",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T14:09:53Z",
+      "side": 1,
+      "message": "@saelo: Do we need to enable more flags here? Ideal would be if in the gn file, setting v8_enable_sandbox to true would also enable all implicit requirements, e.g. pointer compression. Instead of bailing out with an assert, WDYT?",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
