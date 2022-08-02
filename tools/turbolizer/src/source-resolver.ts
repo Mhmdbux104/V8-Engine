@@ -13,11 +13,15 @@ import { SequencePhase } from "./phases/sequence-phase";
 import { BytecodeOrigin } from "./origin";
 import { Source } from "./source";
 import { NodeLabel } from "./node-label";
-import { TurboshaftGraphPhase } from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
+import { TurboshaftCustomDataPhase } from "./phases/turboshaft-custom-data-phase";
+import {
+  TurboshaftCustomData,
+  TurboshaftGraphPhase
+} from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
 
 export type GenericPosition = SourcePosition | BytecodePosition;
-export type GenericPhase = GraphPhase | TurboshaftGraphPhase | DisassemblyPhase
-  | InstructionsPhase | SchedulePhase | SequencePhase;
+export type GenericPhase = GraphPhase | TurboshaftGraphPhase | TurboshaftCustomDataPhase
+  | DisassemblyPhase | InstructionsPhase | SchedulePhase | SequencePhase;
 
 export class SourceResolver {
   nodePositionMap: Array<GenericPosition>;
@@ -129,6 +133,7 @@ export class SourceResolver {
 
   public parsePhases(phasesJson): void {
     const nodeLabelMap = new Array<NodeLabel>();
+    const turboshaftCustomData = new TurboshaftCustomData();
     for (const [, genericPhase] of Object.entries<GenericPhase>(phasesJson)) {
       switch (genericPhase.type) {
         case PhaseType.Disassembly:
@@ -177,8 +182,15 @@ export class SourceResolver {
           const castedTurboshaftGraph = genericPhase as TurboshaftGraphPhase;
           const turboshaftGraphPhase = new TurboshaftGraphPhase(castedTurboshaftGraph.name,
             castedTurboshaftGraph.data);
+          turboshaftGraphPhase.customData = turboshaftCustomData.slice();
           this.phaseNames.set(turboshaftGraphPhase.name, this.phases.length);
           this.phases.push(turboshaftGraphPhase);
+          break;
+        case PhaseType.TurboshaftCustomData:
+          const castedCustomData = camelize(genericPhase) as TurboshaftCustomDataPhase;
+          const customDataPhase = new TurboshaftCustomDataPhase(castedCustomData.name,
+            castedCustomData.dataTarget, castedCustomData.data);
+          turboshaftCustomData.addCustomData(customDataPhase);
           break;
         default:
           throw "Unsupported phase type";
