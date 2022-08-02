@@ -118,6 +118,30 @@
       },
       "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f938f95_817d2cdb",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T15:09:21Z",
+      "side": 1,
+      "message": "And then we need for the off-builders a copy x64_no_sandbox...",
+      "parentUuid": "63630fd8_215c4903",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
