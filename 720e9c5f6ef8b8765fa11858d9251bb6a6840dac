@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679a5034_90925ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e311087f_ef06b9f6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "This is equivalent to `ref_object.type.is_object_reference()`, right? And that simpler predicate should be faster to check, so let\u0027s use that. You can add a dcheck if you wish:\n```\nDCHECK_EQ(ref_object.type.is_object_reference(), \n    IsSubtypeOf(ref_object.type, kWasmAnyRef, this-\u003emodule_) ||\n        IsSubtypeOf(ref_object.type, kWasmFuncRef, this-\u003emodule_) ||\n        IsSubtypeOf(ref_object.type, kWasmExternRef, this-\u003emodule_));\n```",
+      "range": {
+        "startLine": 3017,
+        "startChar": 18,
+        "endLine": 3019,
+        "endChar": 77
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09c75e1_03b50464",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "This distinction doesn\u0027t make sense: if we enter this branch, then `heap1.representation \u003d\u003d HeapType::kFunc`. Maybe you meant `DCHECK(IsHeapSubtypeOf(heap2, heap1, module2, module2))`?",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33158382_f49db948",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "...and externref? Looks like you\u0027ve discovered another \"list of all types\" that needs to be updated, in line 131.",
+      "range": {
+        "startLine": 215,
+        "startChar": 39,
+        "endLine": 215,
+        "endChar": 46
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I only removed the unions but not the intersections. Does that make sense or should I remove the intersections as well, although their result at least makes sense on a semantic level (e.g. `intersection(funcref, struct_type) -\u003e bottom`)?",
       "revId": "7af609f965d724c8a847e760e87ff648aeb20330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6475931b_9c6a7afe",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 0,
+      "message": "I believe it can happen that production code computes intersections of unrelated types, for unreachable parts of Turbofan IR graphs. So we should keep test coverage of that.",
+      "parentUuid": "1d7de21d_0bdabc49",
+      "revId": "7af609f965d724c8a847e760e87ff648aeb20330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

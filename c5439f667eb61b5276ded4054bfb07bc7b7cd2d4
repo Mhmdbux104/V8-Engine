@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "85424187_3981bbb5",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "Keeping DCHECKs here is totally fine, because they serve as documentation (and can possibly catch certain future bugs). It\u0027s preferred to use `DCHECK_EQ` and `DCHECK_NE` though, because they give more informative error messages when they fail: they\u0027ll print both sides, whereas `DCHECK(a \u003d\u003d b)` will only say \"condition failed\".",
+      "parentUuid": "82f02940_f933182d",
+      "revId": "c5439f667eb61b5276ded4054bfb07bc7b7cd2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2cab2af2_62343048",
@@ -54,6 +72,30 @@
       "writtenOn": "2022-08-02T10:22:33Z",
       "side": 1,
       "message": "I was tempted to change the parameter to `std::string_view` but then realized that it isn\u0027t really used anywhere in the V8 code base. Is there a decision against using `string_view` or is it just not used yet?",
+      "range": {
+        "startLine": 3910,
+        "startChar": 0,
+        "endLine": 3912,
+        "endChar": 0
+      },
+      "revId": "c5439f667eb61b5276ded4054bfb07bc7b7cd2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc368bb6_fe80d4c3",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-02T12:50:00Z",
+      "side": 1,
+      "message": "I think it\u0027s just not used yet. Whether it makes sense to introduce it should be the topic of a separate discussion (and maybe CL) :-)",
+      "parentUuid": "ff56ab78_285f7733",
       "range": {
         "startLine": 3910,
         "startChar": 0,
