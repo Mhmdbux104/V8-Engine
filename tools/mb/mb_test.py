@@ -5,8 +5,8 @@
 # found in the LICENSE file.
 """Tests for mb.py."""
 
+import io
 import json
-import StringIO
 import os
 import sys
 import unittest
@@ -17,7 +17,7 @@ import mb
 class FakeMBW(mb.MetaBuildWrapper):
 
   def __init__(self, win32=False):
-    super(FakeMBW, self).__init__()
+    super().__init__()
 
     # Override vars for test portability.
     if win32:
@@ -85,14 +85,14 @@ class FakeMBW(mb.MetaBuildWrapper):
   def RemoveFile(self, path):
     del self.files[path]
 
-  def RemoveDirectory(self, path):
-    self.rmdirs.append(path)
-    files_to_delete = [f for f in self.files if f.startswith(path)]
+  def RemoveDirectory(self, abs_path):
+    self.rmdirs.append(abs_path)
+    files_to_delete = [f for f in self.files if f.startswith(abs_path)]
     for f in files_to_delete:
       self.files[f] = None
 
 
-class FakeFile(object):
+class FakeFile:
 
   def __init__(self, files):
     self.name = '/tmp/file'
@@ -592,7 +592,7 @@ class UnitTest(unittest.TestCase):
   def test_help(self):
     orig_stdout = sys.stdout
     try:
-      sys.stdout = StringIO.StringIO()
+      sys.stdout = io.StringIO()
       self.assertRaises(SystemExit, self.check, ['-h'])
       self.assertRaises(SystemExit, self.check, ['help'])
       self.assertRaises(SystemExit, self.check, ['help', 'gen'])
