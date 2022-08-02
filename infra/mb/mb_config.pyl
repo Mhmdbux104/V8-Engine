@@ -72,6 +72,8 @@
       'V8 Linux64 - heap sandbox - debug - builder': 'debug_x64_heap_sandbox',
       'V8 Linux64 - internal snapshot - builder': 'release_x64_internal',
       'V8 Linux64 - debug - header includes - builder': 'debug_x64_header_includes',
+      'V8 Linux64 - no sandbox - debug builder': 'debug_x64_no_sandbox',
+      'V8 Linux64 - no sandbox - builder': 'release_x64_no_sandbox',
       'V8 Linux64 - shared - builder': 'release_x64_shared_verify_heap',
       'V8 Linux64 - verify csa - builder': 'release_x64_verify_csa',
       'V8 Linux64 - no wasm - builder': 'release_x64_webassembly_disabled',
@@ -228,6 +230,7 @@
           'release_simulate_arm64_pointer_compression',
       'v8_linux64_cppgc_non_default_dbg_ng': 'debug_x64_non_default_cppgc',
       'v8_linux64_dbg_ng': 'debug_x64_trybot',
+      'v8_linux64_no_sandbox_dbg_ng': 'debug_x64_trybot_no_sandbox',
       'v8_linux64_dict_tracking_dbg_ng': 'debug_x64_dict_tracking_trybot',
       'v8_linux64_disable_runtime_call_stats_rel_ng': 'release_x64_disable_runtime_call_stats',
       'v8_linux64_external_code_space_dbg_ng': 'debug_x64_external_code_space',
@@ -245,6 +248,7 @@
       'v8_linux64_perfetto_dbg_ng': 'debug_x64_perfetto',
       'v8_linux64_no_pointer_compression_rel_ng': 'release_x64_no_pointer_compression',
       'v8_linux64_rel_ng': 'release_x64_test_features_trybot',
+      'v8_linux64_no_sandbox_rel_ng': 'release_x64_test_features_trybot_no_sandbox',
       'v8_linux64_shared_compile_rel': 'release_x64_shared_verify_heap',
       'v8_linux64_single_generation_dbg_ng': 'debug_x64_single_generation',
       'v8_linux64_no_wasm_compile_rel': 'release_x64_webassembly_disabled',
@@ -548,10 +552,14 @@
       'release_bot', 'x64', 'v8_disable_pointer_compression'],
     'release_x64_reclient': [
       'release_bot_reclient', 'x64'],
+    'release_x64_no_sandbox': [
+      'release_bot_no_sandbox', 'x64', 'v8_disable_sandbox'],
     'release_x64_trybot': [
       'release_trybot', 'x64'],
     'release_x64_test_features_trybot': [
       'release_trybot', 'x64', 'v8_enable_test_features'],
+    'release_x64_test_features_trybot_no_sandbox': [
+      'release_trybot_no_sandbox', 'x64', 'v8_disable_sandbox', 'v8_enable_test_features'],
     'release_x64_tsan': [
       'release_bot', 'x64', 'tsan'],
     'release_x64_tsan_no_cm': [
@@ -607,10 +615,14 @@
       'debug_bot', 'x64', 'non_default_cppgc'],
     'debug_x64_perfetto': [
       'debug_bot', 'x64', 'perfetto'],
+    'debug_x64_no_sandbox': [
+      'debug_bot_no_sandbox', 'x64', 'v8_disable_sandbox'],
     'debug_x64_single_generation': [
       'debug_bot', 'x64', 'v8_enable_single_generation'],
     'debug_x64_trybot': [
       'debug_trybot', 'x64'],
+    'debug_x64_trybot_no_sandbox': [
+      'debug_trybot_no_sandbox', 'x64', 'v8_disable_sandbox'],
     'debug_x64_dict_tracking_trybot': [
       'debug_trybot', 'x64', 'v8_enable_dict_property_const_tracking'],
     'debug_x64_trybot_custom': [
@@ -722,13 +734,21 @@
     'debug_bot': {
       'mixins': [
         'debug', 'shared', 'goma', 'v8_enable_slow_dchecks',
-        'v8_optimized_debug', 'v8_enable_google_benchmark'],
+        'v8_optimized_debug', 'v8_enable_google_benchmark',
+        'v8_enable_sandbox'],
     },
 
     'debug_bot_no_goma': {
       'mixins': [
         'debug', 'shared', 'no_goma', 'v8_enable_slow_dchecks',
         'v8_optimized_debug'],
+    },
+
+    'debug_bot_no_sandbox': {
+      'mixins': [
+        'debug', 'shared', 'goma', 'v8_enable_slow_dchecks',
+        'v8_optimized_debug', 'v8_enable_google_benchmark',
+        'v8_disable_sandbox'],
     },
 
     'debug_trybot': {
@@ -837,11 +857,15 @@
     },
 
     'release_bot': {
-      'mixins': ['release', 'static', 'goma', 'v8_enable_google_benchmark'],
+      'mixins': ['release', 'static', 'goma', 'v8_enable_google_benchmark', 'v8_enable_sandbox'],
     },
 
     'release_bot_no_goma': {
       'mixins': ['release', 'static', 'no_goma'],
+    },
+
+    'release_bot_no_sandbox': {
+      'mixins': ['release', 'static', 'goma', 'v8_enable_google_benchmark', 'v8_disable_sandbox'],
     },
 
     'release_bot_reclient': {
@@ -850,6 +874,10 @@
 
     'release_trybot': {
       'mixins': ['release_bot', 'minimal_symbols', 'dcheck_always_on'],
+    },
+
+    'release_trybot_no_sandbox': {
+      'mixins': ['release_bot_no_sandbox', 'minimal_symbols', 'dcheck_always_on', 'v8_disable_sandbox'],
     },
 
     'official': {
@@ -940,6 +968,14 @@
 
     'v8_disable_runtime_call_stats': {
       'gn_args': 'v8_enable_runtime_call_stats=false',
+    },
+
+    'v8_disable_sandbox': {
+      'gn_args': 'v8_enable_sandbox=false',
+    },
+
+    'v8_enable_sandbox': {
+      'gn_args': 'v8_enable_sandbox=true',
     },
 
     'v8_enable_sandbox_future': {
