@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887653e3_a5eaf6a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T12:39:27Z",
+      "side": 1,
+      "message": "Thanks, generally looking fine, waiting for bots to turn green. Ping me when I can take another look.",
+      "revId": "3fedfe71156178c7707f65ed414f7007657920bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f66dc7_db0631f8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T12:39:27Z",
+      "side": 1,
+      "message": "debugging? Do you mean validation?",
+      "revId": "3fedfe71156178c7707f65ed414f7007657920bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6125b518_00b46dc2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T12:39:27Z",
+      "side": 1,
+      "message": "This can be dropped.",
+      "revId": "3fedfe71156178c7707f65ed414f7007657920bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

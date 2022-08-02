@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81227a7_c0bebc44",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T12:39:27Z",
+      "side": 1,
+      "message": "Thanks, this is starting to make sense. Can you put some of this in the CL description, in particular when we generated an error before, and when we do it now?",
+      "parentUuid": "facfa910_e58d7ba1",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b9e2f9_c995c866",
