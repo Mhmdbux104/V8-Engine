@@ -46,6 +46,30 @@
       },
       "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8345f8ea_62077600",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T15:02:39Z",
+      "side": 1,
+      "message": "Principally sg, I can\u0027t just not yet make sense of the trybot failures then, e.g.:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux_rel_ng/b8806939209079410305/overview should use the defaults + the new var setting, gn args here:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8806939209079410305/+/u/build/lookup_GN_args/gn_args\n\nYet, it runs into an assert.",
+      "parentUuid": "d6acae50_a47f3203",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
