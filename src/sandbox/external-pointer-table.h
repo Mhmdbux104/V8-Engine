@@ -84,12 +84,16 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // This method is atomic and can be called from background threads.
   inline Address Get(ExternalPointerHandle handle,
                      ExternalPointerTag tag) const;
+  inline Address Get(ExternalPointerHandle handle, ExternalPointerTag tag,
+                     AcquireLoadTag) const;
 
   // Sets the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
   inline void Set(ExternalPointerHandle handle, Address value,
                   ExternalPointerTag tag);
+  inline void Set(ExternalPointerHandle handle, Address value,
+                  ExternalPointerTag tag, ReleaseStoreTag);
 
   // Exchanges the entry referenced by the given handle with the given value,
   // returning the previous value. The same tag is applied both to decode the
@@ -98,6 +102,19 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // This method is atomic and can call be called from background threads.
   inline Address Exchange(ExternalPointerHandle handle, Address value,
                           ExternalPointerTag tag);
+  inline Address Exchange(ExternalPointerHandle handle, Address value,
+                          ExternalPointerTag tag, AcqRelAccessTag);
+
+  // Exchange the entry referenced by the given handle if the current entry is
+  // equal to |old_value|, otherwise don't overwrite the value. The previous
+  // entry is returned.
+  //
+  // This method is atomic and can call be called from background threads.
+  inline Address CompareAndSwap(ExternalPointerHandle handle, Address old_value,
+                                Address new_value, ExternalPointerTag tag);
+  inline Address CompareAndSwap(ExternalPointerHandle handle, Address old_value,
+                                Address new_value, ExternalPointerTag tag,
+                                AcqRelAccessTag);
 
   // Allocates a new entry in the external pointer table. The caller must
   // initialize the entry afterwards through set(). In particular, the caller is
@@ -187,6 +204,12 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     return base::Relaxed_Load(addr);
   }
 
+  // Atomically loads the value at the given index with acquire semantics.
+  inline Address load_atomic(uint32_t index, AcquireLoadTag) const {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    return base::Acquire_Load(addr);
+  }
+
   // Atomically stores the provided value at the given index.
   inline void store_atomic(uint32_t index, Address value) {
     lsan_record_ptr(index, value);
@@ -194,11 +217,47 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     base::Relaxed_Store(addr, value);
   }
 
+  // Atomically stores the provided value at the given index with release
+  // semantics.
+  inline void store_atomic(uint32_t index, Address value, ReleaseStoreTag) {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    base::Release_Store(addr, value);
+  }
+
   // Atomically exchanges the value at the given index with the provided value.
   inline Address exchange_atomic(uint32_t index, Address value) {
     lsan_record_ptr(index, value);
     auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
     return static_cast<Address>(base::Relaxed_AtomicExchange(addr, value));
+  }
+
+  // Atomically exchanges the value at the given index with the provided value
+  // with acquire-release semantics.
+  inline Address exchange_atomic(uint32_t index, Address value,
+                                 AcqRelAccessTag) {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    return static_cast<Address>(
+        base::AcquireRelease_AtomicExchange(addr, value));
+  }
+
+  // Atomically compares the value at the given index with |old_value| and
+  // overwrites it with |new_value| if they are equal. Returns the previously
+  // stored value at |index|.
+  inline Address compare_and_swap(uint32_t index, Address old_value,
+                                  Address new_value) {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    return static_cast<Address>(
+        base::Relaxed_CompareAndSwap(addr, old_value, new_value));
+  }
+
+  // Atomically compares the value at the given index with |old_value| and
+  // overwrites it with |new_value| if they are equal with acquire-release
+  // semantics. Returns the previously stored value at |index|.
+  inline Address compare_and_swap(uint32_t index, Address old_value,
+                                  Address new_value, AcqRelAccessTag) {
+    auto addr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+    return static_cast<Address>(
+        base::AcquireRelease_CompareAndSwap(addr, old_value, new_value));
   }
 
   static bool is_marked(Address entry) {
