@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c477d3_fd0cd37a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-02T10:45:48Z",
+      "side": 1,
+      "message": "This seems to not run for every major GC? At least when using the `gc` builtin, it doesn\u0027t seem to get here. Table compaction should be pretty cheap (shouldn\u0027t require additional memory for example), so we could probably run it on every major GC assuming the table is sufficiently fragmented. WDYT?",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a758f5ae_4b486c43",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-02T10:45:48Z",
+      "side": 1,
+      "message": "I think it needs to, since this may in theory happen on a background thread, and another thread could otherwise read the handle before the pointer table entry has been written if stores are reordered here?",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10a6100_ce49f186",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-02T10:45:48Z",
+      "side": 1,
+      "message": "See above",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
