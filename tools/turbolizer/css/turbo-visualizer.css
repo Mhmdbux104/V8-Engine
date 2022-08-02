@@ -792,3 +792,7 @@ svg.history-svg-container .history-item-record tspan:hover {
   fill: #606060;
   cursor: pointer;
 }
+
+svg.history-svg-container .current-history-item tspan {
+  font-weight: bold;
+}
