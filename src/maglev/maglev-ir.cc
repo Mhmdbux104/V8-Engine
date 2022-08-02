@@ -738,26 +738,6 @@ void Constant::PrintParams(std::ostream& os,
   os << "(" << object_ << ")";
 }
 
-void HasProperty::AllocateVreg(MaglevVregAllocationState* vreg_state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kKeyedHasIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(name(), D::GetRegisterParameter(D::kName));
-  DefineAsFixed(vreg_state, this, kReturnRegister0);
-}
-void HasProperty::GenerateCode(MaglevCodeGenState* code_gen_state,
-                               const ProcessingState& state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kKeyedHasIC>::type;
-  DCHECK_EQ(ToRegister(context()), kContextRegister);
-  DCHECK_EQ(ToRegister(object()), D::GetRegisterParameter(D::kReceiver));
-  DCHECK_EQ(ToRegister(name()), D::GetRegisterParameter(D::kName));
-  __ Move(D::GetRegisterParameter(D::kSlot),
-          TaggedIndex::FromIntptr(feedback().index()));
-  __ Move(D::GetRegisterParameter(D::kVector), feedback().vector);
-  __ CallBuiltin(Builtin::kKeyedHasIC);
-  code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
-}
-
 void InitialValue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // TODO(leszeks): Make this nicer.
   result().SetUnallocated(compiler::UnallocatedOperand::FIXED_SLOT,
@@ -2488,7 +2468,7 @@ void Construct::GenerateCode(MaglevCodeGenState* code_gen_state,
 
 void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-  DCHECK_EQ(descriptor.GetRegisterParameterCount(), num_args());
+  DCHECK_EQ(descriptor.GetRegisterParameterCount(), parameter_count());
   UseFixed(context(), kContextRegister);
   for (int i = 0; i < num_args(); i++) {
     UseFixed(arg(i), descriptor.GetRegisterParameter(i));
@@ -2497,6 +2477,20 @@ void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 }
 void CallBuiltin::GenerateCode(MaglevCodeGenState* code_gen_state,
                                const ProcessingState& state) {
+  if (has_feedback()) {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+    switch (slot_type()) {
+      case kTaggedIndex:
+        __ Move(descriptor.GetRegisterParameter(num_args()),
+                TaggedIndex::FromIntptr(feedback().index()));
+        break;
+      case kSmi:
+        __ Move(descriptor.GetRegisterParameter(num_args()),
+                Smi::FromInt(feedback().index()));
+        break;
+    }
+    __ Move(descriptor.GetRegisterParameter(num_args() + 1), feedback().vector);
+  }
   __ CallBuiltin(builtin());
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }

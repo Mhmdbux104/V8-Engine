@@ -282,10 +282,13 @@ class MaglevGraphBuilder {
     }
   }
 
+  template <typename... Args>
   CallBuiltin* BuildCallBuiltin(Builtin builtin,
-                                std::initializer_list<ValueNode*> inputs) {
+                                std::initializer_list<ValueNode*> inputs,
+                                Args&&... args) {
     CallBuiltin* call_builtin = CreateNewNode<CallBuiltin>(
-        inputs.size() + CallBuiltin::kFixedInputCount, builtin, GetContext());
+        inputs.size() + CallBuiltin::kFixedInputCount, builtin, GetContext(),
+        std::forward<Args>(args)...);
     int arg_index = 0;
     for (auto* input : inputs) {
       call_builtin->set_arg(arg_index++, input);

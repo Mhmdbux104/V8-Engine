@@ -130,7 +130,6 @@ class CompactInterpreterFrameState;
   V(CreateClosure)                \
   V(FastCreateClosure)            \
   V(CreateRegExpLiteral)          \
-  V(HasProperty)                  \
   V(InitialValue)                 \
   V(LoadTaggedField)              \
   V(LoadDoubleField)              \
@@ -1701,31 +1700,6 @@ class ToNumberOrNumeric : public FixedInputValueNodeT<2, ToNumberOrNumeric> {
   const Object::Conversion mode_;
 };
 
-class HasProperty : public FixedInputValueNodeT<3, HasProperty> {
-  using Base = FixedInputValueNodeT<3, HasProperty>;
-
- public:
-  explicit HasProperty(uint64_t bitfield,
-                       const compiler::FeedbackSource& feedback)
-      : Base(bitfield), feedback_(feedback) {}
-
-  // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties = OpProperties::JSCall();
-
-  Input& context() { return input(0); }
-  Input& object() { return input(1); }
-  Input& name() { return input(2); }
-
-  compiler::FeedbackSource feedback() const { return feedback_; }
-
-  void AllocateVreg(MaglevVregAllocationState*);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
- private:
-  const compiler::FeedbackSource feedback_;
-};
-
 class ToObject : public FixedInputValueNodeT<2, ToObject> {
   using Base = FixedInputValueNodeT<2, ToObject>;
 
@@ -2805,6 +2779,8 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   using Base = ValueNodeT<CallBuiltin>;
 
  public:
+  enum FeedbackSlotType { kTaggedIndex, kSmi };
+
   // We assume the context as fixed input.
   static constexpr int kContextIndex = 0;
   static constexpr int kFixedInputCount = 1;
@@ -2816,6 +2792,20 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
     set_input(kContextIndex, context);
   }
 
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  // WARNING: This assumes that the last registers in the builtin descriptor are
+  // kSlot and kVector in this order.
+  CallBuiltin(uint64_t bitfield, Builtin builtin, ValueNode* context,
+              const compiler::FeedbackSource& feedback,
+              FeedbackSlotType slot_type = kTaggedIndex)
+      : Base(bitfield),
+        builtin_(builtin),
+        feedback_(feedback),
+        slot_type_(slot_type) {
+    set_input(kContextIndex, context);
+  }
+
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   Builtin builtin() const { return builtin_; }
@@ -2823,10 +2813,24 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   Input& context() { return input(kContextIndex); }
   const Input& context() const { return input(kContextIndex); }
 
+  bool has_feedback() const { return feedback_.has_value(); }
+  compiler::FeedbackSource feedback() const { return feedback_.value(); }
+  FeedbackSlotType slot_type() const {
+    DCHECK(has_feedback());
+    return slot_type_;
+  }
+
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
+  }
+
+  int parameter_count() {
+    if (has_feedback()) {
+      return num_args() + 2;
+    }
+    return num_args();
   }
 
   void AllocateVreg(MaglevVregAllocationState*);
@@ -2835,6 +2839,8 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
 
  private:
   Builtin builtin_;
+  const std::optional<compiler::FeedbackSource> feedback_;
+  const FeedbackSlotType slot_type_ = kTaggedIndex;
 };
 
 class CallRuntime : public ValueNodeT<CallRuntime> {
