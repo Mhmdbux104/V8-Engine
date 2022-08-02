@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aca9c1f_a1a3a485",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-02T10:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4e83b7_8a9ea528",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "a9093f27463d91d52b474353cc8867c58169407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606d4ab8_deae66b9",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-28T14:31:29Z",
       "side": 1,
       "message": "nit: This still has 4-space indent.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 80
+      },
+      "revId": "a9093f27463d91d52b474353cc8867c58169407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520d18e5_fa7f59f1",
+        "filename": "tools/clusterfuzz/trials/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-02T10:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606d4ab8_deae66b9",
       "range": {
         "startLine": 44,
         "startChar": 14,
