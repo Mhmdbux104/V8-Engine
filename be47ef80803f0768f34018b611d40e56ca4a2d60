@@ -16,6 +16,86 @@
       "message": "PTAL",
       "revId": "be47ef80803f0768f34018b611d40e56ca4a2d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8ed924_cbb3e2b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-02T12:26:23Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "be47ef80803f0768f34018b611d40e56ca4a2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3d2a21_c3c91527",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-02T12:26:23Z",
+      "side": 1,
+      "message": "Here and below: \n  DCHECK(IsAligned(address(), kSystemPointerSize));\n\nAnother approach to consider is to ensure that all the allocations in the shared space are kSystemPointerSize-aligned which will allow us to put external pointer slots at aligned offsets and thus at aligned addresses in memory.",
+      "revId": "be47ef80803f0768f34018b611d40e56ca4a2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c735b485_570b3e5c",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-02T12:26:23Z",
+      "side": 1,
+      "message": "Sandboxed",
+      "range": {
+        "startLine": 328,
+        "startChar": 50,
+        "endLine": 328,
+        "endChar": 58
+      },
+      "revId": "be47ef80803f0768f34018b611d40e56ca4a2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ecdac0_8dca8f75",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-02T12:26:23Z",
+      "side": 1,
+      "message": "How about using V8_INLINE to force it?",
+      "range": {
+        "startLine": 329,
+        "startChar": 36,
+        "endLine": 329,
+        "endChar": 44
+      },
+      "revId": "be47ef80803f0768f34018b611d40e56ca4a2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
