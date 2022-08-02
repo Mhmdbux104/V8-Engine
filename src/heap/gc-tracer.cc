@@ -78,6 +78,7 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
     case INCREMENTAL_MARK_COMPACTOR:
       return (short_name) ? "ms" : "Mark-sweep";
     case MINOR_MARK_COMPACTOR:
+    case INCREMENTAL_MINOR_MARK_COMPACTOR:
       return (short_name) ? "mmc" : "Minor Mark-Compact";
     case START:
       return (short_name) ? "st" : "Start";
@@ -257,6 +258,9 @@ void GCTracer::UpdateCurrentEvent(GarbageCollectionReason gc_reason,
 void GCTracer::StartCycle(GarbageCollector collector,
                           GarbageCollectionReason gc_reason,
                           const char* collector_reason, MarkingType marking) {
+  fprintf(stderr,
+          "GCTracer::StartCycle: At entry, young_gc_while_full_gc_=%d\n",
+          young_gc_while_full_gc_);
   // We cannot start a new cycle while there's another one in its atomic pause.
   DCHECK_NE(Event::State::ATOMIC, current_.state);
   // We cannot start a new cycle while a young generation GC cycle has
@@ -264,10 +268,12 @@ void GCTracer::StartCycle(GarbageCollector collector,
   DCHECK(!young_gc_while_full_gc_);
 
   young_gc_while_full_gc_ = current_.state != Event::State::NOT_RUNNING;
+  fprintf(stderr, "GCTracer::StartCycle: Set young_gc_while_full_gc_=%d\n",
+          young_gc_while_full_gc_);
 
-  DCHECK_IMPLIES(young_gc_while_full_gc_,
-                 Heap::IsYoungGenerationCollector(collector) &&
-                     !Event::IsYoungGenerationEvent(current_.type));
+  // DCHECK_IMPLIES(young_gc_while_full_gc_, // removing for now, LB
+  //                Heap::IsYoungGenerationCollector(collector) &&
+  //                    !Event::IsYoungGenerationEvent(current_.type));
 
   Event::Type type;
   switch (collector) {
@@ -275,7 +281,9 @@ void GCTracer::StartCycle(GarbageCollector collector,
       type = Event::SCAVENGER;
       break;
     case GarbageCollector::MINOR_MARK_COMPACTOR:
-      type = Event::MINOR_MARK_COMPACTOR;
+      type = marking == MarkingType::kIncremental
+                 ? Event::INCREMENTAL_MINOR_MARK_COMPACTOR
+                 : Event::MINOR_MARK_COMPACTOR;
       break;
     case GarbageCollector::MARK_COMPACTOR:
       type = marking == MarkingType::kIncremental
@@ -302,7 +310,7 @@ void GCTracer::StartCycle(GarbageCollector collector,
       break;
     case MarkingType::kIncremental:
       // The current event will be updated later.
-      DCHECK(!Heap::IsYoungGenerationCollector(collector));
+      // DCHECK(!Heap::IsYoungGenerationCollector(collector));
       DCHECK(!IsInObservablePause());
       break;
   }
@@ -451,6 +459,9 @@ void GCTracer::StopAtomicPause() {
 }
 
 void GCTracer::StopCycle(GarbageCollector collector) {
+  fprintf(stderr,
+          "GCTracer::StopCycle(): At entry, young_gc_while_full_gc_=%d\n",
+          young_gc_while_full_gc_);
   DCHECK_EQ(Event::State::SWEEPING, current_.state);
   current_.state = Event::State::NOT_RUNNING;
 
@@ -465,6 +476,10 @@ void GCTracer::StopCycle(GarbageCollector collector) {
     if (young_gc_while_full_gc_) {
       std::swap(current_, previous_);
       young_gc_while_full_gc_ = false;
+      fprintf(stderr,
+              "GCTracer::StopCycle: Set young_gc_while_full_gc_=%d [i.e. was "
+              "interrupted]\n",
+              young_gc_while_full_gc_);
     }
   } else {
     ReportFullCycleToRecorder();
