@@ -6,8 +6,17 @@
 
 #include "src/libplatform/delayed-task-queue.h"
 
+#ifdef V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/base/platform/memory-protection-key.h"
+#endif
+
 namespace v8 {
 namespace platform {
+
+#ifdef V8_HAS_PKU_JIT_WRITE_PROTECT
+thread_local bool DefaultWorkerThreadsTaskRunner::is_pku_thread_initialized_ =
+    false;
+#endif
 
 DefaultWorkerThreadsTaskRunner::DefaultWorkerThreadsTaskRunner(
     uint32_t thread_pool_size, TimeFunction time_function)
@@ -70,6 +79,20 @@ DefaultWorkerThreadsTaskRunner::WorkerThread::~WorkerThread() { Join(); }
 
 void DefaultWorkerThreadsTaskRunner::WorkerThread::Run() {
   while (std::unique_ptr<Task> task = runner_->GetNext()) {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+    // printf("Permission is %d, initialized is %s.\n",
+    // base::MemoryProtectionKey::GetKeyPermission(), is_pku_thread_initialized_
+    // ? "true" : "false");
+    if (!is_pku_thread_initialized_) {
+      if (base::MemoryProtectionKey::IsSupported() &&
+          base::MemoryProtectionKey::GetKeyPermission() ==
+              base::MemoryProtectionKey::kDisableAccess) {
+        base::MemoryProtectionKey::SetPermissionsForKey(
+            base::MemoryProtectionKey::kDisableWrite);
+      }
+      is_pku_thread_initialized_ = true;
+    }
+#endif
     task->Run();
   }
 }
