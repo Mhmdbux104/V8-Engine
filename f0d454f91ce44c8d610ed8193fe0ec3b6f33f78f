@@ -16,6 +16,23 @@
       "message": "Hi all\nI\u0027m so sorry. I have just noticed I had carelessly missed the co-author info since the patchset55(https://chromium-review.googlesource.com/c/v8/v8/+/3736732). The other 4 co-authors had also paid a lot effort for this work. It\u0027s my fault that I\u0027m afraid we need to revert this CL and reland it, adding their info into it. Sorry for the touble I brought to all of you.  I will take care in the future. Sorry again.",
       "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52975fd7_b496a078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-08-02T07:28:51Z",
+      "side": 1,
+      "message": "Hi all reviewers, it\u0027s our fault that we missed the co-author info during our committing process for https://chromium-review.googlesource.com/c/v8/v8/+/3736732. When committing changes from patchset54 to patchset55, the lines of the other 4 co-authors were carelessly removed. \nThe porting was carried out by a mentorship project of the Linux Foundation (https://mentorship.lfx.linuxfoundation.org/project/2021e650-c533-4671-afed-bf87c089af09), 3 of the co-authors are our mentee\u0027s, they had made great effort to this work. V8 is amazing and we all had learn a lot from it. \nTo make up what Yahan and I have missed, we\u0027d like to revert this change and reland it with their names added. Sorry for the big trouble we had brought to all of you reviewers. We will take care in the future. ",
+      "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
