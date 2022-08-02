@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c069dc46_63271dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T11:47:22Z",
+      "side": 1,
+      "message": "I can rubber-stamp, but someone who knows the platforms better should also take a look.",
+      "revId": "bfb9e077bd793a50dc5c035b7ca70d0266ea4853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
