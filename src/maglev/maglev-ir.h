@@ -118,6 +118,7 @@ class CompactInterpreterFrameState;
 
 #define VALUE_NODE_LIST(V)        \
   V(Call)                         \
+  V(CallBuiltin)                  \
   V(CallRuntime)                  \
   V(Construct)                    \
   V(CreateEmptyArrayLiteral)      \
@@ -2798,6 +2799,42 @@ class Construct : public ValueNodeT<Construct> {
   void AllocateVreg(MaglevVregAllocationState*);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class CallBuiltin : public ValueNodeT<CallBuiltin> {
+  using Base = ValueNodeT<CallBuiltin>;
+
+ public:
+  // We assume the context as fixed input.
+  static constexpr int kContextIndex = 0;
+  static constexpr int kFixedInputCount = 1;
+
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  CallBuiltin(uint64_t bitfield, Builtin builtin, ValueNode* context)
+      : Base(bitfield), builtin_(builtin) {
+    set_input(kContextIndex, context);
+  }
+
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  Builtin builtin() const { return builtin_; }
+
+  Input& context() { return input(kContextIndex); }
+  const Input& context() const { return input(kContextIndex); }
+
+  int num_args() const { return input_count() - kFixedInputCount; }
+  Input& arg(int i) { return input(i + kFixedInputCount); }
+  void set_arg(int i, ValueNode* node) {
+    set_input(i + kFixedInputCount, node);
+  }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  Builtin builtin_;
 };
 
 class CallRuntime : public ValueNodeT<CallRuntime> {

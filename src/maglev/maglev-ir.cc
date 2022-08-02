@@ -2486,6 +2486,25 @@ void Construct::GenerateCode(MaglevCodeGenState* code_gen_state,
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }
 
+void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+  DCHECK_EQ(descriptor.GetRegisterParameterCount(), num_args());
+  UseFixed(context(), kContextRegister);
+  for (int i = 0; i < num_args(); i++) {
+    UseFixed(arg(i), descriptor.GetRegisterParameter(i));
+  }
+  DefineAsFixed(vreg_state, this, kReturnRegister0);
+}
+void CallBuiltin::GenerateCode(MaglevCodeGenState* code_gen_state,
+                               const ProcessingState& state) {
+  __ CallBuiltin(builtin());
+  code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
+}
+void CallBuiltin::PrintParams(std::ostream& os,
+                              MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << Builtins::name(builtin()) << ")";
+}
+
 void CallRuntime::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(context(), kContextRegister);
   for (int i = 0; i < num_args(); i++) {

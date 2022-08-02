@@ -228,6 +228,7 @@ class MaglevGraphVerifier {
         CheckValueInputIs(node, 1, ValueRepresentation::kFloat64);
         break;
       case Opcode::kCall:
+      case Opcode::kCallBuiltin:
       case Opcode::kCallRuntime:
       case Opcode::kConstruct:
       case Opcode::kPhi:
