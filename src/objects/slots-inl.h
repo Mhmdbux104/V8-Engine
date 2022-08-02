@@ -168,6 +168,20 @@ void ExternalPointerSlot::init(Isolate* isolate, Address value,
   store(isolate, value, tag);
 }
 
+void ExternalPointerSlot::Release_Init(Isolate* isolate, Address value,
+                                       ExternalPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
+    ExternalPointerHandle handle = table.Allocate();
+    table.Set(handle, value, tag);
+    Release_Store_handle(handle);
+    return;
+  }
+#endif  // V8_ENABLE_SANDBOX
+  Release_Store(isolate, value, tag);
+}
+
 #ifdef V8_ENABLE_SANDBOX
 ExternalPointerHandle ExternalPointerSlot::load_handle() const {
   return base::Memory<ExternalPointerHandle>(address());
@@ -175,6 +189,15 @@ ExternalPointerHandle ExternalPointerSlot::load_handle() const {
 
 void ExternalPointerSlot::store_handle(ExternalPointerHandle handle) const {
   base::Memory<ExternalPointerHandle>(address()) = handle;
+}
+
+ExternalPointerHandle ExternalPointerSlot::Acquire_Load_handle() const {
+  return base::AsAtomic32::Acquire_Load(handle_location());
+}
+
+void ExternalPointerSlot::Release_Store_handle(
+    ExternalPointerHandle handle) const {
+  base::AsAtomic32::Release_Store(handle_location(), handle);
 }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -200,6 +223,75 @@ void ExternalPointerSlot::store(Isolate* isolate, Address value,
   }
 #endif  // V8_ENABLE_SANDBOX
   WriteMaybeUnalignedValue<Address>(address(), value);
+}
+
+Address ExternalPointerSlot::Acquire_Load(const Isolate* isolate,
+                                          ExternalPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    const ExternalPointerTable& table =
+        GetExternalPointerTableForTag(isolate, tag);
+    return table.Get(Acquire_Load_handle(), tag, kAcquireLoad);
+  }
+#endif                                           // V8_ENABLE_SANDBOX
+  DCHECK_EQ(address() % kSystemPointerSize, 0);  // Check alignment.
+  return base::AsAtomicPointer::Acquire_Load(Unsandboxed_location(tag));
+}
+
+void ExternalPointerSlot::Release_Store(Isolate* isolate, Address value,
+                                        ExternalPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
+    table.Set(Acquire_Load_handle(), value, tag, kReleaseStore);
+    return;
+  }
+#endif
+  DCHECK_EQ(address() % kSystemPointerSize, 0);  // Check alignment.
+  base::AsAtomicPointer::Release_Store(Unsandboxed_location(tag), value);
+}
+
+Address ExternalPointerSlot::AcquireRelease_Exchange(Isolate* isolate,
+                                                     Address value,
+                                                     ExternalPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
+    return table.Exchange(Acquire_Load_handle(), value, tag, kAcqRelAccess);
+  }
+#endif
+  DCHECK_EQ(address() % kSystemPointerSize, 0);  // Check alignment.
+  return base::AsAtomicPointer::AcquireRelease_Swap(Unsandboxed_location(tag),
+                                                    value);
+}
+
+Address ExternalPointerSlot::AcquireRelease_CompareAndSwap(
+    Isolate* isolate, Address old_value, Address new_value,
+    ExternalPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  if (IsSandboxedExternalPointerType(tag)) {
+    ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
+    return table.CompareAndSwap(Acquire_Load_handle(), old_value, new_value,
+                                tag, kAcqRelAccess);
+  }
+#endif
+  DCHECK_EQ(address() % kSystemPointerSize, 0);  // Check alignment.
+  return base::AsAtomicPointer::AcquireRelease_CompareAndSwap(
+      Unsandboxed_location(tag), old_value, new_value);
+}
+
+ExternalPointerHandle* ExternalPointerSlot::handle_location() const {
+  return reinterpret_cast<ExternalPointerHandle*>(address());
+}
+
+Address* ExternalPointerSlot::Unsandboxed_location(
+    ExternalPointerTag tag) const {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  UNREACHABLE();
+#else
+  DCHECK(!IsSandboxedExternalPointerType(tag));
+  return reinterpret_cast<Address*>(address());
+#endif
 }
 
 #ifdef V8_ENABLE_SANDBOX

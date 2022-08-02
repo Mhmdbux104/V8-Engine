@@ -131,6 +131,12 @@ inline Atomic32 Relaxed_AtomicExchange(volatile Atomic32* ptr,
                                        std::memory_order_relaxed);
 }
 
+inline Atomic32 AcquireRelease_AtomicExchange(volatile Atomic32* ptr,
+                                              Atomic32 new_value) {
+  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
+                                       std::memory_order_acq_rel);
+}
+
 inline Atomic32 SeqCst_AtomicExchange(volatile Atomic32* ptr,
                                       Atomic32 new_value) {
   return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
@@ -272,6 +278,12 @@ inline Atomic64 Relaxed_AtomicExchange(volatile Atomic64* ptr,
                                        Atomic64 new_value) {
   return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
                                        std::memory_order_relaxed);
+}
+
+inline Atomic64 AcquireRelease_AtomicExchange(volatile Atomic64* ptr,
+                                              Atomic64 new_value) {
+  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
+                                       std::memory_order_acq_rel);
 }
 
 inline Atomic64 SeqCst_AtomicExchange(volatile Atomic64* ptr,

@@ -95,6 +95,18 @@ Address ExternalPointerTable::Get(ExternalPointerHandle handle,
   return entry & ~tag;
 }
 
+Address ExternalPointerTable::Get(ExternalPointerHandle handle,
+                                  ExternalPointerTag tag,
+                                  AcquireLoadTag) const {
+  uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_LT(index, capacity_);
+
+  Address entry = load_atomic(index, kAcquireLoad);
+  DCHECK(!is_free(entry));
+
+  return entry & ~tag;
+}
+
 void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
                                ExternalPointerTag tag) {
   DCHECK_NE(kNullExternalPointerHandle, handle);
@@ -107,6 +119,18 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   store_atomic(index, value | tag);
 }
 
+void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
+                               ExternalPointerTag tag, ReleaseStoreTag) {
+  DCHECK_NE(kNullExternalPointerHandle, handle);
+  DCHECK_EQ(0, value & kExternalPointerTagMask);
+  DCHECK(is_marked(tag));
+
+  uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_LT(index, capacity_);
+
+  store_atomic(index, value | tag, kReleaseStore);
+}
+
 Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
                                        Address value, ExternalPointerTag tag) {
   DCHECK_NE(kNullExternalPointerHandle, handle);
@@ -117,6 +141,57 @@ Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
   DCHECK_LT(index, capacity_);
 
   Address entry = exchange_atomic(index, value | tag);
+  DCHECK(!is_free(entry));
+  return entry & ~tag;
+}
+
+Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
+                                       Address value, ExternalPointerTag tag,
+                                       AcqRelAccessTag) {
+  DCHECK_NE(kNullExternalPointerHandle, handle);
+  DCHECK_EQ(0, value & kExternalPointerTagMask);
+  DCHECK(is_marked(tag));
+
+  uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_LT(index, capacity_);
+
+  Address entry = exchange_atomic(index, value | tag, kAcqRelAccess);
+  DCHECK(!is_free(entry));
+  return entry & ~tag;
+}
+
+Address ExternalPointerTable::CompareAndSwap(ExternalPointerHandle handle,
+                                             Address old_value,
+                                             Address new_value,
+                                             ExternalPointerTag tag) {
+  DCHECK_NE(kNullExternalPointerHandle, handle);
+  DCHECK_EQ(0, old_value & kExternalPointerTagMask);
+  DCHECK_EQ(0, new_value & kExternalPointerTagMask);
+  DCHECK(is_marked(tag));
+
+  uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_LT(index, capacity_);
+
+  Address entry = compare_and_swap(index, old_value | tag, new_value | tag);
+  DCHECK(!is_free(entry));
+  return entry & ~tag;
+}
+
+Address ExternalPointerTable::CompareAndSwap(ExternalPointerHandle handle,
+                                             Address old_value,
+                                             Address new_value,
+                                             ExternalPointerTag tag,
+                                             AcqRelAccessTag) {
+  DCHECK_NE(kNullExternalPointerHandle, handle);
+  DCHECK_EQ(0, old_value & kExternalPointerTagMask);
+  DCHECK_EQ(0, new_value & kExternalPointerTagMask);
+  DCHECK(is_marked(tag));
+
+  uint32_t index = handle >> kExternalPointerIndexShift;
+  DCHECK_LT(index, capacity_);
+
+  Address entry =
+      compare_and_swap(index, old_value | tag, new_value | tag, kAcqRelAccess);
   DCHECK(!is_free(entry));
   return entry & ~tag;
 }

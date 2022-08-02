@@ -291,8 +291,12 @@ class ExternalPointerSlot
  public:
   ExternalPointerSlot() : SlotBase(kNullAddress) {}
   explicit ExternalPointerSlot(Address ptr) : SlotBase(ptr) {}
+  explicit ExternalPointerSlot(const ExternalPointer_t* ptr)
+      : SlotBase(reinterpret_cast<Address>(ptr)) {}
 
   inline void init(Isolate* isolate, Address value, ExternalPointerTag tag);
+  inline void Release_Init(Isolate* isolate, Address value,
+                           ExternalPointerTag tag);
 
 #ifdef V8_ENABLE_SANDBOX
   // When the external pointer is sandboxed, its slot stores a handle to an
@@ -301,12 +305,33 @@ class ExternalPointerSlot
   // the real pointer.
   inline ExternalPointerHandle load_handle() const;
   inline void store_handle(ExternalPointerHandle handle) const;
+
+  inline ExternalPointerHandle Acquire_Load_handle() const;
+  inline void Release_Store_handle(ExternalPointerHandle handle) const;
 #endif  // V8_ENABLE_SANDBOX
 
   inline Address load(const Isolate* isolate, ExternalPointerTag tag);
   inline void store(Isolate* isolate, Address value, ExternalPointerTag tag);
 
+  inline Address Acquire_Load(const Isolate* isolate, ExternalPointerTag tag);
+  inline void Release_Store(Isolate* isolate, Address value,
+                            ExternalPointerTag tag);
+  inline Address AcquireRelease_Exchange(Isolate* isolate, Address value,
+                                         ExternalPointerTag tag);
+  inline Address AcquireRelease_CompareAndSwap(Isolate* isolate,
+                                               Address old_value,
+                                               Address new_value,
+                                               ExternalPointerTag tag);
+
  private:
+  inline ExternalPointerHandle* handle_location() const;
+  // The compiler might not be able to evaluate IsAndboxedExternalPointerType()
+  // at compile time due to lack of inlining. In that case location() would
+  // return an ExternalPointer_t* (aka. uint32_t* when
+  // V8_SANDBOXED_EXTERNAL_POINTERS is set). This method should only be used to
+  // get the Address of unsandboxed external pointers.
+  inline Address* Unsandboxed_location(ExternalPointerTag tag) const;
+
 #ifdef V8_ENABLE_SANDBOX
   inline const ExternalPointerTable& GetExternalPointerTableForTag(
       const Isolate* isolate, ExternalPointerTag tag);
