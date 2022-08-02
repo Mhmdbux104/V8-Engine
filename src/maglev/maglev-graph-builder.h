@@ -299,6 +299,45 @@ class MaglevGraphBuilder {
     return AddNode(call_builtin);
   }
 
+  // Checks if a call descriptor {Descriptor} has a named parameter
+  // {kFeedbackVector}.
+  template <typename Descriptor, typename = void>
+  struct HasFeedbackVectorParameter : std::false_type {};
+  template <typename Descriptor>
+  struct HasFeedbackVectorParameter<
+      Descriptor, decltype(Descriptor::kFeedbackVector, void())>
+      : std::true_type {};
+
+  // Checks if a call descriptor {Descriptor} has a named parameter {kVector}.
+  template <typename Descriptor, typename = void>
+  struct HasVectorParameter : std::false_type {};
+  template <typename Descriptor>
+  struct HasVectorParameter<Descriptor, decltype(Descriptor::kVector, void())>
+      : std::true_type {};
+
+  template <Builtin kBuiltin>
+  CallBuiltin* BuildCallBuiltin(
+      std::initializer_list<ValueNode*> inputs,
+      compiler::FeedbackSource& feedback,
+      CallBuiltin::FeedbackSlotType slot_type = CallBuiltin::kTaggedIndex) {
+    CallBuiltin* call_builtin = BuildCallBuiltin<kBuiltin>(inputs);
+    call_builtin->set_feedback(feedback, slot_type);
+#ifdef DEBUG
+    using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
+    int slot_index = call_builtin->num_args(Descriptor::HasContextParameter());
+    int vector_index = slot_index + 1;
+    DCHECK_EQ(slot_index, Descriptor::kSlot);
+    // The builtin has either a kFeedbackVector or kVector parameter.
+    if constexpr (HasFeedbackVectorParameter<Descriptor>::value) {
+      DCHECK_EQ(vector_index, Descriptor::kFeedbackVector);
+    } else {
+      DCHECK(HasVectorParameter<Descriptor>::value);
+      DCHECK_EQ(vector_index, Descriptor::kVector);
+    }
+#endif  // DEBUG
+    return call_builtin;
+  }
+
   CallRuntime* BuildCallRuntime(Runtime::FunctionId function_id,
                                 std::initializer_list<ValueNode*> inputs) {
     CallRuntime* call_runtime = CreateNewNode<CallRuntime>(
