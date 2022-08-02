@@ -5786,15 +5786,23 @@ void Isolate::DetachFromSharedIsolate() {
 }
 
 #ifdef V8_COMPRESS_POINTERS
+void Isolate::MarkWaiterQueueNodeExternalPointer() {
+  if (waiter_queue_node_external_pointer_ != kNullExternalPointerHandle) {
+    shared_external_pointer_table().Mark(
+        waiter_queue_node_external_pointer_,
+        reinterpret_cast<Address>(&waiter_queue_node_external_pointer_));
+  }
+}
+
 ExternalPointerHandle
 Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(Address node) {
   DCHECK_NE(kNullAddress, node);
   ExternalPointerHandle handle;
-  if (waiter_queue_node_external_pointer_.IsJust()) {
-    handle = waiter_queue_node_external_pointer_.FromJust();
+  if (waiter_queue_node_external_pointer_ != kNullExternalPointerHandle) {
+    handle = waiter_queue_node_external_pointer_;
   } else {
-    handle = shared_external_pointer_table().Allocate();
-    waiter_queue_node_external_pointer_ = Just(handle);
+    handle = shared_external_pointer_table().AllocateEntry();
+    waiter_queue_node_external_pointer_ = handle;
   }
   DCHECK_NE(0, handle);
   shared_external_pointer_table().Set(handle, node, kWaiterQueueNodeTag);

@@ -41,8 +41,9 @@ V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
 #ifdef V8_ENABLE_SANDBOX
   if (IsSandboxedExternalPointerType(tag)) {
     ExternalPointerTable& table = GetExternalPointerTable<tag>(isolate);
-    ExternalPointerHandle handle = table.Allocate();
+    ExternalPointerHandle handle = table.AllocateEntry();
     table.Set(handle, value, tag);
+    // TODO(saelo) this probably needs to be a ReleaseStore?
     base::Memory<ExternalPointerHandle>(field_address) = handle;
     return;
   }
