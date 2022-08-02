@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59602555_44ed5de0",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-02T14:25:41Z",
+      "side": 1,
+      "message": "Probably not hard! Just wanted to use fancy C++! 😄\nIn any case, the GCC bot did not like it. I will remove this and consider only kVector.\nI will add a TODO for a follow up cleanup CL renaming all kFeedbackVector to kVector.",
+      "parentUuid": "4b4c4369_0e2684f7",
+      "range": {
+        "startLine": 308,
+        "startChar": 39,
+        "endLine": 308,
+        "endChar": 54
+      },
+      "revId": "a5c2f2d6472de5db36b861ea7bb1f1831050f810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3662ae48_bb4c3cdb",
@@ -54,6 +78,54 @@
       "writtenOn": "2022-08-02T14:02:53Z",
       "side": 1,
       "message": "add a short comment here that this is checking for kSlot + kVector/kFeedbackVector",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 12
+      },
+      "revId": "a5c2f2d6472de5db36b861ea7bb1f1831050f810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59b2fb3_c80aabbb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-02T14:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3662ae48_bb4c3cdb",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 12
+      },
+      "revId": "a5c2f2d6472de5db36b861ea7bb1f1831050f810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2851ac74_e992dd3e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-02T14:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3662ae48_bb4c3cdb",
       "range": {
         "startLine": 325,
         "startChar": 7,
@@ -87,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fafe47_3dd06461",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-02T14:25:41Z",
+      "side": 1,
+      "message": "Doing\n```\n  DCHECK_EQ(descriptor.GetRegisterParameterCount(),\n            num_args(has_context) + (has_feedback() ? 2 : 0));\n```\nSo we can cover both cases.",
+      "parentUuid": "698eb894_e0995552",
+      "range": {
+        "startLine": 2496,
+        "startChar": 2,
+        "endLine": 2496,
+        "endChar": 11
+      },
+      "revId": "a5c2f2d6472de5db36b861ea7bb1f1831050f810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d222d3_77c43705",
@@ -100,6 +196,30 @@
       "writtenOn": "2022-08-02T14:02:53Z",
       "side": 1,
       "message": "this is getting a bit confusing with num_args + register_count + input_count. Is there better naming we could use here?",
+      "range": {
+        "startLine": 2855,
+        "startChar": 6,
+        "endLine": 2855,
+        "endChar": 20
+      },
+      "revId": "a5c2f2d6472de5db36b861ea7bb1f1831050f810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25023af3_3a5a3d4c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-02T14:25:41Z",
+      "side": 1,
+      "message": "If I do the DCHECK of the previous comment, I don\u0027t need this function anymore! Removed.",
+      "parentUuid": "09d222d3_77c43705",
       "range": {
         "startLine": 2855,
         "startChar": 6,
