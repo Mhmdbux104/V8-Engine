@@ -123,6 +123,7 @@ class CompressedPointer final {
     CPPGC_DCHECK(!ptr || ptr == kSentinelPointer ||
                  (base & kGigaCageMask) ==
                      (reinterpret_cast<uintptr_t>(ptr) & kGigaCageMask));
+    CPPGC_DCHECK(reinterpret_cast<uintptr_t>(ptr) != 0xcdcdcdcdcdcdcdcd);
 
     const auto uptr = reinterpret_cast<uintptr_t>(ptr);
     // Shift the pointer by one and truncate.
@@ -135,6 +136,7 @@ class CompressedPointer final {
 
   static V8_INLINE void* Decompress(IntegralType ptr) {
     CPPGC_DCHECK(CageBaseGlobal::IsSet());
+    CPPGC_DCHECK(ptr != 0xcdcdcdcd);
     const uintptr_t base = CageBaseGlobal::Get();
     // Treat compressed pointer as signed and cast it to uint64_t, which will
     // sign-extend it. Then, shift the result by one. It's important to shift
