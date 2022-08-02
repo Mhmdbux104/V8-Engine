@@ -2224,11 +2224,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeaps() {
         // Custom marking for the external pointer table entry used to hold
         // client Isolates' WaiterQueueNode, which is used by JS mutexes and
         // condition variables.
-        ExternalPointerHandle waiter_queue_ext;
-        if (client->GetWaiterQueueNodeExternalPointer().To(&waiter_queue_ext)) {
-          uint32_t index = waiter_queue_ext >> kExternalPointerIndexShift;
-          client->shared_external_pointer_table().Mark(index);
-        }
+        client->MarkWaiterQueueNodeExternalPointer();
 #endif  // V8_COMPRESS_POINTERS
       });
 }
@@ -2886,6 +2882,9 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_SWEEP_EXTERNAL_POINTER_TABLE);
+    // External pointer table sweeping needs to happen before evacuating live
+    // objects as it may perform table compaction, which requires objects to
+    // still be at the same location as during marking.
     isolate()->external_pointer_table().Sweep(isolate());
     if (isolate()->owns_shareable_data()) {
       isolate()->shared_external_pointer_table().Sweep(isolate());
