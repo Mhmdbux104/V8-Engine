@@ -306,6 +306,11 @@ class ExternalPointerSlot
   inline Address load(const Isolate* isolate, ExternalPointerTag tag);
   inline void store(Isolate* isolate, Address value, ExternalPointerTag tag);
 
+  // Helper methods to use when serializing objects with external pointer slots.
+  using Content = ExternalPointer_t;
+  inline Content GetAndClearContentForSerialization();
+  inline void RestoreContentAfterSerialization(Content content);
+
  private:
 #ifdef V8_ENABLE_SANDBOX
   inline const ExternalPointerTable& GetExternalPointerTableForTag(
