@@ -852,7 +852,12 @@ void Heap::CreateInitialObjects() {
   set_number_string_cache(*factory->NewFixedArray(
       kInitialNumberStringCacheSize * 2, AllocationType::kOld));
 
-  set_basic_block_profiling_data(roots.empty_array_list());
+  if (FLAG_turbo_profiling) {
+    set_basic_block_profiling_data(
+        *factory->NewArrayList(Builtins::kBuiltinCount, AllocationType::kOld));
+  } else {
+    set_basic_block_profiling_data(roots.empty_array_list());
+  }
 
   // Allocate cache for string split and regexp-multiple.
   set_string_split_cache(*factory->NewFixedArray(
