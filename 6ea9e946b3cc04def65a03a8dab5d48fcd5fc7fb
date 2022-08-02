@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971f2c23_dc0a7459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T08:59:02Z",
+      "side": 1,
+      "message": "Meta-comment: A completely different approach would be to not generate any error messages at all during streaming compilation, but just set a boolean error field. When all bytes are received, we can just re-run validation over the whole module. This would ensure that we always get a consistent error message, and it would simplify quite some offset tracking in the streaming decoder, which AFAICT is only there for error reporting.",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96167b88_0fa5f089",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2718,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T08:59:02Z",
+      "side": 1,
+      "message": "Should we rename this, because \"Finish\" does not always apply any more?",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af71761_b3ef36af",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T08:59:02Z",
+      "side": 1,
+      "message": "If multiple functions have validation errors, we would get multiple reports now, right?\n\nMaybe it\u0027s easier to split the new functionality (setting error state and cancelling compilation, but doing nothing else) into a new method?",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b9e2f9_c995c866",
+        "filename": "test/mjsunit/regress/wasm/regress-956771b.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T08:59:02Z",
+      "side": 1,
+      "message": "Why is the indentation so weird?",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
