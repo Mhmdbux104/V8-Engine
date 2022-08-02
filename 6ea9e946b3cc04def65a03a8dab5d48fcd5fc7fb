@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efef7579_a74ed611",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2718,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-02T10:12:33Z",
+      "side": 1,
+      "message": "I don\u0027t think the \"Finish\" part of this function changed much. It just does not trigger the error generation anymore if the error happened during function decoding.\nOther than that, compilation is still finished the same as before with the `CancelCompilation`, metrics still get collected the same, and the stream never got canceled anyways in this function, but by the return value of the StreamingProcessor.\n\nIf you can think of a better name for this function, I can change it, but I don\u0027t think the current name is bad.",
+      "parentUuid": "96167b88_0fa5f089",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af71761_b3ef36af",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dff6cf2_409b9e70",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-02T10:12:33Z",
+      "side": 1,
+      "message": "No, the stream aborts after the first error. This is done in `ProcessFunctionBody` by returning `false`.\n\nI think with the new code we really just delay error generation. By calling `SetError`, the CompilationResultCallback gets called with the `kFailedCompilation` event, which triggers a re-validation of the module to produce the correct error message.\n\nWe could add a new function to set the error and cancel compilation, but we would always have to make the distinction between errors in functions and errors in sections anyways, so I\u0027m not sure it would help a lot. What\u0027s annoying is that `SetError` has to be called before `CancelCompilation`. I think that makes the code a bit more ugly.",
+      "parentUuid": "2af71761_b3ef36af",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b9e2f9_c995c866",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-08-02T08:59:02Z",
       "side": 1,
       "message": "Why is the indentation so weird?",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88034a00_af347aa3",
+        "filename": "test/mjsunit/regress/wasm/regress-956771b.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-02T10:12:33Z",
+      "side": 1,
+      "message": "Hmm, clang-format did that I guess...",
+      "parentUuid": "e7b9e2f9_c995c866",
       "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
