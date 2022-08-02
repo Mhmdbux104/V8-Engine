@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c3086b5_781f8d56",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-02T12:17:22Z",
+      "side": 1,
+      "message": "Now I move the initialization back to `init/v8.cc`, and I try to reset the permission in each thread with check `is_pku_thread_initialized_`.\nDo you think it\u0027s a better way to solve this issue?\nPlease see details in `libplatform/default-worker-threads-task-runner.cc\n`.",
+      "parentUuid": "349626e7_96f5b630",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abac537d_35b33157",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 8
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "If that\u0027s the case then I think `SamplerManager::DoSample(...)` is a better place for resetting PKU permissions to `kDisableWrite`.",
       "parentUuid": "1130dc79_b3f9bedb",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 80
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fd0c0a_229ace18",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-02T12:17:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddd0f57_7cb5f389",
       "range": {
         "startLine": 388,
         "startChar": 4,
