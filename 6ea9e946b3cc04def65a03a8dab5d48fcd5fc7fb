@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d488918_1cc7adf0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T10:57:05Z",
+      "side": 1,
+      "message": "`ProcessFunctionBody` never returns `false` any more after this CL, so I don\u0027t see what prevents multiple errors to be reported.\n\nThanks for pointing me to the synchronous re-validation for generating the error message, I was not aware that we are already doing this!\nIn that case, I am not sure any more what this CL is actually trying to fix. Can you elaborate?",
+      "parentUuid": "4dff6cf2_409b9e70",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7b9e2f9_c995c866",
         "filename": "test/mjsunit/regress/wasm/regress-956771b.js",
         "patchSetId": 3
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Hmm, clang-format did that I guess...",
       "parentUuid": "e7b9e2f9_c995c866",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34ff680_e3990b5a",
+        "filename": "test/mjsunit/regress/wasm/regress-956771b.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T10:57:05Z",
+      "side": 1,
+      "message": "Re-applying clang-format locally fixes this. Can you do this on your side?",
+      "parentUuid": "88034a00_af347aa3",
       "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
