@@ -24,6 +24,7 @@
 #include "src/heap/base/stack.h"
 #include "src/heap/cppgc-js/cpp-marking-state.h"
 #include "src/heap/cppgc-js/cpp-snapshot.h"
+#include "src/heap/cppgc-js/unified-heap-marking-state-inl.h"
 #include "src/heap/cppgc-js/unified-heap-marking-state.h"
 #include "src/heap/cppgc-js/unified-heap-marking-verifier.h"
 #include "src/heap/cppgc-js/unified-heap-marking-visitor.h"
@@ -41,6 +42,7 @@
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "src/heap/cppgc/unmarker.h"
+#include "src/heap/cppgc/visitor.h"
 #include "src/heap/embedder-tracing-inl.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/gc-tracer.h"
@@ -48,6 +50,7 @@
 #include "src/heap/sweeper.h"
 #include "src/init/v8.h"
 #include "src/profiler/heap-profiler.h"
+#include "v8-internal.h"
 
 namespace v8 {
 
@@ -267,6 +270,11 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
 
   UnifiedHeapMarkingState& GetMutatorUnifiedHeapMarkingState() {
     return mutator_unified_heap_marking_state_;
+  }
+
+  void SetConservativeTracingVisitorDelegate(
+      cppgc::internal::ConservativeTracingVisitorDelegate* delegate) {
+    conservative_marking_visitor_.SetDelegate(delegate);
   }
 
  protected:
@@ -647,10 +655,43 @@ bool CppHeap::AdvanceTracing(double max_duration) {
 
 bool CppHeap::IsTracingDone() { return marking_done_; }
 
+namespace {
+
+class ConservativeGlobalHandlesVisitor final
+    : public cppgc::internal::ConservativeTracingVisitorDelegate {
+ public:
+  explicit ConservativeGlobalHandlesVisitor(
+      GlobalHandles* global_handles, UnifiedHeapMarkingState& marking_state)
+      : traced_nodes_block_bounds(global_handles->GetTracedNodesBlockBounds()),
+        marking_state_(marking_state) {}
+
+  void VisitPointer(const void* address) final {
+    auto it = traced_nodes_block_bounds.upper_bound(const_cast<void*>(address));
+    if (it == traced_nodes_block_bounds.begin()) return;
+    if (address < std::next(it, -1)->second) {
+      auto object = GlobalHandles::MarkTraced(
+          reinterpret_cast<Address*>(const_cast<void*>(address)));
+      marking_state_.MarkAndPush(object);
+    }
+  }
+
+ private:
+  std::map<void*, void*> traced_nodes_block_bounds;
+  UnifiedHeapMarkingState& marking_state_;
+};
+
+}  // namespace
+
 void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
   CHECK(!in_disallow_gc_scope());
   in_atomic_pause_ = true;
+  auto* marker = static_cast<UnifiedHeapMarker*>(marker_.get());
+  ConservativeGlobalHandlesVisitor conservative_global_handles_visitor(
+      isolate_->global_handles(), marker->GetMutatorUnifiedHeapMarkingState());
+  marker->SetConservativeTracingVisitorDelegate(
+      &conservative_global_handles_visitor);
   marker_->EnterAtomicPause(stack_state);
+  marker->SetConservativeTracingVisitorDelegate(nullptr);
   if (isolate_ && *collection_type_ == CollectionType::kMinor) {
     // Visit V8 -> cppgc references.
     TraceV8ToCppGCReferences(isolate_,

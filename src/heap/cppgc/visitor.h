@@ -45,6 +45,12 @@ class RootVisitorBase : public RootVisitor {
   RootVisitorBase& operator=(const RootVisitorBase&) = delete;
 };
 
+class ConservativeTracingVisitorDelegate {
+ public:
+  virtual ~ConservativeTracingVisitorDelegate() = default;
+  virtual void VisitPointer(const void* address) = 0;
+};
+
 // Regular visitor that additionally allows for conservative tracing.
 class ConservativeTracingVisitor {
  public:
@@ -57,6 +63,10 @@ class ConservativeTracingVisitor {
 
   void TraceConservativelyIfNeeded(const void*);
   void TraceConservativelyIfNeeded(HeapObjectHeader&);
+
+  void SetDelegate(ConservativeTracingVisitorDelegate* delegate) {
+    delegate_ = delegate;
+  }
 
  protected:
   using TraceConservativelyCallback = void(ConservativeTracingVisitor*,
@@ -71,6 +81,7 @@ class ConservativeTracingVisitor {
   HeapBase& heap_;
   PageBackend& page_backend_;
   cppgc::Visitor& visitor_;
+  ConservativeTracingVisitorDelegate* delegate_ = nullptr;
 };
 
 }  // namespace internal

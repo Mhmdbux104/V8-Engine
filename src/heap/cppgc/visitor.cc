@@ -91,6 +91,9 @@ void ConservativeTracingVisitor::TryTracePointerConservatively(
 void ConservativeTracingVisitor::TraceConservativelyIfNeeded(
     const void* address) {
   auto pointer = reinterpret_cast<Address>(const_cast<void*>(address));
+  if (delegate_) {
+    delegate_->VisitPointer(pointer);
+  }
   TryTracePointerConservatively(pointer);
 #if defined(CPPGC_POINTER_COMPRESSION)
   // If pointer compression enabled, we may have random compressed pointers on

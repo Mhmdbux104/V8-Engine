@@ -86,6 +86,9 @@ class GlobalHandles::NodeBlock final {
   NodeBlock* next() const { return next_; }
   NodeBlock* next_used() const { return next_used_; }
 
+  void* begin_address() { return nodes_; }
+  void* end_address() { return &nodes_[kBlockSize]; }
+
  private:
   NodeType nodes_[kBlockSize];
   NodeBlock* const next_;
@@ -208,6 +211,8 @@ class GlobalHandles::NodeSpace final {
   size_t TotalSize() const { return blocks_ * sizeof(NodeType) * kBlockSize; }
   size_t handles_count() const { return handles_count_; }
 
+  std::map<void*, void*> GetTracedNodesBlockBounds() const;
+
  private:
   void PutNodesOnFreeList(BlockType* block);
   V8_INLINE void Free(NodeType* node);
@@ -248,6 +253,17 @@ NodeType* GlobalHandles::NodeSpace<NodeType>::Allocate() {
   handles_count_++;
   node->CheckNodeIsFreeNode();
   return node;
+}
+
+template <class NodeType>
+std::map<void*, void*>
+GlobalHandles::NodeSpace<NodeType>::GetTracedNodesBlockBounds() const {
+  std::map<void*, void*> block_bounds;
+  for (BlockType* current = first_used_block_; current;
+       current = current->next_used()) {
+    block_bounds.insert({current->begin_address(), current->end_address()});
+  }
+  return block_bounds;
 }
 
 template <class NodeType>
@@ -1122,10 +1138,11 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
              : NodeBlock<TracedNode>::From(node)->global_handles();
 }
 
-void GlobalHandles::MarkTraced(Address* location) {
+Object GlobalHandles::MarkTraced(Address* location) {
   TracedNode* node = TracedNode::FromLocation(location);
   DCHECK(node->IsInUse());
   node->set_markbit<AccessMode::ATOMIC>();
+  return node->object();
 }
 
 void GlobalHandles::Destroy(Address* location) {
@@ -1542,8 +1559,11 @@ void GlobalHandles::IterateAllRootsForTesting(
   }
 }
 
-DISABLE_CFI_PERF
-void GlobalHandles::IterateTracedNodes(
+std::map<void*, void*> GlobalHandles::GetTracedNodesBlockBounds() const {
+  return traced_nodes_->GetTracedNodesBlockBounds();
+}
+
+DISABLE_CFI_PERF void GlobalHandles::IterateTracedNodes(
     v8::EmbedderHeapTracer::TracedGlobalHandleVisitor* visitor) {
   for (TracedNode* node : *traced_nodes_) {
     if (node->IsInUse()) {
