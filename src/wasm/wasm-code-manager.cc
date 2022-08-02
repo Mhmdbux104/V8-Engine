@@ -2150,7 +2150,7 @@ bool WasmCodeManager::HasMemoryProtectionKeySupport() {
 
 // static
 bool WasmCodeManager::MemoryProtectionKeysEnabled() {
-  return HasMemoryProtectionKeySupport() && FLAG_wasm_memory_protection_keys;
+  return FLAG_wasm_memory_protection_keys && HasMemoryProtectionKeySupport();
 }
 
 // static
