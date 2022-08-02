@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1e40c4_f46b67cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-02T10:19:27Z",
+      "side": 1,
+      "message": "The parameters of the runtime call have been checked",
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c2b98f_eaede5ed",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-08-01T15:26:50Z",
       "side": 1,
       "message": "nit: You can put `Operator::kNoDeopt` here directly.",
+      "range": {
+        "startLine": 4436,
+        "startChar": 32,
+        "endLine": 4436,
+        "endChar": 42
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1f07d8_9f1be8b8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-02T10:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c2b98f_eaede5ed",
       "range": {
         "startLine": 4436,
         "startChar": 32,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d620f2_8afd5b60",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-02T10:19:27Z",
+      "side": 1,
+      "message": "It should be the result size",
+      "parentUuid": "36c7de34_fb08ac2d",
+      "range": {
+        "startLine": 4437,
+        "startChar": 51,
+        "endLine": 4437,
+        "endChar": 52
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521f2281_01d81584",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-08-01T15:26:50Z",
       "side": 1,
       "message": "What is this argument?",
+      "range": {
+        "startLine": 4439,
+        "startChar": 15,
+        "endLine": 4439,
+        "endChar": 31
+      },
+      "revId": "fab19db41a0828ad7cade0a17f9612740952a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a450f5_8d5e8c67",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4439,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-02T10:19:27Z",
+      "side": 1,
+      "message": "It is the number of parameters of the runtime function",
+      "parentUuid": "521f2281_01d81584",
       "range": {
         "startLine": 4439,
         "startChar": 15,
