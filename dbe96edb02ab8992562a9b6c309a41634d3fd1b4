@@ -70,6 +70,30 @@
       },
       "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c40164_d96b4886",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T15:06:49Z",
+      "side": 1,
+      "message": "Ah, I see now. Pointer compression is only on on x64 and arm64. And for simplified configs, we turn on sandbox everywhere.\n\nJust turning on sandbox on all the x64 and arm64 builders is quite a cumbersome and ugly change. I don\u0027t really see the advantage of this flag struggle here, compared to just having the flag on by default and teaching the right people to switch it off where needed...",
+      "parentUuid": "8345f8ea_62077600",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
