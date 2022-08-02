@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "6caa0e7faa0af1fa7f45ac9c9aab0f2fd2c3ab0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf630ea2_1d28e484",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-02T09:17:50Z",
+      "side": 1,
+      "message": "how about we template this on the builtin (just the builder, not the node), so that we\n\n  a) statically know if there needs to be a context, and\n  b) can check (with something like if constexpr) that the last two args of the builtin are kSlot and kVector, in that order.",
+      "range": {
+        "startLine": 286,
+        "startChar": 15,
+        "endLine": 286,
+        "endChar": 31
+      },
+      "revId": "6caa0e7faa0af1fa7f45ac9c9aab0f2fd2c3ab0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
