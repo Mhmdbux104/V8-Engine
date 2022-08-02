@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "facfa910_e58d7ba1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-02T12:11:55Z",
+      "side": 1,
+      "message": "The CL does the following:\n* It avoids the creation of a `DecodeFail` task in `FinishAsyncCompileJobWithError`, which would create an error immediately before a potential name section arrived.\n* Call `CompilationStateImpl::SetError()` so that an error is created once the stream finishes.\n* Remove the return value of `ProcessFunctionBody` so that wire bytes continue to be received even after a validation error.\n* [New] Add an early exit to `ProcessFunctionBody` if `CompilationStateImpl::failed()` is true, so that we don\u0027t continue validation after the first detected error.",
+      "parentUuid": "9d488918_1cc7adf0",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b9e2f9_c995c866",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Re-applying clang-format locally fixes this. Can you do this on your side?",
       "parentUuid": "88034a00_af347aa3",
+      "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fc09ca_83fbd4a5",
+        "filename": "test/mjsunit/regress/wasm/regress-956771b.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-02T12:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34ff680_e3990b5a",
       "revId": "6ea9e946b3cc04def65a03a8dab5d48fcd5fc7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
