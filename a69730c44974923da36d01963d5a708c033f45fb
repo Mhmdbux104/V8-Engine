@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a69730c44974923da36d01963d5a708c033f45fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fee1f4_7dc89760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T14:15:17Z",
+      "side": 1,
+      "message": "Tentative lgtm with one more comment.",
+      "revId": "a69730c44974923da36d01963d5a708c033f45fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8696c05c_df520c7e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T14:15:17Z",
+      "side": 1,
+      "message": "Also this seems to be a c/p fragment of the builders you copied from. Please see most other feature builders that you added, where we do the default batching.\n\nI\u0027d just remove this, as otherwise we get several more builders that will try to build every revision - we might not have capacity for that.",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "a69730c44974923da36d01963d5a708c033f45fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
