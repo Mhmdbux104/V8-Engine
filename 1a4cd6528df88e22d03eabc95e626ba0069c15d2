@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f86079_304aff0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-02T14:16:40Z",
+      "side": 1,
+      "message": "Cool, looking forward to see whether this actually causes crashes or not! LGTM",
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8adeb2d9_c809dc54",
@@ -108,6 +125,23 @@
         "endLine": 31,
         "endChar": 14
       },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b619032_f066d164",
+        "filename": "src/heap/cppgc/trace-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-02T14:16:40Z",
+      "side": 1,
+      "message": "Nit: Can or should we do something here to ensure nice crash stack traces e.g. a no_inline attribute?",
       "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
