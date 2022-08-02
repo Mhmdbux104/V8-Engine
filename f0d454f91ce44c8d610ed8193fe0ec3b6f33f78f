@@ -33,6 +33,24 @@
       "message": "Hi all reviewers, it\u0027s our fault that we missed the co-author info during our committing process for https://chromium-review.googlesource.com/c/v8/v8/+/3736732. When committing changes from patchset54 to patchset55, the lines of the other 4 co-authors were carelessly removed. \nThe porting was carried out by a mentorship project of the Linux Foundation (https://mentorship.lfx.linuxfoundation.org/project/2021e650-c533-4671-afed-bf87c089af09), 3 of the co-authors are our mentee\u0027s, they had made great effort to this work. V8 is amazing and we all had learn a lot from it. \nTo make up what Yahan and I have missed, we\u0027d like to revert this change and reland it with their names added. Sorry for the big trouble we had brought to all of you reviewers. We will take care in the future. ",
       "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0887c2ea_bb180b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T07:49:08Z",
+      "side": 1,
+      "message": "Will they on reland sign the CLA? I.e. for adding them to the AUTHORS file, they\u0027d need that. For just mentioning them on the CL description not really. Is this about the latter or also about the former?",
+      "parentUuid": "52975fd7_b496a078",
+      "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
