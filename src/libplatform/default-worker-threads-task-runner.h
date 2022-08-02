@@ -68,6 +68,9 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
   // workers stopped.
   DelayedTaskQueue queue_;
   TimeFunction time_function_;
+#ifdef V8_HAS_PKU_JIT_WRITE_PROTECT
+  static thread_local bool is_pku_thread_initialized_;
+#endif
 };
 
 }  // namespace platform
