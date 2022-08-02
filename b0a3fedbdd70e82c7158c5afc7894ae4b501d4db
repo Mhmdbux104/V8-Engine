@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa33afd9_6dae8019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T11:53:58Z",
+      "side": 1,
+      "message": "hmm - these were chromium issues... now the links in gerrit don\u0027t work... nothing we can do now. But also bugdroid isn\u0027t updating the issues. Can you do that manually?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "b0a3fedbdd70e82c7158c5afc7894ae4b501d4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
