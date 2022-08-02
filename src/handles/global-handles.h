@@ -78,7 +78,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   static void MoveTracedReference(Address** from, Address** to);
   static void CopyTracedReference(const Address* const* from, Address** to);
   static void DestroyTracedReference(Address* location);
-  static void MarkTraced(Address* location);
+  static Object MarkTraced(Address* location);
+  static Object MarkTraced(Address inner_location, Address node_block_base);
 
   V8_INLINE static Object Acquire(Address* location);
 
@@ -165,6 +166,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   size_t NumberOfOnStackHandlesForTesting();
 
   void IterateAllRootsForTesting(v8::PersistentHandleVisitor* v);
+
+  std::map<void*, void*> GetTracedNodesBlockBounds() const;
 
 #ifdef DEBUG
   void PrintStats();
