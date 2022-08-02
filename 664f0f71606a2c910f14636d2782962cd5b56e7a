@@ -16,6 +16,24 @@
       "message": "Maybe today I am particularly bad with making sense of changes I see flying by, but this CL does not seem to do what this title says. Also, what\u0027s the motivation for this change? Shouldn\u0027t this be in the CL description?\n\nIt looks to me as if this CL actually *enables* eager Liftoff compilation of huge functions, even if lazy compilation is enabled.\n\nLet me explain, and maybe you can show me where I am wrong:\n\nIf lazy compilation is off, this change does not change anything (as `!FLAG_wasm_lazy_compilation` will always be true).\nIf lazy compilation is on, we should have `required_baseline_tier` and `required_top_tier` both be `kNone` (this is set in `CompilationStateImpl::SetupCompilationProgressForFunction`). After this CL, we will change the baseline tier to `kLiftoff` for huge functions, i.e. huge functions will eagerly be compiled.",
       "revId": "664f0f71606a2c910f14636d2782962cd5b56e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f83c320_0f7b3444",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-02T14:51:38Z",
+      "side": 1,
+      "message": "Ok, I read the condition wrong, we actually *skip* Jakob\u0027s if-block if lazy compilation is on, to avoid accidentally triggering eager Liftoff compilation. So the title is actually correct :) \n\nSorry for the noise. I would still have welcomed some more description about what the problem is that this CL is avoiding.",
+      "parentUuid": "e608f922_f94c3187",
+      "revId": "664f0f71606a2c910f14636d2782962cd5b56e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
