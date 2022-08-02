@@ -22,6 +22,30 @@
       },
       "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6acae50_a47f3203",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-02T14:48:28Z",
+      "side": 1,
+      "message": "So `v8_enable_sandbox\u003dtrue` is all you need assuming the other options have their default values (e.g. pointer compression is enabled by default). I think that makes some sense because it\u0027ll fail for conflicting configurations (e.g. `v8_enable_sandbox\u003dtrue; v8_compress_pointers\u003dfalse`) instead of silently enabling something that was manually disabled. I think I\u0027d prefer to keep it like this. Then here we just need `v8_enable_sandbox\u003dtrue`, but we\u0027ll need to make sure not to use the `v8_enable_sandbox` mixin in any conflicting bot configuration. Would that be a lot of effort? It seems it\u0027d mostly just be the `v8_linux64_no_pointer_compression_rel_ng` bot since the other failing ones are all 32-bit bots?",
+      "parentUuid": "78e8e766_d5642174",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
