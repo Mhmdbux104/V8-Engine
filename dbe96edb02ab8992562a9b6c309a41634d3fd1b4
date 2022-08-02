@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "801d3f93_1e6a3e37",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-02T15:13:48Z",
+      "side": 1,
+      "message": "Another thing: Please reuse these configs for the trybots. Makes it simpler.\n\nSince the trybots are opt-in, I don\u0027t think it\u0027s worth having dchecks on on the release bot. Then we might need a third trybot with dchecks really off. All this other stuff is probably some c/p or organically grown from the past. The symbol level setting doesn\u0027t add too much value for V8 anyways.\n\nHence, ideally keep try and CI bots exactly in sync. We keep our old exceptions for now, but I want to think about them.",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78e8e766_d5642174",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 5
