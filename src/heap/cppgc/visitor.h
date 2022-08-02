@@ -55,7 +55,7 @@ class ConservativeTracingVisitor {
   ConservativeTracingVisitor& operator=(const ConservativeTracingVisitor&) =
       delete;
 
-  void TraceConservativelyIfNeeded(const void*);
+  virtual void TraceConservativelyIfNeeded(const void*);
   void TraceConservativelyIfNeeded(HeapObjectHeader&);
 
  protected:
