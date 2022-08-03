@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87e60225_2205b5aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-03T14:26:17Z",
+      "side": 1,
+      "message": "words to live by.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2470fd75_f207fa66",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,46 @@
       "writtenOn": "2022-08-03T12:11:55Z",
       "side": 1,
       "message": "Adding Leszek to have a V8 look here.",
+      "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5727ff7b_42a441ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-03T14:26:17Z",
+      "side": 1,
+      "message": "General +1, we could potentially try to be a bit smarter (hopefully without being too smart) but that could be a followup.",
+      "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91abd23_f4ec0808",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-03T14:26:17Z",
+      "side": 1,
+      "message": "you could still probably prune both DFSes if the scope completely doesn\u0027t contain the position -- sibling scopes can overlap but I don\u0027t think child scopes can be larger than the parent (certainly don\u0027t want to make promises here though)",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 7
+      },
       "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
