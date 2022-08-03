@@ -110,7 +110,7 @@ class CPURegister : public RegisterBase<CPURegister, kRegAfterLast> {
   }
   int SizeInBytes() const {
     DCHECK(is_valid());
-    DCHECK_EQ(SizeInBits() % 8, 0);
+    DCHECK(SizeInBits() % 8 == 0);
     return reg_size_ / 8;
   }
   bool Is8Bits() const {
