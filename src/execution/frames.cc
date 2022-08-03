@@ -555,6 +555,7 @@ void SafeStackFrameIterator::Advance() {
       }
       break;
     }
+    if (frame_->is_builtin()) break;
   }
 }
 
