@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4b41cc_0366aed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380521
+      },
+      "writtenOn": "2022-08-03T14:05:41Z",
+      "side": 1,
+      "message": "What\u0027s wrong with it? It seems to be working fine for me. This patchset is meant to be a minimal small change to correct the odd behaviour of what\u0027s already shipped.\n\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d13143",
+      "parentUuid": "fb158cf4_c70e6b89",
+      "revId": "28d13aafe54b7409b0b45d9b0045be920a9af9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a05a91_f9e00888",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-03T13:40:50Z",
       "side": 1,
       "message": "The initialization code here is not bound to wasm; see https://crrev.com/c/3793944 for current work that extends the use of PKU to JavaScript.\nWe would have to introduce a new global flag to completely disable PKU initialization and use.",
+      "revId": "28d13aafe54b7409b0b45d9b0045be920a9af9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edd3509_4bab6580",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1380521
+      },
+      "writtenOn": "2022-08-03T14:05:41Z",
+      "side": 1,
+      "message": "This flag is called `FLAG_wasm_memory_protection_keys`; I\u0027m not sure I should really be disabling stuff outside of wasm. My goal here is to make the existing flag do what is expected by (most?) users.\n\nI\u0027m fine with introducing `FLAG_memory_protection_keys` or `FLAG_v8_memory_protection_keys` once https://crrev.com/c/3793944 has shipped. (Ideally it would be added before it\u0027s merged in so I don\u0027t have to bother.)",
+      "parentUuid": "66a05a91_f9e00888",
       "revId": "28d13aafe54b7409b0b45d9b0045be920a9af9d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
