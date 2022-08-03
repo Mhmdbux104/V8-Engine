@@ -91,7 +91,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + 'd115b033c4e53666b535cbd1985ffe60badad082',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'b1d3dcea6a61ae9c6469673e1033ea07d1193b96',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c8168ef10ea9d95a87b291a607946e1320f973a2',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '56cc5bc2236676397fd722076690ae742e46c1ca',
   'buildtools/clang_format/script':
@@ -288,7 +288,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '8d1d3e341948009ed8dc807a545204e7a1854c33',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'b11b8b482f214d8b2e278e2337796d7bdd74fb36',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'b59b9a6691d38a1a25a605841ef70b5f93d53ad6',
   'tools/luci-go': {
       'packages': [
         {
