@@ -87,6 +87,23 @@
       "parentUuid": "52d51225_7870affe",
       "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1a2cc8_3c7a8eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T07:17:44Z",
+      "side": 1,
+      "message": "@nicohartmann: Since you are sheriff: Is it ok to apply Owners-Override here to speed this up? The author will already need to recollect all +1s on the reland...",
+      "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
