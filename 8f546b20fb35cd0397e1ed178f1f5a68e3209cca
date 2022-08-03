@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7542e542_23285e01",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T15:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd25605d_62275b47",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a94360_1643a3d5",
@@ -88,6 +112,24 @@
       "writtenOn": "2022-08-03T14:49:16Z",
       "side": 1,
       "message": "Why do we divide this by sizof(void*) as well here?",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b1cb07_b73bc644",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T15:32:48Z",
+      "side": 1,
+      "message": "That was the bug 😊",
+      "parentUuid": "35a94360_1643a3d5",
       "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +165,24 @@
       "side": 1,
       "message": "I guess, we want to use binary search for faster lookup, so std::map fits well. (ideally, we\u0027d use flat_map and avoid reallocations with `.reserve(NodeSpace::blocks)`).",
       "parentUuid": "af82abd8_bb92f9b3",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be802ba1_f528fcaa",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T15:32:48Z",
+      "side": 1,
+      "message": "I think we can use vector\u003cpair\u003cvoid*, void*\u003e\u003e for this CL as a compromise. We can sort after inserting all block bounds. \n\nWe\u0027d still have the binary search lookup on the frontend but should use much less memory during GC and overall get better caching.\n\nWe don\u0027t have flat_map available but we can still optimize this further as a follow up:\n- we can keep track of used blocks and use `reserve()` upfront.\n- we can expose a method to compute end of the block based on `sizeof(TracedNode)` and `kBlockSize` transparently.\n\nLet\u0027s do that as a follow up.",
+      "parentUuid": "14c04c5f_9087a456",
       "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
