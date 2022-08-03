@@ -2896,6 +2896,27 @@ void BranchIfUndefinedOrNull::GenerateCode(MaglevCodeGenState* code_gen_state,
   }
 }
 
+void BranchIfJSReceiver::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(condition_input());
+}
+void BranchIfJSReceiver::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                      const ProcessingState& state) {
+  Register value = ToRegister(condition_input());
+  __ JumpIfSmi(value, if_false()->label());
+  __ LoadMap(kScratchRegister, value);
+  __ cmpw(FieldOperand(kScratchRegister, Map::kInstanceTypeOffset),
+          Immediate(FIRST_JS_RECEIVER_TYPE));
+  auto* next_block = state.next_block();
+  if (if_false() == next_block) {
+    __ j(greater_equal, if_true()->label());
+  } else {
+    __ j(less, if_false()->label());
+    if (if_true() != next_block) {
+      __ jmp(if_true()->label());
+    }
+  }
+}
+
 void BranchIfInt32Compare::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
