@@ -16,6 +16,23 @@
       "message": "wasm lgtm",
       "revId": "156295bc4ce67e1ffa4b331c7f45a0af497e883d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283794d5_026e943b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T12:52:51Z",
+      "side": 1,
+      "message": "Did you apply any changes to the reland? Locally when I run a diff between the revert and reland, I get some changes.",
+      "revId": "156295bc4ce67e1ffa4b331c7f45a0af497e883d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
