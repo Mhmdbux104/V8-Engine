@@ -16,6 +16,57 @@
       "message": "ptal, it seems like there\u0027s still some issues with it though :/",
       "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbcc2ee_c09a6922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-03T14:49:16Z",
+      "side": 1,
+      "message": "Great catch! LGTM",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a94360_1643a3d5",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-03T14:49:16Z",
+      "side": 1,
+      "message": "Why do we divide this by sizof(void*) as well here?",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af82abd8_bb92f9b3",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-03T14:49:16Z",
+      "side": 1,
+      "message": "Nit: I guess we could use a std::vector (of the begin addresses) here as well, might avoid a few internal allocations with std::map.",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
