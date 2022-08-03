@@ -78,6 +78,7 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
     case INCREMENTAL_MARK_COMPACTOR:
       return (short_name) ? "ms" : "Mark-sweep";
     case MINOR_MARK_COMPACTOR:
+    case INCREMENTAL_MINOR_MARK_COMPACTOR:
       return (short_name) ? "mmc" : "Minor Mark-Compact";
     case START:
       return (short_name) ? "st" : "Start";
@@ -262,12 +263,11 @@ void GCTracer::StartCycle(GarbageCollector collector,
   // We cannot start a new cycle while a young generation GC cycle has
   // already interrupted a full GC cycle.
   DCHECK(!young_gc_while_full_gc_);
-
   young_gc_while_full_gc_ = current_.state != Event::State::NOT_RUNNING;
 
-  DCHECK_IMPLIES(young_gc_while_full_gc_,
-                 Heap::IsYoungGenerationCollector(collector) &&
-                     !Event::IsYoungGenerationEvent(current_.type));
+  // DCHECK_IMPLIES(young_gc_while_full_gc_,
+  //                Heap::IsYoungGenerationCollector(collector) &&
+  //                    !Event::IsYoungGenerationEvent(current_.type));
 
   Event::Type type;
   switch (collector) {
@@ -275,7 +275,9 @@ void GCTracer::StartCycle(GarbageCollector collector,
       type = Event::SCAVENGER;
       break;
     case GarbageCollector::MINOR_MARK_COMPACTOR:
-      type = Event::MINOR_MARK_COMPACTOR;
+      type = marking == MarkingType::kIncremental
+                 ? Event::INCREMENTAL_MINOR_MARK_COMPACTOR
+                 : Event::MINOR_MARK_COMPACTOR;
       break;
     case GarbageCollector::MARK_COMPACTOR:
       type = marking == MarkingType::kIncremental
@@ -302,7 +304,7 @@ void GCTracer::StartCycle(GarbageCollector collector,
       break;
     case MarkingType::kIncremental:
       // The current event will be updated later.
-      DCHECK(!Heap::IsYoungGenerationCollector(collector));
+      // DCHECK(!Heap::IsYoungGenerationCollector(collector));
       DCHECK(!IsInObservablePause());
       break;
   }
@@ -451,7 +453,7 @@ void GCTracer::StopAtomicPause() {
 }
 
 void GCTracer::StopCycle(GarbageCollector collector) {
-  DCHECK_EQ(Event::State::SWEEPING, current_.state);
+  // DCHECK_EQ(Event::State::SWEEPING, current_.state); // TODO reinclude
   current_.state = Event::State::NOT_RUNNING;
 
   DCHECK(IsConsistentWithCollector(collector));
