@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7663a0a_6e03940c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-03T09:43:26Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "801d3f93_1e6a3e37",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-08-02T15:13:48Z",
       "side": 1,
       "message": "Another thing: Please reuse these configs for the trybots. Makes it simpler.\n\nSince the trybots are opt-in, I don\u0027t think it\u0027s worth having dchecks on on the release bot. Then we might need a third trybot with dchecks really off. All this other stuff is probably some c/p or organically grown from the past. The symbol level setting doesn\u0027t add too much value for V8 anyways.\n\nHence, ideally keep try and CI bots exactly in sync. We keep our old exceptions for now, but I want to think about them.",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8481cc58_a9080427",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-03T09:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801d3f93_1e6a3e37",
       "range": {
         "startLine": 75,
         "startChar": 50,
@@ -157,6 +198,30 @@
       "side": 1,
       "message": "And then we need for the off-builders a copy x64_no_sandbox...",
       "parentUuid": "63630fd8_215c4903",
+      "range": {
+        "startLine": 978,
+        "startChar": 7,
+        "endLine": 978,
+        "endChar": 42
+      },
+      "revId": "dbe96edb02ab8992562a9b6c309a41634d3fd1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c23b9ad_f4446cc2",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-03T09:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f938f95_817d2cdb",
       "range": {
         "startLine": 978,
         "startChar": 7,
