@@ -16,6 +16,86 @@
       "message": "PTAL",
       "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e75927_6caf70a4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-03T16:03:52Z",
+      "side": 1,
+      "message": "Nit: it may be easier to read if you have two if\u0027s here:\n```\nif (inner_sig-\u003eparameter_count() + 1 !\u003d outer_sig-\u003eparameter_count()) return false;\nif (inner_sig-\u003ereturn_count() !\u003d outer_sig-\u003ereturn_count()) return false;\n```",
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4950d064_a76832c1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-03T16:03:52Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b853c52b_b6bca151",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-03T16:03:52Z",
+      "side": 1,
+      "message": "In this error message you could describe what you expect, instead of saying what it is not.",
+      "range": {
+        "startLine": 2048,
+        "startChar": 25,
+        "endLine": 2048,
+        "endChar": 52
+      },
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2976ac62_19263777",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-03T16:03:52Z",
+      "side": 1,
+      "message": "Should this be `f`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
