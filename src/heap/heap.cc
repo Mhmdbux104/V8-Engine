@@ -65,6 +65,7 @@
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/memory-reducer.h"
+#include "src/heap/minormc-job.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
@@ -193,6 +194,19 @@ class ScavengeTaskObserver : public AllocationObserver {
 
   void Step(int bytes_allocated, Address, size_t) override {
     heap_->ScheduleScavengeTaskIfNeeded();
+  }
+
+ private:
+  Heap* heap_;
+};
+
+class MinorMCTaskObserver : public AllocationObserver {
+ public:
+  MinorMCTaskObserver(Heap* heap, intptr_t step_size)
+      : AllocationObserver(step_size), heap_(heap) {}
+
+  void Step(int bytes_allocated, Address, size_t) override {
+    heap_->ScheduleMinorMCTaskIfNeeded();
   }
 
  private:
@@ -1542,6 +1556,11 @@ void Heap::ScheduleScavengeTaskIfNeeded() {
   scavenge_job_->ScheduleTaskIfNeeded(this);
 }
 
+void Heap::ScheduleMinorMCTaskIfNeeded() {
+  DCHECK_NOT_NULL(minor_mc_job_);
+  minor_mc_job_->ScheduleTaskIfNeeded(this);
+}
+
 void Heap::CollectAllGarbage(int flags, GarbageCollectionReason gc_reason,
                              const v8::GCCallbackFlags gc_callback_flags) {
   // Since we are ignoring the return value, the exact choice of space does
@@ -1703,6 +1722,7 @@ void Heap::ReportExternalMemoryPressure() {
   }
   if (incremental_marking()->IsStopped()) {
     if (incremental_marking()->CanBeStarted()) {
+      fprintf(stderr, "StartIncrementalMarking 1\n");
       StartIncrementalMarking(GCFlagsForIncrementalMarking(),
                               GarbageCollectionReason::kExternalMemoryPressure,
                               kGCCallbackFlagsForExternalMemory);
@@ -1990,7 +2010,8 @@ int Heap::NotifyContextDisposed(bool dependant_context) {
 
 void Heap::StartIncrementalMarking(int gc_flags,
                                    GarbageCollectionReason gc_reason,
-                                   GCCallbackFlags gc_callback_flags) {
+                                   GCCallbackFlags gc_callback_flags,
+                                   GarbageCollector collector) {
   DCHECK(incremental_marking()->IsStopped());
 
   // Sweeping needs to be completed such that markbits are all cleared before
@@ -2010,12 +2031,19 @@ void Heap::StartIncrementalMarking(int gc_flags,
 #endif
 
   // Now that sweeping is completed, we can start the next full GC cycle.
-  tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR, gc_reason, nullptr,
+  tracer()->StartCycle(collector, gc_reason, nullptr,
                        GCTracer::MarkingType::kIncremental);
 
   set_current_gc_flags(gc_flags);
   current_gc_callback_flags_ = gc_callback_flags;
-  incremental_marking()->Start(gc_reason);
+
+  incremental_marking()->Start(collector, gc_reason);
+
+  if (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
+    fprintf(stderr,
+            "Heap::StartIncrementalMarking: Calling StopCycle for MinorMC\n");
+    tracer()->StopCycle(collector);  // do this somewhere else later.
+  }
 }
 
 void Heap::CompleteSweepingFull() {
@@ -2034,6 +2062,7 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
   if (incremental_marking()->IsStopped()) {
     switch (IncrementalMarkingLimitReached()) {
       case IncrementalMarkingLimit::kHardLimit:
+        fprintf(stderr, "StartIncrementalMarking 2\n");
         StartIncrementalMarking(
             gc_flags,
             OldGenerationSpaceAvailable() <= NewSpaceCapacity()
@@ -2074,6 +2103,8 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReachedBackground() {
 void Heap::StartIdleIncrementalMarking(
     GarbageCollectionReason gc_reason,
     const GCCallbackFlags gc_callback_flags) {
+  fprintf(stderr, "StartIncrementalMarking 3\n");
+
   StartIncrementalMarking(kReduceMemoryFootprintMask, gc_reason,
                           gc_callback_flags);
 }
@@ -2239,8 +2270,10 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    tracer()->StartCycle(collector, gc_reason, collector_reason,
-                         GCTracer::MarkingType::kAtomic);
+    fprintf(stderr, "Heap::PerformGarbageCollection - StartCycle 1 - GC: %d\n",
+            collector);
+      tracer()->StartCycle(collector, gc_reason, collector_reason,
+                           GCTracer::MarkingType::kAtomic);
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
@@ -2250,6 +2283,7 @@ size_t Heap::PerformGarbageCollection(
     // If incremental marking has been activated, the full GC cycle has already
     // started, so don't start a new one.
     if (!incremental_marking_->IsRunning()) {
+      fprintf(stderr, "Heap::PerformGarbageCollection - StartCycle 2\n");
       tracer()->StartCycle(collector, gc_reason, collector_reason,
                            GCTracer::MarkingType::kAtomic);
     }
@@ -2261,6 +2295,7 @@ size_t Heap::PerformGarbageCollection(
     tracer()->UpdateCurrentEvent(gc_reason, collector_reason);
   }
 
+  fprintf(stderr, "Heap::PerformGarbageCollection: collector:%d\n", collector);
   DCHECK(tracer()->IsConsistentWithCollector(collector));
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 
@@ -2418,7 +2453,7 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
     if (FLAG_concurrent_marking &&
         client->heap()->incremental_marking()->IsMarking()) {
-      client->heap()->concurrent_marking()->RescheduleJobIfNeeded();
+      client->heap()->concurrent_marking()->RescheduleJobIfNeeded(collector);
     }
   });
 
@@ -4168,6 +4203,8 @@ void Heap::CheckMemoryPressure() {
   } else if (memory_pressure_level == MemoryPressureLevel::kModerate) {
     if (FLAG_incremental_marking && incremental_marking()->IsStopped()) {
       TRACE_EVENT0("devtools.timeline,v8", "V8.CheckMemoryPressure");
+      fprintf(stderr, "StartIncrementalMarking 4\n");
+
       StartIncrementalMarking(kReduceMemoryFootprintMask,
                               GarbageCollectionReason::kMemoryPressure);
     }
@@ -4203,6 +4240,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
                         kGCCallbackFlagCollectAllAvailableGarbage);
     } else {
       if (FLAG_incremental_marking && incremental_marking()->IsStopped()) {
+        fprintf(stderr, "StartIncrementalMarking 5\n");
+
         StartIncrementalMarking(kReduceMemoryFootprintMask,
                                 GarbageCollectionReason::kMemoryPressure);
       }
@@ -5848,6 +5887,11 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
     scavenge_task_observer_.reset(new ScavengeTaskObserver(
         this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
     new_space()->AddAllocationObserver(scavenge_task_observer_.get());
+
+    minor_mc_job_.reset(new MinorMCJob());
+    minor_mc_task_observer_.reset(new MinorMCTaskObserver(
+        this, MinorMCJob::YoungGenerationTaskTriggerSize(this)));
+    new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
   }
 
   SetGetExternallyAllocatedMemoryInBytesCallback(
@@ -6101,10 +6145,14 @@ void Heap::TearDown() {
 
   if (new_space()) {
     new_space()->RemoveAllocationObserver(scavenge_task_observer_.get());
+    new_space()->RemoveAllocationObserver(minor_mc_task_observer_.get());
   }
 
   scavenge_task_observer_.reset();
   scavenge_job_.reset();
+
+  minor_mc_task_observer_.reset();
+  minor_mc_job_.reset();
 
   if (need_to_remove_stress_concurrent_allocation_observer_) {
     RemoveAllocationObserversFromAllSpaces(
