@@ -132,25 +132,6 @@ size_t hash_value(StringCons const& p) {
   return base::hash_combine(*(p.lhs()), *(p.rhs()));
 }
 
-std::ostream& operator<<(std::ostream& os, const StringConstantBase* base) {
-  os << "DelayedStringConstant: ";
-  switch (base->kind()) {
-    case StringConstantKind::kStringLiteral: {
-      os << *static_cast<const StringLiteral*>(base);
-      break;
-    }
-    case StringConstantKind::kNumberToStringConstant: {
-      os << *static_cast<const NumberToStringConstant*>(base);
-      break;
-    }
-    case StringConstantKind::kStringCons: {
-      os << *static_cast<const StringCons*>(base);
-      break;
-    }
-  }
-  return os;
-}
-
 std::ostream& operator<<(std::ostream& os, StringCons const& p) {
   return os << p.lhs() << ", " << p.rhs();
 }
