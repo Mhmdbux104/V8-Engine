@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be782de_1753775a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T10:42:00Z",
+      "side": 1,
+      "message": "Everywhere where we use v8_disable_pointer_compression, we also need to use no_sandbox. E.g. here x64_no_sandbox. In other places simulate_arm64_no_sandbox or arm64_no_sandbox. I count 4 places in total.",
+      "range": {
+        "startLine": 552,
+        "startChar": 29,
+        "endLine": 552,
+        "endChar": 59
+      },
+      "revId": "c7663c04c842e252b179855efae71fb7fe605f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a178cf32_8f4d6e57",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T10:42:00Z",
+      "side": 1,
+      "message": "Those names were changed?",
+      "range": {
+        "startLine": 500,
+        "startChar": 14,
+        "endLine": 500,
+        "endChar": 26
+      },
+      "revId": "c7663c04c842e252b179855efae71fb7fe605f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016a017d_1e756cfa",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T10:42:00Z",
+      "side": 1,
+      "message": "Still looks like c/p fragments. The other bots were changed, but somehow not this one...",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 560,
+        "endChar": 47
+      },
+      "revId": "c7663c04c842e252b179855efae71fb7fe605f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c942f8e_84af1375",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T10:42:00Z",
+      "side": 1,
+      "message": "Where do those shard numbers come from? Here you can orient on the numbers used for testing on the normal release and debug builders. Usually release is much faster and doesn\u0027t require many shards.",
+      "range": {
+        "startLine": 1426,
+        "startChar": 28,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "c7663c04c842e252b179855efae71fb7fe605f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
