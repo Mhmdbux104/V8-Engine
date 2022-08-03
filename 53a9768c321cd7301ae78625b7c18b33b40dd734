@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "53a9768c321cd7301ae78625b7c18b33b40dd734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0f0ce8_997c9fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-03T12:51:07Z",
+      "side": 1,
+      "message": "Thanks for the CL description. LGTM with a nit.",
+      "revId": "53a9768c321cd7301ae78625b7c18b33b40dd734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2f1595_73186cd7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3283,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-03T12:51:07Z",
+      "side": 1,
+      "message": "The parameter is actually called \"lazy_function\". So either refer to that, or just say \"Therefore disable lazy compilation.\" and maybe add a \"constexpr bool kNoLazyCompilation \u003d false;\" and use it for the parameter.",
+      "range": {
+        "startLine": 3282,
+        "startChar": 55,
+        "endLine": 3283,
+        "endChar": 36
+      },
+      "revId": "53a9768c321cd7301ae78625b7c18b33b40dd734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
