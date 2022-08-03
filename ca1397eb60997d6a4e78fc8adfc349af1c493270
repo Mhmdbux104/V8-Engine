@@ -16,6 +16,23 @@
       "message": "Hello Marja, would you please review this small fix?",
       "revId": "ca1397eb60997d6a4e78fc8adfc349af1c493270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f813a149_4dcbb055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-03T07:09:32Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!",
+      "revId": "ca1397eb60997d6a4e78fc8adfc349af1c493270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
