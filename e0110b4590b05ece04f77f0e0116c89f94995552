@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "e0110b4590b05ece04f77f0e0116c89f94995552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b37a6d1_b6bb04f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-03T09:36:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e0110b4590b05ece04f77f0e0116c89f94995552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa1477a_52251834",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-03T09:36:52Z",
+      "side": 1,
+      "message": "Nit: Is this needed? Have we not already initialised next_node_id_?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "e0110b4590b05ece04f77f0e0116c89f94995552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779d6048_686fa42c",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-03T09:36:52Z",
+      "side": 1,
+      "message": "Nit: Does 0 means non processed? Why not start with 0?",
+      "range": {
+        "startLine": 221,
+        "startChar": 27,
+        "endLine": 221,
+        "endChar": 29
+      },
+      "revId": "e0110b4590b05ece04f77f0e0116c89f94995552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
