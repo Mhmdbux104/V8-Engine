@@ -274,6 +274,11 @@ in_category(
         parent_builder = "V8 Linux - debug builder",
     ),
     main_multibranch_builder(
+        name = "V8 Linux64 - gc stress",
+        parent_builder = "V8 Linux64 - debug builder",
+        close_tree = False,
+    ),
+    main_multibranch_builder(
         name = "V8 Linux64 GC Stress - custom snapshot",
         parent_builder = "V8 Linux64 - custom snapshot - debug builder",
     ),
