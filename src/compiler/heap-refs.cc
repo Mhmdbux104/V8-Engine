@@ -2166,11 +2166,9 @@ BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP_C
 
-CodeRef JSFunctionRef::code() const {
+CodeTRef JSFunctionRef::code() const {
   CodeT code = object()->code(kAcquireLoad);
-  // Safe to do a relaxed conversion to Code here since CodeT::code field is
-  // modified only by GC and the CodeT was acquire-loaded.
-  return MakeRefAssumeMemoryFence(broker(), FromCodeT(code, kRelaxedLoad));
+  return MakeRefAssumeMemoryFence(broker(), code);
 }
 
 NativeContextRef JSFunctionRef::native_context() const {
@@ -2260,6 +2258,28 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
     value = object()->marked_for_deoptimization() ? 0 : value;
   }
   return value;
+}
+
+unsigned CodeDataContainerRef::GetInlinedBytecodeSize() const {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+#ifdef V8_EXTERNAL_CODE_SPACE
+  CodeDataContainer codet = *object();
+  if (codet.is_off_heap_trampoline()) {
+    return 0;
+  }
+
+  // Safe to do a relaxed conversion to Code here since CodeT::code field is
+  // modified only by GC and the CodeT was acquire-loaded.
+  unsigned value = codet.code(kRelaxedLoad).inlined_bytecode_size();
+  if (value > 0) {
+    // Don't report inlined bytecode size if the code object was already
+    // deoptimized.
+    value = codet.marked_for_deoptimization() ? 0 : value;
+  }
+  return value;
+#else
+  UNREACHABLE();
+#endif  // V8_EXTERNAL_CODE_SPACE
 }
 
 #undef BIMODAL_ACCESSOR

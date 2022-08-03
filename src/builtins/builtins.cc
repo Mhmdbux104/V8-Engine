@@ -181,7 +181,7 @@ FullObjectSlot Builtins::builtin_tier0_slot(Builtin builtin) {
 
 void Builtins::set_code(Builtin builtin, CodeT code) {
   DCHECK_EQ(builtin, code.builtin_id());
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+  if (!V8_REMOVE_BUILTINS_CODE_OBJECTS && V8_EXTERNAL_CODE_SPACE_BOOL) {
     DCHECK_EQ(builtin, FromCodeT(code).builtin_id());
   }
   DCHECK(Internals::HasHeapObjectTag(code.ptr()));
@@ -300,6 +300,15 @@ bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
   *builtin = FromInt(static_cast<int>(handle_location - builtins_table));
   return true;
 }
+
+#ifdef V8_EXTERNAL_CODE_SPACE
+// static
+bool Builtins::IsIsolateIndependentBuiltin(const CodeT code) {
+  const Builtin builtin = code.builtin_id();
+  return Builtins::IsBuiltinId(builtin) &&
+         Builtins::IsIsolateIndependent(builtin);
+}
+#endif  // V8_EXTERNAL_CODE_SPACE
 
 // static
 bool Builtins::IsIsolateIndependentBuiltin(const Code code) {

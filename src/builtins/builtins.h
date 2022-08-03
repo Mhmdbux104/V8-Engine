@@ -181,6 +181,9 @@ class Builtins {
   bool IsBuiltinHandle(Handle<HeapObject> maybe_code, Builtin* index) const;
 
   // True, iff the given code object is a builtin with off-heap embedded code.
+#ifdef V8_EXTERNAL_CODE_SPACE
+  static bool IsIsolateIndependentBuiltin(const CodeT code);
+#endif  // V8_EXTERNAL_CODE_SPACE
   static bool IsIsolateIndependentBuiltin(const Code code);
 
   // True, iff the given builtin contains no isolate-specific code and can be
