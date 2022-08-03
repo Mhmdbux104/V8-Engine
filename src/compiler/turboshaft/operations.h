@@ -847,8 +847,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     kTaggedIndex,
     kExternal,
     kHeapObject,
-    kCompressedHeapObject,
-    kDelayedString
+    kCompressedHeapObject
   };
 
   Kind kind;
@@ -885,7 +884,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
         return MachineType::PointerRepresentation();
       case Kind::kHeapObject:
       case Kind::kNumber:
-      case Kind::kDelayedString:
         return MachineRepresentation::kTagged;
       case Kind::kCompressedHeapObject:
         return MachineRepresentation::kCompressed;
@@ -951,11 +949,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     return storage.handle;
   }
 
-  const StringConstantBase* delayed_string() const {
-    DCHECK(kind == Kind::kDelayedString);
-    return storage.string;
-  }
-
   bool IsZero() const {
     switch (kind) {
       case Kind::kWord32:
@@ -970,7 +963,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kExternal:
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
-      case Kind::kDelayedString:
         UNREACHABLE();
     }
   }
@@ -989,7 +981,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kExternal:
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
-      case Kind::kDelayedString:
         UNREACHABLE();
     }
   }
@@ -1024,8 +1015,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
         return base::hash_combine(kind, storage.handle.address());
-      case Kind::kDelayedString:
-        return base::hash_combine(kind, storage.string);
     }
   }
   bool operator==(const ConstantOp& other) const {
@@ -1055,8 +1044,6 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
         return storage.handle.address() == other.storage.handle.address();
-      case Kind::kDelayedString:
-        return storage.string == other.storage.string;
     }
   }
 };
