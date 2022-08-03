@@ -117,13 +117,13 @@ class SwVfpRegister : public RegisterBase<SwVfpRegister, kSwVfpAfterLast> {
   static constexpr int kSizeInBytes = 4;
 
   static void split_code(int reg_code, int* vm, int* m) {
-    DCHECK(from_code(reg_code).is_valid());
+    V8_ASSUME(from_code(reg_code).is_valid());
     *m = reg_code & 0x1;
     *vm = reg_code >> 1;
   }
   void split_code(int* vm, int* m) const { split_code(code(), vm, m); }
   VfpRegList ToVfpRegList() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     // Each bit in the list corresponds to a S register.
     return uint64_t{0x1} << code();
   }
@@ -157,13 +157,13 @@ class DwVfpRegister : public RegisterBase<DwVfpRegister, kDoubleAfterLast> {
   inline static int SupportedRegisterCount();
 
   static void split_code(int reg_code, int* vm, int* m) {
-    DCHECK(from_code(reg_code).is_valid());
+    V8_ASSUME(from_code(reg_code).is_valid());
     *m = (reg_code & 0x10) >> 4;
     *vm = reg_code & 0x0F;
   }
   void split_code(int* vm, int* m) const { split_code(code(), vm, m); }
   VfpRegList ToVfpRegList() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     // A D register overlaps two S registers.
     return uint64_t{0x3} << (code() * 2);
   }
@@ -191,7 +191,7 @@ class LowDwVfpRegister
     return SwVfpRegister::from_code(code() * 2 + 1);
   }
   VfpRegList ToVfpRegList() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     // A D register overlaps two S registers.
     return uint64_t{0x3} << (code() * 2);
   }
@@ -212,7 +212,7 @@ enum Simd128RegisterCode {
 class QwNeonRegister : public RegisterBase<QwNeonRegister, kSimd128AfterLast> {
  public:
   static void split_code(int reg_code, int* vm, int* m) {
-    DCHECK(from_code(reg_code).is_valid());
+    V8_ASSUME(from_code(reg_code).is_valid());
     int encoded_code = reg_code << 1;
     *m = (encoded_code & 0x10) >> 4;
     *vm = encoded_code & 0x0F;
@@ -223,7 +223,7 @@ class QwNeonRegister : public RegisterBase<QwNeonRegister, kSimd128AfterLast> {
     return DwVfpRegister::from_code(code() * 2 + 1);
   }
   VfpRegList ToVfpRegList() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     // A Q register overlaps four S registers.
     return uint64_t{0xf} << (code() * 4);
   }

@@ -34,14 +34,14 @@ class RegisterBase {
   static constexpr SubType no_reg() { return SubType{kCode_no_reg}; }
 
   static constexpr SubType from_code(int8_t code) {
-    DCHECK(base::IsInRange(static_cast<int>(code), 0, kNumRegisters - 1));
+    V8_ASSUME(code >= 0 && code < kNumRegisters);
     return SubType{code};
   }
 
   constexpr bool is_valid() const { return reg_code_ != kCode_no_reg; }
 
   constexpr int8_t code() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_code_;
   }
 

@@ -99,38 +99,38 @@ class CPURegister : public RegisterBase<CPURegister, kRegAfterLast> {
   }
 
   static constexpr CPURegister Create(int code, int size, RegisterType type) {
-    DCHECK(IsValid(code, size, type));
+    V8_ASSUME(IsValid(code, size, type));
     return CPURegister{code, size, type};
   }
 
   RegisterType type() const { return reg_type_; }
   int SizeInBits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_;
   }
   int SizeInBytes() const {
-    DCHECK(is_valid());
-    DCHECK_EQ(SizeInBits() % 8, 0);
+    V8_ASSUME(is_valid());
+    V8_ASSUME(SizeInBits() % 8 == 0);
     return reg_size_ / 8;
   }
   bool Is8Bits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_ == 8;
   }
   bool Is16Bits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_ == 16;
   }
   bool Is32Bits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_ == 32;
   }
   bool Is64Bits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_ == 64;
   }
   bool Is128Bits() const {
-    DCHECK(is_valid());
+    V8_ASSUME(is_valid());
     return reg_size_ == 128;
   }
   bool IsNone() const { return reg_type_ == kNoRegister; }
@@ -321,7 +321,7 @@ class VRegister : public CPURegister {
   }
 
   static constexpr VRegister Create(int code, int size, int lane_count = 1) {
-    DCHECK(IsValidLaneCount(lane_count));
+    V8_ASSUME(IsValidLaneCount(lane_count));
     return VRegister(CPURegister::Create(code, size, CPURegister::kVRegister),
                      lane_count);
   }
@@ -381,15 +381,15 @@ class VRegister : public CPURegister {
   // even though there are no vectors of equivalent total size with which they
   // could alias.
   bool Is1B() const {
-    DCHECK(!(Is8Bits() && IsVector()));
+    V8_ASSUME(!(Is8Bits() && IsVector()));
     return Is8Bits();
   }
   bool Is1H() const {
-    DCHECK(!(Is16Bits() && IsVector()));
+    V8_ASSUME(!(Is16Bits() && IsVector()));
     return Is16Bits();
   }
   bool Is1S() const {
-    DCHECK(!(Is32Bits() && IsVector()));
+    V8_ASSUME(!(Is32Bits() && IsVector()));
     return Is32Bits();
   }
 
