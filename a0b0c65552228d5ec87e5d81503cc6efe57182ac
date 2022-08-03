@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea12ad8_0b51e6f3",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T12:45:42Z",
+      "side": 1,
+      "message": "Fly by: In a separate CL we should continue renaming everything the disables pointer compression to \"no pointer compression\". But the fact that we need to backmerge the rename to branches, makes this a bit cumbersome.",
+      "range": {
+        "startLine": 429,
+        "startChar": 5,
+        "endLine": 429,
+        "endChar": 47
+      },
+      "revId": "a0b0c65552228d5ec87e5d81503cc6efe57182ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
