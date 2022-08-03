@@ -1772,8 +1772,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_initial_array_prototype(*proto);
 
     InitializeJSArrayMaps(isolate_, native_context(),
-
                           handle(array_function->initial_map(), isolate_));
+
+    {
+      Handle<Map> template_map(array_function->initial_map(), isolate_);
+      template_map = Map::CopyAsElementsKind(isolate_, template_map,
+                                             PACKED_ELEMENTS, OMIT_TRANSITION);
+      native_context()->set_js_array_template_literal_object_initial_map(
+          *template_map);
+    }
 
     SimpleInstallFunction(isolate_, array_function, "isArray",
                           Builtin::kArrayIsArray, 1, true);
