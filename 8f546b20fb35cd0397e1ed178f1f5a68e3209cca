@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8944d5_e0702eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-03T14:54:26Z",
+      "side": 1,
+      "message": "LGTM, Thanks!",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd25605d_62275b47",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-03T14:54:26Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a94360_1643a3d5",
@@ -65,6 +105,24 @@
       "writtenOn": "2022-08-03T14:49:16Z",
       "side": 1,
       "message": "Nit: I guess we could use a std::vector (of the begin addresses) here as well, might avoid a few internal allocations with std::map.",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c04c5f_9087a456",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-03T14:54:26Z",
+      "side": 1,
+      "message": "I guess, we want to use binary search for faster lookup, so std::map fits well. (ideally, we\u0027d use flat_map and avoid reallocations with `.reserve(NodeSpace::blocks)`).",
+      "parentUuid": "af82abd8_bb92f9b3",
       "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
