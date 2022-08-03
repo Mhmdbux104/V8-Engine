@@ -840,6 +840,7 @@ void GlobalHandles::OnStackTracedNodeSpace::CleanupBelowCurrentStackPosition() {
 
 // static
 void GlobalHandles::EnableMarkingBarrier(Isolate* isolate) {
+  fprintf(stderr, "GlobalHandles::EnableMarkingBarrier()\n");
   auto* global_handles = isolate->global_handles();
   DCHECK(!global_handles->is_marking_);
   global_handles->is_marking_ = true;
@@ -847,6 +848,7 @@ void GlobalHandles::EnableMarkingBarrier(Isolate* isolate) {
 
 // static
 void GlobalHandles::DisableMarkingBarrier(Isolate* isolate) {
+  fprintf(stderr, "GlobalHandles::DisableMarkingBarrier()\n");
   auto* global_handles = isolate->global_handles();
   DCHECK(global_handles->is_marking_);
   global_handles->is_marking_ = false;
