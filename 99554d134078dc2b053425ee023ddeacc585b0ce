@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ffaa53_2688bb64",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-03T16:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e75927_6caf70a4",
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4950d064_a76832c1",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-03T16:03:52Z",
       "side": 1,
       "message": "same here.",
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe4ffaa_2eaa79a2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-03T16:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4950d064_a76832c1",
       "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6fe9a6_7f2ae837",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-03T16:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b853c52b_b6bca151",
+      "range": {
+        "startLine": 2048,
+        "startChar": 25,
+        "endLine": 2048,
+        "endChar": 52
+      },
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2976ac62_19263777",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-08-03T16:03:52Z",
       "side": 1,
       "message": "Should this be `f`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "99554d134078dc2b053425ee023ddeacc585b0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665c6c14_5e9bbb4d",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-03T16:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2976ac62_19263777",
       "range": {
         "startLine": 71,
         "startChar": 8,

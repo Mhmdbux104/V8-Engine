@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb52540_45e03cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-03T16:35:32Z",
+      "side": 1,
+      "message": "Thanks, comments addressed. I also forgot to initialize the js_promise_flags when creating a C API wrapper which I fixed in PS 3.",
+      "revId": "296f73f16745d84a43c80680fe72a2f54b467832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
