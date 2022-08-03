@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9064c27f_b9acebd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-03T11:55:16Z",
+      "side": 1,
+      "message": "Please reland by using gerrit\u0027s reland button to ease reviewing. Need to quickly ensure that there\u0027s only a small rebase delta between reland and original.",
+      "revId": "c0d5d4d60a32490f08e159263ff258b757b6be5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
