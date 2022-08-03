@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb07cafc_3d4d9d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T12:24:39Z",
+      "side": 1,
+      "message": "ptal, it seems like there\u0027s still some issues with it though :/",
+      "revId": "8f546b20fb35cd0397e1ed178f1f5a68e3209cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
