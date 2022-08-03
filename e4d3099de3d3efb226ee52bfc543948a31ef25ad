@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de28faa7_ebb90edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2022-08-03T10:17:14Z",
+      "side": 1,
+      "message": "FYI: it caused crashes in:\nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux-rel/1088290/test-results",
+      "revId": "e4d3099de3d3efb226ee52bfc543948a31ef25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
