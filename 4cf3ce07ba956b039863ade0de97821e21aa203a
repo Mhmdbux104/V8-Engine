@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c74bc2f_8e730831",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-03T10:17:44Z",
+      "side": 1,
+      "message": "Nit: maybe you could a comment here that this CHECK prevents exploitation of a specific bug class and link to one of the bugs, similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-collections-gen.cc;l\u003d1767",
+      "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
