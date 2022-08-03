@@ -69,6 +69,24 @@
       "parentUuid": "0887c2ea_bb180b14",
       "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efbf169_e0b70f8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-08-03T01:47:28Z",
+      "side": 1,
+      "message": "Yes, just the latter, mentioning them on the CL description is OK. When uploadding their own CLs in the future, they would add the AUTHOR file by themselves.",
+      "parentUuid": "52d51225_7870affe",
+      "revId": "f0d454f91ce44c8d610ed8193fe0ec3b6f33f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
