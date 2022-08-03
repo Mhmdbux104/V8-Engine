@@ -16,6 +16,24 @@
       "message": "Ah, guess I don\u0027t have CI powers. Cam someone poke that for me to see if the issue is resolved now?",
       "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab013c8e_26c3a913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-03T18:09:15Z",
+      "side": 1,
+      "message": "I restarted the bot but they are still red, I think you need to rebase your CL first.",
+      "parentUuid": "af3516b0_51d60fa2",
+      "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
