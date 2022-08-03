@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa94a64_0fc769d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-03T11:14:38Z",
+      "side": 1,
+      "message": "I still don\u0027t think this is your code, likely you just changed the gc timing.\nShu or Dominik do you have a hunch on why the gc-stress bot would be failing here?",
+      "revId": "49845bed3cdf8905d9d9d5a60208dc51db2b5b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e300bf_d483610a",
