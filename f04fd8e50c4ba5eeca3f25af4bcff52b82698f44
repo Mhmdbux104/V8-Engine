@@ -128,6 +128,30 @@
       },
       "revId": "f04fd8e50c4ba5eeca3f25af4bcff52b82698f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b34a9ee_92dd0558",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-03T09:13:52Z",
+      "side": 1,
+      "message": "I noticed that similar optimization can be applied to ChangeInt32ToInt64, I can also drive-by fix this function name in that CL.",
+      "parentUuid": "9f80c5d6_2121124c",
+      "range": {
+        "startLine": 931,
+        "startChar": 2,
+        "endLine": 931,
+        "endChar": 14
+      },
+      "revId": "f04fd8e50c4ba5eeca3f25af4bcff52b82698f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
