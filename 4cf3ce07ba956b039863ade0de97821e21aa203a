@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e349cb_2834d305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-03T11:17:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right fix, see comments",
+      "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c74bc2f_8e730831",
@@ -14,6 +31,46 @@
       "writtenOn": "2022-08-03T10:17:44Z",
       "side": 1,
       "message": "Nit: maybe you could a comment here that this CHECK prevents exploitation of a specific bug class and link to one of the bugs, similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-collections-gen.cc;l\u003d1767",
+      "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466678db_4b68fddb",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-03T11:17:16Z",
+      "side": 1,
+      "message": "Nit: just 0",
+      "range": {
+        "startLine": 701,
+        "startChar": 37,
+        "endLine": 701,
+        "endChar": 56
+      },
+      "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c21f65e_26592728",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-03T11:17:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this pattern is what actually happened in chromium:1216437.\nI think that CHECK is rather aimed at catching misuse of AddDataProperty() - attempt to call it when the property must not exist. The actual issue was that the object was modified somewhere else while the lookup iterator wasn\u0027t updated.\n\nCould you please double check that your CHECK will catch issue if you revert this fix: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1216437#c19",
       "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
