@@ -35,6 +35,10 @@ enum ValueTypeCode : uint8_t {
   // GC proposal packed types
   kI8Code = 0x7a,
   kI16Code = 0x79,
+  // GC proposal abstract types
+  // TODO(7784): Switch to official opcodes once they are aligned with the
+  // stringref proposal.
+  kNoFuncCode = 0x71,
   // Current reference types
   kFuncRefCode = 0x70,
   kExternRefCode = 0x6f,
