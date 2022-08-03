@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b220542_c74d4583",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-03T11:59:37Z",
+      "side": 1,
+      "message": "That\u0027s actually what `br_on_null` is pretty much doing. I\u0027ll skip the DCHECK because the subtype check is way more confusing and doesn\u0027t add real value.\n\nFollow-up question: What should happen for a non-nullable reference? The proposal states `br_on_non_null $l : [t* (ref null ht)] -\u003e [t*]` which seems to indicate that only null references are allowed as input (same for `br_on_null`).\nDo I interpret this correctly and should I add a `TODO` to change that and add tests for the error case?",
+      "parentUuid": "e311087f_ef06b9f6",
+      "range": {
+        "startLine": 3017,
+        "startChar": 18,
+        "endLine": 3019,
+        "endChar": 77
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c09c75e1_03b50464",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-02T12:50:00Z",
       "side": 1,
       "message": "This distinction doesn\u0027t make sense: if we enter this branch, then `heap1.representation \u003d\u003d HeapType::kFunc`. Maybe you meant `DCHECK(IsHeapSubtypeOf(heap2, heap1, module2, module2))`?",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59daa892_e7d3cd91",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-03T11:59:37Z",
+      "side": 1,
+      "message": "I guess, the two values in the ternary operator were different in an intermediate state when trying to implement it and then I didn\u0027t realize that they were the same when updating it. Thanks for spotting it!",
+      "parentUuid": "c09c75e1_03b50464",
       "range": {
         "startLine": 329,
         "startChar": 17,
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-02T12:50:00Z",
       "side": 1,
       "message": "...and externref? Looks like you\u0027ve discovered another \"list of all types\" that needs to be updated, in line 131.",
+      "range": {
+        "startLine": 215,
+        "startChar": 39,
+        "endLine": 215,
+        "endChar": 46
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea713479_e43dbdd7",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-03T11:59:37Z",
+      "side": 1,
+      "message": "Yes, I added a TODO in the follow-up branch which adds `nofunc`.",
+      "parentUuid": "33158382_f49db948",
       "range": {
         "startLine": 215,
         "startChar": 39,
