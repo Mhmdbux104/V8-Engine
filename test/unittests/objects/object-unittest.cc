@@ -690,5 +690,134 @@ TEST_F(ObjectTest, ConstructorInstanceTypes) {
   }
 }
 
+TEST_F(ObjectTest, AddDataPropertyNameCollision) {
+  v8::HandleScope scope(isolate());
+  Factory* factory = i_isolate()->factory();
+
+  Handle<JSObject> object =
+      factory->NewJSObject(i_isolate()->object_function());
+
+  Handle<String> key = factory->NewStringFromStaticChars("key_string");
+  Handle<Object> value1(Smi::FromInt(0), i_isolate());
+  Handle<Object> value2 = factory->NewStringFromAsciiChecked("corrupt");
+  ;
+
+  LookupIterator it(i_isolate(), object, key, object,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+
+  CHECK(Object::AddDataProperty(&it, value1, NONE,
+                                Just(ShouldThrow::kThrowOnError),
+                                StoreOrigin::kNamed)
+            .IsJust());
+  EXPECT_DEATH_IF_SUPPORTED(
+      Object::AddDataProperty(&it, value2, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .IsJust(),
+      "");
+}
+
+TEST_F(ObjectTest, AddDataPropertyNameCollisionCorruptedIterator) {
+  v8::HandleScope scope(isolate());
+  Factory* factory = i_isolate()->factory();
+
+  Handle<JSObject> object =
+      factory->NewJSObject(i_isolate()->object_function());
+
+  Handle<String> key = factory->NewStringFromStaticChars("key_string");
+  Handle<Object> value1(Smi::FromInt(0), i_isolate());
+  Handle<Object> value2 = factory->NewStringFromAsciiChecked("corrupt");
+
+  LookupIterator it(i_isolate(), object, key, object,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+
+  CHECK(Object::AddDataProperty(&it, value1, NONE,
+                                Just(ShouldThrow::kThrowOnError),
+                                StoreOrigin::kNamed)
+            .IsJust());
+
+  it.NotFound();
+
+  EXPECT_DEATH_IF_SUPPORTED(
+      Object::AddDataProperty(&it, value2, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .IsJust(),
+      "");
+}
+
+TEST_F(ObjectTest, AddDataPropertyNameCollisionDeprecatedMap) {
+  v8::HandleScope scope(isolate());
+  Factory* factory = i_isolate()->factory();
+
+  // Create two identical maps
+  RunJS(
+      "a = {'prop':5};"
+      "b = {'prop':5};");
+
+  Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+      *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
+  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+      *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
+
+  CHECK(a->map() == b->map());
+
+  // Transition `a`'s map to deprecated
+  RunJS("b.prop = 5.5;");
+
+  CHECK(a->map().is_deprecated());
+
+  Handle<String> key = factory->NewStringFromStaticChars("prop");
+  Handle<Object> value = factory->NewStringFromAsciiChecked("corrupt");
+
+  LookupIterator it(i_isolate(), a, key, a,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+
+  EXPECT_DEATH_IF_SUPPORTED(
+      Object::AddDataProperty(&it, value, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .IsJust(),
+      "");
+}
+
+TEST_F(ObjectTest, AddDataPropertyNameCollisionDeprecatedMapCorruptedIterator) {
+  v8::HandleScope scope(isolate());
+  Factory* factory = i_isolate()->factory();
+
+  // Create two identical maps
+  RunJS(
+      "a = {'prop':5};"
+      "b = {'prop':5};");
+
+  Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+      *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
+  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+      *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
+
+  CHECK(a->map() == b->map());
+
+  // Transition `a`'s map to deprecated
+  RunJS("b.prop = 5.5;");
+
+  CHECK(a->map().is_deprecated());
+
+  Handle<String> key = factory->NewStringFromStaticChars("prop");
+  Handle<Object> value = factory->NewStringFromAsciiChecked("corrupt");
+
+  LookupIterator it(i_isolate(), a, key, a,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+
+  // Iterators are not always consistent with the DescriptorArray
+  it.NotFound();
+
+  EXPECT_DEATH_IF_SUPPORTED(
+      Object::AddDataProperty(&it, value, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .IsJust(),
+      "");
+}
+
 }  // namespace internal
 }  // namespace v8
