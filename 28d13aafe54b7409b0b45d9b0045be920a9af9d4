@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9fefa71_d3294946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-03T14:13:58Z",
+      "side": 1,
+      "message": "Yes, it works currently, but it won\u0027t work as expected any more once we introduce more uses of PKU. In the default configuration, everything will work just fine, but if someone disables PKU for Wasm, we suddenly do not initialize PKU any more for the whole process.",
+      "parentUuid": "6d4b41cc_0366aed5",
+      "revId": "28d13aafe54b7409b0b45d9b0045be920a9af9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a05a91_f9e00888",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
