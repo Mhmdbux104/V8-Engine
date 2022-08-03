@@ -73,6 +73,24 @@
       "message": "I\u0027m not sure that this pattern is what actually happened in chromium:1216437.\nI think that CHECK is rather aimed at catching misuse of AddDataProperty() - attempt to call it when the property must not exist. The actual issue was that the object was modified somewhere else while the lookup iterator wasn\u0027t updated.\n\nCould you please double check that your CHECK will catch issue if you revert this fix: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1216437#c19",
       "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851c0c63_0a4ae61c",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-03T14:18:27Z",
+      "side": 1,
+      "message": "Ah yes you are completely right, I originally designed this fix for the more straight forward chromium:1314616 and chromium:1219630. I will circle back to this commit after thinking about 1216437 more deeply.",
+      "parentUuid": "6c21f65e_26592728",
+      "revId": "4cf3ce07ba956b039863ade0de97821e21aa203a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
