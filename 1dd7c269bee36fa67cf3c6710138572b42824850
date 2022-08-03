@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf11a584_e2befe96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T11:42:32Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "1dd7c269bee36fa67cf3c6710138572b42824850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43728e0a_b93f5d0d",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-03T11:42:32Z",
+      "side": 1,
+      "message": "This uses a lock and we need to have the container registered before we set the mark bit. Otherwise, the counterpart (markbit check) would not see the registered container and not strongify it.\n\n(The main thread would mark it strongly if it sees it unmarked, so that case is fine.)",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 23
+      },
+      "revId": "1dd7c269bee36fa67cf3c6710138572b42824850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
