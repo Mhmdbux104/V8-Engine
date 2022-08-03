@@ -33,6 +33,29 @@
       "message": "Could you add a comment explaining the patterns for which we move the decompression to the use-site?",
       "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0796313b_bf431cc7",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-03T08:49:14Z",
+      "side": 1,
+      "message": "Please check that `index \u003d\u003d 0` and that `DECOMPRESS_POINTER_BY_ADDRESSING_MODE` is `true`.",
+      "range": {
+        "startLine": 852,
+        "startChar": 10,
+        "endLine": 852,
+        "endChar": 17
+      },
+      "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
