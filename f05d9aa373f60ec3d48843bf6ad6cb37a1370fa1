@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "352381fa_0a0599f5",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T08:14:27Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "a9db0506_c7f97fd5",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7161f23_1bd48c93",
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "Simple accessors (also calculating ones) can have lower case. Upper case methods usually mean that we do some non-trivial work.",
       "parentUuid": "660f6090_53a952b4",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7dd5da_2290627f",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T08:14:27Z",
+      "side": 1,
+      "message": "Ok, thanks for the explanation!",
+      "parentUuid": "0566b07c_0e8ef8d0",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +312,24 @@
       "side": 1,
       "message": "I tried to add a comment to communicate this sentiment. Let me know what you think.",
       "parentUuid": "0fc33d61_4f554b34",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fd56ab_5dc8ef68",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T08:14:27Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "parentUuid": "154b8ffa_380fc953",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
