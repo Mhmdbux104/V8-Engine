@@ -38,18 +38,6 @@ namespace internal {
         JSTemporal##T::NowISO(isolate, args.atOrUndefined(isolate, 1))); \
   }
 
-/* Temporal.PlaneDateTime */
-/* Temporal #sec-temporal.plaindatetime.prototype.until */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeUntil)
-/* Temporal #sec-temporal.plaindatetime.prototype.since */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeSince)
-
-/* Temporal.ZonedDateTime */
-/* Temporal #sec-temporal.zoneddatetime.prototype.until */
-TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeUntil)
-/* Temporal #sec-temporal.zoneddatetime.prototype.since */
-TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeSince)
-
 /* Temporal.Calendar */
 /* Temporal #sec-temporal.calendar.prototype.weekofyear */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeWeekOfYear)
@@ -358,12 +346,14 @@ TEMPORAL_PROTOTYPE_METHOD1(PlainDateTime, WithPlainDate, withPlainDate)
 TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, With, with)
 TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, Add, add)
 TEMPORAL_PROTOTYPE_METHOD1(PlainDateTime, Round, round)
+TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, Since, since)
 TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, Subtract, subtract)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainDate, toPlainDate)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToPlainTime, toPlainTime)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, ToJSON, toJSON)
 TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, ToLocaleString, toLocaleString)
 TEMPORAL_PROTOTYPE_METHOD1(PlainDateTime, ToString, toString)
+TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, Until, until)
 TEMPORAL_VALUE_OF(PlainDateTime)
 
 // PlainYearMonth
@@ -524,6 +514,8 @@ TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, ToPlainMonthDay, toPlainMonthDay)
 TEMPORAL_PROTOTYPE_METHOD1(ZonedDateTime, Round, round)
 TEMPORAL_PROTOTYPE_METHOD2(ZonedDateTime, Add, add)
 TEMPORAL_PROTOTYPE_METHOD2(ZonedDateTime, Subtract, subtract)
+TEMPORAL_PROTOTYPE_METHOD2(ZonedDateTime, Since, since)
+TEMPORAL_PROTOTYPE_METHOD2(ZonedDateTime, Until, until)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, GetISOFields, getISOFields)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, OffsetNanoseconds, offsetNanoseconds)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, Offset, offset)
