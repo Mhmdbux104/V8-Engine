@@ -1832,9 +1832,9 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
 
 void Smi::SmiPrint(std::ostream& os) const { os << value(); }
 
-void HeapObject::HeapObjectShortPrint(std::ostream& os) {
+void HeapObject::HeapObjectShortPrint(std::ostream& os, bool with_address) {
   PtrComprCageBase cage_base = GetPtrComprCageBaseSlow(*this);
-  os << AsHex::Address(this->ptr()) << " ";
+  if (with_address) os << AsHex::Address(this->ptr()) << " ";
 
   if (IsString(cage_base)) {
     HeapStringAllocator allocator;
