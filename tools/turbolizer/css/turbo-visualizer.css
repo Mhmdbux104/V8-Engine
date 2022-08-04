@@ -110,7 +110,7 @@ li.selected .line-number {
   display: block;
 }
 
-.source-container {
+.source-container, .bytecode-source-container {
   border-bottom: 2px solid #AAAAAA;
 }
 
