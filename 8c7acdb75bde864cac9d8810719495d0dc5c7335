@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8c7acdb75bde864cac9d8810719495d0dc5c7335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302a76c4_37cdd698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-04T13:31:20Z",
+      "side": 1,
+      "message": "Thanks! LGTM!",
+      "revId": "8c7acdb75bde864cac9d8810719495d0dc5c7335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723800e7_13a0720f",
+        "filename": "tools/parse-processor.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-04T13:31:20Z",
+      "side": 1,
+      "message": "I always found confusing that everywhere in V8 it\u0027s written \"compile\" for AST-\u003ebytecode. I guess it is a compilation, but somehow I was always expecting TF.",
+      "range": {
+        "startLine": 798,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 61
+      },
+      "revId": "8c7acdb75bde864cac9d8810719495d0dc5c7335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
