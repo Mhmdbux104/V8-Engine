@@ -259,22 +259,6 @@ class MainMarkingVisitor final
     : public MarkingVisitorBase<MainMarkingVisitor<MarkingState>,
                                 MarkingState> {
  public:
-  // This is used for revisiting objects that were black allocated.
-  class V8_NODISCARD RevisitScope {
-   public:
-    explicit RevisitScope(MainMarkingVisitor* visitor) : visitor_(visitor) {
-      DCHECK(!visitor->revisiting_object_);
-      visitor->revisiting_object_ = true;
-    }
-    ~RevisitScope() {
-      DCHECK(visitor_->revisiting_object_);
-      visitor_->revisiting_object_ = false;
-    }
-
-   private:
-    MainMarkingVisitor<MarkingState>* visitor_;
-  };
-
   MainMarkingVisitor(MarkingState* marking_state,
                      MarkingWorklists::Local* local_marking_worklists,
                      WeakObjects::Local* local_weak_objects, Heap* heap,
@@ -372,8 +356,6 @@ class CollectorBase {
 
   // Used by incremental marking for object that change their layout.
   virtual void VisitObject(HeapObject obj) = 0;
-  // Used by incremental marking for black-allocated objects.
-  virtual void RevisitObject(HeapObject obj) = 0;
 
   virtual bool sweeping_in_progress() const = 0;
 
@@ -536,7 +518,6 @@ class MarkCompactCollector final : public CollectorBase {
   WeakObjects::Local* local_weak_objects() { return local_weak_objects_.get(); }
 
   void VisitObject(HeapObject obj) final;
-  void RevisitObject(HeapObject obj) final;
 
   void AddNewlyDiscovered(HeapObject object) {
     if (ephemeron_marking_.newly_discovered_overflowed) return;
@@ -835,7 +816,6 @@ class MinorMarkCompactCollector final : public CollectorBase {
   }
 
   void VisitObject(HeapObject obj) final;
-  void RevisitObject(HeapObject obj) final;
 
  private:
   class RootMarkingVisitor;
