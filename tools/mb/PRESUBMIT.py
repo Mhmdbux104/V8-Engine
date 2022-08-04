@@ -17,11 +17,15 @@ def _CommonChecks(input_api, output_api):
 
   # Run the MB unittests.
   results.extend(
-      input_api.canned_checks.RunUnitTestsInDirectory(input_api, output_api,
-                                                      '.', [r'^.+_test\.py$']))
+      input_api.canned_checks.RunUnitTestsInDirectory(
+          input_api,
+          output_api,
+          '.', [r'^.+_test\.py$'],
+          run_on_python2=False,
+          skip_shebang_check=True))
 
   # Validate the format of the mb_config.pyl file.
-  cmd = [input_api.python_executable, 'mb.py', 'validate']
+  cmd = [input_api.python3_executable, 'mb.py', 'validate']
   kwargs = {'cwd': input_api.PresubmitLocalPath()}
   results.extend(input_api.RunTests([
       input_api.Command(name='mb_validate',
