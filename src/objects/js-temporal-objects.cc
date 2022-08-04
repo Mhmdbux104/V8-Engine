@@ -8036,7 +8036,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     }
 
     // l. If offsetString is undefined, then
-    if (offset_string_obj->IsUndefined()) {
+    if (offset_string_obj.is_null() || offset_string_obj->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -8053,14 +8053,21 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
 
     // c. Let calendar be ?
     // ToTemporalCalendarWithISODefault(result.[[Calendar]]).
+    Handle<Object> result_calendar = isolate->factory()->undefined_value();
+    if (result.date_time.calendar->length() > 0) {
+      result_calendar = result.date_time.calendar;
+    }
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, calendar,
-        ToTemporalCalendarWithISODefault(isolate, result.date_time.calendar,
-                                         method_name),
+        ToTemporalCalendarWithISODefault(isolate, result_calendar, method_name),
         Object);
 
     // d. Let offsetString be result.[[TimeZoneOffset]].
-    offset_string_obj = result.time_zone.offset_string;
+    offset_string_obj = isolate->factory()->undefined_value();
+    if (!result.time_zone.offset_string.is_null() &&
+        result.time_zone.offset_string->length() > 0) {
+      offset_string_obj = result.time_zone.offset_string;
+    }
 
     // e. Let timeZoneName be result.[[TimeZoneIANAName]].
     Handle<String> time_zone_name = result.time_zone.name;
@@ -8099,7 +8106,8 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
       // i. Set offsetBehaviour to exact.
       offset_behaviour = OffsetBehaviour::kExact;
       // g. Else if offsetString is undefined, then
-    } else if (offset_string_obj->IsUndefined()) {
+    } else if (offset_string_obj.is_null() ||
+               offset_string_obj->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
