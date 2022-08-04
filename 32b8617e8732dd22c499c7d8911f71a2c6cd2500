@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81610af_ac18008c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-04T06:49:01Z",
+      "side": 1,
+      "message": "Sorry for the late. I\u0027ve added a test that covers this change.",
+      "parentUuid": "96e26593_a560da68",
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86227dfa_71d98b6a",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc84950_a5ee74b7",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-04T06:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86227dfa_71d98b6a",
+      "range": {
+        "startLine": 1342,
+        "startChar": 28,
+        "endLine": 1342,
+        "endChar": 30
+      },
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453237ea_c3d11d87",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-08-01T15:12:24Z",
       "side": 1,
       "message": "nit: Maybe name this `k` to reflect the above comment.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 12,
+        "endLine": 1469,
+        "endChar": 17
+      },
+      "revId": "32b8617e8732dd22c499c7d8911f71a2c6cd2500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c68e63f_69e350b6",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-04T06:49:01Z",
+      "side": 1,
+      "message": "The name is consistent with existing definition:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3793464/5/src/compiler/machine-operator-reducer.cc#1383\n\nDo we need to change them both?",
+      "parentUuid": "453237ea_c3d11d87",
       "range": {
         "startLine": 1469,
         "startChar": 12,
