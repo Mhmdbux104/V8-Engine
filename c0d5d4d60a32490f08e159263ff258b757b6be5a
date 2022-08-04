@@ -16,6 +16,24 @@
       "message": "Please reland by using gerrit\u0027s reland button to ease reviewing. Need to quickly ensure that there\u0027s only a small rebase delta between reland and original.",
       "revId": "c0d5d4d60a32490f08e159263ff258b757b6be5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732ef956_f90a179a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-08-04T00:26:51Z",
+      "side": 1,
+      "message": "When I creat a reland by using button, the web remind me of  \"Cannot reland: Cherry pick failed: merge conflict while merging commits commit 6fd503608aceed2bb6142dc7ffe5cfd394d112d1 1659570804 ------p and commit 491de34bcc84e33468c7b299027b1f6b59ec2d15 1659056346 ------p\"",
+      "parentUuid": "9064c27f_b9acebd8",
+      "revId": "c0d5d4d60a32490f08e159263ff258b757b6be5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
