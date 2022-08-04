@@ -16,6 +16,24 @@
       "message": "Is there a better default value for this? I couldn\u0027t find anything along the lines of IMPOSSIBLE_STRING_HASH.",
       "revId": "591e3f76dc9853ad6e9d23866d7d06fca5e68b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ac01f7_4bd13618",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-04T10:21:20Z",
+      "side": 1,
+      "message": "Zero value is fine \n(see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string.cc;l\u003d1561?q\u003dString::ComputeAndSetHash\u0026ss\u003dchromium\nand https://source.chromium.org/chromium/chromium/src/+/main:v8/src/strings/string-hasher-inl.h;l\u003d33?q\u003dStringHasher::GetHashCore\u0026ss\u003dchromium)\nbut there\u0027s no such constant.\n\nMaybe add something like\n  // Hash value can\u0027t be zero, see String::ComputeAndSetHash().",
+      "parentUuid": "6d33cac7_4fb2e3ea",
+      "revId": "591e3f76dc9853ad6e9d23866d7d06fca5e68b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
