@@ -672,6 +672,15 @@ void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
 }
 #endif  // ENABLE_DISASSEMBLER
 
+void BytecodeArray::PrintJson(std::ostream& os) {
+  DisallowGarbageCollection no_gc;
+  os << "{";
+  if (constant_pool().length() > 0) {
+    os << "\"constantPool\": " << constant_pool().length();
+  }
+  os << "}";
+}
+
 void BytecodeArray::Disassemble(std::ostream& os) {
   DisallowGarbageCollection no_gc;
 
