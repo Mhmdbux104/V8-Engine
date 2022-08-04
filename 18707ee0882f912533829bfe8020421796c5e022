@@ -115,6 +115,24 @@
       "message": "Here and below, I think this \"side effect\" should not modify the existing iterator and use its own one instead. Thus the tests will mimic what\u0027s happening in the wild better: we create an iterator, do an unsuccessful lookup and while preparing for adding a new property someone has changed the object.",
       "revId": "18707ee0882f912533829bfe8020421796c5e022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6639b76_08f84146",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-04T18:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc5fdb8_d48ec13a",
+      "revId": "18707ee0882f912533829bfe8020421796c5e022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
