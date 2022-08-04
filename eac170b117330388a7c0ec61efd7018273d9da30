@@ -79,6 +79,30 @@
       },
       "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0301e32e_ce498f57",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T04:59:04Z",
+      "side": 1,
+      "message": "I\u0027ll look into doing this as a follow-up, thanks for the review!.",
+      "parentUuid": "e91abd23_f4ec0808",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 7
+      },
+      "revId": "eac170b117330388a7c0ec61efd7018273d9da30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
