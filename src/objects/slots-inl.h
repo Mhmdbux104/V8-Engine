@@ -161,7 +161,10 @@ void ExternalPointerSlot::init(Isolate* isolate, Address value,
     ExternalPointerTable& table = GetExternalPointerTableForTag(isolate, tag);
     ExternalPointerHandle handle = table.Allocate();
     table.Set(handle, value, tag);
-    store_handle(handle);
+    // Use a Release_Store to ensure that the store of the pointer into the
+    // table is not reordered after the store of the handle. Otherwise, other
+    // threads may access an uninitialized table entry and crash.
+    Release_StoreHandle(handle);
     return;
   }
 #endif  // V8_ENABLE_SANDBOX
@@ -173,8 +176,24 @@ ExternalPointerHandle ExternalPointerSlot::load_handle() const {
   return base::Memory<ExternalPointerHandle>(address());
 }
 
+ExternalPointerHandle ExternalPointerSlot::Relaxed_LoadHandle() const {
+  // TODO(saelo) remove cast once ExternalPointerSlot is always 32-bit.
+  return static_cast<ExternalPointerHandle>(
+      base::AsAtomicWord::Relaxed_Load(location()));
+}
+
 void ExternalPointerSlot::store_handle(ExternalPointerHandle handle) const {
   base::Memory<ExternalPointerHandle>(address()) = handle;
+}
+
+void ExternalPointerSlot::Relaxed_StoreHandle(
+    ExternalPointerHandle handle) const {
+  return base::AsAtomicWord::Relaxed_Store(location(), handle);
+}
+
+void ExternalPointerSlot::Release_StoreHandle(
+    ExternalPointerHandle handle) const {
+  return base::AsAtomicWord::Release_Store(location(), handle);
 }
 #endif  // V8_ENABLE_SANDBOX
 
