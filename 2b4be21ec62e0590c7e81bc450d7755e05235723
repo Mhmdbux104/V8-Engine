@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33af2496_89ed843a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T12:49:37Z",
+      "side": 1,
+      "message": "Maybe you can move this now to line 114 to keep sorted?\n\nNote also, the way you are changing this is potentially breaking. Safer would be a 3-way dance. Add new builder config, land, then land infra/config, then remove old builder in separate CL.\n\nIt\u0027s also fine to land this, but it should be as synchronized as possible to the infra/config change and be ready to watch and open tree in case one bad build slips in.",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "2b4be21ec62e0590c7e81bc450d7755e05235723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
