@@ -16,6 +16,24 @@
       "message": "nit: I wonder if the \u0027Slow\u0027 suffix still makes sense given it\u0027s the default and only path through this function. Is this some GC naming idiom?",
       "revId": "2cc15a6b79d4c3a9879006f2b918f1d20dfaccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4900d47_706de664",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-04T11:30:40Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a GC naming idiom we use a lot for the write barrier. We usually have a fast (inlined) version which then conditionally calls into the slow path (which is usually a non-inlined method with the Slow suffix). This particular barrier is indeed a bit atypical since we always call into the slow path. I would personally tend to keep it since the Slow suffix is also a signal that this method is typically not inlined.",
+      "parentUuid": "15a1485d_a2b425b8",
+      "revId": "2cc15a6b79d4c3a9879006f2b918f1d20dfaccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
