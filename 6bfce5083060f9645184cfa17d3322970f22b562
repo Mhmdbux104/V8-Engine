@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb06a9f6_a4c7a900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T05:53:35Z",
+      "side": 1,
+      "message": "PT(another)L Benedikt. Difference between PS1 and PS3 is what changed from the original CL.",
+      "revId": "6bfce5083060f9645184cfa17d3322970f22b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
