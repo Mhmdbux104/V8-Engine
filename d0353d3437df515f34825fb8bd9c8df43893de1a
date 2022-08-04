@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6247f37_6fd42b76",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T09:23:51Z",
+      "side": 1,
+      "message": "min milestone...",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 28
+      },
+      "revId": "d0353d3437df515f34825fb8bd9c8df43893de1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
