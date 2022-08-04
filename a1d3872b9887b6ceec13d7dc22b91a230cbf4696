@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5be72a6_60e0af0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-04T07:44:48Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "a1d3872b9887b6ceec13d7dc22b91a230cbf4696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3184767_19d55db9",
@@ -59,6 +76,75 @@
         "startChar": 6,
         "endLine": 42,
         "endChar": 27
+      },
+      "revId": "a1d3872b9887b6ceec13d7dc22b91a230cbf4696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479bce3f_099a26e0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-04T07:44:48Z",
+      "side": 1,
+      "message": "nit: We have the same DCHECK a few lines later.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 57
+      },
+      "revId": "a1d3872b9887b6ceec13d7dc22b91a230cbf4696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbc79c1_a32628f8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-04T07:44:48Z",
+      "side": 1,
+      "message": "nit: Looks like there is some typo here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 32,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "a1d3872b9887b6ceec13d7dc22b91a230cbf4696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63966839_460c0314",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-04T07:44:48Z",
+      "side": 1,
+      "message": "nit: Maybe use a named constant here to make it more obvious what that\u0027s doing.",
+      "range": {
+        "startLine": 153,
+        "startChar": 22,
+        "endLine": 153,
+        "endChar": 23
       },
       "revId": "a1d3872b9887b6ceec13d7dc22b91a230cbf4696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
