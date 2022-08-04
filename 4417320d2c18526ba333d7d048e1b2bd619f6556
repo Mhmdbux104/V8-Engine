@@ -16,6 +16,23 @@
       "message": "I suppose the previous linux-rel failure false positive because Experimental_IsNopFunction should not be called by Chromium now.",
       "revId": "4417320d2c18526ba333d7d048e1b2bd619f6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e74fde_d9474ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2022-08-04T23:50:58Z",
+      "side": 1,
+      "message": "Toon, will you take a look at this CL?\nThis is the bug fix to the previous CL https://chromium-review.googlesource.com/c/v8/v8/+/3778969.  Without this CL, tests fails when I make this function used like this: https://chromium-review.googlesource.com/c/chromium/src/+/3805086",
+      "revId": "4417320d2c18526ba333d7d048e1b2bd619f6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
