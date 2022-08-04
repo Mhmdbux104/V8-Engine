@@ -69,13 +69,6 @@ Immediate Immediate::EmbeddedNumber(double value) {
   return result;
 }
 
-Immediate Immediate::EmbeddedStringConstant(const StringConstantBase* str) {
-  Immediate result(0, RelocInfo::FULL_EMBEDDED_OBJECT);
-  result.is_heap_object_request_ = true;
-  result.value_.heap_object_request = HeapObjectRequest(str);
-  return result;
-}
-
 // -----------------------------------------------------------------------------
 // Implementation of CpuFeatures
 
