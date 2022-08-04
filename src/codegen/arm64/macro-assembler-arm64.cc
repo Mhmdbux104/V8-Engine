@@ -2686,7 +2686,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
     // sp[1] : type
     // sp[0] : cp
   } else {
-    DCHECK(StackFrame::IsJavaScript(type));
+    DCHECK(StackFrame::IsJavaScript(type) || type == StackFrame::JS_TO_WASM);
     // Just push a minimal "machine frame", saving the frame pointer and return
     // address, without any markers.
     Push<TurboAssembler::kSignLR>(lr, fp);
