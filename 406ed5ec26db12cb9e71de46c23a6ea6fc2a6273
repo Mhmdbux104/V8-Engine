@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081f4bf4_eb129c1f",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T14:10:52Z",
+      "side": 1,
+      "message": "E.g. the new bot will be similar to this one. With parent also \"V8 Linux64 - debug builder\". Since minormc is a runtime feature.",
+      "revId": "406ed5ec26db12cb9e71de46c23a6ea6fc2a6273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b213806_657af667",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T14:10:52Z",
+      "side": 1,
+      "message": "As mentioned in bug description, no need to have a separate builder for this. Please share the debug builder just like the debug FYI bot does.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "406ed5ec26db12cb9e71de46c23a6ea6fc2a6273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
