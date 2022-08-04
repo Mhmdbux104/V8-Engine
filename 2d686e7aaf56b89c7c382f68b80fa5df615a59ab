@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa74f18a_9fcff0e4",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T14:08:08Z",
+      "side": 1,
+      "message": "General advice for relanding things: Please use gerrit\u0027s reland button and have the first patchset the pure reland. Then in the next patchset apply fixes and changes. Like that it\u0027s much easier for the reviewers to determined the new things to review.\n\nHere I assume the CL is the same as last, except this line, right?",
+      "range": {
+        "startLine": 496,
+        "startChar": 2,
+        "endLine": 496,
+        "endChar": 51
+      },
+      "revId": "2d686e7aaf56b89c7c382f68b80fa5df615a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
