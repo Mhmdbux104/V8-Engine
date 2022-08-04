@@ -16,6 +16,75 @@
       "message": "PTAL since Toon is OOO",
       "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52f8a90_95a2ca64",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-04T11:53:16Z",
+      "side": 1,
+      "message": "why check this here rather than creating the transitions in the bootstrapper already?",
+      "range": {
+        "startLine": 2883,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 3
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb67a54_e12176da",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-04T11:53:16Z",
+      "side": 1,
+      "message": "are we guaranteed that this always will be true? I\u0027m thinking in particular if someone creates a different transition to a \u0027raw\u0027 property (e.g. adding an accessor called \u0027raw\u0027 to a frozen array).",
+      "range": {
+        "startLine": 2888,
+        "startChar": 3,
+        "endLine": 2889,
+        "endChar": 69
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d895419_3f105b26",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-04T11:53:16Z",
+      "side": 1,
+      "message": "probably not intentional spelling?",
+      "range": {
+        "startLine": 618,
+        "startChar": 18,
+        "endLine": 618,
+        "endChar": 50
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
