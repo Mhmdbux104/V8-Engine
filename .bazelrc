@@ -12,6 +12,11 @@ build:clang --action_env=BAZEL_COMPILER=clang
 build:clang --action_env=CC=clang
 build:clang --action_env=CXX=clang++
 
+# Used only for V8 CI
+build:clang --action_env=BAZEL_COMPILER=clang
+build:clang --action_env=CC=/b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin/clang
+build:clang --action_env=CXX=/b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin/clang++
+
 # V8 debug config
 build:debug --compilation_mode=dbg
 build:debug --config=v8_enable_debugging_features
