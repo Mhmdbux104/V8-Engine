@@ -39,6 +39,30 @@
       },
       "revId": "ce574d6cc4b6fce0c95781946bed30610159d26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1075e3_afd5f4c0",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-08-04T15:52:48Z",
+      "side": 1,
+      "message": "`CppGC` is used once in comments, `cppgc` 14 times, `Oilpan` 9 times.\nI\u0027m picking `cppgc`. :-)",
+      "parentUuid": "8919c929_2811cebc",
+      "range": {
+        "startLine": 1736,
+        "startChar": 59,
+        "endLine": 1736,
+        "endChar": 64
+      },
+      "revId": "ce574d6cc4b6fce0c95781946bed30610159d26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
