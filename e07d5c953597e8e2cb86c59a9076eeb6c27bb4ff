@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8018bc19_e5715dc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-04T05:56:50Z",
+      "side": 1,
+      "message": "lgtm from my side (with comments), adding tebbi for another compiler/ look.",
+      "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e1ce76_5793f63e",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-04T05:56:50Z",
+      "side": 1,
+      "message": "Please add a brief explanation of this optimization as a comment here.",
+      "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cecaa7_f72b10ce",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-04T05:56:50Z",
+      "side": 1,
+      "message": "What\u0027s an extending load? Please add to the comment.",
+      "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
