@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da917a8_dda8baf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2022-08-04T01:51:20Z",
+      "side": 1,
+      "message": "I suppose the previous linux-rel failure false positive because Experimental_IsNopFunction should not be called by Chromium now.",
+      "revId": "4417320d2c18526ba333d7d048e1b2bd619f6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
