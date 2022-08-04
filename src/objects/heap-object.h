@@ -181,7 +181,7 @@ class HeapObject : public Object {
       const DisallowGarbageCollection& promise);
 
   // Dispatched behavior.
-  void HeapObjectShortPrint(std::ostream& os);
+  void HeapObjectShortPrint(std::ostream& os, bool with_address = true);
 #ifdef OBJECT_PRINT
   void PrintHeader(std::ostream& os, const char* id);
 #endif
