@@ -22,6 +22,30 @@
       },
       "revId": "2b4be21ec62e0590c7e81bc450d7755e05235723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb713ff8_cd3ba55b",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-04T13:20:29Z",
+      "side": 1,
+      "message": "Ack, will land this while synchronizing watching tree",
+      "parentUuid": "33af2496_89ed843a",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "2b4be21ec62e0590c7e81bc450d7755e05235723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
