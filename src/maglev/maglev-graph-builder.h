@@ -611,6 +611,18 @@ class MaglevGraphBuilder {
     StoreRegister(interpreter::Register::virtual_accumulator(), node);
   }
 
+  ValueNode* GetSecondValue(ValueNode* result) {
+#ifdef DEBUG
+    // GetSecondReturnedValue must be added just after a node that calls a
+    // builtin that expects 2 returned values.
+    DCHECK_EQ(result->opcode(), Opcode::kForInPrepare);
+    // {result} must be the last node in the current block.
+    DCHECK(current_block_->nodes().Contains(result));
+    DCHECK_EQ(result->NextNode(), nullptr);
+#endif  // DEBUG
+    return AddNewNode<GetSecondReturnedValue>({});
+  }
+
   template <typename NodeT>
   void StoreRegister(interpreter::Register target, NodeT* value) {
     // We should only set register values to nodes that were newly created in
