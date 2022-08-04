@@ -761,26 +761,6 @@ void DeleteProperty::PrintParams(std::ostream& os,
   os << "(" << LanguageMode2String(mode()) << ")";
 }
 
-void HasProperty::AllocateVreg(MaglevVregAllocationState* vreg_state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kKeyedHasIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(name(), D::GetRegisterParameter(D::kName));
-  DefineAsFixed(vreg_state, this, kReturnRegister0);
-}
-void HasProperty::GenerateCode(MaglevCodeGenState* code_gen_state,
-                               const ProcessingState& state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kKeyedHasIC>::type;
-  DCHECK_EQ(ToRegister(context()), kContextRegister);
-  DCHECK_EQ(ToRegister(object()), D::GetRegisterParameter(D::kReceiver));
-  DCHECK_EQ(ToRegister(name()), D::GetRegisterParameter(D::kName));
-  __ Move(D::GetRegisterParameter(D::kSlot),
-          TaggedIndex::FromIntptr(feedback().index()));
-  __ Move(D::GetRegisterParameter(D::kVector), feedback().vector);
-  __ CallBuiltin(Builtin::kKeyedHasIC);
-  code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
-}
-
 void InitialValue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // TODO(leszeks): Make this nicer.
   result().SetUnallocated(compiler::UnallocatedOperand::FIXED_SLOT,
@@ -941,6 +921,30 @@ void CreateObjectLiteral::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ Push(boilerplate_descriptor().object());
   __ Push(Smi::FromInt(flags()));
   __ CallRuntime(Runtime::kCreateObjectLiteral);
+}
+
+void CreateEmptyObjectLiteral::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  DefineAsRegister(vreg_state, this);
+}
+void CreateEmptyObjectLiteral::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                            const ProcessingState& state) {
+  Register object = ToRegister(result());
+  RegisterSnapshot save_registers = register_snapshot();
+  AllocateRaw(code_gen_state, save_registers, object, map().instance_size());
+  __ Move(kScratchRegister, map().object());
+  __ StoreTaggedField(FieldOperand(object, HeapObject::kMapOffset),
+                      kScratchRegister);
+  __ LoadRoot(kScratchRegister, RootIndex::kEmptyFixedArray);
+  __ StoreTaggedField(FieldOperand(object, JSObject::kPropertiesOrHashOffset),
+                      kScratchRegister);
+  __ StoreTaggedField(FieldOperand(object, JSObject::kElementsOffset),
+                      kScratchRegister);
+  __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
+  for (int i = 0; i < map().GetInObjectProperties(); i++) {
+    int offset = map().GetInObjectPropertyOffset(i);
+    __ StoreTaggedField(FieldOperand(object, offset), kScratchRegister);
+  }
 }
 
 void CreateShallowObjectLiteral::AllocateVreg(
@@ -2536,13 +2540,14 @@ void Construct::GenerateCode(MaglevCodeGenState* code_gen_state,
 void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // TODO(v8:7700): Support stack arguments.
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+  bool has_context = descriptor.HasContextParameter();
   DCHECK_EQ(descriptor.GetRegisterParameterCount(),
-            num_args(descriptor.HasContextParameter()));
+            num_args(has_context) + (has_feedback() ? 2 : 0));
   int i = 0;
-  for (; i < num_args(descriptor.HasContextParameter()); i++) {
+  for (; i < num_args(has_context); i++) {
     UseFixed(input(i), descriptor.GetRegisterParameter(i));
   }
-  if (descriptor.HasContextParameter()) {
+  if (has_context) {
     UseFixed(input(i), kContextRegister);
   }
   DCHECK_EQ(descriptor.GetReturnCount(), 1);
@@ -2550,6 +2555,22 @@ void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 }
 void CallBuiltin::GenerateCode(MaglevCodeGenState* code_gen_state,
                                const ProcessingState& state) {
+  if (has_feedback()) {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+    int slot_index = num_args(descriptor.HasContextParameter());
+    int vector_index = slot_index + 1;
+    switch (slot_type()) {
+      case kTaggedIndex:
+        __ Move(descriptor.GetRegisterParameter(slot_index),
+                TaggedIndex::FromIntptr(feedback().index()));
+        break;
+      case kSmi:
+        __ Move(descriptor.GetRegisterParameter(slot_index),
+                Smi::FromInt(feedback().index()));
+        break;
+    }
+    __ Move(descriptor.GetRegisterParameter(vector_index), feedback().vector);
+  }
   __ CallBuiltin(builtin());
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }
@@ -2578,6 +2599,60 @@ void CallRuntime::GenerateCode(MaglevCodeGenState* code_gen_state,
 void CallRuntime::PrintParams(std::ostream& os,
                               MaglevGraphLabeller* graph_labeller) const {
   os << "(" << Runtime::FunctionForId(function_id())->name << ")";
+}
+
+void CallWithSpread::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  using D = CallInterfaceDescriptorFor<Builtin::kCallWithSpread>::type;
+  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
+  UseFixed(context(), kContextRegister);
+  for (int i = 0; i < num_args() - 1; i++) {
+    UseAny(arg(i));
+  }
+  UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
+  DefineAsFixed(vreg_state, this, kReturnRegister0);
+}
+void CallWithSpread::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                  const ProcessingState& state) {
+  using D = CallInterfaceDescriptorFor<Builtin::kCallWithSpread>::type;
+  DCHECK_EQ(ToRegister(function()), D::GetRegisterParameter(D::kTarget));
+  DCHECK_EQ(ToRegister(context()), kContextRegister);
+  // Push other arguments (other than the spread) to the stack.
+  int argc_no_spread = num_args() - 1;
+  for (int i = argc_no_spread - 1; i >= 0; --i) {
+    PushInput(code_gen_state, arg(i));
+  }
+  __ Move(D::GetRegisterParameter(D::kArgumentsCount),
+          Immediate(argc_no_spread));
+  __ CallBuiltin(Builtin::kCallWithSpread);
+  code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
+}
+
+void ConstructWithSpread::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  using D = CallInterfaceDescriptorFor<Builtin::kConstructWithSpread>::type;
+  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
+  UseFixed(new_target(), D::GetRegisterParameter(D::kNewTarget));
+  UseFixed(context(), kContextRegister);
+  for (int i = 0; i < num_args() - 1; i++) {
+    UseAny(arg(i));
+  }
+  UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
+  DefineAsFixed(vreg_state, this, kReturnRegister0);
+}
+void ConstructWithSpread::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                       const ProcessingState& state) {
+  using D = CallInterfaceDescriptorFor<Builtin::kConstructWithSpread>::type;
+  DCHECK_EQ(ToRegister(function()), D::GetRegisterParameter(D::kTarget));
+  DCHECK_EQ(ToRegister(new_target()), D::GetRegisterParameter(D::kNewTarget));
+  DCHECK_EQ(ToRegister(context()), kContextRegister);
+  // Push other arguments (other than the spread) to the stack.
+  int argc_no_spread = num_args() - 1;
+  for (int i = argc_no_spread - 1; i >= 0; --i) {
+    PushInput(code_gen_state, arg(i));
+  }
+  __ Move(D::GetRegisterParameter(D::kActualArgumentsCount),
+          Immediate(argc_no_spread));
+  __ CallBuiltin(Builtin::kConstructWithSpread);
+  code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }
 
 void IncreaseInterruptBudget::AllocateVreg(

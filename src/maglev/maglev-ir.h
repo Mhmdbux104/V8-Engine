@@ -120,18 +120,20 @@ class CompactInterpreterFrameState;
   V(Call)                         \
   V(CallBuiltin)                  \
   V(CallRuntime)                  \
+  V(CallWithSpread)               \
   V(Construct)                    \
+  V(ConstructWithSpread)          \
   V(CreateEmptyArrayLiteral)      \
   V(CreateArrayLiteral)           \
   V(CreateShallowArrayLiteral)    \
   V(CreateObjectLiteral)          \
+  V(CreateEmptyObjectLiteral)     \
   V(CreateShallowObjectLiteral)   \
   V(CreateFunctionContext)        \
   V(CreateClosure)                \
   V(FastCreateClosure)            \
   V(CreateRegExpLiteral)          \
   V(DeleteProperty)               \
-  V(HasProperty)                  \
   V(InitialValue)                 \
   V(LoadTaggedField)              \
   V(LoadDoubleField)              \
@@ -217,7 +219,7 @@ class CompactInterpreterFrameState;
 
 // Define the opcode enum.
 #define DEF_OPCODES(type) k##type,
-enum class Opcode : uint8_t { NODE_BASE_LIST(DEF_OPCODES) };
+enum class Opcode : uint16_t { NODE_BASE_LIST(DEF_OPCODES) };
 #undef DEF_OPCODES
 #define PLUS_ONE(type) +1
 static constexpr int kOpcodeCount = NODE_BASE_LIST(PLUS_ONE);
@@ -297,6 +299,7 @@ NODE_BASE_LIST(DEF_FORWARD_DECLARATION)
 
 using NodeIdT = uint32_t;
 static constexpr uint32_t kInvalidNodeId = 0;
+static constexpr uint32_t kFirstValidNodeId = 1;
 
 class OpProperties {
  public:
@@ -564,17 +567,20 @@ const T* ObjectPtrBeforeAddress(const void* address) {
 class NodeBase : public ZoneObject {
  private:
   // Bitfield specification.
-  using OpcodeField = base::BitField64<Opcode, 0, 7>;
+  using OpcodeField = base::BitField64<Opcode, 0, 16>;
   static_assert(OpcodeField::is_valid(kLastOpcode));
   using OpPropertiesField =
       OpcodeField::Next<OpProperties, OpProperties::kSize>;
-  using InputCountField = OpPropertiesField::Next<size_t, 17>;
-  using NumTemporariesNeededField = InputCountField::Next<uint8_t, 2>;
+  using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 2>;
+  // Align input count to 32-bit.
+  using UnusedField = NumTemporariesNeededField::Next<uint8_t, 4>;
+  using InputCountField = UnusedField::Next<size_t, 17>;
+  static_assert(InputCountField::kShift == 32);
 
  protected:
   // Subclasses may use the remaining bitfield bits.
   template <class T, int size>
-  using NextBitField = NumTemporariesNeededField::Next<T, size>;
+  using NextBitField = InputCountField::Next<T, size>;
 
   template <class T>
   static constexpr Opcode opcode_of = detail::opcode_of_helper<T>::value;
@@ -1728,31 +1734,6 @@ class DeleteProperty : public FixedInputValueNodeT<3, DeleteProperty> {
   const LanguageMode mode_;
 };
 
-class HasProperty : public FixedInputValueNodeT<3, HasProperty> {
-  using Base = FixedInputValueNodeT<3, HasProperty>;
-
- public:
-  explicit HasProperty(uint64_t bitfield,
-                       const compiler::FeedbackSource& feedback)
-      : Base(bitfield), feedback_(feedback) {}
-
-  // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties = OpProperties::JSCall();
-
-  Input& context() { return input(0); }
-  Input& object() { return input(1); }
-  Input& name() { return input(2); }
-
-  compiler::FeedbackSource feedback() const { return feedback_; }
-
-  void AllocateVreg(MaglevVregAllocationState*);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
- private:
-  const compiler::FeedbackSource feedback_;
-};
-
 class ToObject : public FixedInputValueNodeT<2, ToObject> {
   using Base = FixedInputValueNodeT<2, ToObject>;
 
@@ -2009,6 +1990,26 @@ class CreateObjectLiteral
   const compiler::ObjectBoilerplateDescriptionRef boilerplate_descriptor_;
   const compiler::FeedbackSource feedback_;
   const int flags_;
+};
+
+class CreateEmptyObjectLiteral
+    : public FixedInputValueNodeT<0, CreateEmptyObjectLiteral> {
+  using Base = FixedInputValueNodeT<0, CreateEmptyObjectLiteral>;
+
+ public:
+  explicit CreateEmptyObjectLiteral(uint64_t bitfield, compiler::MapRef& map)
+      : Base(bitfield), map_(map) {}
+
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+
+  compiler::MapRef map() { return map_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const compiler::MapRef map_;
 };
 
 class CreateShallowObjectLiteral
@@ -2302,7 +2303,7 @@ class CheckedInternalizedString
 
   void AllocateVreg(MaglevVregAllocationState*);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {};
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
@@ -2858,6 +2859,8 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   using Base = ValueNodeT<CallBuiltin>;
 
  public:
+  enum FeedbackSlotType { kTaggedIndex, kSmi };
+
   // This ctor is used when for variable input counts.
   // Inputs must be initialized manually.
   CallBuiltin(uint64_t bitfield, Builtin builtin)
@@ -2878,6 +2881,21 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   // This is an overestimation, since some builtins might not call JS code.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
+  bool has_feedback() const { return feedback_.has_value(); }
+  compiler::FeedbackSource feedback() const {
+    DCHECK(has_feedback());
+    return feedback_.value();
+  }
+  FeedbackSlotType slot_type() const {
+    DCHECK(has_feedback());
+    return slot_type_;
+  }
+  void set_feedback(compiler::FeedbackSource& feedback,
+                    FeedbackSlotType slot_type) {
+    feedback_ = feedback;
+    slot_type_ = slot_type;
+  }
+
   Builtin builtin() const { return builtin_; }
 
   int num_args(bool has_context) const {
@@ -2895,6 +2913,8 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
 
  private:
   Builtin builtin_;
+  base::Optional<compiler::FeedbackSource> feedback_;
+  FeedbackSlotType slot_type_ = kTaggedIndex;
 };
 
 class CallRuntime : public ValueNodeT<CallRuntime> {
@@ -2931,6 +2951,87 @@ class CallRuntime : public ValueNodeT<CallRuntime> {
 
  private:
   Runtime::FunctionId function_id_;
+};
+
+class CallWithSpread : public ValueNodeT<CallWithSpread> {
+  using Base = ValueNodeT<CallWithSpread>;
+
+ public:
+  // We assume function and context as fixed inputs.
+  static constexpr int kFunctionIndex = 0;
+  static constexpr int kContextIndex = 1;
+  static constexpr int kFixedInputCount = 2;
+
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  CallWithSpread(uint64_t bitfield, ValueNode* function, ValueNode* context)
+      : Base(bitfield) {
+    set_input(kFunctionIndex, function);
+    set_input(kContextIndex, context);
+  }
+
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  Input& function() { return input(kFunctionIndex); }
+  const Input& function() const { return input(kFunctionIndex); }
+  Input& context() { return input(kContextIndex); }
+  const Input& context() const { return input(kContextIndex); }
+  int num_args() const { return input_count() - kFixedInputCount; }
+  Input& arg(int i) { return input(i + kFixedInputCount); }
+  void set_arg(int i, ValueNode* node) {
+    set_input(i + kFixedInputCount, node);
+  }
+  Input& spread() {
+    // Spread is the last argument/input.
+    return input(input_count() - 1);
+  }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
+  using Base = ValueNodeT<ConstructWithSpread>;
+
+ public:
+  // We assume function and context as fixed inputs.
+  static constexpr int kFunctionIndex = 0;
+  static constexpr int kNewTargetIndex = 1;
+  static constexpr int kContextIndex = 2;
+  static constexpr int kFixedInputCount = 3;
+
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  ConstructWithSpread(uint64_t bitfield, ValueNode* function,
+                      ValueNode* new_target, ValueNode* context)
+      : Base(bitfield) {
+    set_input(kFunctionIndex, function);
+    set_input(kNewTargetIndex, new_target);
+    set_input(kContextIndex, context);
+  }
+
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  Input& function() { return input(kFunctionIndex); }
+  const Input& function() const { return input(kFunctionIndex); }
+  Input& new_target() { return input(kNewTargetIndex); }
+  const Input& new_target() const { return input(kNewTargetIndex); }
+  Input& context() { return input(kContextIndex); }
+  const Input& context() const { return input(kContextIndex); }
+  int num_args() const { return input_count() - kFixedInputCount; }
+  Input& arg(int i) { return input(i + kFixedInputCount); }
+  void set_arg(int i, ValueNode* node) {
+    set_input(i + kFixedInputCount, node);
+  }
+  Input& spread() {
+    // Spread is the last argument/input.
+    return input(input_count() - 1);
+  }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class IncreaseInterruptBudget

@@ -79,6 +79,7 @@ class MaglevGraphVerifier {
       case Opcode::kConstant:
       case Opcode::kConstantGapMove:
       case Opcode::kCreateEmptyArrayLiteral:
+      case Opcode::kCreateEmptyObjectLiteral:
       case Opcode::kCreateArrayLiteral:
       case Opcode::kCreateShallowArrayLiteral:
       case Opcode::kCreateObjectLiteral:
@@ -182,7 +183,6 @@ class MaglevGraphVerifier {
         CheckValueInputIs(node, 1, ValueRepresentation::kTagged);
         break;
       case Opcode::kDeleteProperty:
-      case Opcode::kHasProperty:
       case Opcode::kLoadNamedFromSuperGeneric:
       case Opcode::kSetNamedGeneric:
       case Opcode::kDefineNamedOwnGeneric:
@@ -247,7 +247,9 @@ class MaglevGraphVerifier {
         break;
       case Opcode::kCall:
       case Opcode::kCallRuntime:
+      case Opcode::kCallWithSpread:
       case Opcode::kConstruct:
+      case Opcode::kConstructWithSpread:
       case Opcode::kPhi:
         // All inputs should be tagged.
         for (int i = 0; i < node->input_count(); i++) {

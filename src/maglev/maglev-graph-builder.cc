@@ -1460,7 +1460,10 @@ void MaglevGraphBuilder::VisitLogicalNot() {
   }
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(TypeOf)
+void MaglevGraphBuilder::VisitTypeOf() {
+  ValueNode* value = GetAccumulatorTagged();
+  SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+}
 
 void MaglevGraphBuilder::VisitDeletePropertyStrict() {
   ValueNode* object = LoadRegisterTagged(0);
@@ -1704,7 +1707,20 @@ void MaglevGraphBuilder::VisitCallUndefinedReceiver2() {
   BuildCallFromRegisters(2, ConvertReceiverMode::kNullOrUndefined);
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallWithSpread)
+void MaglevGraphBuilder::VisitCallWithSpread() {
+  ValueNode* function = LoadRegisterTagged(0);
+  interpreter::RegisterList args = iterator_.GetRegisterListOperand(1);
+  ValueNode* context = GetContext();
+
+  size_t input_count = args.register_count() + CallWithSpread::kFixedInputCount;
+  CallWithSpread* call =
+      CreateNewNode<CallWithSpread>(input_count, function, context);
+  for (int i = 0; i < args.register_count(); ++i) {
+    call->set_arg(i, GetTaggedValue(args[i]));
+  }
+
+  SetAccumulator(AddNode(call));
+}
 
 void MaglevGraphBuilder::VisitCallRuntime() {
   Runtime::FunctionId function_id = iterator_.GetRuntimeIdOperand(0);
@@ -1890,7 +1906,25 @@ void MaglevGraphBuilder::VisitConstruct() {
   SetAccumulator(AddNode(construct));
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(ConstructWithSpread)
+void MaglevGraphBuilder::VisitConstructWithSpread() {
+  ValueNode* new_target = GetAccumulatorTagged();
+  ValueNode* constructor = LoadRegisterTagged(0);
+  interpreter::RegisterList args = iterator_.GetRegisterListOperand(1);
+  ValueNode* context = GetContext();
+
+  int kReceiver = 1;
+  size_t input_count =
+      args.register_count() + kReceiver + ConstructWithSpread::kFixedInputCount;
+  ConstructWithSpread* construct = CreateNewNode<ConstructWithSpread>(
+      input_count, constructor, new_target, context);
+  int arg_index = 0;
+  // Add undefined receiver.
+  construct->set_arg(arg_index++, GetRootConstant(RootIndex::kUndefinedValue));
+  for (int i = 0; i < args.register_count(); ++i) {
+    construct->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  SetAccumulator(AddNode(construct));
+}
 
 void MaglevGraphBuilder::VisitTestEqual() {
   VisitCompareOperation<Operation::kEqual>();
@@ -1936,9 +1970,8 @@ void MaglevGraphBuilder::VisitTestIn() {
   // TODO(victorgomes): Create fast path using feedback.
   USE(feedback_source);
 
-  ValueNode* context = GetContext();
   SetAccumulator(
-      AddNewNode<HasProperty>({context, object, name}, feedback_source));
+      BuildCallBuiltin<Builtin::kKeyedHasIC>({object, name}, feedback_source));
 }
 
 void MaglevGraphBuilder::VisitToName() {
@@ -2024,7 +2057,11 @@ void MaglevGraphBuilder::VisitCreateArrayLiteral() {
   SetAccumulator(result);
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(CreateArrayFromIterable)
+void MaglevGraphBuilder::VisitCreateArrayFromIterable() {
+  ValueNode* iterable = GetAccumulatorTagged();
+  SetAccumulator(
+      BuildCallBuiltin<Builtin::kIterableToListWithSymbolLookup>({iterable}));
+}
 
 void MaglevGraphBuilder::VisitCreateEmptyArrayLiteral() {
   // TODO(v8:7700): Consider inlining the allocation.
@@ -2057,8 +2094,27 @@ void MaglevGraphBuilder::VisitCreateObjectLiteral() {
   SetAccumulator(result);
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(CreateEmptyObjectLiteral)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CloneObject)
+void MaglevGraphBuilder::VisitCreateEmptyObjectLiteral() {
+  compiler::NativeContextRef native_context = broker()->target_native_context();
+  compiler::MapRef map =
+      native_context.object_function().initial_map(broker()->dependencies());
+  DCHECK(!map.is_dictionary_map());
+  DCHECK(!map.IsInobjectSlackTrackingInProgress());
+  SetAccumulator(AddNewNode<CreateEmptyObjectLiteral>({}, map));
+}
+
+void MaglevGraphBuilder::VisitCloneObject() {
+  // CloneObject <source_idx> <flags> <feedback_slot>
+  ValueNode* source = LoadRegisterTagged(0);
+  ValueNode* flags =
+      GetSmiConstant(interpreter::CreateObjectLiteralFlags::FlagsBits::decode(
+          GetFlagOperand(1)));
+  FeedbackSlot slot = GetSlotOperand(2);
+  compiler::FeedbackSource feedback_source{feedback(), slot};
+  SetAccumulator(BuildCallBuiltin<Builtin::kCloneObjectIC>({source, flags},
+                                                           feedback_source));
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(GetTemplateObject)
 
 void MaglevGraphBuilder::VisitCreateClosure() {
@@ -2429,7 +2485,11 @@ void MaglevGraphBuilder::VisitDebugger() {
   BuildCallRuntime(Runtime::kHandleDebuggerStatement, {});
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(IncBlockCounter)
+void MaglevGraphBuilder::VisitIncBlockCounter() {
+  ValueNode* closure = GetClosure();
+  ValueNode* coverage_array_slot = GetSmiConstant(iterator_.GetIndexOperand(0));
+  BuildCallBuiltin<Builtin::kIncBlockCounter>({closure, coverage_array_slot});
+}
 
 void MaglevGraphBuilder::VisitAbort() {
   AbortReason reason = static_cast<AbortReason>(GetFlagOperand(0));
