@@ -84,6 +84,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "551be707_4305e94e",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-08-04T10:17:45Z",
+      "side": 1,
+      "message": "mega nit: drop one v8:, its cleaner",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "1a4cd6528df88e22d03eabc95e626ba0069c15d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "303bcf9e_64e5998b",
         "filename": "src/heap/cppgc/object-size-trait.cc",
         "patchSetId": 4
