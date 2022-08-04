@@ -4,24 +4,31 @@
 
 #include "src/compiler/js-native-context-specialization.h"
 
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/builtins/accessors.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/string-constants.h"
+#include "src/common/globals.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/allocation-builder-inl.h"
 #include "src/compiler/allocation-builder.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/map-inference.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/property-access-builder.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
+#include "src/handles/handles.h"
+#include "src/heap/factory.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/string.h"
 
 namespace v8 {
 namespace internal {
@@ -121,10 +128,6 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
 // static
 base::Optional<size_t> JSNativeContextSpecialization::GetMaxStringLength(
     JSHeapBroker* broker, Node* node) {
-  if (node->opcode() == IrOpcode::kDelayedStringConstant) {
-    return StringConstantBaseOf(node->op())->GetMaxStringConstantLength();
-  }
-
   HeapObjectMatcher matcher(node);
   if (matcher.HasResolvedValue() && matcher.Ref(broker).IsString()) {
     StringRef input = matcher.Ref(broker).AsString();
@@ -144,11 +147,10 @@ base::Optional<size_t> JSNativeContextSpecialization::GetMaxStringLength(
 Reduction JSNativeContextSpecialization::ReduceJSToString(Node* node) {
   DCHECK_EQ(IrOpcode::kJSToString, node->opcode());
   Node* const input = node->InputAt(0);
-  Reduction reduction;
 
   HeapObjectMatcher matcher(input);
   if (matcher.HasResolvedValue() && matcher.Ref(broker()).IsString()) {
-    reduction = Changed(input);  // JSToString(x:string) => x
+    Reduction reduction = Changed(input);  // JSToString(x:string) => x
     ReplaceWithValue(node, reduction.replacement());
     return reduction;
   }
@@ -159,46 +161,41 @@ Reduction JSNativeContextSpecialization::ReduceJSToString(Node* node) {
   // regressions and the stronger optimization should be re-implemented.
   NumberMatcher number_matcher(input);
   if (number_matcher.HasResolvedValue()) {
-    const StringConstantBase* base = shared_zone()->New<NumberToStringConstant>(
-        number_matcher.ResolvedValue());
-    reduction =
-        Replace(graph()->NewNode(common()->DelayedStringConstant(base)));
-    ReplaceWithValue(node, reduction.replacement());
-    return reduction;
+    Handle<Object> num_obj =
+        factory()->NewNumber(number_matcher.ResolvedValue());
+    Handle<String> num_str = factory()->NumberToString(num_obj);
+    Node* reduced = graph()->NewNode(common()->HeapConstant(num_str));
+
+    ReplaceWithValue(node, reduced);
+    return Replace(reduced);
   }
 
   return NoChange();
 }
 
-base::Optional<const StringConstantBase*>
-JSNativeContextSpecialization::CreateDelayedStringConstant(Node* node) {
-  if (node->opcode() == IrOpcode::kDelayedStringConstant) {
-    return StringConstantBaseOf(node->op());
+base::Optional<Handle<String>>
+JSNativeContextSpecialization::CreateFlatStringConstant(Node* node) {
+  NumberMatcher number_matcher(node);
+  if (number_matcher.HasResolvedValue()) {
+    Handle<Object> num_obj =
+        broker()
+            ->local_isolate_or_isolate()
+            ->factory()
+            ->NewNumber<AllocationType::kOld>(number_matcher.ResolvedValue());
+    return broker()->local_isolate_or_isolate()->factory()->NumberToString(
+        num_obj);
   } else {
-    NumberMatcher number_matcher(node);
-    if (number_matcher.HasResolvedValue()) {
-      return shared_zone()->New<NumberToStringConstant>(
-          number_matcher.ResolvedValue());
+    HeapObjectMatcher matcher(node);
+    if (matcher.HasResolvedValue() && matcher.Ref(broker()).IsString()) {
+      return matcher.Ref(broker()).AsString().object();
     } else {
-      HeapObjectMatcher matcher(node);
-      if (matcher.HasResolvedValue() && matcher.Ref(broker()).IsString()) {
-        StringRef s = matcher.Ref(broker()).AsString();
-        if (!s.length().has_value()) return base::nullopt;
-        return shared_zone()->New<StringLiteral>(
-            s.object(), static_cast<size_t>(s.length().value()));
-      } else {
-        UNREACHABLE();
-      }
+      UNREACHABLE();
     }
   }
 }
 
 namespace {
 bool IsStringConstant(JSHeapBroker* broker, Node* node) {
-  if (node->opcode() == IrOpcode::kDelayedStringConstant) {
-    return true;
-  }
-
   HeapObjectMatcher matcher(node);
   return matcher.HasResolvedValue() && matcher.Ref(broker).IsString();
 }
@@ -310,6 +307,87 @@ Reduction JSNativeContextSpecialization::ReduceJSAsyncFunctionResolve(
   return Replace(promise);
 }
 
+namespace {
+
+// Concatenates {left} and {right}. The result is fairly similar to creating a
+// new ConsString with {left} and {right} and then flattening it, which we don'
+// do because String::Flatten does not support background threads. Rather than
+// implementing a full String::Flattend for background threads, we prefered to
+// implemente this Concatenate function, which does not handle ConsStrings in
+// {left} or {right}.
+Handle<String> Concatenate(Handle<String> left, Handle<String> right,
+                           JSHeapBroker* broker) {
+  if (left->length() == 0) return right;
+  if (right->length() == 0) return left;
+
+  int32_t length = left->length() + right->length();
+  constexpr int32_t kConstantStringFlattenMaxSize = 100;
+
+  if (!left->IsSeqString() || !right->IsSeqString() ||
+      length > kConstantStringFlattenMaxSize) {
+    return broker->local_isolate_or_isolate()
+        ->factory()
+        ->NewConsString(left, right, AllocationType::kOld)
+        .ToHandleChecked();
+  }
+
+  // If one of the string is not in readonly space, then we need a
+  // SharedStringAccessGuardIfNeeded before accessing its content.
+  bool require_guard =
+      !heap_internals::MemoryChunk::FromHeapObject(*left)->InReadOnlySpace() ||
+      !heap_internals::MemoryChunk::FromHeapObject(*right)->InReadOnlySpace();
+  SharedStringAccessGuardIfNeeded access_guard(
+      require_guard ? broker->local_isolate_or_isolate() : nullptr);
+
+  if (left->IsOneByteRepresentation() && right->IsOneByteRepresentation()) {
+    Handle<SeqOneByteString> flat =
+        broker->local_isolate_or_isolate()
+            ->factory()
+            ->NewRawOneByteString(length, AllocationType::kOld)
+            .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    // {left}, {right} and {flat} are 1-byte ==> we can use WriteToFlat.
+    String::WriteToFlat(*left, flat->GetChars(no_gc, access_guard), 0,
+                        left->length(), GetPtrComprCageBase(*left),
+                        access_guard);
+    String::WriteToFlat(
+        *right, flat->GetChars(no_gc, access_guard) + left->length(), 0,
+        right->length(), GetPtrComprCageBase(*right), access_guard);
+    return flat;
+  } else {
+    Handle<SeqTwoByteString> flat =
+        broker->local_isolate_or_isolate()
+            ->factory()
+            ->NewRawTwoByteString(length, AllocationType::kOld)
+            .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    // One of {left} or {right} could be 1-byte but still needs to be copied to
+    // {flat}, which is 2-byte. In that cas, we'll use a loop to manually copy
+    // characters. Otherwise, we'll simply use WriteToFlat.
+    auto copy_string = [&](Handle<String> src, int offset) {
+      if (src->IsTwoByteRepresentation()) {
+        // {src} is a 2-byte string, we can simply use WriteToFlat.
+        String::WriteToFlat(*src, flat->GetChars(no_gc, access_guard) + offset,
+                            0, src->length(), GetPtrComprCageBase(*src),
+                            access_guard);
+      } else {
+        // {src} is a 1-byte string, we use a loop to copy its content
+        // character by character.
+        uint8_t* chars =
+            Handle<SeqOneByteString>::cast(src)->GetChars(no_gc, access_guard);
+        for (int i = 0; i < src->length(); i++) {
+          flat->set_chars(offset + i, chars[i]);
+        }
+      }
+    };
+    copy_string(left, 0);
+    copy_string(right, left->length());
+    return flat;
+  }
+}
+
+}  // namespace
+
 Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
   // TODO(turbofan): This has to run together with the inlining and
   // native context specialization to be able to leverage the string
@@ -322,24 +400,21 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
 
   base::Optional<size_t> lhs_len = GetMaxStringLength(broker(), lhs);
   base::Optional<size_t> rhs_len = GetMaxStringLength(broker(), rhs);
-  if (!lhs_len || !rhs_len) {
-    return NoChange();
-  }
+  if (!lhs_len || !rhs_len) return NoChange();
 
-  // Fold into DelayedStringConstant if at least one of the parameters is a
-  // string constant and the addition won't throw due to too long result.
+  // Fold if at least one of the parameters is a string constant and the
+  // addition won't throw due to too long result.
   if (*lhs_len + *rhs_len <= String::kMaxLength &&
       (IsStringConstant(broker(), lhs) || IsStringConstant(broker(), rhs))) {
-    base::Optional<const StringConstantBase*> left =
-        CreateDelayedStringConstant(lhs);
+    base::Optional<Handle<String>> left = CreateFlatStringConstant(lhs);
     if (!left.has_value()) return NoChange();
-    base::Optional<const StringConstantBase*> right =
-        CreateDelayedStringConstant(rhs);
+    base::Optional<Handle<String>> right = CreateFlatStringConstant(rhs);
     if (!right.has_value()) return NoChange();
-    const StringConstantBase* cons =
-        shared_zone()->New<StringCons>(left.value(), right.value());
 
-    Node* reduced = graph()->NewNode(common()->DelayedStringConstant(cons));
+    Handle<String> concatenated = Concatenate(*left, *right, broker());
+    Node* reduced = graph()->NewNode(common()->HeapConstant(
+        broker()->CanonicalPersistentHandle(concatenated)));
+
     ReplaceWithValue(node, reduced);
     return Replace(reduced);
   }

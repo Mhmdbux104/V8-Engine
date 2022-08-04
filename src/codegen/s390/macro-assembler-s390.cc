@@ -2432,7 +2432,7 @@ void TurboAssembler::mov(Register dst, const Operand& src) {
   int64_t value = 0;
 
   if (src.is_heap_object_request()) {
-    RequestHeapObject(src.heap_object_request());
+    RequestHeapNumber(src.heap_object_request());
   } else {
     value = src.immediate();
   }

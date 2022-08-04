@@ -1782,12 +1782,6 @@ void TurboAssembler::Move(Operand dst, Handle<HeapObject> object,
   movq(dst, kScratchRegister);
 }
 
-void TurboAssembler::MoveStringConstant(Register result,
-                                        const StringConstantBase* string,
-                                        RelocInfo::Mode rmode) {
-  movq_string(result, string);
-}
-
 void MacroAssembler::Drop(int stack_elements) {
   if (stack_elements > 0) {
     addq(rsp, Immediate(stack_elements * kSystemPointerSize));
