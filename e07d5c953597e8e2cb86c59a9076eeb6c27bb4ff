@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1028e5b0_20aebad3",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1551227
+      },
+      "writtenOn": "2022-08-04T10:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e1ce76_5793f63e",
+      "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5cecaa7_f72b10ce",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-04T05:56:50Z",
       "side": 1,
       "message": "What\u0027s an extending load? Please add to the comment.",
+      "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07706461_c46a5b5a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1551227
+      },
+      "writtenOn": "2022-08-04T10:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5cecaa7_f72b10ce",
       "revId": "e07d5c953597e8e2cb86c59a9076eeb6c27bb4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
