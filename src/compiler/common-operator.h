@@ -559,8 +559,6 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
       const wasm::FunctionSig* signature);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  const Operator* DelayedStringConstant(const StringConstantBase* str);
-
  private:
   Zone* zone() const { return zone_; }
 
