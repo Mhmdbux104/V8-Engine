@@ -72,15 +72,23 @@ class CompressedPointer final {
   V8_INLINE explicit CompressedPointer(SentinelPointer)
       : value_(kCompressedSentinel) {}
 
-  V8_INLINE const void* Load() const { return Decompress(value_); }
+  V8_INLINE const void* Load() const {
+    CPPGC_DCHECK(value_ != 0xdcdcdcdc);
+    return Decompress(value_);
+  }
   V8_INLINE const void* LoadAtomic() const {
+    CPPGC_DCHECK(value_ != 0xdcdcdcdc);
     return Decompress(
         reinterpret_cast<const std::atomic<IntegralType>&>(value_).load(
             std::memory_order_relaxed));
   }
 
-  V8_INLINE void Store(const void* ptr) { value_ = Compress(ptr); }
+  V8_INLINE void Store(const void* ptr) {
+    CPPGC_DCHECK(reinterpret_cast<uintptr_t>(ptr) != 0xdcdcdcdcdcdcdcdc);
+    value_ = Compress(ptr);
+  }
   V8_INLINE void StoreAtomic(const void* value) {
+    CPPGC_DCHECK(reinterpret_cast<uintptr_t>(value) != 0xdcdcdcdcdcdcdcdc);
     reinterpret_cast<std::atomic<IntegralType>&>(value_).store(
         Compress(value), std::memory_order_relaxed);
   }
