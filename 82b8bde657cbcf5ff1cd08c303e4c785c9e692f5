@@ -16,6 +16,23 @@
       "message": "Literally just moving a block of code, no other edits.",
       "revId": "82b8bde657cbcf5ff1cd08c303e4c785c9e692f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddfa3b9_712da89c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2022-08-04T03:04:25Z",
+      "side": 1,
+      "message": "gdeepti: Friendly ping",
+      "revId": "82b8bde657cbcf5ff1cd08c303e4c785c9e692f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
