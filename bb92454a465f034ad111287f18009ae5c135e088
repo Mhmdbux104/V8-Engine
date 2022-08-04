@@ -33,6 +33,23 @@
       "message": "Forwarding the review to Nico who has more knowledge of this code",
       "revId": "bb92454a465f034ad111287f18009ae5c135e088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1dbd0c_9a596f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-04T12:56:21Z",
+      "side": 1,
+      "message": "Looks good from my understanding of BitcastTaggedToWordForTagAndSmiBits.\n\n@Tobias: Can you also please take a quick look at this if there is anything that might be impacted by that change.",
+      "revId": "bb92454a465f034ad111287f18009ae5c135e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
