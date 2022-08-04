@@ -34,6 +34,24 @@
       "parentUuid": "6d33cac7_4fb2e3ea",
       "revId": "591e3f76dc9853ad6e9d23866d7d06fca5e68b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d74dda_d8627edb",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-04T15:33:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49ac01f7_4bd13618",
+      "revId": "591e3f76dc9853ad6e9d23866d7d06fca5e68b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

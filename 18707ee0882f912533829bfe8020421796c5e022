@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ee6250_2bc522bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-04T15:33:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d1fda35_be66be93",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "18707ee0882f912533829bfe8020421796c5e022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedee0c3_aaa4c6d8",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-08-04T10:21:20Z",
       "side": 1,
       "message": "There\u0027s a soft limit of 72 chars per line, please split this line into several Bug: lines.",
+      "revId": "18707ee0882f912533829bfe8020421796c5e022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aea5b22_ec07eddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-04T15:33:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fedee0c3_aaa4c6d8",
       "revId": "18707ee0882f912533829bfe8020421796c5e022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
