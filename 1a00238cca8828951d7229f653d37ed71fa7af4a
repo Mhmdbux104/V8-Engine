@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a9cd80_d9dd9e6c",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-04T12:44:18Z",
+      "side": 1,
+      "message": "Since this is like a new bot, please add a new min milestone config, as it otherwise will fail on older branches.",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 65
+      },
+      "revId": "1a00238cca8828951d7229f653d37ed71fa7af4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
