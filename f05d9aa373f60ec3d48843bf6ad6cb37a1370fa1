@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606232a6_03ed42c9",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8d8361_2b666b63",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e92780_f73b1351",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "nit: would it make sense to use unsigned here?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9db0506_c7f97fd5",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "As per styleguide (https://google.github.io/styleguide/cppguide.html#Integer_Types) we should unsigned only for bit patterns or if we are worried about overflow. If numbers can\u0027t be negative assertions should be used instead.",
+      "parentUuid": "c6e92780_f73b1351",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3549e49c_b9b8b7a9",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7161f23_1bd48c93",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "660f6090_53a952b4",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "Should we start with a capital letter in these methods too? Not so sure about v8 styles so asking :).",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0566b07c_0e8ef8d0",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Simple accessors (also calculating ones) can have lower case. Upper case methods usually mean that we do some non-trivial work.",
+      "parentUuid": "660f6090_53a952b4",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87762bce_f56cbc07",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a0f6a45_6c4f6f87",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00697bb5_6544e054",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "Do you mean +1?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e1e185_63980388",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Yes!",
+      "parentUuid": "00697bb5_6544e054",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "154b8ffa_380fc953",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "I tried to add a comment to communicate this sentiment. Let me know what you think.",
+      "parentUuid": "0fc33d61_4f554b34",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "945fcc98_8d904358",
         "filename": "src/debug/liveedit-diff.cc",
         "patchSetId": 1
@@ -167,6 +293,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "nit: than.",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7fab17_cfa3cc87",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945fcc98_8d904358",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd10cff_14e7dc6e",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0728eb05_1645310a",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95455b8e_9637d40c",
@@ -201,6 +363,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "nit: `from`",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1229ab76_0deca366",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95455b8e_9637d40c",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026c770a_99933a04",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f200f0bd_63f6e7d3",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18984f9a_bbf4aff0",
@@ -235,6 +433,24 @@
       "writtenOn": "2022-08-04T06:52:26Z",
       "side": 1,
       "message": "After this, p1 is equals to p2, correct? Can we double check that here?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a40a53a_b3a696d5",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-04T08:07:19Z",
+      "side": 1,
+      "message": "Added a DCHECK.",
+      "parentUuid": "18984f9a_bbf4aff0",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
