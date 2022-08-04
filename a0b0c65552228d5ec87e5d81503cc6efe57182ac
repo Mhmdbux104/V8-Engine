@@ -22,6 +22,30 @@
       },
       "revId": "a0b0c65552228d5ec87e5d81503cc6efe57182ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c219b7_9da9d0aa",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-04T08:55:18Z",
+      "side": 1,
+      "message": "done here:\n- https://chromium-review.googlesource.com/c/v8/v8/+/3810352\n- https://chromium-review.googlesource.com/c/v8/v8/+/3810351",
+      "parentUuid": "7ea12ad8_0b51e6f3",
+      "range": {
+        "startLine": 429,
+        "startChar": 5,
+        "endLine": 429,
+        "endChar": 47
+      },
+      "revId": "a0b0c65552228d5ec87e5d81503cc6efe57182ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
