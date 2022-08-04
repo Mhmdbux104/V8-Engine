@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ff28b8_caa87442",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-04T05:46:30Z",
+      "side": 1,
+      "message": "Could you please expand a bit on the explanation? I don\u0027t understand yet what the simplification is.",
+      "revId": "22e7a32588e4732e6dca36e28a7ce26edb911591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "53925d5e_2573b55a",
@@ -14,6 +31,23 @@
       "writtenOn": "2022-08-03T11:34:42Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "22e7a32588e4732e6dca36e28a7ce26edb911591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ecc350_ccda61ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-04T05:46:30Z",
+      "side": 1,
+      "message": "The change itself lgtm",
       "revId": "22e7a32588e4732e6dca36e28a7ce26edb911591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
