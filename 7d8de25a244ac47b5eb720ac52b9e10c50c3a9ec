@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d547df7_5c11650a",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-04T08:38:16Z",
+      "side": 1,
+      "message": "Thanks, Done.\n\nCurrently I only do this optimization to Load that is used only once. I\u0027m wandering whether we can expand this optimization to wider scope such as Loads with multiple uses and the tagged pointer in interpreter frame. If we can decompress pointer on use-side, we can store compressed pointer in interpreter frame so that we can half the frame size.",
+      "parentUuid": "97bbb92b_d052ad97",
+      "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0796313b_bf431cc7",
         "filename": "src/compiler/machine-graph-verifier.cc",
         "patchSetId": 8
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-03T08:49:14Z",
       "side": 1,
       "message": "Please check that `index \u003d\u003d 0` and that `DECOMPRESS_POINTER_BY_ADDRESSING_MODE` is `true`.",
+      "range": {
+        "startLine": 852,
+        "startChar": 10,
+        "endLine": 852,
+        "endChar": 17
+      },
+      "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163dfee9_e5791485",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-04T08:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0796313b_bf431cc7",
       "range": {
         "startLine": 852,
         "startChar": 10,
