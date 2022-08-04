@@ -181,6 +181,9 @@ class Builtins {
   bool IsBuiltinHandle(Handle<HeapObject> maybe_code, Builtin* index) const;
 
   // True, iff the given code object is a builtin with off-heap embedded code.
+#ifdef V8_EXTERNAL_CODE_SPACE
+  static bool IsIsolateIndependentBuiltin(const CodeT code);
+#endif  // V8_EXTERNAL_CODE_SPACE
   static bool IsIsolateIndependentBuiltin(const Code code);
 
   // True, iff the given builtin contains no isolate-specific code and can be
@@ -233,6 +236,8 @@ class Builtins {
   // Generate the RelocInfo ByteArray that would be generated for an offheap
   // trampoline.
   static Handle<ByteArray> GenerateOffHeapTrampolineRelocInfo(Isolate* isolate);
+
+  static Handle<Code> CreateInterpreterEntryTrampolineCopy(Isolate* isolate);
 
   // Only builtins with JS linkage should ever need to be called via their
   // trampoline Code object. The remaining builtins have non-executable Code
