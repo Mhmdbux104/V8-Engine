@@ -16,6 +16,227 @@
       "message": "PTAL Let me know if you wanna walk through this together on a whiteboard.",
       "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd3738a_290d2045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "Looks good!! Some small comments only.",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8d8361_2b666b63",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "super nit: could we add A, B in the diagram too? This makes it easier to remember from which to which we want to go.\n\n```\n *                   A\n *\n *           a   b   b   a    a\n *         o---o---o---o---o---o\n *       a | \\ |   |   | \\ | \\ |\n *         o---o---o---o---o---o\n *       b |   | \\ | \\ |   |   |\n * B       o---o---o---o---o---o\n *       a | \\ |   |   | \\ | \\ |\n *         o---o---o---o---o---o\n *       b |   | \\ | \\ |   |   |\n *         o---o---o---o---o---o\n```",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e92780_f73b1351",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit: would it make sense to use unsigned here?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7161f23_1bd48c93",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit: then -\u003e than (2x)",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660f6090_53a952b4",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "Should we start with a capital letter in these methods too? Not so sure about v8 styles so asking :).",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0f6a45_6c4f6f87",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "Maybe add a bit more info on l-diagonals? E.g.:\n\n```\nk-diagonals and l-diagonals represent the same diagonals. While we refer to the diagonals as k-diagonals when calculating SES from (0,0), we refer to the diagonals as l-diagonals when calculating SES from (M,N). The corresponding k-diagonal name of an l-diagonal is: k \u003d l + delta where delta \u003d width -height.\n```",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00697bb5_6544e054",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "Do you mean +1?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc33d61_4f554b34",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "How about adding a comment here that we alternate between editing the even/odd k positions in each round, since the dth round depends only on those in the (d − 1)th round.\n\nEven if that doesn\u0027t explain everything I think it may help to refer back to the algorithm descriptions.",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945fcc98_8d904358",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit: than.",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0728eb05_1645310a",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit: `from`",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95455b8e_9637d40c",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit: `from`",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f200f0bd_63f6e7d3",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "nit `downwards`",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18984f9a_bbf4aff0",
+        "filename": "src/debug/liveedit-diff.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-08-04T06:52:26Z",
+      "side": 1,
+      "message": "After this, p1 is equals to p2, correct? Can we double check that here?",
+      "revId": "f05d9aa373f60ec3d48843bf6ad6cb37a1370fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
