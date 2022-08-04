@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db11d304_93e33a00",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8039,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-04T18:26:29Z",
+      "side": 1,
+      "message": "How could this happen? JSReceiver::GetProperty should either return a non-empty handle or throw.",
+      "revId": "526ef45092039d81a2638656af630d344ab513d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75075548_436c4bf5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8057,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-04T18:26:29Z",
+      "side": 1,
+      "message": "Rather than doing this fixup in multiple places, what if DateRecord and TimeRecord stored calendar as a Handle\u003cObject\u003e instead, and ParseTemporalRelativeToString stored undefined directly?\n\nThen callers that don\u0027t care about the type can pass it on without a check, and callers that do care need to check for undefined and then do a String::cast.\n\nI wonder if this would be a better pattern in general, since at the moment, the \"type safety\" you\u0027re getting from using Handle\u003cString\u003e as the type in these records forces all users of those records to specially-handle empty string or null handles (which are also an anti-pattern in V8).\n\nAnother alternative would be to say that these records really aren\u0027t just \"pure date\" and should be given a few helper methods to help the rest of the code treat them appropriately.",
+      "revId": "526ef45092039d81a2638656af630d344ab513d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
