@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9328ba_0d7ccc84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-04T08:04:36Z",
+      "side": 1,
+      "message": "Hi Igor, I moved the initialization into worker thread, PTAL, thanks. ",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43df1009_3882ff24",
@@ -19,6 +36,29 @@
         "startChar": 4,
         "endLine": 82,
         "endChar": 32
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc352ce6_99b7638a",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-04T08:04:36Z",
+      "side": 1,
+      "message": "We can\u0027t add this header file here due to presubmit check failed. If we can\u0027t use it here, how could we reset permission in sampling? I would be very appreciate if you give me any insights.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 49
       },
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
