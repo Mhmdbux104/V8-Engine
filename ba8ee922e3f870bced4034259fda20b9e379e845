@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb042b5_376dc656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:25:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431d01fd_a3d72075",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7294,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:25:08Z",
+      "side": 1,
+      "message": "I think your approach in this CL is cleaner but really it\u0027s not a write barrier that we do here. For the WB we generally bail out on marked objects. Here we process the reloc slots either way.\n\nI don\u0027t know how to make that more visible though. (It\u0027s really that way because we don\u0027t emit a barrier for each individual store when copying in a reloc info.)",
+      "range": {
+        "startLine": 7294,
+        "startChar": 2,
+        "endLine": 7294,
+        "endChar": 19
+      },
+      "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
