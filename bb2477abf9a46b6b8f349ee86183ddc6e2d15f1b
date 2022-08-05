@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a221425a_7bba1b4c",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "We use compaction throughout the GC, I think.",
+      "parentUuid": "a97eaf12_2acfcf3a",
+      "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c652fc64_53875119",
         "filename": "src/sandbox/external-pointer-table.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-02T10:45:48Z",
       "side": 1,
       "message": "Maybe this should instead be called \"evacuation area\" or something like that?",
+      "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572133fe_e8807fc0",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c652fc64_53875119",
       "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

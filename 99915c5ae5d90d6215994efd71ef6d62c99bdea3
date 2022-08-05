@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c588b438_bc7f5d40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Thanks! I have a few questions but the overall apporach looks good!",
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d9e7e8_037317bf",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Can we keep the marking parts closer to the GC? We usually try to not spread it out over the whole codebase.",
+      "range": {
+        "startLine": 5787,
+        "startChar": 14,
+        "endLine": 5787,
+        "endChar": 48
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b788050_6895e49f",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Is this still an unlikely case?\n\nFor regular heap compaction we actually prune the free list from memory that is to be compacted.",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707ad3f3_1a3b2358",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Does this need to be inline?",
+      "range": {
+        "startLine": 238,
+        "startChar": 27,
+        "endLine": 238,
+        "endChar": 50
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bf2250_30efbc00",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Same here: Do we really need this to be inline?",
+      "range": {
+        "startLine": 258,
+        "startChar": 27,
+        "endLine": 258,
+        "endChar": 41
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89e106c_d49fc2a1",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "I don\u0027t have a good suggestion here but this is essentially:\n1. Sweep()\n2. UpdatePointersAfterEvacuation()\ncombined.\n\nMaybe `SweepAndCompact()`?",
+      "range": {
+        "startLine": 20,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

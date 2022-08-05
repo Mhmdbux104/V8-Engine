@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94484c31_f8e33929",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Yip, here\u0027s the other entry point: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d995?q\u003dStartCompaction\u0026ss\u003dchromium\n\n(Could use a refactoring, sorry...)",
+      "parentUuid": "76c477d3_fd0cd37a",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a758f5ae_4b486c43",
         "filename": "src/objects/slots-inl.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-02T10:45:48Z",
       "side": 1,
       "message": "I think it needs to, since this may in theory happen on a background thread, and another thread could otherwise read the handle before the pointer table entry has been written if stores are reordered here?",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4cffec_7c03d9cf",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:18:18Z",
+      "side": 1,
+      "message": "Why would we init on a bg thread?\n\n(Reasoning about reordering is correct.)",
+      "parentUuid": "a758f5ae_4b486c43",
       "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
