@@ -50,6 +50,29 @@
       "message": "Looks good from my understanding of BitcastTaggedToWordForTagAndSmiBits.\n\n@Tobias: Can you also please take a quick look at this if there is anything that might be impacted by that change.",
       "revId": "bb92454a465f034ad111287f18009ae5c135e088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6526729c_c80f92b9",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-05T09:57:00Z",
+      "side": 1,
+      "message": "The whole optimization is invalid for the non-pointer-compressed 64bit architectures where `Smi`s are 32 bit and store their payload in the upper half of a 64bit word. This configuration is not used in Chrome, but node.js still uses it. So we should check that `SmiValuesAre31Bits()`.",
+      "range": {
+        "startLine": 979,
+        "startChar": 13,
+        "endLine": 981,
+        "endChar": 75
+      },
+      "revId": "bb92454a465f034ad111287f18009ae5c135e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
