@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2d7dc49_a6f50806",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:27:17Z",
+      "side": 1,
+      "message": "Right, fixed. ExternalPointerHandle is always defined to be uint32_t, but ExternalPointerSlot is the thing that currently may be uint32_t or Address. In both cases, we just load the first 32-bits of the slot when we want the handle.",
+      "parentUuid": "90a6be33_607ef372",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9368ae9f_81e4154c",
         "filename": "src/objects/slots.h",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-05T10:06:02Z",
       "side": 1,
       "message": "Do we still need non-atomic versions of load/store handle?",
+      "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7deed083_1f750fa1",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:27:17Z",
+      "side": 1,
+      "message": "No, and I guess we always need to access handles atomically because they may be read or written from other threads, so removed those now. Thanks!",
+      "parentUuid": "9368ae9f_81e4154c",
       "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

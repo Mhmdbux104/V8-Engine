@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a525eb05_54e58f9d",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:27:17Z",
+      "side": 1,
+      "message": "Is this true? Or are there weird scenarios where the CPU could speculate about the value of the index and still reorder the loads or something like that?",
+      "revId": "98aec17bb6ab5ec21a117499f7ad56ba57534236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
