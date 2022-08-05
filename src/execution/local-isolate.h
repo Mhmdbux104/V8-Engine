@@ -63,6 +63,11 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   inline Object root(RootIndex index) const;
   inline Handle<Object> root_handle(RootIndex index) const;
 
+  RootsTable& roots_table() { return isolate_->isolate_data()->roots(); }
+  const RootsTable& roots_table() const {
+    return isolate_->isolate_data()->roots();
+  }
+
   StringTable* string_table() const { return isolate_->string_table(); }
   base::SharedMutex* internalized_string_access() {
     return isolate_->internalized_string_access();
