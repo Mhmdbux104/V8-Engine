@@ -334,6 +334,11 @@ class V8_BASE_EXPORT OS {
                                                void* new_address,
                                                MemoryPermission access);
 
+  // Make a memory mapping read-only.
+  static void SetReadOnly(void* address, size_t size) {
+    CHECK(SetPermissions(address, size, MemoryPermission::kRead));
+  }
+
  private:
   // These classes use the private memory management API below.
   friend class AddressSpaceReservation;

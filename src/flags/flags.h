@@ -7,7 +7,14 @@
 
 #include "src/base/optional.h"
 #include "src/common/globals.h"
+
+#if V8_ENABLE_WEBASSEMBLY
+// Include the wasm-limits.h header for some default values of Wasm flags.
+// This can be reverted once we can use designated initializations (C++20) for
+// {v8_flags} (defined in flags.cc) instead of specifying the default values in
+// the header and using the default constructor.
 #include "src/wasm/wasm-limits.h"
+#endif
 
 namespace v8::internal {
 
