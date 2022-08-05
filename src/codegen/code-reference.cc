@@ -17,8 +17,10 @@ namespace v8 {
 namespace internal {
 
 namespace {
+
+template <typename CodeT>
 struct JSOps {
-  Handle<Code> code;
+  Handle<CodeT> code;
 
   Address constant_pool() const { return code->constant_pool(); }
   Address instruction_start() const { return code->InstructionStart(); }
@@ -82,32 +84,28 @@ struct CodeDescOps {
 }  // namespace
 
 #if V8_ENABLE_WEBASSEMBLY
-#define DISPATCH(ret, method)                    \
-  ret CodeReference::method() const {            \
-    DCHECK(!is_null());                          \
-    switch (kind_) {                             \
-      case Kind::JS:                             \
-        return JSOps{js_code_}.method();         \
-      case Kind::WASM:                           \
-        return WasmOps{wasm_code_}.method();     \
-      case Kind::CODE_DESC:                      \
-        return CodeDescOps{code_desc_}.method(); \
-      default:                                   \
-        UNREACHABLE();                           \
-    }                                            \
-  }
+#define HANDLE_WASM(...) __VA_ARGS__
 #else
-#define DISPATCH(ret, method)                              \
-  ret CodeReference::method() const {                      \
-    DCHECK(!is_null());                                    \
-    DCHECK(kind_ == Kind::JS || kind_ == Kind::CODE_DESC); \
-    if (kind_ == Kind::JS) {                               \
-      return JSOps{js_code_}.method();                     \
-    } else {                                               \
-      return CodeDescOps{code_desc_}.method();             \
-    }                                                      \
+#define HANDLE_WASM(...) UNREACHABLE()
+#endif
+
+#define DISPATCH(ret, method)                             \
+  ret CodeReference::method() const {                     \
+    DCHECK(!is_null());                                   \
+    switch (kind_) {                                      \
+      case Kind::JS:                                      \
+        return JSOps<Code>{js_code_}.method();            \
+      case Kind::BUILTIN:                                 \
+        CHECK(V8_REMOVE_BUILTINS_CODE_OBJECTS);           \
+        return JSOps<CodeT>{builtin_code_}.method();      \
+      case Kind::WASM:                                    \
+        HANDLE_WASM(return WasmOps{wasm_code_}.method()); \
+      case Kind::CODE_DESC:                               \
+        return CodeDescOps{code_desc_}.method();          \
+      default:                                            \
+        UNREACHABLE();                                    \
+    }                                                     \
   }
-#endif  // V8_ENABLE_WEBASSEMBLY
 
 DISPATCH(Address, constant_pool)
 DISPATCH(Address, instruction_start)
@@ -120,6 +118,7 @@ DISPATCH(Address, code_comments)
 DISPATCH(int, code_comments_size)
 
 #undef DISPATCH
+#undef HANDLE_WASM
 
 }  // namespace internal
 }  // namespace v8
