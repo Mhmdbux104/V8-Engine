@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a0eece_bfaddd04",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-05T10:22:06Z",
+      "side": 1,
+      "message": "Thanks! I will try and evaluate the performance impact.",
+      "parentUuid": "f073d948_9410e6c2",
+      "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0796313b_bf431cc7",
