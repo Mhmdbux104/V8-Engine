@@ -16,6 +16,46 @@
       "message": "Michael for src/heap\nIgor for everything else :)",
       "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a6be33_607ef372",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-05T10:06:02Z",
+      "side": 1,
+      "message": "Here and below: this should be base::AsAtomicWord32 otherwise there might be unaligned access. At the same time when ExternalPointerHandle is defined as Address this code must not be used at all.",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9368ae9f_81e4154c",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-05T10:06:02Z",
+      "side": 1,
+      "message": "Do we still need non-atomic versions of load/store handle?",
+      "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
