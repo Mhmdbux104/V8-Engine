@@ -104,7 +104,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool CanBeStarted() const;
 
-  void Start(GarbageCollectionReason gc_reason);
+  void Start(GarbageCollector garbage_collector,
+             GarbageCollectionReason gc_reason);
   // Returns true if incremental marking was running and false otherwise.
   bool Stop();
 
@@ -146,8 +147,12 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     }
   }
 
-  MarkingWorklists::Local* local_marking_worklists() const {
-    return collector_->local_marking_worklists();
+  MarkingWorklists::Local* local_marking_worklists() {
+    if (is_minor()) {
+      return minor_collector_->local_marking_worklists();
+    } else {
+      return collector_->local_marking_worklists();
+    }
   }
 
   // Ensures that the given region is black allocated if it is in the old
@@ -162,6 +167,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   }
 
   void MarkRootsForTesting();
+
+  bool is_minor() { return is_minor_; }
 
  private:
   class IncrementalMarkingRootMarkingVisitor;
@@ -178,7 +185,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     IncrementalMarking* incremental_marking_;
   };
 
-  void StartMarking();
+  void StartMarkingMajor();
+  void StartMarkingMinor();
 
   bool ShouldDoEmbedderStep();
   StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
@@ -213,6 +221,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
   void MarkingComplete(CompletionAction action);
+  base::EnumSet<SkipRoot> GetEnumSet();
   void MarkRoots();
 
   void AdvanceOnAllocation();
@@ -234,7 +243,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   double CurrentTimeToMarkingTask() const;
 
   Heap* const heap_;
+  bool is_minor_ = false;
+
   MarkCompactCollector* const collector_;
+  MinorMarkCompactCollector* const minor_collector_;
+
   WeakObjects* weak_objects_;
 
   double start_time_ms_ = 0.0;

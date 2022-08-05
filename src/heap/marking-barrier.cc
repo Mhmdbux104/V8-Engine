@@ -90,6 +90,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
   // mark it black here, the Scavenger may promote a DescriptorArray and any
   // already marked descriptors will not have any slots recorded.
   if (!marking_state_.IsBlack(descriptor_array)) {
+    // fprintf(stderr, "MarkingBarrier::Write\n");
     marking_state_.WhiteToGrey(descriptor_array);
     marking_state_.GreyToBlack(descriptor_array);
     MarkRange(descriptor_array, descriptor_array.GetFirstPointerSlot(),
