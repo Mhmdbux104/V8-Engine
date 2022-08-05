@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d09ef6_138adc58",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-05T09:42:24Z",
+      "side": 1,
+      "message": "You also need this... otherwise it\u0027s not actually doing any gc stress...",
+      "range": {
+        "startLine": 431,
+        "startChar": 50,
+        "endLine": 431,
+        "endChar": 79
+      },
+      "revId": "7c6f093f1bbfc14fcb94558d01fc63c4d3260613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
