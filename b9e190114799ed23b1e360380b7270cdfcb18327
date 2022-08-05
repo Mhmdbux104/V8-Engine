@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df58b934_fab75ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T08:29:44Z",
+      "side": 1,
+      "message": "I can\u0027t see a reason why this wouldn\u0027t be correct, so lgtm.",
+      "revId": "b9e190114799ed23b1e360380b7270cdfcb18327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
