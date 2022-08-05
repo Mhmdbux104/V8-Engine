@@ -35,6 +35,12 @@
 }],  # ALWAYS
 
 ##############################################################################
+['tsan == True', {
+  # https://crbug.com/v8/13156
+  'debug/regress/regress-617882': [SKIP],
+}],
+
+##############################################################################
 ['variant == stress', {
   # TODO(turbofan): Functions with eval or debugger now get optimized
   # with Turbofan, which has issues with the debugger issues.
