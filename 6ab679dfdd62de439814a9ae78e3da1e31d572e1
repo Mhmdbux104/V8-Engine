@@ -51,6 +51,24 @@
       "parentUuid": "101e561c_53990a0d",
       "revId": "6ab679dfdd62de439814a9ae78e3da1e31d572e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6d1ad7_75c1fb9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-05T09:56:44Z",
+      "side": 1,
+      "message": "Yes, I think they are the same. I\u0027m okay with just skip our CL. We will also check whether that CL fix all the patterns we try to optimize in ours, thanks!",
+      "parentUuid": "e9f99a24_259c7f76",
+      "revId": "6ab679dfdd62de439814a9ae78e3da1e31d572e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
