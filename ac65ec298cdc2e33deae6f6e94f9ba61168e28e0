@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "348f0f87_8a2bf7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-05T12:28:41Z",
+      "side": 1,
+      "message": "LGTM. Thanks for the links, we should definitely follow up on that, feel free to add a slot on my calendar to discuss it. I think I can already spot some potential issues with the expectation that swapping objects within the EPT should be safe. All of it is still behind the experimental stack-switching flag so I agree that this is not urgent though.",
+      "parentUuid": "b2f81d4e_08f2bd16",
+      "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48c0453_5c86bb81",
