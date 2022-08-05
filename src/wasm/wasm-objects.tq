@@ -104,9 +104,9 @@ extern class WasmIndirectFunctionTable extends Struct {
   refs: FixedArray;
 }
 
-extern class WasmContinuationObject extends Struct {
+extern class WasmContinuationObject extends HeapObject {
+  jmpbuf: ExternalPointer;  // Direct access to the stack's jump buffer.
   stack: Foreign;
-  jmpbuf: Foreign;  // Direct access to the stack's jump buffer.
   parent: WasmContinuationObject|Undefined;
 }
 
