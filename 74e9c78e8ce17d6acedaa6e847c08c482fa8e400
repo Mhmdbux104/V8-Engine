@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6888d434_83e10238",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-05T13:56:26Z",
+      "side": 1,
+      "message": "I will check that. And create a followup CL if we can reuse it.",
+      "parentUuid": "f7aeb093_9ae3911a",
+      "range": {
+        "startLine": 1515,
+        "startChar": 21,
+        "endLine": 1515,
+        "endChar": 27
+      },
+      "revId": "74e9c78e8ce17d6acedaa6e847c08c482fa8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee131e8f_5ee495c7",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05060ee_d0413e08",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-05T13:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee131e8f_5ee495c7",
+      "range": {
+        "startLine": 744,
+        "startChar": 24,
+        "endLine": 745,
+        "endChar": 31
+      },
+      "revId": "74e9c78e8ce17d6acedaa6e847c08c482fa8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20eae56f_3d3b2439",
@@ -111,6 +159,30 @@
       "writtenOn": "2022-08-05T13:01:55Z",
       "side": 1,
       "message": "for this case, it\u0027s important that this isn\u0027t an unconditional branch, so it\u0027d be good to keep this preserved somehow in the naming (e.g. with that base class I mentioned)",
+      "range": {
+        "startLine": 689,
+        "startChar": 39,
+        "endLine": 689,
+        "endChar": 61
+      },
+      "revId": "74e9c78e8ce17d6acedaa6e847c08c482fa8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96a9317_8def91d4",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-05T13:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20eae56f_3d3b2439",
       "range": {
         "startLine": 689,
         "startChar": 39,
