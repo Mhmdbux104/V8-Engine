@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f073d948_9410e6c2",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-05T10:10:01Z",
+      "side": 1,
+      "message": "I guess that depends on how expensive these more complex addressing modes are exactly. Stack frames should usually be cached anyway, so I\u0027m not sure how much performance there is to be gained by making them smaller.",
+      "parentUuid": "4d547df7_5c11650a",
+      "revId": "7d8de25a244ac47b5eb720ac52b9e10c50c3a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0796313b_bf431cc7",
         "filename": "src/compiler/machine-graph-verifier.cc",
         "patchSetId": 8
