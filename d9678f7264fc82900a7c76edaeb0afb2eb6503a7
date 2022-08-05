@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3042934b_df886e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T09:01:29Z",
+      "side": 1,
+      "message": "Tobias, PTAL, I hit some translation array inefficiencies via Maglev and TF would benefit from the fixes.",
+      "revId": "d9678f7264fc82900a7c76edaeb0afb2eb6503a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
