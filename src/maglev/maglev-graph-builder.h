@@ -103,7 +103,7 @@ class MaglevGraphBuilder {
     while (old_jump_targets != nullptr) {
       BasicBlock* predecessor = merge_state.predecessor_at(predecessor_index);
       ControlNode* control = predecessor->control_node();
-      if (control->Is<ConditionalControlNode>()) {
+      if (control->Is<ConditionalControlNode>() || control->Is<Switch>()) {
         // CreateEmptyBlock automatically registers itself with the offset.
         predecessor = CreateEmptyBlock(offset, predecessor);
         // Set the old predecessor's (the conditional block) reference to
@@ -741,7 +741,8 @@ class MaglevGraphBuilder {
     // loop header, in which case the merge state might not exist yet (if the
     // only predecessors are this path and the JumpLoop).
     DCHECK_NULL(current_block_);
-    if (std::is_base_of<ConditionalControlNode, ControlNodeT>::value) {
+    if (std::is_base_of<ConditionalControlNode, ControlNodeT>::value ||
+        std::is_base_of<Switch, ControlNodeT>::value) {
       if (NumPredecessors(next_block_offset) == 1) {
         if (FLAG_trace_maglev_graph_building) {
           std::cout << "== New block (single fallthrough) ==" << std::endl;

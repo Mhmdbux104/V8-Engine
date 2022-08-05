@@ -215,6 +215,7 @@ class CompactInterpreterFrameState;
   V(Abort)                         \
   V(Return)                        \
   V(Deopt)                         \
+  V(Switch)                        \
   CONDITIONAL_CONTROL_NODE_LIST(V) \
   UNCONDITIONAL_CONTROL_NODE_LIST(V)
 
@@ -3248,6 +3249,8 @@ class BasicBlockRef {
 #endif
   }
 
+  BasicBlockRef operator=(BasicBlockRef* block) { return BasicBlockRef(block); }
+
   // Refs can't be copied or moved, since they are referenced by `this` pointer
   // in the ref list.
   BasicBlockRef(const BasicBlockRef&) = delete;
@@ -3555,6 +3558,37 @@ class Deopt : public ControlNode {
 
  private:
   DeoptimizeReason reason_;
+};
+
+class Switch : public ControlNode {
+ public:
+  explicit Switch(uint64_t bitfield, int value_base,
+                  std::unique_ptr<BasicBlockRef[]>&& targets, int size,
+                  BasicBlockRef* fallthrough)
+      : ControlNode(bitfield),
+        value_base_(value_base),
+        targets_(std::move(targets)),
+        size_(size),
+        fallthrough_(fallthrough) {}
+
+  int value_base() const { return value_base_; }
+  const std::unique_ptr<BasicBlockRef[]>& targets() const { return targets_; }
+  int size() const { return size_; }
+
+  BasicBlock* fallthrough() const { return fallthrough_.block_ptr(); }
+
+  Input& value() { return input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const int value_base_;
+  const std::unique_ptr<BasicBlockRef[]> targets_;
+  const int size_;
+
+  BasicBlockRef fallthrough_;
 };
 
 class BranchIfRootConstant

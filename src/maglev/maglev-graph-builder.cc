@@ -2392,7 +2392,48 @@ void MaglevGraphBuilder::VisitJumpIfJSReceiver() {
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(SwitchOnSmiNoFeedback)
+void MaglevGraphBuilder::VisitSwitchOnSmiNoFeedback() {
+  // SwitchOnSmiNoFeedback <table_start> <table_length> <case_value_base>
+  interpreter::JumpTableTargetOffsets offsets =
+      iterator_.GetJumpTableTargetOffsets();
+
+  if (offsets.size() == 0) return;
+
+  int case_value_base = (*offsets.begin()).case_value;
+  std::unique_ptr<BasicBlockRef[]> targets =
+      std::make_unique<BasicBlockRef[]>(offsets.size());
+  for (interpreter::JumpTableTargetOffset offset : offsets) {
+    targets[offset.case_value - case_value_base] =
+        &jump_targets_[offset.target_offset];
+  }
+
+  ValueNode* case_value = GetAccumulatorInt32();
+  BasicBlock* block = FinishBlock<Switch>(
+      next_offset(), {case_value}, case_value_base, std::move(targets),
+      offsets.size(), &jump_targets_[next_offset()]);
+  for (interpreter::JumpTableTargetOffset offset : offsets) {
+    MergeIntoFrameState(block, offset.target_offset);
+  }
+
+  // 1. Create a vector of jump targets using  offsets. (And therefore many
+  // basic blocks :/)
+  // 2. Create a vector of labels for these jump targets
+  // 3. Switch should contain 1 input (acc) + vector of labels.
+
+  // ValueNode* acc = GetAccumulatorInt32();
+  // // TODO(victorgomes): Consider constant {acc}?
+  // uint32_t table_start = iterator_.GetIndexOperand(0);
+  // uint32_t table_length = iterator_.GetUnsignedImmediateOperand(1);
+
+  // ValueNode* case_value_base =
+  // AddNewNode<Int32Constant>(iterator_.GetImmediateOperand(2));
+
+  // ValueNode* case_value = AddNewNode<Int32SubtractWithOverflow>({acc,
+  // case_value_base});
+
+  // // build this?
+  // // BranchIfInt32Compare
+}
 
 void MaglevGraphBuilder::VisitForInEnumerate() {
   // ForInEnumerate <receiver>
