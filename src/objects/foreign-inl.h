@@ -33,9 +33,9 @@ DEF_GETTER(Foreign, foreign_address, Address) {
       kForeignAddressOffset, isolate);
 }
 
-void Foreign::AllocateExternalPointerEntries(Isolate* isolate) {
+void Foreign::init_foreign_address(Isolate* isolate, Address initial_value) {
   InitExternalPointerField<kForeignForeignAddressTag>(kForeignAddressOffset,
-                                                      isolate);
+                                                      isolate, initial_value);
 }
 
 void Foreign::set_foreign_address(Isolate* isolate, Address value) {
