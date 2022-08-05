@@ -427,8 +427,9 @@
       'os': 'Ubuntu-18.04',
     },
     'tests': [
-      {'name': 'mjsunit', 'variant': 'slow_path', 'test_args': ['--gc-stress'], 'shards': 2},
       {'name': 'd8testing', 'test_args': ['--gc-stress'], 'shards': 5},
+      {'name': 'mjsunit', 'variant': 'slow_path', 'test_args': ['--gc-stress'], 'shards': 2},
+      {'name': 'mjsunit', 'variant': 'maglev', 'shards': 2},
     ],
   },
   'v8_linux64_gcc_rel_ng_triggered': {
@@ -1376,6 +1377,7 @@
         'test_args': ['--gc-stress'],
         'shards': 2,
       },
+      {'name': 'mjsunit', 'variant': 'maglev', 'shards': 2},
     ],
   },
   'V8 Linux64 - gcov coverage': {
