@@ -73,6 +73,30 @@
       },
       "revId": "bb92454a465f034ad111287f18009ae5c135e088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c39452_c907a442",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-08-05T11:58:17Z",
+      "side": 1,
+      "message": "Won\u0027t the `ElementSizeLog2Of` for a tagged representation in that case be 3, and thus this optimization won\u0027t be applied?",
+      "parentUuid": "6526729c_c80f92b9",
+      "range": {
+        "startLine": 979,
+        "startChar": 13,
+        "endLine": 981,
+        "endChar": 75
+      },
+      "revId": "bb92454a465f034ad111287f18009ae5c135e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
