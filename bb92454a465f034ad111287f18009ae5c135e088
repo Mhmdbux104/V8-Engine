@@ -97,6 +97,30 @@
       },
       "revId": "bb92454a465f034ad111287f18009ae5c135e088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e5cdcd_a95299ea",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-05T12:59:30Z",
+      "side": 1,
+      "message": "You\u0027re right, that protects it. Thank you!",
+      "parentUuid": "27c39452_c907a442",
+      "range": {
+        "startLine": 979,
+        "startChar": 13,
+        "endLine": 981,
+        "endChar": 75
+      },
+      "revId": "bb92454a465f034ad111287f18009ae5c135e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
