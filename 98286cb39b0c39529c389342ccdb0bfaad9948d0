@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb829d6_289a2090",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-05T10:01:19Z",
+      "side": 1,
+      "message": "Should we check here for embedder heap tracer? AFAIU without embedder heap tracer this shouldn\u0027t be necessary.",
+      "revId": "98286cb39b0c39529c389342ccdb0bfaad9948d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
