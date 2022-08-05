@@ -108,7 +108,12 @@ namespace internal {
   /* Number of in-use external pointers in the external pointer table */       \
   /* Counted after sweeping the table at the end of mark-compact GC */         \
   HR(external_pointers_count, V8.SandboxedExternalPointersCount, 0,            \
-     kMaxExternalPointers, 101)
+     kMaxExternalPointers, 101)                                                \
+  /* Outcome of external pointer table compaction: kSuccess, */                \
+  /* kPartialSuccessor kAbortedDuringSweeping. See */                          \
+  /* ExternalPointerTable::TableCompactionOutcome enum for more details */     \
+  HR(external_pointer_table_compaction_outcome,                                \
+     V8.ExternalPointerTableCompactionOutcome, 0, 2, 3)
 
 #define NESTED_TIMED_HISTOGRAM_LIST(HT)                                       \
   /* Timer histograms, not thread safe: HT(name, caption, max, unit) */       \
