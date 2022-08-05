@@ -145,6 +145,9 @@
   # into the handler after the stack has drifted from the context on the
   # signal.
   'test-cpu-profiler/*': [SKIP],
+
+  # https://crbug.com/v8/13156
+  'test-serialize/CustomSnapshotManyArrayBuffers': [SKIP],
 }],
 
 ##############################################################################

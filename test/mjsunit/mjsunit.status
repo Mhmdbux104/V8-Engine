@@ -693,6 +693,10 @@
   'wasm/many-memories': [SKIP],
   'wasm/multiple-code-spaces': [SKIP],
   'wasm/shared-memory-worker-gc-stress': [SKIP],
+
+  # https://crbug.com/v8/13156
+  'regress/regress-411210': [SKIP],
+  'regress/regress-991133': [SKIP],
 }],  # 'tsan == True'
 
 ##############################################################################
