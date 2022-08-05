@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3073e9d0_dc56e867",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T20:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a221425a_7bba1b4c",
+      "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c652fc64_53875119",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "c652fc64_53875119",
+      "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769a5f87_91ad1278",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T20:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572133fe_e8807fc0",
       "revId": "bb2477abf9a46b6b8f349ee86183ddc6e2d15f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bdabd83_a7c1bca2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T20:59:02Z",
+      "side": 1,
+      "message": "Thanks! So I just run `external_pointer_table().StartCompactingIfNeeded` at both entry points then?",
+      "parentUuid": "94484c31_f8e33929",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a758f5ae_4b486c43",
         "filename": "src/objects/slots-inl.h",
         "patchSetId": 3
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2320af21_9aff54b5",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T20:59:02Z",
+      "side": 1,
+      "message": "I believe for example Code objects may be allocated from background threads (those were the reason we initially implemented concurrent ExternalPointerTable::Allocate). This is now being addressed in a separate CL though: https://chromium-review.googlesource.com/c/v8/v8/+/3812035 so I\u0027m reverting these changes here again",
+      "parentUuid": "9c4cffec_7c03d9cf",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10a6100_ce49f186",
@@ -84,6 +120,24 @@
       "writtenOn": "2022-08-02T10:45:48Z",
       "side": 1,
       "message": "See above",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c936fc_f68c28a1",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T20:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10a6100_ce49f186",
       "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
