@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f81d4e_08f2bd16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T06:31:56Z",
+      "side": 1,
+      "message": "Thibaud for src/wasm, Igor for the rest. Thanks!\n\n@Thibaud, I don\u0027t have a good understanding of how this external pointer is used. There are some requirements for ExternalPointer usage when the sandbox is enabled (see https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-internal.h;l\u003d319;drc\u003dc04716065626d3ea66032580d095eeb2e0df0e90 for a short summary or https://docs.google.com/document/d/1V3sxltuFjjhp_6grGHgfqZNK57qfzGzme0QTk0IXDHk/edit?usp\u003dsharing for more details), and this jmpbuf structure seems somewhat sensitive at first glance. Maybe at some point we should discuss how this is being used and whether that causes any issues with the sandbox. I don\u0027t think that\u0027s urgent though.",
+      "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
