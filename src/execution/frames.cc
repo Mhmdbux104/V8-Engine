@@ -597,6 +597,11 @@ CodeLookupResult StackFrame::LookupCodeT() const {
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
                            CodeLookupResult lookup_result) const {
+  if (lookup_result.IsCodeDataContainer()) {
+    // When iterating PCs on the stack there's no need to process embedded
+    // builtins' since they are not movable.
+    return;
+  }
   Code holder = lookup_result.ToCode();
   Address old_pc = ReadPC(pc_address);
   DCHECK(ReadOnlyHeap::Contains(holder) ||
@@ -799,8 +804,8 @@ void NativeFrame::ComputeCallerState(State* state) const {
   state->constant_pool_address = nullptr;
 }
 
-Code EntryFrame::unchecked_code() const {
-  return FromCodeT(isolate()->builtins()->code(Builtin::kJSEntry));
+CodeT EntryFrame::unchecked_code() const {
+  return isolate()->builtins()->code(Builtin::kJSEntry);
 }
 
 void EntryFrame::ComputeCallerState(State* state) const {
@@ -821,8 +826,8 @@ StackFrame::Type CWasmEntryFrame::GetCallerState(State* state) const {
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-Code ConstructEntryFrame::unchecked_code() const {
-  return FromCodeT(isolate()->builtins()->code(Builtin::kJSConstructEntry));
+CodeT ConstructEntryFrame::unchecked_code() const {
+  return isolate()->builtins()->code(Builtin::kJSConstructEntry);
 }
 
 void ExitFrame::ComputeCallerState(State* state) const {
@@ -1588,15 +1593,15 @@ void TurbofanFrame::Iterate(RootVisitor* v) const {
   IteratePc(v, pc_address(), constant_pool_address(), entry->code);
 }
 
-Code StubFrame::unchecked_code() const {
-  return isolate()->FindCodeObject(pc()).code();
+CodeT StubFrame::unchecked_code() const {
+  return isolate()->FindCodeObject(pc()).ToCodeT();
 }
 
 int StubFrame::LookupExceptionHandlerInTable() {
-  Code code = LookupCode();
+  CodeLookupResult code = LookupCodeT();
   DCHECK(code.is_turbofanned());
   DCHECK_EQ(code.kind(), CodeKind::BUILTIN);
-  HandlerTable table(code);
+  HandlerTable table(code.ToCodeT());
   int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
   return table.LookupReturn(pc_offset);
 }
@@ -1615,8 +1620,8 @@ bool JavaScriptFrame::HasInlinedFrames() const {
   return functions.size() > 1;
 }
 
-Code CommonFrameWithJSLinkage::unchecked_code() const {
-  return FromCodeT(function().code());
+CodeT CommonFrameWithJSLinkage::unchecked_code() const {
+  return function().code();
 }
 
 int TurbofanFrame::ComputeParametersCount() const {
@@ -1753,7 +1758,7 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
         code_offset = baseline_frame->GetBytecodeOffset();
         abstract_code = AbstractCode::cast(baseline_frame->GetBytecodeArray());
       } else {
-        Code code = frame->unchecked_code();
+        CodeT code = frame->unchecked_code();
         code_offset = code.GetOffsetFromInstructionStart(isolate, frame->pc());
       }
       PrintFunctionAndOffset(function, abstract_code, code_offset, file,
@@ -2160,7 +2165,7 @@ int TurbofanFrame::LookupExceptionHandlerInTable(
   // to use FrameSummary to find the corresponding code offset in unoptimized
   // code to perform prediction there.
   DCHECK_NULL(prediction);
-  Code code = LookupCode();
+  CodeT code = LookupCodeT().ToCodeT();
   HandlerTable table(code);
   int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
   DCHECK_NULL(data);  // Data is not used and will not return a value.
@@ -2180,7 +2185,7 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
   DCHECK(is_optimized());
 
   JSFunction opt_function = function();
-  Code code = FromCodeT(opt_function.code());
+  CodeT code = opt_function.code();
 
   // The code object may have been replaced by lazy deoptimization. Fall
   // back to a slow search in this case to find the original optimized
@@ -2189,7 +2194,7 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
     CodeLookupResult lookup_result =
         isolate()->heap()->GcSafeFindCodeForInnerPointer(pc());
     CHECK(lookup_result.IsFound());
-    code = lookup_result.ToCode();
+    code = lookup_result.ToCodeT();
   }
   DCHECK(!code.is_null());
   DCHECK(CodeKindCanDeoptimize(code.kind()));

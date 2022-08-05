@@ -158,6 +158,13 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
   // assembler is used on existing code directly (e.g. JumpTableAssembler)
   // without any buffer to hold reloc information.
   bool disable_reloc_info_for_patching = false;
+  // Enables generation of position indepenent code which shouldn't generate
+  // reloc information. This mode is enabled for InterpreterEntryTrampoline
+  // builtin which has to be generated in such a way that it can be copied
+  // from embedded blob to the code space while preserving interpreter entry
+  // return PC offset. See FLAG_interpreted_frames_native_stack and
+  // Heap::SetInterpreterEntryReturnPCOffset().
+  bool position_independent_code = false;
   // Enables root-relative access to arbitrary untagged addresses (usually
   // external references). Only valid if code will not survive the process.
   bool enable_root_relative_access = false;
