@@ -70,6 +70,24 @@
       "parentUuid": "5745975e_7697624a",
       "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109c2fe5_d4cb30f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1439801
+      },
+      "writtenOn": "2022-08-05T16:00:03Z",
+      "side": 1,
+      "message": "Thanks for the link to [1]. If the fields are always generalized, I guess we can be confident the publicly known exploitation technique can\u0027t be easily adapted to bypass the CL, so I agree with Igor that it\u0027s worth landing as it is.",
+      "parentUuid": "3a50db50_f1fa006c",
+      "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
