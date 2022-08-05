@@ -98,7 +98,7 @@ struct DateTimeRecord {
 struct InstantRecord {
   DateRecordCommon date;
   TimeRecordCommon time;
-  Handle<String> offset_string;
+  Handle<Object> offset_string;
 };
 
 // #sec-temporal-time-duration-records
@@ -156,7 +156,7 @@ struct DateDurationRecord {
 
 struct TimeZoneRecord {
   bool z;
-  Handle<String> offset_string;
+  Handle<Object> offset_string;
   Handle<String> name;
 };
 
@@ -2922,8 +2922,9 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
       // i. If parseResult.[[OffsetString]] is not undefined, and !
       // ParseTimeZoneOffsetString(parseResult.[[OffsetString]]) ≠ !
       // ParseTimeZoneOffsetString(name), throw a RangeError exception.
-      if (parse_result.offset_string->length() > 0 &&
-          ParseTimeZoneOffsetString(isolate, parse_result.offset_string)
+      if (!parse_result.offset_string->IsUndefined() &&
+          ParseTimeZoneOffsetString(
+              isolate, Handle<String>::cast(parse_result.offset_string))
                   .ToChecked() !=
               ParseTimeZoneOffsetString(isolate, name).ToChecked()) {
         THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
@@ -2949,7 +2950,9 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
     return CreateTemporalTimeZoneUTC(isolate);
   }
   // 6. Return ! CreateTemporalTimeZone(parseResult.[[OffsetString]]).
-  return temporal::CreateTemporalTimeZone(isolate, parse_result.offset_string);
+  CHECK(parse_result.offset_string->IsString());
+  return temporal::CreateTemporalTimeZone(
+      isolate, Handle<String>::cast(parse_result.offset_string));
 }
 
 }  // namespace temporal
@@ -3477,14 +3480,14 @@ Maybe<InstantRecord> ParseTemporalInstantString(Isolate* isolate,
       ParseTemporalTimeZoneString(isolate, iso_string),
       Nothing<InstantRecord>());
   // 5. Let offsetString be timeZoneResult.[[OffsetString]].
-  Handle<String> offset_string = time_zone_result.offset_string;
+  Handle<Object> offset_string = time_zone_result.offset_string;
   // 6. If timeZoneResult.[[Z]] is true, then
   if (time_zone_result.z) {
     // a. Set offsetString to "+00:00".
     offset_string = isolate->factory()->NewStringFromStaticChars("+00:00");
   }
   // 7. Assert: offsetString is not undefined.
-  DCHECK_GT(offset_string->length(), 0);
+  CHECK(!offset_string->IsUndefined());
 
   // 6. Return the new Record { [[Year]]: result.[[Year]],
   // [[Month]]: result.[[Month]], [[Day]]: result.[[Day]],
@@ -3534,6 +3537,7 @@ Maybe<ZonedDateTimeRecord> ParseTemporalRelativeToString(
     // a. Let z be false.
     result.time_zone.z = false;
     // b. Let offsetString be undefined.
+    result.time_zone.offset_string = isolate->factory()->undefined_value();
     // c. Let timeZone be undefined.
   }
   // 5. Return the Record { [[Year]]: result.[[Year]], [[Month]]:
@@ -3561,7 +3565,7 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
 
   // 3. Let offsetString be result.[[TimeZoneOffsetString]].
   // 4. Assert: offsetString is not undefined.
-  DCHECK_NE(result.offset_string->length(), 0);
+  CHECK(!result.offset_string->IsUndefined());
 
   // 5. Let utc be ? GetEpochFromISOParts(result.[[Year]], result.[[Month]],
   // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
@@ -3579,9 +3583,11 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
   }
   // 7. Let offsetNanoseconds be ? ParseTimeZoneOffsetString(offsetString).
   int64_t offset_nanoseconds;
+  CHECK(result.offset_string->IsString());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
-      ParseTimeZoneOffsetString(isolate, result.offset_string),
+      ParseTimeZoneOffsetString(isolate,
+                                Handle<String>::cast(result.offset_string)),
       Handle<BigInt>());
 
   // 8. Return utc − offsetNanoseconds.
@@ -3820,14 +3826,16 @@ Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(Isolate* isolate,
     // a. Return the Record { [[Z]]: true, [[OffsetString]]: undefined,
     // [[Name]]: name }.
     return Just(
-        TimeZoneRecord({true, isolate->factory()->empty_string(), name}));
+        TimeZoneRecord({true, isolate->factory()->undefined_value(), name}));
   }
+  Handle<Object> offset_string;
   // 7. If offsetString is empty, then
-  // a. Set offsetString to undefined.
-  Handle<String> offset_string = isolate->factory()->empty_string();
-  // 8. Else,
-  // a. Set offsetString to CodePointsToString(offsetString).
-  if (parsed->offset_string_length > 0) {
+  if (parsed->offset_string_length == 0) {
+    // a. Set offsetString to undefined.
+    offset_string = isolate->factory()->undefined_value();
+    // 8. Else,
+  } else {
+    // a. Set offsetString to CodePointsToString(offsetString).
     offset_string = isolate->factory()->NewSubString(
         iso_string, parsed->offset_string_start,
         parsed->offset_string_start + parsed->offset_string_length);
@@ -7956,7 +7964,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
   MatchBehaviour match_behaviour = MatchBehaviour::kMatchExactly;
 
   Handle<Object> time_zone_obj = factory->undefined_value();
-  Handle<Object> offset_string_obj;
+  Handle<Object> offset_string;
   ZonedDateTimeRecord result;
   Handle<JSReceiver> calendar;
   // 6. If Type(value) is Object, then
@@ -8016,7 +8024,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
         Handle<Object>());
     // i. Let offsetString be ? Get(value, "offset").
     ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, offset_string_obj,
+        isolate, offset_string,
         JSReceiver::GetProperty(isolate, value, factory->offset_string()),
         Object);
     // j. Let timeZone be ? Get(value, "timeZone").
@@ -8036,7 +8044,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     }
 
     // l. If offsetString is undefined, then
-    if (offset_string_obj->IsUndefined()) {
+    if (offset_string->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -8050,17 +8058,19 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result, ParseTemporalRelativeToString(isolate, string),
         Handle<Object>());
-
     // c. Let calendar be ?
     // ToTemporalCalendarWithISODefault(result.[[Calendar]]).
+    Handle<Object> result_calendar = isolate->factory()->undefined_value();
+    if (result.date_time.calendar->length() > 0) {
+      result_calendar = result.date_time.calendar;
+    }
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, calendar,
-        ToTemporalCalendarWithISODefault(isolate, result.date_time.calendar,
-                                         method_name),
+        ToTemporalCalendarWithISODefault(isolate, result_calendar, method_name),
         Object);
 
     // d. Let offsetString be result.[[TimeZoneOffset]].
-    offset_string_obj = result.time_zone.offset_string;
+    offset_string = result.time_zone.offset_string;
 
     // e. Let timeZoneName be result.[[TimeZoneIANAName]].
     Handle<String> time_zone_name = result.time_zone.name;
@@ -8099,7 +8109,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
       // i. Set offsetBehaviour to exact.
       offset_behaviour = OffsetBehaviour::kExact;
       // g. Else if offsetString is undefined, then
-    } else if (offset_string_obj->IsUndefined()) {
+    } else if (offset_string->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -8114,13 +8124,14 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     int64_t offset_ns = 0;
     if (offset_behaviour == OffsetBehaviour::kOption) {
       // i. Set offsetString to ? ToString(offsetString).
-      Handle<String> offset_string;
       ASSIGN_RETURN_ON_EXCEPTION(isolate, offset_string,
-                                 Object::ToString(isolate, offset_string_obj),
+                                 Object::ToString(isolate, offset_string),
                                  Object);
       // ii. Let offsetNs be ? ParseTimeZoneOffsetString(offset_string).
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-          isolate, offset_ns, ParseTimeZoneOffsetString(isolate, offset_string),
+          isolate, offset_ns,
+          ParseTimeZoneOffsetString(isolate,
+                                    Handle<String>::cast(offset_string)),
           Handle<Object>());
       // b. Else,
     } else {
@@ -15577,7 +15588,7 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
   // 4. Let matchBehaviour be match exactly.
   MatchBehaviour match_behaviour = MatchBehaviour::kMatchExactly;
 
-  Handle<String> offset_string;
+  Handle<Object> offset_string;
   Handle<JSReceiver> time_zone;
   Handle<JSReceiver> calendar;
 
@@ -15636,21 +15647,20 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
         temporal::ToTemporalTimeZone(isolate, time_zone_obj, method_name),
         JSTemporalZonedDateTime);
     // i. Let offsetString be ? Get(fields, "offset").
-    Handle<Object> offset_string_obj;
     ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, offset_string_obj,
+        isolate, offset_string,
         JSReceiver::GetProperty(isolate, fields, factory->offset_string()),
         JSTemporalZonedDateTime);
 
     // j. If offsetString is undefined, then
-    if (offset_string_obj->IsUndefined()) {
+    if (offset_string->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
       // k. Else,
     } else {
       // i. Set offsetString to ? ToString(offsetString).
       ASSIGN_RETURN_ON_EXCEPTION(isolate, offset_string,
-                                 Object::ToString(isolate, offset_string_obj),
+                                 Object::ToString(isolate, offset_string),
                                  JSTemporalZonedDateTime);
     }
 
@@ -15704,7 +15714,7 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
       // i. Set offsetBehaviour to exact.
       offset_behaviour = OffsetBehaviour::kExact;
       // i. Else if offsetString is undefined, then
-    } else if (offset_string.is_null()) {
+    } else if (offset_string->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -15727,9 +15737,10 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
   // 6. If offsetBehaviour is option, then
   if (offset_behaviour == OffsetBehaviour::kOption) {
     // a. Set offsetNanoseconds to ? ParseTimeZoneOffsetString(offsetString).
+    CHECK(offset_string->IsString());
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_nanoseconds,
-        ParseTimeZoneOffsetString(isolate, offset_string),
+        ParseTimeZoneOffsetString(isolate, Handle<String>::cast(offset_string)),
         Handle<JSTemporalZonedDateTime>());
   }
 
@@ -16125,14 +16136,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
       JSTemporalZonedDateTime);
 
   // 17. Let offsetString be ? Get(fields, "offset").
-  Handle<Object> offset_string_obj;
+  Handle<Object> offset_string;
   ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, offset_string_obj,
+      isolate, offset_string,
       JSReceiver::GetProperty(isolate, fields, factory->offset_string()),
       JSTemporalZonedDateTime);
 
   // 18. Assert: Type(offsetString) is String.
-  DCHECK(offset_string_obj->IsString());
+  DCHECK(offset_string->IsString());
 
   // 19. Let dateTimeResult be ? InterpretTemporalDateTimeFields(calendar,
   // fields, options).
@@ -16145,10 +16156,10 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
 
   // 20. Let offsetNanoseconds be ? ParseTimeZoneOffsetString(offsetString).
   int64_t offset_nanoseconds;
+  CHECK(offset_string->IsString());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
-      ParseTimeZoneOffsetString(isolate,
-                                Handle<String>::cast(offset_string_obj)),
+      ParseTimeZoneOffsetString(isolate, Handle<String>::cast(offset_string)),
       Handle<JSTemporalZonedDateTime>());
 
   // 21. Let epochNanoseconds be ?
