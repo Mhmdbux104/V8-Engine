@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00157b4_8cc826b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T12:07:36Z",
+      "side": 1,
+      "message": "how hard would it be to split this off into a separate CL? A tool like https://mystor.github.io/git-revise.html could help for this",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 190
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0f680ae5_378a7c49",
@@ -14,6 +37,75 @@
       "writtenOn": "2022-08-05T11:47:49Z",
       "side": 1,
       "message": "Hi! It\u0027s the 1st time I have to bother so many people with a CL, so feel free to suggest other reviewers if I picked wrong ;-)\n\nThe description of the CL describes (duh!) pretty well (I hope!) what the CL is about. \n\nReview-wise, I was thinking:\n  - src/compiler for Tobias\n  - src/codegen for either Tobias or Leszek (Leszek is owner, but Tobias sounds right too).\n  - src/heap for either Leszek or Michael (maybe factory* for Leszek and heap* for Michael?). It\u0027s mostly about moving things around from Factory to FactoryBase.\n  - roots.h and local-isolate.h for Jakob\n\nThanks! :)",
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fed3cdb_1d4fd939",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T12:07:36Z",
+      "side": 1,
+      "message": "I\u0027ve been avoiding exposing the entire roots table here, because it makes it easy to leak mutable roots. You\u0027ll notice that LocalIsolate::root and root_handle DCHECK that the index is an RO root. Can you continue avoiding it here or does it become impossible?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d1e6d_48be7667",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T12:07:36Z",
+      "side": 1,
+      "message": "add a comment explaining why this is not needed (because the string is freshly allocated and hasn\u0027t escaped the factory yet, so can\u0027t be concurrently accessed).",
+      "range": {
+        "startLine": 850,
+        "startChar": 56,
+        "endLine": 850,
+        "endChar": 65
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cd21f9_4549df16",
+        "filename": "src/heap/local-factory.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-05T12:07:36Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 20
+      },
       "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
