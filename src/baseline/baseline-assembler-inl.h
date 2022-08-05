@@ -76,6 +76,9 @@ MemOperand BaselineAssembler::FunctionOperand() {
 void BaselineAssembler::LoadMap(Register output, Register value) {
   __ LoadMap(output, value);
 }
+void BaselineAssembler::LoadMap(TaggedRegister output, Register value) {
+  __ LoadMap(output, value);
+}
 void BaselineAssembler::LoadRoot(Register output, RootIndex index) {
   __ LoadRoot(output, index);
 }
