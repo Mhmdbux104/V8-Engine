@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c002e2_329b2383",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:57:30Z",
+      "side": 1,
+      "message": "Ah right, thanks!",
+      "parentUuid": "d48c0453_5c86bb81",
+      "range": {
+        "startLine": 1889,
+        "startChar": 20,
+        "endLine": 1889,
+        "endChar": 60
+      },
+      "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9252271_b5f8b6a5",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d470651c_a5f42cf1",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9252271_b5f8b6a5",
+      "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f77f42_295d35eb",
@@ -89,6 +131,24 @@
       "writtenOn": "2022-08-05T09:55:43Z",
       "side": 1,
       "message": "Nit: Please move \"raw\" fields to the end of the object.",
+      "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f00fbbe_117503e9",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T17:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f77f42_295d35eb",
       "revId": "ac65ec298cdc2e33deae6f6e94f9ba61168e28e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
