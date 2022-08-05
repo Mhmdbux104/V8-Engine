@@ -131,6 +131,10 @@
   'test-strings/Traverse': [PASS, HEAVY],
   'test-swiss-name-dictionary-csa/DeleteAtBoundaries': [PASS, HEAVY],
   'test-swiss-name-dictionary-csa/SameH2': [PASS, HEAVY],
+
+  # https://crbug.com/v8/13156
+  'test-serialize/CustomSnapshotManyArrayBuffers': [SKIP],
+
 }],  # ALWAYS
 
 ##############################################################################
