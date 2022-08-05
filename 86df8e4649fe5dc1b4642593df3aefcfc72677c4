@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd59d036_4bb2753f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-05T08:12:37Z",
+      "side": 1,
+      "message": "I found there are two equivalence_id_ field in two class with two different types, if we change them as same type may reduce additional or potential type casting, PTAL, thanks!",
+      "revId": "86df8e4649fe5dc1b4642593df3aefcfc72677c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
