@@ -80,6 +80,30 @@
       },
       "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bf680e_6c167660",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7294,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-05T07:50:39Z",
+      "side": 1,
+      "message": "\u003e \"For the WB we generally bail out on marked objects.\" Hmm, not sure I understand this. We still need the WB for marked objects as well (for OLD_TO_NEW, etc). Could you please explain this further?\n\u003e \n\nI am thinking about the marking barrier.\n\n\u003e I think this barrier is very close to a range barrier (initialization of all object fields first, then \"one\" barrier invocation for all references) - just without the performance benefits.\n\nExactly, it\u0027s like a range barrier without mentioning that anywhere. I don\u0027t have a great naming suggestion though to improve that.",
+      "parentUuid": "d866b79d_a9ddab2d",
+      "range": {
+        "startLine": 7294,
+        "startChar": 2,
+        "endLine": 7294,
+        "endChar": 19
+      },
+      "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
