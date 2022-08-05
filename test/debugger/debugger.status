@@ -32,6 +32,10 @@
   'debug/debug-scopes': [PASS, HEAVY],
   'debug/debug-stepout-scope-part*': [PASS, HEAVY],
   'debug/ignition/debug-step-prefix-bytecodes': [PASS, HEAVY, ['mode == debug', SKIP]],
+
+  # https://crbug.com/v8/13156
+  'debug/regress/regress-617882': [SKIP],
+
 }],  # ALWAYS
 
 ##############################################################################
