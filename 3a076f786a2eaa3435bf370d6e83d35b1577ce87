@@ -88,6 +88,24 @@
       "parentUuid": "3a50db50_f1fa006c",
       "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47c4ef6_525b7f87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-05T16:29:16Z",
+      "side": 1,
+      "message": "Sounds good to me, I will start working on a separate CL for the Dictionary case.",
+      "parentUuid": "109c2fe5_d4cb30f1",
+      "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
