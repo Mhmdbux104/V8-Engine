@@ -16,6 +16,24 @@
       "message": "I feel like this CL needs to address the dictionary case before it can be landed. Currently, it\u0027s still possible to:\n\n1) Convert an object to use dictionary properties.\n2) Call AddDataProperty on the object to create a name collision.\n3) Convert the object back to use fast properties.\n\nJudging from the previous bugs, an attacker should be able to perform the extra steps 1) and 3) most of the time when there\u0027s a bug that allows 2).\n\n```\nTEST_F(ObjectTest, AddDataPropertyDictionary) {\n  v8::HandleScope scope(isolate());\n  Factory* factory \u003d i_isolate()-\u003efactory();\n\n  RunJS(\"a \u003d {prop: 5};\");\n\n  Handle\u003cJSObject\u003e a \u003d Handle\u003cJSObject\u003e::cast(v8::Utils::OpenHandle(\n      *context()-\u003eGlobal()-\u003eGet(context(), NewString(\"a\")).ToLocalChecked()));\n\n  JSObject::NormalizeProperties(i_isolate(), a, CLEAR_INOBJECT_PROPERTIES,\n                                0, \"\");\n\n  Handle\u003cString\u003e key \u003d factory-\u003eNewStringFromStaticChars(\"prop\");\n  Handle\u003cObject\u003e value \u003d factory-\u003eNewStringFromAsciiChecked(\"corrupt\");\n  LookupIterator it(i_isolate(), a, key, a,\n                    LookupIterator::OWN_SKIP_INTERCEPTOR);\n\n  Object::AddDataProperty(\u0026it, value, NONE,\n                          Just(ShouldThrow::kThrowOnError),\n                          StoreOrigin::kNamed).IsJust();\n\n  JSObject::MigrateSlowToFast(a, 0, \"\");\n\n  StdoutStream os;\n  a-\u003ePrint(os);\n}\n```\n\nAnd here\u0027s the output:\n\n```\n0x3448000452a1: [JS_OBJECT_TYPE]\n - map: 0x3448001458d9 \u003cMap[12](HOLEY_ELEMENTS)\u003e [FastProperties]\n - prototype: 0x344800182d61 \u003cObject map \u003d 0x3448001421d9\u003e\n - elements: 0x344800002251 \u003cFixedArray[0]\u003e [HOLEY_ELEMENTS]\n - properties: 0x344800045375 \u003cPropertyArray[2]\u003e\n - All own properties (excluding elements): {\n    0x344800190ded: [String] in OldSpace: #prop: 5 (const data field 0), location: properties[0]\n    0x344800190ded: [String] in OldSpace: #prop: 0x344800045329 \u003cString[7]: \"corrupt\"\u003e (const data field 1), location: properties[1]\n }\n```\n\nI\u0027m not 100% sure that such an object is still enough to trigger a type confusion through JIT, but it does seem fragile to me. What do you folks think?",
       "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9291d791_4e428a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-08-05T14:29:24Z",
+      "side": 1,
+      "message": "Great catch! \n\nThis is very similar to the primitive I was able to get when trying to exploit crbug.com/1314616 which was exploitable for an infoleak (collide two names of different types on a fast object, normalize, and then MigrateFastToSlow). The main \"issue\" with this primitive from a JIT type confusion perspective was that when slow-objects are converted from to fast objects during MigrateSlowToFast their descriptor type information and field_maps are generalized [1]. However, I agree that it should be addressed given how fragile it is and it is probably exploitable for RCE in some other scenario even in the current state. It will also very likely be easier to exploit in the future given comments like this [2] so I think it should also be addressed.\n\nFor this scenario though, how do people feel about adding the check to MigrateSlowToFast? (opposed to something more comparable to to this CL like Dictionary::Add). For example adding an IsSortedNoDuplicates check here [3]\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;l\u003d3864;drc\u003d97077520b0ac7e958225e3dafbf83e48f4d3f4a8\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;l\u003d3864;drc\u003d97077520b0ac7e958225e3dafbf83e48f4d3f4a8\n[3] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;l\u003d3887;drc\u003d06060773a35b1c48704f507c1c207afc4b161974",
+      "parentUuid": "80292c36_b311548c",
+      "revId": "3a076f786a2eaa3435bf370d6e83d35b1577ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
