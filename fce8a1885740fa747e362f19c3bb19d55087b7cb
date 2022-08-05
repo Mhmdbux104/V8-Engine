@@ -33,6 +33,41 @@
       "message": "Looks legit, but I know nothing about that code. Tobias? Nico?",
       "revId": "fce8a1885740fa747e362f19c3bb19d55087b7cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f206034_de89786e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-05T09:06:39Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fce8a1885740fa747e362f19c3bb19d55087b7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef9a2bc_5b007fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-05T09:06:39Z",
+      "side": 1,
+      "message": "I don\u0027t know it either, but that clearly looks like a copy-paste mistake.",
+      "parentUuid": "babf3029_df1d362a",
+      "revId": "fce8a1885740fa747e362f19c3bb19d55087b7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
