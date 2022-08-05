@@ -1585,16 +1585,38 @@ void InstructionSelector::VisitBitcastWord32ToWord64(Node* node) {
 
 void InstructionSelector::VisitChangeInt32ToInt64(Node* node) {
   DCHECK_EQ(node->InputCount(), 1);
-  Node* input = node->InputAt(0);
-  if (input->opcode() == IrOpcode::kTruncateInt64ToInt32) {
-    node->ReplaceInput(0, input->InputAt(0));
+  Node* value = node->InputAt(0);
+  bool can_cover_tagged_signed = false;
+  if (value->opcode() == IrOpcode::kTruncateInt64ToInt32) {
+    // Select the "X64Movsxwq" instruction for the pattern below:
+    // Load(Smi)->BitcastTaggedToWordForTagAndSmiBits->TruncateInt64ToInt32->ChangeInt32ToInt64
+    if (CanCover(node, value)) {
+      Node* const bitcast = value->InputAt(0);
+      if (bitcast->opcode() == IrOpcode::kBitcastTaggedToWordForTagAndSmiBits &&
+          CanCover(value, bitcast)) {
+        Node* const load = bitcast->InputAt(0);
+        if ((load->opcode() == IrOpcode::kLoad ||
+             load->opcode() == IrOpcode::kLoadImmutable) &&
+            CanCover(bitcast, load) &&
+            LoadRepresentationOf(load->op()).representation() ==
+                MachineRepresentation::kTaggedSigned) {
+          can_cover_tagged_signed = true;
+          value = load;
+        }
+      }
+    }
+    if (can_cover_tagged_signed == false) {
+      // No need to add TruncateInt64ToInt32 before ChangeInt32ToInt64.
+      node->ReplaceInput(0, value->InputAt(0));
+      value = value->InputAt(0);
+    }
   }
 
   X64OperandGenerator g(this);
-  Node* const value = node->InputAt(0);
-  if ((value->opcode() == IrOpcode::kLoad ||
-       value->opcode() == IrOpcode::kLoadImmutable) &&
-      CanCover(node, value)) {
+  if (can_cover_tagged_signed ||
+      ((value->opcode() == IrOpcode::kLoad ||
+        value->opcode() == IrOpcode::kLoadImmutable) &&
+       CanCover(node, value))) {
     LoadRepresentation load_rep = LoadRepresentationOf(value->op());
     MachineRepresentation rep = load_rep.representation();
     InstructionCode opcode;
@@ -1607,6 +1629,7 @@ void InstructionSelector::VisitChangeInt32ToInt64(Node* node) {
         opcode = load_rep.IsSigned() ? kX64Movsxwq : kX64Movzxwq;
         break;
       case MachineRepresentation::kWord32:
+      case MachineRepresentation::kTaggedSigned:
         // ChangeInt32ToInt64 must interpret its input as a _signed_ 32-bit
         // integer, so here we must sign-extend the loaded value in any case.
         opcode = kX64Movsxlq;
@@ -1617,12 +1640,12 @@ void InstructionSelector::VisitChangeInt32ToInt64(Node* node) {
     InstructionOperand outputs[] = {g.DefineAsRegister(node)};
     size_t input_count = 0;
     InstructionOperand inputs[3];
-    AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
-        node->InputAt(0), inputs, &input_count);
+    AddressingMode mode =
+        g.GetEffectiveAddressMemoryOperand(value, inputs, &input_count);
     opcode |= AddressingModeField::encode(mode);
     Emit(opcode, 1, outputs, input_count, inputs);
   } else {
-    Emit(kX64Movsxlq, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
+    Emit(kX64Movsxlq, g.DefineAsRegister(node), g.Use(value));
   }
 }
 
