@@ -104,6 +104,30 @@
       },
       "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819c5964_0c349697",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7294,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-05T08:08:54Z",
+      "side": 1,
+      "message": "\u003e \u003e \"For the WB we generally bail out on marked objects.\" Hmm, not sure I understand this. We still need the WB for marked objects as well (for OLD_TO_NEW, etc). Could you please explain this further?\n\u003e \u003e \n\u003e \n\u003e I am thinking about the marking barrier.\n\nYep, but afaiu we wouldn\u0027t bail out there as well. We still need to record OLD_TO_OLD + mark the value for objects that are marked already.\n\n\u003e \n\u003e \u003e I think this barrier is very close to a range barrier (initialization of all object fields first, then \"one\" barrier invocation for all references) - just without the performance benefits.\n\u003e \n\u003e Exactly, it\u0027s like a range barrier without mentioning that anywhere. I don\u0027t have a great naming suggestion though to improve that.\n\nNot sure whether it helps but there already exists a range barrier: Heap::WriteBarrierForRange.",
+      "parentUuid": "90bf680e_6c167660",
+      "range": {
+        "startLine": 7294,
+        "startChar": 2,
+        "endLine": 7294,
+        "endChar": 19
+      },
+      "revId": "ba8ee922e3f870bced4034259fda20b9e379e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
