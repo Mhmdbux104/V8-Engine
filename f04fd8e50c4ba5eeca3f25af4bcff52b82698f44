@@ -152,6 +152,30 @@
       },
       "revId": "f04fd8e50c4ba5eeca3f25af4bcff52b82698f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10584f4e_3700dcb4",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-05T10:17:52Z",
+      "side": 1,
+      "message": "Hi Tobias, given that below CL eliminate the pattern in MachineOperatorReducer:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3803227\n\nDo you think we should also revert this CL as well? The only change I think we should keep is to remove the redundant check in TryMergeTruncateInt64ToInt32IntoLoad.",
+      "parentUuid": "2b34a9ee_92dd0558",
+      "range": {
+        "startLine": 931,
+        "startChar": 2,
+        "endLine": 931,
+        "endChar": 14
+      },
+      "revId": "f04fd8e50c4ba5eeca3f25af4bcff52b82698f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
