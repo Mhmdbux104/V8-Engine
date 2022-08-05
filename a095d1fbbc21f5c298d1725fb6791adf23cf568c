@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "96a00a60_03d35083",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-05T12:45:37Z",
+      "side": 1,
+      "message": "Not very hard I think. I didn\u0027t do it in the 1st place because 1) I didn\u0027t know yet how many things of Factory/FactoryBase/LocalFactory I would have to change, and 2) because I didn\u0027t want to introduce a change that was just moving things around without apparent reason. 1) certainly isn\u0027t an issue anymore and we can argue that 2) isn\u0027t an issue either because the StringConstant CL will follow it soon. I\u0027ll split this CL into 2 then.",
+      "parentUuid": "f00157b4_8cc826b5",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 190
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f680ae5_378a7c49",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
@@ -37,6 +61,23 @@
       "writtenOn": "2022-08-05T11:47:49Z",
       "side": 1,
       "message": "Hi! It\u0027s the 1st time I have to bother so many people with a CL, so feel free to suggest other reviewers if I picked wrong ;-)\n\nThe description of the CL describes (duh!) pretty well (I hope!) what the CL is about. \n\nReview-wise, I was thinking:\n  - src/compiler for Tobias\n  - src/codegen for either Tobias or Leszek (Leszek is owner, but Tobias sounds right too).\n  - src/heap for either Leszek or Michael (maybe factory* for Leszek and heap* for Michael?). It\u0027s mostly about moving things around from Factory to FactoryBase.\n  - roots.h and local-isolate.h for Jakob\n\nThanks! :)",
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873fddfc_faa4862b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-05T12:45:37Z",
+      "side": 1,
+      "message": "Thanks for the review Leszek.\n@everyone, you can stop reviewing this CL, as I\u0027ll split it into 2, as suggested by Leszek. I\u0027ll add you to the new CLs once they are created.",
       "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +95,30 @@
       "writtenOn": "2022-08-05T12:07:36Z",
       "side": 1,
       "message": "I\u0027ve been avoiding exposing the entire roots table here, because it makes it easy to leak mutable roots. You\u0027ll notice that LocalIsolate::root and root_handle DCHECK that the index is an RO root. Can you continue avoiding it here or does it become impossible?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8331a7b_2240f08d",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-05T12:45:37Z",
+      "side": 1,
+      "message": "Actually I\u0027m not even using this, so I\u0027m not sure why I added it... I\u0027m guessing that one of the previous 16 patchsets needed it. I\u0027ll remove it.",
+      "parentUuid": "2fed3cdb_1d4fd939",
       "range": {
         "startLine": 66,
         "startChar": 14,
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb03487_e2c23b74",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-05T12:45:37Z",
+      "side": 1,
+      "message": "Good point, thanks :)",
+      "parentUuid": "c09d1e6d_48be7667",
+      "range": {
+        "startLine": 850,
+        "startChar": 56,
+        "endLine": 850,
+        "endChar": 65
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14cd21f9_4549df16",
@@ -100,6 +189,30 @@
       "writtenOn": "2022-08-05T12:07:36Z",
       "side": 1,
       "message": "spelling",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "a095d1fbbc21f5c298d1725fb6791adf23cf568c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e640c03_a0b54eaf",
+        "filename": "src/heap/local-factory.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-05T12:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cd21f9_4549df16",
       "range": {
         "startLine": 51,
         "startChar": 12,
