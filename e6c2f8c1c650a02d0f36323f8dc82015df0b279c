@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baa7069_7ccb5a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-05T13:33:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "e6c2f8c1c650a02d0f36323f8dc82015df0b279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559c8204_4fcbef25",
+        "filename": "tools/mb/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-05T13:33:42Z",
+      "side": 1,
+      "message": "Here was some legacy python2 running hidden. Now it\u0027s all fully on Py3.",
+      "revId": "e6c2f8c1c650a02d0f36323f8dc82015df0b279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40b3be6_a14fab92",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-05T13:33:42Z",
+      "side": 1,
+      "message": "All changes in here and the test file are based on requirements from Python3 pylint.",
+      "revId": "e6c2f8c1c650a02d0f36323f8dc82015df0b279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
