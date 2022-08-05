@@ -293,7 +293,7 @@ class StackFrame {
 
   // Get the code associated with this frame.
   // This method could be called during marking phase of GC.
-  virtual Code unchecked_code() const = 0;
+  virtual CodeT unchecked_code() const = 0;
 
   // Search for the code associated with this frame.
   // TODO(v8:11880): migrate all usages to LookupCodeT().
@@ -544,7 +544,7 @@ class CommonFrame : public StackFrame {
 
 class TypedFrame : public CommonFrame {
  public:
-  Code unchecked_code() const override { return {}; }
+  CodeT unchecked_code() const override { return {}; }
   void Iterate(RootVisitor* v) const override;
 
  protected:
@@ -564,7 +564,7 @@ class CommonFrameWithJSLinkage : public CommonFrame {
   virtual int GetActualArgumentCount() const;
 
   // Determine the code for the frame.
-  Code unchecked_code() const override;
+  CodeT unchecked_code() const override;
 
   // Lookup exception handler for current {pc}, returns -1 if none found. Also
   // returns data associated with the handler site specific to the frame type:
@@ -686,7 +686,7 @@ class EntryFrame : public TypedFrame {
  public:
   Type type() const override { return ENTRY; }
 
-  Code unchecked_code() const override;
+  CodeT unchecked_code() const override;
 
   // Garbage collection support.
   void Iterate(RootVisitor* v) const override;
@@ -715,7 +715,7 @@ class ConstructEntryFrame : public EntryFrame {
  public:
   Type type() const override { return CONSTRUCT_ENTRY; }
 
-  Code unchecked_code() const override;
+  CodeT unchecked_code() const override;
 
   static ConstructEntryFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_construct_entry());
@@ -800,7 +800,7 @@ class StubFrame : public TypedFrame {
   Type type() const override { return STUB; }
 
   // Determine the code for the frame.
-  Code unchecked_code() const override;
+  CodeT unchecked_code() const override;
 
   // Lookup exception handler for current {pc}, returns -1 if none found. Only
   // TurboFan stub frames are supported.
