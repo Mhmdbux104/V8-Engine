@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e337426_459109ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-05T11:32:36Z",
+      "side": 1,
+      "message": "Patchset 1 looks good, no objections against that.\nPatchset 2 uses a wasm-specific flag for disabling global initialization code, which has the problems I layed out.\n\nSo if patchset 1 is helpful to you, please revert to that and we can land it.",
+      "parentUuid": "202862c5_128d5944",
+      "revId": "28d13aafe54b7409b0b45d9b0045be920a9af9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a05a91_f9e00888",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
