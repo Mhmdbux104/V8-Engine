@@ -196,7 +196,7 @@ void Assembler::emit(const Immediate& x) {
   }
   if (!RelocInfo::IsNoInfo(x.rmode_)) RecordRelocInfo(x.rmode_);
   if (x.is_heap_object_request()) {
-    RequestHeapObject(x.heap_object_request());
+    RequestHeapNumber(x.heap_object_request());
     emit(0);
     return;
   }
