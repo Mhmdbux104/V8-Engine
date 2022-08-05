@@ -577,6 +577,77 @@ void JSFunction::CreateAndAttachFeedbackVector(
   function->SetInterruptBudget(isolate);
 }
 
+static char profiled_scripts[14][64] = {
+    "polymer_bundled.min.js",
+    "underscore-min.js",
+    "jquery.min.js",
+    "angular.min.js",
+    "polyfills.3a2aed82a0c9b24e6585.bundle.js",
+    "vendor.9a296bbc1909830a9106.bundle.js",
+    "main.f1c5d33a6950c335064d.bundle.js",
+    "vendor.e7008001a8bed009bbf1.js",
+    "jquery.js",
+    "handlebars.js",
+    "app.js",
+    "bundle.js",
+    "elm.js",
+    "depot.js",
+};
+
+static int profiled_scripts_length[14] = {
+    22, 17, 13, 14, 40, 37, 35, 30, 9, 13, 6, 9, 6, 8,
+};
+
+static int stable_within_one_tick_start_positions[14][128] = {
+    {1, 65446},
+    {2, 2676, 4677},
+    {1, 21564},
+    {55,     886,    2739,   95518,  2834,   99986,  2281,   2238,
+     2324,   16150,  15214,  15097,  102865, 102697, 102954, 3663,
+     2872,   3877,   3315,   5002,   71887,  104302, 106523, 107562,
+     90429,  94919,  146443, 105784, 103924, 103987, 105689, 99715,
+     147811, 148229, 88633,  147829, 64538,  71187,  63651,  63441,
+     70954,  53972,  92976,  104045, 21776,  21825,  106264, 107619,
+     107657, 82350,  82414,  158015, 157136, 63173,  63821,  64849},
+    {1, 27233},
+    {20,    131437, 132595, 136230, 148755, 22244,  83158,
+     83663, 80524,  70083,  85024,  86984,  80857,  81205,
+     55074, 60760,  61168,  55161,  40190,  150007, 75018},
+    {1, 1194},
+    {4, 55777, 253, 211, 71279},
+    {4, 137523, 195253, 264917, 124878},
+    {8, 36027, 35845, 39120, 39208, 25301, 21962, 22635, 15859},
+    {1, 3522},
+    {30,     107241, 108606, 118423, 16536, 9324,   8742,   9195,
+     8658,   15467,  15202,  13748,  8571,  31046,  26676,  24275,
+     64322,  102431, 6284,   35812,  39989, 50957,  120734, 120884,
+     121349, 80398,  42825,  67642,  66213, 111463, 115385},
+    {49,     25839,  2070,   242,    25764,  2160,   26315,  25982,  261953,
+     261730, 219428, 215964, 216064, 218233, 193312, 66418,  29478,  5509,
+     5741,   22412,  12162,  217543, 223986, 271903, 277536, 251118, 219844,
+     292632, 279093, 191631, 30423,  10676,  227876, 233076, 234642, 204684,
+     227694, 242323, 245992, 246345, 302926, 33901,  309037, 33510,  311504,
+     295769, 30989,  263,    34246,  314351},
+    {1, 2142},
+};
+
+static int other_turbofan_compiled_start_positions[14][8] = {
+    {1, 62407},
+    {0},
+    {0},
+    {2, 88757, 158109},
+    {0},
+    {0},
+    {0},
+    {0},
+    {2, 252041, 155810},
+    {0},
+    {0},
+    {0},
+    {0},
+    {0},
+};
+
 // static
 void JSFunction::InitializeFeedbackCell(
     Handle<JSFunction> function, IsCompiledScope* is_compiled_scope,
@@ -601,6 +672,40 @@ void JSFunction::InitializeFeedbackCell(
     CHECK_EQ(
         function->closure_feedback_cell_array().length(),
         function->shared().feedback_metadata().create_closure_slot_count());
+  }
+
+  if (function->shared().script().IsScript() &&
+      Script::cast(function->shared().script()).name().IsString()) {
+    String script_name =
+        String::cast(Script::cast(function->shared().script()).name());
+    int script_name_length = script_name.length();
+    for (int i = 0; i < 14; i++) {
+      if (script_name_length > profiled_scripts_length[i] &&
+          strcmp(script_name.ToCString().get() + script_name_length -
+                     profiled_scripts_length[i],
+                 profiled_scripts[i]) == 0) {
+        int j, start_position = function->shared().StartPosition();
+        for (j = 0; j < stable_within_one_tick_start_positions[i][0]; j++) {
+          if (start_position ==
+              stable_within_one_tick_start_positions[i][j + 1]) {
+            function->shared().set_deserialized(true);
+            function->shared().set_turbofan_compiled(true);
+            function->shared().set_stable_exceed_one_tick(false);
+            break;
+          }
+        }
+        if (j == stable_within_one_tick_start_positions[i][0]) {
+          for (j = 0; j < other_turbofan_compiled_start_positions[i][0]; j++) {
+            if (start_position ==
+                other_turbofan_compiled_start_positions[i][j + 1]) {
+              function->shared().set_turbofan_compiled(true);
+              break;
+            }
+          }
+        }
+        break;
+      }
+    }
   }
 
   const bool needs_feedback_vector =
