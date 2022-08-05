@@ -302,13 +302,6 @@ bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
 }
 
 // static
-bool Builtins::IsIsolateIndependentBuiltin(const Code code) {
-  const Builtin builtin = code.builtin_id();
-  return Builtins::IsBuiltinId(builtin) &&
-         Builtins::IsIsolateIndependent(builtin);
-}
-
-// static
 void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
   EmbeddedData embedded_data = EmbeddedData::FromBlob(isolate);
   IsolateData* isolate_data = isolate->isolate_data();
@@ -441,6 +434,44 @@ Handle<ByteArray> Builtins::GenerateOffHeapTrampolineRelocInfo(
   Code::CopyRelocInfoToByteArray(*reloc_info, desc);
 
   return reloc_info;
+}
+
+// static
+Handle<Code> Builtins::CreateInterpreterEntryTrampolineForProfiling(
+    Isolate* isolate) {
+  DCHECK_NOT_NULL(isolate->embedded_blob_code());
+  DCHECK_NE(0, isolate->embedded_blob_code_size());
+
+  EmbeddedData d = EmbeddedData::FromBlob(isolate);
+  const Builtin builtin = Builtin::kInterpreterEntryTrampolineForProfiling;
+
+  CodeDesc desc;
+  desc.buffer = reinterpret_cast<byte*>(d.InstructionStartOfBuiltin(builtin));
+
+  desc.buffer_size = desc.instr_size = d.InstructionSizeOfBuiltin(builtin);
+
+  // Ensure the code doesn't require creation of metadata, otherwise respective
+  // fields of CodeDesc should be initialized.
+  DCHECK_EQ(d.SafepointTableSizeOf(builtin), 0);
+  DCHECK_EQ(d.HandlerTableSizeOf(builtin), 0);
+  DCHECK_EQ(d.ConstantPoolSizeOf(builtin), 0);
+  DCHECK_EQ(d.CodeCommentsSizeOf(builtin), 0);
+  DCHECK_EQ(d.UnwindingInfoSizeOf(builtin), 0);
+
+  int kind_specfic_flags;
+  {
+    CodeT code = isolate->builtins()->code(builtin);
+    kind_specfic_flags =
+        CodeDataContainerFromCodeT(code).kind_specific_flags(kRelaxedLoad);
+  }
+
+  return Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
+      .set_kind_specific_flags(kind_specfic_flags)
+      .set_read_only_data_container(false)
+      // Mimic the InterpreterEntryTrampoline.
+      .set_builtin(Builtin::kInterpreterEntryTrampoline)
+      .set_is_executable(true)
+      .Build();
 }
 
 Builtins::Kind Builtins::KindOf(Builtin builtin) {
