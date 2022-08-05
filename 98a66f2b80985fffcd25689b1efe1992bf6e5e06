@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4395bfc_82d031db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-05T13:12:51Z",
+      "side": 1,
+      "message": "The skips should only be in sections that deal with tsan.\n\nBut let\u0027s wait with this if we revert. The skips could potentially be added to the reland CL.",
+      "revId": "98a66f2b80985fffcd25689b1efe1992bf6e5e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
