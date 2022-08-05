@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839d54fa_43e6b4c8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-05T18:13:28Z",
+      "side": 1,
+      "message": "PostProcessNewObject still has `DisallowGarbageCollection no_gc;` so IIUC, we need to explicitly allow GC again here.",
+      "revId": "fcd72e10ef2fc749d0b2893323ffeaf7859a803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
