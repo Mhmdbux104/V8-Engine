@@ -33,6 +33,24 @@
       "message": "I think this CL might be equivalent: https://chromium-review.googlesource.com/c/v8/v8/+/3803227\nWhat do you think?",
       "revId": "6ab679dfdd62de439814a9ae78e3da1e31d572e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f99a24_259c7f76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-05T09:23:18Z",
+      "side": 1,
+      "message": "If it is not equivalent, I would still prefer this to be solved in `MachineOperatorReducer` rather than here. Maybe you could build on top of that CL?",
+      "parentUuid": "101e561c_53990a0d",
+      "revId": "6ab679dfdd62de439814a9ae78e3da1e31d572e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
