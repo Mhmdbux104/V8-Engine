@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4658bb_3bbc5c36",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-05T08:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081f4bf4_eb129c1f",
+      "revId": "406ed5ec26db12cb9e71de46c23a6ea6fc2a6273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b213806_657af667",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-04T14:10:52Z",
       "side": 1,
       "message": "As mentioned in bug description, no need to have a separate builder for this. Please share the debug builder just like the debug FYI bot does.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "406ed5ec26db12cb9e71de46c23a6ea6fc2a6273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6200e36_ee98a373",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-05T08:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b213806_657af667",
       "range": {
         "startLine": 186,
         "startChar": 4,
