@@ -16,6 +16,24 @@
       "message": "I can\u0027t see a reason why this wouldn\u0027t be correct, so lgtm.",
       "revId": "b9e190114799ed23b1e360380b7270cdfcb18327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b24ead_e4ca1504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-05T08:36:03Z",
+      "side": 1,
+      "message": "Thanks for your reply, I\u0027m going to submit it to CQ.",
+      "parentUuid": "df58b934_fab75ca5",
+      "revId": "b9e190114799ed23b1e360380b7270cdfcb18327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
