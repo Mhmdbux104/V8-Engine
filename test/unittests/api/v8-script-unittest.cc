@@ -45,10 +45,6 @@ TEST_F(ScriptTest, UnboundScriptPosition) {
 }
 
 namespace {
-v8::Local<v8::String> v8_str(const char* x) {
-  return v8::String::NewFromUtf8(v8::Isolate::GetCurrent(), x).ToLocalChecked();
-}
-
 std::string from_v8_string(Isolate* isolate, Local<String> str) {
   String::Utf8Value utf8(isolate, str);
   return *utf8;
@@ -78,7 +74,7 @@ v8::MaybeLocal<Module> ResolveToTopLevelAwait(Local<Context> context,
     UNREACHABLE();
   }
 
-  v8::ScriptCompiler::Source source(v8_str(source_string.c_str()), origin);
+  v8::ScriptCompiler::Source source(NewString(source_string.c_str()), origin);
   auto res = v8::ScriptCompiler::CompileModule(isolate, &source);
   return res;
 }
@@ -91,9 +87,9 @@ void TestGetStalledTopLevelAwaitMessage(
   v8::Local<v8::Context> context = v8::Context::New(isolate);
   v8::Context::Scope cscope(context);
 
-  v8::ScriptOrigin origin(isolate, v8_str("root.mjs"), 0, 0, false, -1,
+  v8::ScriptOrigin origin(isolate, NewString("root.mjs"), 0, 0, false, -1,
                           Local<Value>(), false, false, true);
-  v8::ScriptCompiler::Source source(v8_str(source_str), origin);
+  v8::ScriptCompiler::Source source(NewString(source_str), origin);
   Local<Module> root =
       v8::ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
 
