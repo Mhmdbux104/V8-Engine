@@ -37,6 +37,7 @@
 .settings
 .torquelint-cache
 .vscode
+.idea
 /_*
 /base
 /build
