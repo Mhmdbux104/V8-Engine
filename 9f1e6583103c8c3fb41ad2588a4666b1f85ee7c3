@@ -52,6 +52,24 @@
       "parentUuid": "ab013c8e_26c3a913",
       "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7de442_3b98b1f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-06T07:43:18Z",
+      "side": 1,
+      "message": "I think it looks fine now, all bots are green. Looks like Camillo rebased your CL on the fix.",
+      "parentUuid": "4c1094b3_c4463562",
+      "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
