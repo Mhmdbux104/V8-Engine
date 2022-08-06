@@ -53,6 +53,14 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
   options.use_pc_relative_calls_and_jumps = pc_relative_calls_fit_in_code_range;
   options.collect_win64_unwind_info = true;
 
+  if (builtin == Builtin::kInterpreterEntryTrampolineForProfiling) {
+    // InterpreterEntryTrampolineForProfiling must be generated in a position
+    // independent way because it might be necessary to create a copy of the
+    // builtin in the code space if the FLAG_interpreted_frames_native_stack is
+    // enabled.
+    options.position_independent_code = true;
+  }
+
   return options;
 }
 
@@ -347,9 +355,8 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 
   ReplacePlaceholders(isolate);
 
-// TODO(v8:11880): avoid roundtrips between cdc and code.
 #define SET_PROMISE_REJECTION_PREDICTION(Name) \
-  FromCodeT(builtins->code(Builtin::k##Name)).set_is_promise_rejection(true);
+  builtins->code(Builtin::k##Name).set_is_promise_rejection(true);
 
   BUILTIN_PROMISE_REJECTION_PREDICTION_LIST(SET_PROMISE_REJECTION_PREDICTION)
 #undef SET_PROMISE_REJECTION_PREDICTION

@@ -2543,10 +2543,13 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
        it.Advance()) {
     if (it.frame()->is_unoptimized()) return;
     if (it.frame()->is_optimized()) {
-      Code code = it.frame()->LookupCode();
-      if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
-        PtrComprCageBase cage_base(isolate);
-        Code::BodyDescriptor::IterateBody(code.map(cage_base), code, visitor);
+      CodeLookupResult lookup_result = it.frame()->LookupCodeT();
+      if (!lookup_result.IsCodeDataContainer()) {
+        Code code = lookup_result.code();
+        if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
+          PtrComprCageBase cage_base(isolate);
+          Code::BodyDescriptor::IterateBody(code.map(cage_base), code, visitor);
+        }
       }
       return;
     }
