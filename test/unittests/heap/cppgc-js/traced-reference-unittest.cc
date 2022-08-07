@@ -244,7 +244,7 @@ TEST_F(TracedReferenceTest, WriteBarrierOnHeapReset) {
 TEST_F(TracedReferenceTest, NoWriteBarrierOnStackReset) {
   if (!FLAG_incremental_marking) return;
 
-  isolate()->global_handles()->SetStackStart(base::Stack::GetStackStart());
+  heap()->SetStackStart(base::Stack::GetStackStart());
 
   v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
   v8::Context::Scope context_scope(context);
@@ -285,7 +285,7 @@ TEST_F(TracedReferenceTest, WriteBarrierOnHeapCopy) {
 TEST_F(TracedReferenceTest, NoWriteBarrierOnStackCopy) {
   if (!FLAG_incremental_marking) return;
 
-  isolate()->global_handles()->SetStackStart(base::Stack::GetStackStart());
+  heap()->SetStackStart(base::Stack::GetStackStart());
 
   v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
   v8::Context::Scope context_scope(context);
@@ -329,7 +329,7 @@ TEST_F(TracedReferenceTest, WriteBarrierOnMove) {
 TEST_F(TracedReferenceTest, NoWriteBarrierOnStackMove) {
   if (!FLAG_incremental_marking) return;
 
-  isolate()->global_handles()->SetStackStart(base::Stack::GetStackStart());
+  heap()->SetStackStart(base::Stack::GetStackStart());
 
   v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
   v8::Context::Scope context_scope(context);

@@ -2066,6 +2066,66 @@ bool MarkCompactCollector::IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p) {
       heap_object);
 }
 
+namespace {
+
+// TODO(mlippautz): Cleanup and merge logic with CppHeap.
+class ConservativeMarkingVisitor final : public ::heap::base::StackVisitor {
+ public:
+  explicit ConservativeMarkingVisitor(MarkCompactCollector& collector)
+      : heap_(collector.heap()),
+        marking_state_(collector.marking_state()),
+        local_marking_worklist_(collector.local_marking_worklists()) {}
+  ~ConservativeMarkingVisitor() override = default;
+
+  void SetTracedNodeBounds(GlobalHandles::NodeBounds traced_node_bounds) {
+    traced_node_bounds_ = std::move(traced_node_bounds);
+  }
+
+  void VisitPointer(const void* address) override {
+    TraceTracedNodesConservatively(address);
+  }
+
+ private:
+  void TraceTracedNodesConservatively(const void* address) {
+    const auto upper_it =
+        std::upper_bound(traced_node_bounds_.begin(), traced_node_bounds_.end(),
+                         address, [](const void* needle, const auto& pair) {
+                           return needle < pair.first;
+                         });
+    // Also checks emptiness as begin() == end() on empty maps.
+    if (upper_it == traced_node_bounds_.begin()) return;
+
+    const auto bounds = std::next(upper_it, -1);
+    if (address < bounds->second) {
+      auto object = GlobalHandles::MarkTracedConservatively(
+          const_cast<Address*>(reinterpret_cast<const Address*>(address)),
+          const_cast<Address*>(
+              reinterpret_cast<const Address*>(bounds->first)));
+      if (!object.IsHeapObject()) {
+        // The embedder is not aware of whether numbers are materialized as heap
+        // objects are just passed around as Smis. This branch also filters out
+        // intentionally passed `Smi::zero()` that indicate that there's no
+        // object to mark.
+        return;
+      }
+      HeapObject heap_object = HeapObject::cast(object);
+      if (marking_state_->WhiteToGrey(heap_object)) {
+        local_marking_worklist_->Push(heap_object);
+      }
+      if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+        // heap_->AddRetainingRoot(Root::kWrapperTracing, heap_object);
+      }
+    }
+  }
+
+  GlobalHandles::NodeBounds traced_node_bounds_;
+  Heap* heap_;
+  MarkingState* marking_state_;
+  MarkingWorklists::Local* local_marking_worklist_;
+};
+
+}  // namespace
+
 void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
                                      ObjectVisitor* custom_root_body_visitor) {
   // Mark the heap roots including global variables, stack variables,
@@ -2081,6 +2141,19 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
         [this, custom_root_body_visitor](Isolate* client) {
           ProcessTopOptimizedFrame(custom_root_body_visitor, client);
         });
+  }
+
+  if (!heap_->cpp_heap()) {
+    // Conservative global handle scanning is necessary for keeping
+    // v8::TracedReference alive from the stack. This is only needed when
+    // `EmbedderHeapTracer` and `CppHeap` is not used..
+    auto& stack = heap()->stack();
+    if (stack.stack_start()) {
+      ConservativeMarkingVisitor conservative_marker(*this);
+      conservative_marker.SetTracedNodeBounds(
+          isolate()->global_handles()->GetTracedNodeBounds());
+      stack.IteratePointers(&conservative_marker);
+    }
   }
 }
 
