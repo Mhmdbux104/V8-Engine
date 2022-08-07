@@ -315,7 +315,7 @@ class MaglevGraphBuilder {
 #ifdef DEBUG
     // Check that the last parameters are kSlot and kVector.
     using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
-    int slot_index = call_builtin->num_args(Descriptor::HasContextParameter());
+    int slot_index = call_builtin->num_args();
     int vector_index = slot_index + 1;
     DCHECK_EQ(slot_index, Descriptor::kSlot);
     // TODO(victorgomes): Rename all kFeedbackVector parameters in the builtins
