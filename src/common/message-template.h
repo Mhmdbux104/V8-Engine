@@ -120,8 +120,7 @@ namespace internal {
   T(InvalidUnit, "Invalid unit argument for %() '%'")                          \
   T(IterableYieldedNonString, "Iterable yielded % which is not a string")      \
   T(IteratorResultNotAnObject, "Iterator result % is not an object")           \
-  T(IteratorSymbolNonCallable,                                                 \
-    "Spread syntax requires ...iterable[Symbol.iterator] to be a function")    \
+  T(IteratorSymbolNonCallable, "Found non-callable @@iterator in %")           \
   T(IteratorValueNotAnObject, "Iterator value % is not an entry object")       \
   T(LanguageID, "Language ID should be string or object.")                     \
   T(LocaleNotEmpty,                                                            \
