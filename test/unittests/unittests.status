@@ -216,7 +216,16 @@
   # Expects OOM
   'FactoryCodeBuilderOOMTest.Factory_CodeBuilder_BuildOOM': [SKIP],
   'FactoryCodeBuilderOOMTest.Factory_CodeBuilder_TryBuildOOM': [SKIP],
+
+  'WebSnapshotTest.SFIDeduplicationAfterBytecodeFlushing': [SKIP],
 }], # third_party_heap
+
+################################################################################
+['variant == always_sparkplug', {
+  # SFI deduplication tests check compilation state, which always_sparkplug
+  # can break.
+  'WebSnapshotTest.SFIDeduplication*': [SKIP],
+}],
 
 ##############################################################################
 ['byteorder == big', {
