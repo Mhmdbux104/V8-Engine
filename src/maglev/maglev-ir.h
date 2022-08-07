@@ -3011,13 +3011,21 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
 
   Builtin builtin() const { return builtin_; }
 
-  int num_args(bool has_context) const {
-    DCHECK_EQ(
-        has_context,
-        Builtins::CallInterfaceDescriptorFor(builtin_).HasContextParameter());
+  int num_args() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    bool has_context = descriptor.HasContextParameter();
     int extra_input_count = has_context ? 1 : 0;
     return input_count() - extra_input_count;
   }
+
+  int num_args_on_stack() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    bool has_context = descriptor.HasContextParameter();
+    int extra_input_count = has_context ? 1 : 0;
+    return input_count() - extra_input_count -
+           descriptor.GetRegisterParameterCount();
+  }
+
   void set_arg(int i, ValueNode* node) { set_input(i, node); }
 
   void AllocateVreg(MaglevVregAllocationState*);

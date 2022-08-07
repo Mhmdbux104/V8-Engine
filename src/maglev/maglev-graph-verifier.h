@@ -274,10 +274,22 @@ class MaglevGraphVerifier {
                             ValueRepresentation::kTagged);
           count--;
         }
+        int feedback_param_count = call_builtin->has_feedback() ? 2 : 0;
+        int i = 0;
+        DCHECK_GE(count, descriptor.GetParameterCount() - feedback_param_count);
         // Check rest of the inputs.
-        for (int i = 0; i < count; ++i) {
+        for (; i < descriptor.GetParameterCount() - feedback_param_count; ++i) {
           MachineType type = descriptor.GetParameterType(i);
           CheckValueInputIs(call_builtin, i, ToValueRepresentation(type));
+        }
+        if (descriptor.AllowVarArgs()) {
+          // Check var args of the inputs.
+          for (; i < count; ++i) {
+            CheckValueInputIs(call_builtin, i,
+                              ToValueRepresentation(MachineType::AnyTagged()));
+          }
+        } else {
+          DCHECK_EQ(count, descriptor.GetParameterCount());
         }
         break;
       }
