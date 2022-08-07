@@ -365,7 +365,7 @@ transitioning macro ConstructByJSReceiver(implicit context: Context)(
   } label IfInvalidLength(length: Number) {
     ThrowRangeError(MessageTemplate::kInvalidTypedArrayLength, length);
   } label IfIteratorNotCallable(_value: JSAny) deferred {
-    ThrowTypeError(MessageTemplate::kIteratorSymbolNonCallable);
+    ThrowTypeError(MessageTemplate::kIteratorSymbolNonCallable, obj);
   }
 }
 
