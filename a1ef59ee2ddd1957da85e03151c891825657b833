@@ -16,6 +16,24 @@
       "message": "The error messages for other cases including Array.from and new Uint8Array() etc are broken after the CL https://chromium-review.googlesource.com/c/v8/v8/+/3798522. E.g.\n```\nconst a \u003d {\n  [Symbol.iterator]: 1\n};\nArray.from(a)\n```\nwill throw \"Spread syntax requires ...iterable[Symbol.iterator] to be a function\".\nI changed the error message back and add the receiver to the IteratorSymbolNonCallable to make it clearer. Igor, WDYT? Thanks!\n",
       "revId": "a1ef59ee2ddd1957da85e03151c891825657b833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165b5ca0_da894608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-07T12:28:16Z",
+      "side": 1,
+      "message": "Thanks for catching this!\n\nHow about sperate the message usage into two parts:\n1. IteratorSymbolNonCallableWithSpread: Spread syntax requires ...iterable[Symbol.iterator] to be a function\n2. IteratorSymbolNonCallable: Found non-callable @@iterator in %\n\nThis first error code is used in `builtins-call-gen.cc`\u0027s `CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread`, the second error code used in other cases: typed-array-createtypedarray.tq, array-from.tq, typed-array-from.tq.\n\nIMO, \"Spread syntax requires ...iterable[Symbol.iterator] to be a function\" will be more appropriate in spread(...) operation because it convey more context and message.",
+      "parentUuid": "d6bd1d9f_5253a9e2",
+      "revId": "a1ef59ee2ddd1957da85e03151c891825657b833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
