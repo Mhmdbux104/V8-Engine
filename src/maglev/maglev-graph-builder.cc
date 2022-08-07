@@ -2178,11 +2178,16 @@ void MaglevGraphBuilder::VisitCreateCatchContext() {
 void MaglevGraphBuilder::VisitCreateFunctionContext() {
   compiler::ScopeInfoRef info = GetRefOperand<ScopeInfo>(0);
   uint32_t slot_count = iterator_.GetUnsignedImmediateOperand(1);
-  SetAccumulator(
-      AddNewNode<CreateFunctionContext>({GetContext()}, info, slot_count));
+  SetAccumulator(AddNewNode<CreateFunctionContext>(
+      {GetContext()}, info, slot_count, ScopeType::FUNCTION_SCOPE));
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(CreateEvalContext)
+void MaglevGraphBuilder::VisitCreateEvalContext() {
+  compiler::ScopeInfoRef info = GetRefOperand<ScopeInfo>(0);
+  uint32_t slot_count = iterator_.GetUnsignedImmediateOperand(1);
+  SetAccumulator(AddNewNode<CreateFunctionContext>(
+      {GetContext()}, info, slot_count, ScopeType::EVAL_SCOPE));
+}
 
 void MaglevGraphBuilder::VisitCreateWithContext() {
   // TODO(v8:7700): Inline allocation when context is small.
