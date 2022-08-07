@@ -1,0 +1,6 @@
+*%(basename)s:7: TypeError: Found non-callable @@iterator in #<Object>
+Array.from(x);
+      ^
+TypeError: Found non-callable @@iterator in #<Object>
+    at Function.from (<anonymous>)
+    at *%(basename)s:7:7

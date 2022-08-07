@@ -1,0 +1,6 @@
+*%(basename)s:7: TypeError: Found non-callable @@iterator in #<Object>
+new Uint8Array(x);
+^
+TypeError: Found non-callable @@iterator in #<Object>
+    at new Uint8Array (<anonymous>)
+    at *%(basename)s:7:1
