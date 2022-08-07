@@ -89,6 +89,7 @@ class MaglevGraphVerifier {
       case Opcode::kFloat64Constant:
       case Opcode::kGapMove:
       case Opcode::kGetSecondReturnedValue:
+      case Opcode::kGetTemplateObject:
       case Opcode::kInitialValue:
       case Opcode::kInt32Constant:
       case Opcode::kJump:
