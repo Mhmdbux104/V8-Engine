@@ -893,11 +893,10 @@ TF_BUILTIN(CopyDataPropertiesWithExcludedProperties,
 
   auto excluded_property_count = SmiToIntPtr(excluded_property_count_smi);
   CodeStubArguments arguments(this, excluded_property_count);
-
   TNode<IntPtrT> excluded_properties =
       ReinterpretCast<IntPtrT>(arguments.AtIndexPtr(
           IntPtrSub(excluded_property_count, IntPtrConstant(2))));
-
+  CodeStubAssembler::Print(excluded_property_count_smi);
   arguments.PopAndReturn(CallBuiltin(
       Builtin::kCopyDataPropertiesWithExcludedPropertiesOnStack, context,
       source, excluded_property_count, excluded_properties));
