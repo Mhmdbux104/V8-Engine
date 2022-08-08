@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bf0a1a_43fac565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T09:51:16Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b07559_19be8332",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T09:51:16Z",
+      "side": 1,
+      "message": "Nit: I guess we can remove this TODO.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 70
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405462ba_2e0c1145",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T09:51:16Z",
+      "side": 1,
+      "message": "Nit: inlined here, since we\u0027re not using it anywhere else.",
+      "range": {
+        "startLine": 354,
+        "startChar": 25,
+        "endLine": 354,
+        "endChar": 37
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ef1cde_6c5d0f8e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T09:51:16Z",
+      "side": 1,
+      "message": "Nit: We could add this logic in the CallRuntime node:\n`int ReturnCount() { return Runtime::FunctionForId(function_id())-\u003eresult_size; }`\nThen here and in MarkAsLazyDeoptResult just do\nDCHECK_EQ(result-\u003eCast\u003cCallRuntime()-\u003eReturnCount(), 2);",
+      "range": {
+        "startLine": 623,
+        "startChar": 10,
+        "endLine": 623,
+        "endChar": 76
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061886ca_c884f09d",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T09:51:16Z",
+      "side": 1,
+      "message": "Nit: Use DCHECK_EQ",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 627,
+        "endChar": 12
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
