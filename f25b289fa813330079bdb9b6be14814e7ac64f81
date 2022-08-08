@@ -51,6 +51,24 @@
       "parentUuid": "4f706946_32426ca6",
       "revId": "f25b289fa813330079bdb9b6be14814e7ac64f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e1c2f1_8934a6de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-08T11:14:38Z",
+      "side": 1,
+      "message": "That sounds good. Once we enable lazy compilation by default, we should add the --no-wasm-lazy-compilation flag to some variant, maybe \u0027stress\u0027. We could already do this now, so we don\u0027t forget about it.\n\nAll of this does not block this CL.",
+      "parentUuid": "6600505f_d712eaf6",
+      "revId": "f25b289fa813330079bdb9b6be14814e7ac64f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
