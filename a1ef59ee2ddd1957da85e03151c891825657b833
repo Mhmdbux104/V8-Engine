@@ -34,6 +34,24 @@
       "parentUuid": "d6bd1d9f_5253a9e2",
       "revId": "a1ef59ee2ddd1957da85e03151c891825657b833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4403bf9_dfaa0b2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T10:12:01Z",
+      "side": 1,
+      "message": "Thanks!\n\nI think as long as we can\u0027t point error message to the bad argument of the builtin adding \"in #\u003cObject\u003e\" to the message does\u0027t make it more clear.\nHow about mimicking the Safari\u0027s message again for the [Typed]Array.from() case:\n\n  %s requires that the property of the first argument, items[Symbol.iterator], when exists, be a function\n\nThe message IDs can be something like:\n1. SpreadIteratorSymbolNonCallable\n2. FirstArgumentIteratorSymbolNonCallable",
+      "parentUuid": "165b5ca0_da894608",
+      "revId": "a1ef59ee2ddd1957da85e03151c891825657b833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
