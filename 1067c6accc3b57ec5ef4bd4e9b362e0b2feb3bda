@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a93ae3_6b53f1d5",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-08T18:57:26Z",
+      "side": 1,
+      "message": "This is the second spot, no need to check for `|| builtin_calls_as_table_load`?",
+      "revId": "1067c6accc3b57ec5ef4bd4e9b362e0b2feb3bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f24a53_d4e01f59",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-08T18:57:26Z",
+      "side": 1,
+      "message": "Hi Igor, I noticed this line as well as a second line (marked separately) is missing on arm64 and was wondering if it was done so intentionally?",
+      "revId": "1067c6accc3b57ec5ef4bd4e9b362e0b2feb3bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
