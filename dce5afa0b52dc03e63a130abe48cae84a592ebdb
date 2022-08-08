@@ -16,6 +16,115 @@
       "message": "As suggested by Leszek, I\u0027ve split https://crrev.com/c/3804867 into 2 CLs. Here is the one that moves things from Factory to LocalFactory.\n\n@Jakob, I\u0027ve added you because you own roots.h, so I guess you can just review that if you wouldn\u0027t mind :)",
       "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994fbe08_69be7ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:18:55Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d27fdd_8e7c33e1",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:18:55Z",
+      "side": 1,
+      "message": "nit: I find this easier to read with ternary op: `const int hash \u003d mode \u003d\u003d NumberCacheMode::kIgnore ? 0 : ...;`",
+      "range": {
+        "startLine": 893,
+        "startChar": 6,
+        "endLine": 893,
+        "endChar": 10
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a6f2de_c6fe908c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:18:55Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this code look exactly the same as the `HeapNumberToString()` case. Why don\u0027t we add the `kIgnore` branch here?",
+      "range": {
+        "startLine": 922,
+        "startChar": 2,
+        "endLine": 922,
+        "endChar": 5
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16bd706_ba6cdaf8",
+        "filename": "src/heap/factory-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:18:55Z",
+      "side": 1,
+      "message": "super-nit: move below \"protected:\" in the order",
+      "range": {
+        "startLine": 337,
+        "startChar": 9,
+        "endLine": 337,
+        "endChar": 18
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cadf20_0153945e",
+        "filename": "src/heap/local-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:18:55Z",
+      "side": 1,
+      "message": "nit: here and below: Just omit the parameter name and get rid of the `USE()`",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
