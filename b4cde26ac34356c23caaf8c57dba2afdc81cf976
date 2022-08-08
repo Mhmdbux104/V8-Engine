@@ -34,6 +34,24 @@
       "parentUuid": "4a1bd841_7427b3e3",
       "revId": "b4cde26ac34356c23caaf8c57dba2afdc81cf976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2d4a39_2a3d7ccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-08T23:08:28Z",
+      "side": 1,
+      "message": "Done, the pre-req CL landed in https://chromium-review.googlesource.com/c/v8/v8/+/3783077 and this has been rebased.",
+      "parentUuid": "988eb46c_32a3e8e7",
+      "revId": "b4cde26ac34356c23caaf8c57dba2afdc81cf976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
