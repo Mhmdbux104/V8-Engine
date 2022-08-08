@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6f4138_4d82bd3a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T12:33:27Z",
+      "side": 1,
+      "message": "where did this heuristic come from, just a guess? We already have a min cons-string size heuristic (I think min size of 13 or so) so having two heuristics for cons string size is awkward.",
+      "range": {
+        "startLine": 341,
+        "startChar": 52,
+        "endLine": 341,
+        "endChar": 55
+      },
+      "revId": "fb5c5f6d624b086d2487e50fa9eb019353bba204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428dabe9_3a30e57b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T12:33:27Z",
+      "side": 1,
+      "message": "could you wrap this in a static method on SharedStringAccessGuardIfNeeded (I think there\u0027s already a debug-only IsNeeded, maybe a version of that that doesn\u0027t check the current local isolate?), and share the logic with GetIsolateIfNeeded",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 354,
+        "endChar": 77
+      },
+      "revId": "fb5c5f6d624b086d2487e50fa9eb019353bba204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
