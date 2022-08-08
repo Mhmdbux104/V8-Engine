@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c67593_ecac1e11",
+        "filename": "src/maglev/maglev-graph-verifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T14:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e8cba9_a17dffdc",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 79
+      },
+      "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a144ab90_1a9baecf",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4920fcf_a0fa0e2a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T14:54:05Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "a144ab90_1a9baecf",
+      "range": {
+        "startLine": 2701,
+        "startChar": 0,
+        "endLine": 2704,
+        "endChar": 3
+      },
+      "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09e43f86_118b70ae",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-08T09:10:12Z",
       "side": 1,
       "message": "Why not Descriptor::GetStackParameterCount()?\nThis has also 2 issues: Are the feedback and slots register parameters? Or stack paratemeters?\nCurrently, you\u0027re assuming registers...",
+      "range": {
+        "startLine": 3022,
+        "startChar": 0,
+        "endLine": 3027,
+        "endChar": 75
+      },
+      "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f9a70d_b14a9b0f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T14:54:05Z",
+      "side": 1,
+      "message": "ACK. Thanks! I update the CL to add the `TaggedIndexConstant` opcode and pass all inputs directly to `CallBuiltin`, and the parameters in register or on stack could be directly passed without considering the feedback params. Victor, WDYT? Thanks!",
+      "parentUuid": "09e43f86_118b70ae",
       "range": {
         "startLine": 3022,
         "startChar": 0,
