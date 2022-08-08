@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7509e916_070e97d8",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-08T15:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabd59b0_db20788b",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "b01d2543ac4216eb509b468a1e97168f57b0be77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c612b8fa_c4f26ee5",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-08T14:38:36Z",
       "side": 1,
       "message": "Please also add:\n`INTERSECTION(kWasmExternRef, kWasmFuncRef, kWasmBottom);`",
+      "range": {
+        "startLine": 394,
+        "startChar": 17,
+        "endLine": 394,
+        "endChar": 31
+      },
+      "revId": "b01d2543ac4216eb509b468a1e97168f57b0be77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb75079_71fbf93d",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-08T15:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c612b8fa_c4f26ee5",
       "range": {
         "startLine": 394,
         "startChar": 17,
