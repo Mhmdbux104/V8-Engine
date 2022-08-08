@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa5ed1c_a11566b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T07:48:07Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "2794a43919ab399baaa54d1451df763cd9994a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb85b55_12fccc9e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T07:48:07Z",
+      "side": 1,
+      "message": "We can check this in the graph builder and emit a CallRuntime node instead.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 0,
+        "endLine": 1064,
+        "endChar": 80
+      },
+      "revId": "2794a43919ab399baaa54d1451df763cd9994a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de75b8f_2de1522f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T07:48:07Z",
+      "side": 1,
+      "message": "Move this logic to graph builder.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 0,
+        "endLine": 1106,
+        "endChar": 49
+      },
+      "revId": "2794a43919ab399baaa54d1451df763cd9994a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
