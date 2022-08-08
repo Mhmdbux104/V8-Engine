@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba47a952_ee81c0cc",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T10:40:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2d7dc49_a6f50806",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "e8c3cdcee810605f72e967457a57c3f3d74f67d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9368ae9f_81e4154c",
