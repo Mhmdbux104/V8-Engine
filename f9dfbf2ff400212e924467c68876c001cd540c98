@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c059501e_b63748d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-08T13:09:58Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92085dfa_a20d565a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-08T13:09:58Z",
+      "side": 1,
+      "message": "I added this for the bots but will remove before landing. Please ignore.",
+      "range": {
+        "startLine": 1963,
+        "startChar": 22,
+        "endLine": 1963,
+        "endChar": 26
+      },
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6da6e5_b9b97664",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-08T13:09:58Z",
+      "side": 1,
+      "message": "The tests seem to pass without this line, but I still think it\u0027s needed (e.g. HeapVisitor\u0027s implementation of this method also call ShouldVisit first).",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
