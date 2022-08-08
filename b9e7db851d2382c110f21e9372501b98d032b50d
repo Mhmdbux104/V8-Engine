@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049d48d0_1bac018b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T16:46:06Z",
+      "side": 0,
+      "message": "The comment is outdated as well, the observer is only active during incremental marking. Incremental marking shouldn\u0027t be started from here.",
+      "revId": "b9e7db851d2382c110f21e9372501b98d032b50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
