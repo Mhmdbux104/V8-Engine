@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2273bd4_f6960b69",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "50b07559_19be8332",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 70
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "405462ba_2e0c1145",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-08T09:51:16Z",
       "side": 1,
       "message": "Nit: inlined here, since we\u0027re not using it anywhere else.",
+      "range": {
+        "startLine": 354,
+        "startChar": 25,
+        "endLine": 354,
+        "endChar": 37
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad47b00_2814203a",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "405462ba_2e0c1145",
       "range": {
         "startLine": 354,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f79c87f_1de007e8",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bac7d1_2bfe23f6",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 10
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ef1cde_6c5d0f8e",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-08T09:51:16Z",
       "side": 1,
       "message": "Nit: We could add this logic in the CallRuntime node:\n`int ReturnCount() { return Runtime::FunctionForId(function_id())-\u003eresult_size; }`\nThen here and in MarkAsLazyDeoptResult just do\nDCHECK_EQ(result-\u003eCast\u003cCallRuntime()-\u003eReturnCount(), 2);",
+      "range": {
+        "startLine": 623,
+        "startChar": 10,
+        "endLine": 623,
+        "endChar": 76
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696a1f16_bc72effc",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "21ef1cde_6c5d0f8e",
       "range": {
         "startLine": 623,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "072ba4b6_6de1a689",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061886ca_c884f09d",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 627,
+        "endChar": 12
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70218bf6_06544c7a",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-08-08T09:55:54Z",
       "side": 1,
       "message": "let\u0027s do this a bit differently -- instead of checking for CallRuntime explicitly here, let\u0027s add a `StoreRegisterPair` that passes result_size\u003d2 in to MarkAsLazyDeoptResult, and also handles creating the GetSecondValue call.\n\nSo VisitCallRuntimeForPair would look something like this:\n\n    CallRuntime* call_runtime \u003d\n      AddNewNode\u003cCallRuntime\u003e(input_count, function_id, context);\n    for (...) {...}\n    StoreRegisterPair(iterator_.GetRegisterOperand(3), call_runtime);",
+      "range": {
+        "startLine": 689,
+        "startChar": 4,
+        "endLine": 689,
+        "endChar": 5
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052e6a33_d1d3bd7a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T10:45:05Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "70218bf6_06544c7a",
       "range": {
         "startLine": 689,
         "startChar": 4,
