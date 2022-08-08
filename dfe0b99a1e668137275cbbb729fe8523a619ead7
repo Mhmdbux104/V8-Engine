@@ -16,6 +16,74 @@
       "message": "Small refactoring CL. Let me know what you think of this approach!",
       "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13ea361_1dee8197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:10:29Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b51c17_dffd12c5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:10:29Z",
+      "side": 1,
+      "message": "I guess this comment is not necessary anymore.",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f40178_480f47f4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:10:29Z",
+      "side": 1,
+      "message": "I guess this comment is not necessary anymore.",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a4cdeb_a89309c4",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:10:29Z",
+      "side": 1,
+      "message": "WDYT about using DECL_EXTERNAL_POINTER_ACCESSORS here too to be uniform and dropping unnecessary friend class declarations? We are \"protecting\" the field here but don\u0027t do that in other cases.",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
