@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f41ae5_227ab14f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T11:08:54Z",
+      "side": 1,
+      "message": "src/roots/ LGTM, didn\u0027t look at the rest.",
+      "revId": "e779eebe4dffb97b6ec1b70d338f5fec65b6cdb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
