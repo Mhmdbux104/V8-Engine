@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1811e0d_49c727dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-08T08:37:55Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "00d385cc5259ef6859644228c81b48769dc6a1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f4de60_b1dbae5a",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-08T08:37:55Z",
+      "side": 1,
+      "message": "This seems redundant.",
+      "range": {
+        "startLine": 1853,
+        "startChar": 8,
+        "endLine": 1853,
+        "endChar": 41
+      },
+      "revId": "00d385cc5259ef6859644228c81b48769dc6a1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
