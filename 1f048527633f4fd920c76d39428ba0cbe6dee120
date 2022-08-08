@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3421fff1_e19453dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-08T14:50:27Z",
+      "side": 1,
+      "message": "This CL only comprises the runtime part of the changes. The changes to turbofan will be made in another CL to make it easier to review. We are also considering aligning the object sizes to 8 bytes. This will be addressed in an upcoming CL.",
+      "parentUuid": "6fc715e6_f5252d43",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8331d6b0_ee78aa24",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5e935f_87a60ec4",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-08T14:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8331d6b0_ee78aa24",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c324d2_1f9cb76d",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-01T12:21:09Z",
       "side": 1,
       "message": "AFAIU with the current implementation all objects need to aligned except for one_pointer_filler_map. Could we here just check for that particular map/object? All the other object should be properly aligned and can be handled by the already existing code.",
+      "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e88f9db_eac94263",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-08T14:50:27Z",
+      "side": 1,
+      "message": "You\u0027re right, but unfortunately this check verifies read-only objects, some of which are created before the root objects are initialised. Concretely, the one_pointer_filler_map is not yet created by the time some of the objects here are allocated. This results in Smi 0 being written to the heap instead of the one_pointer_filler_map. This is the reason I chose this less straightforward approach.\n\nWe plan to address this issue in a follow-up CL. I added a TODO about it here.",
+      "parentUuid": "18c324d2_1f9cb76d",
       "revId": "1f048527633f4fd920c76d39428ba0cbe6dee120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
