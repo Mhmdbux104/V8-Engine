@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e5a6ee_70293075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T14:38:36Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "b01d2543ac4216eb509b468a1e97168f57b0be77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabd59b0_db20788b",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T14:38:36Z",
+      "side": 1,
+      "message": "`0x69`, as discussed offline.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "b01d2543ac4216eb509b468a1e97168f57b0be77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c612b8fa_c4f26ee5",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T14:38:36Z",
+      "side": 1,
+      "message": "Please also add:\n`INTERSECTION(kWasmExternRef, kWasmFuncRef, kWasmBottom);`",
+      "range": {
+        "startLine": 394,
+        "startChar": 17,
+        "endLine": 394,
+        "endChar": 31
+      },
+      "revId": "b01d2543ac4216eb509b468a1e97168f57b0be77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
