@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c86abb_55705c83",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T08:24:07Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "3fbb49df_606f75d1",
+      "range": {
+        "startLine": 1767,
+        "startChar": 0,
+        "endLine": 1771,
+        "endChar": 57
+      },
+      "revId": "2ce8ae62b30a9ce3f4bbb3eca97737e470112c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a0d1fb2_b52f5f4b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-08T07:57:37Z",
       "side": 1,
       "message": "Nit: Let\u0027s do\n```\nint kTheReceiver \u003d 1;\nsize_t input_count \u003d args.register_count() + Call::kFixedInputCount + kTheReceiver;\n```\nSo that is clear that we counting the receiver here.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 72,
+        "endLine": 1774,
+        "endChar": 73
+      },
+      "revId": "2ce8ae62b30a9ce3f4bbb3eca97737e470112c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3daa43e_9d0aa309",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T08:24:07Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "3a0d1fb2_b52f5f4b",
       "range": {
         "startLine": 1774,
         "startChar": 72,
