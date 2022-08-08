@@ -208,6 +208,7 @@ template <typename ConcreteVisitor>
 int NewSpaceVisitor<ConcreteVisitor>::VisitNativeContext(Map map,
                                                          NativeContext object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  if (!visitor->ShouldVisit(object)) return 0;
   int size = NativeContext::BodyDescriptor::SizeOf(map, object);
   NativeContext::BodyDescriptor::IterateBody(map, object, size, visitor);
   return size;

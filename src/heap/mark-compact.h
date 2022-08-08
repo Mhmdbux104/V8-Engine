@@ -312,6 +312,9 @@ class YoungGenerationMarkingVisitor final
   YoungGenerationMarkingVisitor(Isolate* isolate, MarkingState* marking_state,
                                 MarkingWorklists::Local* worklists_local);
 
+  // HeapVisitor override.
+  bool ShouldVisit(HeapObject object);
+
  private:
   MarkingState* marking_state() { return marking_state_; }
   MarkingState* const marking_state_;
