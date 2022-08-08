@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "7a696d09872813fa9bbe6f2075cdf63e099f0bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e09908_f94d4cdb",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T10:55:28Z",
+      "side": 1,
+      "message": "In theory this is a problem as not all HW does provide dependency ordering and compilers could exploit this. This is why C++ has consume ordering... which is discouraged by C++ standards though at this point and is mostly implemented as Acquire.\n\nIn the GC team we\u0027ve been discussion this already a few times without concrete outcome. (I think we still use relaxed in some cases where we would need consume/acquire.)\n\nhttps://en.cppreference.com/w/cpp/atomic/memory_order#Release-Consume_ordering",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "7a696d09872813fa9bbe6f2075cdf63e099f0bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
