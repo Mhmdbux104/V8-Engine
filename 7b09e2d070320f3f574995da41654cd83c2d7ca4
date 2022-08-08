@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4bd7a6_17630a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T08:06:39Z",
+      "side": 1,
+      "message": "Graph building part LGTM! Adding Leszek for the LazyDeopt part.",
+      "revId": "7b09e2d070320f3f574995da41654cd83c2d7ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341bb7e0_d1832eee",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-08T08:06:39Z",
+      "side": 1,
+      "message": "Can we not add the {return_count} in the lazy deopt info?",
+      "range": {
+        "startLine": 264,
+        "startChar": 20,
+        "endLine": 264,
+        "endChar": 43
+      },
+      "revId": "7b09e2d070320f3f574995da41654cd83c2d7ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
