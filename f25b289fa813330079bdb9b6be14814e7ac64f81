@@ -33,6 +33,24 @@
       "message": "The refactoring looks correct. If this fixes any bugs, can we include regression tests?",
       "revId": "f25b289fa813330079bdb9b6be14814e7ac64f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6600505f_d712eaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-08T11:11:03Z",
+      "side": 1,
+      "message": "There is a test that fails when lazy compilation is enabled. I\u0027m working on enabling lazy compilation on --future, and at the moment I fix all tests that fail with lazy compilation.",
+      "parentUuid": "4f706946_32426ca6",
+      "revId": "f25b289fa813330079bdb9b6be14814e7ac64f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
