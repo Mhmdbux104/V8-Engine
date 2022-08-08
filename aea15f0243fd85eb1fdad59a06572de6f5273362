@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bc3316_4e2cc0a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-08T17:08:09Z",
+      "side": 1,
+      "message": "Because nobody seems to care about the type annotation. There are a few tests orchestrating this code, so you can see the type in turbolizer. But to have impacts on tests, we\u0027d either need tests that assert a certain state after a reducer run (similar to what JS seems to be doing) or we\u0027d need to have a subsequent reducer taking different decisions based on the type annotation added in these cases.\nFor the latter I couldn\u0027t find any scenario. Changing the type to `wasm::kWasmBottom` won\u0027t have any impact, so there doesn\u0027t seem to be any following pass that cares about the wasm types too much or there might be combinations but I wouldn\u0027t know what would be required to reach them.",
+      "parentUuid": "c4d60b18_00e5198e",
+      "revId": "aea15f0243fd85eb1fdad59a06572de6f5273362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5258852_568aace5",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae78f782_47427f59",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-08T17:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5258852_568aace5",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 17
+      },
+      "revId": "aea15f0243fd85eb1fdad59a06572de6f5273362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede2b09e_f36cd53b",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-08-08T15:55:34Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed. (It\u0027s only needed when a function is called from cctests/unittests in shared-library builds.)",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "aea15f0243fd85eb1fdad59a06572de6f5273362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d8214f_b3657a93",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-08T17:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede2b09e_f36cd53b",
       "range": {
         "startLine": 157,
         "startChar": 0,
