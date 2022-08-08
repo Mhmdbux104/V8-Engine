@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccd99b7_d81cf303",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c8884aa_5889d183",
+      "revId": "cc21b1162e29290643359a7ebc4ef5c8964ada91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82942aff_c84dd73b",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-05T16:35:36Z",
       "side": 1,
       "message": "These checks exposed issues in some functions.",
+      "revId": "cc21b1162e29290643359a7ebc4ef5c8964ada91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bad129_25d82fd2",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82942aff_c84dd73b",
       "revId": "cc21b1162e29290643359a7ebc4ef5c8964ada91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

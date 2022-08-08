@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494b3989_49e9e3e7",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "specific",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcfab3f_0a014ba2",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "nit: Please call this kDefault (kMain is a bit unexpected naming).",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964a0275_5299d2e8",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "Please pick a more specific name - PIC is confusing because builtins are already PIC (they don\u0027t jump to absolute addresses).\n\nNote also that it\u0027s closely related to `use_pc_relative_calls_and_jumps` (which applies only to builtin targets, despite the name). This, and the new flag you\u0027re adding are mutually exclusive behavior. Perhaps we can give them similar names, and check that they\u0027re not both set?\n\nAlso `inline_offheap_trampolines`, now that I think of it. These all guide builtin call behavior.\n\nPerhaps:\n\n `builtin_calls_as_relative_offset`\n `builtin_calls_as_absolute_target`\n `builtin_calls_as_table_load`",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fec858d_ad7fd9e4",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T11:04:02Z",
+      "side": 1,
+      "message": "Perhaps also VENEER_POOL. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code.cc;l\u003d358;drc\u003dd5a2d2950088170ccf5c83f89c9b19e4d525ba1e",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
