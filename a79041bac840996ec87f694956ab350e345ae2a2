@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8fd578_efafbcfa",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494b3989_49e9e3e7",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcfab3f_0a014ba2",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-08T11:04:02Z",
       "side": 1,
       "message": "nit: Please call this kDefault (kMain is a bit unexpected naming).",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01efa0b2_9c4dc20e",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcfab3f_0a014ba2",
       "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6526c76_a458407c",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:48:39Z",
+      "side": 1,
+      "message": "I renamed the option to `builtin_calls_as_table_load` for now but I\u0027d prefer to make the refactoring in a follow-up CL.",
+      "parentUuid": "964a0275_5299d2e8",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fec858d_ad7fd9e4",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-08T11:04:02Z",
       "side": 1,
       "message": "Perhaps also VENEER_POOL. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code.cc;l\u003d358;drc\u003dd5a2d2950088170ccf5c83f89c9b19e4d525ba1e",
+      "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f157cbcd_070476cf",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-08T11:48:39Z",
+      "side": 1,
+      "message": "Theoretically yes, but I think it\u0027s better to leave it this way for now because currently this machinery is used only for IETForProfiling which is small enough that it doesn\u0027t require VENEER_POOL. Basically, the relocation info contains exactly one CONST_POOL entry.",
+      "parentUuid": "6fec858d_ad7fd9e4",
       "revId": "a79041bac840996ec87f694956ab350e345ae2a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
