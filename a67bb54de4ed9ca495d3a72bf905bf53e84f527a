@@ -16,6 +16,23 @@
       "message": "PTAL at the new check for the unit test.",
       "revId": "a67bb54de4ed9ca495d3a72bf905bf53e84f527a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2f84a9_9ff91b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-08T08:41:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a67bb54de4ed9ca495d3a72bf905bf53e84f527a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
