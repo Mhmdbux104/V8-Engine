@@ -93,6 +93,30 @@
       },
       "revId": "3ee3082d2ec8af25da63c2790998959a7fa4bdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7bbcd7f_2a1e9575",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T08:55:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "693ba4cc_5e28980c",
+      "range": {
+        "startLine": 887,
+        "startChar": 8,
+        "endLine": 887,
+        "endChar": 47
+      },
+      "revId": "3ee3082d2ec8af25da63c2790998959a7fa4bdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
