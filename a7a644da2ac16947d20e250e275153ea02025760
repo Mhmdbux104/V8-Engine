@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c0b2eb_c9db8c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T11:25:23Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "a7a644da2ac16947d20e250e275153ea02025760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616e5282_733e5847",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T11:25:23Z",
+      "side": 1,
+      "message": "nit: the old error message was more descriptive, please keep it (\"object reference\" is a V8-internal term, \"subtype of anyref/externref/funcref\" is a spec concept).",
+      "range": {
+        "startLine": 3019,
+        "startChar": 35,
+        "endLine": 3019,
+        "endChar": 51
+      },
+      "revId": "a7a644da2ac16947d20e250e275153ea02025760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

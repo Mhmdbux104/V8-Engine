@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45770253_dbdc8dc6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-08T11:25:23Z",
+      "side": 1,
+      "message": "`(ref $t)` is a subtype of `(ref null $t)`, so due to implicit upcasting they\u0027re perfectly fine, and we should keep the code we have for them.",
+      "parentUuid": "7b220542_c74d4583",
+      "range": {
+        "startLine": 3017,
+        "startChar": 18,
+        "endLine": 3019,
+        "endChar": 77
+      },
+      "revId": "720e9c5f6ef8b8765fa11858d9251bb6a6840dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c09c75e1_03b50464",
