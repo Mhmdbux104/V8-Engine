@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5662d85_02e1e86e",
+        "filename": "test/unittests/inspector/inspector-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T07:09:18Z",
+      "side": 1,
+      "message": "is\u0027t v8_context() already a Local?",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 79
+      },
+      "revId": "8d09482ddda070b17b7d7ea73c2d00d517122096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
