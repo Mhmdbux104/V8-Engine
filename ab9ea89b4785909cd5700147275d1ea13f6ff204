@@ -33,6 +33,24 @@
       "message": "How does lazy compilation influence compilation hints? Shouldn\u0027t compilation hints take precedence?",
       "revId": "ab9ea89b4785909cd5700147275d1ea13f6ff204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56c4cdc_691662db",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-08T11:07:20Z",
+      "side": 1,
+      "message": "Looking at the code it seems that compilation hints were never supported with lazy compilation. There is a bailout, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d919;drc\u003d2b50e9cee9046af5a4a44d985e1784a3313f7937.",
+      "parentUuid": "561d0843_a5d27439",
+      "revId": "ab9ea89b4785909cd5700147275d1ea13f6ff204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
