@@ -548,6 +548,7 @@ class LazyDeoptInfo : public DeoptInfo {
   int deopting_call_return_pc = -1;
   interpreter::Register result_location =
       interpreter::Register::invalid_value();
+  int return_count = 1;
 };
 
 // Dummy type for the initial raw allocation.
