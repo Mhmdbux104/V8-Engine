@@ -150,6 +150,10 @@ class RegisterList {
     return (register_count() == 0) ? Register(0) : (*this)[register_count_ - 1];
   }
 
+  bool Contains(Register& reg) {
+    return reg >= first_register() && reg <= last_register();
+  }
+
   int register_count() const { return register_count_; }
 
  private:

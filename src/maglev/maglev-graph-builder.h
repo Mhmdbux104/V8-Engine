@@ -25,6 +25,7 @@
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/runtime/runtime.h"
 #include "src/utils/memcopy.h"
 
 namespace v8 {
@@ -617,7 +618,14 @@ class MaglevGraphBuilder {
     // to a value node. Since the previous node must have been a builtin
     // call, the register is available in the register allocator. No gap moves
     // would be emitted between these two nodes.
-    DCHECK_EQ(result->opcode(), Opcode::kForInPrepare);
+    if (result->opcode() == Opcode::kCallRuntime) {
+      DCHECK_EQ(
+          Runtime::FunctionForId(result->Cast<CallRuntime>()->function_id())
+              ->result_size,
+          2);
+    } else {
+      DCHECK(result->opcode() == Opcode::kForInPrepare);
+    }
     // {result} must be the last node in the current block.
     DCHECK(current_block_->nodes().Contains(result));
     DCHECK_EQ(result->NextNode(), nullptr);
