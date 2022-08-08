@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f75ac19_0f2deed0",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-08T12:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d27fdd_8e7c33e1",
+      "range": {
+        "startLine": 893,
+        "startChar": 6,
+        "endLine": 893,
+        "endChar": 10
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a6f2de_c6fe908c",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-08T10:18:55Z",
       "side": 1,
       "message": "nit: Shouldn\u0027t this code look exactly the same as the `HeapNumberToString()` case. Why don\u0027t we add the `kIgnore` branch here?",
+      "range": {
+        "startLine": 922,
+        "startChar": 2,
+        "endLine": 922,
+        "endChar": 5
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e922713f_8721fb1b",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-08T12:22:09Z",
+      "side": 1,
+      "message": "I agree it looks like we should have the kIgnore branch here indeed (although I didn\u0027t write this code; I merely copied it from factory.cc). I don\u0027t see reason not to do it, so I\u0027ve modified it ;)",
+      "parentUuid": "43a6f2de_c6fe908c",
       "range": {
         "startLine": 922,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03102e1f_ef963ae4",
+        "filename": "src/heap/factory-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-08T12:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16bd706_ba6cdaf8",
+      "range": {
+        "startLine": 337,
+        "startChar": 9,
+        "endLine": 337,
+        "endChar": 18
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91cadf20_0153945e",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-08-08T10:18:55Z",
       "side": 1,
       "message": "nit: here and below: Just omit the parameter name and get rid of the `USE()`",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "dce5afa0b52dc03e63a130abe48cae84a592ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ea785e_79e22f6e",
+        "filename": "src/heap/local-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-08T12:22:09Z",
+      "side": 1,
+      "message": "Wow, that\u0027s amazing! :o",
+      "parentUuid": "91cadf20_0153945e",
       "range": {
         "startLine": 56,
         "startChar": 2,
