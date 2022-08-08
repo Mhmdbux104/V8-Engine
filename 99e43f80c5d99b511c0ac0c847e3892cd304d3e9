@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88246da_a0cfc280",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T13:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5c890d_194565fe",
+      "revId": "99e43f80c5d99b511c0ac0c847e3892cd304d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e30e26a_74de6766",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-08-08T13:27:19Z",
       "side": 1,
       "message": "Should this be moved as well?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "99e43f80c5d99b511c0ac0c847e3892cd304d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe709c2c_df813c32",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T13:55:03Z",
+      "side": 1,
+      "message": "The write barrier seems to use that flag only for DCHECKs. That\u0027s why I moved it down here.",
+      "parentUuid": "5e30e26a_74de6766",
       "range": {
         "startLine": 113,
         "startChar": 4,
