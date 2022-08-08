@@ -137,6 +137,7 @@ class CompactInterpreterFrameState;
   V(ForInPrepare)                 \
   V(ForInNext)                    \
   V(GetSecondReturnedValue)       \
+  V(GetTemplateObject)            \
   V(InitialValue)                 \
   V(LoadTaggedField)              \
   V(LoadDoubleField)              \
@@ -159,6 +160,7 @@ class CompactInterpreterFrameState;
   V(Float64Box)                   \
   V(CheckedFloat64Unbox)          \
   V(LogicalNot)                   \
+  V(SetPendingMessage)            \
   V(ToBooleanLogicalNot)          \
   V(TaggedEqual)                  \
   V(TaggedNotEqual)               \
@@ -548,6 +550,7 @@ class LazyDeoptInfo : public DeoptInfo {
   int deopting_call_return_pc = -1;
   interpreter::Register result_location =
       interpreter::Register::invalid_value();
+  int return_count = 1;
 };
 
 // Dummy type for the initial raw allocation.
@@ -1618,6 +1621,19 @@ class LogicalNot : public FixedInputValueNodeT<1, LogicalNot> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
+class SetPendingMessage : public FixedInputValueNodeT<1, SetPendingMessage> {
+  using Base = FixedInputValueNodeT<1, SetPendingMessage>;
+
+ public:
+  explicit SetPendingMessage(uint64_t bitfield) : Base(bitfield) {}
+
+  Input& value() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
 class ToBooleanLogicalNot
     : public FixedInputValueNodeT<1, ToBooleanLogicalNot> {
   using Base = FixedInputValueNodeT<1, ToBooleanLogicalNot>;
@@ -2417,6 +2433,37 @@ class CheckedInternalizedString
   void AllocateVreg(MaglevVregAllocationState*);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class GetTemplateObject : public FixedInputValueNodeT<1, GetTemplateObject> {
+  using Base = FixedInputValueNodeT<1, GetTemplateObject>;
+
+ public:
+  explicit GetTemplateObject(
+      uint64_t bitfield,
+      const compiler::SharedFunctionInfoRef& shared_function_info,
+      const compiler::FeedbackSource& feedback)
+      : Base(bitfield),
+        shared_function_info_(shared_function_info),
+        feedback_(feedback) {}
+
+  // The implementation currently calls runtime.
+  static constexpr OpProperties kProperties = OpProperties::Call();
+
+  Input& description() { return input(0); }
+
+  compiler::SharedFunctionInfoRef shared_function_info() {
+    return shared_function_info_;
+  }
+  compiler::FeedbackSource feedback() const { return feedback_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  compiler::SharedFunctionInfoRef shared_function_info_;
+  const compiler::FeedbackSource feedback_;
 };
 
 class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
