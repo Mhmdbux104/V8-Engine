@@ -45,6 +45,9 @@ bitfield struct SharedFunctionInfoFlags2 extends uint8 {
   is_sparkplug_compiling: bool: 1 bit;
   maglev_compilation_failed: bool: 1 bit;
   sparkplug_compiled: bool: 1 bit;
+  turbofan_compiled: bool: 1 bit;
+  deserialized: bool: 1 bit;
+  stable_exceed_one_tick: bool: 1 bit;
 }
 
 @generateBodyDescriptor
