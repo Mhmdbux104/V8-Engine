@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9bac7d1_2bfe23f6",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T09:55:54Z",
+      "side": 1,
+      "message": "can you use base::IsInRange here?",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 10
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21ef1cde_6c5d0f8e",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 6
@@ -105,6 +128,29 @@
         "startChar": 6,
         "endLine": 627,
         "endChar": 12
+      },
+      "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70218bf6_06544c7a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T09:55:54Z",
+      "side": 1,
+      "message": "let\u0027s do this a bit differently -- instead of checking for CallRuntime explicitly here, let\u0027s add a `StoreRegisterPair` that passes result_size\u003d2 in to MarkAsLazyDeoptResult, and also handles creating the GetSecondValue call.\n\nSo VisitCallRuntimeForPair would look something like this:\n\n    CallRuntime* call_runtime \u003d\n      AddNewNode\u003cCallRuntime\u003e(input_count, function_id, context);\n    for (...) {...}\n    StoreRegisterPair(iterator_.GetRegisterOperand(3), call_runtime);",
+      "range": {
+        "startLine": 689,
+        "startChar": 4,
+        "endLine": 689,
+        "endChar": 5
       },
       "revId": "1cfead075b4849493ce840c6ccea3048789a37e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
