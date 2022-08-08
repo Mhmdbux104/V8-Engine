@@ -19,6 +19,9 @@
 
   'IntlTest.StringLocaleCompareFastPath': [['mode != release', SKIP], SLOW, NO_VARIANTS],
   'WeakSetsTest.WeakSet_Shrinking': [FAIL],
+
+  # We do not yet shrink weak maps after they have been emptied by the GC
+  'WeakMapsTest.Shrinking': [FAIL],
 }],  # ALWAYS
 
 ##############################################################################
@@ -201,6 +204,8 @@
   'UnifiedHeapTest.FindingV8ToBlinkReference': [SKIP],
   'ManagedTest.GCCausesDestruction': [SKIP],
   'WeakSetsTest.WeakSet_Weakness': [SKIP],
+  'WeakMapsTest.WeakMapsWithChainedEntries': [SKIP],
+  'WeakMapsTest.Weakness': [SKIP],
 
   # CodeRange tests
   'CodePagesTest.LargeCodeObjectWithSignalHandler': [SKIP],
