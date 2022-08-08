@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "add19b18_a9d45fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T13:27:07Z",
+      "side": 1,
+      "message": "Very cool! Thanks for addressing this so quickly. LGTM with comments",
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92085dfa_a20d565a",
@@ -43,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07236f39_f6940dc4",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T13:27:07Z",
+      "side": 1,
+      "message": "As a potential follow-up to this CL for e.g. Leon or you: Can we rename this to YoungGeneration*Main*MarkingVisitor. As someone that has less context than you, I had to look up whether this is the main thread marker. It would make it more uniform with Full MC as well, where we have MainMarkingVisitor and ConcurrentMarkingVisitor.",
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e6da6e5_b9b97664",
         "filename": "src/heap/objects-visiting-inl.h",
         "patchSetId": 1
@@ -54,6 +88,30 @@
       "writtenOn": "2022-08-08T13:09:58Z",
       "side": 1,
       "message": "The tests seem to pass without this line, but I still think it\u0027s needed (e.g. HeapVisitor\u0027s implementation of this method also call ShouldVisit first).",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "f9dfbf2ff400212e924467c68876c001cd540c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51675ec_45f51f46",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-08T13:27:07Z",
+      "side": 1,
+      "message": "I guess it works because there is no NativeContext in NewSpace. I think we should be able to use UNREACHABLE() here, similar to VisitSharedFunctionInfo.",
+      "parentUuid": "9e6da6e5_b9b97664",
       "range": {
         "startLine": 211,
         "startChar": 0,
