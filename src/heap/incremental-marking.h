@@ -32,13 +32,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
  public:
   enum State : uint8_t { STOPPED, MARKING, COMPLETE };
 
-  // How to complete a GC when invoking a step.
-  // - kGCViaTask: No action to finish the GC synchronously is performed.
-  //   Instead, a task to finish the GC is scheduled.
-  // - kGcViaStackGuard: Upon determining that there's no more work to do, a GC
-  //   is triggered via stack guard.
-  enum class CompletionAction { kGcViaStackGuard, kGCViaTask };
-
   class V8_NODISCARD PauseBlackAllocationScope {
    public:
     explicit PauseBlackAllocationScope(IncrementalMarking* marking)
@@ -114,12 +107,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // Performs incremental marking steps and returns before the deadline_in_ms is
   // reached. It may return earlier if the marker is already ahead of the
   // marking schedule, which is indicated with StepResult::kDone.
-  StepResult AdvanceWithDeadline(double deadline_in_ms,
-                                 CompletionAction completion_action,
-                                 StepOrigin step_origin);
+  StepResult AdvanceWithDeadline(double deadline_in_ms, StepOrigin step_origin);
 
-  StepResult Step(double max_step_size_in_ms, CompletionAction action,
-                  StepOrigin step_origin);
+  StepResult Step(double max_step_size_in_ms, StepOrigin step_origin);
 
   // This function is used to color the object black before it undergoes an
   // unsafe layout change. This is a part of synchronization protocol with
@@ -206,7 +196,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // bytes and already marked bytes.
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
-  void MarkingComplete(CompletionAction action);
+  void TryMarkingComplete(StepOrigin step_origin);
   void MarkRoots();
 
   void AdvanceOnAllocation();
