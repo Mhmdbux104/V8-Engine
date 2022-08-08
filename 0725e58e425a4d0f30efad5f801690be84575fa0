@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4710ca9a_98ea7eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T09:46:00Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "revId": "0725e58e425a4d0f30efad5f801690be84575fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5772c95b_04099cf8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-08T09:46:00Z",
+      "side": 1,
+      "message": "Please add a comment here:\n\n // Note: ByteArray objects must not be deferred s.t. they are\n // available here for is_on_heap(). See also: CanBeDeferred.",
+      "revId": "0725e58e425a4d0f30efad5f801690be84575fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
