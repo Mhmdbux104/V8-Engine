@@ -2162,7 +2162,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     break;                                                                 \
   case kAtomic##op##Word32:                                                \
     __ AddWord(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1)); \
-    __ amoinst32(true, true, i.TempRegister(1), i.TempRegister(0),         \
+    __ amoinst32(true, true, i.OutputRegister(0), i.TempRegister(0),       \
                  i.InputRegister(2));                                      \
     break;
       ATOMIC_BINOP_CASE(Add, Add32, Add64, amoadd_w)  // todo: delete 64
