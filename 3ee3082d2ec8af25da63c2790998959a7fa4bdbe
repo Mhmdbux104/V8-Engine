@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6e1a6f_22909d22",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T07:05:04Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this include, code-stub-assembler should already include it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "3ee3082d2ec8af25da63c2790998959a7fa4bdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb83c31_ed31c7a7",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T07:05:04Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to cast here?",
+      "range": {
+        "startLine": 887,
+        "startChar": 8,
+        "endLine": 887,
+        "endChar": 47
+      },
+      "revId": "3ee3082d2ec8af25da63c2790998959a7fa4bdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
