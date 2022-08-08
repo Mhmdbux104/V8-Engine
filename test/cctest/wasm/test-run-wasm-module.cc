@@ -188,19 +188,24 @@ TEST(Run_WasmModule_CompilationHintsNoTiering) {
     // Synchronous compilation finished and no tiering units were initialized.
     static const int kFuncIndex = 0;
     NativeModule* native_module = module.ToHandleChecked()->native_module();
+    auto* compilation_state = native_module->compilation_state();
+    CHECK(compilation_state->baseline_compilation_finished());
+    if (FLAG_wasm_lazy_compilation) {
+      CHECK(!native_module->HasCode(kFuncIndex));
+      return;
+    }
     CHECK(native_module->HasCode(kFuncIndex));
     ExecutionTier expected_tier = ExecutionTier::kLiftoff;
     WasmCodeRefScope code_ref_scope;
     ExecutionTier actual_tier = native_module->GetCode(kFuncIndex)->tier();
     CHECK_EQ(expected_tier, actual_tier);
-    auto* compilation_state = native_module->compilation_state();
-    CHECK(compilation_state->baseline_compilation_finished());
   }
   Cleanup();
 }
 
 TEST(Run_WasmModule_CompilationHintsTierUp) {
   FlagScope<bool> no_wasm_dynamic_tiering(&FLAG_wasm_dynamic_tiering, false);
+  FlagScope<bool> no_lazy_compilation(&FLAG_wasm_lazy_compilation, false);
   if (!FLAG_wasm_tier_up || !FLAG_liftoff) return;
   {
     EXPERIMENTAL_FLAG_SCOPE(compilation_hints);
@@ -261,6 +266,7 @@ TEST(Run_WasmModule_CompilationHintsTierUp) {
 
 TEST(Run_WasmModule_CompilationHintsLazyBaselineEagerTopTier) {
   FlagScope<bool> no_wasm_dynamic_tiering(&FLAG_wasm_dynamic_tiering, false);
+  FlagScope<bool> no_lazy_compilation(&FLAG_wasm_lazy_compilation, false);
   if (!FLAG_wasm_tier_up || !FLAG_liftoff) return;
   {
     EXPERIMENTAL_FLAG_SCOPE(compilation_hints);
