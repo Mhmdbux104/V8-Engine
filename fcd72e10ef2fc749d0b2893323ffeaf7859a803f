@@ -16,6 +16,24 @@
       "message": "PostProcessNewObject still has `DisallowGarbageCollection no_gc;` so IIUC, we need to explicitly allow GC again here.",
       "revId": "fcd72e10ef2fc749d0b2893323ffeaf7859a803f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4da0e36_5cc30027",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-08T07:43:17Z",
+      "side": 1,
+      "message": "Can you instead release the no_gc scope in PostProcessNewObject before calling this function?",
+      "parentUuid": "839d54fa_43e6b4c8",
+      "revId": "fcd72e10ef2fc749d0b2893323ffeaf7859a803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
