@@ -16,6 +16,23 @@
       "message": "As suggested by Leszek, I\u0027ve split https://crrev.com/c/3804867 into 2 CLs. Here is the one that removes ConstantStringXXX.",
       "revId": "c82bbe60629cacc5949e5b428f7709a9133ec041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4fa031_a5f810d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-08T08:57:17Z",
+      "side": 1,
+      "message": "LGTM except for string flattening logic, as discussed.",
+      "revId": "c82bbe60629cacc5949e5b428f7709a9133ec041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
