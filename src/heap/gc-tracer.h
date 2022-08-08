@@ -120,7 +120,8 @@ class V8_EXPORT_PRIVATE GCTracer {
       MARK_COMPACTOR = 1,
       INCREMENTAL_MARK_COMPACTOR = 2,
       MINOR_MARK_COMPACTOR = 3,
-      START = 4
+      START = 4,
+      INCREMENTAL_MINOR_MARK_COMPACTOR = 5,
     };
 
     // Returns true if the event corresponds to a young generation GC.
@@ -401,6 +402,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   V8_INLINE WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats();
 #endif  // defined(V8_RUNTIME_CALL_STATS)
 
+  void StopCycle(GarbageCollector collector);
+
  private:
   FRIEND_TEST(GCTracer, AverageSpeed);
   FRIEND_TEST(GCTracerTest, AllocationThroughput);
@@ -423,8 +426,6 @@ class V8_EXPORT_PRIVATE GCTracer {
   struct BackgroundCounter {
     double total_duration_ms;
   };
-
-  void StopCycle(GarbageCollector collector);
 
   // Statistics for incremental and background scopes are kept out of the
   // current event and only copied there by FinalizeCurrentEvent, at StopCycle.

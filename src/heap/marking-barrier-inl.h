@@ -8,6 +8,7 @@
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/remembered-set.h"
 
 namespace v8 {
 namespace internal {
@@ -30,6 +31,20 @@ bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   }
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(value);
   if (is_shared_heap_ != target_page->InSharedHeap()) return false;
+
+  if (is_minor_) {
+    if (!Heap::InYoungGeneration(value)) {
+      return false;
+    } else if (!Heap::InYoungGeneration(host)) {
+      DCHECK(heap_->InOldSpace(host));
+      RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+          MemoryChunk::FromHeapObject(host), value.address());
+      fprintf(stderr,
+              "MarkingBarrier added object to RememberedSet<OLD_TO_NEW>\n");
+      return false;
+    }
+  }
+
   if (WhiteToGreyAndPush(value)) {
     if (is_main_thread_barrier_) {
       incremental_marking_->RestartIfNotMarking();
@@ -59,7 +74,7 @@ inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
 
 bool MarkingBarrier::WhiteToGreyAndPush(HeapObject obj) {
   if (marking_state_.WhiteToGrey(obj)) {
-    worklist_.Push(obj);
+    current_worklist_->Push(obj);
     return true;
   }
   return false;

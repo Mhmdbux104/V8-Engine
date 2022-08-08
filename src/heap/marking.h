@@ -414,22 +414,26 @@ class Marking : public AllStatic {
   // then you may use it.
   template <AccessMode mode = AccessMode::NON_ATOMIC>
   V8_INLINE static void MarkBlack(MarkBit markbit) {
+    // fprintf(stderr, "MarkBlack\n");
     markbit.Set<mode>();
     markbit.Next().Set<mode>();
   }
 
   template <AccessMode mode = AccessMode::NON_ATOMIC>
   V8_INLINE static bool WhiteToGrey(MarkBit markbit) {
+    // fprintf(stderr, "WhiteToGrey\n");
     return markbit.Set<mode>();
   }
 
   template <AccessMode mode = AccessMode::NON_ATOMIC>
   V8_INLINE static bool WhiteToBlack(MarkBit markbit) {
+    // fprintf(stderr, "WhiteToBlack\n");
     return markbit.Set<mode>() && markbit.Next().Set<mode>();
   }
 
   template <AccessMode mode = AccessMode::NON_ATOMIC>
   V8_INLINE static bool GreyToBlack(MarkBit markbit) {
+    // fprintf(stderr, "GreyToBlack\n");
     return markbit.Get<mode>() && markbit.Next().Set<mode>();
   }
 
