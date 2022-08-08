@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7901e3e_7784d51f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-08T17:11:45Z",
+      "side": 1,
+      "message": "For posterity it would be nice to add when we actually create black areas:\n- after the fact on black allocation start\n- on setting up a new lab\n\nso we should always be guaranteed an area before we get there in the observer",
+      "revId": "8f8013d07ca3f7954c872b8f58f5e19b659bcf52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dc276440_740d02dc",
