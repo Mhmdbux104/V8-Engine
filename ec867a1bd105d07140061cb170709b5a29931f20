@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97364cbc_00547a3a",
+        "filename": "test/unittests/api/v8-script-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T16:07:30Z",
+      "side": 1,
+      "message": "Is `NewString` undeclared?",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "ec867a1bd105d07140061cb170709b5a29931f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d11a24f_a3a30c65",
+        "filename": "test/unittests/api/v8-script-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-08T16:07:30Z",
+      "side": 1,
+      "message": "Same as above. I guess you could move `TestGetStalledTopLevelAwaitMessage` to ScriptTest.",
+      "range": {
+        "startLine": 90,
+        "startChar": 35,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "ec867a1bd105d07140061cb170709b5a29931f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
