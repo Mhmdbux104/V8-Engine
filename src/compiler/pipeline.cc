@@ -17,6 +17,7 @@
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/register-configuration.h"
 #include "src/codegen/reloc-info.h"
+#include "src/common/globals.h"
 #include "src/common/high-allocation-throughput-scope.h"
 #include "src/compiler/add-type-assertions-reducer.h"
 #include "src/compiler/backend/code-generator.h"
@@ -2139,8 +2140,10 @@ struct WasmOptimizationPhase {
       AddReducer(data, &graph_reducer, &dead_code_elimination);
       AddReducer(data, &graph_reducer, &common_reducer);
       AddReducer(data, &graph_reducer, &value_numbering);
-      AddReducer(data, &graph_reducer, &load_elimination);
-      AddReducer(data, &graph_reducer, &escape);
+      if (V8_COMPRESS_POINTERS_8GB_BOOL && FLAG_experimental_wasm_gc) {
+        AddReducer(data, &graph_reducer, &load_elimination);
+        AddReducer(data, &graph_reducer, &escape);
+      }
       graph_reducer.ReduceGraph();
     }
     {
