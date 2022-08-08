@@ -942,10 +942,8 @@
 'wasm/generic-wrapper':[SKIP],
 'wasm/many-parameters':[SKIP],
 'wasm/atomics':['variant == stress', SKIP],
-'wasm/externref-globals-liftoff':['variant == stress_incremental_marking', SKIP],
 'regress/wasm/regress-1296876':['variant == stress', SKIP],
 'wasm/shared-memory':['variant == stress', SKIP],
-'wasm/stringrefs-js':['variant == stress_incremental_marking', SKIP],
 }], # 'arch == riscv32'
 
 ##############################################################################
