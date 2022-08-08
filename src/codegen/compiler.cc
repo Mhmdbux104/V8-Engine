@@ -97,6 +97,7 @@ void ResetProfilerTicks(JSFunction function, BytecodeOffset osr_offset) {
     // Reset profiler ticks, the function is no longer considered hot.
     // TODO(v8:7700): Update for Maglev tiering.
     function.feedback_vector().set_profiler_ticks(0);
+    function.feedback_vector().set_profiler_ticks_shadow(0);
   }
 }
 
@@ -555,6 +556,13 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
     counters->turbofan_ticks()->AddSample(static_cast<int>(
         compilation_info()->tick_counter().CurrentTicks() / 1000));
   }
+
+  Handle<SharedFunctionInfo> shared = compilation_info()->shared_info();
+  if (!shared->deserialized() &&
+      function->feedback_vector().stable_exceed_one_tick()) {
+    shared->set_stable_exceed_one_tick(true);
+  }
+  shared->set_turbofan_compiled(true);
 }
 
 void TurbofanCompilationJob::RecordFunctionCompilation(
