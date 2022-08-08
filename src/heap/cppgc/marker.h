@@ -10,6 +10,7 @@
 #include "include/cppgc/heap.h"
 #include "include/cppgc/platform.h"
 #include "include/cppgc/visitor.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/heap/base/worklist.h"
@@ -79,6 +80,11 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   MarkerBase(const MarkerBase&) = delete;
   MarkerBase& operator=(const MarkerBase&) = delete;
+
+  template <typename SubClass>
+  SubClass& To() {
+    return *static_cast<SubClass*>(this);
+  }
 
   // Signals entering the atomic marking pause. The method
   // - stops incremental/concurrent marking;
