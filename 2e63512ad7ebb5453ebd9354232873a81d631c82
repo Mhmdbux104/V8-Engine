@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1417095_67bc7d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "It\u0027s OK, Thanks for your time and effort!",
+      "parentUuid": "0d359c4c_273fa29c",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cd55265_0e566203",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-28T22:47:27Z",
       "side": 1,
       "message": "Is there anything here that makes it specializes this extract OP for floating point aside from the fact that currently only Floating point operations would use it? If not, rename this to be more generic to ExtractS128.",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91c9ee4_8b58b2ea",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "we will add int operator in the following patches, mixing int and float type is not recommended on X86 platform",
+      "parentUuid": "0cd55265_0e566203",
       "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cc8200_690b0d7a",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4dfeb51_e315b6ad",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "566a20e7_bb5d1dc5",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-07-28T22:47:27Z",
       "side": 1,
       "message": "`collect` seems like a vague variable name, could this be renamed to somethign more specific?",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a25960_9359122e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566a20e7_bb5d1dc5",
       "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feb8642_17f50b72",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a1b220d_769d7853",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66792fc8_106c76cc",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-07-28T22:47:27Z",
       "side": 1,
       "message": "Was it intended for this to be commented out?",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a112fa_30a5651e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66792fc8_106c76cc",
       "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee840f8_97ab307a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "340faa70_17e081d4",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8374ae6e_5f7ed430",
@@ -150,6 +276,24 @@
       "writtenOn": "2022-07-28T22:47:27Z",
       "side": 1,
       "message": "A couple of note here, \n\n1. Could you add some high level comments at the start to signal the intent of the test.\n2. This test only whether the compiler was able to revectorize. Could you operhaps add slightly more complex tests (with a compare for example, to ensure the results don\u0027t change after a revectorize? this could also be done as a wasm test for example, that adds a simple Wasm function, explicitly calls revectorize and checks that the result is unchanged.)",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e160737_879f9519",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-08T08:26:07Z",
+      "side": 1,
+      "message": "This patch selects the simd128 candidate nodes to revectorize, SIMD256 nodes are not handled in compiler backend yet, we can\u0027t test the correctness, we will add correctness test in the following patches.",
+      "parentUuid": "8374ae6e_5f7ed430",
       "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
