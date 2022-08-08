@@ -56,6 +56,9 @@ class Graph final : public ZoneObject {
 
   std::map<RootIndex, RootConstant*>& root() { return root_; }
   std::map<int, SmiConstant*>& smi() { return smi_; }
+  std::map<intptr_t, TaggedIndexConstant*>& tagged_index() {
+    return tagged_index_;
+  }
   std::map<int, Int32Constant*>& int32() { return int_; }
   std::map<double, Float64Constant*>& float64() { return float_; }
   std::vector<Constant*>& constants() { return constants_; }
@@ -73,6 +76,7 @@ class Graph final : public ZoneObject {
   ZoneVector<BasicBlock*> blocks_;
   std::map<RootIndex, RootConstant*> root_;
   std::map<int, SmiConstant*> smi_;
+  std::map<intptr_t, TaggedIndexConstant*> tagged_index_;
   std::map<int, Int32Constant*> int_;
   std::map<double, Float64Constant*> float_;
   std::vector<Constant*> constants_;

@@ -305,24 +305,15 @@ class MaglevGraphBuilder {
     return AddNode(call_builtin);
   }
 
-  template <Builtin kBuiltin>
-  CallBuiltin* BuildCallBuiltin(
-      std::initializer_list<ValueNode*> inputs,
-      compiler::FeedbackSource& feedback,
+  ValueNode* GetFeedbackSlot(
+      FeedbackSlot& slot,
       CallBuiltin::FeedbackSlotType slot_type = CallBuiltin::kTaggedIndex) {
-    CallBuiltin* call_builtin = BuildCallBuiltin<kBuiltin>(inputs);
-    call_builtin->set_feedback(feedback, slot_type);
-#ifdef DEBUG
-    // Check that the last parameters are kSlot and kVector.
-    using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
-    int slot_index = call_builtin->num_args(Descriptor::HasContextParameter());
-    int vector_index = slot_index + 1;
-    DCHECK_EQ(slot_index, Descriptor::kSlot);
-    // TODO(victorgomes): Rename all kFeedbackVector parameters in the builtins
-    // to kVector.
-    DCHECK_EQ(vector_index, Descriptor::kVector);
-#endif  // DEBUG
-    return call_builtin;
+    if (slot_type == CallBuiltin::kTaggedIndex) {
+      return GetTaggedIndexConstant(TaggedIndex::FromIntptr(slot.ToInt()));
+    } else {
+      DCHECK_EQ(slot_type, CallBuiltin::kSmi);
+      return GetSmiConstant(slot.ToInt());
+    }
   }
 
   CallRuntime* BuildCallRuntime(Runtime::FunctionId function_id,
@@ -386,6 +377,18 @@ class MaglevGraphBuilder {
       SmiConstant* node = CreateNewNode<SmiConstant>(0, Smi::FromInt(constant));
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->smi().emplace(constant, node);
+      return node;
+    }
+    return it->second;
+  }
+
+  TaggedIndexConstant* GetTaggedIndexConstant(TaggedIndex constant) {
+    auto it = graph_->tagged_index().find(constant.value());
+    if (it == graph_->tagged_index().end()) {
+      TaggedIndexConstant* node =
+          CreateNewNode<TaggedIndexConstant>(0, constant);
+      if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
+      graph_->tagged_index().emplace(constant.value(), node);
       return node;
     }
     return it->second;

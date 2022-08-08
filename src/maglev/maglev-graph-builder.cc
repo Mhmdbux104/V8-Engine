@@ -1791,7 +1791,18 @@ void MaglevGraphBuilder::VisitIntrinsicCopyDataProperties(
 void MaglevGraphBuilder::
     VisitIntrinsicCopyDataPropertiesWithExcludedPropertiesOnStack(
         interpreter::RegisterList args) {
-  MAGLEV_UNIMPLEMENTED(CopyDataPropertiesWithExcludedPropertiesOnStack);
+  SmiConstant* excluded_property_count =
+      GetSmiConstant(args.register_count() - 1);
+  CallBuiltin* call_builtin = CreateNewNode<CallBuiltin>(
+      args.register_count() + 2,
+      Builtin::kCopyDataPropertiesWithExcludedProperties, GetContext());
+  int arg_index = 0;
+  call_builtin->set_arg(arg_index++, GetTaggedValue(args[0]));
+  call_builtin->set_arg(arg_index++, excluded_property_count);
+  for (int i = 1; i < args.register_count(); i++) {
+    call_builtin->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  SetAccumulator(AddNode(call_builtin));
 }
 
 void MaglevGraphBuilder::VisitIntrinsicCreateIterResultObject(
@@ -1994,8 +2005,8 @@ void MaglevGraphBuilder::VisitTestIn() {
   // TODO(victorgomes): Create fast path using feedback.
   USE(feedback_source);
 
-  SetAccumulator(
-      BuildCallBuiltin<Builtin::kKeyedHasIC>({object, name}, feedback_source));
+  SetAccumulator(BuildCallBuiltin<Builtin::kKeyedHasIC>(
+      {object, name, GetFeedbackSlot(slot), GetConstant(feedback())}));
 }
 
 void MaglevGraphBuilder::VisitToName() {
@@ -2134,9 +2145,8 @@ void MaglevGraphBuilder::VisitCloneObject() {
       GetSmiConstant(interpreter::CreateObjectLiteralFlags::FlagsBits::decode(
           GetFlagOperand(1)));
   FeedbackSlot slot = GetSlotOperand(2);
-  compiler::FeedbackSource feedback_source{feedback(), slot};
-  SetAccumulator(BuildCallBuiltin<Builtin::kCloneObjectIC>({source, flags},
-                                                           feedback_source));
+  SetAccumulator(BuildCallBuiltin<Builtin::kCloneObjectIC>(
+      {source, flags, GetFeedbackSlot(slot), GetConstant(feedback())}));
 }
 
 MAGLEV_UNIMPLEMENTED_BYTECODE(GetTemplateObject)

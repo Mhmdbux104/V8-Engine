@@ -21,6 +21,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/objects/smi.h"
+#include "src/objects/tagged-index.h"
 #include "src/roots/roots.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone.h"
@@ -114,7 +115,8 @@ class CompactInterpreterFrameState;
   V(Float64Constant)                \
   V(Int32Constant)                  \
   V(RootConstant)                   \
-  V(SmiConstant)
+  V(SmiConstant)                    \
+  V(TaggedIndexConstant)
 
 #define VALUE_NODE_LIST(V)        \
   V(Call)                         \
@@ -1924,6 +1926,33 @@ class SmiConstant : public FixedInputValueNodeT<0, SmiConstant> {
   const Smi value_;
 };
 
+class TaggedIndexConstant
+    : public FixedInputValueNodeT<0, TaggedIndexConstant> {
+  using Base = FixedInputValueNodeT<0, TaggedIndexConstant>;
+
+ public:
+  using OutputRegister = Register;
+
+  explicit TaggedIndexConstant(uint64_t bitfield, TaggedIndex value)
+      : Base(bitfield), value_(value) {}
+
+  TaggedIndex value() const { return value_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  void DoLoadToRegister(MaglevCodeGenState*, OutputRegister);
+  Handle<Object> DoReify(LocalIsolate* isolate);
+
+  bool ToBoolean(LocalIsolate* local_isolate) const {
+    return value_ != TaggedIndex::FromIntptr(0);
+  }
+
+ private:
+  const TaggedIndex value_;
+};
+
 class Constant : public FixedInputValueNodeT<0, Constant> {
   using Base = FixedInputValueNodeT<0, Constant>;
 
@@ -2994,30 +3023,20 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   // This is an overestimation, since some builtins might not call JS code.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  bool has_feedback() const { return feedback_.has_value(); }
-  compiler::FeedbackSource feedback() const {
-    DCHECK(has_feedback());
-    return feedback_.value();
-  }
-  FeedbackSlotType slot_type() const {
-    DCHECK(has_feedback());
-    return slot_type_;
-  }
-  void set_feedback(compiler::FeedbackSource& feedback,
-                    FeedbackSlotType slot_type) {
-    feedback_ = feedback;
-    slot_type_ = slot_type;
-  }
-
   Builtin builtin() const { return builtin_; }
 
-  int num_args(bool has_context) const {
-    DCHECK_EQ(
-        has_context,
-        Builtins::CallInterfaceDescriptorFor(builtin_).HasContextParameter());
+  int num_args() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    bool has_context = descriptor.HasContextParameter();
     int extra_input_count = has_context ? 1 : 0;
     return input_count() - extra_input_count;
   }
+
+  int num_args_on_register() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    return descriptor.GetRegisterParameterCount();
+  }
+
   void set_arg(int i, ValueNode* node) { set_input(i, node); }
 
   void AllocateVreg(MaglevVregAllocationState*);
@@ -3026,8 +3045,6 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
 
  private:
   Builtin builtin_;
-  base::Optional<compiler::FeedbackSource> feedback_;
-  FeedbackSlotType slot_type_ = kTaggedIndex;
 };
 
 class CallRuntime : public ValueNodeT<CallRuntime> {

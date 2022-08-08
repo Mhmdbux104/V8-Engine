@@ -733,6 +733,23 @@ void SmiConstant::PrintParams(std::ostream& os,
   os << "(" << value() << ")";
 }
 
+void TaggedIndexConstant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  DefineAsConstant(vreg_state, this);
+}
+void TaggedIndexConstant::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                       const ProcessingState& state) {}
+Handle<Object> TaggedIndexConstant::DoReify(LocalIsolate* isolate) {
+  return handle(value_, isolate);
+}
+void TaggedIndexConstant::DoLoadToRegister(MaglevCodeGenState* code_gen_state,
+                                           Register reg) {
+  __ Move(reg, value().ptr());
+}
+void TaggedIndexConstant::PrintParams(std::ostream& os,
+                                      MaglevGraphLabeller*) const {
+  os << "(" << value() << ")";
+}
+
 void Float64Constant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -2664,14 +2681,14 @@ void Construct::GenerateCode(MaglevCodeGenState* code_gen_state,
 }
 
 void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
-  // TODO(v8:7700): Support stack arguments.
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
   bool has_context = descriptor.HasContextParameter();
-  DCHECK_EQ(descriptor.GetRegisterParameterCount(),
-            num_args(has_context) + (has_feedback() ? 2 : 0));
   int i = 0;
-  for (; i < num_args(has_context); i++) {
+  for (; i < num_args_on_register(); i++) {
     UseFixed(input(i), descriptor.GetRegisterParameter(i));
+  }
+  for (; i < num_args(); i++) {
+    UseAny(input(i));
   }
   if (has_context) {
     UseFixed(input(i), kContextRegister);
@@ -2679,23 +2696,21 @@ void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DCHECK_EQ(descriptor.GetReturnCount(), 1);
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
+
 void CallBuiltin::GenerateCode(MaglevCodeGenState* code_gen_state,
                                const ProcessingState& state) {
-  if (has_feedback()) {
-    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-    int slot_index = num_args(descriptor.HasContextParameter());
-    int vector_index = slot_index + 1;
-    switch (slot_type()) {
-      case kTaggedIndex:
-        __ Move(descriptor.GetRegisterParameter(slot_index),
-                TaggedIndex::FromIntptr(feedback().index()));
-        break;
-      case kSmi:
-        __ Move(descriptor.GetRegisterParameter(slot_index),
-                Smi::FromInt(feedback().index()));
-        break;
+  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+
+  // Handle the parameters passed by stack.
+  if (descriptor.GetStackArgumentOrder() == StackArgumentOrder::kJS) {
+    for (int i = num_args() - 1; i >= num_args_on_register(); --i) {
+      PushInput(code_gen_state, input(i));
     }
-    __ Move(descriptor.GetRegisterParameter(vector_index), feedback().vector);
+  } else {
+    DCHECK_EQ(descriptor.GetStackArgumentOrder(), StackArgumentOrder::kDefault);
+    for (int i = num_args_on_register(); i < num_args(); ++i) {
+      PushInput(code_gen_state, input(i));
+    }
   }
   __ CallBuiltin(builtin());
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());

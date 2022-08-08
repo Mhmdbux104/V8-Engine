@@ -98,6 +98,7 @@ class MaglevGraphVerifier {
       case Opcode::kRegisterInput:
       case Opcode::kRootConstant:
       case Opcode::kSmiConstant:
+      case Opcode::kTaggedIndexConstant:
       case Opcode::kIncreaseInterruptBudget:
       case Opcode::kReduceInterruptBudget:
         // No input.
@@ -274,10 +275,21 @@ class MaglevGraphVerifier {
                             ValueRepresentation::kTagged);
           count--;
         }
-        // Check rest of the inputs.
-        for (int i = 0; i < count; ++i) {
+        int i = 0;
+        DCHECK_GE(count, descriptor.GetParameterCount());
+        // Check the rest of inputs.
+        for (; i < descriptor.GetParameterCount(); ++i) {
           MachineType type = descriptor.GetParameterType(i);
           CheckValueInputIs(call_builtin, i, ToValueRepresentation(type));
+        }
+        if (descriptor.AllowVarArgs()) {
+          // Check var args of the inputs.
+          for (; i < call_builtin->num_args(); ++i) {
+            CheckValueInputIs(call_builtin, i,
+                              ToValueRepresentation(MachineType::AnyTagged()));
+          }
+        } else {
+          DCHECK_EQ(count, descriptor.GetParameterCount());
         }
         break;
       }
