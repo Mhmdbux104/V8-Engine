@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c690f8_f5dce1eb",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-08-08T07:25:46Z",
+      "side": 1,
+      "message": "\u0027riscv32\u0027 should be added to this comment line, too.",
+      "revId": "b2c0cea992880cccfbe88d452afa74efe560249e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
