@@ -52,6 +52,24 @@
       "parentUuid": "c4da0e36_5cc30027",
       "revId": "fcd72e10ef2fc749d0b2893323ffeaf7859a803f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80116cee_0bb3e90e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-09T09:07:36Z",
+      "side": 1,
+      "message": "Exactly like this.",
+      "parentUuid": "22b35b0c_f18523bf",
+      "revId": "fcd72e10ef2fc749d0b2893323ffeaf7859a803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
