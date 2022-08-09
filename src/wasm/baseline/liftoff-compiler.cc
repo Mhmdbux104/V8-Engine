@@ -1795,6 +1795,27 @@ class LiftoffCompiler {
         __ PushRegister(kI32, dst);
         return;
       }
+      case kExprExternInternalize:
+        if (!FLAG_wasm_gc_js_interop) {
+          LiftoffRegList pinned;
+          // Load native context.
+          LiftoffRegister context_reg =
+              pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+          LOAD_TAGGED_PTR_INSTANCE_FIELD(context_reg.gp(), NativeContext,
+                                         pinned);
+          // Call builtin::WasmExterninternalize.
+          LiftoffAssembler::VarState wrapper_obj =
+              __ cache_state()->stack_state.back();
+          __ cache_state()->stack_state.pop_back();
+          LiftoffAssembler::VarState context(kPointerKind, context_reg, 0);
+
+          CallRuntimeStub(
+              WasmCode::kWasmExternInternalize,
+              MakeSig::Returns(kPointerKind).Params(kPointerKind, kPointerKind),
+              {wrapper_obj, context}, kNoSourcePosition);
+          __ PushRegister(kRefNull, LiftoffRegister(kReturnRegister0));
+        }
+        return;
       default:
         UNREACHABLE();
     }
