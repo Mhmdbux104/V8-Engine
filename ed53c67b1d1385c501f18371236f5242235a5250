@@ -16,6 +16,63 @@
       "message": "PTAL\nI try to switch name of timezone to use Handle\u003cString\u003e but there are some complicated issue with parser changes and I will put that change into a different cl.",
       "revId": "ed53c67b1d1385c501f18371236f5242235a5250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c1ad20_231877fa",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-09T02:18:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t !undefined imply it\u0027s a string already?",
+      "range": {
+        "startLine": 2667,
+        "startChar": 43,
+        "endLine": 2667,
+        "endChar": 73
+      },
+      "revId": "ed53c67b1d1385c501f18371236f5242235a5250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67bdcb7_1801074c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6706,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-09T02:18:35Z",
+      "side": 1,
+      "message": "I think it\u0027d be reasonable to leave this function alone, since the \"null handle counts as undefined\" contract is completely contained to the local scope. Was there a particular reason you thought this should change now?",
+      "revId": "ed53c67b1d1385c501f18371236f5242235a5250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1572f5c_5f74fdd2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16143,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-09T02:18:35Z",
+      "side": 1,
+      "message": "This DCHECK feels redundant with the one just above.",
+      "revId": "ed53c67b1d1385c501f18371236f5242235a5250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
