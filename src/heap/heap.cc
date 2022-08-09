@@ -1724,7 +1724,8 @@ void Heap::ReportExternalMemoryPressure() {
     // Extend the gc callback flags with external memory flags.
     current_gc_callback_flags_ = static_cast<GCCallbackFlags>(
         current_gc_callback_flags_ | kGCCallbackFlagsForExternalMemory);
-    incremental_marking()->AdvanceWithDeadline(deadline, StepOrigin::kV8);
+    incremental_marking()->AdvanceWithDeadline(deadline,
+                                               StepOrigin::kAllocationObserver);
   }
 }
 
