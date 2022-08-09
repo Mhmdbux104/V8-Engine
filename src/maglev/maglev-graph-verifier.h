@@ -274,9 +274,23 @@ class MaglevGraphVerifier {
                             ValueRepresentation::kTagged);
           count--;
         }
-        // Check rest of the inputs.
-        for (int i = 0; i < count; ++i) {
-          MachineType type = descriptor.GetParameterType(i);
+
+        // all_input_count includes the feedback slot and vector parameters we
+        // manually pass if the node has feedback.
+        int all_input_count = count + (call_builtin->has_feedback() ? 2 : 0);
+        int i = 0;
+        if (descriptor.AllowVarArgs()) {
+          DCHECK_GE(all_input_count, descriptor.GetParameterCount());
+        } else {
+          DCHECK_EQ(all_input_count, descriptor.GetParameterCount());
+        }
+        // Check the rest of inputs.
+        // NOTE: we don't need to check the type of feedback slot and vector we
+        // manually pass.
+        for (; i < count; ++i) {
+          MachineType type = i < descriptor.GetParameterCount()
+                                 ? descriptor.GetParameterType(i)
+                                 : MachineType::AnyTagged();
           CheckValueInputIs(call_builtin, i, ToValueRepresentation(type));
         }
         break;
