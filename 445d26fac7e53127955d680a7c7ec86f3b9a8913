@@ -22,6 +22,30 @@
       },
       "revId": "445d26fac7e53127955d680a7c7ec86f3b9a8913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71413cb_53bce2f9",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 0,
+      "message": "Found an alternative way.",
+      "parentUuid": "8928a24b_d33a4c26",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 36
+      },
+      "revId": "445d26fac7e53127955d680a7c7ec86f3b9a8913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

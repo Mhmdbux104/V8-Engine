@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27695a4_d2de7c61",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "moved",
+      "parentUuid": "0b754945_6784df48",
+      "range": {
+        "startLine": 6,
+        "startChar": 37,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a46efeb_1412750a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T10:50:41Z",
       "side": 1,
       "message": "nit: context.context sounds like one of the things should get a more specific name...",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ae2b41_d22cb7df",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a46efeb_1412750a",
       "range": {
         "startLine": 22,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f9f1d4_ad60a01b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cdd0df_e99cb24b",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 44
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2cf0025_a583a295",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-28T10:50:41Z",
       "side": 1,
       "message": "What about abort? E.g. I think abort is called when an interrupt of sigterm signal is caught. It should shut down everything. E.g. break in the loop below in \"results\".",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 33
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0022a059_2a924257",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "I implemented abort for single threaded",
+      "parentUuid": "c2cf0025_a583a295",
       "range": {
         "startLine": 348,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c954940d_0e441cd6",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "removed the unnecessary implementation",
+      "parentUuid": "5703d1fe_265e17f5",
+      "range": {
+        "startLine": 350,
+        "startChar": 16,
+        "endLine": 350,
+        "endChar": 33
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a52358b6_26320323",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-28T10:50:41Z",
       "side": 1,
       "message": "This should be initialized in __init__",
+      "range": {
+        "startLine": 351,
+        "startChar": 3,
+        "endLine": 351,
+        "endChar": 23
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf38b933_6ad5ce63",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52358b6_26320323",
       "range": {
         "startLine": 351,
         "startChar": 3,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb4f3dd_cc03e9b6",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0295f6a3_a31d8c6c",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 31
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35aaf49c_6a2de5b6",
@@ -179,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ad12f2_92c8fa4c",
+        "filename": "tools/testrunner/local/pool_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "this is implicitly tested in StandardRunnerTest.testWithFakeContext",
+      "parentUuid": "35aaf49c_6a2de5b6",
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "717a950c_d5508da7",
@@ -192,6 +378,30 @@
       "writtenOn": "2022-07-28T10:50:41Z",
       "side": 1,
       "message": "Don\u0027t forget to also include numfuzz trybots. You could make it a standard to include them via CL description and let them block the CL. This would make it clear that they are tested.",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 27
+      },
+      "revId": "c1957d93aa0505f90168b8a21224e3a64b47e9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d275aa73_49fae76c",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-09T10:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717a950c_d5508da7",
       "range": {
         "startLine": 154,
         "startChar": 15,
