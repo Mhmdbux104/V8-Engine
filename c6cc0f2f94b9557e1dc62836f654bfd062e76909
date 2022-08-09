@@ -111,6 +111,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d65e05b_32490374",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T14:32:56Z",
+      "side": 1,
+      "message": "Fair, I also want TSAN support, but not yet clear to me that proper support is possible.\n\nThat fence only protects allocation, since there\u0027s no general ordering guarantees for non-Atomic property sets and gets on shared structs. So proper TSAN support means that buggy shared struct property accesses in JS code should be reported, but access on internal VM state (like the PropertyArray itself) should not be.\n\nHaving a global acq/rel store/load pair on every shared struct property access would mask actual bugs in user code, while not having it would have false positives.\n\nHmm... need to think more about how to support.",
+      "parentUuid": "6912d7dc_da067cbe",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
