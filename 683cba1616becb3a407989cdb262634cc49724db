@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0047f1fa_ffd6e801",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T17:29:52Z",
+      "side": 1,
+      "message": "Yes this is more in case if we would ever add another StepOrigin.",
+      "parentUuid": "15c85422_560803a8",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "683cba1616becb3a407989cdb262634cc49724db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04cf93e_51325508",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-09T17:18:26Z",
       "side": 1,
       "message": "Let\u0027s snaptshot the time only once in case we are running with tracing.",
+      "range": {
+        "startLine": 586,
+        "startChar": 14,
+        "endLine": 586,
+        "endChar": 45
+      },
+      "revId": "683cba1616becb3a407989cdb262634cc49724db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536682d7_435f05b3",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T17:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04cf93e_51325508",
       "range": {
         "startLine": 586,
         "startChar": 14,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c0b05f_8170ed50",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T17:29:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1718f04_a92ec22f",
+      "range": {
+        "startLine": 598,
+        "startChar": 25,
+        "endLine": 598,
+        "endChar": 49
+      },
+      "revId": "683cba1616becb3a407989cdb262634cc49724db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a13d7f_600a04fb",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-08-09T17:18:26Z",
       "side": 1,
       "message": "Stale unused code.",
+      "range": {
+        "startLine": 642,
+        "startChar": 25,
+        "endLine": 642,
+        "endChar": 53
+      },
+      "revId": "683cba1616becb3a407989cdb262634cc49724db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b33856_5e98877a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T17:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a13d7f_600a04fb",
       "range": {
         "startLine": 642,
         "startChar": 25,
