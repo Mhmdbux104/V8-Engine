@@ -8,11 +8,13 @@
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/remembered-set.h"
 
 namespace v8 {
 namespace internal {
 
-bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
+bool MarkingBarrier::MarkValue(HeapObject host, Address slot_address,
+                               HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
   DCHECK(is_activated_);
   DCHECK(!marking_state_.IsImpossible(value));
@@ -30,6 +32,19 @@ bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   }
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(value);
   if (is_shared_heap_ != target_page->InSharedHeap()) return false;
+
+  if (is_minor_) {
+    if (!Heap::InYoungGeneration(value)) {
+      return false;
+    } else if (!Heap::InYoungGeneration(host)) {
+      if (heap_->InOldSpace(host)) {  // Excludes code etc.
+        RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+            MemoryChunk::FromHeapObject(host), slot_address);
+      }
+      return false;
+    }
+  }
+
   if (WhiteToGreyAndPush(value)) {
     if (is_main_thread_barrier_) {
       incremental_marking_->RestartIfNotMarking();
@@ -50,7 +65,7 @@ inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
     HeapObject heap_object;
     // Mark both, weak and strong edges.
     if (object.GetHeapObject(isolate, &heap_object)) {
-      if (MarkValue(host, heap_object) && is_compacting_) {
+      if (MarkValue(host, slot.address(), heap_object) && is_compacting_) {
         collector_->RecordSlot(host, HeapObjectSlot(slot), heap_object);
       }
     }
@@ -59,7 +74,7 @@ inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
 
 bool MarkingBarrier::WhiteToGreyAndPush(HeapObject obj) {
   if (marking_state_.WhiteToGrey(obj)) {
-    worklist_.Push(obj);
+    current_worklist_->Push(obj);
     return true;
   }
   return false;
