@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cddf7eb_50fcc99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-09T07:51:32Z",
+      "side": 1,
+      "message": "Hi Jakob, terminating from another thread is changed to terminating from the current thread in the tests. Can you take a look at it?",
+      "revId": "6c8a6d672a024dc1b0a232f28187b1ea887838f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
