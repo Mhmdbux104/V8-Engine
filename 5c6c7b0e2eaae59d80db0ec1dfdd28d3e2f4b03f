@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07da79f8_f458b9bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-09T12:50:01Z",
+      "side": 1,
+      "message": "Was something fixed? Did you locally test the future variant on this CL?",
+      "revId": "5c6c7b0e2eaae59d80db0ec1dfdd28d3e2f4b03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
