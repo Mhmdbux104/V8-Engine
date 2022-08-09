@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddf84e5_a5326065",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-09T15:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3824e7ea_7177b97f",
+      "range": {
+        "startLine": 152,
+        "startChar": 33,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "556d624a7397cc6bb23adc768bd93527e48c745c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf830f7b_e419013e",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-08-09T13:51:21Z",
       "side": 1,
       "message": "We added exactly one pointer-sized filler object, so I\u0027d expect that we can align the pointer by adding the size of a compressed pointer? Also, could we `static_assert` that the the alignment is exactly two compressed pointer sizes?",
+      "range": {
+        "startLine": 154,
+        "startChar": 28,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "556d624a7397cc6bb23adc768bd93527e48c745c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34c4b58_2f9c071c",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-09T15:46:45Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027ve simplified the alignment logic.",
+      "parentUuid": "cf830f7b_e419013e",
       "range": {
         "startLine": 154,
         "startChar": 28,
