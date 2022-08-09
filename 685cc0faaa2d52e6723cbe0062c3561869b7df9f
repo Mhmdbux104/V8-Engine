@@ -284,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64ea3f11_5076f2e4",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T10:37:36Z",
+      "side": 1,
+      "message": "That\u0027s exactly the issue. The node defined in one block must not be used outside the block.",
+      "parentUuid": "db8732f1_bd53c078",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b63dd64_8c926f71",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
