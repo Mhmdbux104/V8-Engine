@@ -417,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050bf246_bacff3f9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T16:26:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87185082_658f3b05",
+      "range": {
+        "startLine": 1828,
+        "startChar": 35,
+        "endLine": 1828,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671eda13_d18df975",
@@ -454,6 +478,30 @@
       "side": 1,
       "message": "StopCycle will be called via StopYoungCycleIfNeeded at the end of the atomic pause.\n\nWe also need to call it when MajorMC is run on allocation failure, to clean up incremental MinorMC. I moved the StopCycle-call marked by your comment there.\n\nI\u0027d prefer to keep using StopCycle in this situation, because StopYoungCycleIfNeeded requires the state to be Event::State::SWEEPING, which is set by GCTracer::StopAtomicPause, which we\u0027re not doing in this case. So it would require more changes, and I think StopCycle alone is cleaner.",
       "parentUuid": "671eda13_d18df975",
+      "range": {
+        "startLine": 2070,
+        "startChar": 36,
+        "endLine": 2070,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4a9513_2ce80d61",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T16:26:15Z",
+      "side": 1,
+      "message": "For cancelling MinorMC when we need a major GC we would need a new CancelCycle method. StopCycle calls ReportYoungCycleToRecorder or ReportFullCycleToRecorder which assume a cycle is finished and report statistics about the cycle (which we probably don\u0027t want to do when cancelling a cycle).",
+      "parentUuid": "f62bb414_c6c0f95f",
       "range": {
         "startLine": 2070,
         "startChar": 36,
