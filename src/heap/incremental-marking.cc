@@ -5,6 +5,7 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/concurrent-marking.h"
@@ -52,6 +53,7 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
 IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
     : heap_(heap),
       collector_(heap->mark_compact_collector()),
+      minor_collector_(heap->minor_mark_compact_collector()),
       weak_objects_(weak_objects),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold),
@@ -122,7 +124,14 @@ bool IncrementalMarking::IsBelowActivationThresholds() const {
          heap_->EmbedderSizeOfObjects() <= kEmbedderActivationThreshold;
 }
 
-void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
+void IncrementalMarking::Start(GarbageCollector garbage_collector,
+                               GarbageCollectionReason gc_reason) {
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    is_minor_ = false;
+  } else {
+    is_minor_ = true;
+  }
+
   DCHECK(!collector_->sweeping_in_progress());
   DCHECK(!heap_->IsShared());
 
@@ -172,11 +181,19 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
 
-  StartMarking();
+  if (is_minor()) {
+    StartMarkingMinor();
+  }
 
-  heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
-                                           &new_generation_observer_);
-  incremental_marking_job()->Start(heap_);
+  if (!is_minor()) {
+    StartMarkingMajor();
+    heap_->AddAllocationObserversToAllSpaces(
+        &old_generation_observer_,
+        &new_generation_observer_);  // need to add this later for minormc.
+                                     // IncrementalMarking::Stop() removes the
+                                     // observers again.
+    incremental_marking_job()->Start(heap_);
+  }
 }
 
 bool IncrementalMarking::WhiteToGreyAndPush(HeapObject obj) {
@@ -216,9 +233,16 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
 
     if (heap_object.InSharedHeap()) return;
 
-    if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
-      if (V8_UNLIKELY(FLAG_track_retaining_path)) {
-        heap_->AddRetainingRoot(root, heap_object);
+    if (!incremental_marking_->is_minor() ||
+        Heap::InYoungGeneration(
+            heap_object)) {  // Do not mark non-young objects for incremental
+                             // MinorMC, similar to
+                             // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact-inl.h;drc=ddce2fc4e67fd4500d29cbe5f4993b3fb8e4e2ba;l=43
+                             // .
+      if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
+        if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+          heap_->AddRetainingRoot(root, heap_object);
+        }
       }
     }
   }
@@ -227,20 +251,36 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
   IncrementalMarking* const incremental_marking_;
 };
 
+base::EnumSet<SkipRoot> IncrementalMarking::GetEnumSet() {
+  if (!is_minor()) {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack, SkipRoot::kMainThreadHandles, SkipRoot::kWeak};
+  } else {
+    return base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable,
+                                   SkipRoot::kGlobalHandles,
+                                   SkipRoot::kOldGeneration};
+    /*
+  return base::EnumSet<SkipRoot>{
+      SkipRoot::kStack,         SkipRoot::kMainThreadHandles,
+      SkipRoot::kWeak,          SkipRoot::kExternalStringTable,
+      SkipRoot::kGlobalHandles, SkipRoot::kOldGeneration,
+      SkipRoot::kUnserializable};  // not sure about that
+    */
+  }
+}
+
 void IncrementalMarking::MarkRoots() {
   IncrementalMarkingRootMarkingVisitor visitor(heap_);
   CodePageHeaderModificationScope rwx_write_scope(
       "Marking of builtins table entries require write access to Code page "
       "header");
-  heap_->IterateRoots(
-      &visitor,
-      base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kMainThreadHandles,
-                              SkipRoot::kWeak});
+  heap_->IterateRoots(&visitor, GetEnumSet());
 }
 
 void IncrementalMarking::MarkRootsForTesting() { MarkRoots(); }
 
-void IncrementalMarking::StartMarking() {
+void IncrementalMarking::StartMarkingMajor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMajor()>\n");
   if (heap_->isolate()->serializer_enabled()) {
     // Black allocation currently starts when we start incremental marking,
     // but we cannot enable black allocation while deserializing. Hence, we
@@ -274,7 +314,7 @@ void IncrementalMarking::StartMarking() {
 
   SetState(MARKING);
 
-  MarkingBarrier::ActivateAll(heap(), is_compacting_);
+  MarkingBarrier::ActivateAll(heap(), is_compacting_, false);
   GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
@@ -287,7 +327,7 @@ void IncrementalMarking::StartMarking() {
   }
 
   if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
-    heap_->concurrent_marking()->ScheduleJob();
+    heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
   // Ready to start incremental marking.
@@ -304,6 +344,57 @@ void IncrementalMarking::StartMarking() {
   }
 
   heap_->InvokeIncrementalMarkingEpilogueCallbacks();
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMajor()>\n");
+}
+
+void IncrementalMarking::StartMarkingMinor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMinor()>\n");
+  // Removed serializer_enabled() check because we don't do black allocation.
+
+  if (FLAG_trace_incremental_marking) {
+    heap()->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] (MinorMC) Start marking\n");
+  }
+
+  heap_->InvokeIncrementalMarkingPrologueCallbacks();  // not sure if required
+
+  minor_collector_->StartMarking();
+
+  SetState(MARKING);
+
+  MarkingBarrier::ActivateAll(heap(), false, true);
+  GlobalHandles::EnableMarkingBarrier(heap()->isolate());
+  heap_->isolate()
+      ->compilation_cache()
+      ->MarkCompactPrologue();  // not sure if required
+
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
+    // We might need to mark roots like Stop-The-World MinorMC does, i.e. give
+    // global handles a special treatment?
+    // (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l=6040;drc=ddce2fc4e67fd4500d29cbe5f4993b3fb8e4e2ba).
+    MarkRoots();
+  }
+
+  // TODO(v8:13012): Add concurrent marking scheduling.
+  // if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
+  //   heap_->concurrent_marking()->ScheduleJob();
+  // }
+
+  if (FLAG_trace_incremental_marking) {
+    heap()->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] (MinorMC) Running\n");
+  }
+
+  heap_->InvokeIncrementalMarkingEpilogueCallbacks();  // not sure if required
+
+  TryMarkingComplete(StepOrigin::kV8);
+
+  local_marking_worklists()
+      ->Publish();  // Concurrent marking should take care of this once it is
+                    // implemented. Root marking puts items into
+                    // local_marking_worklists().
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMinor()>\n");
 }
 
 void IncrementalMarking::StartBlackAllocation() {
@@ -500,12 +591,14 @@ bool IncrementalMarking::Stop() {
         std::max(0, old_generation_size_mb - old_generation_limit_mb));
   }
 
-  for (SpaceIterator it(heap_); it.HasNext();) {
-    Space* space = it.Next();
-    if (space == heap_->new_space()) {
-      space->RemoveAllocationObserver(&new_generation_observer_);
-    } else {
-      space->RemoveAllocationObserver(&old_generation_observer_);
+  if (!is_minor()) {  // later should be done also for minormc
+    for (SpaceIterator it(heap_); it.HasNext();) {
+      Space* space = it.Next();
+      if (space == heap_->new_space()) {
+        space->RemoveAllocationObserver(&new_generation_observer_);
+      } else {
+        space->RemoveAllocationObserver(&old_generation_observer_);
+      }
     }
   }
 
@@ -845,7 +938,8 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
     }
     if (FLAG_concurrent_marking) {
       local_marking_worklists()->ShareWork();
-      heap_->concurrent_marking()->RescheduleJobIfNeeded();
+      heap_->concurrent_marking()->RescheduleJobIfNeeded(
+          GarbageCollector::MARK_COMPACTOR);
     }
   }
   if (state_ == MARKING) {

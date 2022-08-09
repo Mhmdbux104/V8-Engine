@@ -621,6 +621,7 @@ void MarkCompactCollector::StartMarking() {
 }
 
 void MarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "<MarkCompactCollector::CollectGarbage()>\n");
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
@@ -634,6 +635,7 @@ void MarkCompactCollector::CollectGarbage() {
   Sweep();
   Evacuate();
   Finish();
+  fprintf(stderr, "</MarkCompactCollector::CollectGarbage()>\n");
 }
 
 #ifdef VERIFY_HEAP
@@ -2451,7 +2453,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
       "Marking of Code objects require write access to Code page headers");
   if (parallel_marking_)
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
-        TaskPriority::kUserBlocking);
+        GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
   while (local_marking_worklists()->Pop(&object) ||
          local_marking_worklists()->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
@@ -2692,7 +2694,7 @@ void MarkCompactCollector::MarkLiveObjects() {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_FULL_CLOSURE_PARALLEL);
     parallel_marking_ = true;
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
-        TaskPriority::kUserBlocking);
+        GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
     MarkTransitiveClosure();
     {
       TRACE_GC(heap()->tracer(),
@@ -6161,7 +6163,24 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   DCHECK_NOT_NULL(local_marking_worklists_);
   DCHECK_NOT_NULL(main_marking_visitor_);
 
+  // Works: !IsEmpty() when incremental MinorMC was scheduled before.
+  // fprintf(stderr,
+  //        "MinorMarkCompactCollector::MarkLiveObjects: "
+  //        "local_marking_worklists_->IsEmpty(): %d\n",
+  //        local_marking_worklists_->IsEmpty());
+
   PostponeInterruptsScope postpone(isolate());
+
+  bool was_marked_incrementally = false;
+  {
+    TRACE_GC(heap()->tracer(),
+             GCTracer::Scope::MC_MARK_FINISH_INCREMENTAL);  // To-Do: different
+                                                            // event name
+    if (heap_->incremental_marking()->Stop()) {
+      MarkingBarrier::PublishAll(heap());
+      was_marked_incrementally = true;
+    }
+  }
 
   RootMarkingVisitor root_visitor(this);
 
@@ -6182,6 +6201,11 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (FLAG_minor_mc_trace_fragmentation) {
     TraceFragmentation();
+  }
+
+  if (was_marked_incrementally) {
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 

@@ -23,11 +23,11 @@ class MarkingBarrier {
   explicit MarkingBarrier(LocalHeap*);
   ~MarkingBarrier();
 
-  void Activate(bool is_compacting);
+  void Activate(bool is_compacting, bool is_minor);
   void Deactivate();
   void Publish();
 
-  static void ActivateAll(Heap* heap, bool is_compacting);
+  static void ActivateAll(Heap* heap, bool is_compacting, bool is_minor);
   static void DeactivateAll(Heap* heap);
   V8_EXPORT_PRIVATE static void PublishAll(Heap* heap);
 
@@ -40,7 +40,8 @@ class MarkingBarrier {
   void WriteWithoutHost(HeapObject value);
 
   // Returns true if the slot needs to be recorded.
-  inline bool MarkValue(HeapObject host, HeapObject value);
+  inline bool MarkValue(HeapObject host, HeapObjectSlot slot_address,
+                        HeapObject value);
 
  private:
   inline bool WhiteToGreyAndPush(HeapObject value);
@@ -60,14 +61,18 @@ class MarkingBarrier {
 
   Heap* heap_;
   MarkCompactCollector* collector_;
+  MinorMarkCompactCollector* minor_collector_;
   IncrementalMarking* incremental_marking_;
   MarkingWorklist::Local worklist_;
+  MarkingWorklist::Local minor_worklist_;
+  MarkingWorklist::Local* current_worklist_;
   MarkingState marking_state_;
   std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
                      MemoryChunk::Hasher>
       typed_slots_map_;
   bool is_compacting_ = false;
   bool is_activated_ = false;
+  bool is_minor_ = false;
   bool is_main_thread_barrier_;
   bool is_shared_heap_;
 };
