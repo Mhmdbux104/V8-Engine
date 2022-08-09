@@ -1117,7 +1117,12 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       AddNewNode<GetKeyedGeneric>({context, object, key}, feedback_source));
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(LdaModuleVariable)
+void MaglevGraphBuilder::VisitLdaModuleVariable() {
+  int cell_index = iterator_.GetImmediateOperand(0);
+  int depth = iterator_.GetUnsignedImmediateOperand(1);
+  SetAccumulator(AddNewNode<LdaModule>({GetContext()}, cell_index, depth));
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(StaModuleVariable)
 
 bool MaglevGraphBuilder::TryBuildMonomorphicStoreFromSmiHandler(
