@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a407aa4d_02844982",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T10:07:49Z",
+      "side": 1,
+      "message": "Maybe\n  if ((target_is_builtin \u0026\u0026 options().builtin_calls_as_table_load) ||",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89900fc4_ce3e8d40",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T10:07:49Z",
+      "side": 1,
+      "message": "Please fix the indentation of this block (there was a block around this code).",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3768ec3f_c8caa177",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T10:07:49Z",
+      "side": 1,
+      "message": "Ditto indentation.",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
