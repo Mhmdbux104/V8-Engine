@@ -34,6 +34,24 @@
       "parentUuid": "07da79f8_f458b9bd",
       "revId": "5c6c7b0e2eaae59d80db0ec1dfdd28d3e2f4b03f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d12116_d9cf1acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-09T13:06:58Z",
+      "side": 1,
+      "message": "Ack, thanks, you can just switch this back to \"WIP\" then.\nUsually when I click \"Reland\" I can choose whether to notify reviewers or not. To be fair, I was not noticed until Tobias reviewed, so maybe he triggered it.",
+      "parentUuid": "64bc5372_3dc5d074",
+      "revId": "5c6c7b0e2eaae59d80db0ec1dfdd28d3e2f4b03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
