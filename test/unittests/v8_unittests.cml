@@ -1,0 +1,84 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        binary: "unittests",
+        runner: "elf_test_ambient_exec_runner",
+    },
+    capabilities: [
+        { protocol: "fuchsia.test.Suite" },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.test.Suite",
+            from: "self",
+        },
+    ],
+    facets: {
+        "fuchsia.test": {
+            type: "chromium",
+        },
+    },
+    children: [
+        {
+            name: "intl_property_manager",
+            url: "fuchsia-pkg://fuchsia.com/intl_property_manager#meta/intl_property_manager.cm"
+        },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.accessibility.semantics.SemanticsManager",
+                "fuchsia.camera3.DeviceWatcher",
+                "fuchsia.device.NameProvider",
+                "fuchsia.fonts.Provider",
+                "fuchsia.kernel.VmexResource",
+                "fuchsia.logger.Log",
+                "fuchsia.media.Audio",
+                "fuchsia.media.SessionAudioConsumerFactory",
+                "fuchsia.media.drm.Widevine",
+                "fuchsia.mediacodec.CodecFactory",
+                "fuchsia.memorypressure.Provider",
+                "fuchsia.net.NameLookup",
+                "fuchsia.net.interfaces.State",
+                "fuchsia.posix.socket.Provider",
+                "fuchsia.process.Launcher",
+                "fuchsia.sysmem.Allocator",
+                "fuchsia.ui.input.ImeService",
+                "fuchsia.ui.input.ImeVisibilityService",
+                "fuchsia.ui.scenic.Scenic",
+                "fuchsia.ui.policy.Presenter",
+                "fuchsia.vulkan.loader.Loader",
+                "fuchsia.web.ContextProvider",
+
+                // TODO: move to CFv2 protocols
+                "fuchsia.sys.Environment",
+                "fuchsia.sys.Launcher",
+                "fuchsia.sys.Loader",
+            ],
+        },
+		{
+		    protocol: "fuchsia.intl.PropertyProvider",
+		    from: "#intl_property_manager",
+		},
+        {
+            storage: "data",
+            path: "/data",
+        },
+        {
+            storage: "tmp",
+            path: "/tmp",
+        },
+        // TODO(dgonyeo): this doesn't go anywhere, but the log about the failed
+        // route lets us know when a test tried to use this.
+        {
+            directory: "dev",
+            rights: [ "rw*" ],
+            path: "/dev",
+        },
+    ],
+}
