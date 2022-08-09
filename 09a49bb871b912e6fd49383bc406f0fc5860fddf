@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db79f078_943e7a9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-09T15:27:03Z",
+      "side": 1,
+      "message": "PKU is enabled though, and that\u0027s tested in the same test.\nAnyway, disabling lazy compilation in this test is fine.",
+      "range": {
+        "startLine": 10,
+        "startChar": 53,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "09a49bb871b912e6fd49383bc406f0fc5860fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93637ff3_e04b3a31",
