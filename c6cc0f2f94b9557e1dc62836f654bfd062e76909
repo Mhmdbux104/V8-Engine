@@ -63,6 +63,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73d52e5_470f139c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T14:04:20Z",
+      "side": 1,
+      "message": "I guess I know part of the answer to my own question, which is that we can call out to C++ helpers that performs relaxed, acq/rel, or whatever atomic accesses from generated code.",
+      "parentUuid": "b69f55f1_f7d32887",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
