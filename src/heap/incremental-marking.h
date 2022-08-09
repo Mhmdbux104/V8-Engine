@@ -21,7 +21,8 @@ class Map;
 class Object;
 class PagedSpace;
 
-enum class StepOrigin { kV8, kTask };
+enum class StepOrigin { kAllocationObserver, kTask };
+
 enum class StepResult {
   kNoImmediateWork,
   kMoreWorkRemaining,
@@ -93,7 +94,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool IsMarking() const { return state() >= MARKING; }
   bool IsComplete() const { return state() == COMPLETE; }
 
-  bool CollectionRequested() const { return collection_requested_; }
+  bool CollectionRequested() const {
+    return collection_requested_via_stack_guard_;
+  }
 
   bool CanBeStarted() const;
 
@@ -197,6 +200,16 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
   void TryMarkingComplete(StepOrigin step_origin);
+  void MarkingComplete();
+
+  static bool CanCallerCompleteImmediately(StepOrigin);
+
+  bool CanDelayStackGuard();
+  bool TryDelayStackGuard();
+  bool ReachedDelayLimit();
+  bool TrySetupStackGuardDelay();
+  void ArmStackGuard();
+
   void MarkRoots();
 
   void AdvanceOnAllocation();
@@ -241,7 +254,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool is_compacting_ = false;
   bool black_allocation_ = false;
-  bool collection_requested_ = false;
+  bool collection_requested_via_stack_guard_ = false;
   IncrementalMarkingJob incremental_marking_job_;
 
   Observer new_generation_observer_;

@@ -4,6 +4,7 @@
 
 #include "src/heap/incremental-marking.h"
 
+#include "src/base/logging.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
@@ -509,7 +510,7 @@ bool IncrementalMarking::Stop() {
     }
   }
 
-  collection_requested_ = false;
+  collection_requested_via_stack_guard_ = false;
   heap_->isolate()->stack_guard()->ClearGC();
 
   SetState(STOPPED);
@@ -539,65 +540,98 @@ double IncrementalMarking::CurrentTimeToMarkingTask() const {
 }
 
 void IncrementalMarking::TryMarkingComplete(StepOrigin step_origin) {
-  if (step_origin == StepOrigin::kV8) {
-    if (time_to_force_completion_ == 0.0) {
-      // Allowed overshoot percentage of incremental marking walltime.
-      constexpr double kAllowedOvershoot = 0.1;
-      // Minimum overshoot in ms. This is used to allow moving away from stack
-      // when marking was fast.
-      constexpr double kMinOvershootMs = 50;
+  if (CanCallerCompleteImmediately(step_origin)) {
+    MarkingComplete();
 
-      const double now = heap_->MonotonicallyIncreasingTimeInMs();
-      const double overshoot_ms =
-          std::max(kMinOvershootMs, (now - start_time_ms_) * kAllowedOvershoot);
-      const double time_to_marking_task = CurrentTimeToMarkingTask();
-      if (time_to_marking_task == 0.0 || time_to_marking_task > overshoot_ms) {
-        if (FLAG_trace_incremental_marking) {
-          heap()->isolate()->PrintWithTimestamp(
-              "[IncrementalMarking] Not delaying marking completion. time to "
-              "task: %fms allowed overshoot: %fms\n",
-              time_to_marking_task, overshoot_ms);
-        }
-      } else {
-        time_to_force_completion_ = now + overshoot_ms;
-        if (FLAG_trace_incremental_marking) {
-          heap()->isolate()->PrintWithTimestamp(
-              "[IncrementalMarking] Delaying GC via stack guard. time to task: "
-              "%fms "
-              "allowed overshoot: %fms\n",
-              time_to_marking_task, overshoot_ms);
-        }
-        incremental_marking_job_.ScheduleTask(
-            heap(), IncrementalMarkingJob::TaskType::kNormal);
-        return;
-      }
+  } else if (CanDelayStackGuard()) {
+    if (FLAG_trace_incremental_marking) {
+      heap()->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Delaying GC via stack guard. time left: "
+          "%fms\n",
+          time_to_force_completion_ - heap_->MonotonicallyIncreasingTimeInMs());
     }
-    if (heap()->MonotonicallyIncreasingTimeInMs() < time_to_force_completion_) {
-      if (FLAG_trace_incremental_marking) {
-        heap()->isolate()->PrintWithTimestamp(
-            "[IncrementalMarking] Delaying GC via stack guard. time left: "
-            "%fms\n",
-            time_to_force_completion_ -
-                heap_->MonotonicallyIncreasingTimeInMs());
-      }
-      return;
+
+    return;
+
+  } else {
+    MarkingComplete();
+    ArmStackGuard();
+  }
+}
+
+bool IncrementalMarking::CanDelayStackGuard() {
+  if (time_to_force_completion_ == 0.0) {
+    if (!TrySetupStackGuardDelay()) {
+      return false;
     }
   }
 
+  return !ReachedDelayLimit();
+}
+
+bool IncrementalMarking::TrySetupStackGuardDelay() {
+  // Allowed overshoot percentage of incremental marking walltime.
+  constexpr double kAllowedOvershoot = 0.1;
+  // Minimum overshoot in ms. This is used to allow moving away from stack
+  // when marking was fast.
+  constexpr double kMinOvershootMs = 50;
+
+  const double now = heap_->MonotonicallyIncreasingTimeInMs();
+  const double overshoot_ms =
+      std::max(kMinOvershootMs, (now - start_time_ms_) * kAllowedOvershoot);
+  const double time_to_marking_task = CurrentTimeToMarkingTask();
+  if (time_to_marking_task == 0.0 || time_to_marking_task > overshoot_ms) {
+    if (FLAG_trace_incremental_marking) {
+      heap()->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Not delaying marking completion. time to "
+          "task: %fms allowed overshoot: %fms\n",
+          time_to_marking_task, overshoot_ms);
+    }
+
+    return false;
+  } else {
+    time_to_force_completion_ = now + overshoot_ms;
+    if (FLAG_trace_incremental_marking) {
+      heap()->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Delaying GC via stack guard. time to task: "
+          "%fms "
+          "allowed overshoot: %fms\n",
+          time_to_marking_task, overshoot_ms);
+    }
+    incremental_marking_job_.ScheduleTask(
+        heap(), IncrementalMarkingJob::TaskType::kNormal);
+    return true;
+  }
+}
+
+bool IncrementalMarking::ReachedDelayLimit() {
+  return heap()->MonotonicallyIncreasingTimeInMs() >= time_to_force_completion_;
+}
+
+void IncrementalMarking::MarkingComplete() {
   SetState(COMPLETE);
-  // We will set the stack guard to request a GC now.  This will mean the rest
-  // of the GC gets performed as soon as possible (we can't do a GC here in a
-  // record-write context).  If a few things get allocated between now and then
-  // that shouldn't make us do a scavenge and keep being incremental.
+
   if (FLAG_trace_incremental_marking) {
     heap()->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Complete (normal).\n");
   }
+}
 
-  if (step_origin == StepOrigin::kV8) {
-    collection_requested_ = true;
-    heap_->isolate()->stack_guard()->RequestGC();
+void IncrementalMarking::ArmStackGuard() {
+  collection_requested_via_stack_guard_ = true;
+  heap_->isolate()->stack_guard()->RequestGC();
+}
+
+// static
+bool IncrementalMarking::CanCallerCompleteImmediately(StepOrigin step_origin) {
+  switch (step_origin) {
+    case StepOrigin::kAllocationObserver:
+      return false;
+    case StepOrigin::kTask:
+      return true;
   }
+
+  UNREACHABLE();
 }
 
 bool IncrementalMarking::ShouldDoEmbedderStep() {
@@ -750,7 +784,8 @@ size_t IncrementalMarking::ComputeStepSizeInBytes(StepOrigin step_origin) {
   }
   // Allow steps on allocation to get behind the schedule by small amount.
   // This gives higher priority to steps in tasks.
-  size_t kScheduleMarginInBytes = step_origin == StepOrigin::kV8 ? 1 * MB : 0;
+  size_t kScheduleMarginInBytes =
+      step_origin == StepOrigin::kAllocationObserver ? 1 * MB : 0;
   if (bytes_marked_ + kScheduleMarginInBytes > scheduled_bytes_to_mark_)
     return 0;
   return scheduled_bytes_to_mark_ - bytes_marked_ - kScheduleMarginInBytes;
@@ -769,7 +804,7 @@ void IncrementalMarking::AdvanceOnAllocation() {
   TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_INCREMENTAL,
                  ThreadKind::kMain);
   ScheduleBytesToMarkBasedOnAllocation();
-  Step(kMaxStepSizeInMs, StepOrigin::kV8);
+  Step(kMaxStepSizeInMs, StepOrigin::kAllocationObserver);
 }
 
 StepResult IncrementalMarking::Step(double max_step_size_in_ms,
@@ -849,8 +884,6 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
     }
   }
   if (state_ == MARKING) {
-    // Note that we do not report any marked by in case of finishing sweeping as
-    // we did not process the marking worklist.
     const double v8_duration =
         heap_->MonotonicallyIncreasingTimeInMs() - start - embedder_duration;
     heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
@@ -859,7 +892,7 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
     heap_->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Step %s V8: %zuKB (%zuKB), embedder: %fms (%fms) "
         "in %.1f\n",
-        step_origin == StepOrigin::kV8 ? "in v8" : "in task",
+        step_origin == StepOrigin::kAllocationObserver ? "in v8" : "in task",
         v8_bytes_processed / KB, bytes_to_process / KB, embedder_duration,
         embedder_deadline, heap_->MonotonicallyIncreasingTimeInMs() - start);
   }
