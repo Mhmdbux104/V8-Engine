@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nI started hacking the \"has been published\" bit idea we chatted about a while ago and found it complex and brittle for now. It requires all the possible ways of performing property assignment to be aware, which means multiple IC paths and runtime functions be aware. \n\nInstead this CL opts for the Hotspot approach of always emitting a store-store barrier when allocating a shared object.",
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee31123e_69c626a2",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T07:57:14Z",
+      "side": 1,
+      "message": "How does this work with TSAN? Afaik, TSAN is not aware of fences which is why we need to model them using helper loads/stores to not break our tooling here.\n\n(We used a global acq/rel load/store pair in the one place we rely on a fence in the GC.)",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
