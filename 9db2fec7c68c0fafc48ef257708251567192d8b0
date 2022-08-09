@@ -770,6 +770,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab6de5f_c06fa877",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T16:52:06Z",
+      "side": 1,
+      "message": "Done. I left a TODO for processing the PageMarkingItem from the remembered set during concurrent marking.",
+      "parentUuid": "d87c75b9_66091299",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f04b9ff3_498ffc4c",
