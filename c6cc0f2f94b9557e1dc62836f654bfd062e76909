@@ -207,6 +207,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0d2c15_14a54456",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T16:17:11Z",
+      "side": 1,
+      "message": "Dominik and I chatted about TSAN support briefly. My current thinking is to do nothing here to err on the side of false positives instead of false negatives.\n\nRecapping the discussion:\n\nWith concurrent marking, all field loads are relaxed, so TSAN is already not detecting races in this configuration.\n\nWithout concurrent marking, we can still detect races. IIUC there is still a bot with this configuration. This fence is only meant to protect V8 from crashing in the case of a non-atomic publish in user code. In the case of a non-atomic publish in user code, it is likely there will be other data races in the user code and TSAN *should* report those.\n\nWe shouldn\u0027t be landing mjsunit tests with data races in them, but we might still want to run a TSAN d8 to detect races. If a TSAN bot reports such a data race, chances are a test is buggy and should be fixed.\n\nThe downside is that fuzzers can\u0027t fuzz shared structs under TSAN with the \"concurrent marking off\" configuration, if we\u0027re doing that.\n\nSo by doing nothing here to explicitly support TSAN, TSAN can continue to report user code data races with shared structs.\n\nmlippautz@, WDYT?",
+      "parentUuid": "d622678e_2a62feb8",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
