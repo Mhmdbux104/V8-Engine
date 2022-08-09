@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fa026c_85b0c316",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Please change this to\n```\n  if (V8_COMPRESS_POINTERS_8GB_BOOL) {\n    return ...;\n  }\n  return ...;\n```",
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484c3215_0176a935",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba65ccf_9b30843e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb15c8bf_69736c8a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Here and below: kObjectAlignment8GbHeap",
+      "range": {
+        "startLine": 146,
+        "startChar": 45,
+        "endLine": 146,
+        "endChar": 61
+      },
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09126b7b_3633eaba",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Please pass the original value here: `address`",
+      "range": {
+        "startLine": 149,
+        "startChar": 47,
+        "endLine": 149,
+        "endChar": 62
+      },
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4abd0a_471d44d8",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Please wrap the \"body\" of the else block into C++ block { }. This kind of style helps to avoid issues of using node that were created only on one side of the branch.",
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a3f672_776cbab2",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Node* aligned_address",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b63dd64_8c926f71",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T09:50:41Z",
+      "side": 1,
+      "message": "Why does it depend on Wasm GC?",
+      "range": {
+        "startLine": 2143,
+        "startChar": 39,
+        "endLine": 2143,
+        "endChar": 68
+      },
+      "revId": "685cc0faaa2d52e6723cbe0062c3561869b7df9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
