@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b6fcd2_0501184f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-09T12:45:05Z",
+      "side": 1,
+      "message": "Not a problem.",
+      "parentUuid": "3df5e8a6_7f1031d2",
+      "revId": "1067c6accc3b57ec5ef4bd4e9b362e0b2feb3bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f24a53_d4e01f59",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 16
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Ah, Thanks! I missed this.\nBTW, I\u0027m preparing a refactoring CL to clean up all these flags that affect the way builtins calls are generated.",
       "parentUuid": "61f24a53_d4e01f59",
+      "revId": "1067c6accc3b57ec5ef4bd4e9b362e0b2feb3bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cf19e2_6e27505f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-09T12:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a65b12ce_4259b963",
       "revId": "1067c6accc3b57ec5ef4bd4e9b362e0b2feb3bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
