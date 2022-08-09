@@ -21,6 +21,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/objects/smi.h"
+#include "src/objects/tagged-index.h"
 #include "src/roots/roots.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone.h"
@@ -3009,15 +3010,46 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
     slot_type_ = slot_type;
   }
 
+  void PassFeedbackSlotOnStack(MaglevCodeGenState*);
+  void PassFeedbackSlotInRegister(MaglevCodeGenState*);
+
   Builtin builtin() const { return builtin_; }
 
-  int num_args(bool has_context) const {
-    DCHECK_EQ(
-        has_context,
-        Builtins::CallInterfaceDescriptorFor(builtin_).HasContextParameter());
+  // NOTE: num_args doesn't include feedback slot and vector parameters we
+  // manually pass.
+  int num_args() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    bool has_context = descriptor.HasContextParameter();
     int extra_input_count = has_context ? 1 : 0;
     return input_count() - extra_input_count;
   }
+
+  // NOTE: num_args_on_register doesn't include feedback slot and vector
+  // parameters we manually pass.
+  int num_args_in_register() const {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
+    if (has_feedback()) {
+      int slot_index = num_args();
+      int vector_index = slot_index + 1;
+
+      // There are three conditions:
+      // 1. Feedback slot and vector are in register.
+      // 2. Feedback slot is in register and vector is on stack.
+      // 3. Feedback slot and vector are on stack.
+      if (vector_index < descriptor.GetRegisterParameterCount()) {
+        // NOTE: we return the parameters in register exclude feedback slot and
+        // vector.
+        return descriptor.GetRegisterParameterCount() - 2;
+      } else if (vector_index == descriptor.GetRegisterParameterCount()) {
+        // Same as above, feedback slot is in register and we exclude it.
+        return descriptor.GetRegisterParameterCount() - 1;
+      } else {
+        return descriptor.GetRegisterParameterCount();
+      }
+    }
+    return descriptor.GetRegisterParameterCount();
+  }
+
   void set_arg(int i, ValueNode* node) { set_input(i, node); }
 
   void AllocateVreg(MaglevVregAllocationState*);
