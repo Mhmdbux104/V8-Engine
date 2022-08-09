@@ -87,6 +87,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6912d7dc_da067cbe",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T14:10:58Z",
+      "side": 1,
+      "message": "\u003e Good question. Short answer is I have no idea.\n\u003e \n\u003e So this is protecting against unordered store/load pairs where either the store or the load can happen in either a runtime function or generated IC and CSA code. The global acq/rel store/load pair here would need to happen on _every_ property load and store, which seems bad.\n\u003e \n\u003e Broader question from me: how does anything with \"external modification\" like in the case with our generated code work with TSAN?\n\nGenerated code has some TSAN support, see https://bugs.chromium.org/p/v8/issues/detail?id\u003d11600\n\nIIUC then what you currently have will not work with TSAN in that it should still find issues as the fence is invisible. \n\nFor TSAN, the GC does the acq/rel/ load/store pair on every access from the concurrent marker. Unfortuantely, I don\u0027t know of a better way to (a) maintain TSAN support; and (b) use a fence for production builds. The price for using TSAN here is high but I wouldn\u0027t trust myself to run without it.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;drc\u003dbead2b4d2553e57229747b48b3dceaadbb8972bf;bpv\u003d1;bpt\u003d1;l\u003d29?q\u003dSynchronizedHeapLoad\u0026ss\u003dchromium",
+      "parentUuid": "b69f55f1_f7d32887",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
