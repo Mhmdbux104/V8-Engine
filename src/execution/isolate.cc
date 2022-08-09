@@ -4478,7 +4478,7 @@ void Isolate::DumpAndResetStats() {
 #endif  // V8_RUNTIME_CALL_STATS
   if (BasicBlockProfiler::Get()->HasData(this)) {
     StdoutStream out;
-    BasicBlockProfiler::Get()->Print(out, this);
+    BasicBlockProfiler::Get()->Print(this, out);
     BasicBlockProfiler::Get()->ResetCounts(this);
   }
 }

@@ -554,6 +554,27 @@ RUNTIME_FUNCTION(Runtime_IncrementUseCounter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_GetAndResetBuiltinsPGOData) {
+  HandleScope scope(isolate);
+  DCHECK_LE(args.length(), 2);
+  if (!FLAG_turbo_profiling_log_builtins ||
+      !BasicBlockProfiler::Get()->HasData(isolate)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalid,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  "Runtime Call"),
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  "--turbo-profiling-log-builtins is not set")));
+  }
+
+  std::stringstream stats_stream;
+  BasicBlockProfiler::Get()->Print(isolate, stats_stream);
+  Handle<String> result = isolate->factory()->NewStringFromAsciiChecked(
+      stats_stream.str().c_str());
+  BasicBlockProfiler::Get()->ResetCounts(isolate);
+  return *result;
+}
+
 RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
   HandleScope scope(isolate);
   DCHECK_LE(args.length(), 2);
