@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d17025e5_bc427985",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-09T22:47:01Z",
+      "side": 1,
+      "message": "So IIUC this cannot happen. The relocation entry is removed from the freelist when it is allocated (just like a regular entry), and so will be in-use until sweeping happens. This logic here is just to make sure that we don\u0027t end up evacuating entries to higher indices, which wouldn\u0027t make sense. So if we detect that situation, we abort compaction (see https://chromium-review.googlesource.com/c/v8/v8/+/3794645/10/src/sandbox/external-pointer-table-inl.h#209). Is that what you meant?",
+      "parentUuid": "2717eefe_529fde16",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "707ad3f3_1a3b2358",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 7
