@@ -809,85 +809,95 @@ void IncrementalMarking::AdvanceOnAllocation() {
 
 StepResult IncrementalMarking::Step(double max_step_size_in_ms,
                                     StepOrigin step_origin) {
+  if (state_ == MARKING) {
+    return StepMarking(max_step_size_in_ms, step_origin);
+  } else {
+    DCHECK_EQ(state_, COMPLETE);
+    return StepResult::kWaitingForFinalization;
+  }
+}
+
+StepResult IncrementalMarking::StepMarking(double max_step_size_in_ms,
+                                           StepOrigin step_origin) {
   double start = heap_->MonotonicallyIncreasingTimeInMs();
 
-  StepResult combined_result = StepResult::kMoreWorkRemaining;
-  size_t bytes_to_process = 0;
-  size_t v8_bytes_processed = 0;
-  double embedder_duration = 0.0;
-  double embedder_deadline = 0.0;
-  if (state_ == MARKING) {
-    if (FLAG_concurrent_marking) {
-      // It is safe to merge back all objects that were on hold to the shared
-      // work list at Step because we are at a safepoint where all objects
-      // are properly initialized.
-      local_marking_worklists()->MergeOnHold();
-    }
+  if (FLAG_concurrent_marking) {
+    // It is safe to merge back all objects that were on hold to the shared
+    // work list at Step because we are at a safepoint where all objects
+    // are properly initialized.
+    local_marking_worklists()->MergeOnHold();
+  }
 
 // Only print marking worklist in debug mode to save ~40KB of code size.
 #ifdef DEBUG
-    if (FLAG_trace_incremental_marking && FLAG_trace_concurrent_marking &&
-        FLAG_trace_gc_verbose) {
-      collector_->marking_worklists()->Print();
-    }
+  if (FLAG_trace_incremental_marking && FLAG_trace_concurrent_marking &&
+      FLAG_trace_gc_verbose) {
+    collector_->marking_worklists()->Print();
+  }
 #endif
-    if (FLAG_trace_incremental_marking) {
-      heap_->isolate()->PrintWithTimestamp(
-          "[IncrementalMarking] Marking speed %.fKB/ms\n",
-          heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
-    }
-    // The first step after Scavenge will see many allocated bytes.
-    // Cap the step size to distribute the marking work more uniformly.
-    const double marking_speed =
-        heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond();
-    size_t max_step_size = GCIdleTimeHandler::EstimateMarkingStepSize(
-        max_step_size_in_ms, marking_speed);
-    bytes_to_process =
-        std::min(ComputeStepSizeInBytes(step_origin), max_step_size);
-    bytes_to_process = std::max({bytes_to_process, kMinStepSizeInBytes});
 
-    // Perform a single V8 and a single embedder step. In case both have been
-    // observed as empty back to back, we can finalize.
-    //
-    // This ignores that case where the embedder finds new V8-side objects. The
-    // assumption is that large graphs are well connected and can mostly be
-    // processed on their own. For small graphs, helping is not necessary.
-    std::tie(v8_bytes_processed, std::ignore) =
-        collector_->ProcessMarkingWorklist(bytes_to_process);
-    StepResult v8_result = local_marking_worklists()->IsEmpty()
-                               ? StepResult::kNoImmediateWork
-                               : StepResult::kMoreWorkRemaining;
-    StepResult embedder_result = StepResult::kNoImmediateWork;
-    if (heap_->local_embedder_heap_tracer()->InUse()) {
-      embedder_deadline =
-          std::min(max_step_size_in_ms,
-                   static_cast<double>(bytes_to_process) / marking_speed);
-      // TODO(chromium:1056170): Replace embedder_deadline with bytes_to_process
-      // after migrating blink to the cppgc library and after v8 can directly
-      // push objects to Oilpan.
-      embedder_result = EmbedderStep(embedder_deadline, &embedder_duration);
-    }
-    bytes_marked_ += v8_bytes_processed;
-    combined_result = CombineStepResults(v8_result, embedder_result);
+  if (FLAG_trace_incremental_marking) {
+    heap_->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] Marking speed %.fKB/ms\n",
+        heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
+  }
 
-    if (combined_result == StepResult::kNoImmediateWork) {
-      if (!IsComplete()) {
-        // TODO(v8:12775): Try to remove.
-        FastForwardSchedule();
-      }
-      TryMarkingComplete(step_origin);
-      combined_result = StepResult::kWaitingForFinalization;
-    }
-    if (FLAG_concurrent_marking) {
-      local_marking_worklists()->ShareWork();
-      heap_->concurrent_marking()->RescheduleJobIfNeeded();
-    }
+  // The first step after Scavenge will see many allocated bytes.
+  // Cap the step size to distribute the marking work more uniformly.
+  const double marking_speed =
+      heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond();
+  size_t max_step_size = GCIdleTimeHandler::EstimateMarkingStepSize(
+      max_step_size_in_ms, marking_speed);
+  size_t bytes_to_process =
+      std::min(ComputeStepSizeInBytes(step_origin), max_step_size);
+  bytes_to_process = std::max({bytes_to_process, kMinStepSizeInBytes});
+
+  // Perform a single V8 and a single embedder step. In case both have been
+  // observed as empty back to back, we can finalize.
+  //
+  // This ignores that case where the embedder finds new V8-side objects. The
+  // assumption is that large graphs are well connected and can mostly be
+  // processed on their own. For small graphs, helping is not necessary.
+  size_t v8_bytes_processed;
+  std::tie(v8_bytes_processed, std::ignore) =
+      collector_->ProcessMarkingWorklist(bytes_to_process);
+  StepResult v8_result = local_marking_worklists()->IsEmpty()
+                             ? StepResult::kNoImmediateWork
+                             : StepResult::kMoreWorkRemaining;
+
+  StepResult embedder_result = StepResult::kNoImmediateWork;
+  double embedder_duration = 0.0;
+  double embedder_deadline = 0.0;
+  if (heap_->local_embedder_heap_tracer()->InUse()) {
+    embedder_deadline =
+        std::min(max_step_size_in_ms,
+                 static_cast<double>(bytes_to_process) / marking_speed);
+    // TODO(chromium:1056170): Replace embedder_deadline with bytes_to_process
+    // after migrating blink to the cppgc library and after v8 can directly
+    // push objects to Oilpan.
+    embedder_result = EmbedderStep(embedder_deadline, &embedder_duration);
   }
-  if (state_ == MARKING) {
-    const double v8_duration =
-        heap_->MonotonicallyIncreasingTimeInMs() - start - embedder_duration;
-    heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
+
+  bytes_marked_ += v8_bytes_processed;
+  StepResult combined_result = CombineStepResults(v8_result, embedder_result);
+
+  const double v8_duration =
+      heap_->MonotonicallyIncreasingTimeInMs() - start - embedder_duration;
+  heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
+
+  if (combined_result == StepResult::kNoImmediateWork) {
+    // TODO(v8:12775): Try to remove.
+    FastForwardSchedule();
+
+    TryMarkingComplete(step_origin);
+    combined_result = StepResult::kWaitingForFinalization;
   }
+
+  if (FLAG_concurrent_marking) {
+    local_marking_worklists()->ShareWork();
+    heap_->concurrent_marking()->RescheduleJobIfNeeded();
+  }
+
   if (FLAG_trace_incremental_marking) {
     heap_->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Step %s V8: %zuKB (%zuKB), embedder: %fms (%fms) "
@@ -896,6 +906,7 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
         v8_bytes_processed / KB, bytes_to_process / KB, embedder_duration,
         embedder_deadline, heap_->MonotonicallyIncreasingTimeInMs() - start);
   }
+
   return combined_result;
 }
 

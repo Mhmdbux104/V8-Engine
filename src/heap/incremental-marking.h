@@ -221,6 +221,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool TrySetupStackGuardDelay();
   void ArmStackGuard();
 
+  StepResult StepMarking(double max_step_size_in_ms, StepOrigin step_origin);
+
   void MarkRoots();
 
   void AdvanceOnAllocation();
