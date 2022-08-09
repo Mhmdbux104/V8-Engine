@@ -102,7 +102,10 @@ class LinearAllocationArea final {
 #endif  // DEBUG
   }
 
-  static constexpr int kSize = 3 * kSystemPointerSize;
+  static constexpr int kSize = 4 * kSystemPointerSize;
+
+  bool use_lab() const { return use_lab_; }
+  void SetUseLab(bool use_lab) { use_lab_ = use_lab; }
 
  private:
   // The start of the LAB. Initially coincides with `top_`. As top is moved
@@ -113,9 +116,11 @@ class LinearAllocationArea final {
   Address top_ = kNullAddress;
   // Limit of the LAB the denotes the end of the valid range for allocation.
   Address limit_ = kNullAddress;
+
+  bool use_lab_ = true;
 };
 
-static_assert(sizeof(LinearAllocationArea) == LinearAllocationArea::kSize,
+static_assert(sizeof(LinearAllocationArea) <= LinearAllocationArea::kSize,
               "LinearAllocationArea's size must be small because it "
               "is included in IsolateData.");
 
