@@ -255,6 +255,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783e046c_9b88c7bc",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T18:07:17Z",
+      "side": 1,
+      "message": "Allowing non-atomic publishes falls out from allowing unordered access properties on shared structs.\n\nMy rationale for allowing unordered access is mainly performance, because I think clever folks should be able to use these as a building block for more sophisticated concurrent data structures. Without unordered access that is manually synchronized and made data-race free with Atomics, it\u0027d be harder to write performant lockfree code.\n\nAnother weaker rationale is that SABs allow unordered access (and data races) by default, and this would be symmetric.",
+      "parentUuid": "c0268ab1_6491ed4d",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
