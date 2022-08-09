@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c47873_896c4f11",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T07:55:37Z",
+      "side": 0,
+      "message": "Can you update/add a comment here describing what the implications of using these are?",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "3a639c3bb5a75e04c5d7c1cd72e9eaa298a5c8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
