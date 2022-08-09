@@ -157,6 +157,30 @@
       },
       "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149d1d9a_539256fa",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-09T10:59:00Z",
+      "side": 1,
+      "message": "Actually, we want to avoid the creation of a lot of simple/constant nodes during graph building. That\u0027s the reason we pass the feedback vector and the slot directly to the node constructor.\n\nCallBuiltin has a \"hack\", in which it assumes the last arguments are the feedback and the slot.\n\nWe should check if the index of the parameter is larger than the register parameter count, in which case it means they are put in the stack.",
+      "parentUuid": "87f9a70d_b14a9b0f",
+      "range": {
+        "startLine": 3022,
+        "startChar": 0,
+        "endLine": 3027,
+        "endChar": 75
+      },
+      "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
