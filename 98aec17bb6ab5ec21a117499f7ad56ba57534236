@@ -34,6 +34,24 @@
       "parentUuid": "a525eb05_54e58f9d",
       "revId": "98aec17bb6ab5ec21a117499f7ad56ba57534236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8aa801_542bfd0e",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-09T02:00:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1301eae0_3ec3ef5a",
+      "revId": "98aec17bb6ab5ec21a117499f7ad56ba57534236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

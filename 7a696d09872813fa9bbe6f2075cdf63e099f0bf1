@@ -39,6 +39,30 @@
       },
       "revId": "7a696d09872813fa9bbe6f2075cdf63e099f0bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b611430_57c31ffc",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-09T02:00:40Z",
+      "side": 1,
+      "message": "Alright thanks! So I\u0027ll leave it as Relaxed_Load now since I guess Acquire might be needlessly expensive if the compiler can\u0027t reorder other memory accesses around the load. Do let me know if the GC team decides to handle these situations differently though! :)",
+      "parentUuid": "c9e09908_f94d4cdb",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "7a696d09872813fa9bbe6f2075cdf63e099f0bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
