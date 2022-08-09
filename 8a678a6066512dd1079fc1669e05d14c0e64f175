@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83e1c2b2_0139d100",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-09T12:44:33Z",
+      "side": 1,
+      "message": "Trying to keep it in align with the arm implementation here:\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/codegen/arm/macro-assembler-arm.cc#151\n\nDoes that mean arm needs it too?",
+      "parentUuid": "a407aa4d_02844982",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89900fc4_ce3e8d40",
         "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-09T10:07:49Z",
       "side": 1,
       "message": "Please fix the indentation of this block (there was a block around this code).",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071d8068_35bba5b9",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-09T12:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89900fc4_ce3e8d40",
       "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-09T10:07:49Z",
       "side": 1,
       "message": "Ditto indentation.",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f150739_98e17a7e",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-09T12:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3768ec3f_c8caa177",
       "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
