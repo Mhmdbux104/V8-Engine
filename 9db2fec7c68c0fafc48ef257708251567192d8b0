@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65837436_6645c7ca",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e39dd6_73c893db",
+      "range": {
+        "startLine": 425,
+        "startChar": 11,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df3cf4c_72a08df6",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "Is this marked UNREACHABLE because it\u0027s not used yet? I find this confusing. Let\u0027s just leave this ctor empty instead.",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 15
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c409d4eb_7e3681ae",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df3cf4c_72a08df6",
       "range": {
         "startLine": 431,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a58ad45_a9cc722f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02df61ba_08039786",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ce0a15_ec34b602",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "MinorMC should not be needing it anymore since MinorMC assumes no overlapping GCs.",
+      "range": {
+        "startLine": 784,
+        "startChar": 73,
+        "endLine": 784,
+        "endChar": 80
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547d5f6e_811a7080",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66ce0a15_ec34b602",
       "range": {
         "startLine": 784,
         "startChar": 73,
@@ -156,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e73bcfe_cee1049e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "See comment https://chromium-review.googlesource.com/c/v8/v8/+/3787874/comments/671eda13_d18df975",
+      "parentUuid": "f0a2f6d1_cfa62a0f",
+      "range": {
+        "startLine": 458,
+        "startChar": 56,
+        "endLine": 459,
+        "endChar": 49
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c605ca7_06708e5b",
@@ -169,6 +289,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "Why does this need to public?\nCurrently it is called from StopYoungCycleIfNeeded. Can\u0027t we keep using that one?",
+      "range": {
+        "startLine": 405,
+        "startChar": 7,
+        "endLine": 405,
+        "endChar": 16
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d355840d_6ae36929",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "See comment https://chromium-review.googlesource.com/c/v8/v8/+/3787874/comments/671eda13_d18df975",
+      "parentUuid": "4c605ca7_06708e5b",
       "range": {
         "startLine": 405,
         "startChar": 7,
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6e07f0_2320adaa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Good idea. I moved all code of the surrounding branch to MinorMC::ResetIncrementalMarking.",
+      "parentUuid": "2d55a289_61c732dd",
+      "range": {
+        "startLine": 1820,
+        "startChar": 6,
+        "endLine": 1822,
+        "endChar": 54
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e1639b5_7d164b1f",
@@ -215,6 +383,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "When is this set for new space pages? IIRC pointers from new space are never \"interesting\".",
+      "range": {
+        "startLine": 1828,
+        "startChar": 35,
+        "endLine": 1828,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87185082_658f3b05",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk.cc;l\u003d223;drc\u003d762620211831717715bb3709f51f8502da209587 . It\u0027s now also clearing MemoryChunk::INCREMENTAL_MARKING.",
+      "parentUuid": "5e1639b5_7d164b1f",
       "range": {
         "startLine": 1828,
         "startChar": 35,
@@ -250,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f62bb414_c6c0f95f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "StopCycle will be called via StopYoungCycleIfNeeded at the end of the atomic pause.\n\nWe also need to call it when MajorMC is run on allocation failure, to clean up incremental MinorMC. I moved the StopCycle-call marked by your comment there.\n\nI\u0027d prefer to keep using StopCycle in this situation, because StopYoungCycleIfNeeded requires the state to be Event::State::SWEEPING, which is set by GCTracer::StopAtomicPause, which we\u0027re not doing in this case. So it would require more changes, and I think StopCycle alone is cleaner.",
+      "parentUuid": "671eda13_d18df975",
+      "range": {
+        "startLine": 2070,
+        "startChar": 36,
+        "endLine": 2070,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd7b99cc_45f3ea60",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 20
@@ -261,6 +477,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "nit: else?",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 19
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56983564_eb0b1b30",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7b99cc_45f3ea60",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -294,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "702052da_f102b592",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c8bfff_a6bff1a7",
+      "range": {
+        "startLine": 264,
+        "startChar": 44,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbca6264_9111c6d6",
@@ -307,6 +571,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "For young GC we should probably also skip everything that full GC skips.\nFor example, stack should also be skipped here.",
+      "range": {
+        "startLine": 269,
+        "startChar": 11,
+        "endLine": 269,
+        "endChar": 34
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e33340d_712c7d4b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbca6264_9111c6d6",
       "range": {
         "startLine": 269,
         "startChar": 11,
@@ -340,6 +628,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5167fb_ba8e6a1a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "8f54f16f_89224ca8",
+      "range": {
+        "startLine": 327,
+        "startChar": 54,
+        "endLine": 327,
+        "endChar": 59
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "016e736e_9c130796",
@@ -353,6 +665,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "I think this should not be needed. IIRC the callbacks are used just for full GC.",
+      "range": {
+        "startLine": 369,
+        "startChar": 55,
+        "endLine": 369,
+        "endChar": 78
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cae8d06_628c168f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016e736e_9c130796",
       "range": {
         "startLine": 369,
         "startChar": 55,
@@ -409,6 +745,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b597ff6_e3c06f03",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f04b9ff3_498ffc4c",
+      "range": {
+        "startLine": 150,
+        "startChar": 27,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a5517d_269b4cb3",
@@ -422,6 +782,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "Obviously VerifyMarkbitsAreClean would pass now if it starts by clearing the mark bits 😊",
+      "range": {
+        "startLine": 676,
+        "startChar": 5,
+        "endLine": 676,
+        "endChar": 25
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9a55e7_d454c310",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a5517d_269b4cb3",
       "range": {
         "startLine": 676,
         "startChar": 5,
@@ -455,6 +839,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "457eba01_aa7973a5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5754,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d607409a_e8266baf",
+      "range": {
+        "startLine": 5754,
+        "startChar": 9,
+        "endLine": 5754,
+        "endChar": 22
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a05f10d2_d495b25f",
@@ -468,6 +876,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "I don\u0027t think this needs to have a scope. It should not take long enough to show up in traces.",
+      "range": {
+        "startLine": 6216,
+        "startChar": 30,
+        "endLine": 6216,
+        "endChar": 56
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61929f36_3eaac340",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6216,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve removed it here and for MajorMC.",
+      "parentUuid": "a05f10d2_d495b25f",
       "range": {
         "startLine": 6216,
         "startChar": 30,
@@ -501,6 +933,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc903f4_323742be",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f854c6_3e22b487",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6633170_22f555af",
@@ -514,6 +970,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "Drop",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490fc6de_87e4c3b5",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6633170_22f555af",
       "range": {
         "startLine": 95,
         "startChar": 7,
@@ -547,6 +1027,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "126214fa_9c897995",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b423bc2f_b6a416eb",
+      "range": {
+        "startLine": 417,
+        "startChar": 7,
+        "endLine": 417,
+        "endChar": 14
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0fefac8_cdbff298",
@@ -570,6 +1074,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6147fd0_85b1710e",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Yes, all prints are for debugging. I\u0027ll remove them soon.",
+      "parentUuid": "c0fefac8_cdbff298",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e106fd9_63e5809a",
@@ -583,6 +1111,30 @@
       "writtenOn": "2022-08-09T10:59:07Z",
       "side": 1,
       "message": "Why kMemoryPressure? Maybe kTask instead?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562fa096_4d8bcbd7",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-09T15:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e106fd9_63e5809a",
       "range": {
         "startLine": 40,
         "startChar": 37,
