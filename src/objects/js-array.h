@@ -117,6 +117,9 @@ class JSArray : public TorqueGeneratedJSArray<JSArray, JSObject> {
 
   static const int kLengthDescriptorIndex = 0;
 
+  // Used for ".raw" on template literal objects
+  static const int kRawDescriptorIndex = kLengthDescriptorIndex + 1;
+
   // Max. number of elements being copied in Array builtins.
   static const int kMaxCopyElements = 100;
 
@@ -157,6 +160,14 @@ class JSArrayIterator
   DECL_INT_ACCESSORS(raw_kind)
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayIterator)
+};
+
+// Helper class for JSArrays that are template literal objects
+class TemplateLiteralObject {
+ public:
+  static const int kRawFieldOffset = JSArray::kLengthOffset + kTaggedSize;
+  static inline void SetRaw(Handle<JSArray> template_object,
+                            Handle<JSArray> raw_object);
 };
 
 }  // namespace internal
