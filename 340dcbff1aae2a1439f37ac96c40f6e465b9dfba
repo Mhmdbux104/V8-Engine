@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "429f225b_0a71ead6",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T12:17:30Z",
+      "side": 1,
+      "message": "Yes, we unfortuantely do not have a bottleneck or this one.",
+      "parentUuid": "6bdabd83_a7c1bca2",
+      "revId": "340dcbff1aae2a1439f37ac96c40f6e465b9dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a758f5ae_4b486c43",
         "filename": "src/objects/slots-inl.h",
         "patchSetId": 3
