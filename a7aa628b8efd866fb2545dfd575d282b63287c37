@@ -16,6 +16,24 @@
       "message": "Stray edit? Probably was meant as a patch set title.",
       "revId": "a7aa628b8efd866fb2545dfd575d282b63287c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb1c030_6aaf9a6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-08-09T08:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf0496a_42792eb8",
+      "revId": "a7aa628b8efd866fb2545dfd575d282b63287c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
