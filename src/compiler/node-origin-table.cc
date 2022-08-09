@@ -17,6 +17,7 @@ void NodeOrigin::PrintJson(std::ostream& out) const {
       out << "\"nodeId\" : ";
       break;
     case kWasmBytecode:
+    case kTurbofanBytecode:
       out << "\"bytecodePosition\" : ";
       break;
   }
