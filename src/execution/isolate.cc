@@ -2074,6 +2074,19 @@ Object Isolate::UnwindAndFindHandler() {
         DCHECK(FLAG_wasm_lazy_validation);
         break;
       }
+      case StackFrame::WASM_TO_JS:
+        if (FLAG_experimental_wasm_stack_switching) {
+          // Decrement the wasm-to-JS counter.
+          Object suspender_obj = root(RootIndex::kActiveSuspender);
+          if (!suspender_obj.IsUndefined()) {
+            WasmSuspenderObject suspender =
+                WasmSuspenderObject::cast(root(RootIndex::kActiveSuspender));
+            int wasm_to_js_counter = suspender.wasm_to_js_counter();
+            DCHECK_LT(0, wasm_to_js_counter);
+            suspender.set_wasm_to_js_counter(wasm_to_js_counter - 1);
+          }
+        }
+        break;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
       case StackFrame::TURBOFAN: {

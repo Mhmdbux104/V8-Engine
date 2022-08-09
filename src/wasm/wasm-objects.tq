@@ -112,6 +112,12 @@ extern class WasmSuspenderObject extends JSObject {
   resume: JSObject|Undefined;
   reject: JSObject|Undefined;
   state: Smi;  // 0: Inactive, 1: Active, 2: Suspended.
+  // Number of times the wasm/JS boundary was crossed.
+  // If the value is non-zero, this means that there are JS frames on the stack
+  // and trying to suspend should trap. The value is incremented and
+  // decremented by the wasm-to-JS wrapper, and also decremented if an
+  // exception unwinds a wasm-to-JS frame.
+  wasm_to_js_counter: uint32;
 }
 
 extern class WasmExceptionTag extends Struct {
