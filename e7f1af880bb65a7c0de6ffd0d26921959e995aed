@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e7f1af880bb65a7c0de6ffd0d26921959e995aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff65cf2b_48226216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T18:14:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e7f1af880bb65a7c0de6ffd0d26921959e995aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65729aae_7fb2474d",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T18:14:29Z",
+      "side": 1,
+      "message": "Should we rename this to `IsUsingBlackAllocation()` and move closer to `IsCompacting()`?",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 23
+      },
+      "revId": "e7f1af880bb65a7c0de6ffd0d26921959e995aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
