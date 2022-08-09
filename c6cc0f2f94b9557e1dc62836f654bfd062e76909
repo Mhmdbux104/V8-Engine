@@ -159,6 +159,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bbfece_82064159",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T15:06:15Z",
+      "side": 1,
+      "message": "Not sure I follow the sweeping idea. It\u0027s not that the memory needs to be zeroed, more that e.g. the allocated PropertyArray when creating new JSSharedStruct instances is visible to other threads.",
+      "parentUuid": "b9553273_5f075754",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
