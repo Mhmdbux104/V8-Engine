@@ -1,0 +1,596 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed503314_ac601b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "I think there\u0027s 3 CLs in 1 here:\n1) Roots marking on incremental marking start.\n2) Adjusting the write barrier\n3) Adjusting concurrent marking\n\nI would prefer to split them off to separate CLs if possible.\n\n(Feel free to ping me if I take too long to respond to reviews)",
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e39dd6_73c893db",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird imo that the \"default\" ctor implicitly uses MinorMC. Can we replace this with a ctor that takes a collector as an argument?",
+      "range": {
+        "startLine": 425,
+        "startChar": 11,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df3cf4c_72a08df6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Is this marked UNREACHABLE because it\u0027s not used yet? I find this confusing. Let\u0027s just leave this ctor empty instead.",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 15
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02df61ba_08039786",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "nit: Preface with a TODO tag.",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ce0a15_ec34b602",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "MinorMC should not be needing it anymore since MinorMC assumes no overlapping GCs.",
+      "range": {
+        "startLine": 784,
+        "startChar": 73,
+        "endLine": 784,
+        "endChar": 80
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e01011a_754de072",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Can RescheduleJobIfNeeded assume it\u0027s using the same collector given to ScheduleJob? It should always be part of the same GC. We should not be able to change the collector half way through concurrent marking.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a2f6d1_cfa62a0f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Why? We should call StopCycle before we start incremental marking.",
+      "range": {
+        "startLine": 458,
+        "startChar": 56,
+        "endLine": 459,
+        "endChar": 49
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c605ca7_06708e5b",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Why does this need to public?\nCurrently it is called from StopYoungCycleIfNeeded. Can\u0027t we keep using that one?",
+      "range": {
+        "startLine": 405,
+        "startChar": 7,
+        "endLine": 405,
+        "endChar": 16
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d55a289_61c732dd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Can we put these into some IncrementalMarking::Reset() method or something like that? Or maybe even put all of it in MinorMC::ResetIncrementalMarking?",
+      "range": {
+        "startLine": 1820,
+        "startChar": 6,
+        "endLine": 1822,
+        "endChar": 54
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1639b5_7d164b1f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "When is this set for new space pages? IIRC pointers from new space are never \"interesting\".",
+      "range": {
+        "startLine": 1828,
+        "startChar": 35,
+        "endLine": 1828,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671eda13_d18df975",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "StopCycle should be called after the GC is done, i.e. at the end of the atomic pause.",
+      "range": {
+        "startLine": 2070,
+        "startChar": 36,
+        "endLine": 2070,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7b99cc_45f3ea60",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "nit: else?",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 19
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c8bfff_a6bff1a7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "nit: GetSkipRootSet",
+      "range": {
+        "startLine": 264,
+        "startChar": 44,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbca6264_9111c6d6",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "For young GC we should probably also skip everything that full GC skips.\nFor example, stack should also be skipped here.",
+      "range": {
+        "startLine": 269,
+        "startChar": 11,
+        "endLine": 269,
+        "endChar": 34
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f54f16f_89224ca8",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Can we replace the boolean with an enum to improve readability?",
+      "range": {
+        "startLine": 327,
+        "startChar": 54,
+        "endLine": 327,
+        "endChar": 59
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016e736e_9c130796",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "I think this should not be needed. IIRC the callbacks are used just for full GC.",
+      "range": {
+        "startLine": 369,
+        "startChar": 55,
+        "endLine": 369,
+        "endChar": 78
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87c75b9_66091299",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "+1. You would also need to iterator over the old to new remembered set.",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04b9ff3_498ffc4c",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "This is potentially called whenever we pop an item from the worklist (the compiler can/should cache it but it may also not). Let\u0027s cache this value in some current_local_marking_worklists field when we start marking and avoid the branch here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 27,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a5517d_269b4cb3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Obviously VerifyMarkbitsAreClean would pass now if it starts by clearing the mark bits 😊",
+      "range": {
+        "startLine": 676,
+        "startChar": 5,
+        "endLine": 676,
+        "endChar": 25
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d607409a_e8266baf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5754,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "We should probably move it to StartMarking. Whether we start incrementally or atomically, the bits should be clear when we start.",
+      "range": {
+        "startLine": 5754,
+        "startChar": 9,
+        "endLine": 5754,
+        "endChar": 22
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05f10d2_d495b25f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to have a scope. It should not take long enough to show up in traces.",
+      "range": {
+        "startLine": 6216,
+        "startChar": 30,
+        "endLine": 6216,
+        "endChar": 56
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f854c6_3e22b487",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Drop",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6633170_22f555af",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Drop",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b423bc2f_b6a416eb",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Drop?",
+      "range": {
+        "startLine": 417,
+        "startChar": 7,
+        "endLine": 417,
+        "endChar": 14
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fefac8_cdbff298",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "IS this for debugging? We don\u0027t usually submit with printfs.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e106fd9_63e5809a",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-09T10:59:07Z",
+      "side": 1,
+      "message": "Why kMemoryPressure? Maybe kTask instead?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
