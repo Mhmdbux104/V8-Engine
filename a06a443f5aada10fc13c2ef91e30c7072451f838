@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5e727d_a5803b9c",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-09T13:24:26Z",
+      "side": 1,
+      "message": "I guess, this mainly depends on the behavior of getOwnProperty().",
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973c0ec6_4da7c408",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-09T13:24:26Z",
+      "side": 1,
+      "message": "This is pretty much based on `BuildUnpackObjectWrapper` in wasm-compiler.cc (minus the function handling).",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53991389_ea923ab5",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-09T13:24:26Z",
+      "side": 1,
+      "message": "The testcase above in `test-gc.cc` covers both turbofan and liftoff.\nI\u0027ve been unable to hit my breakpoints in turbofan without `--no-liftoff`... (Putting lines 43-48 in a loop and running it 100/1000 times didn\u0027t have any impact on that.)\n\nI couldn\u0027t find a way to specify multiple sets of flags making this file define multiple test cases. Is this somehow possible? I\u0027ll have to cover the 4 combinations of `--no-liftoff` and `--wasm-gc-js-interop` and I really don\u0027t want to copy-paste this file 4 times (also as it will have to be extended e.g. to test i31 or if we want to have more coverage, e.g. for arrays.)",
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
