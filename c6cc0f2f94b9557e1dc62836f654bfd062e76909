@@ -279,6 +279,30 @@
       },
       "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b2deb6_cdfd81e7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-09T18:12:33Z",
+      "side": 1,
+      "message": "A third rationale: if these are to be the JS reflection of WasmGC structs, and WasmGC structs want to support Java multithreading, Java objects have unordered access to their fields as well. (Java objects also have a store-store memory barrier after allocation.)\n\nAlternatives designs do exist here; we could make all property access acq/rel or seq_cst. But that\u0027s a performance penalty built into the design especially in a future with a lot of ARM devices, and not sure how that would work with WasmGC.",
+      "parentUuid": "783e046c_9b88c7bc",
+      "range": {
+        "startLine": 4077,
+        "startChar": 9,
+        "endLine": 4077,
+        "endChar": 28
+      },
+      "revId": "c6cc0f2f94b9557e1dc62836f654bfd062e76909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
