@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46a632ea_866d228b",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-09T13:25:17Z",
+      "side": 1,
+      "message": "If desired, I can try to replace this with a call to the builtin that I added for liftoff?",
+      "parentUuid": "973c0ec6_4da7c408",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53991389_ea923ab5",
         "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
         "patchSetId": 1
