@@ -37,6 +37,8 @@ class SmallOrderedNameDictionary;
 class SwissNameDictionary;
 class WasmExportedFunctionData;
 
+constexpr Address kTaggedNullAddress = 0x1;
+
 // ----------------------------------------------------------------------------
 // Base class for Handle instantiations.  Don't use directly.
 class HandleBase {
@@ -370,6 +372,153 @@ struct HandleScopeData final {
     canonical_scope = nullptr;
   }
 };
+
+#ifdef V8_ENABLED_CONSERVATIVE_STACK_SCANNING
+// ----------------------------------------------------------------------------
+// Base class for DirectHandle instantiations.  Don't use directly.
+class DirectHandleBase {
+ public:
+  V8_INLINE explicit DirectHandleBase(Address location) : location_(location) {}
+  V8_INLINE explicit DirectHandleBase(Address object, Isolate* isolate);
+  V8_INLINE explicit DirectHandleBase(Address object, LocalIsolate* isolate);
+  V8_INLINE explicit DirectHandleBase(Address object, LocalHeap* local_heap);
+
+  // Check if this direct handle refers to the exact same object as the other
+  // direct handle.
+  V8_INLINE bool is_identical_to(const DirectHandleBase that) const;
+  V8_INLINE bool is_null() const { return location_ == kTaggedNullAddress; }
+
+  // This is included for symmetry with {Handle}.
+  V8_INLINE Address address() const { return location_; }
+
+  // Returns the address to where the raw pointer is stored.
+  V8_INLINE Address location() const {
+    SLOW_DCHECK(location_ == nullptr || IsDereferenceAllowed());
+    return location_;
+  }
+
+ protected:
+#ifdef DEBUG
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const;
+#else
+  V8_INLINE
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const { return true; }
+#endif  // DEBUG
+
+  // This is a direct pointer to either a tagged object or SMI. Design overview:
+  // https://docs.google.com/document/d/1uRGYQM76vk1fc_aDqDH3pm2qhaJtnK2oyzeVng4cS6I/
+  Address location_;
+};
+
+// ----------------------------------------------------------------------------
+// A DirectHandle provides a reference to an object without an intermediate
+// pointer.
+//
+// A DirectHandle is a simple wrapper around a tagged pointer to a heap object
+// or a SMI. Its methods are symmetrical with Handle, so that Handles can be
+// easily migrated.
+//
+// DirectHandles are intended to be used with conservative stack scanning, as
+// they do not provide a mechanism for keeping an object alive across a garbage
+// collection.
+//
+// Further motivation is explained in the design doc:
+// https://docs.google.com/document/d/1uRGYQM76vk1fc_aDqDH3pm2qhaJtnK2oyzeVng4cS6I/
+template <typename T>
+class DirectHandle final : public DirectHandleBase {
+ public:
+  class ObjectRef {
+   public:
+    T* operator->() { return &object_; }
+
+   private:
+    friend class DirectHandle<T>;
+    explicit ObjectRef(T object) : object_(object) {}
+
+    T object_;
+  };
+
+  V8_INLINE explicit DirectHandle() : DirectHandleBase(kTaggedNullAddress) {
+    // Skip static type check in order to allow DirectHandle<XXX>::null() as
+    // default parameter values in non-inl header files without requiring full
+    // definition of type XXX.
+  }
+
+  V8_INLINE explicit DirectHandle(Address location)
+      : DirectHandleBase(location) {
+    // This static type check also fails for forward class declarations.
+    static_assert(std::is_convertible<T*, Object*>::value,
+                  "static type violation");
+  }
+
+  V8_INLINE DirectHandle(T object, Isolate* isolate);
+  V8_INLINE DirectHandle(T object, LocalIsolate* isolate);
+  V8_INLINE DirectHandle(T object, LocalHeap* local_heap);
+
+  // Allocate a new direct handle for the object, do not canonicalize.
+  V8_INLINE static DirectHandle<T> New(T object, Isolate* isolate);
+
+  // Constructor for handling automatic up casting.
+  // Ex. DirectHandle<JSFunction> can be passed when DirectHandle<Object> is
+  // expected.
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE DirectHandle(DirectHandle<S> handle) : DirectHandleBase(handle) {}
+
+  V8_INLINE ObjectRef operator->() const { return ObjectRef{**this}; }
+
+  V8_INLINE T operator*() const {
+    SLOW_DCHECK(IsDereferenceAllowed());
+    return T::unchecked_cast(Object(location()));
+  }
+
+  template <typename S>
+  inline static const DirectHandle<T> cast(DirectHandle<S> that);
+
+  // Consider declaring values that contain empty handles as
+  // MaybeHandle to force validation before being used as handles.
+  static const DirectHandle<T> null() { return DirectHandle<T>(); }
+
+  // Location equality.
+  bool equals(DirectHandle<T> other) const {
+    return address() == other.address();
+  }
+
+  // Patches this DirectHandle's value, in-place, with a new value. All direct
+  // handles with the same location will see this update.
+  void PatchValue(T new_value) {
+    SLOW_DCHECK(location_ != nullptr && IsDereferenceAllowed());
+    location_ = new_value.ptr();
+  }
+
+  // Provide function object for location equality comparison.
+  struct equal_to {
+    V8_INLINE bool operator()(DirectHandle<T> lhs, DirectHandle<T> rhs) const {
+      return lhs.equals(rhs);
+    }
+  };
+
+  // Provide function object for location hashing.
+  struct hash {
+    V8_INLINE size_t operator()(DirectHandle<T> const& handle) const {
+      return base::hash<Address>()(handle.address());
+    }
+  };
+
+ private:
+  // DirectHandles of different classes are allowed to access each other's
+  // location_.
+  template <typename>
+  friend class DirectHandle;
+  // MaybeDirectHandle is allowed to access location_.
+  template <typename>
+  friend class MaybeDirectHandle;
+};
+
+template <typename T>
+std::ostream& operator<<(std::ostream& os, DirectHandle<T> handle);
+
+#endif
 
 }  // namespace internal
 }  // namespace v8
