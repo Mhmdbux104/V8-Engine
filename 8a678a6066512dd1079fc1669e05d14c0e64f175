@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49e1f95f_4f626364",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-09T15:48:16Z",
+      "side": 1,
+      "message": "Ok, let\u0027s keep it as is given the upcoming refactoring which will address all the issues.",
+      "parentUuid": "d8e91a5e_0493d529",
+      "revId": "8a678a6066512dd1079fc1669e05d14c0e64f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89900fc4_ce3e8d40",
         "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
         "patchSetId": 6
