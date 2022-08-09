@@ -621,6 +621,7 @@ void MarkCompactCollector::StartMarking() {
 }
 
 void MarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "<MarkCompactCollector::CollectGarbage()>\n");
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
@@ -634,6 +635,7 @@ void MarkCompactCollector::CollectGarbage() {
   Sweep();
   Evacuate();
   Finish();
+  fprintf(stderr, "</MarkCompactCollector::CollectGarbage()>\n");
 }
 
 #ifdef VERIFY_HEAP
@@ -2451,7 +2453,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
       "Marking of Code objects require write access to Code page headers");
   if (parallel_marking_)
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
-        TaskPriority::kUserBlocking);
+        GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
   while (local_marking_worklists()->Pop(&object) ||
          local_marking_worklists()->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
@@ -2655,12 +2657,9 @@ void MarkCompactCollector::MarkLiveObjects() {
   PostponeInterruptsScope postpone(isolate());
 
   bool was_marked_incrementally = false;
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_FINISH_INCREMENTAL);
-    if (heap_->incremental_marking()->Stop()) {
-      MarkingBarrier::PublishAll(heap());
-      was_marked_incrementally = true;
-    }
+  if (heap_->incremental_marking()->Stop()) {
+    MarkingBarrier::PublishAll(heap());
+    was_marked_incrementally = true;
   }
 
 #ifdef DEBUG
@@ -2692,7 +2691,7 @@ void MarkCompactCollector::MarkLiveObjects() {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_FULL_CLOSURE_PARALLEL);
     parallel_marking_ = true;
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
-        TaskPriority::kUserBlocking);
+        GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
     MarkTransitiveClosure();
     {
       TRACE_GC(heap()->tracer(),
@@ -5523,6 +5522,51 @@ void MinorMarkCompactCollector::CleanupPromotedPages() {
   promoted_large_pages_.clear();
 }
 
+void MinorMarkCompactCollector::ResetIncrementalMarking() {
+  fprintf(stderr,
+          "MajorMC about to be run but Minor incremental marking is not "
+          "finalized yet.\n");
+
+  // Reset incremental marking state
+  if (heap_->incremental_marking()->Stop()) {
+    SafepointScope scope(heap_);
+    MarkingBarrier::PublishAll(heap_);
+    MarkingBarrier::DeactivateAll(heap_);
+    GlobalHandles::DisableMarkingBarrier(isolate());
+  }
+
+  // Clear new space marking
+  for (Page* page : *heap_->new_space()) {
+    non_atomic_marking_state()->ClearLiveness(page);
+    page->ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
+    page->ClearFlag(
+        MemoryChunk::
+            POINTERS_FROM_HERE_ARE_INTERESTING);  // see
+                                                  // MemoryChunk::SetYoungGenerationPageFlags
+  }
+
+  // Clear new large object space marking
+  if (heap_->new_lo_space()) {
+    LargeObjectSpaceObjectIterator it(heap_->new_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      Marking::MarkWhite(non_atomic_marking_state()->MarkBitFrom(obj));
+      non_atomic_marking_state()->ClearLiveness(
+          MemoryChunk::FromHeapObject(obj));
+      MemoryChunk::FromHeapObject(obj)->ProgressBar().ResetIfEnabled();
+
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::INCREMENTAL_MARKING);
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
+    }
+  }
+
+  marking_worklists()->Clear();
+  heap_->tracer()->StopCycle(GarbageCollector::MINOR_MARK_COMPACTOR);
+
+  DCHECK(heap_->incremental_marking()->IsStopped());
+}
+
 void MinorMarkCompactCollector::VisitObject(HeapObject obj) {
   DCHECK(marking_state_.IsGrey(obj));
   main_marking_visitor_->Visit(obj.map(), obj);
@@ -5702,6 +5746,12 @@ void MinorMarkCompactCollector::StartMarking() {
       std::make_unique<MarkingWorklists::Local>(&marking_worklists_);
   main_marking_visitor_ = std::make_unique<YoungGenerationMainMarkingVisitor>(
       heap()->isolate(), marking_state(), local_marking_worklists());
+
+#ifdef VERIFY_HEAP
+  for (Page* page : *heap()->new_space()) {
+    CHECK(page->marking_bitmap<AccessMode::NON_ATOMIC>()->IsClean());
+  }
+#endif  // VERIFY_HEAP
 }
 
 void MinorMarkCompactCollector::Finish() {
@@ -5712,11 +5762,6 @@ void MinorMarkCompactCollector::Finish() {
 
 void MinorMarkCompactCollector::CollectGarbage() {
   DCHECK(!heap()->mark_compact_collector()->in_use());
-#ifdef VERIFY_HEAP
-  for (Page* page : *heap()->new_space()) {
-    CHECK(page->marking_bitmap<AccessMode::NON_ATOMIC>()->IsClean());
-  }
-#endif  // VERIFY_HEAP
   // Minor MC does not support processing the ephemeron remembered set.
   DCHECK(heap()->ephemeron_remembered_set_.empty());
 
@@ -6161,7 +6206,19 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   DCHECK_NOT_NULL(local_marking_worklists_);
   DCHECK_NOT_NULL(main_marking_visitor_);
 
+  // Works: !IsEmpty() when incremental MinorMC was scheduled before.
+  // fprintf(stderr,
+  //        "MinorMarkCompactCollector::MarkLiveObjects: "
+  //        "local_marking_worklists_->IsEmpty(): %d\n",
+  //        local_marking_worklists_->IsEmpty());
+
   PostponeInterruptsScope postpone(isolate());
+
+  bool was_marked_incrementally = false;
+  if (heap_->incremental_marking()->Stop()) {
+    MarkingBarrier::PublishAll(heap());
+    was_marked_incrementally = true;
+  }
 
   RootMarkingVisitor root_visitor(this);
 
@@ -6182,6 +6239,11 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (FLAG_minor_mc_trace_fragmentation) {
     TraceFragmentation();
+  }
+
+  if (was_marked_incrementally) {
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 

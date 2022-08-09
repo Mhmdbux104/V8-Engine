@@ -805,6 +805,7 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupPromotedPages();
+  void ResetIncrementalMarking();
 
   std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
       MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode);
