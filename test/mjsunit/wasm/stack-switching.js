@@ -466,3 +466,53 @@ function TestNestedSuspenders(suspend) {
   print(arguments.callee.name);
   TestNestedSuspenders(false);
 })();
+
+(function TestSuspendJSFramesTraps() {
+  // The call stack of this test looks like:
+  // [ -> export1 -> import1 -> export2 -> ] -> import2
+  // where "[" and "]" represent the limits of the captured stack, i.e. they are the
+  // "promising" and "suspending" frames respectively. Returning a promise from
+  // import2 should trap because of the import1 JS frame on the stack.
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let import1_index = builder.addImport("m", "import1", kSig_i_v);
+  let import2_index = builder.addImport("m", "import2", kSig_i_r);
+  builder.addGlobal(kWasmExternRef, true);
+  builder.addFunction("export1", kSig_i_r)
+      .addBody([
+          // export1 -> import1
+          kExprLocalGet, 0,
+          kExprGlobalSet, 0,
+          kExprCallFunction, import1_index,
+      ]).exportFunc();
+  builder.addFunction("export2", kSig_i_v)
+      .addBody([
+          // export2 -> ] -> import2
+          kExprGlobalGet, 0,
+          kExprCallFunction, import2_index,
+      ]).exportFunc();
+  let instance;
+  function import1() {
+    // import1 -> export2
+    instance.exports.export2();
+  }
+  function import2() {
+    return Promise.resolve(0);
+  }
+  import2 = new WebAssembly.Function(
+      {parameters: ['externref'], results: ['i32']},
+      import2,
+      {suspending: 'first'});
+  instance = builder.instantiate(
+      {'m':
+        {'import1': import1,
+         'import2': import2
+        }});
+  // [ -> export1
+  let wrapper = new WebAssembly.Function(
+      {parameters: [], results: ['externref']},
+      instance.exports.export1,
+      {promising: 'first'});
+  assertThrows(wrapper, WebAssembly.RuntimeError,
+      /trying to suspend JS frames/);
+})();
