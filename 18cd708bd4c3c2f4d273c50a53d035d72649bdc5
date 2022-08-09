@@ -16,6 +16,230 @@
       "message": "PTAL\nThanks!",
       "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b62ca10_9eff80ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "Looks good \u0026 added some comments.\n\nI only checked the diff between patchset 14 (last reviewed one from Michael) and the current one. Ping me if you like me to check the remaining changes too.",
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefd4c6a_a8c72eba",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439f5aa4_bff053a9",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "`super().__init__(PosixCommand)` should suffice, same below. Though, you might not need to set the command attribute in the parent init method if you add it as a class variable in the child class:\n\n```\nclass LinuxContext(DefaultOSContext):\n  command \u003d PosixCommand\n  ...\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9253fed0_29702cf6",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "This is only used in `WindowsContext.terminate_process`. Could it be directly added there without an additional method?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f4d0fe_dc51bb07",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "This is doing more than just entering the context. It\u0027s handling the full os-specific context (setup, enter, and teardown).\n\nMaybe `handle`?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab62a77_956b8c7b",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "Maybe make this explicit and global?\n\n```\nregistry \u003d {\n  \u0027android\u0027: AndroidOSContext, \n  \u0027windows\u0027: WindowsContext,\n  \u0027linux\u0027: LinuxContext,\n}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae28b2ae_3cbbdfd1",
+        "filename": "tools/testrunner/local/context.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "There\u0027s no other context var, so keeping the name `context` might be fine.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3e6993_5f0ce648",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "I needed some time to understand that it\u0027s called `fun` for `function`. Could we call it `notify_function` directly?",
+      "range": {
+        "startLine": 164,
+        "startChar": 53,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52654cda_d4c9f792",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "Could be `while self.work_queue and not self.abort_now:` instead.",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88069c97_5cd77a6b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-09T14:51:53Z",
+      "side": 1,
+      "message": "`abort_now` might be misleading since it\u0027s aborting at this step only. Maybe rename in `abort_asap` or `abort_after_active_job`?",
+      "range": {
+        "startLine": 364,
+        "startChar": 14,
+        "endLine": 364,
+        "endChar": 23
+      },
+      "revId": "18cd708bd4c3c2f4d273c50a53d035d72649bdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
