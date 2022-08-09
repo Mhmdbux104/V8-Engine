@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "d2ae3ec4eb8b2c3a9cfe801106a4e6a54696bced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38e7af5_c6eff1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T20:26:51Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "d2ae3ec4eb8b2c3a9cfe801106a4e6a54696bced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a9acd5_4f384646",
+        "filename": "test/cctest/test-mementos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T20:26:51Z",
+      "side": 1,
+      "message": "The test is supposed to fail in heap verification, should we just always bail out for minor mc here?",
+      "revId": "d2ae3ec4eb8b2c3a9cfe801106a4e6a54696bced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07de6525_6866d0b6",
+        "filename": "test/unittests/parser/scanner-streams-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-09T20:26:51Z",
+      "side": 1,
+      "message": "Is this really necessary. The GC should make be able to handle LABs. You might be able to use Heap::MakeHeapIterable as well.",
+      "revId": "d2ae3ec4eb8b2c3a9cfe801106a4e6a54696bced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
