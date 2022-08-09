@@ -20,8 +20,8 @@ condition is true or false.
 Usage: get_hints.py [--min MIN] [--ratio RATIO] log_file output_file
 
 where:
-    1. log_file is the v8.log file produced after running v8 with the
-       --turbo-profiling-log-builtins flag after building with
+    1. log_file is the file produced after running v8 with the
+       --turbo-profiling-output=log_file flag after building with
        v8_enable_builtins_profiling = true.
     2. output_file is the file which the hints and builtin hashes are written
        to.
@@ -56,7 +56,7 @@ PARSER.add_argument(
 PARSER.add_argument(
     'log_file',
     help="The v8.log file produced after running v8 with the \
-          --turbo-profiling-log-builtins flag after building with \
+          --turbo-profiling-output=log_file flag after building with \
           v8_enable_builtins_profiling = true")
 PARSER.add_argument(
     'output_file',
@@ -76,7 +76,7 @@ def parse_log_file(log_file):
   try:
     with open(log_file, "r") as f:
       for line in f.readlines():
-        fields = line.split(',')
+        fields = line.split('\t')
         if fields[0] == BLOCK_COUNT_MARKER:
           builtin_name = fields[1]
           block_id = int(fields[2])
