@@ -1201,9 +1201,14 @@ MaybeHandle<CodeT> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
     }
 
     RecordMaglevFunctionCompilation(isolate, function);
-    const bool kIsContextSpecializing = false;
-    OptimizedCodeCache::Insert(isolate, *function, osr_offset, function->code(),
-                               kIsContextSpecializing);
+    // TODO(v8:7700): Re-enable caching in a separate feedback vector slot. We
+    // probably shouldn't reuse the same slot as TF since that makes tiering
+    // logic from ML to TF more involved (it'd have to check the cached code
+    // kind).
+    // const bool kIsContextSpecializing = false;
+    // OptimizedCodeCache::Insert(isolate, *function, osr_offset,
+    //                            function->code(),
+    //                            kIsContextSpecializing);
     return handle(function->code(), isolate);
   }
 
@@ -3974,9 +3979,15 @@ bool Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
                                             Isolate* isolate) {
 #ifdef V8_ENABLE_MAGLEV
   VMState<COMPILER> state(isolate);
-  const bool kIsContextSpecializing = false;
-  OptimizedCodeCache::Insert(isolate, *job->function(), BytecodeOffset::None(),
-                             job->function()->code(), kIsContextSpecializing);
+  // TODO(v8:7700): Re-enable caching in a separate feedback vector slot. We
+  // probably shouldn't reuse the same slot as TF since that makes tiering
+  // logic from ML to TF more involved (it'd have to check the cached code
+  // kind).
+  // const bool kIsContextSpecializing = false;
+  // OptimizedCodeCache::Insert(isolate, *job->function(),
+  //                            BytecodeOffset::None(),
+  //                            job->function()->code(),
+  //                            kIsContextSpecializing);
   RecordMaglevFunctionCompilation(isolate, job->function());
 #endif
   return CompilationJob::SUCCEEDED;
