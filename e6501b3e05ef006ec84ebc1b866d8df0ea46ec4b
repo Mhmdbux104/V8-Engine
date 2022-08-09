@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcc58ec_1faacf9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "nit: `extern`",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766b602c_2f214f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "LGTM with a bunch of comments. Happy to take another look if you end up making significant changes.\n\nThis will also need src/compiler/OWNERS review, in particular for the new operator.",
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448f8c88_614ec4cc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m not a fan of the two comments here: they describe what we\u0027re doing (which the code also describes), not why. I\u0027d just drop them.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 10,
+        "endLine": 1801,
+        "endChar": 33
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2191457_767fed01",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "As discussed offline, consider using `VarState\u0026`. Doesn\u0027t make a difference in this case, but potentially avoids future copy-paste bugs.",
+      "range": {
+        "startLine": 1807,
+        "startChar": 28,
+        "endLine": 1807,
+        "endChar": 36
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750e95ad_7e781b4a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "We don\u0027t know that this is a wrapper object. `extern_value` would be a more fitting name.",
+      "range": {
+        "startLine": 1807,
+        "startChar": 37,
+        "endLine": 1807,
+        "endChar": 48
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6215ca8_0605f0cf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "Please use `__ DropValues(1)` here, and move it after the stub call.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 10,
+        "endLine": 1809,
+        "endChar": 51
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b0b3d7_7955fe37",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "`SourcePosition(decoder-\u003eposition())`",
+      "range": {
+        "startLine": 1815,
+        "startChar": 38,
+        "endLine": 1815,
+        "endChar": 55
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a00c1fd_3c3ffc1f",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "We\u0027ll have to change this soon, but it\u0027s OK for now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 62,
+        "endLine": 14,
+        "endChar": 74
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1d2923_c83d89a5",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "nit: 80 chars per line please. Again below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 89
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80412ebc_084158c1",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "nit: spaces around `\u003d`",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9b239_fe7cfe4c",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "I think this is covered by lines 102/103?\n\nIf you want to keep this additional test: \"struct11\" is overly specific for something that can be an array or an i31, and it\u0027s missing `var`.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 46
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e09202_d8f0eda8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4545,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "This isn\u0027t confusing at all. 😊",
+      "range": {
+        "startLine": 4545,
+        "startChar": 34,
+        "endLine": 4545,
+        "endChar": 64
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

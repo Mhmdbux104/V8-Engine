@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa02281_27dd5049",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "I think as long as this code doesn\u0027t get overly long and complicated, it makes sense to keep it inline (i.e. not calling the builtin).",
+      "parentUuid": "46a632ea_866d228b",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53991389_ea923ab5",
@@ -78,6 +102,24 @@
       "writtenOn": "2022-08-09T13:24:26Z",
       "side": 1,
       "message": "The testcase above in `test-gc.cc` covers both turbofan and liftoff.\nI\u0027ve been unable to hit my breakpoints in turbofan without `--no-liftoff`... (Putting lines 43-48 in a loop and running it 100/1000 times didn\u0027t have any impact on that.)\n\nI couldn\u0027t find a way to specify multiple sets of flags making this file define multiple test cases. Is this somehow possible? I\u0027ll have to cover the 4 combinations of `--no-liftoff` and `--wasm-gc-js-interop` and I really don\u0027t want to copy-paste this file 4 times (also as it will have to be extended e.g. to test i31 or if we want to have more coverage, e.g. for arrays.)",
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658ca499_2af090a3",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-09T18:01:43Z",
+      "side": 1,
+      "message": "You don\u0027t need to worry about `--no-liftoff`, the test driver does that.\n\nLet\u0027s just follow the default for `--wasm-gc-js-interop` for now. We may want to add separate tests for that in the near future.",
+      "parentUuid": "53991389_ea923ab5",
       "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
