@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "11c40fc3e1c7bb3706eacf6843df6f60e5a66103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b898f96e_dc059f66",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T13:59:59Z",
+      "side": 1,
+      "message": "My suggestion here would be to refactor it to look like:\n\n```\nswitch (step_origin) {\n  case kTask:\n    MarkingComplete();\n    break;\n  case kV8:\n    if (!ShouldWaitForTask()) {\n      MarkingComplete();\n      // Arm stack guard immediately.\n      collection_requested_via_stack_guard_ \u003d true;\n      heap_-\u003eisolate()-\u003estack_guard()-\u003eRequestGC();\n    }\n    // Stay in MARKING state while waiting for task...\n    break;\n}\n```\n\nThen `ShouldWaitForTask()` can contain all of the task delay logic + logging.\n\nTo me it\u0027s then also obvious why we have one branch with `MarkComplete()` and the other branch with `MarkComplete()` + stack guard (because we come from V8).",
+      "range": {
+        "startLine": 542,
+        "startChar": 25,
+        "endLine": 542,
+        "endChar": 43
+      },
+      "revId": "11c40fc3e1c7bb3706eacf6843df6f60e5a66103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
