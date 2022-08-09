@@ -181,6 +181,30 @@
       },
       "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0c19aa_592067f3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-09T13:48:56Z",
+      "side": 1,
+      "message": "Ack. Thanks! I update the CL to check if the index of the feedback slot and vector is larger than the register parameter count to put them in the correct location. And I add an extra check to enforce the builtin doesn\u0027t allow var args when we pass the feedback vector and the slot to make things in `CallBuiltin::GenerateCode` easier. Victor, WDYT? Thanks a lot!",
+      "parentUuid": "149d1d9a_539256fa",
+      "range": {
+        "startLine": 3022,
+        "startChar": 0,
+        "endLine": 3027,
+        "endChar": 75
+      },
+      "revId": "dcfa37c5b0b3cad68e4348265db2d5709a820edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
