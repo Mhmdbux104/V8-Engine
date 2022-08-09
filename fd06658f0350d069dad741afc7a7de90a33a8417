@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13df18d3_4cb1519b",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-09T16:33:22Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure what you had in mine. What do you think of my latest version?",
+      "parentUuid": "3564f9fd_2c3347ac",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "fd06658f0350d069dad741afc7a7de90a33a8417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bef9909e_194887b3",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-09T09:27:02Z",
       "side": 1,
       "message": "Use `IsNeeded(LocalIsolate* local_isolate)` here",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "fd06658f0350d069dad741afc7a7de90a33a8417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb26e12_d5aaad7f",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-09T16:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef9909e_194887b3",
       "range": {
         "startLine": 58,
         "startChar": 0,
