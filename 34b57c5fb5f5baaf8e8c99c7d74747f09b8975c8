@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de29033b_648c8c55",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T12:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3a781f_16ab7919",
+      "revId": "34b57c5fb5f5baaf8e8c99c7d74747f09b8975c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7a599d_b3afeb68",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-09T12:36:26Z",
       "side": 1,
       "message": "Isn\u0027t this stale code?",
+      "revId": "34b57c5fb5f5baaf8e8c99c7d74747f09b8975c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2dd87b_adc3314c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5092,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T12:46:25Z",
+      "side": 1,
+      "message": "Done... to many rewrites :)",
+      "parentUuid": "da7a599d_b3afeb68",
       "revId": "34b57c5fb5f5baaf8e8c99c7d74747f09b8975c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
