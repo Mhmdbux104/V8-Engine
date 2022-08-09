@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619e92a0_91aac410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-09T01:59:28Z",
+      "side": 1,
+      "message": "PTAL\nI try to switch name of timezone to use Handle\u003cString\u003e but there are some complicated issue with parser changes and I will put that change into a different cl.",
+      "revId": "ed53c67b1d1385c501f18371236f5242235a5250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
