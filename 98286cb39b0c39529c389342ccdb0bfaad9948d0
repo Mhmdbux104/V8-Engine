@@ -16,6 +16,24 @@
       "message": "Should we check here for embedder heap tracer? AFAIU without embedder heap tracer this shouldn\u0027t be necessary.",
       "revId": "98286cb39b0c39529c389342ccdb0bfaad9948d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdab67b_c3985739",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-09T10:48:40Z",
+      "side": 1,
+      "message": "Done\n\nThis may require some more massaging in tests but is the right filter to use.",
+      "parentUuid": "ecb829d6_289a2090",
+      "revId": "98286cb39b0c39529c389342ccdb0bfaad9948d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
