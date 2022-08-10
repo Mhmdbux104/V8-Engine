@@ -16,6 +16,24 @@
       "message": "The fuzzer changes themselves are looking good; on the JS API however I don\u0027t think allowing the none-types provides value (but does add implementation complexity), so I expect that we\u0027ll want to forbid them there, so we might as well do that right away.",
       "revId": "75832e6ffb75f02b870f8ca0779a7895cab93b3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d101852e_4f9150f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T13:18:44Z",
+      "side": 1,
+      "message": "I\u0027ve disallowed the none types for now. The fuzzer can instantiate the modules without any issues (that\u0027s what I can easily test locally) and it seems to only call `instance.exports.main(1, 2, 3)`, so there it should already probably have a static interface. Not sure where I ran into the FromJS / ToJS fuzzer issues that made me apparent of the inconsistency between the signature check and the wrapper implementation.\nWe can hope for the best and observe if the fuzzer reports anything on the next run and if so, adapt the fuzzer?",
+      "parentUuid": "e04d2879_764eb56b",
+      "revId": "75832e6ffb75f02b870f8ca0779a7895cab93b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
