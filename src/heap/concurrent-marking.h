@@ -59,7 +59,8 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   // Schedules asynchronous job to perform concurrent marking at |priority|.
   // Objects in the heap should not be moved while these are active (can be
   // stopped safely via Stop() or PauseScope).
-  void ScheduleJob(TaskPriority priority = TaskPriority::kUserVisible);
+  void ScheduleJob(GarbageCollector garbage_collector,
+                   TaskPriority priority = TaskPriority::kUserVisible);
 
   // Waits for scheduled job to complete.
   void Join();
@@ -92,6 +93,11 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     return another_ephemeron_iteration_.load();
   }
 
+  GarbageCollector garbage_collector() { return garbage_collector_; }
+  void set_garbage_collector(GarbageCollector garbage_collector) {
+    garbage_collector_ = garbage_collector;
+  }
+
  private:
   struct TaskState {
     size_t marked_bytes = 0;
@@ -101,8 +107,10 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     char cache_line_padding[64];
   };
   class JobTask;
-  void Run(JobDelegate* delegate, base::EnumSet<CodeFlushMode> code_flush_mode,
-           unsigned mark_compact_epoch, bool should_keep_ages_unchanged);
+  void RunMinor(JobDelegate* delegate);
+  void RunMajor(JobDelegate* delegate,
+                base::EnumSet<CodeFlushMode> code_flush_mode,
+                unsigned mark_compact_epoch, bool should_keep_ages_unchanged);
   size_t GetMaxConcurrency(size_t worker_count);
 
   std::unique_ptr<JobHandle> job_handle_;
@@ -112,6 +120,7 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   std::vector<std::unique_ptr<TaskState>> task_state_;
   std::atomic<size_t> total_marked_bytes_{0};
   std::atomic<bool> another_ephemeron_iteration_{false};
+  GarbageCollector garbage_collector_{GarbageCollector::MARK_COMPACTOR};
 };
 
 }  // namespace internal

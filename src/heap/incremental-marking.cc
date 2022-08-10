@@ -5,6 +5,7 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/concurrent-marking.h"
@@ -312,7 +313,8 @@ void IncrementalMarking::StartMarkingMajor() {
 
   SetState(MARKING);
 
-  MarkingBarrier::ActivateAll(heap(), is_compacting_);
+  MarkingBarrier::ActivateAll(heap(), is_compacting_,
+                              MarkingBarrierType::MAJOR);
   GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
@@ -325,7 +327,7 @@ void IncrementalMarking::StartMarkingMajor() {
   }
 
   if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
-    heap_->concurrent_marking()->ScheduleJob();
+    heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
   // Ready to start incremental marking.
@@ -357,18 +359,18 @@ void IncrementalMarking::StartMarkingMinor() {
 
   SetState(MARKING);
 
-  // TODO(v8:13012): Activate MarkingBarrier.
-
+  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::MINOR);
+  GlobalHandles::EnableMarkingBarrier(heap()->isolate());
   heap_->isolate()
       ->compilation_cache()
-      ->MarkCompactPrologue();  // Not sure if required.
+      ->MarkCompactPrologue();  // Not sure if this is required.
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
     MarkRoots();
   }
 
-  // TODO(v8:13012): Schedule concurrent marking.
+  // TODO(v8:13012): Add concurrent marking scheduling.
   // if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
   //   heap_->concurrent_marking()->ScheduleJob();
   // }
@@ -384,12 +386,6 @@ void IncrementalMarking::StartMarkingMinor() {
       ->Publish();  // Concurrent marking should take care of this once it is
                     // implemented. Root marking puts items into
                     // local_marking_worklists().
-
-  SetState(
-      STOPPED);  // TODO(v8:13012): Remove these two lines once MarkingBarrier
-                 // are in place. If we don't set the state here, a CHECK_EQ
-                 // will fail in Heap::PageFlagsAreConsistent.
-  SetMinorWasRunning();
 }
 
 void IncrementalMarking::StartBlackAllocation() {
