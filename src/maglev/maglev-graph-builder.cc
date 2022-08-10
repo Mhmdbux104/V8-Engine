@@ -1117,7 +1117,33 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       AddNewNode<GetKeyedGeneric>({context, object, key}, feedback_source));
 }
 
-MAGLEV_UNIMPLEMENTED_BYTECODE(LdaModuleVariable)
+void MaglevGraphBuilder::VisitLdaModuleVariable() {
+  int cell_index = iterator_.GetImmediateOperand(0);
+  int depth = iterator_.GetUnsignedImmediateOperand(1);
+
+  ValueNode* context = GetContext();
+  for (int i = 0; i < depth; i++) {
+    context = AddNewNode<LoadTaggedField>(
+        {context}, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX));
+  }
+  ValueNode* module = AddNewNode<LoadTaggedField>(
+      {context}, Context::OffsetOfElementAt(Context::EXTENSION_INDEX));
+  ValueNode* exports_or_imports;
+  if (cell_index > 0) {
+    exports_or_imports = AddNewNode<LoadTaggedField>(
+        {module}, SourceTextModule::kRegularExportsOffset);
+    // The actual array index is (cell_index - 1).
+    cell_index -= 1;
+  } else {
+    exports_or_imports = AddNewNode<LoadTaggedField>(
+        {module}, SourceTextModule::kRegularImportsOffset);
+    // The actual array index is (-cell_index - 1).
+    cell_index = -cell_index - 1;
+  }
+  ValueNode* cell = LoadFixedArrayElement(exports_or_imports, cell_index);
+  SetAccumulator(AddNewNode<LoadTaggedField>({cell}, Cell::kValueOffset));
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(StaModuleVariable)
 
 bool MaglevGraphBuilder::TryBuildMonomorphicStoreFromSmiHandler(
