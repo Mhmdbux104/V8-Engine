@@ -5486,7 +5486,10 @@ void MinorMarkCompactCollector::ResetIncrementalMarking() {
   if (heap_->incremental_marking()->Stop()) {
     DCHECK(IsMarkingIncrementally());
     ClearIsMarkingIncrementally();
-    // TODO(v8:13012): Disable MarkingBarrier.
+    SafepointScope scope(heap_);
+    MarkingBarrier::PublishAll(heap_);
+    MarkingBarrier::DeactivateAll(heap_);
+    GlobalHandles::DisableMarkingBarrier(isolate());
   }
 
   // Clear new space marking
@@ -5514,7 +5517,6 @@ void MinorMarkCompactCollector::ResetIncrementalMarking() {
 
   marking_worklists()->Clear();
   heap_->tracer()->CancelCycle(GarbageCollector::MINOR_MARK_COMPACTOR);
-  heap_->incremental_marking()->ClearMinorWasRunning();
 
   DCHECK(heap_->incremental_marking()->IsStopped());
 }
@@ -5689,14 +5691,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 void MinorMarkCompactCollector::Prepare() {
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
-    if (!heap()->incremental_marking()->GetMinorWasRunning()) {
-      StartMarking();
-    } else {
-      heap()
-          ->incremental_marking()
-          ->ClearMinorWasRunning();  // This workaround will be removed in the
-                                     // next CL.
-    }
+    StartMarking();
   }
 }
 
@@ -6159,7 +6154,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   if (heap_->incremental_marking()->Stop()) {
     DCHECK(IsMarkingIncrementally());
     ClearIsMarkingIncrementally();
-    // TODO(v8:13012): MarkingBarrier::PublishAll(heap());
+    MarkingBarrier::PublishAll(heap());
     was_marked_incrementally = true;
   }
 
@@ -6185,7 +6180,8 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   }
 
   if (was_marked_incrementally) {
-    // TODO(v8:13012): Deactivate MarkingBarrier.
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 

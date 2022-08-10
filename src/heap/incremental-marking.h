@@ -163,10 +163,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool is_minor() { return is_minor_; }
 
-  void SetMinorWasRunning() { minor_was_running_ = true; }
-  bool GetMinorWasRunning() { return minor_was_running_; }
-  void ClearMinorWasRunning() { minor_was_running_ = false; }
-
  private:
   class IncrementalMarkingRootMarkingVisitor;
 
@@ -260,8 +256,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_ = 0;
-
-  bool minor_was_running_ = false;
 
   // Must use `SetState()` above to update `state_`.
   // Atomic since main thread can complete marking while a background thread's
