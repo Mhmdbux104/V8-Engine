@@ -126,6 +126,22 @@ int32_t ScanHour(base::Vector<Char> str, int32_t s, int32_t* out) {
   return ScanTwoDigitsExpectRange<Char>(str, s, 0, 23, out);
 }
 
+// UnpaddedHour :
+//   DecimalDigit
+//   1 DecimalDigit
+//   20
+//   21
+//   22
+//   23
+template <typename Char>
+int32_t ScanUnpaddedHour(base::Vector<Char> str, int32_t s) {
+  int32_t dummy;
+  int32_t len = ScanTwoDigitsExpectRange<Char>(str, s, 10, 23, &dummy);
+  if (len > 0) return len;
+  if (str.length() >= (s + 1) && IsDecimalDigit(str[s])) return 1;
+  return 0;
+}
+
 // MinuteSecond:
 //   [0 1 2 3 4 5] Digit
 template <typename Char>
@@ -479,12 +495,10 @@ int32_t ScanTimeZoneUTCOffsetFraction(base::Vector<Char> str, int32_t s,
   return 0;
 }
 
-// We found the only difference between TimeZoneNumericUTCOffset and
-// TimeZoneNumericUTCOffsetNotAmbiguous is ascii minus ('-') is not allowed in
-// the production with only TimeZoneUTCOffsetHour for the case of
-// TimeZoneNumericUTCOffsetNotAmbiguous.
-// So we use the ScanTimeZoneNumericUTCOffset_Common template with an extra enum
-// to implement both.
+// We found the differences between TimeZoneNumericUTCOffset,
+// TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth, and
+// TimeZoneNumericUTCOffsetNotAmbiguousWithMonth
+// is minor and better to handle with a enum flag..
 //
 // TimeZoneNumericUTCOffset:
 //   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour
@@ -495,16 +509,18 @@ int32_t ScanTimeZoneUTCOffsetFraction(base::Vector<Char> str, int32_t s,
 //   TimeZoneUTCOffsetHour TimeZoneUTCOffsetMinute TimeZoneUTCOffsetSecond
 //   [TimeZoneUTCOffsetFraction]
 //
-// TimeZoneNumericUTCOffsetNotAmbiguous :
-//   + TimeZoneUTCOffsetHour
-//   U+2212 TimeZoneUTCOffsetHour
-//   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour : TimeZoneUTCOffsetMinute
-//   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour TimeZoneUTCOffsetMinute
-//   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour : TimeZoneUTCOffsetMinute :
-//   TimeZoneUTCOffsetSecond [TimeZoneUTCOffsetFraction] TimeZoneUTCOffsetSign
-//   TimeZoneUTCOffsetHour TimeZoneUTCOffsetMinute TimeZoneUTCOffsetSecond
-//   [TimeZoneUTCOffsetFraction]
-enum class Ambiguous { kAmbiguous, kNotAmbiguous };
+// TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth :
+//   TimeZoneNumericUTCOffset but not - TimeZoneUTCOffsetHour
+//
+// TimeZoneNumericUTCOffsetNotAmbiguousWithMonth :
+//   TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth
+//   - TimeHourNotValidMonth
+
+enum class Ambiguous {
+  kAmbiguous,
+  kNotAmbiguousWithDayOfMonth,
+  kNotAmbiguousWithMonth
+};
 template <typename Char>
 int32_t ScanTimeZoneNumericUTCOffset_Common(base::Vector<Char> str, int32_t s,
                                             ParsedISO8601Result* r,
@@ -519,7 +535,16 @@ int32_t ScanTimeZoneNumericUTCOffset_Common(base::Vector<Char> str, int32_t s,
   if ((len = ScanTimeZoneUTCOffsetHour(str, cur, &hour)) == 0) return 0;
   cur += len;
   if ((cur + 1) > str.length()) {
-    if (ambiguous == Ambiguous::kNotAmbiguous && sign_is_ascii_minus) return 0;
+    if (sign_is_ascii_minus) {
+      if (ambiguous == Ambiguous::kNotAmbiguousWithDayOfMonth) return 0;
+      if (ambiguous == Ambiguous::kNotAmbiguousWithMonth) {
+        int32_t dummy;
+        if (ScanTwoDigitsExpectRange<Char>(str, s + 1, 0, 0, &dummy) == 0 &&
+            ScanTwoDigitsExpectRange<Char>(str, s + 1, 13, 23, &dummy) == 0) {
+          return 0;
+        }
+      }
+    }
     //   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour
     r->tzuo_sign = sign;
     r->tzuo_hour = hour;
@@ -544,8 +569,17 @@ int32_t ScanTimeZoneNumericUTCOffset_Common(base::Vector<Char> str, int32_t s,
     if ((len = ScanTimeZoneUTCOffsetSecond(str, cur, &second)) == 0) return 0;
   } else {
     if ((len = ScanTimeZoneUTCOffsetMinute(str, cur, &minute)) == 0) {
-      if (ambiguous == Ambiguous::kNotAmbiguous && sign_is_ascii_minus) {
-        return 0;
+      if (sign_is_ascii_minus) {
+        if (ambiguous == Ambiguous::kNotAmbiguousWithDayOfMonth) {
+          return 0;
+        }
+        if (ambiguous == Ambiguous::kNotAmbiguousWithMonth) {
+          int32_t dummy;
+          if (ScanTwoDigitsExpectRange<Char>(str, s + 1, 0, 0, &dummy) == 0 &&
+              ScanTwoDigitsExpectRange<Char>(str, s + 1, 13, 23, &dummy) == 0) {
+            return 0;
+          }
+        }
       }
       //   TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour
       r->tzuo_sign = sign;
@@ -585,43 +619,33 @@ int32_t ScanTimeZoneNumericUTCOffset(base::Vector<Char> str, int32_t s,
                                                    Ambiguous::kAmbiguous);
 }
 
+// TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth :
+//   TimeZoneNumericUTCOffset but not - TimeZoneUTCOffsetHour
 template <typename Char>
-int32_t ScanTimeZoneNumericUTCOffsetNotAmbiguous(base::Vector<Char> str,
-                                                 int32_t s,
-                                                 ParsedISO8601Result* r) {
-  return ScanTimeZoneNumericUTCOffset_Common<Char>(str, s, r,
-                                                   Ambiguous::kNotAmbiguous);
-}
-
-// TimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour :
-//   TimeZoneNumericUTCOffsetNotAmbiguous
-//   `-` TimeHourNotValidMonth
-template <typename Char>
-int32_t ScanTimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour(
+int32_t ScanTimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth(
     base::Vector<Char> str, int32_t s, ParsedISO8601Result* r) {
-  int32_t len;
-  if ((len = ScanTimeZoneNumericUTCOffsetNotAmbiguous(str, s, r)) > 0) {
-    return len;
-  }
-  if (str.length() >= (s + 3) && str[s] == '-') {
-    int32_t time_hour;
-    len = ScanTimeHourNotValidMonth(str, s + 1, &time_hour);
-    if (len == 0) return 0;
-    r->time_hour = time_hour;
-    return 1 + len;
-  }
-  return 0;
+  return ScanTimeZoneNumericUTCOffset_Common<Char>(
+      str, s, r, Ambiguous::kNotAmbiguousWithDayOfMonth);
 }
 
-// TimeHourMinuteBasicFormatNotAmbiguous :
+// TimeZoneNumericUTCOffsetNotAmbiguousWithMonth :
+//    TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth
+//    - TimeHourNotValidMonth
+template <typename Char>
+int32_t ScanTimeZoneNumericUTCOffsetNotAmbiguousWithMonth(
+    base::Vector<Char> str, int32_t s, ParsedISO8601Result* r) {
+  return ScanTimeZoneNumericUTCOffset_Common<Char>(
+      str, s, r, Ambiguous::kNotAmbiguousWithMonth);
+}
+
+// TimeHourMinuteBasicFormatNotAmbiguousWithMonthDay :
 //   TimeHourNotValidMonth TimeMinute
 //   TimeHour TimeMinuteNotValidDay
 //   TimeHourNotThirtyOneDayMonth TimeMinuteThirtyOneOnly
 //   TimeHourTwoOnly TimeMinuteThirtyOnly
 template <typename Char>
-int32_t ScanTimeHourMinuteBasicFormatNotAmbiguous(base::Vector<Char> str,
-                                                  int32_t s,
-                                                  ParsedISO8601Result* r) {
+int32_t ScanTimeHourMinuteBasicFormatNotAmbiguousWithMonthDay(
+    base::Vector<Char> str, int32_t s, ParsedISO8601Result* r) {
   int32_t time_hour, time_minute;
   int32_t len1, len2;
   if (((len1 = ScanTimeHourNotValidMonth(str, s, &time_hour)) > 0 &&
@@ -669,19 +693,100 @@ int32_t ScanTimeZoneIANANameComponent(base::Vector<Char> str, int32_t s) {
   if ((cur - s) == 2 && str[s] == '.' && str[s + 1] == '.') return 0;
   return cur - s;
 }
+// TimeZoneIANALegacyName :
+//   Etc/GMT0
+//   GMT0
+//   GMT-0
+//   GMT+0
+//   EST5EDT
+//   CST6CDT
+//   MST7MDT
+//   PST8PDT
+
+template <typename Char>
+int32_t ScanTimeZoneIANALegacyName(base::Vector<Char> str, int32_t s) {
+  int32_t cur = s;
+  if (str.length() < cur + 4) return 0;
+  if (str[cur] == 'G' && str[cur + 1] == 'M' && str[cur + 2] == 'T') {
+    cur += 3;
+    if (str[cur] == '0') return 4;  // GMT0
+    if (str[cur] != '+' && str[cur] != '-') return 0;
+    if (str.length() < cur + 1) return 0;
+    cur++;
+    if (str[cur] == '0') return 5;  // GMT-0 or GMT+0
+    return 0;
+  }
+  if (str.length() < cur + 7) return 0;
+  // EST5EDT
+  if (str[cur] == 'E' && str[cur + 1] == 'S' && str[cur + 2] == 'T' &&
+      str[cur + 3] == '5' && str[cur + 4] == 'E' && str[cur + 5] == 'D' &&
+      str[cur + 6] == 'T') {
+    return 7;
+  }
+  //   CST6CDT
+  if (str[cur] == 'C' && str[cur + 1] == 'S' && str[cur + 2] == 'T' &&
+      str[cur + 3] == '6' && str[cur + 4] == 'C' && str[cur + 5] == 'D' &&
+      str[cur + 6] == 'T') {
+    return 7;
+  }
+  //   MST7MDT
+  if (str[cur] == 'M' && str[cur + 1] == 'S' && str[cur + 2] == 'T' &&
+      str[cur + 3] == '7' && str[cur + 4] == 'M' && str[cur + 5] == 'D' &&
+      str[cur + 6] == 'T') {
+    return 7;
+  }
+  //   PST8PDT
+  if (str[cur] == 'P' && str[cur + 1] == 'S' && str[cur + 2] == 'T' &&
+      str[cur + 3] == '8' && str[cur + 4] == 'P' && str[cur + 5] == 'D' &&
+      str[cur + 6] == 'T') {
+    return 7;
+  }
+  // Etc/GMT0
+  if (str.length() < cur + 8) return 0;
+  if (str[cur] == 'E' && str[cur + 1] == 't' && str[cur + 2] == 'c' &&
+      str[cur + 3] == '/' && str[cur + 4] == 'G' && str[cur + 5] == 'M' &&
+      str[cur + 6] == 'T' && str[cur + 7] == '0') {
+    return 8;
+  }
+  return 0;
+}
+
+// Etc/GMT ASCIISign UnpaddedHour
+template <typename Char>
+int32_t ScanEtcGMTASCIISignUnpaddedHour(base::Vector<Char> str, int32_t s) {
+  if ((s + 9) > str.length()) return 0;
+  int32_t cur = s;
+  if ((str[cur++] != 'E') || (str[cur++] != 't') || (str[cur++] != 'c') ||
+      (str[cur++] != '/') || (str[cur++] != 'G') || (str[cur++] != 'M') ||
+      (str[cur++] != 'T')) {
+    return 0;
+  }
+  Char sign = str[cur++];
+  if (!IsAsciiSign(sign)) return 0;
+  int32_t len = ScanUnpaddedHour(str, cur);
+  if (len == 0) return 0;
+  cur += len;
+  return cur - s;
+}
 
 // TimeZoneIANANameTail :
 //   TimeZoneIANANameComponent
 //   TimeZoneIANANameComponent / TimeZoneIANANameTail
 // TimeZoneIANAName :
+//   Etc/GMT ASCIISign UnpaddedHour
 //   TimeZoneIANANameTail
+//   TimeZoneIANALegacyName
 // The spec text use tail recusion with TimeZoneIANANameComponent and
 // TimeZoneIANANameTail. In our implementation, we use an iteration loop
 // instead.
 template <typename Char>
 int32_t ScanTimeZoneIANAName(base::Vector<Char> str, int32_t s) {
-  int32_t cur = s;
   int32_t len;
+  if ((len = ScanEtcGMTASCIISignUnpaddedHour(str, s)) > 0 ||
+      (len = ScanTimeZoneIANALegacyName(str, s)) > 0) {
+    return len;
+  }
+  int32_t cur = s;
   if ((len = ScanTimeZoneIANANameComponent(str, cur)) == 0) return 0;
   cur += len;
   while ((str.length() > (cur + 1)) && (str[cur] == '/')) {
@@ -693,16 +798,6 @@ int32_t ScanTimeZoneIANAName(base::Vector<Char> str, int32_t s) {
     cur += len;
   }
   return cur - s;
-}
-
-template <typename Char>
-int32_t ScanTimeZoneIANAName(base::Vector<Char> str, int32_t s,
-                             ParsedISO8601Result* r) {
-  int32_t len;
-  if ((len = ScanTimeZoneIANAName(str, s)) == 0) return 0;
-  r->tzi_name_start = s;
-  r->tzi_name_length = len;
-  return len;
 }
 
 // TimeZoneUTCOffsetName
@@ -782,34 +877,21 @@ int32_t ScanEtcGMTAsciiSignHour(base::Vector<Char> str, int32_t s) {
 }
 
 template <typename Char>
-int32_t ScanTimeZoneBracketedName(base::Vector<Char> str, int32_t s,
-                                  ParsedISO8601Result* r) {
-  int32_t len;
-  if ((len = ScanEtcGMTAsciiSignHour(str, s)) > 0) return len;
-  if ((len = ScanTimeZoneIANAName(str, s)) > 0) {
-    r->tzi_name_start = s;
-    r->tzi_name_length = len;
-    return len;
-  } else {
-    r->tzi_name_start = 0;
-    r->tzi_name_length = 0;
-  }
-  return ScanTimeZoneUTCOffsetName(str, s);
-}
-
-// TimeZoneBracketedAnnotation: '[' TimeZoneBracketedName ']'
+int32_t ScanTimeZoneIdentifier(base::Vector<Char> str, int32_t s,
+                               ParsedISO8601Result* r);
+// TimeZoneBracketedAnnotation :
+// [ TimeZoneIdentifier ]
 template <typename Char>
 int32_t ScanTimeZoneBracketedAnnotation(base::Vector<Char> str, int32_t s,
                                         ParsedISO8601Result* r) {
   if ((str.length() < (s + 3)) || (str[s] != '[')) return 0;
   int32_t cur = s + 1;
-  cur += ScanTimeZoneBracketedName(str, cur, r);
-  if ((cur - s == 1) || str.length() < (cur + 1) || (str[cur++] != ']')) {
-    // Reset value setted by ScanTimeZoneBracketedName
-    r->tzi_name_start = 0;
-    r->tzi_name_length = 0;
+  int32_t len = ScanTimeZoneIdentifier(str, cur, r);
+  cur += len;
+  if (len == 0 || str.length() < (cur + 1) || (str[cur] != ']')) {
     return 0;
   }
+  cur++;
   return cur - s;
 }
 
@@ -839,25 +921,39 @@ int32_t ScanTimeZoneNameRequired(base::Vector<Char> str, int32_t s,
 }
 
 // TimeZone:
-//   TimeZoneOffsetRequired
-//   TimeZoneNameRequired
-// The lookahead is at most 1 char.
-SCAN_EITHER_FORWARD(TimeZone, TimeZoneOffsetRequired, TimeZoneNameRequired,
-                    ParsedISO8601Result)
+//   TimeZoneUTCOffset [TimeZoneBracketedAnnotation]
+//   TimeZoneBracketedAnnotation
+template <typename Char>
+int32_t ScanTimeZone(base::Vector<Char> str, int32_t s,
+                     ParsedISO8601Result* r) {
+  int32_t cur = s;
+  int32_t len;
+  // TimeZoneUTCOffset [TimeZoneBracketedAnnotation]
+  if ((len = ScanTimeZoneUTCOffset(str, cur, r)) > 0) {
+    cur += len;
+    // [TimeZoneBracketedAnnotation]
+    len = ScanTimeZoneBracketedAnnotation(str, cur, r);
+    cur += len;
+    return cur - s;
+  }
+  // TimeZoneBracketedAnnotation
+  return ScanTimeZoneBracketedAnnotation(str, cur, r);
+}
 
 // The defintion of TimeSpecWithOptionalTimeZoneNotAmbiguous is very complex. We
 // break them down into 8 template with _L suffix.
 // TimeSpecWithOptionalTimeZoneNotAmbiguous :
-//   TimeHour [TimeZoneNumericUTCOffsetNotAmbiguous]
+//   TimeHour [TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth]
 //   [TimeZoneBracketedAnnotation]
 //
 //   TimeHourNotValidMonth TimeZone
 //
 //   TimeHour : TimeMinute [TimeZone]
 //
-//   TimeHourMinuteBasicFormatNotAmbiguous [TimeZoneBracketedAnnotation]
+//   TimeHourMinuteBasicFormatNotAmbiguousWithMonthDay
+//   [TimeZoneBracketedAnnotation]
 //
-//   TimeHour TimeMinute TimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour
+//   TimeHour TimeMinute TimeZoneNumericUTCOffsetNotAmbiguousWithMonth
 //   [TimeZoneBracketedAnnotation]
 //
 //   TimeHour : TimeMinute : TimeSecond [TimeFraction] [TimeZone]
@@ -865,9 +961,9 @@ SCAN_EITHER_FORWARD(TimeZone, TimeZoneOffsetRequired, TimeZoneNameRequired,
 //   TimeHour TimeMinute  TimeSecondNotValidMonth [TimeZone]
 //
 //   TimeHour TimeMinute TimeSecond TimeFraction [TimeZone]
-//
+
 //  TimeSpecWithOptionalTimeZoneNotAmbiguous_L1:
-//   TimeHour [TimeZoneNumericUTCOffsetNotAmbiguous]
+//   TimeHour [TimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth]
 //   [TimeZoneBracketedAnnotation]
 template <typename Char>
 int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L1(
@@ -878,7 +974,7 @@ int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L1(
   if (len == 0) return 0;
   cur += len;
   r->time_hour = time_hour;
-  cur += ScanTimeZoneNumericUTCOffsetNotAmbiguous(str, cur, r);
+  cur += ScanTimeZoneNumericUTCOffsetNotAmbiguousWithDayOfMonth(str, cur, r);
   cur += ScanTimeZoneBracketedAnnotation(str, cur, r);
   return cur - s;
 }
@@ -923,13 +1019,15 @@ int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L3(
   return cur - s;
 }
 
-//  TimeSpecWithOptionalTimeZoneNotAmbiguous_L4:
-//   TimeHourMinuteBasicFormatNotAmbiguous [TimeZoneBracketedAnnotation]
+// TimeSpecWithOptionalTimeZoneNotAmbiguous_L4:
+//   TimeHourMinuteBasicFormatNotAmbiguousWithMonthDay
+//   [TimeZoneBracketedAnnotation]
 template <typename Char>
 int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L4(
     base::Vector<Char> str, int32_t s, ParsedISO8601Result* r) {
   int32_t cur = s;
-  int32_t len = ScanTimeHourMinuteBasicFormatNotAmbiguous(str, cur, r);
+  int32_t len =
+      ScanTimeHourMinuteBasicFormatNotAmbiguousWithMonthDay(str, cur, r);
   if (len == 0) return 0;
   cur += len;
   cur += ScanTimeZoneBracketedAnnotation(str, cur, r);
@@ -937,7 +1035,7 @@ int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L4(
 }
 
 //  TimeSpecWithOptionalTimeZoneNotAmbiguous_L5:
-//   TimeHour TimeMinute TimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour
+//   TimeHour TimeMinute TimeZoneNumericUTCOffsetNotAmbiguousWithMonth
 //   [TimeZoneBracketedAnnotation]
 template <typename Char>
 int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L5(
@@ -951,9 +1049,9 @@ int32_t ScanTimeSpecWithOptionalTimeZoneNotAmbiguous_L5(
   // TimeMinute
   if ((len = ScanTimeMinute(str, cur, &time_minute)) == 0) return 0;
   cur += len;
-  // TimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour
-  if ((len = ScanTimeZoneNumericUTCOffsetNotAmbiguousAllowedNegativeHour(
-           str, cur, r)) == 0)
+  // TimeZoneNumericUTCOffsetNotAmbiguousWithMonth
+  if ((len = ScanTimeZoneNumericUTCOffsetNotAmbiguousWithMonth(str, cur, r)) ==
+      0)
     return 0;
   // Set time_hour  and time_minute only after we have both.
   r->time_hour = time_hour;
@@ -1198,18 +1296,22 @@ int32_t ScanDateSpecMonthDay(base::Vector<Char> str, int32_t s,
   return cur - s;
 }
 
-// TemporalTimeZoneIdentifier:
-//   TimeZoneNumericUTCOffset
+// TimeZoneIdentifier :
 //   TimeZoneIANAName
+//   TimeZoneUTCOffsetName
 template <typename Char>
-int32_t ScanTemporalTimeZoneIdentifier(base::Vector<Char> str, int32_t s,
-                                       ParsedISO8601Result* r) {
+int32_t ScanTimeZoneIdentifier(base::Vector<Char> str, int32_t s,
+                               ParsedISO8601Result* r) {
   int32_t len;
-  if ((len = ScanTimeZoneNumericUTCOffset(str, s, r)) > 0) return len;
-  if ((len = ScanTimeZoneIANAName(str, s)) == 0) return 0;
-  r->tzi_name_start = s;
-  r->tzi_name_length = len;
-  return len;
+  int32_t cur = s;
+  if ((len = ScanTimeZoneIANAName(str, cur)) > 0 ||
+      (len = ScanTimeZoneUTCOffsetName(str, cur)) > 0) {
+    cur += len;
+    r->tzi_name_start = s;
+    r->tzi_name_length = len;
+    return cur - s;
+  }
+  return 0;
 }
 
 // CalendarDateTime: DateTime [Calendar]
@@ -1233,7 +1335,7 @@ int32_t ScanCalendarDateTimeTimeRequired(base::Vector<Char> str, int32_t s,
   if (len == 0) return 0;
   cur += len;
   // [TimeZone]
-  cur + ScanTimeZone(str, cur, r);
+  cur += ScanTimeZone(str, cur, r);
   // [Calendar]
   cur += ScanCalendar(str, cur, r);
   return cur - s;
@@ -1265,8 +1367,6 @@ int32_t ScanTemporalZonedDateTimeString(base::Vector<Char> str, int32_t s,
 
 SCAN_FORWARD(TemporalDateTimeString, CalendarDateTime, ParsedISO8601Result)
 
-// TemporalTimeZoneString:
-//   TemporalTimeZoneIdentifier
 //   Date [TimeSpecSeparator] TimeZone [Calendar]
 template <typename Char>
 int32_t ScanDate_TimeSpecSeparator_TimeZone_Calendar(base::Vector<Char> str,
@@ -1284,24 +1384,13 @@ int32_t ScanDate_TimeSpecSeparator_TimeZone_Calendar(base::Vector<Char> str,
   return cur - s;
 }
 
+// TemporalTimeZoneString:
+//   TimeZoneIdentifier
+//   Date [TimeSpecSeparator] TimeZone [Calendar]
 // The lookahead is at most 8 chars.
-SCAN_EITHER_FORWARD(TemporalTimeZoneString, TemporalTimeZoneIdentifier,
+SCAN_EITHER_FORWARD(TemporalTimeZoneString, TimeZoneIdentifier,
                     Date_TimeSpecSeparator_TimeZone_Calendar,
                     ParsedISO8601Result)
-
-// TemporalTimeString
-//   CalendarTime
-//   CalendarDateTimeTimeRequired
-// The lookahead is at most 7 chars.
-SCAN_EITHER_FORWARD(TemporalTimeString, CalendarTime,
-                    CalendarDateTimeTimeRequired, ParsedISO8601Result)
-
-// TemporalYearMonthString:
-//   DateSpecYearMonth
-//   CalendarDateTime
-// The lookahead is at most 11 chars.
-SCAN_EITHER_FORWARD(TemporalYearMonthString, DateSpecYearMonth,
-                    CalendarDateTime, ParsedISO8601Result)
 
 // TemporalMonthDayString
 //   DateSpecMonthDay
@@ -1311,8 +1400,7 @@ SCAN_EITHER_FORWARD(TemporalMonthDayString, DateSpecMonthDay, CalendarDateTime,
                     ParsedISO8601Result)
 
 // TemporalInstantString
-//   Date TimeZoneOffsetRequired
-//   Date DateTimeSeparator TimeSpec TimeZoneOffsetRequired
+//   Date [TimeSpecSeparator] TimeZoneOffsetRequired
 template <typename Char>
 int32_t ScanTemporalInstantString(base::Vector<Char> str, int32_t s,
                                   ParsedISO8601Result* r) {
@@ -1322,21 +1410,8 @@ int32_t ScanTemporalInstantString(base::Vector<Char> str, int32_t s,
   if (len == 0) return 0;
   cur += len;
 
-  // TimeZoneOffsetRequired
-  len = ScanTimeZoneOffsetRequired(str, cur, r);
-  if (len > 0) {
-    cur += len;
-    return cur - s;
-  }
-
-  // DateTimeSeparator
-  if (!(((cur + 1) < str.length()) && IsDateTimeSeparator(str[cur++]))) {
-    return 0;
-  }
-  // TimeSpec
-  len = ScanTimeSpec(str, cur, r);
-  if (len == 0) return 0;
-  cur += len;
+  // [TimeSpecSeparator]
+  cur += ScanTimeSpecSeparator(str, cur, r);
 
   // TimeZoneOffsetRequired
   len = ScanTimeZoneOffsetRequired(str, cur, r);
@@ -1407,23 +1482,29 @@ bool SatisfyCalendarTime(base::Vector<Char> str, ParsedISO8601Result* r) {
   IF_SATISFY_RETURN(TimeSpecWithOptionalTimeZoneNotAmbiguous)
   return false;
 }
-SATISIFY_EITHER(TemporalTimeString, CalendarTime, CalendarDateTime,
+SATISIFY(CalendarDateTimeTimeRequired, ParsedISO8601Result)
+SATISIFY_EITHER(TemporalTimeString, CalendarTime, CalendarDateTimeTimeRequired,
                 ParsedISO8601Result)
 SATISIFY_EITHER(TemporalYearMonthString, DateSpecYearMonth, CalendarDateTime,
                 ParsedISO8601Result)
 SATISIFY_EITHER(TemporalMonthDayString, DateSpecMonthDay, CalendarDateTime,
                 ParsedISO8601Result)
 SATISIFY(TimeZoneNumericUTCOffset, ParsedISO8601Result)
-SATISIFY(TimeZoneIANAName, ParsedISO8601Result)
-SATISIFY_EITHER(TemporalTimeZoneIdentifier, TimeZoneNumericUTCOffset,
-                TimeZoneIANAName, ParsedISO8601Result)
-SATISIFY_EITHER(TemporalTimeZoneString, TemporalTimeZoneIdentifier,
+SATISIFY(TimeZoneIdentifier, ParsedISO8601Result)
+SATISIFY_EITHER(TemporalTimeZoneString, TimeZoneIdentifier,
                 Date_TimeSpecSeparator_TimeZone_Calendar, ParsedISO8601Result)
 SATISIFY(TemporalInstantString, ParsedISO8601Result)
 SATISIFY(TemporalZonedDateTimeString, ParsedISO8601Result)
 
 SATISIFY(CalendarName, ParsedISO8601Result)
 
+// TemporalCalendarString :
+//   CalendarName
+//   TemporalInstantString
+//   CalendarDateTime
+//   CalendarTime
+//   DateSpecYearMonth
+//   DateSpecMonthDay
 template <typename Char>
 bool SatisfyTemporalCalendarString(base::Vector<Char> str,
                                    ParsedISO8601Result* r) {
