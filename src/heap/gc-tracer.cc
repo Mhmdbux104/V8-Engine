@@ -78,6 +78,7 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
     case INCREMENTAL_MARK_COMPACTOR:
       return (short_name) ? "ms" : "Mark-sweep";
     case MINOR_MARK_COMPACTOR:
+    case INCREMENTAL_MINOR_MARK_COMPACTOR:
       return (short_name) ? "mmc" : "Minor Mark-Compact";
     case START:
       return (short_name) ? "st" : "Start";
@@ -262,7 +263,6 @@ void GCTracer::StartCycle(GarbageCollector collector,
   // We cannot start a new cycle while a young generation GC cycle has
   // already interrupted a full GC cycle.
   DCHECK(!young_gc_while_full_gc_);
-
   young_gc_while_full_gc_ = current_.state != Event::State::NOT_RUNNING;
 
   DCHECK_IMPLIES(young_gc_while_full_gc_,
@@ -275,7 +275,9 @@ void GCTracer::StartCycle(GarbageCollector collector,
       type = Event::SCAVENGER;
       break;
     case GarbageCollector::MINOR_MARK_COMPACTOR:
-      type = Event::MINOR_MARK_COMPACTOR;
+      type = marking == MarkingType::kIncremental
+                 ? Event::INCREMENTAL_MINOR_MARK_COMPACTOR
+                 : Event::MINOR_MARK_COMPACTOR;
       break;
     case GarbageCollector::MARK_COMPACTOR:
       type = marking == MarkingType::kIncremental
@@ -302,7 +304,9 @@ void GCTracer::StartCycle(GarbageCollector collector,
       break;
     case MarkingType::kIncremental:
       // The current event will be updated later.
-      DCHECK(!Heap::IsYoungGenerationCollector(collector));
+      DCHECK(!Heap::IsYoungGenerationCollector(collector) ||
+             (FLAG_minor_mc &&
+              collector == GarbageCollector::MINOR_MARK_COMPACTOR));
       DCHECK(!IsInObservablePause());
       break;
   }
@@ -448,6 +452,15 @@ void GCTracer::FinalizeCurrentEvent() {
 void GCTracer::StopAtomicPause() {
   DCHECK_EQ(Event::State::ATOMIC, current_.state);
   current_.state = Event::State::SWEEPING;
+}
+
+void GCTracer::CancelCycle(GarbageCollector collector) {
+  // Called if incremental MinorMC is interrupted by MajorMC on allocation
+  // failure.
+  current_.state = Event::State::NOT_RUNNING;
+  DCHECK(collector == GarbageCollector::MINOR_MARK_COMPACTOR);
+  DCHECK(IsConsistentWithCollector(collector));
+  FinalizeCurrentEvent();
 }
 
 void GCTracer::StopCycle(GarbageCollector collector) {
@@ -897,7 +910,6 @@ void GCTracer::PrintNVP() const {
           "finish=%.1f "
           "finish.sweep_array_buffers=%.1f "
           "mark=%.1f "
-          "mark.finish_incremental=%.1f "
           "mark.roots=%.1f "
           "mark.full_closure_parallel=%.1f "
           "mark.full_closure=%.1f "
@@ -981,9 +993,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_EVACUATE_UPDATE_POINTERS_WEAK),
           current_scope(Scope::MC_FINISH),
           current_scope(Scope::MC_FINISH_SWEEP_ARRAY_BUFFERS),
-          current_scope(Scope::MC_MARK),
-          current_scope(Scope::MC_MARK_FINISH_INCREMENTAL),
-          current_scope(Scope::MC_MARK_ROOTS),
+          current_scope(Scope::MC_MARK), current_scope(Scope::MC_MARK_ROOTS),
           current_scope(Scope::MC_MARK_FULL_CLOSURE_PARALLEL),
           current_scope(Scope::MC_MARK_FULL_CLOSURE),
           current_scope(Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING),
