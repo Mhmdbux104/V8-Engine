@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fd6112_cdad97da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-10T15:25:58Z",
+      "side": 1,
+      "message": "This is the follow-up to actually protect the flags value. I\u0027ll land it a few days after https://crrev.com/c/3810187.",
+      "revId": "3ce303adc1fac1b0683fe7cccd2f7a52900ae2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
