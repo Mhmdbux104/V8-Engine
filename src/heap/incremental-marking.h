@@ -110,7 +110,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool CanBeStarted() const;
 
-  void Start(GarbageCollectionReason gc_reason);
+  void Start(GarbageCollector garbage_collector,
+             GarbageCollectionReason gc_reason);
   // Returns true if incremental marking was running and false otherwise.
   bool Stop();
 
@@ -148,7 +149,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   }
 
   MarkingWorklists::Local* local_marking_worklists() const {
-    return collector_->local_marking_worklists();
+    return current_local_marking_worklists;
   }
 
   bool IsBelowActivationThresholds() const;
@@ -159,6 +160,12 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   }
 
   void MarkRootsForTesting();
+
+  bool is_minor() { return is_minor_; }
+
+  void SetMinorWasRunning() { minor_was_running_ = true; }
+  bool GetMinorWasRunning() { return minor_was_running_; }
+  void ClearMinorWasRunning() { minor_was_running_ = false; }
 
  private:
   class IncrementalMarkingRootMarkingVisitor;
@@ -175,7 +182,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     IncrementalMarking* incremental_marking_;
   };
 
-  void StartMarking();
+  void StartMarkingMajor();
+  void StartMarkingMinor();
 
   bool ShouldDoEmbedderStep();
   StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
@@ -210,6 +218,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
   void TryMarkingComplete(StepOrigin step_origin);
+  base::EnumSet<SkipRoot> GetSkipRootSet();
   void MarkRoots();
 
   void AdvanceOnAllocation();
@@ -231,8 +240,14 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   double CurrentTimeToMarkingTask() const;
 
   Heap* const heap_;
+  bool is_minor_ = false;
+
   MarkCompactCollector* const collector_;
+  MinorMarkCompactCollector* const minor_collector_;
+
   WeakObjects* weak_objects_;
+
+  MarkingWorklists::Local* current_local_marking_worklists;
 
   double start_time_ms_ = 0.0;
   double time_to_force_completion_ = 0.0;
@@ -245,6 +260,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_ = 0;
+
+  bool minor_was_running_ = false;
 
   // Must use `SetState()` above to update `state_`.
   // Atomic since main thread can complete marking while a background thread's
