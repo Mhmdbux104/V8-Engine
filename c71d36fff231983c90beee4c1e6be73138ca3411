@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55ed776_8c1df92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-10T08:26:39Z",
+      "side": 1,
+      "message": "Could you please stamp this? It\u0027s a reland of the previous CL, without any modifications: the previous CL broke a test but not really because the test was broken. I\u0027ve disabled the test with https://crrev.com/c/3820582 and I\u0027m now relanding this.\nThanks! :)",
+      "revId": "c71d36fff231983c90beee4c1e6be73138ca3411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
