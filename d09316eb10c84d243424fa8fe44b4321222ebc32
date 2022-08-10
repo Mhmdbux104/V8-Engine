@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "d09316eb10c84d243424fa8fe44b4321222ebc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c38870_06906244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-10T12:57:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d09316eb10c84d243424fa8fe44b4321222ebc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c319817_08e511ef",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-10T12:57:44Z",
+      "side": 1,
+      "message": "Please add a comment why we can\u0027t use `VirtualAlloc`.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 8,
+        "endLine": 1023,
+        "endChar": 22
+      },
+      "revId": "d09316eb10c84d243424fa8fe44b4321222ebc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
