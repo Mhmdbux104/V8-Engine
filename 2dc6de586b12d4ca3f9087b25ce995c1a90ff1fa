@@ -33,6 +33,24 @@
       "message": "These two should be defined the other way round. For simulated arm64 build it\u0027s:\n```\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"arm64\"\n```",
       "revId": "2dc6de586b12d4ca3f9087b25ce995c1a90ff1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28367eb1_065474ca",
+        "filename": "tools/builtins-pgo/generate.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-10T13:10:53Z",
+      "side": 1,
+      "message": "ups, good catch!\nRenamed args.arch to args.v8_target_cpu for consistency",
+      "parentUuid": "2517eb3d_0a73b218",
+      "revId": "2dc6de586b12d4ca3f9087b25ce995c1a90ff1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
