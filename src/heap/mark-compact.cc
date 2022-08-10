@@ -2669,12 +2669,11 @@ void MarkCompactCollector::MarkLiveObjects() {
   PostponeInterruptsScope postpone(isolate());
 
   bool was_marked_incrementally = false;
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_FINISH_INCREMENTAL);
-    if (heap_->incremental_marking()->Stop()) {
-      MarkingBarrier::PublishAll(heap());
-      was_marked_incrementally = true;
-    }
+  if (heap_->incremental_marking()->Stop()) {
+    DCHECK(IsMarkingIncrementally());
+    ClearIsMarkingIncrementally();
+    MarkingBarrier::PublishAll(heap());
+    was_marked_incrementally = true;
   }
 
 #ifdef DEBUG
@@ -5483,6 +5482,44 @@ void MinorMarkCompactCollector::CleanupPromotedPages() {
   promoted_large_pages_.clear();
 }
 
+void MinorMarkCompactCollector::ResetIncrementalMarking() {
+  DCHECK(IsMarkingIncrementally());
+  if (heap_->incremental_marking()->Stop()) {
+    DCHECK(IsMarkingIncrementally());
+    ClearIsMarkingIncrementally();
+    // TODO(v8:13012): Disable MarkingBarrier.
+  }
+
+  // Clear new space marking
+  for (Page* page : *heap_->new_space()) {
+    non_atomic_marking_state()->ClearLiveness(page);
+    page->ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
+    page->ClearFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
+  }
+
+  // Clear new large object space marking
+  if (heap_->new_lo_space()) {
+    LargeObjectSpaceObjectIterator it(heap_->new_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      Marking::MarkWhite(non_atomic_marking_state()->MarkBitFrom(obj));
+      non_atomic_marking_state()->ClearLiveness(
+          MemoryChunk::FromHeapObject(obj));
+      MemoryChunk::FromHeapObject(obj)->ProgressBar().ResetIfEnabled();
+
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::INCREMENTAL_MARKING);
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
+    }
+  }
+
+  marking_worklists()->Clear();
+  heap_->tracer()->CancelCycle(GarbageCollector::MINOR_MARK_COMPACTOR);
+  heap_->incremental_marking()->ClearMinorWasRunning();
+
+  DCHECK(heap_->incremental_marking()->IsStopped());
+}
+
 void MinorMarkCompactCollector::VisitObject(HeapObject obj) {
   DCHECK(marking_state_.IsGrey(obj));
   main_marking_visitor_->Visit(obj.map(), obj);
@@ -5653,7 +5690,14 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 void MinorMarkCompactCollector::Prepare() {
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
-    StartMarking();
+    if (!heap()->incremental_marking()->GetMinorWasRunning()) {
+      StartMarking();
+    } else {
+      heap()
+          ->incremental_marking()
+          ->ClearMinorWasRunning();  // This workaround will be removed in the
+                                     // next CL.
+    }
   }
 }
 
@@ -5662,6 +5706,12 @@ void MinorMarkCompactCollector::StartMarking() {
       std::make_unique<MarkingWorklists::Local>(&marking_worklists_);
   main_marking_visitor_ = std::make_unique<YoungGenerationMainMarkingVisitor>(
       heap()->isolate(), marking_state(), local_marking_worklists());
+
+#ifdef VERIFY_HEAP
+  for (Page* page : *heap()->new_space()) {
+    CHECK(page->marking_bitmap<AccessMode::NON_ATOMIC>()->IsClean());
+  }
+#endif  // VERIFY_HEAP
 }
 
 void MinorMarkCompactCollector::Finish() {
@@ -5672,11 +5722,6 @@ void MinorMarkCompactCollector::Finish() {
 
 void MinorMarkCompactCollector::CollectGarbage() {
   DCHECK(!heap()->mark_compact_collector()->in_use());
-#ifdef VERIFY_HEAP
-  for (Page* page : *heap()->new_space()) {
-    CHECK(page->marking_bitmap<AccessMode::NON_ATOMIC>()->IsClean());
-  }
-#endif  // VERIFY_HEAP
   // Minor MC does not support processing the ephemeron remembered set.
   DCHECK(heap()->ephemeron_remembered_set_.empty());
 
@@ -5923,68 +5968,56 @@ class YoungGenerationMarkingTask {
   YoungGenerationMainMarkingVisitor visitor_;
 };
 
-class PageMarkingItem : public ParallelWorkItem {
- public:
-  explicit PageMarkingItem(MemoryChunk* chunk) : chunk_(chunk) {}
-  ~PageMarkingItem() = default;
+void PageMarkingItem::Process(YoungGenerationMarkingTask* task) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "PageMarkingItem::Process");
+  base::MutexGuard guard(chunk_->mutex());
+  MarkUntypedPointers(task);
+  MarkTypedPointers(task);
+}
 
-  void Process(YoungGenerationMarkingTask* task) {
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-                 "PageMarkingItem::Process");
-    base::MutexGuard guard(chunk_->mutex());
-    MarkUntypedPointers(task);
-    MarkTypedPointers(task);
+void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(
+      chunk_, InvalidatedSlotsFilter::LivenessCheck::kNo);
+  RememberedSet<OLD_TO_NEW>::Iterate(
+      chunk_,
+      [this, task, &filter](MaybeObjectSlot slot) {
+        if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
+        return CheckAndMarkObject(task, slot);
+      },
+      SlotSet::FREE_EMPTY_BUCKETS);
+}
+
+void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
+  RememberedSet<OLD_TO_NEW>::IterateTyped(
+      chunk_, [=](SlotType slot_type, Address slot) {
+        return UpdateTypedSlotHelper::UpdateTypedSlot(
+            heap(), slot_type, slot, [this, task](FullMaybeObjectSlot slot) {
+              return CheckAndMarkObject(task, slot);
+            });
+      });
+}
+
+template <typename TSlot>
+V8_INLINE SlotCallbackResult PageMarkingItem::CheckAndMarkObject(
+    YoungGenerationMarkingTask* task, TSlot slot) {
+  static_assert(
+      std::is_same<TSlot, FullMaybeObjectSlot>::value ||
+          std::is_same<TSlot, MaybeObjectSlot>::value,
+      "Only FullMaybeObjectSlot and MaybeObjectSlot are expected here");
+  MaybeObject object = *slot;
+  if (Heap::InYoungGeneration(object)) {
+    // Marking happens before flipping the young generation, so the object
+    // has to be in a to page.
+    DCHECK(Heap::InToPage(object));
+    HeapObject heap_object;
+    bool success = object.GetHeapObject(&heap_object);
+    USE(success);
+    DCHECK(success);
+    task->MarkObject(heap_object);
+    return KEEP_SLOT;
   }
-
- private:
-  inline Heap* heap() { return chunk_->heap(); }
-
-  void MarkUntypedPointers(YoungGenerationMarkingTask* task) {
-    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(
-        chunk_, InvalidatedSlotsFilter::LivenessCheck::kNo);
-    RememberedSet<OLD_TO_NEW>::Iterate(
-        chunk_,
-        [this, task, &filter](MaybeObjectSlot slot) {
-          if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
-          return CheckAndMarkObject(task, slot);
-        },
-        SlotSet::FREE_EMPTY_BUCKETS);
-  }
-
-  void MarkTypedPointers(YoungGenerationMarkingTask* task) {
-    RememberedSet<OLD_TO_NEW>::IterateTyped(
-        chunk_, [=](SlotType slot_type, Address slot) {
-          return UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap(), slot_type, slot, [this, task](FullMaybeObjectSlot slot) {
-                return CheckAndMarkObject(task, slot);
-              });
-        });
-  }
-
-  template <typename TSlot>
-  V8_INLINE SlotCallbackResult
-  CheckAndMarkObject(YoungGenerationMarkingTask* task, TSlot slot) {
-    static_assert(
-        std::is_same<TSlot, FullMaybeObjectSlot>::value ||
-            std::is_same<TSlot, MaybeObjectSlot>::value,
-        "Only FullMaybeObjectSlot and MaybeObjectSlot are expected here");
-    MaybeObject object = *slot;
-    if (Heap::InYoungGeneration(object)) {
-      // Marking happens before flipping the young generation, so the object
-      // has to be in a to page.
-      DCHECK(Heap::InToPage(object));
-      HeapObject heap_object;
-      bool success = object.GetHeapObject(&heap_object);
-      USE(success);
-      DCHECK(success);
-      task->MarkObject(heap_object);
-      return KEEP_SLOT;
-    }
-    return REMOVE_SLOT;
-  }
-
-  MemoryChunk* chunk_;
-};
+  return REMOVE_SLOT;
+}
 
 class YoungGenerationMarkingJob : public v8::JobTask {
  public:
@@ -6123,6 +6156,14 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   PostponeInterruptsScope postpone(isolate());
 
+  bool was_marked_incrementally = false;
+  if (heap_->incremental_marking()->Stop()) {
+    DCHECK(IsMarkingIncrementally());
+    ClearIsMarkingIncrementally();
+    // TODO(v8:13012): MarkingBarrier::PublishAll(heap());
+    was_marked_incrementally = true;
+  }
+
   RootMarkingVisitor root_visitor(this);
 
   MarkRootSetInParallel(&root_visitor);
@@ -6142,6 +6183,10 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (FLAG_minor_mc_trace_fragmentation) {
     TraceFragmentation();
+  }
+
+  if (was_marked_incrementally) {
+    // TODO(v8:13012): Deactivate MarkingBarrier.
   }
 }
 
