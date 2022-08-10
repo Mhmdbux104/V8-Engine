@@ -708,6 +708,13 @@ StepResult IncrementalMarking::AdvanceWithDeadline(double deadline_in_ms,
   return Step(kStepSizeInMs, step_origin);
 }
 
+StepResult IncrementalMarking::AdvanceFromTask() {
+  StepResult result = AdvanceWithDeadline(0, StepOrigin::kTask);
+  heap()->FinalizeIncrementalMarkingIfComplete(
+      GarbageCollectionReason::kFinalizeMarkingViaTask);
+  return result;
+}
+
 size_t IncrementalMarking::StepSizeToKeepUpWithAllocations() {
   // Update bytes_allocated_ based on the allocation counter.
   size_t current_counter = heap_->OldGenerationAllocationCounter();
