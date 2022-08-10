@@ -16,6 +16,23 @@
       "message": "Clemens: PTAL.\nAndy: FYI.",
       "revId": "40d3cb3064baba43a9c1ececc8b4bac9e299fd0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e525abd_eba838dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-10T10:41:17Z",
+      "side": 1,
+      "message": "Interesting. Why do we even have the WasmStringConcat builtin then? To save code size in Liftoff?\n\nLooking at that builtin, it\u0027s a lot longer than it needs to be. It should not need to create a frame, and it should tail-call the StringAdd_CheckNone builtin. After that is fixed, it might actually be equally fast to always call through WasmStringConcat, and code size could be smaller then.\n\nIn any case, if this CL improves performance, we should land it.",
+      "revId": "40d3cb3064baba43a9c1ececc8b4bac9e299fd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
