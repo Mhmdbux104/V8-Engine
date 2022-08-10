@@ -2658,28 +2658,31 @@ void Simulator::TraceRegWr(T value, TraceType t) {
     union {
       int32_t fmt_int32;
       float fmt_float;
+    } vf;
+    union {
+      int64_t fmt_int64;
       double fmt_double;
-    } v;
+    } vd;
     if (t != DOUBLE) {
-      v.fmt_int32 = value;
+      vf.fmt_int32 = value;
     } else {
       DCHECK_EQ(sizeof(T), 8);
-      v.fmt_double = value;
+      vd.fmt_int64 = value;
     }
     switch (t) {
       case WORD:
         SNPrintF(trace_buf_,
                  "%016" REGIx_FORMAT "    (%" PRId64 ")    int32:%" REGId_FORMAT
                  " uint32:%" PRIu32,
-                 v.fmt_int32, icount_, v.fmt_int32, v.fmt_int32);
+                 vf.fmt_int32, icount_, vf.fmt_int32, vf.fmt_int32);
         break;
       case FLOAT:
         SNPrintF(trace_buf_, "%016" REGIx_FORMAT "    (%" PRId64 ")    flt:%e",
-                 v.fmt_int32, icount_, v.fmt_float);
+                 vf.fmt_int32, icount_, vf.fmt_float);
         break;
       case DOUBLE:
-        SNPrintF(trace_buf_, "%016" PRIx64 "    (%" PRId64 ")    dbl:%e",
-                 static_cast<int64_t>(v.fmt_double), icount_, v.fmt_double);
+        SNPrintF(trace_buf_, "%016" PRIx64 "    (%" PRId64 ")    dlt:%e",
+                 static_cast<int64_t>(vd.fmt_int64), icount_, vd.fmt_double);
         break;
       default:
         UNREACHABLE();
