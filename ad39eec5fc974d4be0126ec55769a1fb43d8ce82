@@ -3,6 +3,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a983f8e6_36241a21",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "UNREACHABLE for us?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6bee78_24128a3f",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "does this need a change to CallBuiltin(Builtin::kDoubleToI); ?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c64e561_c591f1c0",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "cond remains unused?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07dc42af_f324d705",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "UNREACHABLE for us?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4952117b_4c53ed16",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "RELATIVE_CODE_TARGET instead of CODE_TARGET?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2058da06_d3dab633",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-10T19:47:53Z",
+      "side": 1,
+      "message": "RELATIVE_CODE_TARGET instead of CODE_TARGET?",
+      "revId": "ad39eec5fc974d4be0126ec55769a1fb43d8ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f27df8f_91126daa",
         "filename": "src/codegen/s390/macro-assembler-s390.cc",
         "patchSetId": 1
