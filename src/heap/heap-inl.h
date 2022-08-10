@@ -394,8 +394,7 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
       // it, so suffices to compare ptr and top here.
       top = NewSpaceTop();
       DCHECK(memento_address == top ||
-             memento_address + HeapObject::kHeaderSize <= top ||
-             !Page::OnSamePage(memento_address, top - 1));
+             IsMementoInAllocatedNewSpace(memento_candidate));
       if ((memento_address != top) && memento_candidate.IsValid()) {
         return memento_candidate;
       }

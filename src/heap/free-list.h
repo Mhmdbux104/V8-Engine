@@ -77,6 +77,8 @@ class FreeListCategory {
   size_t SumFreeList();
   int FreeListLength();
 
+  bool Contains(Address address) const;
+
  private:
   // For debug builds we accurately compute free lists lengths up until
   // {kVeryLongFreeList} by manually walking the list.

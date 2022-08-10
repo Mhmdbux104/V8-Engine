@@ -2157,6 +2157,8 @@ class Heap {
     is_marking_flag_ = static_cast<uint8_t>(value);
   }
 
+  bool IsMementoInAllocatedNewSpace(AllocationMemento allocation_memento);
+
   ExternalMemoryAccounting external_memory_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
