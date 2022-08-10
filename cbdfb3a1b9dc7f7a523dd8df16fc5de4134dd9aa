@@ -39,6 +39,30 @@
       },
       "revId": "cbdfb3a1b9dc7f7a523dd8df16fc5de4134dd9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638b43af_630aa86f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-10T14:50:47Z",
+      "side": 1,
+      "message": "Unfortunately it is possible. We call Heap::Verify not just after a GC. Specifically we also call it at the start of a GC [1] before freeing LABs.\nFor MinorMC we actually don\u0027t free the LAB until we reach evacuation/sweeping (afaict it\u0027s not needed since we don\u0027t use black allocation for new space).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;drc\u003d2fb84bdb28dcfe5eb7264f4e2f93ed4434d84f6b;l\u003d2283",
+      "parentUuid": "c50f8ace_677018dc",
+      "range": {
+        "startLine": 499,
+        "startChar": 27,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "cbdfb3a1b9dc7f7a523dd8df16fc5de4134dd9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
