@@ -1809,12 +1809,8 @@ bool Heap::CollectGarbage(AllocationSpace space,
   GCType gc_type = GetGCTypeFromGarbageCollector(collector);
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
-      incremental_marking()->is_minor() &&
-      incremental_marking()->GetMinorWasRunning()) {
-    // TODO(v8:13012): The GetMinorWasRunning check will be an IsMarking check
-    // later, when MarkingBarriers are implemented.
-
-    // MajorMC will be scheduled due to allocation failure. If minor
+      incremental_marking()->IsMarking() && incremental_marking()->is_minor()) {
+    // MajorMC will be scheduled e.g. due to allocation failure. If minor
     // incremental marking is running, we need to stop it and reset its state.
     minor_mark_compact_collector()->ResetIncrementalMarking();
   }
@@ -2267,12 +2263,8 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    if (!incremental_marking_->GetMinorWasRunning()) {
-      // If MinorMC incremental marking was running before, there is already an
-      // active GCTracer cycle. This will be removed by the next CL.
-      tracer()->StartCycle(collector, gc_reason, collector_reason,
-                           GCTracer::MarkingType::kAtomic);
-    }
+    tracer()->StartCycle(collector, gc_reason, collector_reason,
+                         GCTracer::MarkingType::kAtomic);
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
@@ -2444,6 +2436,14 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
     if (FLAG_concurrent_marking &&
         client->heap()->incremental_marking()->IsMarking()) {
+      // DCHECK(!client->heap()->incremental_marking()->is_minor());
+      // The above DCHECK fails with:
+      // out/x64.debug/cctest test-shared-heap/SharedCollectionWithOneClient
+      // --random-seed=-1561829296 --nohard-abort --enable-slow-asserts
+      // --verify-heap --testing-d8-test-runner I.e. RescheduleJobIfNeeded is
+      // called here without ScheduleJob being called first. Fixed with
+      // set_garbage_collector() below.
+      client->heap()->concurrent_marking()->set_garbage_collector(collector);
       client->heap()->concurrent_marking()->RescheduleJobIfNeeded();
     }
   });
@@ -7451,7 +7451,8 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
     }
 
     if ((kModeMask & kDoMarking) &&
-        marking_barrier->MarkValue(object, value_heap_object)) {
+        marking_barrier->MarkValue(object, HeapObjectSlot(slot.address()),
+                                   value_heap_object)) {
       if (kModeMask & kDoEvacuationSlotRecording) {
         collector->RecordSlot(source_page, HeapObjectSlot(slot),
                               value_heap_object);
