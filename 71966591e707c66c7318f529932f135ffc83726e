@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "71966591e707c66c7318f529932f135ffc83726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5856cbf4_34bd9d88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-10T21:18:25Z",
+      "side": 1,
+      "message": "lgtm, thanks for refactoring those structs. I\u0027d like to keep an eye out for other similar issues with those structs, I could imagine that in the long term it might be more maintainable for them to grow some behavior and become proper classes.",
+      "revId": "71966591e707c66c7318f529932f135ffc83726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
