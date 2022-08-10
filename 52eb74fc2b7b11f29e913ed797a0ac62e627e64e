@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d1f83d_72a51529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-10T10:40:54Z",
+      "side": 1,
+      "message": "PTAL! This is needed later for OnSwitchOnGenerator bytecode.",
+      "revId": "52eb74fc2b7b11f29e913ed797a0ac62e627e64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
