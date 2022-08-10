@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b162bfc4_5af95727",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-10T11:18:24Z",
+      "side": 1,
+      "message": "Relocation iterator works fine for empty reloc info.",
+      "revId": "86116fdd0ae0606f5717c1799ebc21d1dc1c8636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
