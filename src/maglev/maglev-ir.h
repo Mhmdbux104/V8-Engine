@@ -138,6 +138,7 @@ class CompactInterpreterFrameState;
   V(ForInNext)                    \
   V(GetSecondReturnedValue)       \
   V(GetTemplateObject)            \
+  V(GeneratorRestoreRegister)     \
   V(InitialValue)                 \
   V(LoadTaggedField)              \
   V(LoadDoubleField)              \
@@ -188,6 +189,7 @@ class CompactInterpreterFrameState;
   V(CheckSymbol)                      \
   V(CheckString)                      \
   V(CheckMapsWithMigration)           \
+  V(GeneratorStore)                   \
   V(StoreTaggedFieldNoWriteBarrier)   \
   V(StoreTaggedFieldWithWriteBarrier) \
   V(IncreaseInterruptBudget)          \
@@ -1789,6 +1791,47 @@ class DeleteProperty : public FixedInputValueNodeT<3, DeleteProperty> {
   const LanguageMode mode_;
 };
 
+class GeneratorStore : public NodeT<GeneratorStore> {
+  using Base = NodeT<GeneratorStore>;
+
+ public:
+  // We assume the context as fixed input.
+  static constexpr int kContextIndex = 0;
+  static constexpr int kGeneratorIndex = 1;
+  static constexpr int kFixedInputCount = 2;
+
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  GeneratorStore(uint64_t bitfield, ValueNode* context, ValueNode* generator,
+                 int suspend_id, int bytecode_offset)
+      : Base(bitfield),
+        suspend_id_(suspend_id),
+        bytecode_offset_(bytecode_offset) {
+    set_input(kContextIndex, context);
+    set_input(kGeneratorIndex, generator);
+  }
+
+  int suspend_id() const { return suspend_id_; }
+  int bytecode_offset() const { return bytecode_offset_; }
+
+  Input& context_input() { return input(kContextIndex); }
+  Input& generator_input() { return input(kGeneratorIndex); }
+
+  int num_args() const { return input_count() - kFixedInputCount; }
+  Input& arg(int i) { return input(i + kFixedInputCount); }
+  void set_arg(int i, ValueNode* node) {
+    set_input(i + kFixedInputCount, node);
+  }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const int suspend_id_;
+  const int bytecode_offset_;
+};
+
 class ForInPrepare : public FixedInputValueNodeT<2, ForInPrepare> {
   using Base = FixedInputValueNodeT<2, ForInPrepare>;
 
@@ -1881,6 +1924,26 @@ class ToString : public FixedInputValueNodeT<2, ToString> {
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
+
+class GeneratorRestoreRegister
+    : public FixedInputValueNodeT<1, GeneratorRestoreRegister> {
+  using Base = FixedInputValueNodeT<1, GeneratorRestoreRegister>;
+
+ public:
+  explicit GeneratorRestoreRegister(uint64_t bitfield, int index)
+      : Base(bitfield), index_(index) {}
+
+  Input& array_input() { return input(0); }
+  int index() const { return index_; }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const int index_;
+};
+
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
   using Base = FixedInputValueNodeT<0, InitialValue>;
 
@@ -3656,14 +3719,6 @@ class Deopt : public ControlNode {
 class Switch : public ConditionalControlNode {
  public:
   explicit Switch(uint64_t bitfield, int value_base, BasicBlockRef* targets,
-                  int size)
-      : ConditionalControlNode(bitfield),
-        value_base_(value_base),
-        targets_(targets),
-        size_(size),
-        fallthrough_() {}
-
-  explicit Switch(uint64_t bitfield, int value_base, BasicBlockRef* targets,
                   int size, BasicBlockRef* fallthrough)
       : ConditionalControlNode(bitfield),
         value_base_(value_base),
@@ -3675,11 +3730,7 @@ class Switch : public ConditionalControlNode {
   const BasicBlockRef* targets() const { return targets_; }
   int size() const { return size_; }
 
-  bool has_fallthrough() const { return fallthrough_.has_value(); }
-  BasicBlock* fallthrough() const {
-    DCHECK(has_fallthrough());
-    return fallthrough_.value().block_ptr();
-  }
+  BasicBlock* fallthrough() const { return fallthrough_.block_ptr(); }
 
   Input& value() { return input(0); }
 
@@ -3691,7 +3742,7 @@ class Switch : public ConditionalControlNode {
   const int value_base_;
   const BasicBlockRef* targets_;
   const int size_;
-  base::Optional<BasicBlockRef> fallthrough_;
+  BasicBlockRef fallthrough_;
 };
 
 class BranchIfRootConstant

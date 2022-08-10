@@ -132,6 +132,22 @@ void PushInput(MaglevCodeGenState* code_gen_state, const Input& input) {
   }
 }
 
+Register FromAnyToRegister(MaglevCodeGenState* code_gen_state, Input& input) {
+  if (input.operand().IsConstant()) {
+    input.node()->LoadToRegister(code_gen_state, kScratchRegister);
+    return kScratchRegister;
+  }
+  const compiler::AllocatedOperand& operand =
+      compiler::AllocatedOperand::cast(input.operand());
+  if (operand.IsRegister()) {
+    return ToRegister(input);
+  } else {
+    DCHECK(operand.IsStackSlot());
+    __ movq(kScratchRegister, code_gen_state->ToMemOperand(input));
+    return kScratchRegister;
+  }
+}
+
 class SaveRegisterStateForCall {
  public:
   SaveRegisterStateForCall(MaglevCodeGenState* code_gen_state,
@@ -584,12 +600,12 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
 
 }  // namespace
 
-void NodeBase::Print(std::ostream& os, MaglevGraphLabeller* graph_labeller,
-                     bool skip_targets) const {
+void NodeBase::Print(std::ostream& os,
+                     MaglevGraphLabeller* graph_labeller) const {
   switch (opcode()) {
 #define V(Name)         \
   case Opcode::k##Name: \
-    return PrintImpl(os, graph_labeller, this->Cast<Name>(), skip_targets);
+    return PrintImpl(os, graph_labeller, this->Cast<Name>());
     NODE_BASE_LIST(V)
 #undef V
   }
@@ -790,6 +806,58 @@ void DeleteProperty::GenerateCode(MaglevCodeGenState* code_gen_state,
 void DeleteProperty::PrintParams(std::ostream& os,
                                  MaglevGraphLabeller* graph_labeller) const {
   os << "(" << LanguageMode2String(mode()) << ")";
+}
+
+void GeneratorStore::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseAny(context_input());
+  UseRegister(generator_input());
+  for (int i = 0; i < num_args(); i++) {
+    UseAny(arg(i));
+  }
+  set_temporaries_needed(1);
+}
+void GeneratorStore::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                  const ProcessingState& state) {
+  RegList temps = temporaries();
+  Register generator = ToRegister(generator_input());
+  Register array = temps.PopFirst();
+  __ DecompressAnyTagged(
+      array, FieldOperand(generator,
+                          JSGeneratorObject::kParametersAndRegistersOffset));
+  for (int i = 0; i < num_args(); i++) {
+    Register value = FromAnyToRegister(code_gen_state, arg(i));
+    __ StoreTaggedField(FieldOperand(array, FixedArray::OffsetOfElementAt(i)),
+                        value);
+  }
+
+  Register context = FromAnyToRegister(code_gen_state, context_input());
+  __ StoreTaggedField(
+      FieldOperand(generator, JSGeneratorObject::kContextOffset), context);
+  __ StoreTaggedSignedField(
+      FieldOperand(generator, JSGeneratorObject::kContinuationOffset),
+      Smi::FromInt(suspend_id()));
+  __ StoreTaggedSignedField(
+      FieldOperand(generator, JSGeneratorObject::kInputOrDebugPosOffset),
+      Smi::FromInt(bytecode_offset()));
+}
+
+void GeneratorRestoreRegister::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  UseRegister(array_input());
+  DefineAsRegister(vreg_state, this);
+}
+void GeneratorRestoreRegister::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                            const ProcessingState& state) {
+  Register array = ToRegister(array_input());
+  // Loads the current value in the generator register file.
+  __ DecompressAnyTagged(
+      ToRegister(result()),
+      FieldOperand(array, FixedArray::OffsetOfElementAt(index())));
+  // And trashs it with StaleRegisterConstant.
+  __ LoadRoot(kScratchRegister, RootIndex::kStaleRegister);
+  __ StoreTaggedField(
+      FieldOperand(array, FixedArray::OffsetOfElementAt(index())),
+      kScratchRegister);
 }
 
 void ForInPrepare::AllocateVreg(MaglevVregAllocationState* vreg_state) {
@@ -3060,11 +3128,7 @@ void Switch::GenerateCode(MaglevCodeGenState* code_gen_state,
   }
   __ Switch(kScratchRegister, ToRegister(value()), value_base(), labels.get(),
             size());
-  if (has_fallthrough()) {
-    DCHECK_EQ(fallthrough(), state.next_block());
-  } else {
-    __ Trap();
-  }
+  DCHECK_EQ(fallthrough(), state.next_block());
 }
 
 void Jump::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
