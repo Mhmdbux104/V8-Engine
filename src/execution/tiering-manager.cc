@@ -298,6 +298,12 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     return OptimizationDecision::DoNotOptimize();
   }
 
+  if (FLAG_profile_guided_tierup_early_turbo &&
+      function.shared().deserialized() &&
+      function.shared().turbofan_compiled() &&
+      !function.shared().stable_more_than_one_tick()) {
+    return OptimizationDecision::TurbofanHotAndStable();
+  }
   BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =

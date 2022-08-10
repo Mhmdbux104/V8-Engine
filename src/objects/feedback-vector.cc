@@ -382,7 +382,18 @@ void FeedbackVector::AddToVectorsForProfilingTools(
 
 void FeedbackVector::SaturatingIncrementProfilerTicks() {
   int ticks = profiler_ticks();
-  if (ticks < Smi::kMaxValue) set_profiler_ticks(ticks + 1);
+  if (FLAG_profile_guided_tierup_early_turbo) {
+    int ticks_shadow = profiler_ticks_shadow();
+    if (ticks != ticks_shadow) {
+      set_stable_more_than_one_tick(true);
+    }
+    if (ticks < Smi::kMaxValue) {
+      set_profiler_ticks(ticks + 1);
+      set_profiler_ticks_shadow(ticks + 1);
+    }
+  } else if (ticks < Smi::kMaxValue) {
+    set_profiler_ticks(ticks + 1);
+  }
 }
 
 void FeedbackVector::SetOptimizedCode(CodeT code) {

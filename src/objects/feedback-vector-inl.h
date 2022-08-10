@@ -197,6 +197,14 @@ base::Optional<CodeT> FeedbackVector::GetOptimizedOsrCode(Isolate* isolate,
   return codet;
 }
 
+bool FeedbackVector::stable_more_than_one_tick() const {
+  return StableMoreThanOneTickBit::decode(flags());
+}
+
+void FeedbackVector::set_stable_more_than_one_tick(bool value) {
+  set_flags(StableMoreThanOneTickBit::update(flags(), value));
+}
+
 // Conversion from an integer index to either a slot or an ic slot.
 // static
 FeedbackSlot FeedbackVector::ToSlot(intptr_t index) {

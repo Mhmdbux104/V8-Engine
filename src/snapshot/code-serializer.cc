@@ -414,17 +414,19 @@ void FinalizeDeserialization(Isolate* isolate,
   }
 }
 
-void BaselineBatchCompileIfSparkplugCompiled(Isolate* isolate, Script script) {
-  // Here is main thread, we trigger early baseline compilation only in
-  // concurrent sparkplug and baseline batch compilation mode which consumes
-  // little main thread execution time.
-  if (FLAG_concurrent_sparkplug && FLAG_baseline_batch_compilation) {
-    SharedFunctionInfo::ScriptIterator iter(isolate, script);
-    for (SharedFunctionInfo info = iter.Next(); !info.is_null();
-         info = iter.Next()) {
-      if (info.sparkplug_compiled() && CanCompileWithBaseline(isolate, info)) {
-        isolate->baseline_batch_compiler()->EnqueueSFI(info);
-      }
+void ParseProfileInfo(Isolate* isolate, Script script) {
+  SharedFunctionInfo::ScriptIterator iter(isolate, script);
+  for (SharedFunctionInfo info = iter.Next(); !info.is_null();
+       info = iter.Next()) {
+    if (FLAG_profile_guided_tierup_early_turbo) {
+      info.set_deserialized(true);
+    }
+    // Here is main thread, we trigger early baseline compilation only in
+    // concurrent sparkplug and baseline batch compilation mode which consumes
+    // little main thread execution time.
+    if (FLAG_concurrent_sparkplug && FLAG_baseline_batch_compilation &&
+        info.sparkplug_compiled() && CanCompileWithBaseline(isolate, info)) {
+      isolate->baseline_batch_compiler()->EnqueueSFI(info);
     }
   }
 }
@@ -470,8 +472,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
     if (FLAG_profile_deserialization) PrintF("[Deserializing failed]\n");
     return MaybeHandle<SharedFunctionInfo>();
   }
-  BaselineBatchCompileIfSparkplugCompiled(isolate,
-                                          Script::cast(result->script()));
+  ParseProfileInfo(isolate, Script::cast(result->script()));
   if (FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
     int length = cached_data->length();
@@ -601,7 +602,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::FinishOffThreadDeserialize(
     // Fix up the script list to include the newly deserialized script.
     Handle<WeakArrayList> list = isolate->factory()->script_list();
     for (Handle<Script> script : data.scripts) {
-      BaselineBatchCompileIfSparkplugCompiled(isolate, *script);
+      ParseProfileInfo(isolate, *script);
       DCHECK(data.persistent_handles->Contains(script.location()));
       list = WeakArrayList::AddToEnd(isolate, list,
                                      MaybeObjectHandle::Weak(script));
