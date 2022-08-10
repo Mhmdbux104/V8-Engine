@@ -16,7 +16,7 @@ namespace compiler {
 
 class NodeOrigin {
  public:
-  enum OriginKind { kWasmBytecode, kGraphNode };
+  enum OriginKind { kWasmBytecode, kGraphNode, kTurbofanBytecode };
   NodeOrigin(const char* phase_name, const char* reducer_name,
              NodeId created_from)
       : phase_name_(phase_name),
@@ -123,6 +123,7 @@ class V8_EXPORT_PRIVATE NodeOriginTable final
   NodeOrigin GetNodeOrigin(NodeId id) const;
   void SetNodeOrigin(Node* node, const NodeOrigin& no);
   void SetNodeOrigin(NodeId id, NodeId origin);
+  void SetNodeOrigin(NodeId id, NodeOrigin::OriginKind kind, NodeId origin);
 
   void SetCurrentPosition(const NodeOrigin& no) { current_origin_ = no; }
 
