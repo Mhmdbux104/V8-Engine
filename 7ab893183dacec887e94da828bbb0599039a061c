@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c686fccf_5d15e492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-10T12:00:53Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "7ab893183dacec887e94da828bbb0599039a061c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e2eaaa_453b70ad",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-08-10T11:35:44Z",
       "side": 1,
       "message": "It seems that it can be useful to know for the caller whether we are done (`return IsRunning()`).",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 4
+      },
+      "revId": "7ab893183dacec887e94da828bbb0599039a061c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cac5ca8_7820f746",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-10T12:00:53Z",
+      "side": 1,
+      "message": "I tried this since it seemed quite useful in incremental-marking-job.cc. However the return value of that method wasn\u0027t obvious to me when reading that code after updating it. IMHO it was clearer when explicitly invoking IsRunning(), so I decided to keep the code as-is.",
+      "parentUuid": "95e2eaaa_453b70ad",
       "range": {
         "startLine": 711,
         "startChar": 0,
