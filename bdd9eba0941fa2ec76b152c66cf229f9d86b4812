@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f44067a_7bf73757",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-10T09:13:08Z",
+      "side": 0,
+      "message": "Second CL needs to remove this line. (After the infra/config CL lands)",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 68
+      },
+      "revId": "bdd9eba0941fa2ec76b152c66cf229f9d86b4812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
