@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7e9f78_7e0b2a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-10T21:20:38Z",
+      "side": 1,
+      "message": "This sounds like a lot of unrelated changes in the same CL. Would it be hard to make those separate changes?\n\nI know I\u0027ve let that slide a bit historically (since there was a long backlog of pre-existing changes), but for new CLs it\u0027d make them easier to review if they didn\u0027t combine refactors, bugfixes, and spec changes into the same CL.",
+      "revId": "197bdbdd7b28cc0be907cf02e76e406f349c8603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
