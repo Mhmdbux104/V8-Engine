@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ff574d_60d2970a",
+        "filename": "test/cctest/test-mementos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-10T06:45:37Z",
+      "side": 1,
+      "message": "Oops, I based that on the comment you just wrote in this CL. Sorry for the noise ;)",
+      "parentUuid": "55288d11_e9abfb7e",
+      "revId": "d2ae3ec4eb8b2c3a9cfe801106a4e6a54696bced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07de6525_6866d0b6",
