@@ -980,6 +980,9 @@ DEFINE_FLOAT(script_delay_fraction, 0.0,
 DEFINE_BOOL(turboshaft, false, "enable TurboFan's Turboshaft phases")
 DEFINE_BOOL(turboshaft_trace_reduction, false,
             "trace individual Turboshaft reduction steps")
+DEFINE_BOOL(profile_guided_tierup_early_turbo, false,
+            "Early Turbofan compilation if feedback was profiled to be stable "
+            "within one tick")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,

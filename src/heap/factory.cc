@@ -514,6 +514,9 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector.set_length(length);
   vector.set_invocation_count(0);
   vector.set_profiler_ticks(0);
+  if (FLAG_profile_guided_tierup_early_turbo) {
+    vector.set_profiler_ticks_shadow(0);
+  }
   vector.set_placeholder0(0);
   vector.reset_osr_state();
   vector.reset_flags();
