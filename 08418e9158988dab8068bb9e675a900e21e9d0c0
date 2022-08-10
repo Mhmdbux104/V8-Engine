@@ -50,6 +50,23 @@
       "message": "Thanks for fixing! LGTM",
       "revId": "08418e9158988dab8068bb9e675a900e21e9d0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf070ef_945a3484",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-10T11:18:38Z",
+      "side": 1,
+      "message": "Nit: The Park() method in ParkedScope will DCHECK that the thread is running as well. I guess it\u0027s fair to keep it though to make this more explicit, you could also use IsRunning() instead of !IsParked().",
+      "revId": "08418e9158988dab8068bb9e675a900e21e9d0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
