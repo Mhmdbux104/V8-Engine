@@ -229,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb5ccf9_ba3faf14",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-10T11:15:56Z",
+      "side": 1,
+      "message": "Done. I added a garbage_collector_ member variable, which is initialized to MARK_COMPACTOR.\nI think RescheduleJobIfNeeded sometimes can be called before ScheduleJob was called (e.g.: out/x64.debug/cctest test-api/GCCallbacks --random-seed\u003d-2014574003 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner). It seems to happen only for MajorMC though. I added a DCHECK and a call to set_garbage\n_collector to fix it.",
+      "parentUuid": "1e01011a_754de072",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a2f6d1_cfa62a0f",
@@ -502,6 +526,30 @@
       "side": 1,
       "message": "For cancelling MinorMC when we need a major GC we would need a new CancelCycle method. StopCycle calls ReportYoungCycleToRecorder or ReportFullCycleToRecorder which assume a cycle is finished and report statistics about the cycle (which we probably don\u0027t want to do when cancelling a cycle).",
       "parentUuid": "f62bb414_c6c0f95f",
+      "range": {
+        "startLine": 2070,
+        "startChar": 36,
+        "endLine": 2070,
+        "endChar": 69
+      },
+      "revId": "9db2fec7c68c0fafc48ef257708251567192d8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fc0038_b22c347e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-10T11:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4a9513_2ce80d61",
       "range": {
         "startLine": 2070,
         "startChar": 36,
