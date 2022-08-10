@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f012413b_6204f0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-10T09:30:26Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "2dc6de586b12d4ca3f9087b25ce995c1a90ff1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2517eb3d_0a73b218",
+        "filename": "tools/builtins-pgo/generate.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-10T09:30:26Z",
+      "side": 1,
+      "message": "These two should be defined the other way round. For simulated arm64 build it\u0027s:\n```\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"arm64\"\n```",
+      "revId": "2dc6de586b12d4ca3f9087b25ce995c1a90ff1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
