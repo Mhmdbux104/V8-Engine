@@ -16,6 +16,24 @@
       "message": "This sounds like a lot of unrelated changes in the same CL. Would it be hard to make those separate changes?\n\nI know I\u0027ve let that slide a bit historically (since there was a long backlog of pre-existing changes), but for new CLs it\u0027d make them easier to review if they didn\u0027t combine refactors, bugfixes, and spec changes into the same CL.",
       "revId": "197bdbdd7b28cc0be907cf02e76e406f349c8603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58975527_26e45465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-10T22:03:53Z",
+      "side": 1,
+      "message": "These changes are all tightly together. My target is to fix bug. These bugs were all in caused by the spec changes in the parser and the test262 follow but not our code yet. So there are no way I can fix these bug without syncing our parser implementation to parser spec, I didn\u0027t do any refactoring beyond what the parser\u0027s spec changes mandate for us to do. If I only change the parser but not the js-temporal-objects, the parser changes surfaces some bug and if I do not change that it will break more tests. And once we change the parser, I have to change the testing code and test cases. I try very hard to keep the CL small but still coherent (and will only fix tests not causing more breakage) They put a lot of PR in the parser one on top of another. If I follow the spec PR to change the code, what the change will be already changed by another 1 or 2 PR and will break more test. It is quite difficult to sync the parser change by following their PR, one by one, (and by the time you review the CL, they may submit another PR) so I did a one time sync to the latest spec text instead.",
+      "parentUuid": "7a7e9f78_7e0b2a30",
+      "revId": "197bdbdd7b28cc0be907cf02e76e406f349c8603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
