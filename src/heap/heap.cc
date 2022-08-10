@@ -2436,6 +2436,14 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
     if (FLAG_concurrent_marking &&
         client->heap()->incremental_marking()->IsMarking()) {
+      // DCHECK(!client->heap()->incremental_marking()->is_minor());
+      // The above DCHECK fails with:
+      // out/x64.debug/cctest test-shared-heap/SharedCollectionWithOneClient
+      // --random-seed=-1561829296 --nohard-abort --enable-slow-asserts
+      // --verify-heap --testing-d8-test-runner I.e. RescheduleJobIfNeeded is
+      // called here without ScheduleJob being called first. Fixed with
+      // set_garbage_collector() below.
+      client->heap()->concurrent_marking()->set_garbage_collector(collector);
       client->heap()->concurrent_marking()->RescheduleJobIfNeeded();
     }
   });
