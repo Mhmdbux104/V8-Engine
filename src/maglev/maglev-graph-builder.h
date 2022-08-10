@@ -53,6 +53,7 @@ class MaglevGraphBuilder {
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
+  ValueNode* GetArgument(int i);
   void BuildRegisterFrameInitialization();
   BasicBlock* EndPrologue();
 
