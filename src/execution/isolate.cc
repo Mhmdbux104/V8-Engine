@@ -4332,6 +4332,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   heap()->AddGCPrologueCallback(ResetBeforeGC, kGCTypeMarkSweepCompact,
                                 nullptr);
 
+  heap()->InitializeNewSpace();
   // Isolate initialization allocates long living objects that should be
   // pretentured to old space.
   DCHECK_IMPLIES(heap()->new_space(), (heap()->new_space()->Size() == 0) &&

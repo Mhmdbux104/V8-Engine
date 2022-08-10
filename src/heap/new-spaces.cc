@@ -4,7 +4,6 @@
 
 #include "src/heap/new-spaces.h"
 
-#include "paged-spaces.h"
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"

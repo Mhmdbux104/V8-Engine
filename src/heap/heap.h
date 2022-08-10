@@ -858,6 +858,10 @@ class Heap {
   // Returns whether SetUp has been called.
   bool HasBeenSetUp() const;
 
+  // Initializes an already set up new space by preallocating pages and
+  // installing an allocation observer.
+  void InitializeNewSpace();
+
   // ===========================================================================
   // Getters for spaces. =======================================================
   // ===========================================================================

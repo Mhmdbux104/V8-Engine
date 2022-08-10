@@ -929,6 +929,9 @@ void Heap::PrintRetainingPath(HeapObject target, RetainingPathOption option) {
 
 void UpdateRetainersMapAfterScavenge(
     std::unordered_map<HeapObject, HeapObject, Object::Hasher>* map) {
+  // This is only used for Scavenger.
+  DCHECK(!FLAG_minor_mc);
+
   std::unordered_map<HeapObject, HeapObject, Object::Hasher> updated_map;
 
   for (auto pair : *map) {
@@ -956,7 +959,7 @@ void UpdateRetainersMapAfterScavenge(
 void Heap::UpdateRetainersAfterScavenge() {
   if (!incremental_marking()->IsMarking()) return;
 
-  // This isn't supported for Minor MC.
+  // This is only used for Scavenger.
   DCHECK(!FLAG_minor_mc);
 
   UpdateRetainersMapAfterScavenge(&retainer_);
@@ -2609,11 +2612,6 @@ void Heap::MinorMarkCompact() {
   CHECK_EQ(NOT_IN_GC, gc_state());
   DCHECK(new_space());
 
-  if (FLAG_trace_incremental_marking && !incremental_marking()->IsStopped()) {
-    isolate()->PrintWithTimestamp(
-        "[IncrementalMarking] MinorMarkCompact during marking.\n");
-  }
-
   PauseAllocationObserversScope pause_observers(this);
   SetGCState(MINOR_MARK_COMPACT);
 
@@ -2786,6 +2784,9 @@ void Heap::UpdateExternalString(String string, size_t old_payload,
 
 String Heap::UpdateYoungReferenceInExternalStringTableEntry(Heap* heap,
                                                             FullObjectSlot p) {
+  // This is only used for Scavenger.
+  DCHECK(!FLAG_minor_mc);
+
   PtrComprCageBase cage_base(heap->isolate());
   HeapObject obj = HeapObject::cast(*p);
   MapWord first_word = obj.map_word(cage_base, kRelaxedLoad);
@@ -4792,6 +4793,11 @@ void Heap::VerifyCommittedPhysicalMemory() {
        space = spaces.Next()) {
     space->VerifyCommittedPhysicalMemory();
   }
+  if (FLAG_minor_mc && new_space()) {
+    PagedNewSpace::From(new_space())
+        ->paged_space()
+        ->VerifyCommittedPhysicalMemory();
+  }
 }
 #endif  // DEBUG
 
@@ -5771,9 +5777,15 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   DCHECK_NOT_NULL(read_only_space_);
   const bool has_young_gen = !FLAG_single_generation && !IsShared();
   if (has_young_gen) {
-    space_[NEW_SPACE] = new_space_ =
-        new SemiSpaceNewSpace(this, initial_semispace_size_,
-                              max_semi_space_size_, new_allocation_info);
+    if (FLAG_minor_mc) {
+      space_[NEW_SPACE] = new_space_ =
+          new PagedNewSpace(this, initial_semispace_size_, max_semi_space_size_,
+                            new_allocation_info);
+    } else {
+      space_[NEW_SPACE] = new_space_ =
+          new SemiSpaceNewSpace(this, initial_semispace_size_,
+                                max_semi_space_size_, new_allocation_info);
+    }
     space_[NEW_LO_SPACE] = new_lo_space_ =
         new NewLargeObjectSpace(this, NewSpaceCapacity());
   }
@@ -5813,13 +5825,6 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   mark_compact_collector()->SetUp();
   if (minor_mark_compact_collector_) {
     minor_mark_compact_collector_->SetUp();
-  }
-
-  if (new_space()) {
-    scavenge_job_.reset(new ScavengeJob());
-    scavenge_task_observer_.reset(new ScavengeTaskObserver(
-        this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
-    new_space()->AddAllocationObserver(scavenge_task_observer_.get());
   }
 
   SetGetExternallyAllocatedMemoryInBytesCallback(
@@ -5931,6 +5936,7 @@ void Heap::NotifyOldGenerationExpansion(AllocationSpace space,
                                         MemoryChunk* chunk) {
   // Pages created during bootstrapping may contain immortal immovable objects.
   if (!deserialization_complete()) {
+    DCHECK_NE(NEW_SPACE, chunk->owner()->identity());
     chunk->MarkNeverEvacuate();
   }
   if (space == CODE_SPACE || space == CODE_LO_SPACE) {
@@ -7527,6 +7533,20 @@ void Heap::IncrementObjectCounters() {
 
 bool Heap::IsStressingScavenge() {
   return FLAG_stress_scavenge > 0 && new_space();
+}
+
+void Heap::InitializeNewSpace() {
+  if (!new_space()) return;
+  // PagedNewSpace cannot allocate pages before initial maps are allocated.
+  // Preallocate the initial new space capacity here.
+  if (!new_space()->EnsureCurrentCapacity()) {
+    FatalProcessOutOfMemory("New space setup");
+  }
+  DCHECK_LT(0, new_space()->Capacity());
+  scavenge_job_.reset(new ScavengeJob());
+  scavenge_task_observer_.reset(new ScavengeTaskObserver(
+      this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
+  new_space()->AddAllocationObserver(scavenge_task_observer_.get());
 }
 
 // StrongRootBlocks are allocated as a block of addresses, prefixed with a
