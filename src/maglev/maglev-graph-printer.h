@@ -66,14 +66,14 @@ std::ostream& operator<<(std::ostream& os, const PrintNode& printer);
 
 class PrintNodeLabel {
  public:
-  PrintNodeLabel(MaglevGraphLabeller* graph_labeller, const Node* node)
+  PrintNodeLabel(MaglevGraphLabeller* graph_labeller, const NodeBase* node)
       : graph_labeller_(graph_labeller), node_(node) {}
 
   void Print(std::ostream& os) const;
 
  private:
   MaglevGraphLabeller* graph_labeller_;
-  const Node* node_;
+  const NodeBase* node_;
 };
 
 std::ostream& operator<<(std::ostream& os, const PrintNodeLabel& printer);

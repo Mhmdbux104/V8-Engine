@@ -807,6 +807,7 @@ class BytecodeArrayRef : public FixedArrayBaseRef {
   interpreter::Register incoming_new_target_or_generator_register() const;
 
   Handle<ByteArray> SourcePositionTable() const;
+  bool HasGeneratorPrologue() const;
 
   // Exception handler table.
   Address handler_table_address() const;

@@ -1220,6 +1220,10 @@ class BytecodeArray
 
   inline int BytecodeArraySize() const;
 
+  // Indicate whether or not the bytecode array starts with the generator
+  // prologue, i.e., the first bytecode is SwitchOnGeneratorState.
+  inline bool HasGeneratorPrologue() const;
+
   // Returns the size of bytecode and its metadata. This includes the size of
   // bytecode, constant pool, source position table, and handler table.
   DECL_GETTER(SizeIncludingMetadata, int)

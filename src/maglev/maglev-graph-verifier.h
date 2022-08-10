@@ -130,6 +130,7 @@ class MaglevGraphVerifier {
       case Opcode::kCreateClosure:
       case Opcode::kFastCreateClosure:
       case Opcode::kGetTemplateObject:
+      case Opcode::kGeneratorRestoreRegister:
       case Opcode::kLogicalNot:
       case Opcode::kSetPendingMessage:
       case Opcode::kToBooleanLogicalNot:
@@ -258,6 +259,7 @@ class MaglevGraphVerifier {
       case Opcode::kCallWithSpread:
       case Opcode::kConstruct:
       case Opcode::kConstructWithSpread:
+      case Opcode::kGeneratorStore:
       case Opcode::kForInNext:
       case Opcode::kPhi:
         // All inputs should be tagged.
