@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9316f6_3cfdbccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-10T13:11:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b32755a_2498493e",
+      "revId": "3d316f7d83c59ba0f5d4c8419503f8ec1463c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a5df15_86a4b16d",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "It said in the bug that it is possible to just remove the old one directly here https://bugs.chromium.org/p/v8/issues/detail?id\u003d13052#c3",
       "parentUuid": "01a5df15_86a4b16d",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "3d316f7d83c59ba0f5d4c8419503f8ec1463c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5981223_f7522181",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-08-10T13:11:39Z",
+      "side": 1,
+      "message": "Done, I have uploaded a patch that keeps the old builders",
+      "parentUuid": "d551c113_6226ebdc",
       "range": {
         "startLine": 130,
         "startChar": 7,
