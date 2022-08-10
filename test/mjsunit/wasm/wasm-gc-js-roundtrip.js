@@ -35,6 +35,23 @@ let instance = (() => {
       .addBody([kExprRefFunc, func.index])
       .exportFunc();
 
+    builder.addFunction('none_producer', makeSig([], [kWasmNullRef]))
+      .addBody([kExprRefNull, kNullRefCode])
+      .exportFunc();
+
+    builder.addFunction('nofunc_producer', makeSig([], [kWasmNullFuncRef]))
+      .addBody([kExprRefNull, kNullFuncRefCode])
+      .exportFunc();
+
+    builder.addFunction('noextern_producer', makeSig([], [kWasmNullExternRef]))
+      .addBody([kExprRefNull, kNullExternRefCode])
+      .exportFunc();
+
+    builder.addFunction('extern_producer', makeSig([], [kWasmExternRef]))
+      .addBody([kExprRefNull, kExternRefCode])
+      .exportFunc();
+
+
   let test_types = {
     i31: kWasmI31Ref,
     struct: kWasmDataRef,
@@ -46,6 +63,10 @@ let instance = (() => {
     eq: kWasmEqRef,
     func: kWasmFuncRef,
     any: kWasmAnyRef,
+    extern: kWasmExternRef,
+    none: kWasmNullRef,
+    nofunc: kWasmNullFuncRef,
+    noextern: kWasmNullExternRef,
   };
 
   for (key in test_types) {
@@ -144,3 +165,26 @@ assertThrows(
 assertThrows(
     () => instance.exports.raw_array_id(instance.exports.array_producer()),
     TypeError, 'type incompatibility when transforming from/to JS');
+
+// We can roundtrip an extern.
+assertEquals(null, instance.exports.extern_id(instance.exports.extern_null()));
+
+for (const nullType of ["none", "nofunc", "noextern"]) {
+    const nullValue = instance.exports[`${nullType}_null`]();
+    assertEquals(null, nullValue);
+    // We can roundtrip a null type as any nullable type. (Even non-subtypes!)
+    assertEquals(null, instance.exports.none_id(nullValue));
+    assertEquals(null, instance.exports.nofunc_id(nullValue));
+    assertEquals(null, instance.exports.noextern_id(nullValue));
+    assertEquals(null, instance.exports.any_id(nullValue));
+    assertEquals(null, instance.exports.i31_id(nullValue));
+    assertEquals(null, instance.exports.eq_id(nullValue));
+    assertEquals(null, instance.exports.array_id(nullValue));
+    assertEquals(null, instance.exports.struct_id(nullValue));
+    assertEquals(null, instance.exports.func_id(nullValue));
+    assertEquals(null, instance.exports.extern_id(nullValue));
+    // a non-null value is rejected by the null-type
+    assertThrows(
+      () => instance.exports[`${nullType}_id`]({}),
+      TypeError, 'type incompatibility when transforming from/to JS');
+}
