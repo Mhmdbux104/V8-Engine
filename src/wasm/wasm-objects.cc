@@ -2299,6 +2299,20 @@ bool TypecheckJSObject(Isolate* isolate, const WasmModule* module,
           default:
             return true;
         }
+      } else {
+        switch (expected.heap_representation()) {
+          case HeapType::kNoExtern:
+            *error_message = "nullexternref must be null";
+            return false;
+          case HeapType::kNoFunc:
+            *error_message = "nullfuncref must be null";
+            return false;
+          case HeapType::kNone:
+            *error_message = "nullref must be null";
+            return false;
+          default:
+            break;
+        }
       }
       V8_FALLTHROUGH;
     case kRef: {
