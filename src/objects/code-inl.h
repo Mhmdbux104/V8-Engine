@@ -1676,6 +1676,11 @@ DEF_GETTER(BytecodeArray, SourcePositionTable, ByteArray) {
 
 int BytecodeArray::BytecodeArraySize() const { return SizeFor(this->length()); }
 
+bool BytecodeArray::HasGeneratorPrologue() const {
+  auto first_bytecode = interpreter::Bytecodes::FromByte(get(0));
+  return first_bytecode == interpreter::Bytecode::kSwitchOnGeneratorState;
+}
+
 DEF_GETTER(BytecodeArray, SizeIncludingMetadata, int) {
   int size = BytecodeArraySize();
   size += constant_pool(cage_base).Size(cage_base);

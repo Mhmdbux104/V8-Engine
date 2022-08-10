@@ -47,12 +47,15 @@ class MaglevGraphBuilder {
                          {}, interpreter::Register::FromParameterIndex(i)));
     }
     BuildRegisterFrameInitialization();
+    if (bytecode().HasGeneratorPrologue()) {
+    }
     EndPrologue();
     BuildBody();
   }
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
+  ValueNode* GetArgument(int i);
   void BuildRegisterFrameInitialization();
   BasicBlock* EndPrologue();
 
@@ -205,7 +208,9 @@ class MaglevGraphBuilder {
       // a sentinel value.
 #ifdef DEBUG
       if (predecessors_[offset] == 1) {
-        DCHECK(bytecode_analysis().IsLoopHeader(offset));
+        // TODO(victorgomes): Hack, it could be a jump from
+        // SwitchOnGeneratorState, in that case the offset will be always 4.
+        DCHECK(bytecode_analysis().IsLoopHeader(offset) || offset == 4);
         DCHECK_NULL(merge_state);
       } else {
         DCHECK_EQ(predecessors_[offset], 0);
@@ -722,8 +727,9 @@ class MaglevGraphBuilder {
   template <typename ControlNodeT, typename... Args>
   BasicBlock* CreateBlock(std::initializer_list<ValueNode*> control_inputs,
                           Args&&... args) {
-    current_block_->set_control_node(CreateNewNode<ControlNodeT>(
-        control_inputs, std::forward<Args>(args)...));
+    ControlNode* node = CreateNewNode<ControlNodeT>(
+        control_inputs, std::forward<Args>(args)...);
+    current_block_->set_control_node(node);
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
@@ -731,6 +737,13 @@ class MaglevGraphBuilder {
     graph()->Add(block);
     if (has_graph_labeller()) {
       graph_labeller()->RegisterBasicBlock(block);
+      if (FLAG_trace_maglev_graph_building) {
+        bool kSkipTargets = true;
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node, kSkipTargets)
+                  << std::endl;
+      }
     }
     return block;
   }
@@ -941,6 +954,7 @@ class MaglevGraphBuilder {
   int block_offset_ = 0;
   base::Optional<CheckpointedInterpreterState> latest_checkpointed_state_;
 
+  BasicBlockRef switch_on_generator_state_block_;
   BasicBlockRef* jump_targets_;
   MergePointInterpreterFrameState** merge_states_;
 

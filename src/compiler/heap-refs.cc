@@ -1358,6 +1358,10 @@ Handle<ByteArray> BytecodeArrayRef::SourcePositionTable() const {
   return broker()->CanonicalPersistentHandle(object()->SourcePositionTable());
 }
 
+bool BytecodeArrayRef::HasGeneratorPrologue() const {
+  return object()->HasGeneratorPrologue();
+}
+
 Address BytecodeArrayRef::handler_table_address() const {
   return reinterpret_cast<Address>(
       object()->handler_table().GetDataStartAddress());
