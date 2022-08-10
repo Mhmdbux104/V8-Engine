@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668811cb_96247e6e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T14:10:04Z",
+      "side": 1,
+      "message": "Ah, I guess, this is now obsolete as well... 😊",
+      "range": {
+        "startLine": 2302,
+        "startChar": 0,
+        "endLine": 2315,
+        "endChar": 9
+      },
+      "revId": "741aae1ad212214d09ca0bb768c5cd92859450ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
