@@ -109,6 +109,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     return collection_requested_via_stack_guard_;
   }
 
+  bool HasMoreWork() const;
+
   bool CanBeStarted() const;
 
   void Start(GarbageCollectionReason gc_reason);
@@ -118,15 +120,16 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void UpdateMarkingWorklistAfterYoungGenGC();
   void UpdateMarkedBytesAfterScavenge(size_t dead_bytes_in_new_space);
 
-  // Performs incremental marking steps and returns before the deadline_in_ms is
-  // reached. It may return earlier if the marker is already ahead of the
-  // marking schedule, which is indicated with StepResult::kDone.
-  StepResult AdvanceWithDeadline(double deadline_in_ms, StepOrigin step_origin);
-
   // Performs incremental marking step and finalizes marking if complete.
   void AdvanceFromTask();
 
-  StepResult Step(double max_step_size_in_ms, StepOrigin step_origin);
+  // Performs incremental marking step. When running out of work, it also
+  // schedules a job for finalization. Use this when immediate finalization of
+  // the incremental marking GC is not allowed at the call site.
+  void AdvanceFromV8();
+
+  // Performs incremental marking step for unit tests.
+  void AdvanceForTesting(double max_step_size_in_ms);
 
   // This function is used to color the object black before it undergoes an
   // unsafe layout change. This is a part of synchronization protocol with
@@ -216,6 +219,13 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void MarkRoots();
 
   void AdvanceOnAllocation();
+
+  // Performs incremental marking steps and returns before the deadline_in_ms is
+  // reached. It may return earlier if the marker is already ahead of the
+  // marking schedule, which is indicated with StepResult::kDone.
+  void AdvanceWithDeadline(StepOrigin step_origin);
+
+  void Step(double max_step_size_in_ms, StepOrigin step_origin);
 
   // Returns true if the function succeeds in transitioning the object
   // from white to grey.

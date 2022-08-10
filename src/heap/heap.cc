@@ -1716,16 +1716,11 @@ void Heap::ReportExternalMemoryPressure() {
     }
   } else {
     // Incremental marking is turned on an has already been started.
-    const double kMinStepSize = 5;
-    const double kMaxStepSize = 10;
-    const double ms_step = std::min(
-        kMaxStepSize, std::max(kMinStepSize, static_cast<double>(current) /
-                                                 limit * kMinStepSize));
-    const double deadline = MonotonicallyIncreasingTimeInMs() + ms_step;
+
     // Extend the gc callback flags with external memory flags.
     current_gc_callback_flags_ = static_cast<GCCallbackFlags>(
         current_gc_callback_flags_ | kGCCallbackFlagsForExternalMemory);
-    incremental_marking()->AdvanceWithDeadline(deadline, StepOrigin::kV8);
+    incremental_marking()->AdvanceFromV8();
   }
 }
 
@@ -3793,8 +3788,7 @@ void Heap::FinalizeIncrementalMarkingIfComplete(
     GarbageCollectionReason gc_reason) {
   if (incremental_marking()->IsComplete() ||
       (incremental_marking()->IsMarking() &&
-       mark_compact_collector()->local_marking_worklists()->IsEmpty() &&
-       local_embedder_heap_tracer()->ShouldFinalizeIncrementalMarking())) {
+       !incremental_marking()->HasMoreWork())) {
     CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
   }
 }
