@@ -556,6 +556,17 @@
       {'name': 'mjsunit', 'variant': 'maglev'},
     ],
   },
+  'v8_linux64_predictable_rel_ng_triggered': {
+    'swarming_dimensions': {
+      'cpu': 'x86-64-avx2',
+      'os': 'Ubuntu-18.04',
+    },
+    'tests': [
+      {'name': 'benchmarks'},
+      {'name': 'd8testing'},
+      {'name': 'mozilla'},
+    ],
+  },
   'v8_linux64_tsan_rel_ng_triggered': {
     'swarming_dimensions' : {
       'os': 'Ubuntu-18.04',
@@ -1142,8 +1153,9 @@
       {'name': 'v8testing', 'variant': 'default'},
     ],
   },
-  'V8 Linux - predictable': {
+  'V8 Linux64 - predictable': {
     'swarming_dimensions': {
+      'cpu': 'x86-64-avx2',
       'os': 'Ubuntu-18.04',
     },
     'tests': [
