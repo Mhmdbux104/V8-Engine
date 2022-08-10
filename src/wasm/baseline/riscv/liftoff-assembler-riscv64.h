@@ -144,6 +144,7 @@ inline void push(LiftoffAssembler* assm, LiftoffRegister reg, ValueKind kind) {
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
                                     RelocInfo::Mode rmode) {
+  ASM_CODE_COMMENT(this);
   switch (value.type().kind()) {
     case kI32:
       TurboAssembler::li(reg.gp(), Operand(value.to_i32(), rmode));
@@ -167,12 +168,14 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
 void LiftoffAssembler::LoadTaggedPointer(Register dst, Register src_addr,
                                          Register offset_reg,
                                          int32_t offset_imm) {
+  ASM_CODE_COMMENT(this);
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm);
   LoadTaggedPointerField(dst, src_op);
 }
 
 void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
                                        int32_t offset_imm) {
+  ASM_CODE_COMMENT(this);
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, no_reg, offset_imm);
   LoadWord(dst, src_op);
 }
@@ -183,6 +186,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           LiftoffRegister src,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
+  ASM_CODE_COMMENT(this);
   Register scratch = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
   MemOperand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);
   StoreTaggedField(src.gp(), dst_op);
@@ -209,6 +213,7 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
                             Register offset_reg, uintptr_t offset_imm,
                             LoadType type, uint32_t* protected_load_pc,
                             bool is_load_mem, bool i64_offset) {
+  ASM_CODE_COMMENT(this);
   MemOperand src_op =
       liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm, i64_offset);
 
@@ -272,6 +277,7 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
                              StoreType type, LiftoffRegList pinned,
                              uint32_t* protected_store_pc, bool is_store_mem,
                              bool i64_offset) {
+  ASM_CODE_COMMENT(this);
   MemOperand dst_op =
       liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset);
 
@@ -449,6 +455,7 @@ inline void AtomicBinop(LiftoffAssembler* lasm, Register dst_addr,
 void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
                                   Register offset_reg, uintptr_t offset_imm,
                                   LoadType type, LiftoffRegList pinned) {
+  ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register src_reg = liftoff::CalculateActualAddress(
       this, src_addr, offset_reg, offset_imm, temps.Acquire());
@@ -480,6 +487,7 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
                                    uintptr_t offset_imm, LiftoffRegister src,
                                    StoreType type, LiftoffRegList pinned) {
+  ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register dst_reg = liftoff::CalculateActualAddress(
       this, dst_addr, offset_reg, offset_imm, temps.Acquire());
@@ -511,6 +519,7 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
                                  uintptr_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kAdd);
 }
@@ -518,6 +527,7 @@ void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
                                  uintptr_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kSub);
 }
@@ -525,6 +535,7 @@ void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicAnd(Register dst_addr, Register offset_reg,
                                  uintptr_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kAnd);
 }
@@ -532,6 +543,7 @@ void LiftoffAssembler::AtomicAnd(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicOr(Register dst_addr, Register offset_reg,
                                 uintptr_t offset_imm, LiftoffRegister value,
                                 LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kOr);
 }
@@ -539,6 +551,7 @@ void LiftoffAssembler::AtomicOr(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicXor(Register dst_addr, Register offset_reg,
                                  uintptr_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kXor);
 }
@@ -547,6 +560,7 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
                                       uintptr_t offset_imm,
                                       LiftoffRegister value,
                                       LiftoffRegister result, StoreType type) {
+  ASM_CODE_COMMENT(this);
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
                        type, liftoff::Binop::kExchange);
 }
@@ -592,6 +606,7 @@ void LiftoffAssembler::AtomicCompareExchange(
     Register dst_addr, Register offset_reg, uintptr_t offset_imm,
     LiftoffRegister expected, LiftoffRegister new_value, LiftoffRegister result,
     StoreType type) {
+  ASM_CODE_COMMENT(this);
   LiftoffRegList pinned{dst_addr, offset_reg, expected, new_value, result};
   Register temp0 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
   Register temp1 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
@@ -627,11 +642,15 @@ void LiftoffAssembler::AtomicCompareExchange(
 #undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER
 #undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT
 
-void LiftoffAssembler::AtomicFence() { sync(); }
+void LiftoffAssembler::AtomicFence() {
+  ASM_CODE_COMMENT(this);
+  sync();
+}
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   MemOperand src(fp, kSystemPointerSize * (caller_slot_idx + 1));
   liftoff::Load(this, dst, src, kind);
 }
@@ -639,17 +658,20 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 void LiftoffAssembler::StoreCallerFrameSlot(LiftoffRegister src,
                                             uint32_t caller_slot_idx,
                                             ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   int32_t offset = kSystemPointerSize * (caller_slot_idx + 1);
   liftoff::Store(this, fp, offset, src, kind);
 }
 
 void LiftoffAssembler::LoadReturnStackSlot(LiftoffRegister dst, int offset,
                                            ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   liftoff::Load(this, dst, MemOperand(sp, offset), kind);
 }
 
 void LiftoffAssembler::MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
                                       ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   DCHECK_NE(dst_offset, src_offset);
 
   MemOperand src = liftoff::GetStackSlot(src_offset);
@@ -697,6 +719,7 @@ void LiftoffAssembler::MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
 }
 
 void LiftoffAssembler::Move(Register dst, Register src, ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   DCHECK_NE(dst, src);
   // TODO(ksreten): Handle different sizes here.
   TurboAssembler::Move(dst, src);
@@ -704,6 +727,7 @@ void LiftoffAssembler::Move(Register dst, Register src, ValueKind kind) {
 
 void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
                             ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   DCHECK_NE(dst, src);
   if (kind != kS128) {
     TurboAssembler::Move(dst, src);
@@ -713,6 +737,7 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (kind) {
@@ -746,6 +771,7 @@ void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
 }
 
 void LiftoffAssembler::Spill(int offset, WasmValue value) {
+  ASM_CODE_COMMENT(this);
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (value.type().kind()) {
@@ -773,6 +799,7 @@ void LiftoffAssembler::Spill(int offset, WasmValue value) {
 }
 
 void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueKind kind) {
+  ASM_CODE_COMMENT(this);
   MemOperand src = liftoff::GetStackSlot(offset);
   switch (kind) {
     case kI32:
@@ -804,10 +831,12 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueKind kind) {
 }
 
 void LiftoffAssembler::FillI64Half(Register, int offset, RegPairHalf) {
+  ASM_CODE_COMMENT(this);
   UNREACHABLE();
 }
 
 void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
+  ASM_CODE_COMMENT(this);
   DCHECK_LT(0, size);
   RecordUsedSpillOffset(start + size);
 
@@ -840,26 +869,31 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
 }
 
 void LiftoffAssembler::emit_i64_clz(LiftoffRegister dst, LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Clz64(dst.gp(), src.gp());
 }
 
 void LiftoffAssembler::emit_i64_ctz(LiftoffRegister dst, LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Ctz64(dst.gp(), src.gp());
 }
 
 bool LiftoffAssembler::emit_i64_popcnt(LiftoffRegister dst,
                                        LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Popcnt64(dst.gp(), src.gp(), kScratchReg);
   return true;
 }
 
 void LiftoffAssembler::emit_i32_mul(Register dst, Register lhs, Register rhs) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Mul32(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_divs(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero,
                                      Label* trap_div_unrepresentable) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
 
   // Check if lhs == kMinInt and rhs == -1, since this case is unrepresentable.
@@ -874,18 +908,21 @@ void LiftoffAssembler::emit_i32_divs(Register dst, Register lhs, Register rhs,
 
 void LiftoffAssembler::emit_i32_divu(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
   TurboAssembler::Divu32(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_rems(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
   TurboAssembler::Mod32(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_remu(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
   TurboAssembler::Modu32(dst, lhs, rhs);
 }
@@ -923,14 +960,17 @@ I32_BINOP_I(xor, Xor)
 #undef I32_BINOP_I
 
 void LiftoffAssembler::emit_i32_clz(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Clz32(dst, src);
 }
 
 void LiftoffAssembler::emit_i32_ctz(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Ctz32(dst, src);
 }
 
 bool LiftoffAssembler::emit_i32_popcnt(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Popcnt32(dst, src, kScratchReg);
   return true;
 }
@@ -959,6 +999,7 @@ I32_SHIFTOP_I(shr, srliw)
 
 void LiftoffAssembler::emit_i64_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                     LiftoffRegister rhs) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Mul64(dst.gp(), lhs.gp(), rhs.gp());
 }
 
@@ -966,6 +1007,7 @@ bool LiftoffAssembler::emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero,
                                      Label* trap_div_unrepresentable) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
 
   // Check if lhs == MinInt64 and rhs == -1, since this case is unrepresentable.
@@ -983,6 +1025,7 @@ bool LiftoffAssembler::emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,
 bool LiftoffAssembler::emit_i64_divu(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
   TurboAssembler::Divu64(dst.gp(), lhs.gp(), rhs.gp());
   return true;
@@ -991,6 +1034,7 @@ bool LiftoffAssembler::emit_i64_divu(LiftoffRegister dst, LiftoffRegister lhs,
 bool LiftoffAssembler::emit_i64_rems(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
   TurboAssembler::Mod64(dst.gp(), lhs.gp(), rhs.gp());
   return true;
@@ -999,6 +1043,7 @@ bool LiftoffAssembler::emit_i64_rems(LiftoffRegister dst, LiftoffRegister lhs,
 bool LiftoffAssembler::emit_i64_remu(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
   TurboAssembler::Modu64(dst.gp(), lhs.gp(), rhs.gp());
   return true;
@@ -1047,6 +1092,7 @@ I64_SHIFTOP(shr, srl)
 
 void LiftoffAssembler::emit_i64_shli(LiftoffRegister dst, LiftoffRegister src,
                                      int amount) {
+  ASM_CODE_COMMENT(this);
   if (is_uint6(amount)) {
     slli(dst.gp(), src.gp(), amount);
   } else {
@@ -1057,6 +1103,7 @@ void LiftoffAssembler::emit_i64_shli(LiftoffRegister dst, LiftoffRegister src,
 
 void LiftoffAssembler::emit_i64_sari(LiftoffRegister dst, LiftoffRegister src,
                                      int amount) {
+  ASM_CODE_COMMENT(this);
   if (is_uint6(amount)) {
     srai(dst.gp(), src.gp(), amount);
   } else {
@@ -1067,6 +1114,7 @@ void LiftoffAssembler::emit_i64_sari(LiftoffRegister dst, LiftoffRegister src,
 
 void LiftoffAssembler::emit_i64_shri(LiftoffRegister dst, LiftoffRegister src,
                                      int amount) {
+  ASM_CODE_COMMENT(this);
   if (is_uint6(amount)) {
     srli(dst.gp(), src.gp(), amount);
   } else {
@@ -1077,9 +1125,11 @@ void LiftoffAssembler::emit_i64_shri(LiftoffRegister dst, LiftoffRegister src,
 
 void LiftoffAssembler::emit_i64_addi(LiftoffRegister dst, LiftoffRegister lhs,
                                      int64_t imm) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Add64(dst.gp(), lhs.gp(), Operand(imm));
 }
 void LiftoffAssembler::emit_u32_to_uintptr(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   ZeroExtendWord(dst, src);
 }
 
@@ -1099,6 +1149,7 @@ FP_UNOP_RETURN_TRUE(f64_nearest_int, Round_d_d)
 bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
                                             LiftoffRegister dst,
                                             LiftoffRegister src, Label* trap) {
+  ASM_CODE_COMMENT(this);
   switch (opcode) {
     case kExprI32ConvertI64:
       // According to WebAssembly spec, if I64 value does not fit the range of
@@ -1237,38 +1288,45 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
 }
 
 void LiftoffAssembler::emit_i32_signextend_i8(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   slliw(dst, src, 32 - 8);
   sraiw(dst, dst, 32 - 8);
 }
 
 void LiftoffAssembler::emit_i32_signextend_i16(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   slliw(dst, src, 32 - 16);
   sraiw(dst, dst, 32 - 16);
 }
 
 void LiftoffAssembler::emit_i64_signextend_i8(LiftoffRegister dst,
                                               LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   slli(dst.gp(), src.gp(), 64 - 8);
   srai(dst.gp(), dst.gp(), 64 - 8);
 }
 
 void LiftoffAssembler::emit_i64_signextend_i16(LiftoffRegister dst,
                                                LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   slli(dst.gp(), src.gp(), 64 - 16);
   srai(dst.gp(), dst.gp(), 64 - 16);
 }
 
 void LiftoffAssembler::emit_i64_signextend_i32(LiftoffRegister dst,
                                                LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   slli(dst.gp(), src.gp(), 64 - 32);
   srai(dst.gp(), dst.gp(), 64 - 32);
 }
 
 void LiftoffAssembler::emit_jump(Label* label) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Branch(label);
 }
 
 void LiftoffAssembler::emit_jump(Register target) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Jump(target);
 }
 
@@ -1304,28 +1362,33 @@ void LiftoffAssembler::emit_i32_subi_jump_negative(
 }
 
 void LiftoffAssembler::emit_i32_eqz(Register dst, Register src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Sltu(dst, src, 1);
 }
 
 void LiftoffAssembler::emit_i32_set_cond(LiftoffCondition liftoff_cond,
                                          Register dst, Register lhs,
                                          Register rhs) {
+  ASM_CODE_COMMENT(this);
   Condition cond = liftoff::ToCondition(liftoff_cond);
   TurboAssembler::CompareI(dst, lhs, Operand(rhs), cond);
 }
 
 void LiftoffAssembler::emit_i64_eqz(Register dst, LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   TurboAssembler::Sltu(dst, src.gp(), 1);
 }
 
 void LiftoffAssembler::emit_i64_set_cond(LiftoffCondition liftoff_cond,
                                          Register dst, LiftoffRegister lhs,
                                          LiftoffRegister rhs) {
+  ASM_CODE_COMMENT(this);
   Condition cond = liftoff::ToCondition(liftoff_cond);
   TurboAssembler::CompareI(dst, lhs.gp(), Operand(rhs.gp()), cond);
 }
 
 void LiftoffAssembler::IncrementSmi(LiftoffRegister dst, int offset) {
+  ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   if (COMPRESS_POINTERS_BOOL) {
     DCHECK(SmiValuesAre31Bits());
@@ -1347,6 +1410,7 @@ void LiftoffAssembler::LoadTransform(LiftoffRegister dst, Register src_addr,
                                      LoadType type,
                                      LoadTransformationKind transform,
                                      uint32_t* protected_load_pc) {
+  ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm);
@@ -1423,6 +1487,7 @@ void LiftoffAssembler::LoadLane(LiftoffRegister dst, LiftoffRegister src,
                                 Register addr, Register offset_reg,
                                 uintptr_t offset_imm, LoadType type,
                                 uint8_t laneidx, uint32_t* protected_load_pc) {
+  ASM_CODE_COMMENT(this);
   MemOperand src_op = liftoff::GetMemOp(this, addr, offset_reg, offset_imm);
   MachineType mem_type = type.mem_type();
   UseScratchRegisterScope temps(this);
@@ -1462,6 +1527,7 @@ void LiftoffAssembler::StoreLane(Register dst, Register offset,
                                  uintptr_t offset_imm, LiftoffRegister src,
                                  StoreType type, uint8_t lane,
                                  uint32_t* protected_store_pc) {
+  ASM_CODE_COMMENT(this);
   MemOperand dst_op = liftoff::GetMemOp(this, dst, offset, offset_imm);
   if (protected_store_pc) *protected_store_pc = pc_offset();
   MachineRepresentation rep = type.mem_rep();
@@ -1527,6 +1593,7 @@ void LiftoffAssembler::emit_i8x16_shuffle(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   fmv_x_d(kScratchReg, src.fp());
   vmv_vx(dst.fp().toV(), kScratchReg);
@@ -1534,6 +1601,7 @@ void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_f64x2_min(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   const int64_t kNaN = 0x7ff8000000000000L;
   vmfeq_vv(v0, lhs.fp().toV(), lhs.fp().toV());
@@ -1547,6 +1615,7 @@ void LiftoffAssembler::emit_f64x2_min(LiftoffRegister dst, LiftoffRegister lhs,
 
 void LiftoffAssembler::emit_f64x2_max(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   const int64_t kNaN = 0x7ff8000000000000L;
   vmfeq_vv(v0, lhs.fp().toV(), lhs.fp().toV());
@@ -1560,6 +1629,7 @@ void LiftoffAssembler::emit_f64x2_max(LiftoffRegister dst, LiftoffRegister lhs,
 
 void LiftoffAssembler::emit_i32x4_extadd_pairwise_i16x8_s(LiftoffRegister dst,
                                                           LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   li(kScratchReg, 0x0006000400020000);
   vmv_sx(kSimd128ScratchReg, kScratchReg);
@@ -1574,6 +1644,7 @@ void LiftoffAssembler::emit_i32x4_extadd_pairwise_i16x8_s(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i32x4_extadd_pairwise_i16x8_u(LiftoffRegister dst,
                                                           LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   li(kScratchReg, 0x0006000400020000);
   vmv_sx(kSimd128ScratchReg, kScratchReg);
@@ -1588,6 +1659,7 @@ void LiftoffAssembler::emit_i32x4_extadd_pairwise_i16x8_u(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i16x8_extadd_pairwise_i8x16_s(LiftoffRegister dst,
                                                           LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   li(kScratchReg, 0x0E0C0A0806040200);
   vmv_sx(kSimd128ScratchReg, kScratchReg);
@@ -1602,6 +1674,7 @@ void LiftoffAssembler::emit_i16x8_extadd_pairwise_i8x16_s(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i16x8_extadd_pairwise_i8x16_u(LiftoffRegister dst,
                                                           LiftoffRegister src) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   li(kScratchReg, 0x0E0C0A0806040200);
   vmv_sx(kSimd128ScratchReg, kScratchReg);
@@ -1618,6 +1691,7 @@ void LiftoffAssembler::emit_f64x2_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
+  ASM_CODE_COMMENT(this);
   VU.set(kScratchReg, E64, m1);
   li(kScratchReg, 0x1 << imm_lane_idx);
   vmv_sx(v0, kScratchReg);
@@ -1630,6 +1704,7 @@ void LiftoffAssembler::CallC(const ValueKindSig* sig,
                              const LiftoffRegister* rets,
                              ValueKind out_argument_kind, int stack_bytes,
                              ExternalReference ext_ref) {
+  ASM_CODE_COMMENT(this);
   AddWord(sp, sp, Operand(-stack_bytes));
 
   int arg_bytes = 0;
