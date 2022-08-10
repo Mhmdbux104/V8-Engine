@@ -68,12 +68,12 @@ void BaselineAssembler::CallRuntime(Runtime::FunctionId function, int nargs) {
 
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
   // BaselineAssemblerOptions defines how builtin calls are generated.
-  __ CallBuiltin(builtin);
+  __ CallBuiltin(builtin, al);
 }
 
 void BaselineAssembler::TailCallBuiltin(Builtin builtin) {
   // BaselineAssemblerOptions defines how builtin tail calls are generated.
-  __ TailCallBuiltin(builtin);
+  __ TailCallBuiltin(builtin, al);
 }
 
 MemOperand BaselineAssembler::ContextOperand() {
