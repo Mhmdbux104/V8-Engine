@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3672525_e0a3b2d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-10T13:45:33Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "c6417ebdf40c293ed3d04ece8eebc9593a93498d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804a1376_22507729",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6344,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-10T13:45:33Z",
+      "side": 1,
+      "message": "This can be `UNREACHABLE()` now, right?",
+      "range": {
+        "startLine": 6343,
+        "startChar": 12,
+        "endLine": 6344,
+        "endChar": 24
+      },
+      "revId": "c6417ebdf40c293ed3d04ece8eebc9593a93498d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b389440f_153b4ad7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6553,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-10T13:45:33Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 6551,
+        "startChar": 12,
+        "endLine": 6553,
+        "endChar": 25
+      },
+      "revId": "c6417ebdf40c293ed3d04ece8eebc9593a93498d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3b1621_505e7128",
+        "filename": "test/mjsunit/wasm/wasm-gc-js-roundtrip.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-10T13:45:33Z",
+      "side": 1,
+      "message": "These all look unused.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "c6417ebdf40c293ed3d04ece8eebc9593a93498d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
