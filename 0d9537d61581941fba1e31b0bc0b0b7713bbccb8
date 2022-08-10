@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549782ac_0f732d3e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6353,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:57:03Z",
+      "side": 1,
+      "message": "We need to add the types to the wrappers or need to explicitly disallow them. As of now, pretty much all types are allowed, so I decided to add these types as well, even though we might remove `none` and `nofunc` sooner than later.\nThis is for now just for consistency and for not forgetting these types.",
+      "range": {
+        "startLine": 6350,
+        "startChar": 1,
+        "endLine": 6353,
+        "endChar": 0
+      },
+      "revId": "0d9537d61581941fba1e31b0bc0b0b7713bbccb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
