@@ -70,6 +70,24 @@
       "parentUuid": "4c1094b3_c4463562",
       "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62d45fe_17bdc332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2022-08-10T12:42:13Z",
+      "side": 1,
+      "message": "Great. 😊\n\nLooks like we\u0027re just waiting on another review from Victor, if I\u0027m understanding the process right? (Or someone else with code owner status on d8?)",
+      "parentUuid": "6d7de442_3b98b1f4",
+      "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
