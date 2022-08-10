@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8804c508_25f12fd5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3837,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-10T15:06:43Z",
+      "side": 0,
+      "message": "It doesn\u0027t hold that new space is empty before evacuation with MinorMC.\nWe have another DCHECK already that it is empty after evacuation in full GC.",
+      "range": {
+        "startLine": 3837,
+        "startChar": 0,
+        "endLine": 3837,
+        "endChar": 36
+      },
+      "revId": "bdd9eba0941fa2ec76b152c66cf229f9d86b4812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
