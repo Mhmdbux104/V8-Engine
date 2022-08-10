@@ -30,7 +30,12 @@ class ScavengeJob::Task : public CancelableTask {
 };
 
 size_t ScavengeJob::YoungGenerationTaskTriggerSize(Heap* heap) {
-  return heap->new_space()->Capacity() * FLAG_scavenge_task_trigger / 100;
+  DCHECK_LT(0, heap->new_space()->Capacity());
+  return YoungGenerationTaskTriggerSize(heap->new_space()->Capacity());
+}
+
+size_t ScavengeJob::YoungGenerationTaskTriggerSize(size_t base_capacity) {
+  return base_capacity * FLAG_scavenge_task_trigger / 100;
 }
 
 bool ScavengeJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {

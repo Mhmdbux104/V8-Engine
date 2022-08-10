@@ -22,6 +22,7 @@ class ScavengeJob {
   void ScheduleTaskIfNeeded(Heap* heap);
 
   static size_t YoungGenerationTaskTriggerSize(Heap* heap);
+  static size_t YoungGenerationTaskTriggerSize(size_t base_capacity);
 
  private:
   class Task;

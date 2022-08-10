@@ -4332,6 +4332,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   heap()->AddGCPrologueCallback(ResetBeforeGC, kGCTypeMarkSweepCompact,
                                 nullptr);
 
+  if (FLAG_minor_mc && heap_.new_space()) {
+    if (!PagedNewSpace::From(heap_.new_space())->EnsureCurrentCapacity()) {
+      V8::FatalProcessOutOfMemory(this, "New space setup");
+    }
+    DCHECK_LT(0, heap_.new_space()->Capacity());
+  }
+
   // Isolate initialization allocates long living objects that should be
   // pretentured to old space.
   DCHECK_IMPLIES(heap()->new_space(), (heap()->new_space()->Size() == 0) &&
