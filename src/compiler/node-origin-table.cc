@@ -17,6 +17,7 @@ void NodeOrigin::PrintJson(std::ostream& out) const {
       out << "\"nodeId\" : ";
       break;
     case kWasmBytecode:
+    case kTurbofanBytecode:
       out << "\"bytecodePosition\" : ";
       break;
   }
@@ -69,6 +70,10 @@ void NodeOriginTable::SetNodeOrigin(Node* node, const NodeOrigin& no) {
 }
 void NodeOriginTable::SetNodeOrigin(NodeId id, NodeId origin) {
   table_.Set(id, NodeOrigin(current_phase_name_, "", origin));
+}
+void NodeOriginTable::SetNodeOrigin(NodeId id, NodeOrigin::OriginKind kind,
+                                    NodeId origin) {
+  table_.Set(id, NodeOrigin(current_phase_name_, "", kind, origin));
 }
 
 void NodeOriginTable::PrintJson(std::ostream& os) const {
