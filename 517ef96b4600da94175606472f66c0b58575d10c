@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109115cc_d8522a19",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "This is the default behaviour for `fuchsia_test_runner()` so let\u0027s not specify it explicitly - that will save cleaning up later.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbd3dac_4fa00854",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "As discussed in chat, it seems that this is not required?",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f3a776_579427e2",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "What is it that implements this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880ec342_9f39ed90",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Do we know that this is required?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fb0af0_985881e8",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Not used by these tests.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3b2c03_f43efc0d",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Provided by the syslog shard",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a18f2d_e8584185",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Not used by these tests.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee04c735_d84a8d53",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Suspect these are not used.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3d2fd1_aec59399",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Is this really required?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7159777_19da4369",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Not used by these tests.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63cc92d_6d95f6f5",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Are these all actually used?  I didn\u0027t think that this suite knew anything about components, just sub-processes (see fuchsia.process.Launcher, above)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b021c153_e450e7b3",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Replace tabs with spaces, plz.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5151ad1_674e2e0f",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-10T14:06:00Z",
+      "side": 1,
+      "message": "Please file a bug for the cleanup, and use it here, e.g:\n\n  TODO(crbug.com/XXXX)\n  \nor similar.\n\nIs this required in order for the test(s) to pass..?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
