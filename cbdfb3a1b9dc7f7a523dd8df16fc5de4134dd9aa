@@ -63,6 +63,30 @@
       },
       "revId": "cbdfb3a1b9dc7f7a523dd8df16fc5de4134dd9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879e808b_c8afd921",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-10T15:57:10Z",
+      "side": 1,
+      "message": "Ack.\n\nI think it would be easier to just drop the LAB on entering the GC (young or full) immediately and assume we don\u0027t have a LAB. We drop it eventually along the way so we may as well do that immediately and simiplify all iteration logic.",
+      "parentUuid": "638b43af_630aa86f",
+      "range": {
+        "startLine": 499,
+        "startChar": 27,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "cbdfb3a1b9dc7f7a523dd8df16fc5de4134dd9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
