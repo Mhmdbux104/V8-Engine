@@ -734,6 +734,9 @@ DEFINE_BOOL_READONLY(concurrent_sparkplug, false,
 #else
 DEFINE_BOOL(concurrent_sparkplug, false,
             "compile Sparkplug code in a background thread")
+DEFINE_BOOL(delay_sparkplug_if_executed_less_than_one_tick, false,
+            "delay Sparkplug compilation if Sparkplug code was executed less "
+            "than one tick")
 DEFINE_WEAK_IMPLICATION(future, concurrent_sparkplug)
 DEFINE_NEG_IMPLICATION(predictable, concurrent_sparkplug)
 DEFINE_NEG_IMPLICATION(single_threaded, concurrent_sparkplug)

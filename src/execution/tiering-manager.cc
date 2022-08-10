@@ -372,7 +372,11 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function) {
   // compile request and fulfillment, which doesn't work with strictly linear
   // tiering.
   if (CanCompileWithBaseline(isolate_, function->shared()) &&
-      !function->ActiveTierIsBaseline()) {
+      !function->ActiveTierIsBaseline() &&
+      (!FLAG_delay_sparkplug_if_executed_less_than_one_tick ||
+       !function->shared().sparkplug_compiled() ||
+       function->shared().execute_more_than_one_tick() ||
+       function->feedback_vector().profiler_ticks() > 2)) {
     if (FLAG_baseline_batch_compilation) {
       isolate_->baseline_batch_compiler()->EnqueueFunction(function);
     } else {
