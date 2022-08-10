@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3114a760_6dd57156",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-10T06:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52f8a90_95a2ca64",
+      "range": {
+        "startLine": 2883,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 3
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb67a54_e12176da",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53abd7e3_98cc73db",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-10T06:45:09Z",
+      "side": 1,
+      "message": "- We do have a different root map (js_array_template_literal_object_initial_map) which is not accessible directly otherwise\n- The final array is frozen, so we cannot modify or add new properties",
+      "parentUuid": "ffb67a54_e12176da",
+      "range": {
+        "startLine": 2888,
+        "startChar": 3,
+        "endLine": 2889,
+        "endChar": 69
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d895419_3f105b26",
         "filename": "src/heap/factory.h",
         "patchSetId": 13
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-04T11:53:16Z",
       "side": 1,
       "message": "probably not intentional spelling?",
+      "range": {
+        "startLine": 618,
+        "startChar": 18,
+        "endLine": 618,
+        "endChar": 50
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7940fcb_5589b5df",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-10T06:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d895419_3f105b26",
       "range": {
         "startLine": 618,
         "startChar": 18,
