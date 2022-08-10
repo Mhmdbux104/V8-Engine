@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d3a71d52_91101821",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dcc58ec_1faacf9d",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "766b602c_2f214f35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-09T18:01:43Z",
       "side": 1,
       "message": "As discussed offline, I\u0027m not a fan of the two comments here: they describe what we\u0027re doing (which the code also describes), not why. I\u0027d just drop them.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 10,
+        "endLine": 1801,
+        "endChar": 33
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8b9b5b_496ad292",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448f8c88_614ec4cc",
       "range": {
         "startLine": 1801,
         "startChar": 10,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78656959_a9cd1659",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2191457_767fed01",
+      "range": {
+        "startLine": 1807,
+        "startChar": 28,
+        "endLine": 1807,
+        "endChar": 36
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51077f78_c2e33e7b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750e95ad_7e781b4a",
+      "range": {
+        "startLine": 1807,
+        "startChar": 37,
+        "endLine": 1807,
+        "endChar": 48
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6215ca8_0605f0cf",
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13b0ad3_0c2b76ef",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6215ca8_0605f0cf",
+      "range": {
+        "startLine": 1809,
+        "startChar": 10,
+        "endLine": 1809,
+        "endChar": 51
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b0b3d7_7955fe37",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-08-09T18:01:43Z",
       "side": 1,
       "message": "`SourcePosition(decoder-\u003eposition())`",
+      "range": {
+        "startLine": 1815,
+        "startChar": 38,
+        "endLine": 1815,
+        "endChar": 55
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5726d3d2_2a70b4d5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b0b3d7_7955fe37",
       "range": {
         "startLine": 1815,
         "startChar": 38,
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d54a4ed_ef260617",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1d2923_c83d89a5",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 89
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80412ebc_084158c1",
@@ -215,6 +383,30 @@
       "writtenOn": "2022-08-09T18:01:43Z",
       "side": 1,
       "message": "nit: spaces around `\u003d`",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fdaa06_51f76dcb",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80412ebc_084158c1",
       "range": {
         "startLine": 100,
         "startChar": 17,
@@ -250,6 +442,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b73b0770_c0cd09e8",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "c8c9b239_fe7cfe4c",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 46
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "26e09202_d8f0eda8",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 3
@@ -261,6 +477,30 @@
       "writtenOn": "2022-08-09T18:01:43Z",
       "side": 1,
       "message": "This isn\u0027t confusing at all. 😊",
+      "range": {
+        "startLine": 4545,
+        "startChar": 34,
+        "endLine": 4545,
+        "endChar": 64
+      },
+      "revId": "e6501b3e05ef006ec84ebc1b866d8df0ea46ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38707eeb_e820811c",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4545,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "I didn\u0027t invent the shortcuts nor that they are nullable. 😊",
+      "parentUuid": "26e09202_d8f0eda8",
       "range": {
         "startLine": 4545,
         "startChar": 34,

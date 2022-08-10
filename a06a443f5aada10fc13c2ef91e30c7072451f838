@@ -122,6 +122,24 @@
       "parentUuid": "53991389_ea923ab5",
       "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765c3c0c_be0f64dc",
+        "filename": "test/mjsunit/wasm/wasm-gc-extern-internalize.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-10T08:24:08Z",
+      "side": 1,
+      "message": "I can\u0027t see the test driver covering it for me: Adding an `UNREACHABLE();` to some part of the wasm-gc-lowering, I can still run `gm x64.optdebug mjsunit/wasm/wasm-gc-extern-internalize` without any failures and when running all the tests, I only see a failure in `cctest/test-gc/RunWasmTurbofan_WasmExternInternalize` because the cctests do run all tests with turbofan and with liftoff.",
+      "parentUuid": "658ca499_2af090a3",
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
