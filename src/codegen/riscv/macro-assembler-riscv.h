@@ -161,9 +161,13 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 #undef COND_TYPED_ARGS
 #undef COND_ARGS
 
-  void AllocateStackSpace(Register bytes) { SubWord(sp, sp, bytes); }
+  void AllocateStackSpace(Register bytes) {
+    ASM_CODE_COMMENT(this);
+    SubWord(sp, sp, bytes);
+  }
 
   void AllocateStackSpace(int bytes) {
+    ASM_CODE_COMMENT(this);
     DCHECK_GE(bytes, 0);
     if (bytes == 0) return;
     SubWord(sp, sp, Operand(bytes));

@@ -4458,6 +4458,7 @@ void LiftoffAssembler::emit_s128_set_if_nan(Register dst, LiftoffRegister src,
 }
 
 void LiftoffStackSlots::Construct(int param_slots) {
+  ASM_CODE_COMMENT(asm_);
   DCHECK_LT(0, slots_.size());
   SortInPushOrder();
   int last_stack_slot = param_slots;

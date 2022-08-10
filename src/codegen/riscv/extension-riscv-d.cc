@@ -8,6 +8,11 @@ namespace internal {
 // RV32D Standard Extension
 
 void AssemblerRISCVD::fld(FPURegister rd, Register rs1, int16_t imm12) {
+  if (rd == fa6 && rs1 == fp && imm12 == -220 &&
+      FLAG_riscv_trap_to_simulator_debugger) {
+    std::cout << "fld       fa6, -220(fp)" << std::endl;
+    UNREACHABLE();
+  }
   GenInstrLoadFP_ri(0b011, rd, rs1, imm12);
 }
 
