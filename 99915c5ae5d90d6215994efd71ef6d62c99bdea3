@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e50b2778_c44de607",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-10T10:50:05Z",
+      "side": 1,
+      "message": "Sorry, I fail to see that place where such entries are removed. I only see the bailouts (which would abort compaction) in this method.",
+      "parentUuid": "d17025e5_bc427985",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "707ad3f3_1a3b2358",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 7
