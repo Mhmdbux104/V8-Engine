@@ -106,6 +106,17 @@ void FreeListCategory::Relink(FreeList* owner) {
   owner->AddCategory(this);
 }
 
+bool FreeListCategory::Contains(Address address) const {
+  FreeSpace current = top_;
+  while (!current.is_null()) {
+    if (address >= current.address() &&
+        address < (current.address() + current.Size()))
+      return true;
+    current = current.next();
+  }
+  return false;
+}
+
 // ------------------------------------------------
 // Generic FreeList methods (alloc/free related)
 

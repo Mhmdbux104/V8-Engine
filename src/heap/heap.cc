@@ -7569,6 +7569,32 @@ void Heap::set_allocation_timeout(int allocation_timeout) {
 }
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 
+bool Heap::IsMementoInAllocatedNewSpace(AllocationMemento allocation_memento) {
+  NewSpace* space = new_space();
+  Address memento_start = allocation_memento.address();
+  Address memento_end = memento_start + HeapObject::kHeaderSize;
+  Address top = space->top();
+  if (FLAG_minor_mc) {
+    // Check if the memento is contained within the current LAB.
+    if (memento_end > top && memento_start <= space->limit()) return false;
+    // Check if the memento is contained in any free list entries.
+    bool in_free_space = false;
+    PagedNewSpace::From(space)
+        ->paged_space()
+        ->free_list()
+        ->ForAllFreeListCategories([memento_start, memento_end, &in_free_space](
+                                       FreeListCategory* category) {
+          if (category->Contains(memento_start) ||
+              category->Contains(memento_end))
+            in_free_space = true;
+        });
+    return !in_free_space;
+  } else {
+    return memento_start + HeapObject::kHeaderSize <= top ||
+           !Page::OnSamePage(memento_start, top - 1);
+  }
+}
+
 EmbedderStackStateScope::EmbedderStackStateScope(
     Heap* heap, Origin origin,
     EmbedderHeapTracer::EmbedderStackState stack_state)
