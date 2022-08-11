@@ -33,6 +33,41 @@
       "message": "fyi both Leszek and Toon are ooo.\n\nI see you\u0027re working on a few of these micro tweaks related to tiering. I\u0027m pretty wary of introducing all these tiny complications, extra flags on SFI, often with little or no documentation, and with unproven real world gain. \n\nFor example, the recent \u0027early sparkplug compilation\u0027 AFAICT showed no improvement on actual benchmark results (see https://chromeperf.appspot.com/group_report?rev\u003d1030587); but introduced a new flag, new entry points into tiering not controlled by Compiler, and IMHO made tiering less understandable overall.\n\nPlease, for all tiering-related changes, let\u0027s make sure they either do not increase complexity, or are clearly worth it from a performance perspective.",
       "revId": "fa41de7b504569feda240c62a78ca06940b8baa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6c3558_edf7b040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-08-11T04:10:23Z",
+      "side": 1,
+      "message": "Add Tobias who is interested in profile-guided v8 tier up, thanks Tobias!",
+      "revId": "fa41de7b504569feda240c62a78ca06940b8baa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a084fe_32417e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-08-11T04:10:23Z",
+      "side": 1,
+      "message": "Thanks for your helping to review these patches!\nThe recent \u0027early sparkplug compilation\u0027 showed no improvement on chromeperf may be caused by\n1. This patch depends on concurrent sparkplug, but concurrent sparkplug was temporarily disabled (see https://chromium-review.googlesource.com/c/v8/v8/+/3755120) after I uploaded this patch and before merging this patch.\n2. This patch depends on disk cache, I\u0027m not sure whether chromeperf clear disk cache in benchmark test.\nWe tested Speedometer2 after the patch was merged (chrome version 106.0.5217.0, revert the patch vs baseline) on Intel ADL platform Windows with --js-flags\u003d\"--concurrent_sparkplug\" and without clearing disk cache. The test result is not stable but actually improved by 1.5%+, we are double confirming test result.",
+      "parentUuid": "2a025f95_69c4e724",
+      "revId": "fa41de7b504569feda240c62a78ca06940b8baa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
