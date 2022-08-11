@@ -39,6 +39,30 @@
       },
       "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0033bdb6_c38f0402",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-11T16:48:16Z",
+      "side": 1,
+      "message": "I\u0027m planning to do a follow-up CL that creates an `Entry` class with static methods instead of these helper functions (e.g. `Entry::MakeFreelistEntry`). So for now let\u0027s leave it like this for consistency with the other methods.",
+      "parentUuid": "ed8c30e7_f1367d06",
+      "range": {
+        "startLine": 342,
+        "startChar": 17,
+        "endLine": 342,
+        "endChar": 36
+      },
+      "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
