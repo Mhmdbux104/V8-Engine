@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8e4a29_a5938569",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T10:21:10Z",
+      "side": 1,
+      "message": "Please extend this comment - I don\u0027t understand what it says yet.",
+      "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0acc15_37fc785f",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T10:21:10Z",
+      "side": 1,
+      "message": "How were these inputs assigned before? Lazily on use?",
+      "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
