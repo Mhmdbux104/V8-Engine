@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d14f06_9011f0b3",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718aae5a_2b5d2fd9",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47fd0100_3079d88e",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-11T07:54:51Z",
       "side": 1,
       "message": "nit: one line up and alpha-sorting would be preserved",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33922e83_9833ee6b",
+        "filename": "src/maglev/maglev-graph-verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47fd0100_3079d88e",
       "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20a3087_a3561b6d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bdcd0df_685ab33f",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8010aed_0fde540c",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-08-11T07:54:51Z",
       "side": 1,
       "message": "It might be better to explicitly pass a scratch reg to this function. Otherwise it\u0027s unexpected that the kScratchRegister contains the result after this call and must not be clobbered. The signature would also be more consistent on other arches, which don\u0027t all have a scratch reg.",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41e0b84_d980c1a1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8010aed_0fde540c",
       "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a722f45_4d4ec46b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "We have a convention that kScratchRegister is not used by the register allocator. If I ask for more temp here, it will increase register pressure unnecessarily.",
+      "parentUuid": "835d86ea_6bffb52f",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2224c098_e237ae7a",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-08-11T07:54:51Z",
       "side": 1,
       "message": "nit: inline this below",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a753da3_ba8b4fbf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2224c098_e237ae7a",
       "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c24859_f733beb3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbee5558_632955f0",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af4efc5c_ea79dd7c",
@@ -167,6 +293,24 @@
       "writtenOn": "2022-08-11T07:54:51Z",
       "side": 1,
       "message": "Please add a short note what\u0027s currently missing / blocking support.",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93ceb67_da07c6a7",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T08:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af4efc5c_ea79dd7c",
       "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
