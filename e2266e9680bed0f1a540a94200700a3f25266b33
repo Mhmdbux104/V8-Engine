@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09803fcc_05b73dc7",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-08-11T07:02:17Z",
+      "side": 1,
+      "message": "Why the shift amount here not be same with ShlPair? I mean \u0027slli(scratch1, src_high, 32-shift)\u0027.",
+      "revId": "e2266e9680bed0f1a540a94200700a3f25266b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e8868b_5379c1e9",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-08-11T07:02:17Z",
+      "side": 1,
+      "message": "Same as the above comment.",
+      "revId": "e2266e9680bed0f1a540a94200700a3f25266b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
