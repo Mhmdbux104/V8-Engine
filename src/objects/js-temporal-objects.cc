@@ -410,8 +410,8 @@ AddTime(Isolate* isolate, const TimeRecordCommon& time,
 
 // #sec-temporal-totaldurationnanoseconds
 Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
-                                const TimeDurationRecord& duration,
-                                double offset_shift);
+                                        const TimeDurationRecord& duration,
+                                        double offset_shift);
 
 // #sec-temporal-totemporaltimerecord
 Maybe<TimeRecordCommon> ToTemporalTimeRecord(
@@ -5372,17 +5372,9 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
       days_bigint = BigInt::UnaryMinus(isolate, days_bigint);
       nanoseconds = BigInt::UnaryMinus(isolate, nanoseconds);
     }
-    bool lossless = false;
-    int64_t days_int64 = days_bigint->AsInt64(&lossless);
-    DCHECK(lossless);
-    DCHECK_LE(days_int64, kMaxSafeIntegerUint64);
-    lossless = false;
-    int64_t nanoseconds_int64 = nanoseconds->AsInt64(&lossless);
-    DCHECK(lossless);
-    DCHECK_LE(nanoseconds_int64, kMaxSafeIntegerUint64);
-    return Just(NanosecondsToDaysResult({static_cast<double>(days_int64),
-                                         static_cast<double>(nanoseconds_int64),
-                                         86400000000000}));
+    return Just(NanosecondsToDaysResult(
+        {BigInt::ToNumber(isolate, days_bigint)->Number(),
+         BigInt::ToNumber(isolate, nanoseconds)->Number(), 86400000000000}));
   }
   Handle<JSTemporalZonedDateTime> relative_to =
       Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
@@ -5546,12 +5538,9 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
   // 20. Return the new Record { [[Days]]: days, [[Nanoseconds]]: nanoseconds,
   // [[DayLength]]: abs(dayLengthNs) }.
   bool lossless = false;
-  int64_t nanoseconds_int64 = nanoseconds->AsInt64(&lossless);
-  DCHECK(lossless);
-  DCHECK_LE(nanoseconds_int64, kMaxSafeIntegerUint64);
-  lossless = false;
-  NanosecondsToDaysResult result({days, static_cast<double>(nanoseconds_int64),
-                                  std::abs(day_length_ns->AsInt64(&lossless))});
+  NanosecondsToDaysResult result(
+      {days, BigInt::ToNumber(isolate, nanoseconds)->Number(),
+       std::abs(day_length_ns->AsInt64(&lossless))});
   DCHECK(lossless);
   return Just(result);
 }
@@ -6422,15 +6411,12 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
       Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 2. Let timeRemainderNs be ! TotalDurationNanoseconds(0, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds, 0).
-  Handle<BigInt> time_remainder_ns =
-      TotalDurationNanoseconds(
-              isolate,
-              {0, duration.time_duration.hours, duration.time_duration.minutes,
-               duration.time_duration.seconds,
-               duration.time_duration.milliseconds,
-               duration.time_duration.microseconds,
-               duration.time_duration.nanoseconds},
-              0);
+  Handle<BigInt> time_remainder_ns = TotalDurationNanoseconds(
+      isolate,
+      {0, duration.time_duration.hours, duration.time_duration.minutes,
+       duration.time_duration.seconds, duration.time_duration.milliseconds,
+       duration.time_duration.microseconds, duration.time_duration.nanoseconds},
+      0);
 
   ComparisonResult compare = BigInt::CompareToDouble(time_remainder_ns, 0.0);
   double direction;
@@ -8724,8 +8710,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     NanosecondsToDaysResult to_days_result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, to_days_result,
-        NanosecondsToDays(isolate, nanoseconds,
-                          intermediate, method_name),
+        NanosecondsToDays(isolate, nanoseconds, intermediate, method_name),
         Nothing<DurationRecordWithRemainder>());
 
     // e. Set days to days + result.[[Days]] + result.[[Nanoseconds]] /
