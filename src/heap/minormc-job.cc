@@ -27,7 +27,6 @@ void MinorMCJob::ScheduleTaskIfNeeded(Heap* heap) {
       V8_LIKELY(!FLAG_expose_gc) && FLAG_minor_mc && FLAG_separate_gc_phases &&
       !heap->IsTearingDown() && YoungGenerationSizeTaskTriggerReached(heap) &&
       !heap->incremental_marking()->IsMarking() &&
-      !heap->incremental_marking()->GetMinorWasRunning() &&
       heap->incremental_marking()->CanBeStarted()) {
     heap->StartIncrementalMarking(
         Heap::kNoGCFlags, GarbageCollectionReason::kTask, kNoGCCallbackFlags,
