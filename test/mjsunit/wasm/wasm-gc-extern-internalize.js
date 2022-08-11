@@ -11,13 +11,51 @@ let instance = (() => {
   let builder = new WasmModuleBuilder();
   let struct = builder.addStruct([makeField(kWasmI32, true)]);
 
-  builder.addFunction('struct_producer', makeSig([kWasmI32], [kWasmDataRef]))
+  /**
+   * type_producer    -> create type and pass as anyref
+   *                     (implicit externalize by calling convention)
+   * type_externalize -> create type, externalize, pass by externref
+   * type_consumer    -> consume type by anyref
+   *                     (implicit internalize by calling convention)
+   * type_internalize -> consume type by externref, internalize
+   */
+
+  builder.addFunction('struct_producer', makeSig([kWasmI32], [kWasmAnyRef]))
     .addBody([
       kExprLocalGet, 0,
       kGCPrefix, kExprStructNew, struct])
     .exportFunc();
 
+  builder.addFunction('struct_externalize',
+                      makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
   builder.addFunction('struct_consumer',
+                      makeSig([kWasmAnyRef], [kWasmI32, kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kExprRefIsNull,
+      kExprBlock, kWasmVoid,
+        kExprLocalGet, 0,
+        kExprBrOnNull, 0,
+        kGCPrefix, kExprRefAsData,
+        kGCPrefix, kExprRefCastStatic, struct,
+        kGCPrefix, kExprStructGet, struct, 0, // value
+        kExprI32Const, 0, // isNull
+        kExprReturn,
+      kExprEnd,
+      kExprDrop,
+      kExprI32Const, 0, // value (placeholder)
+      kExprI32Const, 1, // isNull
+    ])
+    .exportFunc();
+
+  builder.addFunction('struct_internalize',
                       makeSig([kWasmExternRef], [kWasmI32, kWasmI32]))
     .addBody([
       kExprLocalGet, 0,
@@ -38,13 +76,41 @@ let instance = (() => {
     ])
     .exportFunc();
 
-    builder.addFunction('i31_producer', makeSig([kWasmI32], [kWasmI31Ref]))
+    builder.addFunction('i31_producer', makeSig([kWasmI32], [kWasmAnyRef]))
     .addBody([
       kExprLocalGet, 0,
       kGCPrefix, kExprI31New])
     .exportFunc();
 
+    builder.addFunction('i31_externalize',
+                        makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprI31New,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
     builder.addFunction('i31_consumer',
+                        makeSig([kWasmAnyRef], [kWasmI32, kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kExprRefIsNull,
+      kExprBlock, kWasmVoid,
+        kExprLocalGet, 0,
+        kExprBrOnNull, 0,
+        kGCPrefix, kExprRefAsI31,
+        kGCPrefix, kExprI31GetS, // value
+        kExprI32Const, 0, // isNull
+        kExprReturn,
+      kExprEnd,
+      kExprDrop,
+      kExprI32Const, 0, // value (placeholder)
+      kExprI32Const, 1, // isNull
+    ])
+    .exportFunc();
+
+    builder.addFunction('i31_internalize',
                         makeSig([kWasmExternRef], [kWasmI32, kWasmI32]))
     .addBody([
       kExprLocalGet, 0,
@@ -66,13 +132,43 @@ let instance = (() => {
 
     let array = builder.addArray(kWasmI32, true);
 
-    builder.addFunction('array_producer', makeSig([kWasmI32], [kWasmArrayRef]))
+    builder.addFunction('array_producer', makeSig([kWasmI32], [kWasmAnyRef]))
     .addBody([
       kExprLocalGet, 0,
       kGCPrefix, kExprArrayNewFixedStatic, array, 1])
     .exportFunc();
 
+    builder.addFunction('array_externalize',
+                        makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprArrayNewFixedStatic, array, 1,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
     builder.addFunction('array_consumer',
+                        makeSig([kWasmAnyRef], [kWasmI32, kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kExprRefIsNull,
+      kExprBlock, kWasmVoid,
+        kExprLocalGet, 0,
+        kExprBrOnNull, 0,
+        kGCPrefix, kExprRefAsArray,
+        kGCPrefix, kExprRefCastStatic, array,
+        kExprI32Const, 0,
+        kGCPrefix, kExprArrayGet, array, // value
+        kExprI32Const, 0, // isNull
+        kExprReturn,
+      kExprEnd,
+      kExprDrop,
+      kExprI32Const, 0, // value (placeholder)
+      kExprI32Const, 1, // isNull
+    ])
+    .exportFunc();
+
+    builder.addFunction('array_internalize',
                         makeSig([kWasmExternRef], [kWasmI32, kWasmI32]))
     .addBody([
       kExprLocalGet, 0,
@@ -98,11 +194,19 @@ let instance = (() => {
 })();
 
 // struct
-["struct", "i31", "array"].forEach((type) => {
-  var fnConsumer = instance.exports[`${type}_consumer`];
-  var fnProducer = instance.exports[`${type}_producer`];
-  assertEquals([0, 1], fnConsumer(null));
-  var obj42 = fnProducer(42);
-  assertEquals([42, 0], fnConsumer(obj42));
-  assertTraps(kTrapIllegalCast, () => fnConsumer({}));
-});
+for (let type of ["struct", "i31", "array"]) {
+  for (let produce of ["producer", "externalize"]) {
+    for (let consume of ["consumer", "internalize"]) {
+      let fnProduce = instance.exports[`${type}_${produce}`];
+      let fnConsume = instance.exports[`${type}_${consume}`];
+      // A null is converted to (ref null none).
+      assertEquals([0, 1], fnConsume(null));
+      // Test roundtrip of a value produced in Wasm passed back to Wasm.
+      let obj42 = fnProduce(42);
+      assertEquals([42, 0], fnConsume(obj42));
+      // Passing a JavaScript object is allowed and can be internalized
+      // but will fail on casting it.
+      assertTraps(kTrapIllegalCast, () => fnConsume({}));
+    }
+  }
+}
