@@ -16,6 +16,23 @@
       "message": "s",
       "revId": "08f250158fbde2c23487fb42064cecbf44430c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1867d686_9ac75863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-11T18:06:12Z",
+      "side": 1,
+      "message": "lgtm but looks like you missed some expectations with the noi18n build.",
+      "revId": "08f250158fbde2c23487fb42064cecbf44430c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
