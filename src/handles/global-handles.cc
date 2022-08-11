@@ -679,7 +679,7 @@ class GlobalHandles::TracedNode final
     DCHECK(!IsInUse());
   }
 
-  static void Verify(GlobalHandles* global_handles, const Address* const* slot);
+  static void Verify(const Address* const* slot);
 
  protected:
   // Various state is managed in a bit field where some of the state is managed
@@ -698,13 +698,12 @@ class GlobalHandles::TracedNode final
 
   void ClearImplFields() {
     set_root(true);
-    // Nodes are black allocated for simplicity.
-    set_markbit();
+    clear_markbit();
   }
 
   void CheckNodeIsFreeNodeImpl() const {
     DCHECK(is_root());
-    DCHECK(markbit());
+    DCHECK(!markbit());
     DCHECK(!IsInUse());
   }
 
@@ -726,10 +725,10 @@ void GlobalHandles::DisableMarkingBarrier(Isolate* isolate) {
 }
 
 // static
-void GlobalHandles::TracedNode::Verify(GlobalHandles* global_handles,
-                                       const Address* const* slot) {
+void GlobalHandles::TracedNode::Verify(const Address* const* slot) {
 #ifdef DEBUG
   const TracedNode* node = FromLocation(*slot);
+  auto* global_handles = GlobalHandles::From(node);
   DCHECK(node->IsInUse());
   auto* incremental_marking =
       global_handles->isolate()->heap()->incremental_marking();
@@ -805,6 +804,7 @@ Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
     node->set_in_young_list(true);
   }
   if (store_mode != GlobalHandleStoreMode::kInitializingStore) {
+    node->set_markbit();
     WriteBarrier::MarkingFromGlobalHandle(value);
   }
   return node->Publish(value);
@@ -847,8 +847,8 @@ void GlobalHandles::CopyTracedReference(const Address* const* from,
       from_node->object(), reinterpret_cast<Address*>(to),
       GlobalHandleStoreMode::kAssigningStore);
   SetSlotThreadSafe(to, o.location());
-  TracedNode::Verify(global_handles, from);
-  TracedNode::Verify(global_handles, to);
+  TracedNode::Verify(from);
+  TracedNode::Verify(to);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
     Object(**to).ObjectVerify(global_handles->isolate());
@@ -881,10 +881,6 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
   TracedNode* from_node = TracedNode::FromLocation(*from);
   DCHECK(from_node->IsInUse());
   TracedNode* to_node = TracedNode::FromLocation(*to);
-  GlobalHandles* global_handles = nullptr;
-#ifdef DEBUG
-  global_handles = GlobalHandles::From(from_node);
-#endif  // DEBUG
   // Pure heap move.
   DCHECK_IMPLIES(*to, to_node->IsInUse());
   DCHECK_IMPLIES(*to, kGlobalHandleZapValue != to_node->raw_object());
@@ -895,11 +891,13 @@ void GlobalHandles::MoveTracedReference(Address** from, Address** to) {
   DCHECK_NOT_NULL(*from);
   DCHECK_NOT_NULL(*to);
   DCHECK_EQ(*from, *to);
-  // Write barrier needs to cover node as well as object.
-  to_node->set_markbit<AccessMode::ATOMIC>();
-  WriteBarrier::MarkingFromGlobalHandle(to_node->object());
+  if (GlobalHandles::From(to_node)->is_marking_) {
+    // Write barrier needs to cover node as well as object.
+    to_node->set_markbit<AccessMode::ATOMIC>();
+    WriteBarrier::MarkingFromGlobalHandle(to_node->object());
+  }
   SetSlotThreadSafe(from, nullptr);
-  TracedNode::Verify(global_handles, to);
+  TracedNode::Verify(to);
 }
 
 // static
@@ -910,6 +908,7 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
 // static
 void GlobalHandles::MarkTraced(Address* location) {
   TracedNode* node = TracedNode::FromLocation(location);
+  DCHECK(GlobalHandles::From(node)->is_marking_);
   DCHECK(node->IsInUse());
   node->set_markbit<AccessMode::ATOMIC>();
 }
@@ -1020,10 +1019,7 @@ void GlobalHandles::IterateWeakRootsForPhantomHandles(
     // Clear the markbit for the next GC.
     node->clear_markbit();
     DCHECK(node->IsInUse());
-    // Detect nodes with unreachable target objects.
-    if (should_reset_handle(isolate()->heap(), node->location())) {
-      node->ResetPhantomHandle();
-    }
+    DCHECK(!should_reset_handle(isolate()->heap(), node->location()));
   }
 }
 
