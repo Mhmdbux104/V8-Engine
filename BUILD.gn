@@ -372,7 +372,7 @@ declare_args() {
   # Sets -DV8_USE_VMEX_RESOURCE.
   # TODO(victorgomes): Remove this flag once Chormium no longer needs
   # the deprecated feature.
-  v8_fuchsia_use_vmex_resource = is_fuchsia && !build_with_chromium
+  v8_fuchsia_use_vmex_resource = is_fuchsia
 
   # Enables pointer compression for 8GB heaps.
   # Sets -DV8_COMPRESS_POINTERS_8GB.
