@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f04d4d1_81eb459d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T10:57:02Z",
+      "side": 1,
+      "message": "The problem to have in mind here is that we are assigning inputs to locations. Inputs can alias the same node. So:\n1. We first assign every input that has fixed registers (UseFixed in maglev-rr.cc). \n2. Then we assign the remaining registers to inputs that ask for it (UseRegister).\n3. Then we assign the rest to whatever the node location is pointing to, that is either a register or a stack slot (UseAny).\nI will expand my comment...",
+      "parentUuid": "ff8e4a29_a5938569",
+      "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0acc15_37fc785f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-11T10:21:10Z",
       "side": 1,
       "message": "How were these inputs assigned before? Lazily on use?",
+      "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2084dcb0_fc089dbc",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-11T10:57:02Z",
+      "side": 1,
+      "message": "They were assigned in AssignFixedInput (line 914 of base patch). Basically they match whatever the node allocation is. The problem is that this can change in AssignArbitraryRegisterInput. A node could be assigned to stack before and then assigned to a register after AssignArbitraryRegisterInput.\nAssignAnyInput just forces the Input::injectAllocation to be called after registers are assigned.",
+      "parentUuid": "3f0acc15_37fc785f",
       "revId": "0e4e8ca6bc9f02be328378dda73678f59f9680a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
