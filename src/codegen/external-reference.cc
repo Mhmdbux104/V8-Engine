@@ -1157,6 +1157,12 @@ ExternalReference ExternalReference::stack_is_iterable_address(
       isolate->isolate_data()->stack_is_iterable_address());
 }
 
+ExternalReference ExternalReference::has_unescaped_shared_objects_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->isolate_data()->has_unescaped_shared_objects_address());
+}
+
 FUNCTION_REFERENCE(call_enqueue_microtask_function,
                    MicrotaskQueue::CallEnqueueMicrotask)
 

@@ -1210,6 +1210,7 @@ MaybeHandle<Object> Object::Share(Isolate* isolate, Handle<Object> value,
                                   ShouldThrow throw_if_cannot_be_shared) {
   // Sharing values requires the RO space be shared.
   DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
+  Isolate::SharedObjectsSafePublishGuard publish_guard(isolate);
   if (value->IsShared()) return value;
   return ShareSlow(isolate, Handle<HeapObject>::cast(value),
                    throw_if_cannot_be_shared);
