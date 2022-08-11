@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "44973de9_263a165d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-11T08:11:14Z",
+      "side": 1,
+      "message": "nit: the description does no longer match the change. Maybe \u0027Add config for V8 Linux64 - predictable - builder\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "0f4b2fe5b829b53f4c01da3e100fc53ce43e1df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "23f16619_5a1c2ec0",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-08-10T13:11:39Z",
       "side": 1,
       "message": "PTAL, I have also added a CQ builder",
+      "revId": "0f4b2fe5b829b53f4c01da3e100fc53ce43e1df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f774498e_972e9e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-11T08:11:14Z",
+      "side": 1,
+      "message": "LGTM with nit",
       "revId": "0f4b2fe5b829b53f4c01da3e100fc53ce43e1df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
