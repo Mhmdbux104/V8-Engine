@@ -273,6 +273,10 @@ void Worklist<EntryType, SegmentSize>::Segment::Iterate(
   }
 }
 
+extern "C" {
+__attribute__((weak)) size_t malloc_usable_size(void* ptr);
+}
+
 // A thread-local view of the marking worklist.
 template <typename EntryType, uint16_t SegmentSize>
 class Worklist<EntryType, SegmentSize>::Local {
@@ -313,6 +317,16 @@ class Worklist<EntryType, SegmentSize>::Local {
 
   Segment* NewSegment() const {
     // Bottleneck for filtering in crash dumps.
+    fprintf(stderr, "NewSegment static size: %d\n", kSegmentSize);
+    size_t wanted_size = sizeof(Segment*) + kSegmentSize * sizeof(EntryType);
+    char* memory = (char*)malloc(wanted_size);
+    free(memory);
+    fprintf(stderr, "Wanted size: %zu\n", wanted_size);
+    if (&malloc_usable_size) {
+      size_t usable = malloc_usable_size(memory);
+      fprintf(stderr, "usable: %zu additional entries: %zu\n", usable,
+              (usable - wanted_size) / sizeof(EntryType));
+    }
     return new Segment();
   }
   void DeleteSegment(internal::SegmentBase* segment) const {
