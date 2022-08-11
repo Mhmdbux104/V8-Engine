@@ -407,7 +407,6 @@
 
   # PlainTime RelativeTime
   # https://github.com/tc39/proposal-temporal/pull/1862
-  'built-ins/Temporal/Duration/prototype/round/timezone-getpossibleinstantsfor-iterable': [FAIL],
   'built-ins/Temporal/Duration/prototype/total/timezone-getpossibleinstantsfor-iterable': [FAIL],
 
   # https://github.com/tc39/test262/issues/3262
@@ -458,7 +457,6 @@
   'built-ins/Temporal/Duration/prototype/add/relativeto-sub-minute-offset': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/relativeto-string-datetime': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/relativeto-sub-minute-offset': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/round-negative-result': [FAIL],
   'built-ins/Temporal/Duration/prototype/subtract/argument-string-negative-fractional-units': [FAIL],
   'built-ins/Temporal/Duration/prototype/subtract/relativeto-sub-minute-offset': [FAIL],
   'built-ins/Temporal/Duration/prototype/total/balance-negative-result': [FAIL],
@@ -716,7 +714,6 @@
   'intl402/Temporal/ZonedDateTime/prototype/until/timezone-string-datetime': [FAIL],
   'intl402/Temporal/PlainYearMonth/from/argument-object': [FAIL],
   'built-ins/Temporal/Calendar/prototype/weekOfYear/year-zero': [FAIL],
-  'built-ins/Temporal/Duration/prototype/total/calendar-possibly-required': [FAIL],
   'built-ins/Temporal/PlainDate/prototype/toPlainDateTime/argument-string-no-implicit-midnight': [FAIL],
   'built-ins/Temporal/PlainDate/prototype/toPlainYearMonth/limits': [FAIL],
   'built-ins/Temporal/PlainDate/prototype/toZonedDateTime/argument-string-no-implicit-midnight': [FAIL],
@@ -891,7 +888,6 @@
   'built-ins/Temporal/Calendar/prototype/weekOfYear/argument-zoneddatetime-slots': [FAIL],
   'built-ins/Temporal/Duration/from/argument-string-negative-fractional-units': [FAIL],
   'built-ins/Temporal/Duration/prototype/add/relativeto-year': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/largestunit-smallestunit-default': [FAIL],
   'built-ins/Temporal/Instant/from/argument-string': [FAIL],
   'built-ins/Temporal/Instant/prototype/add/argument-string-negative-fractional-units': [FAIL],
   'built-ins/Temporal/Instant/prototype/subtract/argument-string-negative-fractional-units': [FAIL],
@@ -1023,7 +1019,6 @@
   'built-ins/Temporal/Duration/prototype/round/nanoseconds-to-days-loop-indefinitely-1': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/number-max-value-too-large': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/throws-in-balance-duration-when-sign-mismatched-with-zoned-date-time': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/total-duration-nanoseconds-too-large-with-zoned-datetime': [FAIL],
   'built-ins/Temporal/Duration/prototype/subtract/days-is-number-max-value': [FAIL],
   'built-ins/Temporal/Duration/prototype/subtract/days-is-number-max-value-with-zoneddatetime': [FAIL],
   'built-ins/Temporal/Duration/prototype/subtract/nanoseconds-is-number-max-value-1': [FAIL],
@@ -1042,6 +1037,9 @@
   'intl402/Temporal/TimeZone/prototype/getNextTransition/subtract-second-and-nanosecond-from-last-transition': [FAIL],
   'intl402/Temporal/TimeZone/prototype/getPreviousTransition/nanoseconds-subtracted-or-added-at-dst-transition': [FAIL],
 
+  'built-ins/Temporal/Duration/prototype/round/calendar-dateuntil-called-with-singular-largestunit': [FAIL],
+  'built-ins/Temporal/Duration/prototype/round/nanoseconds-to-days-loop-indefinitely-2': [FAIL],
+
   # UBSan complain about static_cast<int32_t> from double in AddISODate()
   'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [SKIP],
 
@@ -1049,6 +1047,7 @@
   'built-ins/Temporal/Duration/prototype/add/days-is-number-max-value-with-zoneddatetime': [SKIP],
 
   'harness/temporalHelpers-one-shift-time-zone': [SKIP],
+
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11660
   'intl402/DurationFormat/prototype/prototype_attributes': [FAIL],
