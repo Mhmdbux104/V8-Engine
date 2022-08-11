@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a6207e_14e3d07c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "I intended to do this in a separate CL, I didn\u0027t realize that `git cl upload` would automatically squash my commits. There are now two commits in this chain: one for moving to the fuchsia-sdk GN templates and introducing a dedicated CMX for the test, and one for swapping that CMX file out with a CML file.",
+      "parentUuid": "8a659c01_07f256f4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109115cc_d8522a19",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "This is the default behaviour for `fuchsia_test_runner()` so let\u0027s not specify it explicitly - that will save cleaning up later.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fb259a_a47d0340",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109115cc_d8522a19",
       "range": {
         "startLine": 24,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c519b3_a2fc9394",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "I see the following test failure when this is changed to `elf_test_runner`:\n\n```\nOilpan: Out of memory (Oilpan: GCInfoTable initial reservation.)\n```",
+      "parentUuid": "8bbd3dac_4fa00854",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f3a776_579427e2",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "What is it that implements this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2b4aa3_95fa0344",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "The test runner. Typically this bit comes from the test runner shard that goes under `include`, but I don\u0027t see such a shard for the `elf_test_ambient_exec_runner` so we\u0027ll need to include this manually.\n\nSee [here][1] for more information on this protocol.\n\n[1]: https://fuchsia.dev/fuchsia-src/development/testing/components/test_runner_framework?hl\u003den#a_language_and_runtime-inclusive_framework",
+      "parentUuid": "38f3a776_579427e2",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48ebc5f9_1b1b2057",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "The `fuchsia.intl.PropertyProvider` is not supplied by the realm that chromium tests are launched into, so if `v8_unittests` wishes to use this protocol then yes, this is required.\n\nI do not know if `v8_unittests` needs this protocol, I\u0027m assuming it because it was listed in `v8.cmx`. I can take this out if that assumption is incorrect.",
+      "parentUuid": "880ec342_9f39ed90",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26fb0af0_985881e8",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -129,6 +249,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "Not used by these tests.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e5c7d4_d6f9fac0",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fb0af0_985881e8",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dae13651_94dc0a38",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Syslog provides the `fuchsia.logger.LogSink` protocol. I don\u0027t know if the tests also need the `fuchsia.logger.Log` protocol (it\u0027s used for reading logs), but it was listed in the CMX.",
+      "parentUuid": "3b3b2c03_f43efc0d",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a18f2d_e8584185",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -175,6 +343,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "Not used by these tests.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e542fad8_07e3525a",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a18f2d_e8584185",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac032d3e_d0115faa",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "In the interest of not breaking the tests, since I\u0027m unable to run all of them, then I\u0027d rather leave these in if we\u0027re not sure that they\u0027re unused.",
+      "parentUuid": "ee04c735_d84a8d53",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a3d2fd1_aec59399",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -233,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf3c1e89_4d1fccc1",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "I don\u0027t know. Do the tests launch processes? If so, then yes it\u0027s required.",
+      "parentUuid": "3a3d2fd1_aec59399",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7159777_19da4369",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -244,6 +484,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "Not used by these tests.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f54f9c_a9d34a5a",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7159777_19da4369",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -279,6 +543,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1fd78a9_476f1873",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "If they are used, I can\u0027t find where. I can take them out if you want, they\u0027ll be easy to temporarily reintroduce if we find an issue (and the v8_unittests migration off of CFv1 won\u0027t be 100% complete until these are gone).",
+      "parentUuid": "b63cc92d_6d95f6f5",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b021c153_e450e7b3",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -290,6 +578,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "Replace tabs with spaces, plz.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83cdee1_e478827d",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b021c153_e450e7b3",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -313,6 +625,30 @@
       "writtenOn": "2022-08-10T14:06:00Z",
       "side": 1,
       "message": "Please file a bug for the cleanup, and use it here, e.g:\n\n  TODO(crbug.com/XXXX)\n  \nor similar.\n\nIs this required in order for the test(s) to pass..?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cb1c16_c07498d3",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-11T13:11:00Z",
+      "side": 1,
+      "message": "I meant to delete this, I\u0027ll take it out.",
+      "parentUuid": "b5151ad1_674e2e0f",
       "range": {
         "startLine": 76,
         "startChar": 16,
