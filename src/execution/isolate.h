@@ -1803,6 +1803,44 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void ClearKeptObjects();
 
+  void set_has_unescaped_shared_objects() {
+    isolate_data_.has_unescaped_shared_objects_ = 1;
+  }
+
+  // This is an RAII helper class to emit a store-store memory fence if this
+  // thread allocated objects in the shared heap, and those objects have not yet
+  // escaped the thread.
+  //
+  // While there is no default ordering guarantee for shared JS objects
+  // (e.g. without the use of Atomics methods or postMessage, data races on
+  // fields are observable), the internal VM state of a JS object must be safe
+  // for publishing so that other threads do not crash.
+  //
+  // This barrier does not provide synchronization for publishing JS shared
+  // objects. It only ensures the weaker "do not crash the VM" guarantee.
+  //
+  // In particular, note that memory barriers are invisible to TSAN. When
+  // concurrent marking is active, field accesses are performed with relaxed
+  // atomics, and TSAN is unable to detect data races in shared JS objects. When
+  // concurrent marking is inactive, unordered publishes of shared JS objects in
+  // JS code are reported as data race warnings by TSAN.
+  class V8_NODISCARD SharedObjectsSafePublishGuard final {
+   public:
+#if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
+    explicit SharedObjectsSafePublishGuard(Isolate* isolate)
+        : isolate_(isolate) {}
+    inline ~SharedObjectsSafePublishGuard();
+
+   private:
+    Isolate* isolate_;
+#else
+    // x86 and x64 are no weaker than release-acquire semantics by default, so
+    // no memory barrier is needed.
+    explicit SharedObjectsSafePublishGuard(Isolate* isolate) {}
+    ~SharedObjectsSafePublishGuard() = default;
+#endif  // !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
+  };
+
   void SetHostImportModuleDynamicallyCallback(
       HostImportModuleDynamicallyWithImportAssertionsCallback callback);
   void SetHostImportModuleDynamicallyCallback(
@@ -2273,7 +2311,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // favor memory over runtime performance.
   bool memory_savings_mode_active_ = false;
 
-  // Indicates wether the isolate owns shareable data.
+  // Indicates whether the isolate owns shareable data.
   // Only false for client isolates attached to a shared isolate.
   bool owns_shareable_data_ = true;
 

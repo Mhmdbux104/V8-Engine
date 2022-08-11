@@ -217,6 +217,17 @@ void Isolate::DidFinishModuleAsyncEvaluation(unsigned ordinal) {
   }
 }
 
+#if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
+Isolate::SharedObjectsSafePublishGuard::~SharedObjectsSafePublishGuard() {
+  // x86 and x64 are no weaker than release-acquire semantics by default, so no
+  // memory barrier is needed.
+  if (isolate_->isolate_data_.has_unescaped_shared_objects_) {
+    isolate_->isolate_data_.has_unescaped_shared_objects_ = 0;
+    std::atomic_thread_fence(std::memory_order_release);
+  }
+}
+#endif  // !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
+
 #define NATIVE_CONTEXT_FIELD_ACCESSOR(index, type, name)    \
   Handle<type> Isolate::name() {                            \
     return Handle<type>(raw_native_context().name(), this); \
