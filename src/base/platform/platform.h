@@ -658,6 +658,11 @@ class V8_BASE_EXPORT Stack {
   }
 };
 
+class V8_BASE_EXPORT Malloc {
+ public:
+  static size_t UsableSize(void*);
+};
+
 }  // namespace base
 }  // namespace v8
 

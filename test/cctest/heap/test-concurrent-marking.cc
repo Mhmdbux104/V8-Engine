@@ -20,7 +20,7 @@ namespace heap {
 
 void PublishSegment(MarkingWorklist* worklist, HeapObject object) {
   MarkingWorklist::Local local(worklist);
-  for (size_t i = 0; i <= MarkingWorklist::kSegmentSize; i++) {
+  for (size_t i = 0; i <= MarkingWorklist::kMinSegmentSize; i++) {
     local.Push(object);
   }
   CHECK(local.Pop(&object));

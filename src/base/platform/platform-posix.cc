@@ -8,6 +8,7 @@
 
 #include <errno.h>
 #include <limits.h>
+#include <malloc.h>
 #include <pthread.h>
 #if defined(__DragonFly__) || defined(__FreeBSD__) || defined(__OpenBSD__)
 #include <pthread_np.h>  // for pthread_set_name_np
@@ -1253,6 +1254,15 @@ Stack::StackSlot Stack::GetCurrentStackPosition() {
 #undef LOG_TAG
 #undef MAP_ANONYMOUS
 #undef MADV_FREE
+
+// static
+size_t Malloc::UsableSize(void* ptr) {
+#if defined(V8_OS_DARWIN)
+  return malloc_size(ptr);
+#else   // defined(V8_OS_DARWIN)
+  return malloc_usable_size(ptr);
+#endif  // !defined(V8_OS_DARWIN)
+}
 
 }  // namespace base
 }  // namespace v8
