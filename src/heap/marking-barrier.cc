@@ -5,6 +5,7 @@
 #include "src/heap/marking-barrier.h"
 
 #include "src/base/logging.h"
+#include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
@@ -25,8 +26,10 @@ namespace internal {
 MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
     : heap_(local_heap->heap()),
       collector_(heap_->mark_compact_collector()),
+      minor_collector_(heap_->minor_mark_compact_collector()),
       incremental_marking_(heap_->incremental_marking()),
       worklist_(collector_->marking_worklists()->shared()),
+      minor_worklist_(minor_collector_->marking_worklists()->shared()),
       marking_state_(heap_->isolate()),
       is_main_thread_barrier_(local_heap->is_main_thread()),
       is_shared_heap_(heap_->IsShared()) {}
@@ -36,7 +39,7 @@ MarkingBarrier::~MarkingBarrier() { DCHECK(typed_slots_map_.empty()); }
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
-  if (MarkValue(host, value)) {
+  if (MarkValue(host, slot, value)) {
     if (is_compacting_ && slot.address()) {
       collector_->RecordSlot(host, slot, value);
     }
@@ -44,19 +47,26 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
 }
 
 void MarkingBarrier::WriteWithoutHost(HeapObject value) {
+  // Only called from WriteBarrier::MarkingSlowFromGlobalHandle
   DCHECK(is_main_thread_barrier_);
-  if (WhiteToGreyAndPush(value)) {
-    incremental_marking_->RestartIfNotMarking();
+  if (is_minor()) {
+    if (!Heap::InYoungGeneration(value)) return;
+    // RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+    // MemoryChunk::FromHeapObject(value), value.address());
+  } else {
+    if (WhiteToGreyAndPush(value)) {
+      incremental_marking_->RestartIfNotMarking();
 
-    if (V8_UNLIKELY(FLAG_track_retaining_path)) {
-      heap_->AddRetainingRoot(Root::kWriteBarrier, value);
+      if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+        heap_->AddRetainingRoot(Root::kWriteBarrier, value);
+      }
     }
   }
 }
 
 void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
-  if (MarkValue(host, value)) {
+  if (MarkValue(host, HeapObjectSlot(static_cast<Address>(0)), value)) {
     if (is_compacting_) {
       if (is_main_thread_barrier_) {
         // An optimization to avoid allocating additional typed slots for the
@@ -76,13 +86,14 @@ void MarkingBarrier::Write(JSArrayBuffer host,
     // The extension will be marked when the marker visits the host object.
     return;
   }
-  extension->Mark();
+  extension->Mark();  // OK for new space?
 }
 
 void MarkingBarrier::Write(DescriptorArray descriptor_array,
                            int number_of_own_descriptors) {
   DCHECK(IsCurrentMarkingBarrier());
   DCHECK(IsReadOnlyHeapObject(descriptor_array.map()));
+  if (is_minor()) return;
   // The DescriptorArray needs to be marked black here to ensure that slots are
   // recorded by the Scavenger in case the DescriptorArray is promoted while
   // incremental marking is running. This is needed as the regular marking
@@ -125,10 +136,13 @@ void MarkingBarrier::RecordRelocSlot(Code host, RelocInfo* rinfo,
 }
 
 // static
-void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting) {
-  heap->safepoint()->IterateLocalHeaps([is_compacting](LocalHeap* local_heap) {
-    local_heap->marking_barrier()->Activate(is_compacting);
-  });
+void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
+                                 MarkingBarrierType marking_barrier_type) {
+  heap->safepoint()->IterateLocalHeaps(
+      [is_compacting, marking_barrier_type](LocalHeap* local_heap) {
+        local_heap->marking_barrier()->Activate(is_compacting,
+                                                marking_barrier_type);
+      });
 }
 
 // static
@@ -146,7 +160,7 @@ void MarkingBarrier::PublishAll(Heap* heap) {
 
 void MarkingBarrier::Publish() {
   if (is_activated_) {
-    worklist_.Publish();
+    current_worklist_->Publish();
     base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
     if (!typed_slots_map_.empty()) {
       optional_rwx_write_scope.emplace(
@@ -202,7 +216,7 @@ void MarkingBarrier::Deactivate() {
     }
   }
   DCHECK(typed_slots_map_.empty());
-  DCHECK(worklist_.IsLocalEmpty());
+  DCHECK(current_worklist_->IsLocalEmpty());
 }
 
 void MarkingBarrier::ActivateSpace(PagedSpace* space) {
@@ -219,10 +233,14 @@ void MarkingBarrier::ActivateSpace(NewSpace* space) {
   }
 }
 
-void MarkingBarrier::Activate(bool is_compacting) {
+void MarkingBarrier::Activate(bool is_compacting,
+                              MarkingBarrierType marking_barrier_type) {
   DCHECK(!is_activated_);
   DCHECK(worklist_.IsLocalEmpty());
+  DCHECK(minor_worklist_.IsLocalEmpty());
   is_compacting_ = is_compacting;
+  marking_barrier_type_ = marking_barrier_type;
+  current_worklist_ = is_minor() ? &minor_worklist_ : &worklist_;
   is_activated_ = true;
   if (is_main_thread_barrier_) {
     ActivateSpace(heap_->old_space());
