@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a58eb8_5b3ec3cb",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-11T09:47:42Z",
+      "side": 1,
+      "message": "Yeah, this looks suspicious. The fact that this is in the control chain makes be think that this is not pure.",
+      "parentUuid": "dd5e727d_a5803b9c",
+      "revId": "a06a443f5aada10fc13c2ef91e30c7072451f838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "973c0ec6_4da7c408",
