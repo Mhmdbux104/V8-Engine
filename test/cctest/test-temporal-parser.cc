@@ -56,8 +56,10 @@ void CheckTimeZoneNumericUTCOffset(const ParsedISO8601Result& actual,
       Isolate* isolate, const char* str, int32_t date_year,              \
       int32_t date_month, int32_t date_day, const char* calendar_name) { \
     Handle<String> input = CcTest::MakeString(str);                      \
-    ParsedISO8601Result actual =                                         \
-        *TemporalParser::ParseTemporal##R##String(isolate, input);       \
+    base::Optional<ParsedISO8601Result> result =                         \
+        TemporalParser::ParseTemporal##R##String(isolate, input);        \
+    CHECK(result.has_value());                                           \
+    ParsedISO8601Result actual = *result;                                \
     CheckDate(actual, date_year, date_month, date_day);                  \
     CheckCalendar(isolate, input, actual.calendar_name_start,            \
                   actual.calendar_name_length, calendar_name);           \
@@ -73,8 +75,10 @@ IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(MonthDay)
       int32_t time_minute, int32_t time_second, int32_t time_nanosecond,     \
       const char* calendar_name) {                                           \
     Handle<String> input = CcTest::MakeString(str);                          \
-    ParsedISO8601Result actual =                                             \
-        *TemporalParser::ParseTemporal##R##String(isolate, input);           \
+    base::Optional<ParsedISO8601Result> result =                             \
+        TemporalParser::ParseTemporal##R##String(isolate, input);            \
+    CHECK(result.has_value());                                               \
+    ParsedISO8601Result actual = *result;                                    \
     CheckDate(actual, date_year, date_month, date_day);                      \
     CheckCalendar(isolate, input, actual.calendar_name_start,                \
                   actual.calendar_name_length, calendar_name);               \
@@ -92,8 +96,10 @@ IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(DateTime)
       int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond,       \
       bool utc_designator, const char* tzi_name) {                             \
     Handle<String> input = CcTest::MakeString(str);                            \
-    ParsedISO8601Result actual =                                               \
-        *TemporalParser::ParseTemporal##R##String(isolate, input);             \
+    base::Optional<ParsedISO8601Result> result =                               \
+        TemporalParser::ParseTemporal##R##String(isolate, input);              \
+    CHECK(result.has_value());                                                 \
+    ParsedISO8601Result actual = *result;                                      \
     CheckDate(actual, date_year, date_month, date_day);                        \
     CheckCalendar(isolate, input, actual.calendar_name_start,                  \
                   actual.calendar_name_length, calendar_name);                 \
@@ -115,8 +121,10 @@ void VerifyParseTemporalInstantStringSuccess(
     int32_t tzuo_hour, int32_t tzuo_minute, int32_t tzuo_second,
     int32_t tzuo_nanosecond) {
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalInstantString(isolate, input);
+  base::Optional<ParsedISO8601Result> result =
+      TemporalParser::ParseTemporalInstantString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Result actual = *result;
   CHECK_EQ(utc_designator, actual.utc_designator);
   if (!utc_designator) {
     CheckTimeZoneNumericUTCOffset(actual, tzuo_sign, tzuo_hour, tzuo_minute,
@@ -127,13 +135,16 @@ void VerifyParseTemporalInstantStringSuccess(
 void VerifyParseTemporalCalendarStringSuccess(
     Isolate* isolate, const char* str, const std::string& calendar_name) {
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalCalendarString(isolate, input);
+  base::Optional<ParsedISO8601Result> result =
+      TemporalParser::ParseTemporalCalendarString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Result actual = *result;
   CheckCalendar(isolate, input, actual.calendar_name_start,
                 actual.calendar_name_length, calendar_name);
 }
 
 #define VERIFY_PARSE_FAIL(R, str)                                 \
+  printf("%s\n", str);                                            \
   do {                                                            \
     Handle<String> input = CcTest::MakeString(str);               \
     CHECK(!TemporalParser::Parse##R(isolate, input).has_value()); \
@@ -143,8 +154,10 @@ void VerifyParseTemporalTimeStringSuccess(
     Isolate* isolate, const char* str, int32_t time_hour, int32_t time_minute,
     int32_t time_second, int32_t time_nanosecond, const char* calendar_name) {
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalTimeString(isolate, input);
+  base::Optional<ParsedISO8601Result> result =
+      TemporalParser::ParseTemporalTimeString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Result actual = *result;
   CheckTime(actual, time_hour, time_minute, time_second, time_nanosecond);
   CheckCalendar(isolate, input, actual.calendar_name_start,
                 actual.calendar_name_length, calendar_name);
@@ -266,14 +279,18 @@ void VerifyParseTemporalTimeStringSuccess(
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/gmt-00]");             \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/gMt+00]");             \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/gmT-00]");             \
+    /* leading zero */                                          \
+    VERIFY_PARSE_FAIL(R, "2021-11-09[Etc/GMT+01]");             \
+    VERIFY_PARSE_FAIL(R, "2021-11-09[Etc/GMT-00]");             \
+    VERIFY_PARSE_FAIL(R, "2021-11-09Z[Etc/GMT+01]");            \
     /* not ASCII sign */                                        \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT\u221200]");        \
     /* Out of range */                                          \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT+24]");             \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT-24]");             \
-    /* Single digit Hour */                                     \
-    VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT+2]");              \
-    VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT-0]");              \
+    /* leading 0 Hour */                                        \
+    VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT+02]");             \
+    VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT-00]");             \
     /* Three digit hour */                                      \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT+201]");            \
     VERIFY_PARSE_FAIL(R, "1900-12-31[Etc/GMT-000]");            \
@@ -328,29 +345,6 @@ TEST(TemporalTimeStringSuccess) {
   Isolate* isolate = CcTest::i_isolate();
   v8::HandleScope scope(CcTest::isolate());
 
-  // DateTime
-  // DateYear - DateMonth - DateDay
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-03");
-  // DateYear DateMonth DateDay
-  VerifyTemporalTimeStringTimeUndefined(isolate, "20211103");
-  // DateExtendedYear
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+002021-11-03");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+000001-11-03");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+0020211103");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+0000011231");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+0000000101");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+0000000101");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+654321-11-03");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+999999-12-31");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "-654321-11-03");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "-999999-12-31");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "\u2212999999-12-31");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+6543211103");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "+9999991231");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "-6543211103");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "-9999991231");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "\u22129999991231");
-
   // DateTime: Date TimeSpecSeparator_opt TimeZone_opt
   // Date TimeSpecSeparator
   // Differeent DateTimeSeparator: <S> T or t
@@ -380,18 +374,7 @@ TEST(TemporalTimeStringSuccess) {
                                        1, 3, 4, 123456789, "");
   VerifyParseTemporalTimeStringSuccess(isolate, "19640710 09:18:27,12345678", 9,
                                        18, 27, 123456780, "");
-  // Date TimeZone
-  // Date TimeZoneOffsetRequired
-  // Date TimeZoneUTCOffset TimeZoneBracketedAnnotation_opt
-  // Date TimeZoneNumericUTCOffset
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09+11");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09-12:03");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09-1203");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09-12:03:04");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09-120304");
-  VerifyTemporalTimeStringTimeUndefined(isolate,
-                                        "2021-11-09-12:03:04,987654321");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09-120304.987654321");
+
   VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-09T03+11", 3,
                                        kUndefined, kUndefined, kUndefined, "");
   VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-09t04:55-12:03", 4, 55,
@@ -421,10 +404,6 @@ TEST(TemporalTimeStringSuccess) {
   VerifyParseTemporalTimeStringSuccess(
       isolate, "19670316T223344.987654321-120304.123456789", 22, 33, 44,
       987654321, "");
-  // Date UTCDesignator
-  // Date UTCDesignator
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09z");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09Z");
   VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-09T11z", 11,
                                        kUndefined, kUndefined, kUndefined, "");
   VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-09t12Z", 12,
@@ -447,25 +426,10 @@ TEST(TemporalTimeStringSuccess) {
                                        23, 45, 891234000, "");
   VerifyParseTemporalTimeStringSuccess(isolate, "20211109T012345,891234567Z", 1,
                                        23, 45, 891234567, "");
-  // Date TimeZoneNameRequired
-  // Date TimeZoneBracketedAnnotation
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT+01]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT-23]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT+23]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT-00]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT+01]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[Etc/GMT-23]");
   VerifyParseTemporalTimeStringSuccess(
       isolate, "2021-11-09 23:45:56.891234567Z[Etc/GMT+23]", 23, 45, 56,
       891234567, "");
   // TimeZoneIANAName
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[ABCDEFGHIJKLMN]");
-  VerifyTemporalTimeStringTimeUndefined(
-      isolate, "2021-11-09[ABCDEFGHIJKLMN/abcdefghijklmn/opeqrstuv]");
-  VerifyTemporalTimeStringTimeUndefined(
-      isolate, "2021-11-09[aBcDEfGHiJ.L_N/ABC...G_..KLMN]");
-  VerifyTemporalTimeStringTimeUndefined(
-      isolate, "2021-11-09[aBcDE-GHiJ.L_N/ABCbcdG-IJKLMN]");
   VerifyParseTemporalTimeStringSuccess(isolate,
                                        "2021-11-09T12z[.BCDEFGHIJKLMN]", 12,
                                        kUndefined, kUndefined, kUndefined, "");
@@ -480,29 +444,10 @@ TEST(TemporalTimeStringSuccess) {
       "2021-11-09 "
       "123456.789123456-012345.789123456[aBcDEfGHiJ.L_N/ABCbcdGfIJKLMN]",
       12, 34, 56, 789123456, "");
-  // TimeZoneUTCOffsetName
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[+12]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[+12:34]");
-  VerifyTemporalTimeStringTimeUndefined(isolate, "2021-11-09[+12:34:56]");
-  VerifyTemporalTimeStringTimeUndefined(isolate,
-                                        "2021-11-09[+12:34:56,789123456]");
-  VerifyTemporalTimeStringTimeUndefined(isolate,
-                                        "2021-11-09[+12:34:56.789123456]");
-  VerifyTemporalTimeStringTimeUndefined(isolate,
-                                        "2021-11-09[\u221200:34:56.789123456]");
 
   VerifyParseTemporalTimeStringSuccess(
       isolate, "2021-11-09 01:23:45.678912345Z", 1, 23, 45, 678912345, "");
 
-  VerifyParseTemporalTimeStringSuccess(isolate, "2021-03-11[u-ca=iso8601]",
-                                       kUndefined, kUndefined, kUndefined,
-                                       kUndefined, "iso8601");
-  VerifyParseTemporalTimeStringSuccess(
-      isolate, "2021-03-11[u-ca=abcdefgh-wxyzefg]", kUndefined, kUndefined,
-      kUndefined, kUndefined, "abcdefgh-wxyzefg");
-  VerifyParseTemporalTimeStringSuccess(
-      isolate, "2021-03-11[u-ca=abcdefgh-wxyzefg-ijklmnop]", kUndefined,
-      kUndefined, kUndefined, kUndefined, "abcdefgh-wxyzefg-ijklmnop");
   VerifyParseTemporalTimeStringSuccess(isolate, "2021-03-11T01[u-ca=iso8601]",
                                        1, kUndefined, kUndefined, kUndefined,
                                        "iso8601");
@@ -518,37 +463,20 @@ TEST(TemporalTimeStringSuccess) {
       12, 34, 56, 789000000, "abc");
 
   VerifyParseTemporalTimeStringSuccess(
-      isolate, "2021-03-11[+12:34:56,789123456][u-ca=abcdefgh-wxyzefg]",
-      kUndefined, kUndefined, kUndefined, kUndefined, "abcdefgh-wxyzefg");
-  VerifyParseTemporalTimeStringSuccess(
       isolate, "2021-03-11T23[+12:34:56,789123456][u-ca=abcdefgh-wxyzefg]", 23,
       kUndefined, kUndefined, kUndefined, "abcdefgh-wxyzefg");
-  VerifyParseTemporalTimeStringSuccess(
-      isolate,
-      "20210311[\u221200:34:56.789123456][u-ca=abcdefgh-wxyzefg-ijklmnop]",
-      kUndefined, kUndefined, kUndefined, kUndefined,
-      "abcdefgh-wxyzefg-ijklmnop");
   VerifyParseTemporalTimeStringSuccess(
       isolate,
       "20210311T22:11[\u221200:34:56.789123456][u-ca=abcdefgh-"
       "wxyzefg-ijklmnop]",
       22, 11, kUndefined, kUndefined, "abcdefgh-wxyzefg-ijklmnop");
-  VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-03[u-ca=abc]",
-                                       kUndefined, kUndefined, kUndefined,
-                                       kUndefined, "abc");
   VerifyParseTemporalTimeStringSuccess(isolate,
                                        "2021-11-03T23:45:12.345[u-ca=abc]", 23,
                                        45, 12, 345000000, "abc");
-  VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-03[u-ca=iso-8601]",
-                                       kUndefined, kUndefined, kUndefined,
-                                       kUndefined, "iso-8601");
   VerifyParseTemporalTimeStringSuccess(isolate,
                                        "2021-11-03 234527[u-ca=iso-8601]", 23,
                                        45, 27, kUndefined, "iso-8601");
 
-  VerifyParseTemporalTimeStringSuccess(isolate, "2021-11-03[u-ca=123456-789]",
-                                       kUndefined, kUndefined, kUndefined,
-                                       kUndefined, "123456-789");
   VerifyParseTemporalTimeStringSuccess(
       isolate, "2021-11-03t12[u-ca=123456-789]", 12, kUndefined, kUndefined,
       kUndefined, "123456-789");
@@ -604,6 +532,80 @@ TEST(TemporalTimeStringIllegal) {
   VERIFY_PARSE_FAIL(TemporalTimeString, "23:60:02.123456789");
   VERIFY_PARSE_FAIL(TemporalTimeString, "23:59:61.123456789");
   VERIFY_PARSE_FAIL(TemporalTimeString, "23:33:44.0000000000");
+
+  VERIFY_PARSE_FAIL(TemporalTimeString, "1900-12-31[Etc/GMT+2]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "1900-12-31[Etc/GMT-0]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "1900-12-31[Etc/GMT-0]");
+
+  // Date TimeZone
+  // DateExtendedYear
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+002021-11-03");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+000001-11-03");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+0020211103");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+0000011231");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+0000000101");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+0000000101");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+654321-11-03");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+999999-12-31");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "-654321-11-03");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "-999999-12-31");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "\u2212999999-12-31");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+6543211103");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "+9999991231");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "-6543211103");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "-9999991231");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "\u22129999991231");
+
+  // Date TimeZone
+  // Date TimeZoneOffsetRequired
+  // Date TimeZoneUTCOffset TimeZoneBracketedAnnotation_opt
+  // Date TimeZoneNumericUTCOffset
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09+11");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-12:03");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-1203");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-12:03:04");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-120304");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-12:03:04,987654321");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09-120304.987654321");
+
+  // Date UTCDesignator
+  // Date UTCDesignator
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09z");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09Z");
+
+  // Date TimeZoneNameRequired
+  // Date TimeZoneBracketedAnnotation
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT+01]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT-23]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT+23]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT-00]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT+01]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[Etc/GMT-23]");
+
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[ABCDEFGHIJKLMN]");
+  VERIFY_PARSE_FAIL(TemporalTimeString,
+                    "2021-11-09[ABCDEFGHIJKLMN/abcdefghijklmn/opeqrstuv]");
+  VERIFY_PARSE_FAIL(TemporalTimeString,
+                    "2021-11-09[aBcDEfGHiJ.L_N/ABC...G_..KLMN]");
+  VERIFY_PARSE_FAIL(TemporalTimeString,
+                    "2021-11-09[aBcDE-GHiJ.L_N/ABCbcdG-IJKLMN]");
+  // TimeZoneUTCOffsetName
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[+12]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[+12:34]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[+12:34:56]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[+12:34:56,789123456]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[+12:34:56.789123456]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-09[\u221200:34:56.789123456]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-03-11[u-ca=iso8601]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-03-11[u-ca=abcdefgh-wxyzefg]");
+  VERIFY_PARSE_FAIL(TemporalTimeString,
+                    "2021-03-11[u-ca=abcdefgh-wxyzefg-ijklmnop]");
+
+  VERIFY_PARSE_FAIL(TemporalTimeString,
+                    "2021-03-11[+12:34:56,789123456][u-ca=abcdefgh-wxyzefg]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-03[u-ca=abc]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-03[u-ca=iso-8601]");
+  VERIFY_PARSE_FAIL(TemporalTimeString, "2021-11-03[u-ca=123456-789]");
 }
 
 #define IMPL_DATE_TIME_STRING_SUCCESS(R)                                       \
@@ -767,7 +769,7 @@ TEST(TemporalTimeStringIllegal) {
                             9, 1, 23, 45, 891234567, "");                      \
     /* Date TimeZoneNameRequired */                                            \
     /* Date TimeZoneBracketedAnnotation */                                     \
-    VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT+01]", 2021, 11, 9,    \
+    VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT+1]", 2021, 11, 9,     \
                             kUndefined, kUndefined, kUndefined, kUndefined,    \
                             "");                                               \
     VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT-23]", 2021, 11, 9,    \
@@ -776,10 +778,10 @@ TEST(TemporalTimeStringIllegal) {
     VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT+23]", 2021, 11, 9,    \
                             kUndefined, kUndefined, kUndefined, kUndefined,    \
                             "");                                               \
-    VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT-00]", 2021, 11, 9,    \
+    VerifyParse##R##Success(isolate, "2021-11-09[Etc/GMT-0]", 2021, 11, 9,     \
                             kUndefined, kUndefined, kUndefined, kUndefined,    \
                             "");                                               \
-    VerifyParse##R##Success(isolate, "2021-11-09Z[Etc/GMT+01]", 2021, 11, 9,   \
+    VerifyParse##R##Success(isolate, "2021-11-09Z[Etc/GMT+1]", 2021, 11, 9,    \
                             kUndefined, kUndefined, kUndefined, kUndefined,    \
                             "");                                               \
     VerifyParse##R##Success(isolate, "2021-11-09z[Etc/GMT-23]", 2021, 11, 9,   \
@@ -1057,15 +1059,15 @@ TEST(TemporalYearMonthStringSuccess) {
       isolate, "20211109T012345,891234567Z", 2021, 11, 9, "");
   // Date TimeZoneNameRequired
   // Date TimeZoneBracketedAnnotation
-  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT+01]",
+  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT+1]",
                                             2021, 11, 9, "");
   VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT-23]",
                                             2021, 11, 9, "");
   VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT+23]",
                                             2021, 11, 9, "");
-  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT-00]",
+  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09[Etc/GMT-0]",
                                             2021, 11, 9, "");
-  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09Z[Etc/GMT+01]",
+  VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09Z[Etc/GMT+1]",
                                             2021, 11, 9, "");
   VerifyParseTemporalYearMonthStringSuccess(isolate, "2021-11-09z[Etc/GMT-23]",
                                             2021, 11, 9, "");
@@ -1323,15 +1325,15 @@ TEST(TemporalMonthDayStringSuccess) {
       isolate, "20211109T012345,891234567Z", 2021, 11, 9, "");
   // Date TimeZoneNameRequired
   // Date TimeZoneBracketedAnnotation
-  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT+01]",
+  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT+1]",
                                            2021, 11, 9, "");
   VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT-23]",
                                            2021, 11, 9, "");
   VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT+23]",
                                            2021, 11, 9, "");
-  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT-00]",
+  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09[Etc/GMT-0]",
                                            2021, 11, 9, "");
-  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09Z[Etc/GMT+01]",
+  VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09Z[Etc/GMT+1]",
                                            2021, 11, 9, "");
   VerifyParseTemporalMonthDayStringSuccess(isolate, "2021-11-09z[Etc/GMT-23]",
                                            2021, 11, 9, "");
@@ -1710,9 +1712,11 @@ void VerifyParseDurationSuccess(Isolate* isolate, const char* str, int64_t sign,
                                 int64_t minutes_fraction, int64_t whole_seconds,
                                 int64_t seconds_fraction) {
   Handle<String> input = CcTest::MakeString(str);
-  CheckDuration(*TemporalParser::ParseTemporalDurationString(isolate, input),
-                sign, years, months, weeks, days, whole_hours, hours_fraction,
-                whole_minutes, minutes_fraction, whole_seconds,
+  base::Optional<ParsedISO8601Duration> result =
+      TemporalParser::ParseTemporalDurationString(isolate, input);
+  CHECK(result.has_value());
+  CheckDuration(*result, sign, years, months, weeks, days, whole_hours,
+                hours_fraction, whole_minutes, minutes_fraction, whole_seconds,
                 seconds_fraction);
 }
 
@@ -1727,8 +1731,10 @@ void VerifyParseDurationSuccess(Isolate* isolate, const char* str,
 
 void VerifyParseDurationWithPositiveSign(Isolate* isolate, const char* str) {
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
+  base::Optional<ParsedISO8601Duration> result =
+      TemporalParser::ParseTemporalDurationString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Duration expected = *result;
   std::string with_sign("+");
   with_sign += str;
   VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
@@ -1738,8 +1744,10 @@ void VerifyParseDurationWithMinusSign(Isolate* isolate, const char* str) {
   std::string with_sign("-");
   with_sign += str;
   Handle<String> input = CcTest::MakeString(with_sign.c_str());
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
+  base::Optional<ParsedISO8601Duration> result =
+      TemporalParser::ParseTemporalDurationString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Duration expected = *result;
   with_sign = "\u2212";
   with_sign += str;
   VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
@@ -1751,8 +1759,10 @@ char asciitolower(char in) {
 
 void VerifyParseDurationWithLowerCase(Isolate* isolate, const char* str) {
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
+  base::Optional<ParsedISO8601Duration> result =
+      TemporalParser::ParseTemporalDurationString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Duration expected = *result;
   std::string lower(str);
   std::transform(lower.begin(), lower.end(), lower.begin(), asciitolower);
   VerifyParseDurationSuccess(isolate, lower.c_str(), expected);
@@ -1763,8 +1773,10 @@ void VerifyParseDurationWithComma(Isolate* isolate, const char* str) {
   std::string period(str);
   std::transform(period.begin(), period.end(), period.begin(), commatoperiod);
   Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
+  base::Optional<ParsedISO8601Duration> result =
+      TemporalParser::ParseTemporalDurationString(isolate, input);
+  CHECK(result.has_value());
+  ParsedISO8601Duration expected = *result;
   VerifyParseDurationSuccess(isolate, str, expected);
 }
 
@@ -2062,9 +2074,11 @@ void VerifyParseTimeZoneNumericUTCOffsetSuccess(
     Isolate* isolate, const char* str, int32_t tzuo_sign, int32_t tzuo_hour,
     int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond) {
   Handle<String> input = CcTest::MakeString(str);
-  CheckTimeZoneNumericUTCOffset(
-      *TemporalParser::ParseTimeZoneNumericUTCOffset(isolate, input), tzuo_sign,
-      tzuo_hour, tzuo_minute, tzuo_second, tzuo_nanosecond);
+  base::Optional<ParsedISO8601Result> result =
+      TemporalParser::ParseTimeZoneNumericUTCOffset(isolate, input);
+  CHECK(result.has_value());
+  CheckTimeZoneNumericUTCOffset(*result, tzuo_sign, tzuo_hour, tzuo_minute,
+                                tzuo_second, tzuo_nanosecond);
 }
 
 TEST(TimeZoneNumericUTCOffsetBasic) {
