@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b26df1d5_2bcfdfbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-11T10:56:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ef7d5b6ae3817e93e5acd1155701c0cc8ddc0a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acc56bd_27e9aa74",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-11T10:56:49Z",
+      "side": 1,
+      "message": "It looks like this could/should (in another cleanup CL) be merged with {Emit} above. And it should probably use ExtractPrefix / ExtractPrefixedOpcodeBytes internally, to avoid another special-casing here.",
+      "revId": "ef7d5b6ae3817e93e5acd1155701c0cc8ddc0a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ec2725f_168f0606",
         "filename": "test/mjsunit/wasm/wasm-module-builder.js",
         "patchSetId": 1
