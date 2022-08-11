@@ -158,10 +158,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool is_minor() { return is_minor_; }
 
-  void SetMinorWasRunning() { minor_was_running_ = true; }
-  bool GetMinorWasRunning() { return minor_was_running_; }
-  void ClearMinorWasRunning() { minor_was_running_ = false; }
-
  private:
   class IncrementalMarkingRootMarkingVisitor;
 
