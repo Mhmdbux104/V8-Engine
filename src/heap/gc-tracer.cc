@@ -455,6 +455,15 @@ void GCTracer::StopAtomicPause() {
   current_.state = Event::State::SWEEPING;
 }
 
+void GCTracer::CancelCycle(GarbageCollector collector) {
+  // Called if incremental MinorMC is interrupted by MajorMC on allocation
+  // failure.
+  current_.state = Event::State::NOT_RUNNING;
+  DCHECK(collector == GarbageCollector::MINOR_MARK_COMPACTOR);
+  DCHECK(IsConsistentWithCollector(collector));
+  FinalizeCurrentEvent();
+}
+
 void GCTracer::StopCycle(GarbageCollector collector) {
   DCHECK_EQ(Event::State::SWEEPING, current_.state);
   current_.state = Event::State::NOT_RUNNING;

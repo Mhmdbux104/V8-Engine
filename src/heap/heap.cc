@@ -36,6 +36,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles-inl.h"
 #include "src/heap/array-buffer-sweeper.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/code-range.h"
@@ -1778,8 +1779,6 @@ static GCType GetGCTypeFromGarbageCollector(GarbageCollector collector) {
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
-  bool run_again = false;
-
   if (V8_UNLIKELY(!deserialization_complete_)) {
     // During isolate initialization heap always grows. GC is only requested
     // if a new page allocation fails. In such a case we should crash with
@@ -1807,18 +1806,15 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
+  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
-      incremental_marking()->is_minor() &&
-      incremental_marking()->GetMinorWasRunning()) {
-    // TODO(v8:13012): The GetMinorWasRunning check will be an IsMarking check
-    // later, when MarkingBarriers are implemented.
-    collector_reason = "MinorMC must be finalized first";
-    collector = GarbageCollector::MINOR_MARK_COMPACTOR;
-    run_again = true;
+      incremental_marking()->IsMarking() && incremental_marking()->is_minor()) {
+    // MajorMC will be scheduled e.g. due to allocation failure. If minor
+    // incremental marking is running, we need to stop it and reset its state.
+    minor_mark_compact_collector()->ResetIncrementalMarking();
   }
 
-  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
   {
     GCCallbacksScope scope(this);
     // Temporary override any embedder stack state as callbacks may create
@@ -1849,11 +1845,6 @@ bool Heap::CollectGarbage(AllocationSpace space,
     DevToolsTraceEventScope devtools_trace_event_scope(
         this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
         GarbageCollectionReasonToString(gc_reason));
-
-    // Filter on-stack reference below this method.
-    isolate()
-        ->global_handles()
-        ->CleanupOnStackReferencesBelowCurrentStackPosition();
 
     if (collector == GarbageCollector::MARK_COMPACTOR && cpp_heap()) {
       // CppHeap needs a stack marker at the top of all entry points to allow
@@ -1995,19 +1986,6 @@ bool Heap::CollectGarbage(AllocationSpace space,
     if (!CanExpandOldGeneration(0)) {
       FatalProcessOutOfMemory("Reached heap limit");
     }
-  }
-
-  if (run_again) {
-    // MinorMC incremental marking was running, and MajorMC was supposed to be
-    // run by Heap::CollectGarbage (due to allocation failure). We first
-    // finalized MinorMC above, and in this branch we run the request MajorMC.
-    DCHECK(
-        !incremental_marking()
-             ->GetMinorWasRunning());  // TODO(v8:13012): The GetMinorWasRunning
-                                       // check will be replaced by an IsMarking
-                                       // check in the next CL.
-    AllowGarbageCollection allow_gc;
-    return CollectGarbage(space, gc_reason, gc_callback_flags);
   }
 
   return freed_global_handles > 0;
@@ -2285,12 +2263,8 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    if (!incremental_marking_->GetMinorWasRunning()) {
-      // If MinorMC incremental marking was running before, there is already an
-      // active GCTracer cycle. This will be removed by the next CL.
-      tracer()->StartCycle(collector, gc_reason, collector_reason,
-                           GCTracer::MarkingType::kAtomic);
-    }
+    tracer()->StartCycle(collector, gc_reason, collector_reason,
+                         GCTracer::MarkingType::kAtomic);
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
@@ -5150,10 +5124,7 @@ void Heap::IterateBuiltins(RootVisitor* v) {
   static_assert(Builtins::AllBuiltinsAreIsolateIndependent());
 }
 
-void Heap::IterateStackRoots(RootVisitor* v) {
-  isolate_->Iterate(v);
-  isolate_->global_handles()->IterateStrongStackRoots(v);
-}
+void Heap::IterateStackRoots(RootVisitor* v) { isolate_->Iterate(v); }
 
 namespace {
 size_t GlobalMemorySizeFromV8Size(size_t v8_size) {
@@ -5843,6 +5814,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   tracer_.reset(new GCTracer(this));
   array_buffer_sweeper_.reset(new ArrayBufferSweeper(this));
   gc_idle_time_handler_.reset(new GCIdleTimeHandler());
+  stack_ = std::make_unique<::heap::base::Stack>();
   memory_measurement_.reset(new MemoryMeasurement(isolate()));
   memory_reducer_.reset(new MemoryReducer(this));
   if (V8_UNLIKELY(TracingFlags::is_gc_stats_enabled())) {
@@ -6048,6 +6020,12 @@ const cppgc::EmbedderStackState* Heap::overriden_stack_state() const {
   return cpp_heap ? cpp_heap->override_stack_state() : nullptr;
 }
 
+void Heap::SetStackStart(void* stack_start) {
+  stack_->SetStackStart(stack_start);
+}
+
+::heap::base::Stack& Heap::stack() { return *stack_.get(); }
+
 void Heap::RegisterExternallyReferencedObject(Address* location) {
   GlobalHandles::MarkTraced(location);
   Object object(*location);
@@ -6173,6 +6151,7 @@ void Heap::TearDown() {
   concurrent_marking_.reset();
 
   gc_idle_time_handler_.reset();
+  stack_.reset();
   memory_measurement_.reset();
   allocation_tracker_for_debugging_.reset();
 
@@ -7464,7 +7443,8 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
     }
 
     if ((kModeMask & kDoMarking) &&
-        marking_barrier->MarkValue(object, value_heap_object)) {
+        marking_barrier->MarkValue(object, HeapObjectSlot(slot.address()),
+                                   value_heap_object)) {
       if (kModeMask & kDoEvacuationSlotRecording) {
         collector->RecordSlot(source_page, HeapObjectSlot(slot),
                               value_heap_object);
@@ -7640,8 +7620,6 @@ EmbedderStackStateScope::EmbedderStackStateScope(
   }
 
   local_tracer_->embedder_stack_state_ = stack_state;
-  if (EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers == stack_state)
-    local_tracer_->NotifyEmptyEmbedderStack();
 }
 
 // static
@@ -7657,8 +7635,6 @@ EmbedderStackStateScope::EmbedderStackStateScope(
     : local_tracer_(local_tracer),
       old_stack_state_(local_tracer_->embedder_stack_state_) {
   local_tracer_->embedder_stack_state_ = stack_state;
-  if (EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers == stack_state)
-    local_tracer_->NotifyEmptyEmbedderStack();
 }
 
 EmbedderStackStateScope::~EmbedderStackStateScope() {

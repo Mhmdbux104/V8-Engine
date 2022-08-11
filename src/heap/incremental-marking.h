@@ -38,6 +38,7 @@ enum class StepOrigin {
 enum class StepResult {
   kNoImmediateWork,
   kMoreWorkRemaining,
+  kWaitingForFinalization
 };
 
 class V8_EXPORT_PRIVATE IncrementalMarking final {
@@ -105,9 +106,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool IsMarking() const { return state() >= MARKING; }
   bool IsComplete() const { return state() == COMPLETE; }
 
-  bool CollectionRequested() const {
-    return collection_requested_via_stack_guard_;
-  }
+  bool CollectionRequested() const { return collection_requested_; }
 
   bool CanBeStarted() const;
 
@@ -143,6 +142,12 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool black_allocation() { return black_allocation_; }
 
+  void StartBlackAllocationForTesting() {
+    if (!black_allocation_) {
+      StartBlackAllocation();
+    }
+  }
+
   MarkingWorklists::Local* local_marking_worklists() const {
     return current_local_marking_worklists;
   }
@@ -157,10 +162,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void MarkRootsForTesting();
 
   bool is_minor() { return is_minor_; }
-
-  void SetMinorWasRunning() { minor_was_running_ = true; }
-  bool GetMinorWasRunning() { return minor_was_running_; }
-  void ClearMinorWasRunning() { minor_was_running_ = false; }
 
  private:
   class IncrementalMarkingRootMarkingVisitor;
@@ -213,10 +214,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   size_t ComputeStepSizeInBytes(StepOrigin step_origin);
 
   void TryMarkingComplete(StepOrigin step_origin);
-  void MarkingComplete();
-
-  bool ShouldWaitForTask();
-  bool TryInitializeTaskTimeout();
   base::EnumSet<SkipRoot> GetSkipRootSet();
   void MarkRoots();
 
@@ -249,6 +246,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   MarkingWorklists::Local* current_local_marking_worklists;
 
   double start_time_ms_ = 0.0;
+  double time_to_force_completion_ = 0.0;
   size_t initial_old_generation_size_ = 0;
   size_t old_generation_allocation_counter_ = 0;
   size_t bytes_marked_ = 0;
@@ -259,8 +257,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_ = 0;
 
-  bool minor_was_running_ = false;
-
   // Must use `SetState()` above to update `state_`.
   // Atomic since main thread can complete marking while a background thread's
   // slow allocation path will check whether incremental marking is currently
@@ -269,10 +265,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool is_compacting_ = false;
   bool black_allocation_ = false;
-
-  bool completion_task_scheduled_ = false;
-  double completion_task_timeout_ = 0.0;
-  bool collection_requested_via_stack_guard_ = false;
+  bool collection_requested_ = false;
   IncrementalMarkingJob incremental_marking_job_;
 
   Observer new_generation_observer_;

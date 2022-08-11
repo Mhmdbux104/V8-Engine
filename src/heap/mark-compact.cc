@@ -27,6 +27,7 @@
 #include "src/heap/evacuation-allocator-inl.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
+#include "src/heap/global-handle-marking-visitor.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/index-generator.h"
@@ -2081,6 +2082,20 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
         [this, custom_root_body_visitor](Isolate* client) {
           ProcessTopOptimizedFrame(custom_root_body_visitor, client);
         });
+  }
+
+  if (!heap_->cpp_heap() && heap_->local_embedder_heap_tracer()->InUse()) {
+    // Conservative global handle scanning is necessary for keeping
+    // v8::TracedReference alive from the stack. This is only needed when using
+    // `EmbedderHeapTracer` and not using `CppHeap`.
+    auto& stack = heap()->stack();
+    if (stack.stack_start() &&
+        heap_->local_embedder_heap_tracer()->embedder_stack_state() ==
+            cppgc::EmbedderStackState::kMayContainHeapPointers) {
+      GlobalHandleMarkingVisitor global_handles_marker(
+          *heap_, marking_state_, *local_marking_worklists_);
+      stack.IteratePointers(&global_handles_marker);
+    }
   }
 }
 
@@ -5467,6 +5482,45 @@ void MinorMarkCompactCollector::CleanupPromotedPages() {
   promoted_large_pages_.clear();
 }
 
+void MinorMarkCompactCollector::ResetIncrementalMarking() {
+  if (heap_->incremental_marking()->Stop()) {
+    DCHECK(IsMarkingIncrementally());
+    ClearIsMarkingIncrementally();
+    SafepointScope scope(heap_);
+    MarkingBarrier::PublishAll(heap_);
+    MarkingBarrier::DeactivateAll(heap_);
+    GlobalHandles::DisableMarkingBarrier(isolate());
+  }
+
+  // Clear new space marking
+  for (Page* page : *heap_->new_space()) {
+    non_atomic_marking_state()->ClearLiveness(page);
+    page->ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
+    page->ClearFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
+  }
+
+  // Clear new large object space marking
+  if (heap_->new_lo_space()) {
+    LargeObjectSpaceObjectIterator it(heap_->new_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      Marking::MarkWhite(non_atomic_marking_state()->MarkBitFrom(obj));
+      non_atomic_marking_state()->ClearLiveness(
+          MemoryChunk::FromHeapObject(obj));
+      MemoryChunk::FromHeapObject(obj)->ProgressBar().ResetIfEnabled();
+
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::INCREMENTAL_MARKING);
+      MemoryChunk::FromHeapObject(obj)->ClearFlag(
+          MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
+    }
+  }
+
+  marking_worklists()->Clear();
+  heap_->tracer()->CancelCycle(GarbageCollector::MINOR_MARK_COMPACTOR);
+
+  DCHECK(heap_->incremental_marking()->IsStopped());
+}
+
 void MinorMarkCompactCollector::VisitObject(HeapObject obj) {
   DCHECK(marking_state_.IsGrey(obj));
   main_marking_visitor_->Visit(obj.map(), obj);
@@ -5637,14 +5691,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 void MinorMarkCompactCollector::Prepare() {
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
-    if (!heap()->incremental_marking()->GetMinorWasRunning()) {
-      StartMarking();
-    } else {
-      heap()
-          ->incremental_marking()
-          ->ClearMinorWasRunning();  // This workaround will be removed in the
-                                     // next CL.
-    }
+    StartMarking();
   }
 }
 
@@ -6107,7 +6154,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   if (heap_->incremental_marking()->Stop()) {
     DCHECK(IsMarkingIncrementally());
     ClearIsMarkingIncrementally();
-    // TODO(v8:13012): MarkingBarrier::PublishAll(heap());
+    MarkingBarrier::PublishAll(heap());
     was_marked_incrementally = true;
   }
 
@@ -6133,7 +6180,8 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   }
 
   if (was_marked_incrementally) {
-    // TODO(v8:13012): Deactivate MarkingBarrier.
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 

@@ -239,7 +239,7 @@ Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
                                           size_t min_size) const {
   DCHECK_GE(end - start, min_size);
 
-  if (!allocation_info_.enabled()) {
+  if (!use_lab_) {
     // LABs are disabled, so we fit the requested area exactly.
     return start + min_size;
   }
@@ -267,17 +267,17 @@ Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
 }
 
 void SpaceWithLinearArea::DisableInlineAllocation() {
-  if (!allocation_info_.enabled()) return;
+  if (!use_lab_) return;
 
-  allocation_info_.SetEnabled(false);
+  use_lab_ = false;
   FreeLinearAllocationArea();
   UpdateInlineAllocationLimit(0);
 }
 
 void SpaceWithLinearArea::EnableInlineAllocation() {
-  if (allocation_info_.enabled()) return;
+  if (use_lab_) return;
 
-  allocation_info_.SetEnabled(true);
+  use_lab_ = true;
   AdvanceAllocationObservers();
   UpdateInlineAllocationLimit(0);
 }
