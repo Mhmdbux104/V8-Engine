@@ -22,6 +22,30 @@
       },
       "revId": "098f88b4b58d2b2a2bc4ce54b20d047c8ef0ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84ecd71_a999352b",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-11T10:30:23Z",
+      "side": 0,
+      "message": "We have multi-branch builders only on main console. Experimental factory does not even support the parameter and no experimental builder is multi-branch. We will need to reintroduce it when we want to be present once more in main console.",
+      "parentUuid": "ee8497ef_1082f5dc",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "098f88b4b58d2b2a2bc4ce54b20d047c8ef0ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
