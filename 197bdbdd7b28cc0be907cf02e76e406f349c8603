@@ -70,6 +70,24 @@
       "parentUuid": "c6d72078_d125e130",
       "revId": "197bdbdd7b28cc0be907cf02e76e406f349c8603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6836ab2d_0e3abeff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-11T21:35:29Z",
+      "side": 1,
+      "message": "So I\u0027ve been trying to understand the normative PRs that reached consensus in July. I was unfortunately out on the day that these were presented.\n\nPhilip Chimento tells me that https://github.com/tc39/proposal-temporal/pull/2284 reached consensus and will be merged after tests are written, and that PR removes the `NotAmbiguousWithMonthDay` productions and further simplifies the grammar.\n\nI think we should hold off on reviewing and landing this CL, wait for that PR to land, and sync up with the (hopefully) more simplified grammar. Frank, WDYT?",
+      "parentUuid": "95556273_61ebdea3",
+      "revId": "197bdbdd7b28cc0be907cf02e76e406f349c8603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
