@@ -53,7 +53,8 @@ class Isolate;
   /* Linear allocation areas for the heap's new and old space */              \
   V(kNewAllocationInfo, LinearAllocationArea::kSize, new_allocation_info)     \
   V(kOldAllocationInfo, LinearAllocationArea::kSize, old_allocation_info)     \
-  V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)
+  V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)                    \
+  V(kHasUnescapedSharedObjectsOffset, kUInt8Size, has_unescaped_shared_objects)
 
 #ifdef V8_COMPRESS_POINTERS
 #define ISOLATE_DATA_FIELDS_POINTER_COMPRESSION(V)            \
@@ -220,6 +221,12 @@ class IsolateData final {
   // Whether the SafeStackFrameIterator can successfully iterate the current
   // stack. Only valid values are 0 or 1.
   uint8_t stack_is_iterable_ = 1;
+
+  // Whether this isolate has allocated objects in the shared heap that has not
+  // yet escaped the local thread. This controls if the shared value
+  // barrier (Object::Share and CodeStubAssembler::SharedValueBarrier) emit a
+  // memory barrier. Only valid values are 0 or 1.
+  uint8_t has_unescaped_shared_objects_ = 0;
 
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with
