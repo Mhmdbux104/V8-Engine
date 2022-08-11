@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fa88ce_5ef391be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-11T10:28:31Z",
+      "side": 1,
+      "message": "PTAL.\nIt\u0027s smaller than it looks because the changes in test/* are very mechanical. Within test/, I recommend to start the review in wasm-module-builder.js.",
+      "revId": "ef7d5b6ae3817e93e5acd1155701c0cc8ddc0a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec2725f_168f0606",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-11T10:28:31Z",
+      "side": 1,
+      "message": "I have a follow-up patch that uses this where appropriate; for now I\u0027m just making it available.",
+      "range": {
+        "startLine": 473,
+        "startChar": 9,
+        "endLine": 473,
+        "endChar": 18
+      },
+      "revId": "ef7d5b6ae3817e93e5acd1155701c0cc8ddc0a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
