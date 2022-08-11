@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ed18f5_ad26678b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-11T01:29:28Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ve changed the approach for the allocator to track a bit on Isolate when shared allocations are made. Then, in the shared value barrier, which is the only point where unordered publishes may happen, that bit is test \u0026 cleared, and a barrier is performed if needed.",
+      "revId": "258c4c9fd018f8ad0a0450a518da1567a218da0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
