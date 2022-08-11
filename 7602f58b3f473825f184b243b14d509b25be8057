@@ -16,6 +16,24 @@
       "message": "I do not believe the original patch is worth reverting as I believe the regressions are due to PGO being disabled by this patch as explained here. https://bugs.chromium.org/p/v8/issues/detail?id\u003d10470\n\nPGO has since been turned off for now and so I do not believe reverting this patch will help regain this performance drop. Perhaps it would be worth pinpointing this reversion patch before submitting, otherwise this can be submitted and we can see if it improves performance, if not then I will resubmit the patch.",
       "revId": "7602f58b3f473825f184b243b14d509b25be8057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc771d9_043ffd78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-11T18:05:43Z",
+      "side": 1,
+      "message": "Thanks George for the info!\n\nI just talked to Igor about this, it\u0027s indeed very likely due to the PGO profile being outdated with this compiler change. The profiles were just cleared yesterday, so after the revert lands we will see what effect the change gives on Speedometer2 without the profiles.\n\nIn the original CL description you say:\n\"This change gives 0.3% for Speedometer on an A55 machine.\"\nDo you mean that the total time improved or regressed by 0.3%?",
+      "parentUuid": "b00c126f_ae4941e7",
+      "revId": "7602f58b3f473825f184b243b14d509b25be8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
