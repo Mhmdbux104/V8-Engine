@@ -34,6 +34,24 @@
       "parentUuid": "4298d8d7_6a7a4044",
       "revId": "fdf0ef68424bb4786cc35f1f9822f62e82069d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08110b26_d3758ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-11T09:48:09Z",
+      "side": 1,
+      "message": "I add `//test/unittests:unittests_sources` to no_check_targets like `//test/cctest:cctest_sources` to fix gn check error",
+      "parentUuid": "524a01d5_e367b39c",
+      "revId": "fdf0ef68424bb4786cc35f1f9822f62e82069d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
