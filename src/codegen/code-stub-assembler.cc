@@ -16025,10 +16025,11 @@ void CodeStubAssembler::SharedValueBarrier(
   // The fast paths should be kept in sync with Object::Share.
 
   TNode<Object> value = var_shared_value->value();
-  Label check_in_shared_heap(this), slow(this), skip_barrier(this), done(this);
+  Label check_in_shared_heap(this), slow(this), skip_barrier(this),
+      publish_barrier(this), done(this);
 
   // Fast path: Smis are trivially shared.
-  GotoIf(TaggedIsSmi(value), &done);
+  GotoIf(TaggedIsSmi(value), &publish_barrier);
   // Fast path: Shared memory features imply shared RO space, so RO objects are
   // trivially shared.
   CSA_DCHECK(this, BoolConstant(ReadOnlyHeap::IsReadOnlySpaceShared()));
@@ -16074,8 +16075,25 @@ void CodeStubAssembler::SharedValueBarrier(
                     IntPtrConstant(BasicMemoryChunk::READ_ONLY_HEAP |
                                    BasicMemoryChunk::IN_SHARED_HEAP)),
             IntPtrConstant(0)));
+    Goto(&publish_barrier);
+  }
+
+  BIND(&publish_barrier);
+#if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
+  {
+    // Keep this logic in sync with Isolate::SharedObjectsSafePublishGuard.
+    TNode<ExternalReference> has_unescaped_shared_objects_addr =
+        ExternalConstant(
+            ExternalReference::has_unescaped_shared_objects_address(isolate()));
+    TNode<Uint8T> has_unescaped_shared_objects =
+        Load<Uint8T>(has_unescaped_shared_objects_addr);
+    StoreNoWriteBarrier(MachineRepresentation::kWord8,
+                        has_unescaped_shared_objects_addr, Int32Constant(0));
+    GotoIfNot(has_unescaped_shared_objects, &done);
+    MemoryBarrier();
     Goto(&done);
   }
+#endif  // !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_IA32
 
   BIND(&done);
 }
