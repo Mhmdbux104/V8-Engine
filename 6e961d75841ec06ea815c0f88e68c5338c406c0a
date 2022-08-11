@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ac34e04_084e0bd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-11T10:02:32Z",
+      "side": 1,
+      "message": "Resolving following offline chat.",
+      "parentUuid": "4c93675d_6c1b113c",
+      "revId": "6e961d75841ec06ea815c0f88e68c5338c406c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6c78827c_b482e75b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
