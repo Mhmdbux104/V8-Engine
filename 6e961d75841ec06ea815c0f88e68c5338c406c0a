@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c93675d_6c1b113c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-11T09:22:58Z",
+      "side": 1,
+      "message": "That\u0027s not accurate. I wanted to submit this fix because the code already exists and it would make the next CL smaller. In the final state we would also update allocation sites during sweeping on new space pages.\nSo in the long run we would still be counting objects that survived a GC. Either they were promoted to old space and the memento remains intact but will never be used, or they remain in new space and the memento is swept.",
+      "parentUuid": "7c1ff748_ef75a81b",
+      "revId": "6e961d75841ec06ea815c0f88e68c5338c406c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6c78827c_b482e75b",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-11T08:34:56Z",
       "side": 1,
       "message": "Unrelated to this CL: Major MC promotes all of new space into old space, so it should never go into the NEW_TO_NEW code path. So when Minor MC doesn\u0027t use it either, could we remove this code path? That should help us to get rid of the template argument for this class and probably PromotePageInNewSpace as well.",
+      "revId": "6e961d75841ec06ea815c0f88e68c5338c406c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59832401_c30ae1c6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-11T09:22:58Z",
+      "side": 1,
+      "message": "That will be part of the cleanup CLs after everything else landed.",
+      "parentUuid": "6b6aa4f4_884096ab",
       "revId": "6e961d75841ec06ea815c0f88e68c5338c406c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
