@@ -16,6 +16,159 @@
       "message": "PTAL!",
       "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2911b0_16752cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "Sending partial comments now, will continue in ~1h.",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718aae5a_2b5d2fd9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "nit: GetArgument(int i) const;",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fd0100_3079d88e",
+        "filename": "src/maglev/maglev-graph-verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "nit: one line up and alpha-sorting would be preserved",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bdcd0df_685ab33f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "`input` can\u0027t be const?",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8010aed_0fde540c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "It might be better to explicitly pass a scratch reg to this function. Otherwise it\u0027s unexpected that the kScratchRegister contains the result after this call and must not be clobbered. The signature would also be more consistent on other arches, which don\u0027t all have a scratch reg.",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835d86ea_6bffb52f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "Instead of kScratchReg, why not request an addtl temp here?",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2224c098_e237ae7a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "nit: inline this below",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbee5558_632955f0",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "Same sorting nit here",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4efc5c_ea79dd7c",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T07:54:51Z",
+      "side": 1,
+      "message": "Please add a short note what\u0027s currently missing / blocking support.",
+      "revId": "d2469a542959731bea79d01488d51a2cc5d31011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
