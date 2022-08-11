@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374e9eee_c8c71ba0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T09:20:42Z",
+      "side": 1,
+      "message": "bytecode",
+      "revId": "76382f2a6e7bda36a7692dede80095a2c04925ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4f901d_e1770f94",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T09:20:42Z",
+      "side": 1,
+      "message": "What\u0027s the -1? Please comment, or add a helper function that\u0027s used here and above in SuspendGen (to tie the logic together).",
+      "revId": "76382f2a6e7bda36a7692dede80095a2c04925ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4241c7_d7ef0f9d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-11T09:20:42Z",
+      "side": 1,
+      "message": "`args` includes both params and registers? Please either add a comment or rename `args` to `parameters_and_registers`.",
+      "revId": "76382f2a6e7bda36a7692dede80095a2c04925ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
