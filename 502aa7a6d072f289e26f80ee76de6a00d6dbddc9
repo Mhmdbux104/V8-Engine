@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d10b59_b0071cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-11T15:38:59Z",
+      "side": 1,
+      "message": "@Jakob: Can you re-approve? My latest patchset dropped your +1.",
+      "revId": "502aa7a6d072f289e26f80ee76de6a00d6dbddc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
