@@ -335,6 +335,8 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     }
   }
 
+  Node* MemoryBarrier() { return AddNode(machine()->MemBarrier()); }
+
   // Arithmetic Operations.
   Node* WordAnd(Node* a, Node* b) {
     return AddNode(machine()->WordAnd(), a, b);

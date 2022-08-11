@@ -49,9 +49,14 @@ AllocationResult HeapAllocator::AllocateRawLargeInternal(
       return lo_space()->AllocateRaw(size_in_bytes);
     case AllocationType::kCode:
       return code_lo_space()->AllocateRaw(size_in_bytes);
-    case AllocationType::kSharedOld:
-      return shared_lo_space()->AllocateRawBackground(
+    case AllocationType::kSharedOld: {
+      AllocationResult result = shared_lo_space()->AllocateRawBackground(
           heap_->main_thread_local_heap(), size_in_bytes);
+      if (!result.IsFailure()) {
+        heap_->isolate()->set_has_unescaped_shared_objects();
+      }
+      return result;
+    }
     case AllocationType::kMap:
     case AllocationType::kReadOnly:
     case AllocationType::kSharedMap:
