@@ -184,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3462c8ac_1fc28f7b",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-11T01:25:16Z",
+      "side": 1,
+      "message": "Copy-pasting from our offline chat:\n\n- Only entries in the last N blocks of the table (the compaction area) should be compacted\n- When an entry in the compaction area is found during marking, we allocate a relocation entry for it (https://chromium-review.googlesource.com/c/v8/v8/+/3794645/10/src/sandbox/external-pointer-table-inl.h#201), which is just like any other entry except that it isn\u0027t really owned by anything. We write the address of the slot holding the Handle into that entry\n- Later when we finish the marking and do the sweeping of the table, we will find all these evacuation entries (because they have a unique pointer tag) and will resolve them by moving the original entry into the evacuation entry: https://chromium-review.googlesource.com/c/v8/v8/+/3794645/10/src/sandbox/external-pointer-table.cc#85\n\nThis is the path for successful compaction (TableCompactionOutcome::kSuccess). What can happen though is that during marking, the application allocates a lot of external pointer table entries. In that case, at some point we\u0027ll start allocating relocation entries inside the evacuation area. This doesn\u0027t make sense as it won\u0027t compact the table, so at that point we abort compaction (TableCompactionOutcome::kAbortedDuringMarking) (but all previously created relocation entries will still be resolved during sweeping, so some compaction will still happen). This should happen rarely because the freelist is sorted in ascending order and we only compact if the freelist is very long. But that’s why I’m recording that compaction outcome into UMA.",
+      "parentUuid": "e50b2778_c44de607",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "99915c5ae5d90d6215994efd71ef6d62c99bdea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "707ad3f3_1a3b2358",
