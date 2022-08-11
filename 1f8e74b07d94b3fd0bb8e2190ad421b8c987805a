@@ -63,6 +63,30 @@
       },
       "revId": "1f8e74b07d94b3fd0bb8e2190ad421b8c987805a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873a557d_4cd36631",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-11T11:56:25Z",
+      "side": 1,
+      "message": "With cctests -\u003e unittests in mind, I think the duplication would be better as we don\u0027t require more refactorings in production code later on.\n\nCould we move the cctests that use them right away to unittests, or is that too involved?",
+      "parentUuid": "f8086e2c_bedea1a4",
+      "range": {
+        "startLine": 1018,
+        "startChar": 28,
+        "endLine": 1018,
+        "endChar": 47
+      },
+      "revId": "1f8e74b07d94b3fd0bb8e2190ad421b8c987805a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
