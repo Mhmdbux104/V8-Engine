@@ -333,6 +333,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
     Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
     const DurationRecord& addend, const char* method_name);
 
+// #sec-temporal-addzoneddatetime
 V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
     Isolate* isolate, Handle<BigInt> eopch_nanoseconds,
     Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
@@ -353,10 +354,6 @@ struct NanosecondsToDaysResult {
 V8_WARN_UNUSED_RESULT Maybe<NanosecondsToDaysResult> NanosecondsToDays(
     Isolate* isolate, Handle<BigInt> nanoseconds,
     Handle<Object> relative_to_obj, const char* method_name);
-
-V8_WARN_UNUSED_RESULT Maybe<NanosecondsToDaysResult> NanosecondsToDays(
-    Isolate* isolate, double nanoseconds, Handle<Object> relative_to_obj,
-    const char* method_name);
 
 // #sec-temporal-interpretisodatetimeoffset
 enum class OffsetBehaviour { kOption, kExact, kWall };
@@ -413,9 +410,9 @@ AddTime(Isolate* isolate, const TimeRecordCommon& time,
         const TimeDurationRecord& addend);
 
 // #sec-temporal-totaldurationnanoseconds
-double TotalDurationNanoseconds(Isolate* isolate,
-                                const TimeDurationRecord& duration,
-                                double offset_shift);
+Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
+                                        const TimeDurationRecord& duration,
+                                        double offset_shift);
 
 // #sec-temporal-totemporaltimerecord
 Maybe<TimeRecordCommon> ToTemporalTimeRecord(
@@ -1012,6 +1009,27 @@ MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
     const DurationRecord& duration) {
   TEMPORAL_ENTER_FUNC();
+  // The abstract operation CreateTemporalDuration takes arguments years (an
+  // integer), months (an integer), weeks (an integer), days (an integer), hours
+  // (an integer), minutes (an integer), seconds (an integer), milliseconds (an
+  // integer), microseconds (an integer), and nanoseconds (an integer)
+  DCHECK_EQ(duration.years, std::floor(duration.years));
+  DCHECK_EQ(duration.months, std::floor(duration.months));
+  DCHECK_EQ(duration.weeks, std::floor(duration.weeks));
+  DCHECK_EQ(duration.time_duration.days,
+            std::floor(duration.time_duration.days));
+  DCHECK_EQ(duration.time_duration.hours,
+            std::floor(duration.time_duration.hours));
+  DCHECK_EQ(duration.time_duration.minutes,
+            std::floor(duration.time_duration.minutes));
+  DCHECK_EQ(duration.time_duration.seconds,
+            std::floor(duration.time_duration.seconds));
+  DCHECK_EQ(duration.time_duration.milliseconds,
+            std::floor(duration.time_duration.milliseconds));
+  DCHECK_EQ(duration.time_duration.microseconds,
+            std::floor(duration.time_duration.microseconds));
+  DCHECK_EQ(duration.time_duration.nanoseconds,
+            std::floor(duration.time_duration.nanoseconds));
   Factory* factory = isolate->factory();
   // 1. If ! IsValidDuration(years, months, weeks, days, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds) is false, throw a
@@ -1242,6 +1260,7 @@ DateTimeRecordCommon GetISOPartsFromEpoch(Isolate* isolate,
         BigInt::Add(isolate, remainder_ns, million).ToHandleChecked();
   }
 
+  bool lossless = false;
   // 2. Let epochMilliseconds be (epochNanoseconds − remainderNs) / 10^6.
   int64_t epoch_milliseconds =
       BigInt::Divide(isolate,
@@ -1249,7 +1268,9 @@ DateTimeRecordCommon GetISOPartsFromEpoch(Isolate* isolate,
                          .ToHandleChecked(),
                      million)
           .ToHandleChecked()
-          ->AsInt64();
+          ->AsInt64(&lossless);
+  DCHECK(lossless);
+
   int year = 0;
   int month = 0;
   int day = 0;
@@ -1288,7 +1309,9 @@ DateTimeRecordCommon GetISOPartsFromEpoch(Isolate* isolate,
   DCHECK_GE(result.time.millisecond, 0);
   DCHECK_LE(result.time.millisecond, 999);
   // 10. Let microsecond be floor(remainderNs / 1000) modulo 1000.
-  int64_t remainder = remainder_ns->AsInt64();
+  lossless = false;
+  int64_t remainder = remainder_ns->AsInt64(&lossless);
+  DCHECK(lossless);
   result.time.microsecond = (remainder / 1000) % 1000;
   DCHECK_GE(result.time.microsecond, 0);
   DCHECK_LE(result.time.microsecond, 999);
@@ -5013,12 +5036,14 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
                          method_name);
 }
 
+// #sec-temporal-balanceduration
 Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
                                           Handle<Object> relative_to_obj,
                                           const TimeDurationRecord& value,
                                           const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   TimeDurationRecord duration = value;
+  Handle<BigInt> nanoseconds;
 
   // 2. If Type(relativeTo) is Object and relativeTo has an
   // [[InitializedTemporalZonedDateTime]] internal slot, then
@@ -5038,138 +5063,18 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
         Nothing<TimeDurationRecord>());
     // b. Set nanoseconds to endNs − relativeTo.[[Nanoseconds]].
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, end_ns,
+        isolate, nanoseconds,
         BigInt::Subtract(isolate, end_ns,
                          handle(relative_to->nanoseconds(), isolate)),
         Nothing<TimeDurationRecord>());
-    duration.nanoseconds = end_ns->AsInt64();
     // 3. Else,
   } else {
     // a. Set nanoseconds to ℤ(! TotalDurationNanoseconds(days, hours, minutes,
     // seconds, milliseconds, microseconds, nanoseconds, 0)).
-    duration.nanoseconds = TotalDurationNanoseconds(isolate, duration, 0);
+    nanoseconds = TotalDurationNanoseconds(isolate, duration, 0);
   }
-  // 4. If largestUnit is one of "year", "month", "week", or "day", then
-  if (largest_unit == Unit::kYear || largest_unit == Unit::kMonth ||
-      largest_unit == Unit::kWeek || largest_unit == Unit::kDay) {
-    // a. Let result be ? NanosecondsToDays(nanoseconds, relativeTo).
-    NanosecondsToDaysResult result;
-    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, result,
-        NanosecondsToDays(isolate, duration.nanoseconds, relative_to_obj,
-                          method_name),
-        Nothing<TimeDurationRecord>());
-    duration.days = result.days;
-    // b. Set days to result.[[Days]].
-    // c. Set nanoseconds to result.[[Nanoseconds]].
-    duration.nanoseconds = result.nanoseconds;
-    // 5. Else,
-  } else {
-    // a. Set days to 0.
-    duration.days = 0;
-  }
-  // 6. Set hours, minutes, seconds, milliseconds, and microseconds to 0.
-  duration.hours = duration.minutes = duration.seconds = duration.milliseconds =
-      duration.microseconds = 0;
-  // 7. If nanoseconds < 0, let sign be −1; else, let sign be 1.
-  int32_t sign = (duration.nanoseconds < 0) ? -1 : 1;
-  // 8. Set nanoseconds to abs(nanoseconds).
-  duration.nanoseconds = std::abs(duration.nanoseconds);
-  // 9 If largestUnit is "year", "month", "week", "day", or "hour", then
-  switch (largest_unit) {
-    case Unit::kYear:
-    case Unit::kMonth:
-    case Unit::kWeek:
-    case Unit::kDay:
-    case Unit::kHour:
-      // a. Set microseconds to floor(nanoseconds / 1000).
-      duration.microseconds = std::floor(duration.nanoseconds / 1000);
-      // b. Set nanoseconds to nanoseconds modulo 1000.
-      duration.nanoseconds = modulo(duration.nanoseconds, 1000);
-      // c. Set milliseconds to floor(microseconds / 1000).
-      duration.milliseconds = std::floor(duration.microseconds / 1000);
-      // d. Set microseconds to microseconds modulo 1000.
-      duration.microseconds = modulo(duration.microseconds, 1000);
-      // e. Set seconds to floor(milliseconds / 1000).
-      duration.seconds = std::floor(duration.milliseconds / 1000);
-      // f. Set milliseconds to milliseconds modulo 1000.
-      duration.milliseconds = modulo(duration.milliseconds, 1000);
-      // g. Set minutes to floor(seconds, 60).
-      duration.minutes = std::floor(duration.seconds / 60);
-      // h. Set seconds to seconds modulo 60.
-      duration.seconds = modulo(duration.seconds, 60);
-      // i. Set hours to floor(minutes / 60).
-      duration.hours = std::floor(duration.minutes / 60);
-      // j. Set minutes to minutes modulo 60.
-      duration.minutes = modulo(duration.minutes, 60);
-      break;
-    // 10. Else if largestUnit is "minute", then
-    case Unit::kMinute:
-      // a. Set microseconds to floor(nanoseconds / 1000).
-      duration.microseconds = std::floor(duration.nanoseconds / 1000);
-      // b. Set nanoseconds to nanoseconds modulo 1000.
-      duration.nanoseconds = modulo(duration.nanoseconds, 1000);
-      // c. Set milliseconds to floor(microseconds / 1000).
-      duration.milliseconds = std::floor(duration.microseconds / 1000);
-      // d. Set microseconds to microseconds modulo 1000.
-      duration.microseconds = modulo(duration.microseconds, 1000);
-      // e. Set seconds to floor(milliseconds / 1000).
-      duration.seconds = std::floor(duration.milliseconds / 1000);
-      // f. Set milliseconds to milliseconds modulo 1000.
-      duration.milliseconds = modulo(duration.milliseconds, 1000);
-      // g. Set minutes to floor(seconds / 60).
-      duration.minutes = std::floor(duration.seconds / 60);
-      // h. Set seconds to seconds modulo 60.
-      duration.seconds = modulo(duration.seconds, 60);
-      break;
-    // 11. Else if largestUnit is "second", then
-    case Unit::kSecond:
-      // a. Set microseconds to floor(nanoseconds / 1000).
-      duration.microseconds = std::floor(duration.nanoseconds / 1000);
-      // b. Set nanoseconds to nanoseconds modulo 1000.
-      duration.nanoseconds = modulo(duration.nanoseconds, 1000);
-      // c. Set milliseconds to floor(microseconds / 1000).
-      duration.milliseconds = std::floor(duration.microseconds / 1000);
-      // d. Set microseconds to microseconds modulo 1000.
-      duration.microseconds = modulo(duration.microseconds, 1000);
-      // e. Set seconds to floor(milliseconds / 1000).
-      duration.seconds = std::floor(duration.milliseconds / 1000);
-      // f. Set milliseconds to milliseconds modulo 1000.
-      duration.milliseconds = modulo(duration.milliseconds, 1000);
-      break;
-    // 12. Else if largestUnit is "millisecond", then
-    case Unit::kMillisecond:
-      // a. Set microseconds to floor(nanoseconds / 1000).
-      duration.microseconds = std::floor(duration.nanoseconds / 1000);
-      // b. Set nanoseconds to nanoseconds modulo 1000.
-      duration.nanoseconds = modulo(duration.nanoseconds, 1000);
-      // c. Set milliseconds to floor(microseconds / 1000).
-      duration.milliseconds = std::floor(duration.microseconds / 1000);
-      // d. Set microseconds to microseconds modulo 1000.
-      duration.microseconds = modulo(duration.microseconds, 1000);
-      break;
-    // 13. Else if largestUnit is "microsecond", then
-    case Unit::kMicrosecond:
-      // a. Set microseconds to floor(nanoseconds / 1000).
-      duration.microseconds = std::floor(duration.nanoseconds / 1000);
-      // b. Set nanoseconds to nanoseconds modulo 1000.
-      duration.nanoseconds = modulo(duration.nanoseconds, 1000);
-      break;
-    // 15. Else,
-    case Unit::kNanosecond:
-      // a. Assert: largestUnit is "nanosecond".
-      break;
-    case Unit::kAuto:
-    case Unit::kNotPresent:
-      UNREACHABLE();
-  }
-  // 15. Return ? CreateTimeDurationRecord(days, hours × sign, minutes × sign,
-  // seconds × sign, milliseconds × sign, microseconds × sign, nanoseconds ×
-  // sign).
-  return TimeDurationRecord::Create(
-      isolate, duration.days, duration.hours * sign, duration.minutes * sign,
-      duration.seconds * sign, duration.milliseconds * sign,
-      duration.microseconds * sign, duration.nanoseconds * sign);
+
+  return BalanceDuration(isolate, largest_unit, nanoseconds, method_name);
 }
 // #sec-temporal-balanceduration
 // The special case that the nanoseconds is very large and the rest are 0.
@@ -5177,7 +5082,6 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
                                           Handle<BigInt> nanoseconds,
                                           const char* method_name) {
   TEMPORAL_ENTER_FUNC();
-
   // This version has no relativeTo passed in so we skip step 1-3.
   double days = 0;
   // 4. If largestUnit is one of "year", "month", "week", or "day", then
@@ -5190,8 +5094,8 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
         NanosecondsToDays(isolate, nanoseconds,
                           isolate->factory()->undefined_value(), method_name),
         Nothing<TimeDurationRecord>());
-    days = result.days;
     // b. Set days to result.[[Days]].
+    days = result.days;
     // c. Set nanoseconds to result.[[Nanoseconds]].
     nanoseconds = BigInt::FromInt64(isolate, result.nanoseconds);
     // 5. Else,
@@ -5452,72 +5356,67 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
 
 // #sec-temporal-nanosecondstodays
 Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
-                                                 double nanoseconds,
-                                                 Handle<Object> relative_to_obj,
-                                                 const char* method_name) {
-  return NanosecondsToDays(isolate, BigInt::FromInt64(isolate, nanoseconds),
-                           relative_to_obj, method_name);
-}
-
-Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
                                                  Handle<BigInt> nanoseconds,
                                                  Handle<Object> relative_to_obj,
                                                  const char* method_name) {
   TEMPORAL_ENTER_FUNC();
-
-  // 1. Assert: Type(nanoseconds) is BigInt.
-  // 2. Set nanoseconds to ℝ(nanoseconds).
-  // 3. Let sign be ! ℝ(Sign(𝔽(nanoseconds))).
-  ComparisonResult compare_result =
-      BigInt::CompareToBigInt(nanoseconds, BigInt::FromInt64(isolate, 0));
-  double sign = CompareResultToSign(compare_result);
-  // 4. Let dayLengthNs be 8.64 × 10^13.
+  // 1. Let dayLengthNs be nsPerDay.
   Handle<BigInt> day_length_ns = BigInt::FromInt64(isolate, 86400000000000LLU);
-  // 5. If sign is 0, then
-  if (sign == 0) {
-    // a. Return the new Record { [[Days]]: 0, [[Nanoseconds]]: 0,
-    // [[DayLength]]: dayLengthNs }.
-    NanosecondsToDaysResult result({0, 0, day_length_ns->AsInt64()});
-    return Just(result);
+  // 2. If nanoseconds = 0, then
+  ComparisonResult compare_result = BigInt::CompareToDouble(nanoseconds, 0);
+  if (ComparisonResult::kEqual == compare_result) {
+    // a. Return the Record { [[Days]]: 0, [[Nanoseconds]]: 0, [[DayLength]]:
+    // dayLengthNs }.
+    return Just(NanosecondsToDaysResult({0, 0, 86400000000000}));
   }
-  // 6. If Type(relativeTo) is not Object or relativeTo does not have an
+  // 3. If nanoseconds < 0, let sign be -1; else, let sign be 1.
+  double sign = compare_result == ComparisonResult::kLessThan ? -1 : 1;
+
+  // 4. If Type(relativeTo) is not Object or relativeTo does not have an
   // [[InitializedTemporalZonedDateTime]] internal slot, then
   if (!relative_to_obj->IsJSTemporalZonedDateTime()) {
-    // Return the Record {
-    // [[Days]]: the integral part of nanoseconds / dayLengthNs,
-    // [[Nanoseconds]]: (abs(nanoseconds) modulo dayLengthNs) × sign,
-    // [[DayLength]]: dayLengthNs }.
+    // a. Return the Record { [[Days]]: RoundTowardsZero(nanoseconds /
+    // dayLengthNs), [[Nanoseconds]]: (abs(nanoseconds) modulo dayLengthNs) ×
+    // sign, [[DayLength]]: dayLengthNs }.
+    if (ComparisonResult::kLessThan == compare_result) {
+      nanoseconds = BigInt::UnaryMinus(isolate, nanoseconds);
+    }
     Handle<BigInt> days_bigint;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, days_bigint,
         BigInt::Divide(isolate, nanoseconds, day_length_ns),
         Nothing<NanosecondsToDaysResult>());
-
-    if (sign < 0) {
-      nanoseconds = BigInt::UnaryMinus(isolate, nanoseconds);
-    }
-
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, nanoseconds,
         BigInt::Remainder(isolate, nanoseconds, day_length_ns),
         Nothing<NanosecondsToDaysResult>());
-    NanosecondsToDaysResult result(
-        {static_cast<double>(days_bigint->AsInt64()),
-         static_cast<double>(nanoseconds->AsInt64() * sign),
-         day_length_ns->AsInt64()});
-    return Just(result);
+    if (ComparisonResult::kLessThan == compare_result) {
+      days_bigint = BigInt::UnaryMinus(isolate, days_bigint);
+      nanoseconds = BigInt::UnaryMinus(isolate, nanoseconds);
+    }
+    bool lossless = false;
+    int64_t days_int64 = days_bigint->AsInt64(&lossless);
+    DCHECK(lossless);
+    DCHECK_LE(days_int64, kMaxSafeIntegerUint64);
+    lossless = false;
+    int64_t nanoseconds_int64 = nanoseconds->AsInt64(&lossless);
+    DCHECK(lossless);
+    DCHECK_LE(nanoseconds_int64, kMaxSafeIntegerUint64);
+    return Just(NanosecondsToDaysResult({static_cast<double>(days_int64),
+                                         static_cast<double>(nanoseconds_int64),
+                                         86400000000000}));
   }
   Handle<JSTemporalZonedDateTime> relative_to =
       Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
-  // 7. Let startNs be ℝ(relativeTo.[[Nanoseconds]]).
+  // 5. Let startNs be ℝ(relativeTo.[[Nanoseconds]]).
   Handle<BigInt> start_ns = handle(relative_to->nanoseconds(), isolate);
-  // 8. Let startInstant be ! CreateTemporalInstant(ℤ(sartNs)).
+  // 6. Let startInstant be ! CreateTemporalInstant(ℤ(sartNs)).
   Handle<JSTemporalInstant> start_instant =
       temporal::CreateTemporalInstant(
           isolate, handle(relative_to->nanoseconds(), isolate))
           .ToHandleChecked();
 
-  // 9. Let startDateTime be ?
+  // 7. Let startDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(relativeTo.[[TimeZone]],
   // startInstant, relativeTo.[[Calendar]]).
   Handle<JSReceiver> time_zone =
@@ -5531,16 +5430,24 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
           isolate, time_zone, start_instant, calendar, method_name),
       Nothing<NanosecondsToDaysResult>());
 
-  // 10. Let endNs be startNs + nanoseconds.
+  // 8. Let endNs be startNs + nanoseconds.
   Handle<BigInt> end_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, end_ns,
                                    BigInt::Add(isolate, start_ns, nanoseconds),
                                    Nothing<NanosecondsToDaysResult>());
 
-  // 11. Let endInstant be ! CreateTemporalInstant(ℤ(endNs)).
+  // 9. If ! IsValidEpochNanoseconds(ℤ(endNs)) is false, throw a RangeError
+  // exception.
+  if (!IsValidEpochNanoseconds(isolate, end_ns)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                                 Nothing<NanosecondsToDaysResult>());
+  }
+
+  // 10. Let endInstant be ! CreateTemporalInstant(ℤ(endNs)).
   Handle<JSTemporalInstant> end_instant =
       temporal::CreateTemporalInstant(isolate, end_ns).ToHandleChecked();
-  // 12. Let endDateTime be ?
+  // 11. Let endDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(relativeTo.[[TimeZone]],
   // endInstant, relativeTo.[[Calendar]]).
   Handle<JSTemporalPlainDateTime> end_date_time;
@@ -5550,7 +5457,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
           isolate, time_zone, end_instant, calendar, method_name),
       Nothing<NanosecondsToDaysResult>());
 
-  // 13. Let dateDifference be ?
+  // 12. Let dateDifference be ?
   // DifferenceISODateTime(startDateTime.[[ISOYear]],
   // startDateTime.[[ISOMonth]], startDateTime.[[ISODay]],
   // startDateTime.[[ISOHour]], startDateTime.[[ISOMinute]],
@@ -5580,10 +5487,10 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
           calendar, Unit::kDay, relative_to, method_name),
       Nothing<NanosecondsToDaysResult>());
 
-  // 14. Let days be dateDifference.[[Days]].
+  // 13. Let days be dateDifference.[[Days]].
   double days = date_difference.time_duration.days;
 
-  // 15. Let intermediateNs be ℝ(? AddZonedDateTime(ℤ(startNs),
+  // 14. Let intermediateNs be ℝ(? AddZonedDateTime(ℤ(startNs),
   // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], 0, 0, 0, days, 0, 0, 0,
   // 0, 0, 0)).
   Handle<BigInt> intermediate_ns;
@@ -5593,7 +5500,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
                        {0, 0, 0, {days, 0, 0, 0, 0, 0, 0}}, method_name),
       Nothing<NanosecondsToDaysResult>());
 
-  // 16. If sign is 1, then
+  // 15. If sign is 1, then
   if (sign == 1) {
     // a. Repeat, while days > 0 and intermediateNs > endNs,
     while (days > 0 && BigInt::CompareToBigInt(intermediate_ns, end_ns) ==
@@ -5611,15 +5518,15 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
     }
   }
 
-  // 17. Set nanoseconds to endNs − intermediateNs.
+  // 16. Set nanoseconds to endNs − intermediateNs.
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, nanoseconds, BigInt::Subtract(isolate, end_ns, intermediate_ns),
       Nothing<NanosecondsToDaysResult>());
 
-  // 18. Let done be false.
+  // 17. Let done be false.
   bool done = false;
 
-  // 19. Repeat, while done is false,
+  // 18. Repeat, while done is false,
   while (!done) {
     // a. Let oneDayFartherNs be ℝ(? AddZonedDateTime(ℤ(intermediateNs),
     // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], 0, 0, 0, sign, 0, 0, 0,
@@ -5632,7 +5539,6 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
         Nothing<NanosecondsToDaysResult>());
 
     // b. Set dayLengthNs to oneDayFartherNs − intermediateNs.
-    Handle<BigInt> day_length_ns;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, day_length_ns,
         BigInt::Subtract(isolate, one_day_farther_ns, intermediate_ns),
@@ -5661,9 +5567,14 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
 
   // 20. Return the new Record { [[Days]]: days, [[Nanoseconds]]: nanoseconds,
   // [[DayLength]]: abs(dayLengthNs) }.
-  NanosecondsToDaysResult result({days,
-                                  static_cast<double>(nanoseconds->AsInt64()),
-                                  std::abs(day_length_ns->AsInt64())});
+  bool lossless = false;
+  int64_t nanoseconds_int64 = nanoseconds->AsInt64(&lossless);
+  DCHECK(lossless);
+  DCHECK_LE(nanoseconds_int64, kMaxSafeIntegerUint64);
+  lossless = false;
+  NanosecondsToDaysResult result({days, static_cast<double>(nanoseconds_int64),
+                                  std::abs(day_length_ns->AsInt64(&lossless))});
+  DCHECK(lossless);
   return Just(result);
 }
 
@@ -6235,38 +6146,78 @@ DateTimeRecordCommon AddTime(Isolate* isolate, const TimeRecordCommon& time,
 }
 
 // #sec-temporal-totaldurationnanoseconds
-double TotalDurationNanoseconds(Isolate* isolate,
-                                const TimeDurationRecord& value,
-                                double offset_shift) {
+Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
+                                        const TimeDurationRecord& value,
+                                        double offset_shift) {
   TEMPORAL_ENTER_FUNC();
 
   TimeDurationRecord duration(value);
+
+  Handle<BigInt> nanoseconds =
+      BigInt::FromNumber(isolate,
+                         isolate->factory()->NewNumber(value.nanoseconds))
+          .ToHandleChecked();
 
   // 1. Assert: offsetShift is an integer.
   // 2. Set nanoseconds to ℝ(nanoseconds).
   // 3. If days ≠ 0, then
   if (duration.days != 0) {
     // a. Set nanoseconds to nanoseconds − offsetShift.
-    duration.nanoseconds -= offset_shift;
+    nanoseconds = BigInt::Subtract(
+                      isolate, nanoseconds,
+                      BigInt::FromNumber(
+                          isolate, isolate->factory()->NewNumber(offset_shift))
+                          .ToHandleChecked())
+                      .ToHandleChecked();
   }
 
+  Handle<BigInt> thousand = BigInt::FromInt64(isolate, 1000);
+  Handle<BigInt> sixty = BigInt::FromInt64(isolate, 60);
+  Handle<BigInt> twentyfour = BigInt::FromInt64(isolate, 24);
   // 4. Set hours to ℝ(hours) + ℝ(days) × 24.
-  duration.hours += duration.days * 24;
+
+  Handle<BigInt> x =
+      BigInt::FromNumber(isolate, isolate->factory()->NewNumber(value.days))
+          .ToHandleChecked();
+  x = BigInt::Multiply(isolate, twentyfour, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x,
+                  BigInt::FromNumber(isolate,
+                                     isolate->factory()->NewNumber(value.hours))
+                      .ToHandleChecked())
+          .ToHandleChecked();
 
   // 5. Set minutes to ℝ(minutes) + hours × 60.
-  duration.minutes += duration.hours * 60;
-
+  x = BigInt::Multiply(isolate, sixty, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x,
+                  BigInt::FromNumber(
+                      isolate, isolate->factory()->NewNumber(value.minutes))
+                      .ToHandleChecked())
+          .ToHandleChecked();
   // 6. Set seconds to ℝ(seconds) + minutes × 60.
-  duration.seconds += duration.minutes * 60;
-
+  x = BigInt::Multiply(isolate, sixty, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x,
+                  BigInt::FromNumber(
+                      isolate, isolate->factory()->NewNumber(value.seconds))
+                      .ToHandleChecked())
+          .ToHandleChecked();
   // 7. Set milliseconds to ℝ(milliseconds) + seconds × 1000.
-  duration.milliseconds += duration.seconds * 1000;
-
+  x = BigInt::Multiply(isolate, thousand, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x,
+                  BigInt::FromNumber(isolate, isolate->factory()->NewNumber(
+                                                  value.milliseconds))
+                      .ToHandleChecked())
+          .ToHandleChecked();
   // 8. Set microseconds to ℝ(microseconds) + milliseconds × 1000.
-  duration.microseconds += duration.milliseconds * 1000;
-
+  x = BigInt::Multiply(isolate, thousand, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x,
+                  BigInt::FromNumber(isolate, isolate->factory()->NewNumber(
+                                                  value.microseconds))
+                      .ToHandleChecked())
+          .ToHandleChecked();
   // 9. Return nanoseconds + microseconds × 1000.
-  return duration.nanoseconds + duration.microseconds * 1000;
+  x = BigInt::Multiply(isolate, thousand, x).ToHandleChecked();
+  x = BigInt::Add(isolate, x, nanoseconds).ToHandleChecked();
+  return x;
 }
 
 Maybe<DateRecordCommon> RegulateISODate(Isolate* isolate, ShowOverflow overflow,
@@ -6493,15 +6444,12 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
       Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 2. Let timeRemainderNs be ! TotalDurationNanoseconds(0, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds, 0).
-  Handle<BigInt> time_remainder_ns = BigInt::FromInt64(
+  Handle<BigInt> time_remainder_ns = TotalDurationNanoseconds(
       isolate,
-      static_cast<int64_t>(TotalDurationNanoseconds(
-          isolate,
-          {0, duration.time_duration.hours, duration.time_duration.minutes,
-           duration.time_duration.seconds, duration.time_duration.milliseconds,
-           duration.time_duration.microseconds,
-           duration.time_duration.nanoseconds},
-          0)));
+      {0, duration.time_duration.hours, duration.time_duration.minutes,
+       duration.time_duration.seconds, duration.time_duration.milliseconds,
+       duration.time_duration.microseconds, duration.time_duration.nanoseconds},
+      0);
 
   ComparisonResult compare = BigInt::CompareToDouble(time_remainder_ns, 0.0);
   double direction;
@@ -7232,7 +7180,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
   // 9. Let ns1 be ! TotalDurationNanoseconds(days1, one.[[Hours]],
   // one.[[Minutes]], one.[[Seconds]], one.[[Milliseconds]],
   // one.[[Microseconds]], one.[[Nanoseconds]], shift1).
-  double ns1 = TotalDurationNanoseconds(
+  Handle<BigInt> ns1 = TotalDurationNanoseconds(
       isolate,
       {days1, one->hours().Number(), one->minutes().Number(),
        one->seconds().Number(), one->milliseconds().Number(),
@@ -7241,19 +7189,23 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
   // 10. Let ns2 be ! TotalDurationNanoseconds(days2, two.[[Hours]],
   // two.[[Minutes]], two.[[Seconds]], two.[[Milliseconds]],
   // two.[[Microseconds]], two.[[Nanoseconds]], shift2).
-  double ns2 = TotalDurationNanoseconds(
+  Handle<BigInt> ns2 = TotalDurationNanoseconds(
       isolate,
       {days2, two->hours().Number(), two->minutes().Number(),
        two->seconds().Number(), two->milliseconds().Number(),
        two->microseconds().Number(), two->nanoseconds().Number()},
       shift2);
-  int result = 0;
-  // 11. If ns1 > ns2, return 1𝔽.
-  if (ns1 > ns2) result = 1;
-  // 12. If ns1 < ns2, return -1𝔽.
-  if (ns1 < ns2) result = -1;
-  // 13. Return +0𝔽.
-  return handle(Smi::FromInt(result), isolate);
+  switch (BigInt::CompareToBigInt(ns1, ns2)) {
+    // 11. If ns1 > ns2, return 1𝔽.
+    case ComparisonResult::kGreaterThan:
+      return handle(Smi::FromInt(1), isolate);
+    // 12. If ns1 < ns2, return -1𝔽.
+    case ComparisonResult::kLessThan:
+      return handle(Smi::FromInt(-1), isolate);
+    // 13. Return +0𝔽.
+    default:
+      return handle(Smi::FromInt(0), isolate);
+  }
 }
 
 // #sec-temporal.duration.from
@@ -8043,7 +7995,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     }
 
     // l. If offsetString is undefined, then
-    if (offset_string_obj->IsUndefined()) {
+    if (offset_string_obj.is_null() || offset_string_obj->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -8105,7 +8057,8 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
       // i. Set offsetBehaviour to exact.
       offset_behaviour = OffsetBehaviour::kExact;
       // g. Else if offsetString is undefined, then
-    } else if (offset_string_obj->IsUndefined()) {
+    } else if (offset_string_obj.is_null() ||
+               offset_string_obj->IsUndefined()) {
       // i. Set offsetBehaviour to wall.
       offset_behaviour = OffsetBehaviour::kWall;
     }
@@ -8296,17 +8249,6 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
                             date_difference.weeks, time_difference})
                   .ToChecked());
 }
-
-// #sec-temporal-roundtemporalinstant
-Handle<BigInt> RoundTemporalInstant(Isolate* isolate, Handle<BigInt> ns,
-                                    int64_t increment, Unit unit,
-                                    RoundingMode rounding_mode);
-
-// #sec-temporal-differenceinstant
-Handle<BigInt> DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
-                                 Handle<BigInt> ns2, double rounding_increment,
-                                 Unit smallest_unit,
-                                 RoundingMode rounding_mode);
 
 Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
                                   const DurationRecord& dur2,
@@ -8766,7 +8708,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     // seconds, milliseconds, microseconds, nanoseconds, 0).
     TimeDurationRecord time_duration = duration.time_duration;
     time_duration.days = 0;
-    result.record.time_duration.nanoseconds =
+    Handle<BigInt> nanoseconds =
         TotalDurationNanoseconds(isolate, time_duration, 0);
 
     // b. Let intermediate be undefined.
@@ -8791,15 +8733,15 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     NanosecondsToDaysResult to_days_result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, to_days_result,
-        NanosecondsToDays(isolate, duration.time_duration.nanoseconds,
-                          intermediate, method_name),
+        NanosecondsToDays(isolate, nanoseconds, intermediate, method_name),
         Nothing<DurationRecordWithRemainder>());
 
     // e. Set days to days + result.[[Days]] + result.[[Nanoseconds]] /
     // result.[[DayLength]].
     result.record.time_duration.days +=
         to_days_result.days +
-        to_days_result.nanoseconds / to_days_result.day_length;
+        // https://github.com/tc39/proposal-temporal/issues/2366
+        std::round(to_days_result.nanoseconds / to_days_result.day_length);
 
     // f. Set hours, minutes, seconds, milliseconds, microseconds, and
     // nanoseconds to 0.
@@ -9968,19 +9910,22 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
       Handle<JSTemporalPlainDate>());
 
-  // 8. Let balanceResult be ! BalanceDuration(duration.[[Days]],
+  // 8. Let balanceResult be ? BalanceDuration(duration.[[Days]],
   // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
   // duration.[[Milliseconds]], duration.[[Microseconds]],
   // duration.[[Nanoseconds]], "day").
-  TimeDurationRecord balance_result =
+  TimeDurationRecord balance_result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, balance_result,
       BalanceDuration(
           isolate, Unit::kDay,
           {duration->days().Number(), duration->hours().Number(),
            duration->minutes().Number(), duration->seconds().Number(),
            duration->milliseconds().Number(), duration->microseconds().Number(),
            duration->nanoseconds().Number()},
-          method_name)
-          .ToChecked();
+          method_name),
+      Handle<JSTemporalPlainDate>());
+
   DateRecordCommon result;
   // If calendar.[[Identifier]] is "iso8601", then
   if (calendar->calendar_index() == 0) {
@@ -12969,6 +12914,141 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
       options, "Temporal.PlainDateTime.prototype.subtract");
 }
 
+namespace {
+
+// #sec-temporal-differencetemporalplaindatetime
+MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
+    Isolate* isolate, TimePreposition operation,
+    Handle<JSTemporalPlainDateTime> date_time, Handle<Object> other_obj,
+    Handle<Object> options, const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
+  double sign = operation == TimePreposition::kSince ? -1 : 1;
+  // 2. Set other to ? ToTemporalDateTime(other).
+  Handle<JSTemporalPlainDateTime> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other, ToTemporalDateTime(isolate, other_obj, method_name),
+      JSTemporalDuration);
+  // 3. If ? CalendarEquals(dateTime.[[Calendar]], other.[[Calendar]]) is false,
+  // throw a RangeError exception.
+  bool calendar_equals;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, calendar_equals,
+      CalendarEqualsBool(isolate, handle(date_time->calendar(), isolate),
+                         handle(other->calendar(), isolate)),
+      Handle<JSTemporalDuration>());
+  if (!calendar_equals) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                    JSTemporalDuration);
+  }
+  // 4. Let settings be ? GetDifferenceSettings(operation, options, datetime, «
+  // », "nanosecond", "day").
+  DifferenceSettings settings;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, settings,
+      GetDifferenceSettings(isolate, operation, options, UnitGroup::kDateTime,
+                            DisallowedUnitsInDifferenceSettings::kNone,
+                            Unit::kNanosecond, Unit::kDay, method_name),
+      Handle<JSTemporalDuration>());
+  // 5. Let diff be ? DifferenceISODateTime(dateTime.[[ISOYear]],
+  // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]], other.[[ISOYear]], other.[[ISOMonth]],
+  // other.[[ISODay]], other.[[ISOHour]], other.[[ISOMinute]],
+  // other.[[ISOSecond]], other.[[ISOMillisecond]], other.[[ISOMicrosecond]],
+  // other.[[ISONanosecond]], dateTime.[[Calendar]], settings.[[LargestUnit]],
+  // settings.[[Options]]).
+  DurationRecord diff;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, diff,
+      DifferenceISODateTime(
+          isolate,
+          {{date_time->iso_year(), date_time->iso_month(),
+            date_time->iso_day()},
+           {date_time->iso_hour(), date_time->iso_minute(),
+            date_time->iso_second(), date_time->iso_millisecond(),
+            date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+          {{other->iso_year(), other->iso_month(), other->iso_day()},
+           {other->iso_hour(), other->iso_minute(), other->iso_second(),
+            other->iso_millisecond(), other->iso_microsecond(),
+            other->iso_nanosecond()}},
+          handle(date_time->calendar(), isolate), settings.largest_unit,
+          settings.options, method_name),
+      Handle<JSTemporalDuration>());
+  // 6. Let relativeTo be ! CreateTemporalDate(dateTime.[[ISOYear]],
+  // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[Calendar]]).
+  Handle<JSTemporalPlainDate> relative_to;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, relative_to,
+      CreateTemporalDate(
+          isolate,
+          {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
+          handle(date_time->calendar(), isolate)),
+      Handle<JSTemporalDuration>());
+  // 7. Let roundResult be (? RoundDuration(diff.[[Years]], diff.[[Months]],
+  // diff.[[Weeks]], diff.[[Days]], diff.[[Hours]], diff.[[Minutes]],
+  // diff.[[Seconds]], diff.[[Milliseconds]], diff.[[Microseconds]],
+  // diff.[[Nanoseconds]], settings.[[RoundingIncrement]],
+  // settings.[[SmallestUnit]], settings.[[RoundingMode]],
+  // relativeTo)).[[DurationRecord]].
+  DurationRecordWithRemainder round_result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, round_result,
+      RoundDuration(isolate, diff, settings.rounding_increment,
+                    settings.smallest_unit, settings.rounding_mode, relative_to,
+                    method_name),
+      Handle<JSTemporalDuration>());
+  // 8. Let result be ? BalanceDuration(roundResult.[[Days]],
+  // roundResult.[[Hours]], roundResult.[[Minutes]], roundResult.[[Seconds]],
+  // roundResult.[[Milliseconds]], roundResult.[[Microseconds]],
+  // roundResult.[[Nanoseconds]], settings.[[LargestUnit]]).
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, round_result.record.time_duration,
+      BalanceDuration(isolate, settings.largest_unit,
+                      round_result.record.time_duration, method_name),
+      Handle<JSTemporalDuration>());
+  // 9. Return ! CreateTemporalDuration(sign × roundResult.[[Years]], sign ×
+  // roundResult.[[Months]], sign × roundResult.[[Weeks]], sign ×
+  // result.[[Days]], sign × result.[[Hours]], sign × result.[[Minutes]], sign ×
+  // result.[[Seconds]], sign × result.[[Milliseconds]], sign ×
+  // result.[[Microseconds]], sign × result.[[Nanoseconds]]).
+  return CreateTemporalDuration(
+             isolate, {sign * round_result.record.years,
+                       sign * round_result.record.months,
+                       sign * round_result.record.weeks,
+                       {sign * round_result.record.time_duration.days,
+                        sign * round_result.record.time_duration.hours,
+                        sign * round_result.record.time_duration.minutes,
+                        sign * round_result.record.time_duration.seconds,
+                        sign * round_result.record.time_duration.milliseconds,
+                        sign * round_result.record.time_duration.microseconds,
+                        sign * round_result.record.time_duration.nanoseconds}})
+      .ToHandleChecked();
+}
+
+}  // namespace
+
+// #sec-temporal.plaindatetime.prototype.until
+MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> other, Handle<Object> options) {
+  TEMPORAL_ENTER_FUNC();
+  return DifferenceTemporalPlainDateTime(
+      isolate, TimePreposition::kUntil, handle, other, options,
+      "Temporal.PlainDateTime.prototype.until");
+}
+
+// #sec-temporal.plaindatetime.prototype.since
+MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> other, Handle<Object> options) {
+  TEMPORAL_ENTER_FUNC();
+  return DifferenceTemporalPlainDateTime(
+      isolate, TimePreposition::kSince, handle, other, options,
+      "Temporal.PlainDateTime.prototype.since");
+}
+
 // #sec-temporal.plaindatetime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
@@ -15538,12 +15618,14 @@ MaybeHandle<Smi> JSTemporalZonedDateTime::HoursInDay(
   // 15. Let diffNs be tomorrowInstant.[[Nanoseconds]] −
   // todayInstant.[[Nanoseconds]].
   // 16. Return 𝔽(diffNs / (3.6 × 10^12)).
+  bool lossless = false;
   int64_t diff_ns =
       BigInt::Subtract(isolate,
                        handle(tomorrow_instant->nanoseconds(), isolate),
                        handle(today_instant->nanoseconds(), isolate))
           .ToHandleChecked()
-          ->AsInt64();
+          ->AsInt64(&lossless);
+  DCHECK(lossless);
   return handle(Smi::FromInt(static_cast<int32_t>(diff_ns / 3600000000000LL)),
                 isolate);
 }
@@ -16900,6 +16982,191 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Subtract(
       options, "Temporal.ZonedDateTime.prototype.subtract");
 }
 
+namespace {
+
+Handle<BigInt> DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
+                                 Handle<BigInt> ns2, double rounding_increment,
+                                 Unit smallest_unit,
+                                 RoundingMode rounding_mode);
+
+// #sec-temporal-differencetemporalzoneddatetime
+MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
+    Isolate* isolate, TimePreposition operation,
+    Handle<JSTemporalZonedDateTime> zoned_date_time, Handle<Object> other_obj,
+    Handle<Object> options, const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
+  double sign = operation == TimePreposition::kSince ? -1 : 1;
+  // 2. Set other to ? ToTemporalZonedDateTime(other).
+  Handle<JSTemporalZonedDateTime> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other, ToTemporalZonedDateTime(isolate, other_obj, method_name),
+      JSTemporalDuration);
+  // 3. If ? CalendarEquals(zonedDateTime.[[Calendar]], other.[[Calendar]]) is
+  // false, then
+  bool calendar_equals;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, calendar_equals,
+      CalendarEqualsBool(isolate, handle(zoned_date_time->calendar(), isolate),
+                         handle(other->calendar(), isolate)),
+      Handle<JSTemporalDuration>());
+  if (!calendar_equals) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                    JSTemporalDuration);
+  }
+  // 4. Let settings be ? GetDifferenceSettings(operation, options, datetime, «
+  // », "nanosecond", "hour").
+  DifferenceSettings settings;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, settings,
+      GetDifferenceSettings(isolate, operation, options, UnitGroup::kDateTime,
+                            DisallowedUnitsInDifferenceSettings::kNone,
+                            Unit::kNanosecond, Unit::kHour, method_name),
+      Handle<JSTemporalDuration>());
+
+  // 5. If settings.[[LargestUnit]] is not one of "year", "month", "week", or
+  // "day", then
+  if (settings.largest_unit != Unit::kYear &&
+      settings.largest_unit != Unit::kMonth &&
+      settings.largest_unit != Unit::kWeek &&
+      settings.largest_unit != Unit::kDay) {
+    // a. Let differenceNs be ! DifferenceInstant(zonedDateTime.[[Nanoseconds]],
+    // other.[[Nanoseconds]], settings.[[RoundingIncrement]],
+    // settings.[[SmallestUnit]], settings.[[RoundingMode]]).
+    Handle<BigInt> difference_ns = DifferenceInstant(
+        isolate, handle(zoned_date_time->nanoseconds(), isolate),
+        handle(other->nanoseconds(), isolate), settings.rounding_increment,
+        settings.smallest_unit, settings.rounding_mode);
+    // b. Assert: The following steps cannot fail due to overflow in the Number
+    // domain because abs(differenceNs) ≤ 2 × nsMaxInstant. c. Let balanceResult
+    // be ! BalanceDuration(0, 0, 0, 0, 0, 0, differenceNs,
+    // settings.[[LargestUnit]]).
+    TimeDurationRecord balance_result =
+        BalanceDuration(isolate, settings.largest_unit, difference_ns,
+                        method_name)
+            .ToChecked();
+    // d. Return ! CreateTemporalDuration(0, 0, 0, 0, sign ×
+    // balanceResult.[[Hours]], sign × balanceResult.[[Minutes]], sign ×
+    // balanceResult.[[Seconds]], sign × balanceResult.[[Milliseconds]], sign ×
+    // balanceResult.[[Microseconds]], sign × balanceResult.[[Nanoseconds]]).
+    return CreateTemporalDuration(
+               isolate,
+               {0,
+                0,
+                0,
+                {0, sign * balance_result.hours, sign * balance_result.minutes,
+                 sign * balance_result.seconds,
+                 sign * balance_result.milliseconds,
+                 sign * balance_result.microseconds,
+                 sign * balance_result.nanoseconds}})
+        .ToHandleChecked();
+  }
+  // 6. If ? TimeZoneEquals(zonedDateTime.[[TimeZone]], other.[[TimeZone]]) is
+  // false, then
+  bool equals;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, equals,
+      TimeZoneEquals(isolate, handle(zoned_date_time->time_zone(), isolate),
+                     handle(other->time_zone(), isolate)),
+      Handle<JSTemporalDuration>());
+  if (!equals) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
+                    JSTemporalDuration);
+  }
+  // 7. Let untilOptions be ? MergeLargestUnitOption(settings.[[Options]],
+  // settings.[[LargestUnit]]).
+  Handle<JSObject> until_options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, until_options,
+      MergeLargestUnitOption(isolate, settings.options, settings.largest_unit),
+      JSTemporalDuration);
+  // 8. Let difference be ?
+  // DifferenceZonedDateTime(zonedDateTime.[[Nanoseconds]],
+  // other.[[Nanoseconds]], zonedDateTime.[[TimeZone]],
+  // zonedDateTime.[[Calendar]], settings.[[LargestUnit]], untilOptions).
+  DurationRecord difference;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, difference,
+      DifferenceZonedDateTime(
+          isolate, handle(zoned_date_time->nanoseconds(), isolate),
+          handle(other->nanoseconds(), isolate),
+          handle(zoned_date_time->time_zone(), isolate),
+          handle(zoned_date_time->calendar(), isolate), settings.largest_unit,
+          until_options, method_name),
+      Handle<JSTemporalDuration>());
+
+  // 9. Let roundResult be (? RoundDuration(difference.[[Years]],
+  // difference.[[Months]], difference.[[Weeks]], difference.[[Days]],
+  // difference.[[Hours]], difference.[[Minutes]], difference.[[Seconds]],
+  // difference.[[Milliseconds]], difference.[[Microseconds]],
+  // difference.[[Nanoseconds]], settings.[[RoundingIncrement]],
+  // settings.[[SmallestUnit]], settings.[[RoundingMode]],
+  // zonedDateTime)).[[DurationRecord]].
+  DurationRecordWithRemainder round_result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, round_result,
+      RoundDuration(isolate, difference, settings.rounding_increment,
+                    settings.smallest_unit, settings.rounding_mode,
+                    zoned_date_time, method_name),
+      Handle<JSTemporalDuration>());
+  // 10. Let result be ? AdjustRoundedDurationDays(roundResult.[[Years]],
+  // roundResult.[[Months]], roundResult.[[Weeks]], roundResult.[[Days]],
+  // roundResult.[[Hours]], roundResult.[[Minutes]], roundResult.[[Seconds]],
+  // roundResult.[[Milliseconds]], roundResult.[[Microseconds]],
+  // roundResult.[[Nanoseconds]], settings.[[RoundingIncrement]],
+  // settings.[[SmallestUnit]], settings.[[RoundingMode]], zonedDateTime).
+  DurationRecord result;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, result,
+      AdjustRoundedDurationDays(isolate, round_result.record,
+                                settings.rounding_increment,
+                                settings.smallest_unit, settings.rounding_mode,
+                                zoned_date_time, method_name),
+      Handle<JSTemporalDuration>());
+
+  // 11. Return ! CreateTemporalDuration(sign × result.[[Years]], sign ×
+  // result.[[Months]], sign × result.[[Weeks]], sign × result.[[Days]], sign ×
+  // result.[[Hours]], sign × result.[[Minutes]], sign × result.[[Seconds]],
+  // sign × result.[[Milliseconds]], sign × result.[[Microseconds]], sign ×
+  // result.[[Nanoseconds]]).
+  return CreateTemporalDuration(isolate,
+                                {sign * result.years,
+                                 sign * result.months,
+                                 sign * result.weeks,
+                                 {sign * result.time_duration.days,
+                                  sign * result.time_duration.hours,
+                                  sign * result.time_duration.minutes,
+                                  sign * result.time_duration.seconds,
+                                  sign * result.time_duration.milliseconds,
+                                  sign * result.time_duration.microseconds,
+                                  sign * result.time_duration.nanoseconds}})
+      .ToHandleChecked();
+}
+
+}  // namespace
+
+// #sec-temporal.zoneddatetime.prototype.until
+MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Until(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> handle,
+    Handle<Object> other, Handle<Object> options) {
+  TEMPORAL_ENTER_FUNC();
+  return DifferenceTemporalZonedDateTime(
+      isolate, TimePreposition::kUntil, handle, other, options,
+      "Temporal.ZonedDateTime.prototype.until");
+}
+
+// #sec-temporal.zoneddatetime.prototype.since
+MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Since(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> handle,
+    Handle<Object> other, Handle<Object> options) {
+  TEMPORAL_ENTER_FUNC();
+  return DifferenceTemporalZonedDateTime(
+      isolate, TimePreposition::kSince, handle, other, options,
+      "Temporal.ZonedDateTime.prototype.since");
+}
+
 // #sec-temporal.zoneddatetime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
@@ -18216,6 +18483,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalInstant::Since(
                                    other, options,
                                    "Temporal.Instant.prototype.since");
 }
+
 namespace temporal {
 
 // Step iii and iv of #sec-temporal.calendar.prototype.fields
