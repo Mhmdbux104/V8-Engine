@@ -1807,18 +1807,17 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
+  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
-      incremental_marking()->is_minor() &&
-      incremental_marking()->GetMinorWasRunning()) {
-    // TODO(v8:13012): The GetMinorWasRunning check will be an IsMarking check
-    // later, when MarkingBarriers are implemented.
+      incremental_marking()->IsMarking() && incremental_marking()->is_minor()) {
+    // MajorMC will be scheduled e.g. due to allocation failure. If minor
+    // incremental marking is running, we need to stop it and reset its state.
     collector_reason = "MinorMC must be finalized first";
     collector = GarbageCollector::MINOR_MARK_COMPACTOR;
     run_again = true;
   }
 
-  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
   {
     GCCallbacksScope scope(this);
     // Temporary override any embedder stack state as callbacks may create
@@ -2001,11 +2000,10 @@ bool Heap::CollectGarbage(AllocationSpace space,
     // MinorMC incremental marking was running, and MajorMC was supposed to be
     // run by Heap::CollectGarbage (due to allocation failure). We first
     // finalized MinorMC above, and in this branch we run the request MajorMC.
-    DCHECK(
-        !incremental_marking()
-             ->GetMinorWasRunning());  // TODO(v8:13012): The GetMinorWasRunning
-                                       // check will be replaced by an IsMarking
-                                       // check in the next CL.
+    DCHECK(!(incremental_marking()->is_minor() &&
+             incremental_marking()
+                 ->IsMarking()));  // MajorMC IncrementalMarking could have been
+                                   // scheduled in between, which is ok.
     AllowGarbageCollection allow_gc;
     return CollectGarbage(space, gc_reason, gc_callback_flags);
   }
@@ -2285,12 +2283,8 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    if (!incremental_marking_->GetMinorWasRunning()) {
-      // If MinorMC incremental marking was running before, there is already an
-      // active GCTracer cycle. This will be removed by the next CL.
-      tracer()->StartCycle(collector, gc_reason, collector_reason,
-                           GCTracer::MarkingType::kAtomic);
-    }
+    tracer()->StartCycle(collector, gc_reason, collector_reason,
+                         GCTracer::MarkingType::kAtomic);
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
@@ -7464,7 +7458,8 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
     }
 
     if ((kModeMask & kDoMarking) &&
-        marking_barrier->MarkValue(object, value_heap_object)) {
+        marking_barrier->MarkValue(object, HeapObjectSlot(slot.address()),
+                                   value_heap_object)) {
       if (kModeMask & kDoEvacuationSlotRecording) {
         collector->RecordSlot(source_page, HeapObjectSlot(slot),
                               value_heap_object);
