@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5696cbe2_b6e98684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-11T07:16:18Z",
+      "side": 1,
+      "message": "lgtm! Thanks for the explanations.",
+      "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8c30e7_f1367d06",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-11T07:16:18Z",
+      "side": 1,
+      "message": "super-nit: We generally use CamelCase for non-trivial methods. (It matches the style here though, so choose whatever you like.)",
+      "range": {
+        "startLine": 342,
+        "startChar": 17,
+        "endLine": 342,
+        "endChar": 36
+      },
+      "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
