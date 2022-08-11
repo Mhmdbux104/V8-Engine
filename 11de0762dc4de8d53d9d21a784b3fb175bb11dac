@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1a5401_dfb99d15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-11T11:54:52Z",
+      "side": 1,
+      "message": "I am just seeing that this CL also had the nice effect of making the linux32/linux64 binaries ~30kB smaller, and arm64 even 60kB.",
+      "revId": "11de0762dc4de8d53d9d21a784b3fb175bb11dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
