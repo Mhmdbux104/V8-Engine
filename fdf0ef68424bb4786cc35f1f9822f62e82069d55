@@ -16,6 +16,24 @@
       "message": "I add `\"../../src/inspector:inspector\"` to deps of `unittests_sources` to solve the gn check problem.",
       "revId": "fdf0ef68424bb4786cc35f1f9822f62e82069d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524a01d5_e367b39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-11T09:14:11Z",
+      "side": 1,
+      "message": "open for comment if you have better solution to fix the problem.",
+      "parentUuid": "4298d8d7_6a7a4044",
+      "revId": "fdf0ef68424bb4786cc35f1f9822f62e82069d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
