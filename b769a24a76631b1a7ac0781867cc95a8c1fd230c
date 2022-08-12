@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a4db002_65b67043",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T15:48:56Z",
+      "side": 1,
+      "message": "Good idea. By compiler barrier you mean like `asm volatile(\"\" ::: \"memory\")`, right?",
+      "parentUuid": "caf59ac0_b57f7c9d",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d716daf_55fff893",
         "filename": "src/heap/heap-allocator.cc",
         "patchSetId": 10
