@@ -1,5 +1,63 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed195127_d48403a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-12T10:19:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152faa20_e778f230",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-12T10:19:30Z",
+      "side": 1,
+      "message": "nit: chromium generally uses two-space indent.",
+      "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f5bf1a_c581647c",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-12T10:19:30Z",
+      "side": 1,
+      "message": "is there an appropriate crbug number for this work item?",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
