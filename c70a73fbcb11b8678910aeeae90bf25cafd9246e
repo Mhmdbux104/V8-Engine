@@ -16,6 +16,23 @@
       "message": "as requested :) ptal\n\nDataViews don\u0027t need modifications, there I already set the byte length to 0 for length-tracking DataViews",
       "revId": "c70a73fbcb11b8678910aeeae90bf25cafd9246e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da97bad_7859fcb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-12T09:14:57Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\n+Nico FYI.",
+      "revId": "c70a73fbcb11b8678910aeeae90bf25cafd9246e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
