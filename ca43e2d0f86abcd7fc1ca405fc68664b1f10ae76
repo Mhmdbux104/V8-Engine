@@ -43,6 +43,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "11d6fdb5_bdaea4e3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-12T10:09:02Z",
+      "side": 0,
+      "message": "wami (and the disassembler in general) do enable all features; I\u0027ve dropped this particular line for consistency. Dropping line 292 (in the old code) is what made the meaningful difference in the particular module I was debugging.\n\nI have, in fact, thought about whether this can cause problems, and my conclusion is that we need to return `bottom` iff there is no other HeapType we could reasonably return, and which would pass a `DCHECK(heap_type.is_valid())`. This applies e.g. to lines 231 and 268 in the new code. In all other cases, what matters is that we signal an error so that subsequent `decoder.ok()` checks will return `false`. We don\u0027t need `bottom` as a sentinel for the error case.",
+      "parentUuid": "537c71db_54f9d5d7",
+      "revId": "ca43e2d0f86abcd7fc1ca405fc68664b1f10ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4abeb8e0_b7627955",
         "filename": "tools/wasm/module-inspector.cc",
         "patchSetId": 1

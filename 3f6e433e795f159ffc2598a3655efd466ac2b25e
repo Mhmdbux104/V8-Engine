@@ -50,6 +50,24 @@
       "message": "The memory management looks surprising here, because `names_`, which has a lifetime longer than this function, points to memory which is only alive within this function. I guess the lifetime of this function is more or less the lifetime of the class, so it is probably fine.",
       "revId": "3f6e433e795f159ffc2598a3655efd466ac2b25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32efe35c_9bc655f6",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-12T10:09:02Z",
+      "side": 1,
+      "message": "Fair point. Your guess is correct that it doesn\u0027t matter, but to avoid surprises I\u0027ve added some cleanup code anyway.",
+      "parentUuid": "b887a54f_21511b04",
+      "revId": "3f6e433e795f159ffc2598a3655efd466ac2b25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
