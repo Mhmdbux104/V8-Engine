@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a81134f_7cf05ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-08-12T16:35:53Z",
+      "side": 1,
+      "message": "Hi,\n\nA while back, the `v8_control_flow_integrity` flag was enabled when the C++ code was compiled with PAC\u0026BTI support: https://chromium-review.googlesource.com/c/v8/v8/+/3072158. \n\nThen later, with https://chromium-review.googlesource.com/c/chromium/src/+/3451359 and https://chromium-review.googlesource.com/c/chromium/src/+/3695325, Chromium decided to compile with PAC\u0026BTI by default, which meant that `v8_control_flow_integrity` was turned on by default.\n\nHowever, this was done behind `build_with_chromium` so the flag was not turned on in V8 standalone. This can lead to confusion when benchmarking with `d8`, plus, I believe this means the default trybots may miss CFI issues until the patch is tested within chromium or within the dedicated CFI bots.\n\nSo this CL turns `v8_control_flow_integrity` on in V8 standalone, when the C++ code is built with CFI support. How does this sound?\n\nFinally, if this is OK, we might be able to retire the Arm64-CFI bot (https://ci.chromium.org/p/v8/builders/try/v8_linux_arm64_cfi_rel_ng), or maybe change it to \"no-cfi\".\n\nThanks,\nPierre\n",
+      "revId": "ad64948292bdb0628ae38681c4c9600af573ec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
