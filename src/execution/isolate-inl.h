@@ -217,6 +217,22 @@ void Isolate::DidFinishModuleAsyncEvaluation(unsigned ordinal) {
   }
 }
 
+void Isolate::set_has_unescaped_shared_objects() {
+  base::Relaxed_Store(&isolate_data_.has_unescaped_shared_objects_, 1);
+}
+
+Isolate::SharedObjectsSafePublishGuard::~SharedObjectsSafePublishGuard() {
+  // At an ISA level, a memory barrier is not needed for x86 and x64 since they
+  // are no weaker than release-acquire by default. However, this barrier is
+  // present on all architectures to prevent compiler reordering.
+  if (base::Relaxed_Load(
+          &isolate_->isolate_data_.has_unescaped_shared_objects_)) {
+    base::Relaxed_Store(&isolate_->isolate_data_.has_unescaped_shared_objects_,
+                        0);
+    std::atomic_thread_fence(std::memory_order_release);
+  }
+}
+
 #define NATIVE_CONTEXT_FIELD_ACCESSOR(index, type, name)    \
   Handle<type> Isolate::name() {                            \
     return Handle<type>(raw_native_context().name(), this); \
