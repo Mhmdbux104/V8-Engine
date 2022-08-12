@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad309d1b_82814287",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "nit: Add a link to design so reviewer have a reference and know what to expect.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888dcd10_20c86f04",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "Instead of `run_again`, you can just call `CollectGarbage(New_SPACE, ...)` from here to finalize.\nHowever, this should be the first thing you do, so `InvokeSecondPassPhantomCallbacks` (line 1806) should move below this branch.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 4,
+        "endLine": 1818,
+        "endChar": 13
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd3d917_4c29ca7d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "nit: Rename to IsMinorRunning",
+      "range": {
+        "startLine": 2288,
+        "startChar": 31,
+        "endLine": 2288,
+        "endChar": 49
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375ac885_bc3a452e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "Why? looking at the full GC equivalent, seems like it will still be needed.",
+      "range": {
+        "startLine": 2290,
+        "startChar": 32,
+        "endLine": 2290,
+        "endChar": 68
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54f73ff_ee3b64aa",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "nit: Add a comment that an allocation observer is not needed in this case because we don\u0027t do incremental marking for minor GCs.",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1527c76_e219d84f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "nit: This one doesn\u0027t have to be a method of IncrementalMarking. It can be a free standing method in an anonymous namespace that takes is_minor as an argument.",
+      "range": {
+        "startLine": 247,
+        "startChar": 44,
+        "endLine": 247,
+        "endChar": 58
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5d71a3_2512f73a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "You can drop this TODO",
+      "range": {
+        "startLine": 593,
+        "startChar": 22,
+        "endLine": 593,
+        "endChar": 67
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81d5757_7545cd70",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "Is this still needed when you have is_marking_incrementally in CollectorBase?\nI assume you can clear it at the end of marking and use that field instead.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 7,
+        "endLine": 2656,
+        "endChar": 31
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da806584_1090571a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5645,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 1,
+      "message": "Since this is meant to be replaced with IsRunning, let\u0027s move it to the end of marking where you will deactivate the marking barrier (similar to full GC: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;drc\u003dba884f9cab8d36478acb75ad668280e05b61fb1c;l\u003d2743)",
+      "range": {
+        "startLine": 5645,
+        "startChar": 12,
+        "endLine": 5645,
+        "endChar": 32
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

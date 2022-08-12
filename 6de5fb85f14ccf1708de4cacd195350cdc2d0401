@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6286c970_b94b7691",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 0,
+      "message": "Why was this dropped?",
+      "range": {
+        "startLine": 900,
+        "startChar": 10,
+        "endLine": 900,
+        "endChar": 41
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2acdfc_95759eb9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 0,
+      "message": "Why did you have to move this block to StartMarking?",
+      "range": {
+        "startLine": 5660,
+        "startChar": 7,
+        "endLine": 5660,
+        "endChar": 18
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb5686a_0e0a0eba",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:40:41Z",
+      "side": 0,
+      "message": "Why did you need to move the declaration of this class to mark-compact.h?",
+      "range": {
+        "startLine": 5911,
+        "startChar": 6,
+        "endLine": 5911,
+        "endChar": 21
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
