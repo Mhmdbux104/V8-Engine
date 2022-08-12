@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3f8b83_e92be925",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-12T23:32:26Z",
+      "side": 1,
+      "message": "Setting this flag causes a flaky TSAN failure, see e.g.: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN%20-%20stress-incremental-marking/8731/overview",
+      "revId": "0cd0e4bb768d250cd2e4ab189a2decb7a4821e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
