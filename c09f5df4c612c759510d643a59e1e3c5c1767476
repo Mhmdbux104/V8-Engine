@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2977cf2f_fb371c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-12T20:59:10Z",
+      "side": 1,
+      "message": "Thanks for the cleanup! Just one change requested, lgtm to land once that\u0027s done.",
+      "revId": "c09f5df4c612c759510d643a59e1e3c5c1767476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fd2725_9c483235",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-12T20:59:10Z",
+      "side": 1,
+      "message": "Please move the new expectation down to here, since the same comment applies.",
+      "revId": "c09f5df4c612c759510d643a59e1e3c5c1767476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
