@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75d7a36f_7d32a1a9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16093,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T16:42:10Z",
+      "side": 1,
+      "message": "What you point out about the compiler fence in the C++ side is also a bug here. We should keep emitting the MemoryBarrier operator so that TF knows not to reorder around it, we just shouldn\u0027t emit an `mfence` on x86 during codegen.\n\nI\u0027ll peel out the CSA MemoryBarrier into its own CL and extend it to support SeqCst (mfence) vs Release fences (nop on x86, dmb ish on Arm).",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caf59ac0_b57f7c9d",
         "filename": "src/execution/isolate-inl.h",
         "patchSetId": 10
