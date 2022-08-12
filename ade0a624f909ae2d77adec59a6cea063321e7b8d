@@ -50,6 +50,75 @@
       "message": "src/heap LGTM",
       "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6056bcec_13721969",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-12T08:44:23Z",
+      "side": 1,
+      "message": "thx, just spotted this as well 👍",
+      "range": {
+        "startLine": 2150,
+        "startChar": 0,
+        "endLine": 2150,
+        "endChar": 23
+      },
+      "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2614d8_466a2bf8",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-12T08:44:23Z",
+      "side": 1,
+      "message": "wouldn\u0027t this code always work since there is a 1:1 mapping between Code and CodeDataContainer ?",
+      "range": {
+        "startLine": 2290,
+        "startChar": 0,
+        "endLine": 2291,
+        "endChar": 64
+      },
+      "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1e400d_d456b906",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-12T08:44:23Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that we have `IsCodeDataContainer` above and then `CodeT` here.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 29
+      },
+      "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
