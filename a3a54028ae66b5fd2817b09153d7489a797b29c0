@@ -206,6 +206,29 @@
       },
       "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce766585_52c58574",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:49:02Z",
+      "side": 1,
+      "message": "ScavengeJob schedules a task to do a young gen GC in. Should we have that here as well? I.e. start incremental marking and schedule a task for finalizing it?\nIf not, let\u0027s rename to StartIncrementalMarkingIfNeeded.",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
