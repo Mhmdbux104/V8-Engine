@@ -16,6 +16,75 @@
       "message": "Please take a look at the benchmarks for BigInt operations.",
       "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dde4c0_79baf3f1",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-12T13:31:07Z",
+      "side": 1,
+      "message": "I understand that the implementation has different paths for combinations of signs?\nDo we expect any optimizations we are going to apply to only effect some of the combinations or effect them differently?\n\nIf we are going to see the exact same curve for all cases for every optimization we are going to do, we might not need all of these combinations.",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911959f3_0af838d0",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-12T13:31:07Z",
+      "side": 1,
+      "message": "`- 1` should be enough here.",
+      "range": {
+        "startLine": 144,
+        "startChar": 40,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd03a84_a814cece",
+        "filename": "test/js-perf-test/BigInt/divide.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-12T13:31:07Z",
+      "side": 1,
+      "message": "I think for division the truncation to 64 bit doesn\u0027t work the same way it worked for the other operations, because `(a / b) % 64bit !\u003d (a % 64bit) / (b % 64bit)`. There might be some improvements possible, but I\u0027m not sure this test fits very well here.",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
