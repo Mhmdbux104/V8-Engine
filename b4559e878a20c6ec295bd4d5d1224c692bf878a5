@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bca0ec_0dc17d52",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T13:42:48Z",
+      "side": 1,
+      "message": "Done. Dropped.",
+      "parentUuid": "0aaa8b72_89554fed",
+      "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06de5412_af385484",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-12T12:16:39Z",
       "side": 1,
       "message": "I think it would be good to use `concurrent_sweepers.size()` here like we do in the scavenger. That should help to prevent OOB accesses.",
+      "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e908ab5d_53c03920",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T13:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06de5412_af385484",
       "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

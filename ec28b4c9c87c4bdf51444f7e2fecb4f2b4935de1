@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca17500_38cda1b6",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T13:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431b09e3_4706a96e",
+      "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b406c2df_161215dc",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-12T12:16:39Z",
       "side": 1,
       "message": "Could we use `std::vector\u003cConcurrentSweeper\u003e` instead?",
+      "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ca18ca_c8b54000",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T13:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b406c2df_161215dc",
       "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
