@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f33078_5ef02908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-12T20:14:09Z",
+      "side": 1,
+      "message": "In addition to the UBSan failures mentioned in the revert, this change also seems to be causing test failures as part of an attempted V8 roll:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3829646/",
+      "revId": "a19316d9d7d97e78306ba4d2b346bd1b8c56a44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
