@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c962a6_b9734079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:06:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "33aaf181fa012060764276c574a7074d1a21be26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26792a8_c07a934f",
+        "filename": "src/interpreter/bytecode-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:06:58Z",
+      "side": 1,
+      "message": "I\u0027d suggest to just call this `with_hex`, since the hex also includes the opcode, not just the operands.",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "33aaf181fa012060764276c574a7074d1a21be26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9e9010_e0fc47be",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:06:58Z",
+      "side": 1,
+      "message": "This code is shared with `BytecodeArray::Disassemble`. Maybe it makes sense to put that in a shared helper function?",
+      "revId": "33aaf181fa012060764276c574a7074d1a21be26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe27e61_89c7ca50",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:06:58Z",
+      "side": 1,
+      "message": "I\u0027d suggest to keep the address, can be helpful for debugging.",
+      "range": {
+        "startLine": 1835,
+        "startChar": 54,
+        "endLine": 1835,
+        "endChar": 73
+      },
+      "revId": "33aaf181fa012060764276c574a7074d1a21be26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
