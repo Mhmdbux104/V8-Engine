@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2ac200_a67d688d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T23:58:07Z",
+      "side": 1,
+      "message": "lgtm, thanks for the cleanup!",
+      "revId": "07a88d94d3096da660ff8739eee86156bf2e07c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd1e6e4_a65b8885",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T23:58:07Z",
+      "side": 1,
+      "message": "Nit: I guess this got clang-formatted? It was readable before.",
+      "revId": "07a88d94d3096da660ff8739eee86156bf2e07c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
