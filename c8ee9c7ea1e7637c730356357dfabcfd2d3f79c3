@@ -80,6 +80,30 @@
       },
       "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfcce07_95a90cfc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7538,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T12:50:14Z",
+      "side": 1,
+      "message": "Replaced with a call to FreeList::RepairList.",
+      "parentUuid": "5d93ae2e_dc1fc9cc",
+      "range": {
+        "startLine": 7538,
+        "startChar": 11,
+        "endLine": 7538,
+        "endChar": 29
+      },
+      "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
