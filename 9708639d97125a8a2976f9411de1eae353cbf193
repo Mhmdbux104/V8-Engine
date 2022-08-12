@@ -80,6 +80,30 @@
       },
       "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b14cf4_31cf1301",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-12T11:28:45Z",
+      "side": 1,
+      "message": "i don\u0027t see any inclusion of fuchsia/sys/cpp/fidl.h in the v8 codebase, so i suppose there\u0027s no direct use of these protocols. could they be needed by a dependency?",
+      "parentUuid": "81de5c14_1cf504d5",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
