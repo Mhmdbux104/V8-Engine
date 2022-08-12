@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5be6a46_a5c0f554",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16083,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T17:48:24Z",
+      "side": 1,
+      "message": "Removed the ifdef entirely.",
+      "parentUuid": "ed0170a5_5a25a677",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d7a36f_7d32a1a9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-12T16:42:10Z",
       "side": 1,
       "message": "What you point out about the compiler fence in the C++ side is also a bug here. We should keep emitting the MemoryBarrier operator so that TF knows not to reorder around it, we just shouldn\u0027t emit an `mfence` on x86 during codegen.\n\nI\u0027ll peel out the CSA MemoryBarrier into its own CL and extend it to support SeqCst (mfence) vs Release fences (nop on x86, dmb ish on Arm).",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c63ec5_1765e8f1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16093,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T17:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d7a36f_7d32a1a9",
       "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c238b200_a42fac67",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T17:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf3b794_51411710",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d716daf_55fff893",
@@ -118,6 +172,24 @@
       "writtenOn": "2022-08-12T14:25:10Z",
       "side": 1,
       "message": "local-heap-inl.h also has code paths to allocate in the shared heap. I think we should update those as well.",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3afd02_33a23026",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T17:48:24Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt to add (and we\u0027d need to make the bit on the isolate relaxed, I think). But is it possible for a helper thread to allocate a shared thing that then escapes the local thread via JS execution?",
+      "parentUuid": "3d716daf_55fff893",
       "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
