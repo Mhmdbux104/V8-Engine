@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab7c0d7_9cf6eb0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T10:26:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c1fb7498aa491d92ebecf8ee53bdd651d2cf0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5681c90f_74071041",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T10:26:23Z",
+      "side": 1,
+      "message": "Curious, why do we need the qualifier here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 29,
+        "endLine": 276,
+        "endChar": 50
+      },
+      "revId": "c1fb7498aa491d92ebecf8ee53bdd651d2cf0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a72364_01d57289",
+        "filename": "test/unittests/strings/unicode-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T10:26:23Z",
+      "side": 1,
+      "message": "Why a macro here? Because we need to inherit from TestWithHeapInternals?",
+      "range": {
+        "startLine": 500,
+        "startChar": 8,
+        "endLine": 500,
+        "endChar": 49
+      },
+      "revId": "c1fb7498aa491d92ebecf8ee53bdd651d2cf0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
