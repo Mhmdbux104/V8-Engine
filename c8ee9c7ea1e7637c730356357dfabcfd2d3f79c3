@@ -33,6 +33,29 @@
       "message": "ping",
       "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5080c5ee_801ffd6c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7538,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T11:41:48Z",
+      "side": 1,
+      "message": "Why is this separate from SetupSpaces()? Is it the fact that we need fillers?",
+      "range": {
+        "startLine": 7538,
+        "startChar": 11,
+        "endLine": 7538,
+        "endChar": 29
+      },
+      "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
