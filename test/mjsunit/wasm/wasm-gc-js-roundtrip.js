@@ -105,20 +105,13 @@ assertThrows(
     () => instance.exports.eq_id(instance.exports.func_producer()), TypeError,
     'type incompatibility when transforming from/to JS');
 
-// We can roundtrip a struct as anyref.
-instance.exports.any_id(instance.exports.struct_producer());
-// We can roundtrip an array as anyref.
-instance.exports.any_id(instance.exports.array_producer());
-// We can roundtrip an i31 as anyref.
-instance.exports.any_id(instance.exports.i31_producer());
-// We can roundtrip a func as anyref.
-instance.exports.any_id(instance.exports.func_producer());
-// We can roundtrip any null as anyref.
-instance.exports.any_id(instance.exports.data_null());
-instance.exports.any_id(instance.exports.i31_null());
-instance.exports.any_id(instance.exports.func_null());
-// We can roundtrip a JS object as anyref.
-instance.exports.any_id(instance);
+// Anyref is not allowed at the JS interface.
+assertThrows(
+    () => instance.exports.any_null(), TypeError,
+    'type incompatibility when transforming from/to JS');
+assertThrows(
+    () => instance.exports.any_id(), TypeError,
+    'type incompatibility when transforming from/to JS');
 
 // We can roundtrip a typed function.
 instance.exports.typed_func_id(instance.exports.func_producer());

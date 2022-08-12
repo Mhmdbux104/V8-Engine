@@ -50,6 +50,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmModule* module,
         case HeapType::kNone:
         case HeapType::kNoFunc:
         case HeapType::kNoExtern:
+        case HeapType::kAny:
           return false;
         default:
           break;
