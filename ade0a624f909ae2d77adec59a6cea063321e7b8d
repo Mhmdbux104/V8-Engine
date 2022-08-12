@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea37eba_aac37aa7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-12T09:12:38Z",
+      "side": 1,
+      "message": "No, because \n1) there\u0027s no link from CodeDataContainer to Code when V8_EXTERNAL_CODE_SPACE is not enabled.\n2) AbstractCode is not ready to be a CodeT yet. These support is currently enabled behind the V8_REMOVE_BUILTINS_CODE_OBJECTS \"flag\" with a goal to make it the default mode for V8_EXTERNAL_CODE_SPACE.",
+      "parentUuid": "9f2614d8_466a2bf8",
+      "range": {
+        "startLine": 2290,
+        "startChar": 0,
+        "endLine": 2291,
+        "endChar": 64
+      },
+      "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa1e400d_d456b906",
@@ -111,6 +135,30 @@
       "writtenOn": "2022-08-12T08:44:23Z",
       "side": 1,
       "message": "It\u0027s a bit confusing that we have `IsCodeDataContainer` above and then `CodeT` here.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 29
+      },
+      "revId": "ade0a624f909ae2d77adec59a6cea063321e7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692e9bb1_9b200ea8",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-12T09:12:38Z",
+      "side": 1,
+      "message": "Well... it\u0027s \"hack\" to avoid ifdefing. \nWhen V8_EXTERNAL_CODE_SPACE is not enabled then V8_REMOVE_BUILTINS_CODE_OBJECTS is false, the CodeT :\u003d Code and thus the FromCodeT() can\u0027t be applied to CodeDataContainer value. So, essentially, this code compiles but is never executed.\n\nWhen V8_EXTERNAL_CODE_SPACE is enabled then V8_REMOVE_BUILTINS_CODE_OBJECTS might be true, CodeT :\u003d CodeDataContainer and then everything works as expected.\n\nIt would be logically correct to use `IsCodeT()` here but might be confusing the other way: when the V8_EXTERNAL_CODE_SPACE is disabled the CodeT is a Code and then we\u0027d have IsCode() check followed by IsCodeT() which is \"same\"...",
+      "parentUuid": "aa1e400d_d456b906",
       "range": {
         "startLine": 240,
         "startChar": 0,
