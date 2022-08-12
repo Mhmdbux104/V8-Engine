@@ -45,6 +45,30 @@
       },
       "revId": "cd6705d1389254f4263368323398327ee314f42e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6e5900_756d834e",
+        "filename": "test/unittests/heap/page-promotion-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T10:34:34Z",
+      "side": 0,
+      "message": "Is it needed here? I had it before  (`ManualGCScope manual_gc_scope(isolate());`) but the tests seem to run fine without it so I dropped it.",
+      "parentUuid": "93dc03db_356bdfad",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "cd6705d1389254f4263368323398327ee314f42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
