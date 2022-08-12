@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd9506a_94601aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T12:29:32Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "ac52ae44e71bb4568d33f7d4e4b7815914a329fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2dfeba_c493dc7b",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T12:29:32Z",
+      "side": 1,
+      "message": "We could also rewrite Swap() and Merge() using move operators if we want. wdyt? not sure it\u0027s a clear win",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 6
+      },
+      "revId": "ac52ae44e71bb4568d33f7d4e4b7815914a329fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
