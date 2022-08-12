@@ -12,9 +12,10 @@ import { SchedulePhase } from "./phases/schedule-phase";
 import { SequencePhase } from "./phases/sequence-phase";
 import { BytecodeOrigin } from "./origin";
 import { BytecodeSource, BytecodeSourceData, Source } from "./source";
-import { NodeLabel } from "./node-label";
 import { TurboshaftCustomDataPhase } from "./phases/turboshaft-custom-data-phase";
 import { TurboshaftGraphPhase } from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
+import { GraphNode } from "./phases/graph-phase/graph-node";
+import { TurboshaftGraphNode } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
 
 export type GenericPosition = SourcePosition | BytecodePosition;
 export type GenericPhase = GraphPhase | TurboshaftGraphPhase | TurboshaftCustomDataPhase
@@ -60,12 +61,10 @@ export class SourceResolver {
     // Backwards compatibility.
     if (typeof fncJson === "string") {
       return new Source(null, null, jsonObj.source, -1, true,
-        new Array<SourcePosition>(), jsonObj.sourcePosition,
-        jsonObj.sourcePosition + jsonObj.source.length);
+        jsonObj.sourcePosition, jsonObj.sourcePosition + jsonObj.source.length);
     }
     return new Source(fncJson.sourceName, fncJson.functionName, fncJson.sourceText,
-      fncJson.sourceId, false, new Array<SourcePosition>(), fncJson.startPosition,
-      fncJson.endPosition);
+      fncJson.sourceId, false, fncJson.startPosition, fncJson.endPosition);
   }
 
   public setInlinings(inliningsJson): void {
@@ -88,8 +87,7 @@ export class SourceResolver {
     if (sourcesJson) {
       for (const [sourceId, source] of Object.entries<Source>(sourcesJson)) {
         const src = new Source(source.sourceName, source.functionName, source.sourceText,
-          source.sourceId, source.backwardsCompatibility, new Array<SourcePosition>(),
-          source.startPosition, source.endPosition);
+          source.sourceId, source.backwardsCompatibility, source.startPosition, source.endPosition);
         this.sources[sourceId] = src;
       }
     }
@@ -148,7 +146,7 @@ export class SourceResolver {
   }
 
   public parsePhases(phasesJson): void {
-    const nodeLabelMap = new Array<NodeLabel>();
+    const nodeMap = new Array<GraphNode | TurboshaftGraphNode>();
     let lastTurboshaftGraphPhase: TurboshaftGraphPhase = null;
     for (const [, genericPhase] of Object.entries<GenericPhase>(phasesJson)) {
       switch (genericPhase.type) {
@@ -189,7 +187,8 @@ export class SourceResolver {
           break;
         case PhaseType.Graph:
           const castedGraph = genericPhase as GraphPhase;
-          const graphPhase = new GraphPhase(castedGraph.name, 0, castedGraph.data, nodeLabelMap);
+          const graphPhase = new GraphPhase(castedGraph.name, 0, castedGraph.data,
+            nodeMap as Array<GraphNode>);
           this.recordOrigins(graphPhase);
           this.phaseNames.set(graphPhase.name, this.phases.length);
           this.phases.push(graphPhase);
@@ -197,7 +196,7 @@ export class SourceResolver {
         case PhaseType.TurboshaftGraph:
           const castedTurboshaftGraph = genericPhase as TurboshaftGraphPhase;
           const turboshaftGraphPhase = new TurboshaftGraphPhase(castedTurboshaftGraph.name,
-            castedTurboshaftGraph.data);
+            castedTurboshaftGraph.data, nodeMap);
           this.phaseNames.set(turboshaftGraphPhase.name, this.phases.length);
           this.phases.push(turboshaftGraphPhase);
           lastTurboshaftGraphPhase = turboshaftGraphPhase;

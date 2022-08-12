@@ -7,6 +7,9 @@ import { TurboshaftGraphNode } from "./turboshaft-graph-node";
 import { TurboshaftGraphEdge } from "./turboshaft-graph-edge";
 import { TurboshaftGraphBlock } from "./turboshaft-graph-block";
 import { DataTarget, TurboshaftCustomDataPhase } from "../turboshaft-custom-data-phase";
+import { GraphNode } from "../graph-phase/graph-node";
+import { BytecodePosition, SourcePosition } from "../../position";
+import { NodeOrigin } from "../../origin";
 
 export class TurboshaftGraphPhase extends Phase {
   data: TurboshaftGraphData;
@@ -18,20 +21,20 @@ export class TurboshaftGraphPhase extends Phase {
   customDataShowed: boolean;
   transform: { x: number, y: number, scale: number };
 
-  constructor(name: string, dataJson) {
+  constructor(name: string, dataJson, nodeMap: Array<GraphNode | TurboshaftGraphNode>) {
     super(name, PhaseType.TurboshaftGraph);
     this.stateType = GraphStateType.NeedToFullRebuild;
     this.customData = new TurboshaftCustomData();
     this.nodeIdToNodeMap = new Array<TurboshaftGraphNode>();
     this.blockIdToBlockMap = new Array<TurboshaftGraphBlock>();
     this.rendered = false;
-    this.parseDataFromJSON(dataJson);
+    this.parseDataFromJSON(dataJson, nodeMap);
   }
 
-  private parseDataFromJSON(dataJson): void {
+  private parseDataFromJSON(dataJson, nodeMap: Array<GraphNode | TurboshaftGraphNode>): void {
     this.data = new TurboshaftGraphData();
     this.parseBlocksFromJSON(dataJson.blocks);
-    this.parseNodesFromJSON(dataJson.nodes);
+    this.parseNodesFromJSON(dataJson.nodes, nodeMap);
     this.parseEdgesFromJSON(dataJson.edges);
   }
 
@@ -52,11 +55,37 @@ export class TurboshaftGraphPhase extends Phase {
     }
   }
 
-  private parseNodesFromJSON(nodesJson): void {
+  private parseNodesFromJSON(nodesJson, nodeMap: Array<GraphNode | TurboshaftGraphNode>): void {
     for (const nodeJson of nodesJson) {
       const block = this.blockIdToBlockMap[nodeJson.block_id];
-      const node = new TurboshaftGraphNode(nodeJson.id, nodeJson.title,
-        block, nodeJson.op_properties_type);
+
+      let sourcePosition: SourcePosition = null;
+      const sourcePositionJson = nodeJson.sourcePosition;
+      if (sourcePositionJson) {
+        const scriptOffset = sourcePositionJson.scriptOffset;
+        const inliningId = sourcePositionJson.inliningId;
+        sourcePosition = new SourcePosition(scriptOffset, inliningId);
+      }
+
+      let origin: NodeOrigin = null;
+      let bytecodePosition: BytecodePosition = null;
+      const originJson = nodeJson.origin;
+      if (originJson) {
+        const nodeId = originJson.nodeId;
+        const originNode = nodeMap[nodeId];
+        origin = new NodeOrigin(nodeId, originNode, originJson.phase, originJson.reducer);
+        if (originNode) {
+          if (originNode instanceof GraphNode) {
+            bytecodePosition = originNode.nodeLabel.bytecodePosition;
+          } else {
+            bytecodePosition = originNode.bytecodePosition;
+          }
+        }
+      }
+
+      const node = new TurboshaftGraphNode(nodeJson.id, nodeJson.title, block, sourcePosition,
+        bytecodePosition, origin, nodeJson.op_properties_type);
+
       block.nodes.push(node);
       this.data.nodes.push(node);
       this.nodeIdToNodeMap[node.identifier()] = node;

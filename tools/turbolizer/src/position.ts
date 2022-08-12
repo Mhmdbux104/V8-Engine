@@ -43,9 +43,11 @@ export class SourcePosition {
 
 export class BytecodePosition {
   bytecodePosition: number;
+  inliningId: number;
 
-  constructor(bytecodePosition: number) {
+  constructor(bytecodePosition: number, inliningId?: number) {
     this.bytecodePosition = bytecodePosition;
+    this.inliningId = inliningId;
   }
 
   public isValid(): boolean {
