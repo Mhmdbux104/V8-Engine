@@ -45,7 +45,7 @@ class WasmGraphAssembler : public GraphAssembler {
 
   template <typename... Args>
   Node* CallRuntimeStub(wasm::WasmCode::RuntimeStubId stub_id,
-                        Operator::Properties properties, Args*... args) {
+                        Operator::Properties properties, Args... args) {
     auto* call_descriptor = GetBuiltinCallDescriptor(
         WasmRuntimeStubIdToBuiltinName(stub_id), temp_zone(),
         StubCallMode::kCallWasmRuntimeStub, false, properties);
@@ -63,7 +63,7 @@ class WasmGraphAssembler : public GraphAssembler {
 
   template <typename... Args>
   Node* CallBuiltin(Builtin name, Operator::Properties properties,
-                    Args*... args) {
+                    Args... args) {
     auto* call_descriptor = GetBuiltinCallDescriptor(
         name, temp_zone(), StubCallMode::kCallBuiltinPointer, false,
         properties);

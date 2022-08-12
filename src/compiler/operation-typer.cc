@@ -1161,6 +1161,13 @@ Type OperationTyper::SpeculativeBigIntSubtract(Type lhs, Type rhs) {
   return Type::BigInt();
 }
 
+Type OperationTyper::Word32And(Type lhs, Type rhs) { return cache_->kUint32; }
+
+Type OperationTyper::Word32Equal(Type lhs, Type rhs) {
+  return Type::Boolean();
+  //  return Type::Range(0, 1, zone());
+}
+
 Type OperationTyper::SpeculativeBigIntNegate(Type type) {
   if (type.IsNone()) return type;
   return Type::BigInt();

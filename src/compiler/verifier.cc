@@ -416,6 +416,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     }
     case IrOpcode::kInt32Constant:  // TODO(turbofan): rename Word32Constant?
+      CheckTypeIs(node, TypeCache::Get()->kInt32);
+      break;
     case IrOpcode::kInt64Constant:  // TODO(turbofan): rename Word64Constant?
     case IrOpcode::kFloat32Constant:
     case IrOpcode::kFloat64Constant: {
