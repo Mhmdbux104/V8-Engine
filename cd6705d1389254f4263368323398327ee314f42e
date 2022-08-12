@@ -117,6 +117,30 @@
       },
       "revId": "cd6705d1389254f4263368323398327ee314f42e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e408d0_c70d4b02",
+        "filename": "test/unittests/heap/page-promotion-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T11:38:29Z",
+      "side": 0,
+      "message": "I added the scope back to the tests that had it.",
+      "parentUuid": "1c53a2c1_6105942a",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "cd6705d1389254f4263368323398327ee314f42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
