@@ -56,6 +56,30 @@
       },
       "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81de5c14_1cf504d5",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-12T11:05:37Z",
+      "side": 1,
+      "message": "I\u0027m unclear on if these protocols are even needed for these tests. When I pick out and run random test cases, they pass even if these `fuchsia.sys` protocols are not listed here. Would you be comfortable with me removing them? We can always reintroduce them or move to the `fuchsia.component` alternatives if we discover issues later.",
+      "parentUuid": "a0f5bf1a_c581647c",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "9708639d97125a8a2976f9411de1eae353cbf193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
