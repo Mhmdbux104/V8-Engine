@@ -58,9 +58,11 @@ class Worklist final {
   Worklist(const Worklist&) = delete;
   Worklist& operator=(const Worklist&) = delete;
 
-  // Returns true if the global worklist is empty and false otherwise.
+  // Returns true if the global worklist is empty and false otherwise. May be
+  // read concurrently for an approximation.
   bool IsEmpty() const;
-  // Returns the number of segments in the global worklist.
+  // Returns the number of segments in the global worklist. May be read
+  // concurrently for an approximation.
   size_t Size() const;
 
   // Moves the segments from `other` into this worklist.
@@ -83,10 +85,6 @@ class Worklist final {
   void Iterate(Callback callback) const;
 
  private:
-  void set_top(Segment* segment) {
-    v8::base::AsAtomicPtr(&top_)->store(segment, std::memory_order_relaxed);
-  }
-
   void Push(Segment* segment);
   bool Pop(Segment** segment);
 
@@ -100,7 +98,7 @@ void Worklist<EntryType, MinSegmentSize>::Push(Segment* segment) {
   DCHECK(!segment->IsEmpty());
   v8::base::MutexGuard guard(&lock_);
   segment->set_next(top_);
-  set_top(segment);
+  top_ = segment;
   size_.fetch_add(1, std::memory_order_relaxed);
 }
 
@@ -111,14 +109,13 @@ bool Worklist<EntryType, MinSegmentSize>::Pop(Segment** segment) {
   DCHECK_LT(0U, size_);
   size_.fetch_sub(1, std::memory_order_relaxed);
   *segment = top_;
-  set_top(top_->next());
+  top_ = top_->next();
   return true;
 }
 
 template <typename EntryType, uint16_t MinSegmentSize>
 bool Worklist<EntryType, MinSegmentSize>::IsEmpty() const {
-  return v8::base::AsAtomicPtr(&top_)->load(std::memory_order_relaxed) ==
-         nullptr;
+  return Size() == 0;
 }
 
 template <typename EntryType, uint16_t MinSegmentSize>
@@ -139,7 +136,7 @@ void Worklist<EntryType, MinSegmentSize>::Clear() {
     current = current->next();
     Segment::Delete(tmp);
   }
-  set_top(nullptr);
+  top_ = nullptr;
 }
 
 template <typename EntryType, uint16_t MinSegmentSize>
@@ -190,7 +187,7 @@ void Worklist<EntryType, MinSegmentSize>::Merge(
     top = other->top_;
     other_size = other->size_.load(std::memory_order_relaxed);
     other->size_.store(0, std::memory_order_relaxed);
-    other->set_top(nullptr);
+    other->top_ = nullptr;
   }
 
   // It's safe to iterate through these segments because the top was
@@ -202,7 +199,7 @@ void Worklist<EntryType, MinSegmentSize>::Merge(
     v8::base::MutexGuard guard(&lock_);
     size_.fetch_add(other_size, std::memory_order_relaxed);
     end->set_next(top_);
-    set_top(top);
+    top_ = top;
   }
 }
 
@@ -212,8 +209,8 @@ void Worklist<EntryType, MinSegmentSize>::Swap(
   v8::base::MutexGuard guard1(&lock_);
   v8::base::MutexGuard guard2(&other->lock_);
   Segment* top = top_;
-  set_top(other->top_);
-  other->set_top(top);
+  top_ = other->top_;
+  other->top_ = top;
   size_t other_size = other->size_.exchange(
       size_.load(std::memory_order_relaxed), std::memory_order_relaxed);
   size_.store(other_size, std::memory_order_relaxed);
