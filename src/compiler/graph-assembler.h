@@ -108,6 +108,10 @@ class Reducer;
   V(WordShr)                              \
   V(WordXor)
 
+//#define PURE_ASSEMBLER_MACH_BINOP_LIST_T(V) \
+//  V(Word32And)                              \
+//  V(Word32Equal)
+
 #define CHECKED_ASSEMBLER_MACH_BINOP_LIST(V) \
   V(Int32AddWithOverflow)                    \
   V(Int32Div)                                \
@@ -248,7 +252,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* IntPtrConstant(intptr_t value);
   Node* UintPtrConstant(uintptr_t value);
   Node* Int32Constant(int32_t value);
-  Node* Uint32Constant(uint32_t value);
+  TNode<Uint32T> Uint32Constant(uint32_t value);
   Node* Int64Constant(int64_t value);
   Node* Uint64Constant(uint64_t value);
   Node* UniqueIntPtrConstant(intptr_t value);
@@ -270,6 +274,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   PURE_ASSEMBLER_MACH_BINOP_LIST(BINOP_DECL)
   CHECKED_ASSEMBLER_MACH_BINOP_LIST(BINOP_DECL)
 #undef BINOP_DECL
+  TNode<Word32T> Word32And(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<BoolT> Word32Equal(TNode<Word32T> left, TNode<Word32T> right);
 
 #ifdef V8_MAP_PACKING
   Node* PackMapWord(TNode<Map> map);
@@ -309,6 +315,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* BitcastMaybeObjectToWord(Node* value);
 
   Node* TypeGuard(Type type, Node* value);
+  template <typename T>
+  TNode<T> TypeGuard(Type type, TNode<T> value) {
+    return TNode<T>::UncheckedCast(TypeGuard(type, static_cast<Node*>(value)));
+  }
   Node* Checkpoint(FrameState frame_state);
 
   TNode<RawPtrT> StackSlot(int size, int alignment);
@@ -440,6 +450,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   void MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars... vars);
 
   V8_INLINE Node* AddClonedNode(Node* node);
+  template <typename T>
+  TNode<T> AddClonedNode(TNode<T> node) {
+    return TNode<T>::UncheckedCast(AddClonedNode(static_cast<Node*>(node)));
+  }
 
   MachineGraph* mcgraph() const { return mcgraph_; }
   Graph* graph() const { return mcgraph_->graph(); }
@@ -864,6 +878,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   TNode<Boolean> NumberLessThanOrEqual(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberAdd(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberSubtract(TNode<Number> lhs, TNode<Number> rhs);
+  TNode<Number> NumberDivide(TNode<Number> lhs, TNode<Number> rhs);
+  TNode<Number> NumberFloor(TNode<Number> value);
   TNode<String> StringSubstring(TNode<String> string, TNode<Number> from,
                                 TNode<Number> to);
   TNode<Boolean> ObjectIsCallable(TNode<Object> value);
