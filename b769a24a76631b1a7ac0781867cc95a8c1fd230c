@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7babcfff_3f363f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T14:25:10Z",
+      "side": 1,
+      "message": "Very cool! I quite like your optimization 👍 LGTM with comments",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0170a5_5a25a677",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16083,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T14:25:10Z",
+      "side": 1,
+      "message": "Nit: Would it make sense to replace the #ifdef\u0027s with an if here? That condition is already evaluated at compile-time so performance shouldn\u0027t matter. Instead of hard-coding the instruction sets here and in Isolate this could be a macro variable in globals.h or so.",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf59ac0_b57f7c9d",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T14:25:10Z",
+      "side": 1,
+      "message": "Do we need a compiler barrier on x64? The C++ compiler could still reorder the initialization after the publishing at least in theory.",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d716daf_55fff893",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T14:25:10Z",
+      "side": 1,
+      "message": "local-heap-inl.h also has code paths to allocate in the shared heap. I think we should update those as well.",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
