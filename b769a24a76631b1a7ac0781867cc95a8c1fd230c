@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daf3b794_51411710",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-12T15:50:51Z",
+      "side": 1,
+      "message": "Actually the easier thing is to just remove this #ifdef in the C++ case. The compiler should treat the `std::atomic_thread_fence` as a compiler fence as well, and shouldn\u0027t emit an `mfence` for release fences. We\u0027d be doing the \"test and clear\" logic for no reason, but... that\u0027s probably cheap enough to not matter?",
+      "parentUuid": "8a4db002_65b67043",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d716daf_55fff893",
         "filename": "src/heap/heap-allocator.cc",
         "patchSetId": 10
