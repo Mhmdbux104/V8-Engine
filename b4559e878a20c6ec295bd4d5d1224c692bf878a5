@@ -16,6 +16,40 @@
       "message": "ptal.\n\nI based this on similar per-thread storage we have for Scavenger and Evacuator.",
       "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aaa8b72_89554fed",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T12:16:39Z",
+      "side": 1,
+      "message": "That comment is unfortunately outdated, I enabled concurrent sweeping of code pages a few weeks (maybe months?) ago and removed incremental sweeping. Those DCHECKs hold I think because we drop OLD_TO_NEW and OLD_TO_OLD slots after a full GC.\n\nI am not even sure the OLD_TO_NEW DCHECK is correct. Especially since we didn\u0027t promote everything during full GC some time ago. From the source it doesn\u0027t look like V8 would really update typed slots after a Code object is created (we only clear slots but that doesn\u0027t create an old-to-new slot).\n\nI think we should drop both DCHECKs, the OLD_TO_OLD DCHECK is anyways already in RawSweep. I would drop the OLD_TO_NEW one as well or at least move it to the other OLD_TO_OLD DCHECK.",
+      "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06de5412_af385484",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T12:16:39Z",
+      "side": 1,
+      "message": "I think it would be good to use `concurrent_sweepers.size()` here like we do in the scavenger. That should help to prevent OOB accesses.",
+      "revId": "b4559e878a20c6ec295bd4d5d1224c692bf878a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

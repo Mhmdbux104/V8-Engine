@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846810db_534f67a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T12:16:39Z",
+      "side": 1,
+      "message": "Nice! LGTM with comments",
+      "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431b09e3_4706a96e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T12:16:39Z",
+      "side": 1,
+      "message": "Nit: DCHECK_LT(offset, concurrent_sweepers_.size()).",
+      "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b406c2df_161215dc",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-12T12:16:39Z",
+      "side": 1,
+      "message": "Could we use `std::vector\u003cConcurrentSweeper\u003e` instead?",
+      "revId": "ec28b4c9c87c4bdf51444f7e2fecb4f2b4935de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
