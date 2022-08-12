@@ -37,6 +37,7 @@
 #include "src/heap/spaces-inl.h"
 #include "src/heap/third-party/heap-api.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/allocation-site.h"
 #include "src/objects/cell-inl.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/feedback-cell-inl.h"
@@ -394,7 +395,7 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
       // it, so suffices to compare ptr and top here.
       top = NewSpaceTop();
       DCHECK(memento_address >= new_space()->limit() ||
-             memento_address + HeapObject::kHeaderSize <= top);
+             memento_address + AllocationMemento::kSize <= top);
       if ((memento_address != top) && memento_candidate.IsValid()) {
         return memento_candidate;
       }
