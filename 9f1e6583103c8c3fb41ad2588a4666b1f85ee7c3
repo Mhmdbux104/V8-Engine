@@ -88,6 +88,24 @@
       "parentUuid": "6d7de442_3b98b1f4",
       "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8240dea_b6ef46b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-12T08:36:51Z",
+      "side": 1,
+      "message": "Camillo needs to +1 again. Gerrit now seems to ignore old reviews if files have changed. For my part: rubberstampping src/execution/*",
+      "parentUuid": "b62d45fe_17bdc332",
+      "revId": "9f1e6583103c8c3fb41ad2588a4666b1f85ee7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
