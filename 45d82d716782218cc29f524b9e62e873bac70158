@@ -16,6 +16,259 @@
       "message": "ptal",
       "revId": "45d82d716782218cc29f524b9e62e873bac70158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c04f98_3b6f9851",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "Why? Can we avoid it?\nWe\u0027d rather not have interleaved incremental/concurrent marking. Since both minor and major GCs use the same markbits, it would hard to reason about.",
+      "range": {
+        "startLine": 2005,
+        "startChar": 38,
+        "endLine": 2006,
+        "endChar": 71
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70239dc_7bea4507",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "nit: Add a comment that if FLAG_minor_mc is false, then a young gen GC would be scavenger which may interrupt an incremental full GC.",
+      "range": {
+        "startLine": 2286,
+        "startChar": 8,
+        "endLine": 2286,
+        "endChar": 22
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d479b023_aafed7ab",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "This should not be needed for minor GCs.",
+      "range": {
+        "startLine": 369,
+        "startChar": 32,
+        "endLine": 369,
+        "endChar": 41
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d5af5d_0b0ec25e",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "nit: It\u0027s generally preferable imo to write \"code space\" rather than just \"code\".",
+      "range": {
+        "startLine": 40,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10685a6c_13b26e39",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "nit: Imo this comment is not needed. There is no remembered set for other spaces so I think it\u0027s clear why we explicitly check for old space.",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee7d620_26435505",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "nit: kNullAddress",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94a997a_0e14f9d1",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "Stale comment?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9467e505_6b6873e6",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be an else. Right now you would not mark if an object is young and barrier is for minor GC.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9f67dd_2f250a65",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "ArrayBufferExtension also has a `YoungMark` method which I think it more appropriate for minor GCs.",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b061a8d8_5a5ddca1",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "Can this be an enum as well?",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080a92f5_e8b661df",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T17:10:20Z",
+      "side": 1,
+      "message": "nit: Rename to major_worklist_?",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
