@@ -56,6 +56,30 @@
       },
       "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d93ae2e_dc1fc9cc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7538,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T12:02:06Z",
+      "side": 1,
+      "message": "This is because we need the free space map to allocate pages in PagedNewSpace.\nSince Isolate::Init should not allocate in new space anyway, I just call it at the end of initialization.\nThe observer below is easier to install when we already have some capacity in the space, so I moved that as well.",
+      "parentUuid": "5080c5ee_801ffd6c",
+      "range": {
+        "startLine": 7538,
+        "startChar": 11,
+        "endLine": 7538,
+        "endChar": 29
+      },
+      "revId": "c8ee9c7ea1e7637c730356357dfabcfd2d3f79c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
