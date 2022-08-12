@@ -11,6 +11,7 @@
 #include "src/objects/name.h"
 #include "src/objects/primitive-heap-object-inl.h"
 #include "src/objects/string-inl.h"
+#include "src/objects/string-table.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -131,7 +132,10 @@ uint32_t Name::CreateForwardingIndex(uint32_t index, ForwardingIndexType type) {
          HashFieldTypeBits::encode(HashFieldType::kForwardingIndex);
 }
 
-bool Name::HasHashCode() const { return IsHashFieldComputed(raw_hash_field()); }
+bool Name::HasHashCode() const {
+  uint32_t field = raw_hash_field();
+  return IsHashFieldComputed(field) || IsForwardingIndex(field);
+}
 bool Name::HasForwardingIndex() const {
   return IsForwardingIndex(raw_hash_field(kAcquireLoad));
 }
@@ -142,10 +146,26 @@ bool Name::HasExternalForwardingIndex() const {
   return IsExternalForwardingIndex(raw_hash_field(kAcquireLoad));
 }
 
+namespace {
+
+uint32_t GetRawHashFromForwardingTable(const Name* name, uint32_t raw_hash) {
+  DCHECK(Name::IsForwardingIndex(raw_hash));
+  // TODO(pthier): Add parameter for isolate so we don't need to calculate it.
+  Isolate* isolate = GetIsolateFromWritableObject(*name);
+  const int index = Name::ForwardingIndexValueBits::decode(raw_hash);
+  return isolate->string_forwarding_table()->GetRawHash(isolate, index);
+}
+
+}  // namespace
+
 uint32_t Name::EnsureRawHash() {
   // Fast case: has hash code already been computed?
   uint32_t field = raw_hash_field();
   if (IsHashFieldComputed(field)) return field;
+  // The computed hash might be stored in the forwarding table.
+  if (V8_UNLIKELY(IsForwardingIndex(field))) {
+    return GetRawHashFromForwardingTable(this, field);
+  }
   // Slow case: compute hash code and set it. Has to be a string.
   return String::cast(*this).ComputeAndSetRawHash();
 }
@@ -155,6 +175,10 @@ uint32_t Name::EnsureRawHash(
   // Fast case: has hash code already been computed?
   uint32_t field = raw_hash_field();
   if (IsHashFieldComputed(field)) return field;
+  // The computed hash might be stored in the forwarding table.
+  if (V8_UNLIKELY(IsForwardingIndex(field))) {
+    return GetRawHashFromForwardingTable(this, field);
+  }
   // Slow case: compute hash code and set it. Has to be a string.
   return String::cast(*this).ComputeAndSetRawHash(access_guard);
 }
@@ -182,15 +206,22 @@ void Name::set_raw_hash_field_if_empty(uint32_t hash) {
 }
 
 uint32_t Name::hash() const {
-  uint32_t field = raw_hash_field();
-  DCHECK(IsHashFieldComputed(field));
+  uint32_t field = raw_hash_field(kAcquireLoad);
+  if (V8_UNLIKELY(!IsHashFieldComputed(field))) {
+    DCHECK(IsForwardingIndex(field));
+    return HashBits::decode(GetRawHashFromForwardingTable(this, field));
+  }
   return HashBits::decode(field);
 }
 
 bool Name::TryGetHash(uint32_t* hash) const {
-  uint32_t field = raw_hash_field();
+  uint32_t field = raw_hash_field(kAcquireLoad);
   if (IsHashFieldComputed(field)) {
     *hash = HashBits::decode(field);
+    return true;
+  }
+  if (V8_UNLIKELY(IsForwardingIndex(field))) {
+    *hash = HashBits::decode(GetRawHashFromForwardingTable(this, field));
     return true;
   }
   return false;
