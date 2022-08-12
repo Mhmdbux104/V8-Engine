@@ -22,6 +22,30 @@
       },
       "revId": "0753481692d23da55601a2abfcdee66322c9155c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62501ff1_1379884b",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-12T14:44:23Z",
+      "side": 1,
+      "message": "I used 4 different types here for all the tests (Int8, Uint32, Float64 and BigInt64) hoping that this would catch all issues. I tried to craft a more generic test, but that failed reliably, because we need fresh feedback for all those functions and after trying around for quite a while I though that this would be the cleanest and most reliable approach, despite quite a bit of boilerplate.",
+      "parentUuid": "e0160c22_8c13e5a0",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "0753481692d23da55601a2abfcdee66322c9155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
