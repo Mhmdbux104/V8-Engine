@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79eb8072_0a67ac8a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-12T09:12:36Z",
+      "side": 0,
+      "message": "We don\u0027t need these early returns, and we get more helpful disassembly in case of error when we fall through to the regular `return`.",
+      "range": {
+        "startLine": 249,
+        "startChar": 10,
+        "endLine": 249,
+        "endChar": 45
+      },
+      "revId": "ca43e2d0f86abcd7fc1ca405fc68664b1f10ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abeb8e0_b7627955",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-12T09:12:36Z",
+      "side": 0,
+      "message": "Replaced by `ImportsDone()` tracer callback.",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 5
+      },
+      "revId": "ca43e2d0f86abcd7fc1ca405fc68664b1f10ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
