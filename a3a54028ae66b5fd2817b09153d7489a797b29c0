@@ -229,6 +229,29 @@
       },
       "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d986c1f2_c7093151",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T16:50:56Z",
+      "side": 1,
+      "message": "Can we drop this condition? If incremental marking is active, I don\u0027t think you should start another one regardless of whether it was minor or major.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
