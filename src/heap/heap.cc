@@ -66,6 +66,7 @@
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/memory-reducer.h"
+#include "src/heap/minormc-job.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
@@ -195,6 +196,19 @@ class ScavengeTaskObserver : public AllocationObserver {
 
   void Step(int bytes_allocated, Address, size_t) override {
     heap_->ScheduleScavengeTaskIfNeeded();
+  }
+
+ private:
+  Heap* heap_;
+};
+
+class MinorMCTaskObserver : public AllocationObserver {
+ public:
+  MinorMCTaskObserver(Heap* heap, intptr_t step_size)
+      : AllocationObserver(step_size), heap_(heap) {}
+
+  void Step(int bytes_allocated, Address, size_t) override {
+    heap_->ScheduleMinorMCTaskIfNeeded();
   }
 
  private:
@@ -1544,6 +1558,11 @@ void Heap::ScheduleScavengeTaskIfNeeded() {
   scavenge_job_->ScheduleTaskIfNeeded(this);
 }
 
+void Heap::ScheduleMinorMCTaskIfNeeded() {
+  DCHECK_NOT_NULL(minor_mc_job_);
+  minor_mc_job_->ScheduleTaskIfNeeded(this);
+}
+
 void Heap::CollectAllGarbage(int flags, GarbageCollectionReason gc_reason,
                              const v8::GCCallbackFlags gc_callback_flags) {
   // Since we are ignoring the return value, the exact choice of space does
@@ -1759,6 +1778,8 @@ static GCType GetGCTypeFromGarbageCollector(GarbageCollector collector) {
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
+  bool run_again = false;
+
   if (V8_UNLIKELY(!deserialization_complete_)) {
     // During isolate initialization heap always grows. GC is only requested
     // if a new page allocation fails. In such a case we should crash with
@@ -1786,8 +1807,18 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
-  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
 
+  if (collector == GarbageCollector::MARK_COMPACTOR &&
+      incremental_marking()->is_minor() &&
+      incremental_marking()->GetMinorWasRunning()) {
+    // TODO(v8:13012): The GetMinorWasRunning check will be an IsMarking check
+    // later, when MarkingBarriers are implemented.
+    collector_reason = "MinorMC must be finalized first";
+    collector = GarbageCollector::MINOR_MARK_COMPACTOR;
+    run_again = true;
+  }
+
+  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
   {
     GCCallbacksScope scope(this);
     // Temporary override any embedder stack state as callbacks may create
@@ -1966,6 +1997,19 @@ bool Heap::CollectGarbage(AllocationSpace space,
     }
   }
 
+  if (run_again) {
+    // MinorMC incremental marking was running, and MajorMC was supposed to be
+    // run by Heap::CollectGarbage (due to allocation failure). We first
+    // finalized MinorMC above, and in this branch we run the request MajorMC.
+    DCHECK(
+        !incremental_marking()
+             ->GetMinorWasRunning());  // TODO(v8:13012): The GetMinorWasRunning
+                                       // check will be replaced by an IsMarking
+                                       // check in the next CL.
+    AllowGarbageCollection allow_gc;
+    return CollectGarbage(space, gc_reason, gc_callback_flags);
+  }
+
   return freed_global_handles > 0;
 }
 
@@ -1990,7 +2034,8 @@ int Heap::NotifyContextDisposed(bool dependant_context) {
 
 void Heap::StartIncrementalMarking(int gc_flags,
                                    GarbageCollectionReason gc_reason,
-                                   GCCallbackFlags gc_callback_flags) {
+                                   GCCallbackFlags gc_callback_flags,
+                                   GarbageCollector collector) {
   DCHECK(incremental_marking()->IsStopped());
 
   // Sweeping needs to be completed such that markbits are all cleared before
@@ -2010,12 +2055,13 @@ void Heap::StartIncrementalMarking(int gc_flags,
 #endif
 
   // Now that sweeping is completed, we can start the next full GC cycle.
-  tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR, gc_reason, nullptr,
+  tracer()->StartCycle(collector, gc_reason, nullptr,
                        GCTracer::MarkingType::kIncremental);
 
   set_current_gc_flags(gc_flags);
   current_gc_callback_flags_ = gc_callback_flags;
-  incremental_marking()->Start(gc_reason);
+
+  incremental_marking()->Start(collector, gc_reason);
 }
 
 void Heap::CompleteSweepingFull() {
@@ -2239,8 +2285,12 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    tracer()->StartCycle(collector, gc_reason, collector_reason,
-                         GCTracer::MarkingType::kAtomic);
+    if (!incremental_marking_->GetMinorWasRunning()) {
+      // If MinorMC incremental marking was running before, there is already an
+      // active GCTracer cycle. This will be removed by the next CL.
+      tracer()->StartCycle(collector, gc_reason, collector_reason,
+                           GCTracer::MarkingType::kAtomic);
+    }
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
@@ -5820,6 +5870,11 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
     scavenge_task_observer_.reset(new ScavengeTaskObserver(
         this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
     new_space()->AddAllocationObserver(scavenge_task_observer_.get());
+
+    minor_mc_job_.reset(new MinorMCJob());
+    minor_mc_task_observer_.reset(new MinorMCTaskObserver(
+        this, MinorMCJob::YoungGenerationTaskTriggerSize(this)));
+    new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
   }
 
   SetGetExternallyAllocatedMemoryInBytesCallback(
@@ -6074,10 +6129,14 @@ void Heap::TearDown() {
 
   if (new_space()) {
     new_space()->RemoveAllocationObserver(scavenge_task_observer_.get());
+    new_space()->RemoveAllocationObserver(minor_mc_task_observer_.get());
   }
 
   scavenge_task_observer_.reset();
   scavenge_job_.reset();
+
+  minor_mc_task_observer_.reset();
+  minor_mc_job_.reset();
 
   if (need_to_remove_stress_concurrent_allocation_observer_) {
     RemoveAllocationObserversFromAllSpaces(
