@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcee1f8_f9747a56",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:48:40Z",
+      "side": 1,
+      "message": "nit: \nMaybe give this a more specific name, such as `AddBytecodePositionDecorator()`.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "7c2a91dba3349df6a510c038dfae1f8da98e9c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cd503f_7beefc44",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:48:40Z",
+      "side": 1,
+      "message": "How about merging these two functions into one? They should always be called together anyway.",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 42
+      },
+      "revId": "7c2a91dba3349df6a510c038dfae1f8da98e9c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2969eb01_8b53f4ac",
+        "filename": "src/compiler/node-origin-table.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T14:48:40Z",
+      "side": 1,
+      "message": "I think this should be called `kJSBytecode`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 47,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "7c2a91dba3349df6a510c038dfae1f8da98e9c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
