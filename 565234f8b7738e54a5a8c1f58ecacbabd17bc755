@@ -127,6 +127,30 @@
       },
       "revId": "565234f8b7738e54a5a8c1f58ecacbabd17bc755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715e35ea_13bbde3c",
+        "filename": "test/unittests/heap/base/worklist-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-12T07:29:12Z",
+      "side": 1,
+      "message": "On second thought, the problem is the static sentinel that we use to avoid null checks in the fast path and initial allocation of a segment won\u0027t work with unique_ptr.",
+      "parentUuid": "af685e8c_e3685469",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "565234f8b7738e54a5a8c1f58ecacbabd17bc755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
