@@ -16,6 +16,23 @@
       "message": "Please take a look at this small CL",
       "revId": "90b290a1fe69bb0cbcbc5991fb09890fa50e79ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2d555c_7c2c5c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-12T13:34:11Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "90b290a1fe69bb0cbcbc5991fb09890fa50e79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
