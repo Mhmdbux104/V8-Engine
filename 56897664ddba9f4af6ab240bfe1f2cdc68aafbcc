@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02499771_2e5e9e78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-12T10:05:24Z",
+      "side": 1,
+      "message": "Done. Although unfortunately, gerrit doesn\u0027t seem to be able to link by git commit?",
+      "parentUuid": "3ece1c88_c9dcca17",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "56897664ddba9f4af6ab240bfe1f2cdc68aafbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bcf4d15f_9c435d38",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-12T09:50:07Z",
       "side": 1,
       "message": "As discussed offline, we should probably disallow `anyref` on the boundary ASAP, before someone starts depending on it.\nAs a consequence, feel free to postpone my other comments in this file to the corresponding follow-up CL.",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "56897664ddba9f4af6ab240bfe1f2cdc68aafbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc21b4dd_3076c66a",
+        "filename": "test/mjsunit/wasm/wasm-gc-externalize-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-12T10:05:24Z",
+      "side": 1,
+      "message": "I\u0027ll fix the redundant tests now although yes, probably going to become obsolete once anyref is removed from the boundary.\nI\u0027ll keep the difference between the null flag and value for now.",
+      "parentUuid": "782c75ad_dad67da3",
       "range": {
         "startLine": 15,
         "startChar": 25,
@@ -100,6 +148,30 @@
       "writtenOn": "2022-08-12T09:50:07Z",
       "side": 1,
       "message": "nit: minor efficiency improvement: swap the nesting of the `let produce` and `let consume` loops, and move those tests that don\u0027t depend on `fnProduce` out of the innermost loop.\n(I\u0027ll happily concede that the difference likely won\u0027t be measurable in this case, but on general principle I\u0027d prefer to avoid running the same test repeatedly when there\u0027s no reason to do so.)",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 44
+      },
+      "revId": "56897664ddba9f4af6ab240bfe1f2cdc68aafbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8041e850_f1410bf5",
+        "filename": "test/mjsunit/wasm/wasm-gc-externalize-internalize.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-12T10:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f825a9e1_52ef9ded",
       "range": {
         "startLine": 202,
         "startChar": 6,
