@@ -52,6 +52,24 @@
       "parentUuid": "7dc771d9_043ffd78",
       "revId": "7602f58b3f473825f184b243b14d509b25be8057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659419de_42c0675c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-12T15:30:04Z",
+      "side": 1,
+      "message": "I just started a pinpoint job testing this revert on tip-of-tree. This way, we should get information without PGO noise.\n\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13adc34a6a0000",
+      "parentUuid": "60ec8b81_b182db58",
+      "revId": "7602f58b3f473825f184b243b14d509b25be8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
