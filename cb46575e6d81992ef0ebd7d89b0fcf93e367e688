@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0518157_bd58b1d1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6304,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-12T15:29:08Z",
+      "side": 0,
+      "message": "No need to wrap i31ref. The behavior was changed to skip the wrapping, so that it is consistent with `intern.externalize` which also doesn\u0027t wrap `i31`s.",
+      "revId": "cb46575e6d81992ef0ebd7d89b0fcf93e367e688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
