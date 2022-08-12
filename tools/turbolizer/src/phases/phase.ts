@@ -15,6 +15,11 @@ export abstract class Phase {
     return this.type == PhaseType.Graph ||
       this.type == PhaseType.TurboshaftGraph;
   }
+
+  public isDynamic(): boolean {
+    return this.isGraph() || this.type == PhaseType.Schedule ||
+      this.type == PhaseType.Sequence;
+  }
 }
 
 export enum PhaseType {
