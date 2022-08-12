@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0160c22_8c13e5a0",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-12T13:36:22Z",
+      "side": 1,
+      "message": "The tests get really long if you have the test for each element type (or element size) separately -\u003e can that be streamlined or does it mess up optimization?",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "0753481692d23da55601a2abfcdee66322c9155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
