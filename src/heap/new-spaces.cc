@@ -4,7 +4,6 @@
 
 #include "src/heap/new-spaces.h"
 
-#include "paged-spaces.h"
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
@@ -899,10 +898,9 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(
       target_capacity_(initial_capacity_) {
   DCHECK_LE(initial_capacity_, max_capacity_);
 
-  // Adding entries to the free list requires having a map for free space. Not
-  // preallocating pages yet because the map may not be available yet when the
-  // space is initialized. `EnsureCurrentCapacity()` should be called after maps
-  // are allocated to preallocate pages.
+  if (!PreallocatePages()) {
+    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
+  }
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -985,15 +983,21 @@ bool PagedSpaceForNewSpace::AddFreshPage() {
   return TryExpandImpl();
 }
 
-bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
+bool PagedSpaceForNewSpace::PreallocatePages() {
   // Verify that the free space map is already initialized. Otherwise, new free
   // list entries will be invalid.
-  DCHECK_NE(0, heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
   while (current_capacity_ < target_capacity_) {
     if (!TryExpandImpl()) return false;
   }
   DCHECK_EQ(current_capacity_, target_capacity_);
   return true;
+}
+
+bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
+  // Verify that the free space map is already initialized. Otherwise, new free
+  // list entries will be invalid.
+  DCHECK_NE(0, heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
+  return PreallocatePages();
 }
 
 void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
