@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "537c71db_54f9d5d7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-12T09:40:31Z",
+      "side": 0,
+      "message": "You could also just enable wasm-gc by default in wami.\n\nIt\u0027s unclear to me if not returning HeapType(HeapType::kBottom) here could cause a problem or not.",
+      "revId": "ca43e2d0f86abcd7fc1ca405fc68664b1f10ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4abeb8e0_b7627955",

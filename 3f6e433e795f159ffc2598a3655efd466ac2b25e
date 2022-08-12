@@ -16,6 +16,40 @@
       "message": "PTAL. I needed this yesterday, so I used the opportunity to implement it 😊",
       "revId": "3f6e433e795f159ffc2598a3655efd466ac2b25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada6c10f_7b9513c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-12T09:40:31Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "3f6e433e795f159ffc2598a3655efd466ac2b25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b887a54f_21511b04",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-08-12T09:40:31Z",
+      "side": 1,
+      "message": "The memory management looks surprising here, because `names_`, which has a lifetime longer than this function, points to memory which is only alive within this function. I guess the lifetime of this function is more or less the lifetime of the class, so it is probably fine.",
+      "revId": "3f6e433e795f159ffc2598a3655efd466ac2b25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
