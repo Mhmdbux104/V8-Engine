@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5d99df_7ad3f514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-12T22:21:41Z",
+      "side": 1,
+      "message": "ptal.\n\nFix is in https://chromium-review.googlesource.com/c/v8/v8/+/3829482/1..2.\nThere was a race between updating the predictable flag and reading it in concurrent marking/sweeping (triggered by stress-incremental-marking).\nWe could make read/writes of the flag atomic, but I think it\u0027s cleaner to just make sure there is no GC in background while we update the flag.",
+      "revId": "98c4023cecbe4c6ce6a8558ebf1643745b981557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
