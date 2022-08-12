@@ -31,6 +31,8 @@ class Name : public TorqueGeneratedName<Name, PrimitiveHeapObject> {
   // Tells whether the name contains a forwarding index pointing to a row
   // in the string forwarding table.
   inline bool HasForwardingIndex() const;
+  inline bool HasInternalizedForwardingIndex() const;
+  inline bool HasExternalForwardingIndex() const;
 
   inline uint32_t raw_hash_field() const {
     return RELAXED_READ_UINT32_FIELD(*this, kRawHashFieldOffset);
@@ -126,6 +128,18 @@ class Name : public TorqueGeneratedName<Name, PrimitiveHeapObject> {
   static_assert((HashFieldTypeBits::encode(HashFieldType::kForwardingIndex) &
                  kHashNotComputedMask) != 0);
 
+  enum class ForwardingIndexType : uint8_t {
+    kInternalized = 0b01,
+    kExternal = 0b10
+  };
+
+  using ForwardingIndexTypeBits =
+      HashFieldTypeBits::Next<ForwardingIndexType, 2>;
+  using ForwardingIndexValueBits =
+      ForwardingIndexTypeBits::Next<unsigned int,
+                                    kBitsPerInt - HashFieldTypeBits::kSize -
+                                        ForwardingIndexTypeBits::kSize>;
+
   // Array index strings this short can keep their index in the hash field.
   static const int kMaxCachedArrayIndexLength = 7;
 
@@ -185,9 +199,13 @@ class Name : public TorqueGeneratedName<Name, PrimitiveHeapObject> {
   static inline bool IsHash(uint32_t raw_hash_field);
   static inline bool IsIntegerIndex(uint32_t raw_hash_field);
   static inline bool IsForwardingIndex(uint32_t raw_hash_field);
+  static inline bool IsInternalizedForwardingIndex(uint32_t raw_hash_field);
+  static inline bool IsExternalForwardingIndex(uint32_t raw_hash_field);
 
   static inline uint32_t CreateHashFieldValue(uint32_t hash,
                                               HashFieldType type);
+  static inline uint32_t CreateForwardingIndex(uint32_t index,
+                                               ForwardingIndexType type);
 
   TQ_OBJECT_CONSTRUCTORS(Name)
 };

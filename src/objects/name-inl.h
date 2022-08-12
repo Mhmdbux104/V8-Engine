@@ -102,14 +102,44 @@ bool Name::IsForwardingIndex(uint32_t raw_hash_field) {
          HashFieldType::kForwardingIndex;
 }
 
+bool Name::IsInternalizedForwardingIndex(uint32_t raw_hash_field) {
+  return HashFieldTypeBits::decode(raw_hash_field) ==
+             HashFieldType::kForwardingIndex &&
+         (static_cast<uint8_t>(
+              ForwardingIndexTypeBits::decode(raw_hash_field)) &
+          static_cast<uint8_t>(ForwardingIndexType::kInternalized)) != 0;
+}
+
+bool Name::IsExternalForwardingIndex(uint32_t raw_hash_field) {
+  return HashFieldTypeBits::decode(raw_hash_field) ==
+             HashFieldType::kForwardingIndex &&
+         (static_cast<uint8_t>(
+              ForwardingIndexTypeBits::decode(raw_hash_field)) &
+          static_cast<uint8_t>(ForwardingIndexType::kExternal)) != 0;
+}
+
 uint32_t Name::CreateHashFieldValue(uint32_t hash, HashFieldType type) {
+  DCHECK_NE(type, HashFieldType::kForwardingIndex);
   return HashBits::encode(hash & HashBits::kMax) |
          HashFieldTypeBits::encode(type);
+}
+
+uint32_t Name::CreateForwardingIndex(uint32_t index, ForwardingIndexType type) {
+  return ForwardingIndexValueBits::encode(index &
+                                          ForwardingIndexValueBits::kMax) |
+         ForwardingIndexTypeBits::encode(type) |
+         HashFieldTypeBits::encode(HashFieldType::kForwardingIndex);
 }
 
 bool Name::HasHashCode() const { return IsHashFieldComputed(raw_hash_field()); }
 bool Name::HasForwardingIndex() const {
   return IsForwardingIndex(raw_hash_field(kAcquireLoad));
+}
+bool Name::HasInternalizedForwardingIndex() const {
+  return IsInternalizedForwardingIndex(raw_hash_field(kAcquireLoad));
+}
+bool Name::HasExternalForwardingIndex() const {
+  return IsExternalForwardingIndex(raw_hash_field(kAcquireLoad));
 }
 
 uint32_t Name::EnsureRawHash() {
