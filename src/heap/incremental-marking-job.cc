@@ -132,6 +132,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
                   step_result != StepResult::kNoImmediateWork
               ? TaskType::kNormal
               : TaskType::kDelayed;
+      CHECK_EQ(task_type, TaskType::kNormal);
       job_->ScheduleTask(heap, task_type);
     }
   }
