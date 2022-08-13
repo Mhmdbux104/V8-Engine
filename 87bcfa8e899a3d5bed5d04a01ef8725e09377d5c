@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7421acf5_c535ab41",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-13T04:21:54Z",
+      "side": 1,
+      "message": "It is hard to explain now since the spec got change and the whole function is under a different name, so I update this CL to also change to that.",
+      "parentUuid": "e238176b_2417d258",
+      "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f080b4ad_11a458a4",
         "filename": "test/test262/test262.status",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-12T20:37:27Z",
       "side": 1,
       "message": "Why does this change result in new failures?",
+      "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020da98a_3ece2a8d",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-13T04:21:54Z",
+      "side": 1,
+      "message": "I think this is caused by the \"        std::round(to_days_result.nanoseconds / to_days_result.day_length);\n\" I placed in line 8839 . see \nhttps://github.com/tc39/proposal-temporal/issues/2366 and\nhttps://github.com/tc39/proposal-temporal/issues/2246",
+      "parentUuid": "f080b4ad_11a458a4",
       "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
