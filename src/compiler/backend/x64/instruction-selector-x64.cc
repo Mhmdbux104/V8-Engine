@@ -117,6 +117,7 @@ class X64OperandGenerator final : public OperandGenerator {
       case kX64Sub32:
       case kX64Cmp32:
       case kX64Test32:
+      case kX64I32x4Splat:
         // When pointer compression is enabled 32-bit memory operands can be
         // used for tagged values.
         return rep == MachineRepresentation::kWord32 ||
@@ -3430,7 +3431,26 @@ void InstructionSelector::VisitS128Zero(Node* node) {
     if (g.CanBeImmediate(input) && g.GetImmediateIntegerValue(input) == 0) { \
       Emit(kX64S128Zero, g.DefineAsRegister(node));                          \
     } else {                                                                 \
-      Emit(kX64##Type##Splat, g.DefineAsRegister(node), g.Use(input));       \
+      InstructionCode opcode = kX64##Type##Splat;                            \
+      if ((input->opcode() == IrOpcode::kLoad ||                             \
+           input->opcode() == IrOpcode::kProtectedLoad) &&                   \
+          CanCover(node, input)) {                                           \
+        InstructionOperand inputs[8];                                        \
+        size_t input_count = 0;                                              \
+        InstructionOperand outputs[1];                                       \
+        size_t output_count = 0;                                             \
+        AddressingMode addressing_mode =                                     \
+            g.GetEffectiveAddressMemoryOperand(input, inputs, &input_count); \
+        opcode |= AddressingModeField::encode(addressing_mode);              \
+        if (input->opcode() == IrOpcode::kProtectedLoad) {                   \
+          opcode |= AccessModeField::encode(kMemoryAccessProtected);         \
+          MarkAsDefined(input);                                              \
+        }                                                                    \
+        outputs[output_count++] = g.DefineAsRegister(node);                  \
+        Emit(opcode, output_count, outputs, input_count, inputs);            \
+      } else {                                                               \
+        Emit(kX64##Type##Splat, g.DefineAsRegister(node), g.Use(input));     \
+      }                                                                      \
     }                                                                        \
   }
 SIMD_TYPES_FOR_SPLAT(VISIT_SIMD_SPLAT)
