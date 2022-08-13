@@ -3,13 +3,16 @@
 // found in the LICENSE file.
 
 import { Phase, PhaseType } from "./phase";
+import { PositionsContainer } from "../position";
 
 export class SchedulePhase extends Phase {
   data: ScheduleData;
+  positions: PositionsContainer;
 
   constructor(name: string, dataJson) {
     super(name, PhaseType.Schedule);
     this.data = new ScheduleData();
+    this.positions = new PositionsContainer();
     this.parseScheduleFromJSON(dataJson);
   }
 

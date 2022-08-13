@@ -21,6 +21,7 @@ import { TurboshaftGraphLayout } from "../turboshaft-graph-layout";
 import { GraphStateType } from "../phases/graph-phase/graph-phase";
 import { SelectionStorage } from "../selection/selection-storage";
 import { DataTarget } from "../phases/turboshaft-custom-data-phase";
+import { SourcePosition } from "../position";
 import {
   TurboshaftCustomData,
   TurboshaftGraphPhase
@@ -255,7 +256,14 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const view = this;
     return {
       select: function (selectedNodes: Array<TurboshaftGraphNode>, selected: boolean) {
+        const sourcePositions = new Array<SourcePosition>();
+        for (const node of selectedNodes) {
+          if (node.sourcePosition) {
+            sourcePositions.push(node.sourcePosition);
+          }
+        }
         view.state.selection.select(selectedNodes, selected);
+        view.broker.broadcastSourcePositionSelect(this, sourcePositions, selected);
         view.updateGraphVisibility();
       },
       clear: function () {

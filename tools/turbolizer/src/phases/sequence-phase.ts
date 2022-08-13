@@ -4,13 +4,16 @@
 
 import * as C from "../common/constants";
 import { Phase, PhaseType } from "./phase";
+import { PositionsContainer } from "../position";
 
 export class SequencePhase extends Phase {
   blocks: Array<SequenceBlock>;
+  positions: PositionsContainer;
   registerAllocation: RegisterAllocation;
 
   constructor(name: string, blocksJSON, registerAllocationJSON) {
     super(name, PhaseType.Sequence);
+    this.positions = new PositionsContainer();
     this.parseBlocksFromJSON(blocksJSON);
     this.parseRegisterAllocationFromJSON(registerAllocationJSON);
   }
