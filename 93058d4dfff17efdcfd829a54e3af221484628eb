@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47c8a85_b446af63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-13T08:21:57Z",
+      "side": 1,
+      "message": "nit: Throughout Chromium we refer to this as \"CFv2\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfa786e_634b1a7d",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-13T08:21:57Z",
+      "side": 1,
+      "message": "nit: I believe preferred style is to leave a trailing comma.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d66d102_164b40ab",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-13T08:21:57Z",
+      "side": 1,
+      "message": "I don\u0027t think v8_unittests implements this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a372a63a_d334b7c8",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-13T08:21:57Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 29,
+        "startChar": 89,
+        "endLine": 29,
+        "endChar": 90
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
