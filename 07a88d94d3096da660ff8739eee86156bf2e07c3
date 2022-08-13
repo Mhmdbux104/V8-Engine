@@ -33,6 +33,24 @@
       "message": "Nit: I guess this got clang-formatted? It was readable before.",
       "revId": "07a88d94d3096da660ff8739eee86156bf2e07c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b32468_f243f4bd",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-13T01:26:45Z",
+      "side": 1,
+      "message": "Yes. I turn off clang-format for this line. PTAL",
+      "parentUuid": "8fd1e6e4_a65b8885",
+      "revId": "07a88d94d3096da660ff8739eee86156bf2e07c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
