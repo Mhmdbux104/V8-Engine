@@ -43,9 +43,11 @@ export class SourcePosition {
 
 export class BytecodePosition {
   bytecodePosition: number;
+  inliningId: number;
 
-  constructor(bytecodePosition: number) {
+  constructor(bytecodePosition: number, inliningId?: number) {
     this.bytecodePosition = bytecodePosition;
+    this.inliningId = inliningId;
   }
 
   public isValid(): boolean {
@@ -54,5 +56,19 @@ export class BytecodePosition {
 
   public toString(): string {
     return `BCP:${this.bytecodePosition}`;
+  }
+}
+
+export class PositionsContainer {
+  nodeIdToSourcePositionMap: Array<SourcePosition>;
+  nodeIdToBytecodePositionMap: Array<BytecodePosition>;
+  sourcePositionToNodes: Map<string, Array<string>>;
+  bytecodePositionToNodes: Map<string, Array<string>>;
+
+  constructor() {
+    this.nodeIdToSourcePositionMap = new Array<SourcePosition>();
+    this.nodeIdToBytecodePositionMap = new Array<BytecodePosition>();
+    this.sourcePositionToNodes = new Map<string, Array<string>>();
+    this.bytecodePositionToNodes = new Map<string, Array<string>>();
   }
 }

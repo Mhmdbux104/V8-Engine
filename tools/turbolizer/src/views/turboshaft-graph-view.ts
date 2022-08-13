@@ -34,6 +34,7 @@ import {
   TurboshaftGraphBlock,
   TurboshaftGraphBlockType
 } from "../phases/turboshaft-graph-phase/turboshaft-graph-block";
+import { SourcePosition } from "../position";
 
 export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   graphLayout: TurboshaftGraphLayout;
@@ -255,7 +256,14 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const view = this;
     return {
       select: function (selectedNodes: Array<TurboshaftGraphNode>, selected: boolean) {
+        const sourcePositions = new Array<SourcePosition>();
+        for (const node of selectedNodes) {
+          if (node.sourcePosition) {
+            sourcePositions.push(node.sourcePosition);
+          }
+        }
         view.state.selection.select(selectedNodes, selected);
+        view.broker.broadcastSourcePositionSelect(this, sourcePositions, selected);
         view.updateGraphVisibility();
       },
       clear: function () {

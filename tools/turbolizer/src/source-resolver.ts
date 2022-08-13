@@ -6,36 +6,34 @@ import { camelize, sortUnique } from "./common/util";
 import { PhaseType } from "./phases/phase";
 import { GraphPhase } from "./phases/graph-phase/graph-phase";
 import { DisassemblyPhase } from "./phases/disassembly-phase";
-import { BytecodePosition, InliningPosition, SourcePosition } from "./position";
+import { BytecodePosition, InliningPosition, PositionsContainer, SourcePosition } from "./position";
 import { InstructionsPhase } from "./phases/instructions-phase";
 import { SchedulePhase } from "./phases/schedule-phase";
 import { SequencePhase } from "./phases/sequence-phase";
-import { BytecodeOrigin } from "./origin";
 import { BytecodeSource, BytecodeSourceData, Source } from "./source";
-import { NodeLabel } from "./node-label";
 import { TurboshaftCustomDataPhase } from "./phases/turboshaft-custom-data-phase";
 import { TurboshaftGraphPhase } from "./phases/turboshaft-graph-phase/turboshaft-graph-phase";
+import { GraphNode } from "./phases/graph-phase/graph-node";
+import { TurboshaftGraphNode } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
 
 export type GenericPosition = SourcePosition | BytecodePosition;
 export type GenericPhase = GraphPhase | TurboshaftGraphPhase | TurboshaftCustomDataPhase
   | DisassemblyPhase | InstructionsPhase | SchedulePhase | SequencePhase;
+export type DynamicPhase = GraphPhase | TurboshaftGraphPhase | SchedulePhase | SequencePhase;
 
 export class SourceResolver {
-  nodePositionMap: Array<GenericPosition>;
   sources: Array<Source>;
   bytecodeSources: Map<number, BytecodeSource>;
   inlinings: Array<InliningPosition>;
   inliningsMap: Map<string, InliningPosition>;
-  positionToNodes: Map<string, Array<string>>;
   phases: Array<GenericPhase>;
   phaseNames: Map<string, number>;
   disassemblyPhase: DisassemblyPhase;
   instructionsPhase: InstructionsPhase;
   linePositionMap: Map<string, Array<GenericPosition>>;
+  positions: PositionsContainer;
 
   constructor() {
-    // Maps node ids to source positions.
-    this.nodePositionMap = new Array<GenericPosition>();
     // Maps source ids to source objects.
     this.sources = new Array<Source>();
     // Maps bytecode source ids to bytecode source objects.
@@ -44,8 +42,6 @@ export class SourceResolver {
     this.inlinings = new Array<InliningPosition>();
     // Maps source position keys to inlinings.
     this.inliningsMap = new Map<string, InliningPosition>();
-    // Maps source position keys to node ids.
-    this.positionToNodes = new Map<string, Array<string>>();
     // Maps phase ids to phases.
     this.phases = new Array<GenericPhase>();
     // Maps phase names to phaseIds.
@@ -60,12 +56,10 @@ export class SourceResolver {
     // Backwards compatibility.
     if (typeof fncJson === "string") {
       return new Source(null, null, jsonObj.source, -1, true,
-        new Array<SourcePosition>(), jsonObj.sourcePosition,
-        jsonObj.sourcePosition + jsonObj.source.length);
+        jsonObj.sourcePosition, jsonObj.sourcePosition + jsonObj.source.length);
     }
     return new Source(fncJson.sourceName, fncJson.functionName, fncJson.sourceText,
-      fncJson.sourceId, false, new Array<SourcePosition>(), fncJson.startPosition,
-      fncJson.endPosition);
+      fncJson.sourceId, false, fncJson.startPosition, fncJson.endPosition);
   }
 
   public setInlinings(inliningsJson): void {
@@ -88,8 +82,7 @@ export class SourceResolver {
     if (sourcesJson) {
       for (const [sourceId, source] of Object.entries<Source>(sourcesJson)) {
         const src = new Source(source.sourceName, source.functionName, source.sourceText,
-          source.sourceId, source.backwardsCompatibility, new Array<SourcePosition>(),
-          source.startPosition, source.endPosition);
+          source.sourceId, source.backwardsCompatibility, source.startPosition, source.endPosition);
         this.sources[sourceId] = src;
       }
     }
@@ -115,41 +108,10 @@ export class SourceResolver {
     }
   }
 
-  public setNodePositionMap(mapJson): void {
-    if (!mapJson) return;
-    if (typeof mapJson[0] !== "object") {
-      const alternativeMap = new Map<string, SourcePosition>();
-      for (const [nodeId, scriptOffset] of Object.entries<number>(mapJson)) {
-        alternativeMap[nodeId] = new SourcePosition(scriptOffset, -1);
-      }
-      mapJson = alternativeMap;
-    }
-
-    for (const [nodeId, sourcePosition] of Object.entries<SourcePosition>(mapJson)) {
-      if (sourcePosition === undefined) {
-        console.warn(`Undefined source position for node id ${nodeId}`);
-      }
-      const inlining = this.inlinings[sourcePosition.inliningId];
-      const sp = new SourcePosition(sourcePosition.scriptOffset, sourcePosition.inliningId);
-      if (inlining) this.sources[inlining.sourceId].sourcePositions.push(sp);
-      this.nodePositionMap[nodeId] = sp;
-      const key = sp.toString();
-      if (!this.positionToNodes.has(key)) {
-        this.positionToNodes.set(key, new Array<string>());
-      }
-      this.positionToNodes.get(key).push(nodeId);
-    }
-
-    for (const [, source] of Object.entries<Source>(this.sources)) {
-      source.sourcePositions = sortUnique(source.sourcePositions,
-        (a, b) => a.lessOrEquals(b),
-        (a, b) => a.equals(b));
-    }
-  }
-
   public parsePhases(phasesJson): void {
-    const nodeLabelMap = new Array<NodeLabel>();
+    const nodeMap = new Array<GraphNode | TurboshaftGraphNode>();
     let lastTurboshaftGraphPhase: TurboshaftGraphPhase = null;
+    let lastGraphPhase: GraphPhase | TurboshaftGraphPhase = null;
     for (const [, genericPhase] of Object.entries<GenericPhase>(phasesJson)) {
       switch (genericPhase.type) {
         case PhaseType.Disassembly:
@@ -161,6 +123,7 @@ export class SourceResolver {
         case PhaseType.Schedule:
           const castedSchedule = genericPhase as SchedulePhase;
           const schedulePhase = new SchedulePhase(castedSchedule.name, castedSchedule.data);
+          schedulePhase.positions = lastGraphPhase.positions;
           this.phaseNames.set(schedulePhase.name, this.phases.length);
           this.phases.push(schedulePhase);
           break;
@@ -168,6 +131,7 @@ export class SourceResolver {
           const castedSequence = camelize(genericPhase) as SequencePhase;
           const sequencePhase = new SequencePhase(castedSequence.name, castedSequence.blocks,
             castedSequence.registerAllocation);
+          sequencePhase.positions = lastGraphPhase.positions;
           this.phaseNames.set(sequencePhase.name, this.phases.length);
           this.phases.push(sequencePhase);
           break;
@@ -189,18 +153,20 @@ export class SourceResolver {
           break;
         case PhaseType.Graph:
           const castedGraph = genericPhase as GraphPhase;
-          const graphPhase = new GraphPhase(castedGraph.name, 0, castedGraph.data, nodeLabelMap);
-          this.recordOrigins(graphPhase);
+          const graphPhase = new GraphPhase(castedGraph.name, castedGraph.data,
+            nodeMap as Array<GraphNode>, this.sources, this.inlinings);
           this.phaseNames.set(graphPhase.name, this.phases.length);
           this.phases.push(graphPhase);
+          lastGraphPhase = graphPhase;
           break;
         case PhaseType.TurboshaftGraph:
           const castedTurboshaftGraph = genericPhase as TurboshaftGraphPhase;
           const turboshaftGraphPhase = new TurboshaftGraphPhase(castedTurboshaftGraph.name,
-            castedTurboshaftGraph.data);
+            castedTurboshaftGraph.data, nodeMap);
           this.phaseNames.set(turboshaftGraphPhase.name, this.phases.length);
           this.phases.push(turboshaftGraphPhase);
           lastTurboshaftGraphPhase = turboshaftGraphPhase;
+          lastGraphPhase = turboshaftGraphPhase;
           break;
         case PhaseType.TurboshaftCustomData:
           const castedCustomData = camelize(genericPhase) as TurboshaftCustomDataPhase;
@@ -212,12 +178,17 @@ export class SourceResolver {
           throw "Unsupported phase type";
       }
     }
+    for (const source of Object.values<Source>(this.sources)) {
+      source.sourcePositions = sortUnique(source.sourcePositions,
+        (a, b) => a.lessOrEquals(b),
+        (a, b) => a.equals(b));
+    }
   }
 
   public sourcePositionsToNodeIds(sourcePositions: Array<GenericPosition>): Set<string> {
     const nodeIds = new Set<string>();
     for (const sp of sourcePositions) {
-      const nodeIdsForPosition = this.positionToNodes.get(sp.toString());
+      const nodeIdsForPosition = this.positions.sourcePositionToNodes.get(sp.toString());
       if (!nodeIdsForPosition) continue;
       for (const nodeId of nodeIdsForPosition) {
         nodeIds.add(nodeId);
@@ -229,7 +200,7 @@ export class SourceResolver {
   public nodeIdsToSourcePositions(nodeIds: Iterable<string>): Array<GenericPosition> {
     const sourcePositions = new Map<string, GenericPosition>();
     for (const nodeId of nodeIds) {
-      const position = this.nodePositionMap[nodeId];
+      const position = this.positions.nodeIdToSourcePositionMap[nodeId];
       if (!position) continue;
       sourcePositions.set(position.toString(), position);
     }
@@ -287,6 +258,11 @@ export class SourceResolver {
     return this.phases[phaseId];
   }
 
+  public getDynamicPhase(phaseId: number): DynamicPhase {
+    const phase = this.phases[phaseId];
+    return phase.isDynamic() ? phase as DynamicPhase : null;
+  }
+
   public getPhaseNameById(phaseId: number): string {
     return this.getPhase(phaseId).name;
   }
@@ -338,24 +314,5 @@ export class SourceResolver {
       inliningStack.push(cur);
     }
     return inliningStack;
-  }
-
-  private recordOrigins(graphPhase: GraphPhase): void {
-    if (graphPhase.type !== PhaseType.Graph) return;
-    for (const node of graphPhase.data.nodes) {
-      graphPhase.highestNodeId = Math.max(graphPhase.highestNodeId, node.id);
-      const origin = node.nodeLabel.origin;
-      if (origin instanceof BytecodeOrigin) {
-        const position = new BytecodePosition(origin.bytecodePosition);
-        this.nodePositionMap[node.id] = position;
-        const key = position.toString();
-        if (!this.positionToNodes.has(key)) {
-          this.positionToNodes.set(key, new Array<string>());
-        }
-        const nodes = this.positionToNodes.get(key);
-        const identifier = node.identifier();
-        if (!nodes.includes(identifier)) nodes.push(identifier);
-      }
-    }
   }
 }
