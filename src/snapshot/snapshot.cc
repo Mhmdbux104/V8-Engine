@@ -326,6 +326,8 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
 
   // Test deserialization.
   Isolate* new_isolate = Isolate::New();
+  v8::ArrayBuffer::Allocator* array_buffer_allocator =
+      v8::ArrayBuffer::Allocator::NewDefaultAllocator();
   {
     // Set serializer_enabled() to not install extensions and experimental
     // natives on the new isolate.
@@ -333,8 +335,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
     new_isolate->enable_serializer();
     new_isolate->Enter();
     new_isolate->set_snapshot_blob(&serialized_data);
-    new_isolate->set_array_buffer_allocator(
-        v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+    new_isolate->set_array_buffer_allocator(array_buffer_allocator);
     if (Isolate* shared_isolate = isolate->shared_isolate()) {
       new_isolate->set_shared_isolate(shared_isolate);
     }
@@ -355,6 +356,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
   // park isolate before deleting new_isolate to avoid deadlock.
   ParkedScope parked(isolate->main_thread_local_isolate());
   Isolate::Delete(new_isolate);
+  delete array_buffer_allocator;
 }
 
 // static

@@ -4988,6 +4988,10 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
       i::Deoptimizer::DeoptimizeAll(i_isolate);
       i::Snapshot::ClearReconstructableDataForSerialization(
           i_isolate, kClearRecompilableData);
+      // Also clear pending_optimize_for_test_bytecode, otherwise which will
+      // serialize BytecodeArray.
+      i_isolate->heap()->SetPendingOptimizeForTestBytecode(
+          *Utils::OpenHandle(*Undefined(isolate)));
       i::Snapshot::SerializeDeserializeAndVerifyForTesting(i_isolate,
                                                            i_context);
     }
