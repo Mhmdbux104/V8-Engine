@@ -49,6 +49,7 @@ void IncrementalMarkingJob::Start(Heap* heap) {
 
 void IncrementalMarkingJob::ScheduleTask(Heap* heap, TaskType task_type) {
   base::MutexGuard guard(&mutex_);
+  CHECK_EQ(task_type, TaskType::kNormal);
 
   if (!IsTaskPending(task_type) && !heap->IsTearingDown() &&
       FLAG_incremental_marking_task) {
@@ -132,6 +133,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
                   step_result != StepResult::kNoImmediateWork
               ? TaskType::kNormal
               : TaskType::kDelayed;
+      CHECK_EQ(task_type, TaskType::kNormal);
       job_->ScheduleTask(heap, task_type);
     }
   }
