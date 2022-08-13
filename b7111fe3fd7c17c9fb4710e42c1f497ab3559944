@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0ac988_25cfdc66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-13T05:57:56Z",
+      "side": 1,
+      "message": "Adam relanded the original CL. Rebased and updated the description accordingly.",
+      "revId": "b7111fe3fd7c17c9fb4710e42c1f497ab3559944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
