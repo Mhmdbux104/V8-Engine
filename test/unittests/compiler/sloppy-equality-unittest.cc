@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "test/cctest/compiler/node-observer-tester.h"
 #include "test/common/flag-utils.h"
+#include "test/unittests/compiler/node-observer-tester.h"
+#include "test/unittests/test-utils.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
+
+using SloppyEqualityTest = TestWithContextAndZone;
 
 struct TestCase {
   TestCase(const char* l, const char* r, NodeObserver* observer)
@@ -56,13 +59,10 @@ class TestSloppyEqualityFactory {
   Zone* zone_;
 };
 
-TEST(TestSloppyEquality) {
+TEST_F(SloppyEqualityTest, SloppyEqualityTest) {
   FlagScope<bool> allow_natives_syntax(&i::FLAG_allow_natives_syntax, true);
   FlagScope<bool> always_turbofan(&i::FLAG_always_turbofan, false);
-  HandleAndZoneScope handle_and_zone_scope;
-  Isolate* isolate = handle_and_zone_scope.main_isolate();
-  Zone zone(isolate->allocator(), ZONE_NAME);
-  TestSloppyEqualityFactory f(&zone);
+  TestSloppyEqualityFactory f(zone());
   // TODO(nicohartmann@, v8:5660): Collect more precise feedback for some useful
   // cases.
   TestCase cases[] = {
@@ -131,8 +131,8 @@ TEST(TestSloppyEquality) {
     }
 
     {
-      compiler::ObserveNodeScope scope(isolate, c.observer);
-      CompileRun(src.str().c_str());
+      compiler::ObserveNodeScope scope(i_isolate(), c.observer);
+      TryRunJS(src.str().c_str());
     }
   }
 }
