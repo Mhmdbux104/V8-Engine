@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { TurboshaftGraphNode } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
+
 export class InliningPosition {
   sourceId: number;
   inliningPosition: SourcePosition;
@@ -43,9 +45,11 @@ export class SourcePosition {
 
 export class BytecodePosition {
   bytecodePosition: number;
+  inliningId: number;
 
-  constructor(bytecodePosition: number) {
+  constructor(bytecodePosition: number, inliningId?: number) {
     this.bytecodePosition = bytecodePosition;
+    this.inliningId = inliningId;
   }
 
   public isValid(): boolean {
@@ -54,5 +58,49 @@ export class BytecodePosition {
 
   public toString(): string {
     return `BCP:${this.bytecodePosition}`;
+  }
+}
+
+export class PositionsContainer {
+  nodeIdToSourcePositionMap: Array<SourcePosition>;
+  nodeIdToBytecodePositionMap: Array<BytecodePosition>;
+  sourcePositionToNodes: Map<string, Array<string>>;
+  bytecodePositionToNodes: Map<string, Array<string>>;
+
+  constructor() {
+    this.nodeIdToSourcePositionMap = new Array<SourcePosition>();
+    this.nodeIdToBytecodePositionMap = new Array<BytecodePosition>();
+    this.sourcePositionToNodes = new Map<string, Array<string>>();
+    this.bytecodePositionToNodes = new Map<string, Array<string>>();
+  }
+
+  public merge(nodes: Array<TurboshaftGraphNode>, replacements: Map<number, number>): void {
+    for (const node of nodes) {
+      const sourcePosition = node.sourcePosition;
+      const bytecodePosition = node.bytecodePosition;
+      const nodeId = replacements.has(node.id) ? replacements.get(node.id) : node.id;
+      if (sourcePosition) {
+        if (this.nodeIdToSourcePositionMap[nodeId]) continue;
+        this.nodeIdToSourcePositionMap[nodeId] = sourcePosition;
+        const key = sourcePosition.toString();
+        if (!this.sourcePositionToNodes.has(key)) {
+          this.sourcePositionToNodes.set(key, new Array<string>());
+        }
+        const nodeIds = this.sourcePositionToNodes.get(key);
+        const identifier = String(nodeId);
+        if (!nodeIds.includes(identifier)) nodeIds.push(identifier);
+      }
+      if (bytecodePosition) {
+        if (this.nodeIdToSourcePositionMap[nodeId]) continue;
+        this.nodeIdToBytecodePositionMap[nodeId] = bytecodePosition;
+        const key = bytecodePosition.toString();
+        if (!this.bytecodePositionToNodes.has(key)) {
+          this.bytecodePositionToNodes.set(key, new Array<string>());
+        }
+        const nodeIds = this.bytecodePositionToNodes.get(key);
+        const identifier = String(nodeId);
+        if (!nodeIds.includes(identifier)) nodeIds.push(identifier);
+      }
+    }
   }
 }

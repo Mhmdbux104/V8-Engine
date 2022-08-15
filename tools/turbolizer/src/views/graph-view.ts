@@ -32,8 +32,10 @@ export class GraphView extends MovableView<Graph> {
               toolbox: HTMLElement) {
     super(idOrContainer, broker, showPhaseByName, toolbox);
 
-    this.state.selection = new SelectionMap(node => node.identifier(),
-      node => node.nodeLabel?.origin?.identifier());
+    this.state.selection = new SelectionMap(node => node.identifier(), node => {
+      if (node instanceof GraphNode) return node.nodeLabel?.origin?.identifier();
+      return node?.origin?.identifier();
+    });
 
     this.nodeSelectionHandler = this.initializeNodeSelectionHandler();
     this.svg.on("click", () => this.nodeSelectionHandler.clear());
