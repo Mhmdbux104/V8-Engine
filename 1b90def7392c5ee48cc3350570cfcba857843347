@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3409065a_df16697d",
+        "filename": "test/mjsunit/harmony/array-to-sorted.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-15T23:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a0488b_73242c9d",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7288e0f5_795b5c57",
