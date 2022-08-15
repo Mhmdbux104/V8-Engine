@@ -154,7 +154,6 @@ v8_source_set("cctest_sources") {
     "heap/test-weak-references.cc",
     "heap/test-write-barrier.cc",
     "manually-externalized-buffer.h",
-    "parsing/test-preparser.cc",
     "print-extension.cc",
     "print-extension.h",
     "profiler-extension.cc",
