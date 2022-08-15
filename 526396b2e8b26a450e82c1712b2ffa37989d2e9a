@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d8834d_f8c0c081",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me that this is the main thrust of this change. And overall the CL description has a lot of \"what\" but not much \"why\".\n\nWorking backwards from the tests that are now passing that weren\u0027t before, is there a higher-level explanation for what this change does?",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcb1ee0_f48c2a89",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "This comment seems inaccurate since the function takes a `days` argument as well.",
+      "range": {
+        "startLine": 346,
+        "startChar": 23,
+        "endLine": 346,
+        "endChar": 33
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79235e31_bfb7f098",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5135,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "How does this sentence end?",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f5c74a_b5f4696d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5136,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "Please delete, since step 6 is actually handled inside the function being called.",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8f75ef_d0748188",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "Same here, please update comment to match code.",
+      "range": {
+        "startLine": 5142,
+        "startChar": 19,
+        "endLine": 5142,
+        "endChar": 33
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7015cca2_e33eabce",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "This macro is overkill. Instead you can first gather all the values as doubles, then have a single if-statement at the end, i.e.:\n\n```\nif (!std::isfinite(hours) || !std::isfinite(minutes) || ...) {\n  return Just(BalancePossiblyInfiniteDurationResult(\n     {{0, 0, 0, 0, 0, 0, 0},\n       sign \u003d\u003d 1 ?\n           BalanceOverflow::kPositive :\n           BalanceOverflow::kNegative}));\n}\n```",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388a6301_c4151d84",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "Just noticed this now, but bigint.h says that CompareToDouble is exposed only for testing and shouldn\u0027t be called directly. Not for this CL, but seems like it\u0027d be good to either stop using it or update bigint.h to allow it; I\u0027d say jkummerow@ would be a good person to check with that about.",
+      "range": {
+        "startLine": 5465,
+        "startChar": 44,
+        "endLine": 5465,
+        "endChar": 59
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8895fa0_c9f78e27",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "I\u0027d prefer the old code which did day_length_ns-\u003eAsInt64() here, otherwise I have to count the zeros twice.",
+      "range": {
+        "startLine": 5469,
+        "startChar": 47,
+        "endLine": 5469,
+        "endChar": 61
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dd0701_c5c37bed",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5480,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "This would be clearer as `sign \u003d\u003d -1`, the comparison to 0 is far enough away that the meaning of `compare_result` is non-obvious.",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d115b41_3265ba2a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd38a2c6_9712c200",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5498,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "and again would prefer making use of day_length_ns.",
+      "range": {
+        "startLine": 5498,
+        "startChar": 59,
+        "endLine": 5498,
+        "endChar": 73
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1ea505_142ebe37",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7674,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "DCHECK",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

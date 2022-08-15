@@ -86,6 +86,24 @@
       "parentUuid": "f080b4ad_11a458a4",
       "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeaea18a_3a972f75",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:56:24Z",
+      "side": 1,
+      "message": "Is that the case for the `since` failure above too? If so, it\u0027d be good to group failures related to known issues together, with a link to the issue in a comment.",
+      "parentUuid": "020da98a_3ece2a8d",
+      "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
