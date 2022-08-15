@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfe20cb_6e1bc333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T14:37:04Z",
+      "side": 1,
+      "message": "While this CL sandboxifies the external pointer to the signature, I think that further work will eventually be necessary to make the code safe against \"external pointer substitution attacks\" (see https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-internal.h;l\u003d319;drc\u003d0195a5c9a966599f60eacf650cfe0fe99a5db933): an attacker could replace one valid FunctionSig* with a different one, which would then probably cause all sorts of problems (to be fair, I haven\u0027t looked at the code that uses the signatures too much, so I might be wrong here).",
+      "revId": "13a2f8cdffc7a1f0dc41c2c1dd62cc3405257415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
