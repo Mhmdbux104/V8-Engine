@@ -50,6 +50,24 @@
       "message": "I don\u0027t (yet) understand why toSorted is special here, doesn\u0027t Array#sort need to look up the prototype chain too?",
       "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc7f0f1_5a6fe82f",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-15T20:57:29Z",
+      "side": 1,
+      "message": "Alas no deep mystery there. Committee decided that the \"skip holes\" historical behavior of Array#sort is weird, so let\u0027s break with tradition and don\u0027t do any weird hole checking for Array#toSorted (or indeed any new Array prototype methods). \n\nSee step 3.c in https://tc39.es/proposal-change-array-by-copy/#sec-sortindexedproperties",
+      "parentUuid": "d34dc9af_226a65f2",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
