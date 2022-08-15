@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7288e0f5_795b5c57",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T21:46:05Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this branch. Either\n\n1) It\u0027s a fast array, in which case we already know there\u0027s no elements on the prototype chain (thanks to the protector check in Cast)\n\nor\n\n2) It\u0027s the slow case, in which the no-has-property LoadFn has already been installed. That\u0027ll never return TheHole, only Undefined (if it hits the top of the proto chain).\n\nAm I missing something?",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d34dc9af_226a65f2",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 4
