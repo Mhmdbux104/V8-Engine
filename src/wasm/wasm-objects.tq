@@ -50,13 +50,13 @@ extern operator '.call_target_ptr' macro LoadWasmInternalFunctionCallTargetPtr(
     WasmInternalFunction): RawPtr;
 
 extern class WasmFunctionData extends HeapObject {
-  // The wasm-internal representation of this function object.
-  internal: WasmInternalFunction;
   // Used for calling this function from JavaScript.
   @if(V8_EXTERNAL_CODE_SPACE) wrapper_code: CodeDataContainer;
   @ifnot(V8_EXTERNAL_CODE_SPACE) wrapper_code: Code;
   // Encode the {promising} and {suspending} flags in a single smi.
   js_promise_flags: Smi;
+  // The wasm-internal representation of this function object.
+  internal: WasmInternalFunction;
 }
 
 extern class WasmExportedFunctionData extends WasmFunctionData {
@@ -65,13 +65,13 @@ extern class WasmExportedFunctionData extends WasmFunctionData {
   // where the function is defined -- for the latter see WasmFunctionData::ref).
   instance: WasmInstanceObject;
   function_index: Smi;
-  signature: Foreign;
   wrapper_budget: Smi;
-  // The remaining fields are for fast calling from C++. The contract is
+  // The next two fields are for fast calling from C++. The contract is
   // that they are lazily populated, and either all will be present or none.
   @if(V8_EXTERNAL_CODE_SPACE) c_wrapper_code: CodeDataContainer;
   @ifnot(V8_EXTERNAL_CODE_SPACE) c_wrapper_code: Code;
   packed_args_size: Smi;
+  sig: ExternalPointer;  // wasm::FunctionSig*
 }
 
 extern class WasmJSFunctionData extends WasmFunctionData {

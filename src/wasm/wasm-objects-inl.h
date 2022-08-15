@@ -301,8 +301,13 @@ void WasmInternalFunction::AllocateExternalPointerEntries(Isolate* isolate) {
 // WasmFunctionData
 ACCESSORS(WasmFunctionData, internal, WasmInternalFunction, kInternalOffset)
 
-wasm::FunctionSig* WasmExportedFunctionData::sig() const {
-  return reinterpret_cast<wasm::FunctionSig*>(signature().foreign_address());
+EXTERNAL_POINTER_ACCESSORS(WasmExportedFunctionData, sig, wasm::FunctionSig*,
+                           kSigOffset, kWasmExportedFunctionDataSignatureTag);
+
+void WasmExportedFunctionData::AllocateExternalPointerEntries(
+    Isolate* isolate) {
+  InitExternalPointerField<kWasmExportedFunctionDataSignatureTag>(kSigOffset,
+                                                                  isolate);
 }
 
 // WasmJSFunction
