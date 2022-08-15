@@ -68,6 +68,24 @@
       "parentUuid": "d34dc9af_226a65f2",
       "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16929ef_e97c9855",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-15T20:58:53Z",
+      "side": 1,
+      "message": "That is, Array#sort doesn\u0027t need to look up the proto chain because it performs a HasProperty check first, which toSorted doesn\u0027t.",
+      "parentUuid": "adc7f0f1_5a6fe82f",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
