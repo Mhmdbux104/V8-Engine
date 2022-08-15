@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbafe590_3f7f9234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T14:38:20Z",
+      "side": 1,
+      "message": "Similar to https://chromium-review.googlesource.com/c/v8/v8/+/3829086/comments/7bfe20cb_6e1bc333, this logic may need further modifications to be robust against external pointer substitution attacks, but in any case this CL should be a necessary first step towards sandboxifying the WasmTypeInfo object.",
+      "revId": "c0931745d7c0dde4707583be89e209d87aa5fdb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
