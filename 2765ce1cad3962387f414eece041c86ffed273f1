@@ -63,6 +63,30 @@
       },
       "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707ba1d9_268dd41f",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T08:36:49Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/3829485",
+      "parentUuid": "0033bdb6_c38f0402",
+      "range": {
+        "startLine": 342,
+        "startChar": 17,
+        "endLine": 342,
+        "endChar": 36
+      },
+      "revId": "2765ce1cad3962387f414eece041c86ffed273f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
