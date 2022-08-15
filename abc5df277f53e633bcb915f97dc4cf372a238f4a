@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e90268_55f94629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-15T16:09:39Z",
+      "side": 1,
+      "message": "Hello Igor, we got some DCHECK failures on ptr-compr builds on big endian platform. I purpose a potential fix here but it may not make sense. If not, would you please point me to the right direction? Thanks.",
+      "revId": "abc5df277f53e633bcb915f97dc4cf372a238f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ece9ab_01783e7f",
