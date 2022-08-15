@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6d4610_3da4c70b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-15T23:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21873d61_6c1378a4",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34dc9af_226a65f2",
