@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a82bd7_ddcd93ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-15T09:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47c8a85_b446af63",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dfa786e_634b1a7d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-13T08:21:57Z",
       "side": 1,
       "message": "nit: I believe preferred style is to leave a trailing comma.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1da7f7_c61139e1",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-15T09:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfa786e_634b1a7d",
       "range": {
         "startLine": 13,
         "startChar": 36,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c4195a_dede6d75",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-15T09:57:14Z",
+      "side": 1,
+      "message": "Yes, these are implemented by the test runner (`elf_test_ambient_exec_runner` in this case).",
+      "parentUuid": "aa1475d4_4fd53ccf",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a372a63a_d334b7c8",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-08-13T08:21:57Z",
       "side": 1,
       "message": "nit: trailing comma",
+      "range": {
+        "startLine": 29,
+        "startChar": 89,
+        "endLine": 29,
+        "endChar": 90
+      },
+      "revId": "93058d4dfff17efdcfd829a54e3af221484628eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36f1282_3be3c0ce",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-15T09:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a372a63a_d334b7c8",
       "range": {
         "startLine": 29,
         "startChar": 89,
