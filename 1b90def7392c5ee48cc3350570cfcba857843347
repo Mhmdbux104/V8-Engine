@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63af90e_5e93c4d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:19:25Z",
+      "side": 1,
+      "message": "Code looks mostly reasonable to me but would appreciate Simon\u0027s eyes as well given his familiarity with the sorting code. One test suggestion and one question below.",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a0488b_73242c9d",
+        "filename": "test/mjsunit/harmony/array-to-sorted.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:19:25Z",
+      "side": 1,
+      "message": "Consider adding a holey double test?",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34dc9af_226a65f2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-15T20:19:25Z",
+      "side": 1,
+      "message": "I don\u0027t (yet) understand why toSorted is special here, doesn\u0027t Array#sort need to look up the prototype chain too?",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
