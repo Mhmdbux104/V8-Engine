@@ -839,8 +839,7 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   // Check if there is optimized code or a tiering state that needes to be
   // processed.
   test_w(optimization_state,
-         Immediate(
-             FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+         Immediate(FeedbackVector::kTieringStateNeedsProcessing));
   j(not_zero, has_optimized_code_or_state);
 }
 

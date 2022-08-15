@@ -1432,10 +1432,9 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   Ldrh(optimization_state,
        FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  TestAndBranchIfAnySet(
-      optimization_state,
-      FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask,
-      has_optimized_code_or_state);
+  TestAndBranchIfAnySet(optimization_state,
+                        FeedbackVector::kTieringStateNeedsProcessing,
+                        has_optimized_code_or_state);
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(

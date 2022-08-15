@@ -108,6 +108,24 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized) {
   return function->code();
 }
 
+RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
+  HandleScope scope(isolate);
+  StackLimitCheck check(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  DCHECK(function->feedback_vector().log_next_execution());
+  DCHECK(FLAG_log_function_events);
+  Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
+  Handle<String> name = SharedFunctionInfo::DebugName(sfi);
+  LOG(isolate,
+      FunctionEvent("first-execution", Script::cast(sfi->script()).id(), 0,
+                    sfi->StartPosition(), sfi->EndPosition(), *name));
+  function->feedback_vector().set_log_next_execution(false);
+  // Return the code to continue execution, we don't care at this point whether
+  // this is for lazy compilation or has been eagerly complied.
+  return function->code();
+}
+
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
