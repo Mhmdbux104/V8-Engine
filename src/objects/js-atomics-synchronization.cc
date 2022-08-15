@@ -21,19 +21,66 @@ namespace detail {
 
 // To manage waiting threads, there is a process-wide doubly-linked intrusive
 // list per waiter (i.e. mutex or condition variable). There is a per-thread
-// node allocated on the stack when the thread goes to sleep during waiting. In
-// the case of sandboxed pointers, the access to the on-stack node is indirected
-// through the shared external pointer table.
+// node allocated on the stack when the thread goes to sleep during
+// waiting.
+//
+// WaiterQueueNodes have the following invariants.
+//
+// 1. A WaiterQueueNode is on at most one waiter list at a time, since waiting
+//    puts the thread to sleep while awaiting wakeup (i.e. a mutex unlock or a
+//    condition variable notify).
+//
+// 2. Similarly, a WaiterQueueNode is encoded as the state field on at most one
+//    JSSynchronizationPrimitive.
+//
+// When compressing pointers (including when sandboxing), the access to the
+// on-stack node is indirected through the shared external pointer table. This
+// relaxes the alignment requirement for the state field to be 4 bytes on all
+// architectures. In the case of sandboxing this also improves security. Since
+// the WaiterQueueNode is per-thread, there is one external pointer per
+// main-thread Isolate.
+//
+// When compressing pointers WaiterQueueNodes have the following additional
+// invariants.
+//
+// 3. If a WaiterQueueNode is encoded as a JSSynchronizationPrimitive's state
+//    (i.e. a synchronization primitive has blocked some main thread Isolate,
+//    and that main thread is the head of the waiter list), the Isolate's
+//    external pointer points to that WaiterQueueNode. Otherwise the external
+//    pointer points to null.
 class V8_NODISCARD WaiterQueueNode final {
  public:
+  explicit WaiterQueueNode(Isolate* requester)
+      : requester_(requester)
+#ifdef V8_COMPRESS_POINTERS
+        ,
+        external_pointer_handle_(
+            requester->GetOrCreateWaiterQueueNodeExternalPointer())
+#endif  // V8_COMPRESS_POINTERS
+  {
+  }
+
   template <typename T>
   static typename T::StateT EncodeHead(Isolate* requester,
                                        WaiterQueueNode* head) {
 #ifdef V8_COMPRESS_POINTERS
     if (head == nullptr) return 0;
-    auto state = static_cast<typename T::StateT>(
-        requester->InsertWaiterQueueNodeIntoSharedExternalPointerTable(
-            reinterpret_cast<Address>(head)));
+
+    if (DEBUG_BOOL) {
+      // See invariant 3 above.
+      Address old = requester->shared_external_pointer_table().Exchange(
+          head->external_pointer_handle_, reinterpret_cast<Address>(head),
+          kWaiterQueueNodeTag);
+      DCHECK_EQ(kNullAddress, old);
+      USE(old);
+    } else {
+      requester->shared_external_pointer_table().Set(
+          head->external_pointer_handle_, reinterpret_cast<Address>(head),
+          kWaiterQueueNodeTag);
+    }
+
+    auto state =
+        static_cast<typename T::StateT>(head->external_pointer_handle_);
 #else
     auto state = base::bit_cast<typename T::StateT>(head);
 #endif  // V8_COMPRESS_POINTERS
@@ -141,9 +188,9 @@ class V8_NODISCARD WaiterQueueNode final {
     return len;
   }
 
-  void Wait(Isolate* requester) {
+  void Wait() {
     AllowGarbageCollection allow_before_parking;
-    ParkedScope parked_scope(requester->main_thread_local_heap());
+    ParkedScope parked_scope(requester_->main_thread_local_heap());
     base::MutexGuard guard(&wait_lock_);
     while (should_wait) {
       wait_cond_var_.Wait(&wait_lock_);
@@ -151,9 +198,9 @@ class V8_NODISCARD WaiterQueueNode final {
   }
 
   // Returns false if timed out, true otherwise.
-  bool WaitFor(Isolate* requester, const base::TimeDelta& rel_time) {
+  bool WaitFor(const base::TimeDelta& rel_time) {
     AllowGarbageCollection allow_before_parking;
-    ParkedScope parked_scope(requester->main_thread_local_heap());
+    ParkedScope parked_scope(requester_->main_thread_local_heap());
     base::MutexGuard guard(&wait_lock_);
     base::TimeTicks current_time = base::TimeTicks::Now();
     base::TimeTicks timeout_time = current_time + rel_time;
@@ -200,6 +247,12 @@ class V8_NODISCARD WaiterQueueNode final {
     next_ = prev_ = nullptr;
 #endif
   }
+
+  Isolate* requester_;
+
+#ifdef V8_COMPRESS_POINTERS
+  ExternalPointerHandle external_pointer_handle_;
+#endif
 
   // The queue wraps around, e.g. the head's prev is the tail, and the tail's
   // next is the head.
@@ -261,7 +314,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
     int backoff = 1;
     StateT current_state = state->load(std::memory_order_relaxed);
     do {
-      if (mutex->TryLockExplicit(state, current_state)) return;
+      if (TryLockExplicit(state, current_state)) return;
 
       for (int yields = 0; yields < backoff; yields++) {
         YIELD_PROCESSOR;
@@ -276,19 +329,19 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
 
     // Allocate a waiter queue node on-stack, since this thread is going to
     // sleep and will be blocked anyway.
-    WaiterQueueNode this_waiter;
+    WaiterQueueNode this_waiter(requester);
 
     {
       // Try to acquire the queue lock, which is itself a spinlock.
       current_state = state->load(std::memory_order_relaxed);
       for (;;) {
         if ((current_state & kIsLockedBit) &&
-            mutex->TryLockWaiterQueueExplicit(state, current_state)) {
+            TryLockWaiterQueueExplicit(state, current_state)) {
           break;
         }
         // Also check for the lock having been released by another thread during
         // attempts to acquire the queue lock.
-        if (mutex->TryLockExplicit(state, current_state)) return;
+        if (TryLockExplicit(state, current_state)) return;
         YIELD_PROCESSOR;
       }
 
@@ -313,7 +366,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
     }
 
     // Wait for another thread to release the lock and wake us up.
-    this_waiter.Wait(requester);
+    this_waiter.Wait();
 
     // Reload the state pointer after wake up in case of shared GC while
     // blocked.
@@ -383,7 +436,7 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
 
   // Allocate a waiter queue node on-stack, since this thread is going to sleep
   // and will be blocked anyway.
-  WaiterQueueNode this_waiter;
+  WaiterQueueNode this_waiter(requester);
 
   {
     // The state pointer should not be used outside of this block as a shared GC
@@ -392,7 +445,7 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
 
     // Try to acquire the queue lock, which is itself a spinlock.
     StateT current_state = state->load(std::memory_order_relaxed);
-    while (!cv->TryLockWaiterQueueExplicit(state, current_state)) {
+    while (!TryLockWaiterQueueExplicit(state, current_state)) {
       YIELD_PROCESSOR;
     }
 
@@ -416,23 +469,29 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
   mutex->Unlock(requester);
   bool rv;
   if (timeout) {
-    rv = this_waiter.WaitFor(requester, *timeout);
+    rv = this_waiter.WaitFor(*timeout);
+    if (!rv) {
+      // If timed out, remove ourself from the waiter list, which is usually
+      // done by the thread performing the notifying.
+      std::atomic<StateT>* state = cv->AtomicStatePtr();
+      WaiterQueueNode* old_head = DequeueWaitersExplicit(requester, state, 1);
+      DCHECK_EQ(&this_waiter, old_head);
+      USE(old_head);
+    }
   } else {
-    this_waiter.Wait(requester);
+    this_waiter.Wait();
     rv = true;
   }
   JSAtomicsMutex::Lock(requester, mutex);
   return rv;
 }
 
-uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
-  std::atomic<StateT>* state = AtomicStatePtr();
-
-  // To wake a sleeping thread, first acquire the queue lock, which is itself a
-  // spinlock.
+WaiterQueueNode* JSAtomicsCondition::DequeueWaitersExplicit(
+    Isolate* requester, std::atomic<StateT>* state, uint32_t count) {
+  // First acquire the queue lock, which is itself a spinlock.
   StateT current_state = state->load(std::memory_order_relaxed);
   // There are no waiters.
-  if (current_state == kEmptyState) return 0;
+  if (current_state == kEmptyState) return nullptr;
   while (!TryLockWaiterQueueExplicit(state, current_state)) {
     YIELD_PROCESSOR;
   }
@@ -447,7 +506,7 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
   if (waiter_head == nullptr) {
     DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
     state->store(kEmptyState, std::memory_order_release);
-    return 0;
+    return nullptr;
   }
 
   WaiterQueueNode* old_head;
@@ -466,6 +525,19 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
   StateT new_state =
       WaiterQueueNode::EncodeHead<JSAtomicsCondition>(requester, waiter_head);
   state->store(new_state, std::memory_order_release);
+
+  return old_head;
+}
+
+uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
+  std::atomic<StateT>* state = AtomicStatePtr();
+
+  // To wake a sleeping thread, first acquire the queue lock, which is itself a
+  // spinlock.
+  WaiterQueueNode* old_head = DequeueWaitersExplicit(requester, state, count);
+
+  // No waiters.
+  if (old_head == nullptr) return 0;
 
   // Notify the waiters.
   if (count == 1) {
