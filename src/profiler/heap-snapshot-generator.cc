@@ -1052,6 +1052,19 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
   V8_INLINE void VisitSlotImpl(PtrComprCageBase cage_base, TSlot slot) {
     int field_index =
         static_cast<int>(MaybeObjectSlot(slot.address()) - parent_start_);
+    if (parent_obj_.IsJSObject() &&
+        JSObject::cast(parent_obj_).GetEmbedderFieldCount() > 0) {
+      int emb_start_index =
+          (JSObject::cast(parent_obj_).GetEmbedderFieldsStartOffset() /
+               kTaggedSize +
+           1);
+      int emb_end_index =
+          emb_start_index + JSObject::cast(parent_obj_).GetEmbedderFieldCount();
+      if (field_index >= emb_start_index && field_index <= emb_end_index) {
+        field_index -= 1;
+      }
+    }
+    DCHECK(field_index >= 0);
     if (generator_->visited_fields_[field_index]) {
       generator_->visited_fields_[field_index] = false;
     } else {
