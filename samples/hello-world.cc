@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <thread>
+
 #include "include/libplatform/libplatform.h"
 #include "include/v8-context.h"
 #include "include/v8-initialization.h"
@@ -14,91 +16,69 @@
 #include "include/v8-primitive.h"
 #include "include/v8-script.h"
 
-int main(int argc, char* argv[]) {
-  // Initialize V8.
+v8::MaybeLocal<v8::Module> module_instantiate(
+    v8::Local<v8::Context> context, v8::Local<v8::String> specifier,
+    v8::Local<v8::FixedArray> import_assertions,
+    v8::Local<v8::Module> referrer) {
+  return v8::MaybeLocal<v8::Module>();
+}
+
+std::mutex mutex;
+std::condition_variable cv;
+v8::Isolate* isolate_handle;
+
+void v8_thread(int argc, char** argv) {
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   v8::V8::InitializeExternalStartupData(argv[0]);
-  std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
+  auto platform = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform.get());
   v8::V8::Initialize();
 
-  // Create a new Isolate and make it the current one.
-  v8::Isolate::CreateParams create_params;
-  create_params.array_buffer_allocator =
-      v8::ArrayBuffer::Allocator::NewDefaultAllocator();
-  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  v8::Isolate::CreateParams params;
+  params.array_buffer_allocator_shared =
+      std::shared_ptr<v8::ArrayBuffer::Allocator>(
+          v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+  v8::Isolate* isolate = v8::Isolate::New(params);
+  v8::HandleScope scope(isolate);
+
+  v8::Local<v8::Context> context = v8::Context::New(isolate);
+  v8::Context::Scope context_scope(context);
+
+  v8::Local<v8::Module> module;
   {
-    v8::Isolate::Scope isolate_scope(isolate);
-
-    // Create a stack-allocated handle scope.
-    v8::HandleScope handle_scope(isolate);
-
-    // Create a new context.
-    v8::Local<v8::Context> context = v8::Context::New(isolate);
-
-    // Enter the context for compiling and running the hello world script.
-    v8::Context::Scope context_scope(context);
-
-    {
-      // Create a string containing the JavaScript source code.
-      v8::Local<v8::String> source =
-          v8::String::NewFromUtf8Literal(isolate, "'Hello' + ', World!'");
-
-      // Compile the source code.
-      v8::Local<v8::Script> script =
-          v8::Script::Compile(context, source).ToLocalChecked();
-
-      // Run the script to get the result.
-      v8::Local<v8::Value> result = script->Run(context).ToLocalChecked();
-
-      // Convert the result to an UTF8 string and print it.
-      v8::String::Utf8Value utf8(isolate, result);
-      printf("%s\n", *utf8);
-    }
-
-    {
-      // Use the JavaScript API to generate a WebAssembly module.
-      //
-      // |bytes| contains the binary format for the following module:
-      //
-      //     (func (export "add") (param i32 i32) (result i32)
-      //       get_local 0
-      //       get_local 1
-      //       i32.add)
-      //
-      const char csource[] = R"(
-        let bytes = new Uint8Array([
-          0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x01, 0x07, 0x01,
-          0x60, 0x02, 0x7f, 0x7f, 0x01, 0x7f, 0x03, 0x02, 0x01, 0x00, 0x07,
-          0x07, 0x01, 0x03, 0x61, 0x64, 0x64, 0x00, 0x00, 0x0a, 0x09, 0x01,
-          0x07, 0x00, 0x20, 0x00, 0x20, 0x01, 0x6a, 0x0b
-        ]);
-        let module = new WebAssembly.Module(bytes);
-        let instance = new WebAssembly.Instance(module);
-        instance.exports.add(3, 4);
-      )";
-
-      // Create a string containing the JavaScript source code.
-      v8::Local<v8::String> source =
-          v8::String::NewFromUtf8Literal(isolate, csource);
-
-      // Compile the source code.
-      v8::Local<v8::Script> script =
-          v8::Script::Compile(context, source).ToLocalChecked();
-
-      // Run the script to get the result.
-      v8::Local<v8::Value> result = script->Run(context).ToLocalChecked();
-
-      // Convert the result to a uint32 and print it.
-      uint32_t number = result->Uint32Value(context).ToChecked();
-      printf("3 + 4 = %u\n", number);
-    }
+    auto module_code = v8::String::NewFromUtf8Literal(
+        isolate,
+        "// You need TLA to reproduce this crash.\n"
+        "await Promise.resolve();\n");
+    auto origin_string = v8::String::NewFromUtf8Literal(isolate, "test.js");
+    v8::ScriptOrigin script_origin(isolate, origin_string, 0, 0, false, 0,
+                                   v8::Undefined(isolate), false, false, true);
+    v8::ScriptCompiler::Source source(module_code, script_origin);
+    module =
+        v8::ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
   }
 
-  // Dispose the isolate and tear down V8.
-  isolate->Dispose();
-  v8::V8::Dispose();
-  v8::V8::DisposePlatform();
-  delete create_params.array_buffer_allocator;
+  module->InstantiateModule(context, module_instantiate).ToChecked();
+
+  {
+    std::lock_guard<std::mutex> lock(mutex);
+    isolate_handle = isolate;
+  }
+  cv.notify_one();
+
+  module->Evaluate(context).ToLocalChecked();
+}
+
+int main(int argc, char** argv) {
+  std::thread thread_handle(v8_thread, argc, argv);
+
+  {
+    std::unique_lock<std::mutex> lock(mutex);
+    cv.wait(lock);
+  }
+  isolate_handle->TerminateExecution();
+
+  thread_handle.join();
+
   return 0;
 }
