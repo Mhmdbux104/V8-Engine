@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3066add7_76fbf6e6",
+        "filename": "test/unittests/compiler/function-tester.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-15T14:46:59Z",
+      "side": 1,
+      "message": "`Val` \u003d\u003e `String`",
+      "range": {
+        "startLine": 117,
+        "startChar": 31,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "730511dacc5b247ceb7d6958647c1ccfb444a704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8d552e_63aecbb2",
+        "filename": "test/unittests/compiler/function-tester.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-15T14:46:59Z",
+      "side": 1,
+      "message": "nit: let\u0027s make this more explicit `Val` \u003d\u003e `Number`",
+      "range": {
+        "startLine": 121,
+        "startChar": 31,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "730511dacc5b247ceb7d6958647c1ccfb444a704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8059323_21fdbbb0",
+        "filename": "test/unittests/compiler/function-tester.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-15T14:46:59Z",
+      "side": 1,
+      "message": "nit: while we\u0027re at it... should we change `true_value` \u003d\u003e `true` to be more consistent with the other helpers? (the same for false)",
+      "range": {
+        "startLine": 141,
+        "startChar": 31,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "730511dacc5b247ceb7d6958647c1ccfb444a704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
