@@ -1510,6 +1510,8 @@ filegroup(
         "src/heap/memory-measurement.h",
         "src/heap/memory-reducer.cc",
         "src/heap/memory-reducer.h",
+        "src/heap/minormc-job.cc",
+        "src/heap/minormc-job.h",
         "src/heap/new-spaces-inl.h",
         "src/heap/new-spaces.cc",
         "src/heap/new-spaces.h",
