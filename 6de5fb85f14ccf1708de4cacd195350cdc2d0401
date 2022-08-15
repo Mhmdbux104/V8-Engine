@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "811900a2_8e26248a",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 0,
+      "message": "We removed Scope::MC_MARK_FINISH_INCREMENTAL because we expected it to be very fast. I can also keep it for MajorMC, and not add it for MinorMC, if that\u0027s preferred.",
+      "parentUuid": "6286c970_b94b7691",
+      "range": {
+        "startLine": 900,
+        "startChar": 10,
+        "endLine": 900,
+        "endChar": 41
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b2acdfc_95759eb9",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "864eb54b_5d0e75ed",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 0,
+      "message": "If minor incremental marking ran before, we expect that the marking bitmap is not clean here (in StartMarking it should be though).",
+      "parentUuid": "1b2acdfc_95759eb9",
+      "range": {
+        "startLine": 5660,
+        "startChar": 7,
+        "endLine": 5660,
+        "endChar": 18
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fb5686a_0e0a0eba",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-12T16:40:41Z",
       "side": 0,
       "message": "Why did you need to move the declaration of this class to mark-compact.h?",
+      "range": {
+        "startLine": 5911,
+        "startChar": 6,
+        "endLine": 5911,
+        "endChar": 21
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e54682_e3c593d3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 0,
+      "message": "PageMarkingItem is now used in IncrementalMarking::MarkRoots.",
+      "parentUuid": "9fb5686a_0e0a0eba",
       "range": {
         "startLine": 5911,
         "startChar": 6,

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b967637_d758a135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad309d1b_82814287",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "888dcd10_20c86f04",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-12T16:40:41Z",
       "side": 1,
       "message": "Instead of `run_again`, you can just call `CollectGarbage(New_SPACE, ...)` from here to finalize.\nHowever, this should be the first thing you do, so `InvokeSecondPassPhantomCallbacks` (line 1806) should move below this branch.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 4,
+        "endLine": 1818,
+        "endChar": 13
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760b058d_01ee3ccc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done. I also had to add a new GarbageCollectionReason, in order to avoid an infinite recursion because MajorMC would be chosen again.",
+      "parentUuid": "888dcd10_20c86f04",
       "range": {
         "startLine": 1818,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac82517_4daa8c13",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd3d917_4c29ca7d",
+      "range": {
+        "startLine": 2288,
+        "startChar": 31,
+        "endLine": 2288,
+        "endChar": 49
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "375ac885_bc3a452e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-12T16:40:41Z",
       "side": 1,
       "message": "Why? looking at the full GC equivalent, seems like it will still be needed.",
+      "range": {
+        "startLine": 2290,
+        "startChar": 32,
+        "endLine": 2290,
+        "endChar": 68
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb7f1e9_40b96e7c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Agreed, this was a stale comment.",
+      "parentUuid": "375ac885_bc3a452e",
       "range": {
         "startLine": 2290,
         "startChar": 32,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c64a4a_ed9e8535",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54f73ff_ee3b64aa",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1527c76_e219d84f",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-08-12T16:40:41Z",
       "side": 1,
       "message": "nit: This one doesn\u0027t have to be a method of IncrementalMarking. It can be a free standing method in an anonymous namespace that takes is_minor as an argument.",
+      "range": {
+        "startLine": 247,
+        "startChar": 44,
+        "endLine": 247,
+        "endChar": 58
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0103da98_c65355e6",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1527c76_e219d84f",
       "range": {
         "startLine": 247,
         "startChar": 44,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7039e6_ddb95f85",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5d71a3_2512f73a",
+      "range": {
+        "startLine": 593,
+        "startChar": 22,
+        "endLine": 593,
+        "endChar": 67
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b81d5757_7545cd70",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-08-12T16:40:41Z",
       "side": 1,
       "message": "Is this still needed when you have is_marking_incrementally in CollectorBase?\nI assume you can clear it at the end of marking and use that field instead.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 7,
+        "endLine": 2656,
+        "endChar": 31
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424b6f98_e836dcfb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b81d5757_7545cd70",
       "range": {
         "startLine": 2656,
         "startChar": 7,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c806f758_ac9d7c75",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5645,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da806584_1090571a",
+      "range": {
+        "startLine": 5645,
+        "startChar": 12,
+        "endLine": 5645,
+        "endChar": 32
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce766585_52c58574",
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9850908_98358013",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "That makes sense. I\u0027ll rename it to StartIncrementalMarkingIfNeeded for now. We can schedule a task for finalizing in a follow-up CL.",
+      "parentUuid": "ce766585_52c58574",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d986c1f2_c7093151",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-08-12T16:50:56Z",
       "side": 1,
       "message": "Can we drop this condition? If incremental marking is active, I don\u0027t think you should start another one regardless of whether it was minor or major.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "a3a54028ae66b5fd2817b09153d7489a797b29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14d756f_c197f78f",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-15T13:30:53Z",
+      "side": 1,
+      "message": "It cannot be be removed currently, because IncrementalMarking::StartMarkingMinor sets state_ to STOPPED, so !IsMarking() is true even when incremental MinorMC is still running. If we dropped the condition, minor incremental marking could be run again even though it is still running.\nNote that the condition will be dropped by the next CL. It is only a temporary workaround until marking barriers are in place.",
+      "parentUuid": "d986c1f2_c7093151",
       "range": {
         "startLine": 30,
         "startChar": 6,
