@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d19f4c_a395b1c9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T11:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b51c17_dffd12c5",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f40178_480f47f4",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ef9d90_bc2fcb91",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T11:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f40178_480f47f4",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a4cdeb_a89309c4",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-08-08T11:10:29Z",
       "side": 1,
       "message": "WDYT about using DECL_EXTERNAL_POINTER_ACCESSORS here too to be uniform and dropping unnecessary friend class declarations? We are \"protecting\" the field here but don\u0027t do that in other cases.",
+      "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27ee168_a8c1d5ad",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-15T11:54:44Z",
+      "side": 1,
+      "message": "Sounds good! Also `IsNormalized` doesn\u0027t seem to be used by anything anymore, so I deleted that as well now.",
+      "parentUuid": "97a4cdeb_a89309c4",
       "revId": "dfe0b99a1e668137275cbbb729fe8523a619ead7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
