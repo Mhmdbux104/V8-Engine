@@ -16,6 +16,24 @@
       "message": "You are probably aware of this now, but at this time the flags have not been parsed yet. This happens two lines below, in SetOptions.",
       "revId": "55c2566c45164f5d9bafa1d2ca1737539e348e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e71d710_1d6ee35c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5549,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-15T14:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b421dfd8_0b452215",
+      "revId": "55c2566c45164f5d9bafa1d2ca1737539e348e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
