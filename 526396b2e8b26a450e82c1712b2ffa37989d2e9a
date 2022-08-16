@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c90232_f89d30be",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T13:52:05Z",
+      "side": 1,
+      "message": "Updating that comment would have been fine; using `CompareToBigInt` instead is fine too.\n\nLooking at what the comparison result is used for, the efficient solution would be to make `BigIntBase::is_zero` public, and use that. But we can postpone that (among a bunch of other possible efficiency improvements) until we care about Temporal performance -- which may never happen because the whole design is slow anyway and apparently nobody cares.",
+      "parentUuid": "e1122a2e_dcd9223d",
+      "range": {
+        "startLine": 5465,
+        "startChar": 44,
+        "endLine": 5465,
+        "endChar": 59
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8895fa0_c9f78e27",
