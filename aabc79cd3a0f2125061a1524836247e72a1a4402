@@ -16,6 +16,24 @@
       "message": "Non-wasm part of src/compiler LGTM with 1 question, though: Do these externalize/internalize operators need to have a control output?",
       "revId": "aabc79cd3a0f2125061a1524836247e72a1a4402",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77a5db1_06b1953b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-16T14:01:51Z",
+      "side": 1,
+      "message": "As discussed offline, the control output seems to be necessary due to their branch-merge with phi instruction pattern after lowering.",
+      "parentUuid": "a7557206_9d174f98",
+      "revId": "aabc79cd3a0f2125061a1524836247e72a1a4402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
