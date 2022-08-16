@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a93912b_dbbe7675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-16T12:15:06Z",
+      "side": 1,
+      "message": "I\u0027m somewhat okay with the proposed type alias solution but would like to discuss alternatives first; also adding arm folks fyi.",
+      "revId": "b5462a4eda6f5082781da17b984f1e2531afb345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
