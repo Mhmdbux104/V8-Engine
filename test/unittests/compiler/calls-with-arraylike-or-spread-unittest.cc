@@ -4,56 +4,58 @@
 
 #include "include/v8-function.h"
 #include "src/flags/flags.h"
-#include "test/cctest/compiler/node-observer-tester.h"
-#include "test/cctest/test-api.h"
+#include "test/unittests/compiler/node-observer-tester.h"
+#include "test/unittests/test-utils.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
-void CompileRunWithNodeObserver(const std::string& js_code,
-                                int32_t expected_result,
-                                IrOpcode::Value initial_call_opcode,
-                                IrOpcode::Value updated_call_opcode1,
-                                IrOpcode::Value updated_call_opcode2) {
-  LocalContext env;
-  v8::Isolate* isolate = env->GetIsolate();
-  v8::HandleScope handle_scope(isolate);
+class CallWithArrayLikeOrSpreadTest : public TestWithContext {
+ protected:
+  void CompileRunWithNodeObserver(const std::string& js_code,
+                                  int32_t expected_result,
+                                  IrOpcode::Value initial_call_opcode,
+                                  IrOpcode::Value updated_call_opcode1,
+                                  IrOpcode::Value updated_call_opcode2) {
+    v8::Isolate* isolate = v8_isolate();
+    v8::HandleScope handle_scope(isolate);
 
-  FLAG_allow_natives_syntax = true;
-  FLAG_turbo_optimize_apply = true;
+    FLAG_allow_natives_syntax = true;
+    FLAG_turbo_optimize_apply = true;
 
-  // Note: Make sure to not capture stack locations (e.g. `this`) here since
-  // these lambdas are executed on another thread.
-  ModificationObserver apply_call_observer(
-      [initial_call_opcode](const Node* node) {
-        CHECK_EQ(initial_call_opcode, node->opcode());
-      },
-      [updated_call_opcode1, updated_call_opcode2](
-          const Node* node,
-          const ObservableNodeState& old_state) -> NodeObserver::Observation {
-        if (updated_call_opcode1 == node->opcode()) {
-          return NodeObserver::Observation::kContinue;
-        } else {
-          CHECK(updated_call_opcode2 == node->opcode());
-          return NodeObserver::Observation::kStop;
-        }
-      });
+    // Note: Make sure to not capture stack locations (e.g. `this`) here since
+    // these lambdas are executed on another thread.
+    ModificationObserver apply_call_observer(
+        [initial_call_opcode](const Node* node) {
+          CHECK_EQ(initial_call_opcode, node->opcode());
+        },
+        [updated_call_opcode1, updated_call_opcode2](
+            const Node* node,
+            const ObservableNodeState& old_state) -> NodeObserver::Observation {
+          if (updated_call_opcode1 == node->opcode()) {
+            return NodeObserver::Observation::kContinue;
+          } else {
+            CHECK(updated_call_opcode2 == node->opcode());
+            return NodeObserver::Observation::kStop;
+          }
+        });
 
-  {
-    ObserveNodeScope scope(reinterpret_cast<i::Isolate*>(isolate),
-                           &apply_call_observer);
+    {
+      ObserveNodeScope scope(reinterpret_cast<i::Isolate*>(isolate),
+                             &apply_call_observer);
 
-    v8::Local<v8::Value> result_value = CompileRun(js_code.c_str());
+      v8::Local<v8::Value> result_value = RunJS(js_code.c_str());
 
-    CHECK(result_value->IsNumber());
-    int32_t result =
-        ConvertJSValue<int32_t>::Get(result_value, env.local()).ToChecked();
-    CHECK_EQ(result, expected_result);
+      CHECK(result_value->IsNumber());
+      int32_t result =
+          ConvertJSValue<int32_t>::Get(result_value, v8_context()).ToChecked();
+      CHECK_EQ(result, expected_result);
+    }
   }
-}
+};
 
-TEST(ReduceJSCallWithArrayLike) {
+TEST_F(CallWithArrayLikeOrSpreadTest, ReduceJSCallWithArrayLike) {
   CompileRunWithNodeObserver(
       "function sum_js3(a, b, c) { return a + b + c; }"
       "function foo(x, y, z) {"
@@ -69,7 +71,7 @@ TEST(ReduceJSCallWithArrayLike) {
       IrOpcode::kPhi);    // JSCall => Phi when the call is inlined.
 }
 
-TEST(ReduceJSCallWithSpread) {
+TEST_F(CallWithArrayLikeOrSpreadTest, ReduceJSCallWithSpread) {
   CompileRunWithNodeObserver(
       "function sum_js3(a, b, c) { return a + b + c; }"
       "function foo(x, y, z) {"
@@ -86,7 +88,7 @@ TEST(ReduceJSCallWithSpread) {
       IrOpcode::kPhi);
 }
 
-TEST(ReduceJSCreateClosure) {
+TEST_F(CallWithArrayLikeOrSpreadTest, ReduceJSCreateClosure) {
   CompileRunWithNodeObserver(
       "function foo_closure() {"
       "  return function(a, b, c) {"
@@ -109,7 +111,7 @@ TEST(ReduceJSCreateClosure) {
       IrOpcode::kPhi);
 }
 
-TEST(ReduceJSCreateBoundFunction) {
+TEST_F(CallWithArrayLikeOrSpreadTest, ReduceJSCreateBoundFunction) {
   CompileRunWithNodeObserver(
       "function sum_js3(a, b, c) {"
       "  return this.x + a + b + c;"
@@ -130,40 +132,49 @@ TEST(ReduceJSCreateBoundFunction) {
 static void SumF(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   v8::Local<v8::Context> context = args.GetIsolate()->GetCurrentContext();
-  int this_x = args.This()
-                   ->Get(context, v8_str("x"))
-                   .ToLocalChecked()
-                   ->Int32Value(context)
-                   .FromJust();
-  args.GetReturnValue().Set(v8_num(
+  int this_x =
+      args.This()
+          ->Get(
+              context,
+              v8::String::NewFromUtf8(args.GetIsolate(), "x").ToLocalChecked())
+          .ToLocalChecked()
+          ->Int32Value(context)
+          .FromJust();
+  args.GetReturnValue().Set(v8::Number::New(
+      args.GetIsolate(),
       args[0]->Int32Value(args.GetIsolate()->GetCurrentContext()).FromJust() +
-      args[1]->Int32Value(args.GetIsolate()->GetCurrentContext()).FromJust() +
-      this_x));
+          args[1]
+              ->Int32Value(args.GetIsolate()->GetCurrentContext())
+              .FromJust() +
+          this_x));
 }
 
-TEST(ReduceCAPICallWithArrayLike) {
-  LocalContext env;
-  v8::Isolate* isolate = env->GetIsolate();
+TEST_F(CallWithArrayLikeOrSpreadTest, ReduceCAPICallWithArrayLike) {
+  v8::Isolate* isolate = v8_isolate();
   v8::HandleScope scope(isolate);
 
   FLAG_allow_natives_syntax = true;
   FLAG_turbo_optimize_apply = true;
 
   Local<v8::FunctionTemplate> sum = v8::FunctionTemplate::New(isolate, SumF);
-  CHECK(env->Global()
-            ->Set(env.local(), v8_str("sum"),
-                  sum->GetFunction(env.local()).ToLocalChecked())
+  CHECK(v8_context()
+            ->Global()
+            ->Set(v8_context(), NewString("sum"),
+                  sum->GetFunction(v8_context()).ToLocalChecked())
             .FromJust());
 
   Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(isolate);
-  v8::Local<v8::String> class_name = v8_str("the_class_name");
+  v8::Local<v8::String> class_name = NewString("the_class_name");
   fun->SetClassName(class_name);
   Local<ObjectTemplate> templ1 = ObjectTemplate::New(isolate, fun);
-  templ1->Set(isolate, "x", v8_num(42));
+  templ1->Set(isolate, "x", v8::Number::New(isolate, 42));
   templ1->Set(isolate, "foo", sum);
   Local<v8::Object> instance1 =
-      templ1->NewInstance(env.local()).ToLocalChecked();
-  CHECK(env->Global()->Set(env.local(), v8_str("p"), instance1).FromJust());
+      templ1->NewInstance(v8_context()).ToLocalChecked();
+  CHECK(v8_context()
+            ->Global()
+            ->Set(v8_context(), NewString("p"), instance1)
+            .FromJust());
 
   std::string js_code =
       "function bar(a, b) { return sum.apply(p, [a, b]); }"
@@ -171,10 +182,10 @@ TEST(ReduceCAPICallWithArrayLike) {
       "bar(20, 22);"
       "%OptimizeFunctionOnNextCall(bar);"
       "bar(20, 22);";
-  v8::Local<v8::Value> result_value = CompileRun(js_code.c_str());
+  v8::Local<v8::Value> result_value = RunJS(js_code.c_str());
   CHECK(result_value->IsNumber());
   int32_t result =
-      ConvertJSValue<int32_t>::Get(result_value, env.local()).ToChecked();
+      ConvertJSValue<int32_t>::Get(result_value, v8_context()).ToChecked();
   CHECK_EQ(result, 84);
 }
 

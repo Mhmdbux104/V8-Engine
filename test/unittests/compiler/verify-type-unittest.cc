@@ -3,30 +3,31 @@
 // found in the LICENSE file.
 
 #include "src/compiler/js-operator.h"
-#include "test/cctest/compiler/node-observer-tester.h"
 #include "test/common/flag-utils.h"
+#include "test/unittests/compiler/node-observer-tester.h"
+#include "test/unittests/test-utils.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
-TEST(TestVerifyType) {
+using VerifyTypeTest = TestWithContextAndZone;
+
+TEST_F(VerifyTypeTest, VerifyTypeTest) {
   FlagScope<bool> allow_natives_syntax(&i::FLAG_allow_natives_syntax, true);
-  HandleAndZoneScope handle_scope;
-  Isolate* isolate = handle_scope.main_isolate();
-  Zone* zone = handle_scope.main_zone();
+  Isolate* isolate = i_isolate();
 
   const char* source =
-      "function test(b) {\n"
+      "function TEST_F(VerifyTypeTest, b) {\n"
       "  let x = -8;\n"
       "  if(b) x = 42;\n"
       "  return %ObserveNode(%VerifyType(x));\n"
       "}\n"
       "\n"
       "%PrepareFunctionForOptimization(test);\n"
-      "test(false); test(true);\n"
+      "TEST_F(VerifyTypeTest, false); TEST_F(VerifyTypeTest, true);\n"
       "%OptimizeFunctionOnNextCall(test);\n"
-      "test(false);\n";
+      "TEST_F(VerifyTypeTest, false);\n";
 
   bool js_intrinsic_lowering_happened = false;
   bool simplified_lowering_happened = false;
@@ -48,7 +49,7 @@ TEST(TestVerifyType) {
           // VerifyType is lowered to AssertType in SimplifiedLowering.
           // AssertType asserts for the type of its value input.
           Type asserted_type = OpParameter<Type>(node->op());
-          CHECK(asserted_type.Equals(Type::Range(-8, 42, zone)));
+          CHECK(asserted_type.Equals(Type::Range(-8, 42, zone())));
           simplified_lowering_happened = true;
           return NodeObserver::Observation::kStop;
         } else {
@@ -58,7 +59,7 @@ TEST(TestVerifyType) {
       });
 
   compiler::ObserveNodeScope scope(isolate, &observer);
-  CompileRun(source);
+  TryRunJS(source);
 
   CHECK(js_intrinsic_lowering_happened);
   CHECK(simplified_lowering_happened);
