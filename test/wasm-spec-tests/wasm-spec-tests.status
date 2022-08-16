@@ -168,8 +168,8 @@
 
 ##############################################################################
 # Skip tests that require a large amount of virtual address space (inside the
-# sandbox if that is enabled) if tsan is enabled.
-['tsan == True', {
+# sandbox if that is enabled) if tsan is enabled or in the stress variant.
+['tsan == True or variant == stress', {
   'memory_copy': [SKIP],
 }],
 
