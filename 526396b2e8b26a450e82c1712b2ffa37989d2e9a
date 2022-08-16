@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29f3f12a_bac85fd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "TotalDurationNanoseconds previously return a double to represent the total duration nanoseconds, but the value could be easily bigger than the precious value a double can represent. A double can preciously represent  integer to 2^53, which is only about 104 days if that value is nanoseconds. so we need to change the return type to BigInt.",
+      "parentUuid": "a5d8834d_f8c0c081",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbcb1ee0_f48c2a89",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-15T20:56:24Z",
       "side": 1,
       "message": "This comment seems inaccurate since the function takes a `days` argument as well.",
+      "range": {
+        "startLine": 346,
+        "startChar": 23,
+        "endLine": 346,
+        "endChar": 33
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335246e2_5067b56c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcb1ee0_f48c2a89",
       "range": {
         "startLine": 346,
         "startChar": 23,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0693f37c_a3f7037b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5135,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79235e31_bfb7f098",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f5c74a_b5f4696d",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-08-15T20:56:24Z",
       "side": 1,
       "message": "Please delete, since step 6 is actually handled inside the function being called.",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a4c890_6b4bf2c9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5136,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "This was intend to be here as part of the comment but I should wrap a quote around it to make it clear.",
+      "parentUuid": "f5f5c74a_b5f4696d",
       "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3013bae4_7681cd27",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8f75ef_d0748188",
+      "range": {
+        "startLine": 5142,
+        "startChar": 19,
+        "endLine": 5142,
+        "endChar": 33
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7015cca2_e33eabce",
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eab54ec_522518fe",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7015cca2_e33eabce",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "388a6301_c4151d84",
@@ -128,6 +248,30 @@
       "writtenOn": "2022-08-15T20:56:24Z",
       "side": 1,
       "message": "Just noticed this now, but bigint.h says that CompareToDouble is exposed only for testing and shouldn\u0027t be called directly. Not for this CL, but seems like it\u0027d be good to either stop using it or update bigint.h to allow it; I\u0027d say jkummerow@ would be a good person to check with that about.",
+      "range": {
+        "startLine": 5465,
+        "startChar": 44,
+        "endLine": 5465,
+        "endChar": 59
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1122a2e_dcd9223d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "388a6301_c4151d84",
       "range": {
         "startLine": 5465,
         "startChar": 44,
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd2d3e4_89eec02d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8895fa0_c9f78e27",
+      "range": {
+        "startLine": 5469,
+        "startChar": 47,
+        "endLine": 5469,
+        "endChar": 61
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98dd0701_c5c37bed",
@@ -178,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "216c7f9d_cf77ac9d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5480,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98dd0701_c5c37bed",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d115b41_3265ba2a",
@@ -191,6 +377,24 @@
       "writtenOn": "2022-08-15T20:56:24Z",
       "side": 1,
       "message": "Same here as above.",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e392c7d4_ae2a0c7c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d115b41_3265ba2a",
       "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f69849_524b198d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5498,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd38a2c6_9712c200",
+      "range": {
+        "startLine": 5498,
+        "startChar": 59,
+        "endLine": 5498,
+        "endChar": 73
+      },
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1ea505_142ebe37",
@@ -231,6 +459,24 @@
       "writtenOn": "2022-08-15T20:56:24Z",
       "side": 1,
       "message": "DCHECK",
+      "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf7d2e0_8518bee3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7674,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1ea505_142ebe37",
       "revId": "526396b2e8b26a450e82c1712b2ffa37989d2e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

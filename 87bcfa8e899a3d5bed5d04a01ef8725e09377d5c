@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaf86070_48ccd21c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "I notice an additional if/throw in the spec of NanosecondsToDays while I debug the function. This surely not needed to be include in this CL. Do you prefer me to take it out and split that into a separate cl for just https://github.com/tc39/proposal-temporal/pull/2278 ? I can do that but seems overkill.",
+      "parentUuid": "f1456fa3_93168e82",
+      "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e238176b_2417d258",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 4
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Is that the case for the `since` failure above too? If so, it\u0027d be good to group failures related to known issues together, with a link to the issue in a comment.",
       "parentUuid": "020da98a_3ece2a8d",
+      "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc37b5f5_e4e67e10",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T00:50:34Z",
+      "side": 1,
+      "message": "Are you talking about \u0027staging/Temporal/ZonedDateTime/old/since\u0027 I consider those failure in \u0027staging/Temporal\u0027 slightly different because they are in the \"staging\" directory. I really do not want to mix anything with failure in \"staging\". This two are true failures but the one in the staging may not be true failure. \n\nSee\nhttps://github.com/tc39/notes/blob/main/meetings/2022-07/jul-19.md#test262-status-updates",
+      "parentUuid": "aeaea18a_3a972f75",
       "revId": "87bcfa8e899a3d5bed5d04a01ef8725e09377d5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
