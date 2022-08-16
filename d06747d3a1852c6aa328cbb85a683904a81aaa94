@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82467697_1860f117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-16T16:51:25Z",
+      "side": 1,
+      "message": "Btw, don\u0027t block on my review comments. If you find a way forward with Liviu\u0027s reviews, please go ahead.",
+      "revId": "d06747d3a1852c6aa328cbb85a683904a81aaa94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d25eb3c2_8caaed1f",
