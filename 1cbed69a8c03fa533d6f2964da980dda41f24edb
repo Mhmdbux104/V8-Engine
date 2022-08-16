@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c0ebbe_af50431f",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-08-16T08:57:26Z",
+      "side": 1,
+      "message": "Should this be `\u003c\u003d`? When we are paused on the initializer, is the value already assigned or not?",
+      "range": {
+        "startLine": 866,
+        "startChar": 41,
+        "endLine": 866,
+        "endChar": 42
+      },
+      "revId": "1cbed69a8c03fa533d6f2964da980dda41f24edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
