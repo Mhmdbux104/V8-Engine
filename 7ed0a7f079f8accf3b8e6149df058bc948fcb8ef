@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de858ca4_3cccb79a",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "nit: 80 characters per line please",
+      "range": {
+        "startLine": 32,
+        "startChar": 80,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dde4c0_79baf3f1",
         "filename": "test/js-perf-test/BigInt/bitwise-and.js",
         "patchSetId": 1
@@ -31,6 +54,30 @@
       "writtenOn": "2022-08-12T13:31:07Z",
       "side": 1,
       "message": "I understand that the implementation has different paths for combinations of signs?\nDo we expect any optimizations we are going to apply to only effect some of the combinations or effect them differently?\n\nIf we are going to see the exact same curve for all cases for every optimization we are going to do, we might not need all of these combinations.",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032a7708_8fa224d2",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "+1, the tests above (lines 25 through 40) should provide sufficient coverage, even if we end up supporting different combinations of signedness in different CLs: benchmarks don\u0027t need to provide a boolean signal (\"before: slow\" / \"after: fast\"), it\u0027s totally fine if they improve in several steps.",
+      "parentUuid": "d8dde4c0_79baf3f1",
       "range": {
         "startLine": 43,
         "startChar": 20,
@@ -82,6 +129,122 @@
         "startChar": 19,
         "endLine": 80,
         "endChar": 34
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9385eb95_f628f764",
+        "filename": "test/js-perf-test/BigInt/divide.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "While I agree with the statement about truncation, I don\u0027t mind having this test here. In scenarios where we have range information for the inputs, we can infer that division doesn\u0027t increase the range of the result, with the exception of one corner case: `min_int64 / -1n \u003d\u003d max_int64 + 1n`, which in case of explicit truncation is mapped back to `min_int64`. So this test, in comparison to `TestDivideSmall`, will show whether this explicit truncation provides a measurable benefit.",
+      "parentUuid": "1bd03a84_a814cece",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c204822_ea4a9c24",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "I don\u0027t think these are very useful. They have fast paths in the C++ implementation, yes, but that isn\u0027t because we expect them to be relevant in practice (because we don\u0027t expect real-world code to bottleneck on computations that always return the same small constant like 0 or 1). So we should add Turbofan/Builtin fast paths for them only if doing so makes the rest of the code simpler, not because some microbenchmark hinted (through its mere existence) that we should spend effort on optimizing these cases.\n\n(Even the `Base-Two` case is debatable, but that at least has some chance of occurring in real code.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47841f33_6e41971a",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "nit: 80 chars",
+      "range": {
+        "startLine": 38,
+        "startChar": 80,
+        "endLine": 38,
+        "endChar": 88
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898a793e_43ea9bd7",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "This comment would benefit from some explanation why this particular limit was chosen.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a9da2e_704492a5",
+        "filename": "test/js-perf-test/BigInt/multiply.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:08:04Z",
+      "side": 1,
+      "message": "nit: 80 chars",
+      "range": {
+        "startLine": 31,
+        "startChar": 80,
+        "endLine": 31,
+        "endChar": 87
       },
       "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
