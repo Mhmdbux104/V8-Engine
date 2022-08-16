@@ -326,25 +326,10 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
-    case IrOpcode::kWord32Equal: {
+    case IrOpcode::kWord32Equal:
       return ReduceWord32Equal(node);
-    }
-    case IrOpcode::kWord64Equal: {
-      Int64BinopMatcher m(node);
-      if (m.IsFoldable()) {  // K == K => K  (K stands for arbitrary constants)
-        return ReplaceBool(m.left().ResolvedValue() ==
-                           m.right().ResolvedValue());
-      }
-      if (m.left().IsInt64Sub() && m.right().Is(0)) {  // x - y == 0 => x == y
-        Int64BinopMatcher msub(m.left().node());
-        node->ReplaceInput(0, msub.left().node());
-        node->ReplaceInput(1, msub.right().node());
-        return Changed(node);
-      }
-      // TODO(turbofan): fold HeapConstant, ExternalReference, pointer compares
-      if (m.LeftEqualsRight()) return ReplaceBool(true);  // x == x => true
-      break;
-    }
+    case IrOpcode::kWord64Equal:
+      return ReduceWord64Equal(node);
     case IrOpcode::kInt32Add:
       return ReduceInt32Add(node);
     case IrOpcode::kInt64Add:
@@ -2169,6 +2154,33 @@ Reduction MachineOperatorReducer::ReduceWord32Equal(Node* node) {
   return NoChange();
 }
 
+Reduction MachineOperatorReducer::ReduceWord64Equal(Node* node) {
+  Int64BinopMatcher m(node);
+  if (m.IsFoldable()) {  // K == K => K  (K stands for arbitrary constants)
+    return ReplaceBool(m.left().ResolvedValue() == m.right().ResolvedValue());
+  }
+  if (m.left().IsInt64Sub() && m.right().Is(0)) {  // x - y == 0 => x == y
+    Int64BinopMatcher msub(m.left().node());
+    node->ReplaceInput(0, msub.left().node());
+    node->ReplaceInput(1, msub.right().node());
+    return Changed(node);
+  }
+  // TODO(turbofan): fold HeapConstant, ExternalReference, pointer compares
+  if (m.LeftEqualsRight()) return ReplaceBool(true);  // x == x => true
+  if (m.right().HasResolvedValue()) {
+    base::Optional<std::pair<Node*, uint64_t>> replacements =
+        ReduceWord64EqualForConstantRhs(
+            m.left().node(), static_cast<uint64_t>(m.right().ResolvedValue()));
+    if (replacements) {
+      node->ReplaceInput(0, replacements->first);
+      node->ReplaceInput(1, Uint64Constant(replacements->second));
+      return Changed(node);
+    }
+  }
+
+  return NoChange();
+}
+
 Reduction MachineOperatorReducer::ReduceFloat64InsertLowWord32(Node* node) {
   DCHECK_EQ(IrOpcode::kFloat64InsertLowWord32, node->opcode());
   Float64Matcher mlhs(node->InputAt(0));
@@ -2465,6 +2477,44 @@ MachineOperatorReducer::ReduceWord32EqualForConstantRhs(Node* lhs,
     if (mshift.right().HasResolvedValue()) {
       int32_t shift = static_cast<int32_t>(mshift.right().ResolvedValue());
       if (CanRevertLeftShiftWithRightShift<int32_t>(rhs, shift)) {
+        return std::make_pair(mshift.left().node(), rhs << shift);
+      }
+    }
+  }
+  return {};
+}
+
+base::Optional<std::pair<Node*, uint64_t>>
+MachineOperatorReducer::ReduceWord64EqualForConstantRhs(Node* lhs,
+                                                        uint64_t rhs) {
+  if (lhs->opcode() == IrOpcode::kWord64And) {
+    Uint64BinopMatcher mand(lhs);
+    if ((mand.left().IsWord64Shr() || mand.left().IsWord64Sar()) &&
+        mand.right().HasResolvedValue()) {
+      Uint64BinopMatcher mshift(mand.left().node());
+      // ((x >> K1) & K2) == K3 => (x & (K2 << K1)) == (K3 << K1)
+      if (mshift.right().HasResolvedValue()) {
+        auto shift_bits = mshift.right().ResolvedValue();
+        auto mask = mand.right().ResolvedValue();
+        // Make sure that we won't shift data off the end.
+        if (shift_bits <= base::bits::CountLeadingZeros(mask) &&
+            shift_bits <= base::bits::CountLeadingZeros(rhs)) {
+          Node* new_input = mshift.left().node();
+          uint64_t new_mask = static_cast<uint64_t>(mask << shift_bits);
+          uint64_t new_rhs = rhs << shift_bits;
+          return std::make_pair(Word64And(new_input, new_mask), new_rhs);
+        }
+      }
+    }
+  }
+  // Replaces (x >> n) == k with x == k << n, with "k << n" being computed
+  // here at compile time.
+  if (lhs->op() == machine()->Word64SarShiftOutZeros() &&
+      lhs->UseCount() == 1) {
+    Uint64BinopMatcher mshift(lhs);
+    if (mshift.right().HasResolvedValue()) {
+      int64_t shift = static_cast<int64_t>(mshift.right().ResolvedValue());
+      if (CanRevertLeftShiftWithRightShift<int64_t>(rhs, shift)) {
         return std::make_pair(mshift.left().node(), rhs << shift);
       }
     }
