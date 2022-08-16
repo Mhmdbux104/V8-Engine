@@ -1004,9 +1004,8 @@ static void LoadTieringStateAndJumpIfNeedsProcessing(
   Register scratch = t6;
   __ lhu(optimization_state,
          FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  __ And(
-      scratch, optimization_state,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+  __ And(scratch, optimization_state,
+         Operand(FeedbackVector::kTieringStateNeedsProcessing));
   __ Branch(has_optimized_code_or_state, ne, scratch, Operand(zero_reg));
 }
 

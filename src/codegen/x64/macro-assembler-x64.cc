@@ -903,8 +903,7 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   movzxwl(optimization_state,
           FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset));
   testw(optimization_state,
-        Immediate(
-            FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+        Immediate(FeedbackVector::kTieringStateNeedsProcessing));
   j(not_zero, has_optimized_code_or_state);
 }
 
@@ -913,8 +912,14 @@ void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
     JumpMode jump_mode) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimization_state, feedback_vector, closure));
-  Label maybe_has_optimized_code;
+  Label maybe_has_optimized_code, check_tiering;
+  testl(optimization_state,
+        Immediate(FeedbackVector::LogNextExecutionBit::kMask));
+  j(zero, &check_tiering);
+  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
+
   // Check if optimized code is available.
+  bind(&check_tiering);
   testl(optimization_state,
         Immediate(FeedbackVector::kTieringStateIsAnyRequestMask));
   j(zero, &maybe_has_optimized_code);

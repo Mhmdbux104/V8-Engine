@@ -2094,11 +2094,9 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   LoadU16(optimization_state,
           FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  CHECK(is_uint16(
-      FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
-  tmll(
-      optimization_state,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+  CHECK(is_uint16(FeedbackVector::kTieringStateNeedsProcessing));
+  tmll(optimization_state,
+       Operand(FeedbackVector::kTieringStateNeedsProcessing));
   b(Condition(7), has_optimized_code_or_state);
 }
 
