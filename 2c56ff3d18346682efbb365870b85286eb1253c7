@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a733f78a_e793e0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2022-08-16T08:24:58Z",
+      "side": 1,
+      "message": "Thanks, this looks good overall! I was wondering if it made sense to move test/cctest/compiler/node-observer-tester.h to the new location instead of creating a copy. It seems that anly few other tests depend on it and it should be easy to change the includes of those. Or did  you also make modifications to this file?",
+      "revId": "2c56ff3d18346682efbb365870b85286eb1253c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
