@@ -56,6 +56,30 @@
       },
       "revId": "98164ff9ae41502cd503cd44c75cddc88a437c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b6061c_e3d22933",
+        "filename": "src/objects/name.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:48:27Z",
+      "side": 1,
+      "message": "I\u0027d actually prefer the current version, if you don\u0027t mind.\nIn the current version it is at least explicitly stated how the value is calculated (and it is statically calculated anyways). By using the literal 28, I think it requires a comment explaining why this value is chosen.",
+      "parentUuid": "b0922cc6_0db3a3c4",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "98164ff9ae41502cd503cd44c75cddc88a437c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
