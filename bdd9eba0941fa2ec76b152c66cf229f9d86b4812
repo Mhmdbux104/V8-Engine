@@ -46,6 +46,29 @@
       },
       "revId": "bdd9eba0941fa2ec76b152c66cf229f9d86b4812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bc7637_9c80b8d8",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-16T16:50:53Z",
+      "side": 0,
+      "message": "So, here you replace the x86 builder, but in the mb_config you keep both side by side. That seems inconsistent. I\u0027d generally prefer them both side-by-side for a few days, then remove the old. Creates least disruptions and makes new flake bisects smoother...",
+      "range": {
+        "startLine": 1145,
+        "startChar": 3,
+        "endLine": 1145,
+        "endChar": 25
+      },
+      "revId": "bdd9eba0941fa2ec76b152c66cf229f9d86b4812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

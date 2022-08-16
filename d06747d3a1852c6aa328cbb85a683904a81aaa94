@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25eb3c2_8caaed1f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-16T16:50:53Z",
+      "side": 1,
+      "message": "Not sure if we need that. Some configs have it, some don\u0027t. Let\u0027s make this little exercise:\n\nSelect all bots with cpu dimension added:\nhttps://chromium-swarm.appspot.com/botlist?f\u003dos%3AUbuntu-18.04\u0026f\u003dcpu%3Ax86-64-avx2\u0026f\u003dpool%3Achromium.tests\n\nNow without:\nhttps://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dos%3AUbuntu-18.04\u0026f\u003dpool%3Achromium.tests\u0026s\u003did\n\nI see a difference of 8 bots (probably volatile). It\u0027s probably a bug that this is heterogeneous. We could file one and ask...\n\nThe queries don\u0027t really support negation, otherwise it\u0027d be easy to find out which bots... or check data/config.",
+      "range": {
+        "startLine": 561,
+        "startChar": 6,
+        "endLine": 561,
+        "endChar": 27
+      },
+      "revId": "d06747d3a1852c6aa328cbb85a683904a81aaa94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
