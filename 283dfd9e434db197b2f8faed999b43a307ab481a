@@ -16,6 +16,23 @@
       "message": "lgtm \u0026 thanks",
       "revId": "283dfd9e434db197b2f8faed999b43a307ab481a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d377b86_a51bf74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-16T09:32:43Z",
+      "side": 1,
+      "message": "FYI, next time two CLs like these two skip CLs could be sent as one.",
+      "revId": "283dfd9e434db197b2f8faed999b43a307ab481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
