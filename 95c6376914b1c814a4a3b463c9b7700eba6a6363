@@ -39,6 +39,30 @@
       },
       "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eaf62a4_ff053807",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-16T10:01:40Z",
+      "side": 1,
+      "message": "I would typically also drop it, but Wez specifically requested it in [this comment][1]. I don\u0027t have a strong preference, Wez do you still wish this comma to stay here?\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/3826050/2..3/test/unittests/v8_unittests.cml#b13",
+      "parentUuid": "fc88e5a8_00525838",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
