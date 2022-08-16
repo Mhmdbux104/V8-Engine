@@ -22,6 +22,144 @@
       },
       "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24927d68_57f75785",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "Use `JSObject::MayHaveEmbedderFields(Map map)`",
+      "range": {
+        "startLine": 1056,
+        "startChar": 8,
+        "endLine": 1056,
+        "endChar": 32
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58d4eb0_0b3db514",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "Let\u0027s cache this, and use the version which takes a `Map`.",
+      "range": {
+        "startLine": 1057,
+        "startChar": 36,
+        "endLine": 1057,
+        "endChar": 60
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc824616_940ee1d4",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "If you use offsets here you can use `JSObject::GetEmbedderFieldOffset`",
+      "range": {
+        "startLine": 1058,
+        "startChar": 10,
+        "endLine": 1061,
+        "endChar": 14
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c852f5e_6c55801b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "Use the faster `IsInRange(...)` helpeer",
+      "range": {
+        "startLine": 1064,
+        "startChar": 10,
+        "endLine": 1064,
+        "endChar": 72
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bd8967_c535940d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "Could you use `kExternalPointerOffset/kTaggedSize` here to make clear where this is coming from?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 23,
+        "endLine": 1065,
+        "endChar": 24
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdead0c_f0b9c4e5",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-16T14:30:04Z",
+      "side": 1,
+      "message": "nit: make this an anonymous helper to make the code\u0027s intentions more clear\n\n```\n#ifdef V8_TARGET_BIG_ENDIAN\nnamespace {\n int AdjustEmbedderFieldIndex(...) {\n   ....\n }\n}\n#endif // V8_TARGET_BIG_ENDIAN\n\n...\n#ifdef V8_TARGET_BIG_ENDIAN\n  Map map \u003d parent_obj_.map()\n  if (JSObject::MayHaveEmbedderFields(map) {\n    field_index +\u003d AdjustEmbedderFieldIndex(map, parent_obj_);\n  }\n#endif // V8_TARGET_BIG_ENDIAN\n...\n```",
+      "range": {
+        "startLine": 1057,
+        "startChar": 0,
+        "endLine": 1066,
+        "endChar": 7
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
