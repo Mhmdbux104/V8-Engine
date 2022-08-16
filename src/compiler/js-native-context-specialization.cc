@@ -134,7 +134,7 @@ base::Optional<size_t> JSNativeContextSpecialization::GetMaxStringLength(
   HeapObjectMatcher matcher(node);
   if (matcher.HasResolvedValue() && matcher.Ref(broker).IsString()) {
     StringRef input = matcher.Ref(broker).AsString();
-    return input.length();
+    return input.object()->length();
   }
 
   NumberMatcher number_matcher(node);
