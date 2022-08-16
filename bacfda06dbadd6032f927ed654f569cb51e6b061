@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a6b897_bf6fc71b",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "Split into separate boolean fields as you suggested.",
+      "parentUuid": "d0e9dca3_f67cddcd",
+      "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31083dd0_f901b2bc",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8df4d9_dbe349e0",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31083dd0_f901b2bc",
+      "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "523c7e18_f6e11a67",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-08-16T10:42:15Z",
       "side": 1,
       "message": "Is this truncation expected to happen in the wild? If not then you can remove this \"anding\" and the encode() will hit a DCHECK in case of overflow.",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c229f219_b939548b",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "We don\u0027t really expect an overflow here. Hitting the DCHECK should be good enough.",
+      "parentUuid": "523c7e18_f6e11a67",
       "range": {
         "startLine": 128,
         "startChar": 48,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "946d6aed_c40c6176",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc4d436_45a78502",
+      "range": {
+        "startLine": 138,
+        "startChar": 41,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513e806f_c74c72be",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-08-16T10:42:15Z",
       "side": 1,
       "message": "Is there a name for 0 value?\nIt might be nicer to split these two bits into separate fields.",
+      "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c82903_26bdb585",
+        "filename": "src/objects/name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "Split into separate fields as you suggested.",
+      "parentUuid": "513e806f_c74c72be",
       "revId": "bacfda06dbadd6032f927ed654f569cb51e6b061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df9d8cc_c950f7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T14:18:07Z",
+      "side": 1,
+      "message": "Thanks for your feedback, Igor!\n\nPlease check if I understood your suggestion separating the fields correctly.\nApparently I did something wrong when uploading the PS, as your LGTM vote was removed. Do you know what the reason for that could be? I am suspecting because I rebased on gerrit (before your vote), but then uploaded the patch with my local (non-rebased) upstream?",
+      "revId": "98164ff9ae41502cd503cd44c75cddc88a437c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
