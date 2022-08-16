@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a3b798_6605708f",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de858ca4_3cccb79a",
+      "range": {
+        "startLine": 32,
+        "startChar": 80,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8dde4c0_79baf3f1",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49313f0c_30b9967a",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Yes, in general the optimizations we are going to have do not have a combination-specific effect. It\u0027s totally fine to remove the benchmarks for different combinations of signs.",
+      "parentUuid": "d8dde4c0_79baf3f1",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "911959f3_0af838d0",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-08-12T13:31:07Z",
       "side": 1,
       "message": "`- 1` should be enough here.",
+      "range": {
+        "startLine": 144,
+        "startChar": 40,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5493213_efd3200d",
+        "filename": "test/js-perf-test/BigInt/bitwise-and.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911959f3_0af838d0",
       "range": {
         "startLine": 144,
         "startChar": 40,
@@ -160,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73eac0ca_1456f58a",
+        "filename": "test/js-perf-test/BigInt/divide.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "I also think we should keep this test because in theory modular division can be converted to modular multiplication of `a` and the multiplicative inverse of `b`. `b` can always be decomposed to an odd factor, which has a multiplicative inverse, and a power of two. The multiplicative inverse can also be calculated fast for the special case of `mod 2^k`. We need to add new operators like `Decompose` and `MultiplicativeInverse` for it which might not be a good idea.",
+      "parentUuid": "9385eb95_f628f764",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c204822_ea4a9c24",
         "filename": "test/js-perf-test/BigInt/exponentiate.js",
         "patchSetId": 1
@@ -171,6 +267,30 @@
       "writtenOn": "2022-08-16T10:08:04Z",
       "side": 1,
       "message": "I don\u0027t think these are very useful. They have fast paths in the C++ implementation, yes, but that isn\u0027t because we expect them to be relevant in practice (because we don\u0027t expect real-world code to bottleneck on computations that always return the same small constant like 0 or 1). So we should add Turbofan/Builtin fast paths for them only if doing so makes the rest of the code simpler, not because some microbenchmark hinted (through its mere existence) that we should spend effort on optimizing these cases.\n\n(Even the `Base-Two` case is debatable, but that at least has some chance of occurring in real code.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cefc41_3d94e0b1",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "It is a very good point that benchmarks should simulate or come from real code to guide optimizations. If there are typical use cases of exponentiation, I will add them to benchmarks.",
+      "parentUuid": "2c204822_ea4a9c24",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -204,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd98f08b_47be7684",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47841f33_6e41971a",
+      "range": {
+        "startLine": 38,
+        "startChar": 80,
+        "endLine": 38,
+        "endChar": 88
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898a793e_43ea9bd7",
@@ -227,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "374a6340_2a8fa15f",
+        "filename": "test/js-perf-test/BigInt/exponentiate.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898a793e_43ea9bd7",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a9da2e_704492a5",
@@ -240,6 +408,30 @@
       "writtenOn": "2022-08-16T10:08:04Z",
       "side": 1,
       "message": "nit: 80 chars",
+      "range": {
+        "startLine": 31,
+        "startChar": 80,
+        "endLine": 31,
+        "endChar": 87
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14021e2_4bd6b88a",
+        "filename": "test/js-perf-test/BigInt/multiply.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-16T16:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a9da2e_704492a5",
       "range": {
         "startLine": 31,
         "startChar": 80,
