@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca116a6_9c01d808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T03:44:09Z",
+      "side": 1,
+      "message": "PTAL I removed all the changes to NanosecondsToDay",
+      "revId": "a6687bdc5708541dd9b52820ad78d7aebfaf803a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
