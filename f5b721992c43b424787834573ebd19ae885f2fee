@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feca1b5e_d24d8c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-16T10:43:24Z",
+      "side": 1,
+      "message": "I rebased main branch to resolve merge conflict. Could you please submit to commit queue if everything is looks ok?",
+      "revId": "f5b721992c43b424787834573ebd19ae885f2fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
