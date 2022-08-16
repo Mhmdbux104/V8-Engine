@@ -2000,7 +2000,7 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
   Handle<WasmExportedFunctionData> function_data =
       factory->NewWasmExportedFunctionData(
           export_wrapper, instance, call_target, ref, func_index,
-          reinterpret_cast<Address>(sig), wasm::kGenericWrapperBudget, rtt,
+          const_cast<wasm::FunctionSig*>(sig), wasm::kGenericWrapperBudget, rtt,
           promise);
 
   MaybeHandle<String> maybe_name;
