@@ -39,6 +39,30 @@
       },
       "revId": "d06747d3a1852c6aa328cbb85a683904a81aaa94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3598d448_7008b157",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-16T16:59:06Z",
+      "side": 1,
+      "message": "I guess we might actually set this as default somewhere if we don\u0027t add it here. In this case it would not be necessary to set it here. Otherwise, the difference is probably WAI. There are all sorts of other bots in the pool...",
+      "parentUuid": "d25eb3c2_8caaed1f",
+      "range": {
+        "startLine": 561,
+        "startChar": 6,
+        "endLine": 561,
+        "endChar": 27
+      },
+      "revId": "d06747d3a1852c6aa328cbb85a683904a81aaa94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
