@@ -5680,9 +5680,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 void MinorMarkCompactCollector::Prepare() {
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
-    if (!heap()->incremental_marking()->IsMinorRunning()) {
-      StartMarking();
-    }
+    StartMarking();
   }
 }
 
@@ -6145,7 +6143,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (IsMarkingIncrementally()) {
     heap_->incremental_marking()->Stop();
-    // TODO(v8:13012): MarkingBarrier::PublishAll(heap());
+    MarkingBarrier::PublishAll(heap());
   }
 
   RootMarkingVisitor root_visitor(this);
@@ -6171,8 +6169,8 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (IsMarkingIncrementally()) {
     ClearIsMarkingIncrementally();
-    heap_->incremental_marking()->ClearIsMinorRunning();
-    // TODO(v8:13012): Deactivate MarkingBarrier.
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 
