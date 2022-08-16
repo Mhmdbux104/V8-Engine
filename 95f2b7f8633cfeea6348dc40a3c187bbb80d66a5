@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "95f2b7f8633cfeea6348dc40a3c187bbb80d66a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e285c5e_1a2088f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-16T15:16:43Z",
+      "side": 1,
+      "message": "LGTM modulo nits",
+      "revId": "95f2b7f8633cfeea6348dc40a3c187bbb80d66a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8886c1e9_738a24ad",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-16T15:16:43Z",
+      "side": 1,
+      "message": "nit: Please add a comment to the start of that function that mentions the transformation (like the one in the CL description).",
+      "range": {
+        "startLine": 2239,
+        "startChar": 0,
+        "endLine": 2239,
+        "endChar": 48
+      },
+      "revId": "95f2b7f8633cfeea6348dc40a3c187bbb80d66a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b971c6_57eec083",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-16T15:16:43Z",
+      "side": 1,
+      "message": "nit: Use `!IsPowerOfTwo(a)` from `src/base/bits.h` here instead.",
+      "range": {
+        "startLine": 2257,
+        "startChar": 16,
+        "endLine": 2257,
+        "endChar": 34
+      },
+      "revId": "95f2b7f8633cfeea6348dc40a3c187bbb80d66a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
