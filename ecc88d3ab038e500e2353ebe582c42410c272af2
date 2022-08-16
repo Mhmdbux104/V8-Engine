@@ -50,6 +50,24 @@
       "message": "While you are here: maybe it makes sense to reshuffle fields to use \n```\n  IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset, v);\n```",
       "revId": "ecc88d3ab038e500e2353ebe582c42410c272af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20106e15_370953a2",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-16T12:08:05Z",
+      "side": 1,
+      "message": "So I can\u0027t move `native_type: ExternalPointer;` to the end of WasmTypeInfo because\n```\nsrc/wasm/wasm-objects.tq:194:3: Torque Error: Indexed fields have to be at the end of the object\nsrc/wasm/wasm-objects.tq:194:3: Torque Error: Torque doesn\u0027t yet support non-indexed fields after indexed fields\n```\nAlso I guess `kEndOfStrongFieldsOffset` wouldn\u0027t work since supertypes is dynamically sized (`supertypes[supertypes_length]: Object;`), so probably leaving it like it is now is easiest?",
+      "parentUuid": "75a3f7b0_21ae6409",
+      "revId": "ecc88d3ab038e500e2353ebe582c42410c272af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
