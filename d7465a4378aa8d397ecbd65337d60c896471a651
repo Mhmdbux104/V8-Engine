@@ -33,6 +33,86 @@
       "message": "PTAL (and feel to ask if something is not clear, I should probably add comments then)",
       "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8733ef0_3b1e2258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T10:16:00Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f41ca79_b2199417",
+        "filename": "src/objects/module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T10:16:00Z",
+      "side": 1,
+      "message": "This comment should be updated.",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 79
+      },
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b4b29e_a991f68b",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T10:16:00Z",
+      "side": 1,
+      "message": "nit: The return value is not obvious from the method name. Maybe change the name or add a comment?",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 4
+      },
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6c6a6c_54769489",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-16T10:16:00Z",
+      "side": 1,
+      "message": "This was not immediately obvious to me.\nMy assumption is that the Status is ordered (as indicated by the comment on the enum) and thus kErrored implies Evaluated. Is this correct?",
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
