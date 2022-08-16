@@ -14,6 +14,7 @@
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime.h"
+#include "v8-callbacks.h"
 
 namespace v8 {
 namespace internal {
@@ -159,7 +160,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
 
   std::ostream& PrintTo(std::ostream& os) const;
 
-  static void UpdatePointersCallback(void* iterator) {
+  static void UpdatePointersCallback(LocalIsolate*, GCType, GCCallbackFlags,
+                                     void* iterator) {
     reinterpret_cast<BytecodeArrayIterator*>(iterator)->UpdatePointers();
   }
 
