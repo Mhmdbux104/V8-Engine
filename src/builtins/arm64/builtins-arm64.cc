@@ -1948,7 +1948,7 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   // OSR entry tracing.
   {
     Label next;
-    __ Mov(x1, ExternalReference::address_of_FLAG_trace_osr());
+    __ Mov(x1, ExternalReference::address_of_FLAG_log_or_trace_osr());
     __ Ldrsb(x1, MemOperand(x1));
     __ Tst(x1, 0xFF);  // Mask to the LSB.
     __ B(eq, &next);
@@ -1956,7 +1956,7 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
     {
       FrameScope scope(masm, StackFrame::INTERNAL);
       __ Push(x0, padreg);  // Preserve the code object.
-      __ CallRuntime(Runtime::kTraceOptimizedOSREntry, 0);
+      __ CallRuntime(Runtime::kLogOrTraceOptimizedOSREntry, 0);
       __ Pop(padreg, x0);
     }
 
