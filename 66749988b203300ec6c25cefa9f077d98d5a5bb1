@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02f218ea_f20c4ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T12:26:19Z",
+      "side": 1,
+      "message": "Looking good! Let\u0027s simplify things even further by also disallowing i31ref.",
+      "revId": "66749988b203300ec6c25cefa9f077d98d5a5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ad16b7d_104224d0",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "writtenOn": "2022-08-12T15:29:08Z",
       "side": 1,
       "message": "Happy to change naming or use boolean literals, ...",
+      "revId": "66749988b203300ec6c25cefa9f077d98d5a5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcfef33_aac5580d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6451,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T12:26:19Z",
+      "side": 1,
+      "message": "Using enums is good.",
+      "parentUuid": "5ad16b7d_104224d0",
       "revId": "66749988b203300ec6c25cefa9f077d98d5a5bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
