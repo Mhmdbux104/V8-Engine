@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1f3901_75b44f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-16T08:12:48Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc88e5a8_00525838",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-16T08:12:48Z",
+      "side": 1,
+      "message": "nit: i would drop this comma since any change to add additional members to this capability route would require changing it to:\n```\n    {\n      protocol: \"fuchsia.test.Suite\",\n      some_new_member: \"some new value\",\n    },\n```\nso adding the comma in that situation would not perturb the diff the same way it would for the end-of-line trailing commas.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
