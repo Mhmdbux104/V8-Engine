@@ -2954,6 +2954,10 @@ Handle<String> Intl::DefaultTimeZone(Isolate* isolate) {
   icu::UnicodeString canonical;
   icu::TimeZone::getCanonicalID(id, canonical, status);
   DCHECK(U_SUCCESS(status));
+  if (canonical == UNICODE_STRING_SIMPLE("Etc/UTC") ||
+      canonical == UNICODE_STRING_SIMPLE("Etc/GMT")) {
+    return isolate->factory()->UTC_string();
+  }
   return Intl::ToString(isolate, canonical).ToHandleChecked();
 }
 
