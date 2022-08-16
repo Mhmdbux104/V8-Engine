@@ -16,6 +16,29 @@
       "message": "Adam relanded the original CL. Rebased and updated the description accordingly.",
       "revId": "b7111fe3fd7c17c9fb4710e42c1f497ab3559944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8bb2ce_e233f79b",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-16T07:01:05Z",
+      "side": 1,
+      "message": "This is what an ManualGCScope should do. Let\u0027s land this to fix the flaky test.",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "b7111fe3fd7c17c9fb4710e42c1f497ab3559944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
