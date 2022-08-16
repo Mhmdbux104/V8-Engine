@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7557206_9d174f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-16T13:08:06Z",
+      "side": 1,
+      "message": "Non-wasm part of src/compiler LGTM with 1 question, though: Do these externalize/internalize operators need to have a control output?",
+      "revId": "aabc79cd3a0f2125061a1524836247e72a1a4402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
