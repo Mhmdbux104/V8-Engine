@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bbded3_009e9cc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-08-16T02:23:36Z",
+      "side": 1,
+      "message": "Hi Deepti/Tobias, The patch is rebased, PTAL, Thanks!",
+      "revId": "da5b2fec706b5c8403f471efeb40e24fcfd69d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
