@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae31478f_949a4b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:53:57Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "b302b9d41928ac8d095271fd0937d952ea6f4311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eaa3cc1_34540136",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-16T10:53:57Z",
+      "side": 1,
+      "message": "Is it possible to get rid of this unsightly cast by passing around `sig` as `const wasm::FunctionSig*` everywhere (including the macro-generated accessors)?",
+      "range": {
+        "startLine": 2003,
+        "startChar": 10,
+        "endLine": 2003,
+        "endChar": 20
+      },
+      "revId": "b302b9d41928ac8d095271fd0937d952ea6f4311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
