@@ -815,6 +815,29 @@ void SharedTurboAssembler::I32x4UConvertI16x8High(XMMRegister dst,
   }
 }
 
+template <typename Op>
+void SharedTurboAssembler::I32x4SplatPreAvx2(XMMRegister dst, Op src) {
+  Movd(dst, src);
+  Pshufd(dst, dst, uint8_t{0x0});
+}
+
+void SharedTurboAssembler::I32x4Splat(XMMRegister dst, Register src) {
+  ASM_CODE_COMMENT(this);
+  // Use Pshufd for register input for higher throughput.
+  I32x4SplatPreAvx2(dst, src);
+}
+
+void SharedTurboAssembler::I32x4Splat(XMMRegister dst, Operand src) {
+  ASM_CODE_COMMENT(this);
+  DCHECK_OPERAND_IS_NOT_REG(src);
+  if (CpuFeatures::IsSupported(AVX2)) {
+    CpuFeatureScope avx2_scope(this, AVX2);
+    vpbroadcastd(dst, src);
+  } else {
+    I32x4SplatPreAvx2(dst, src);
+  }
+}
+
 void SharedTurboAssembler::I64x2Neg(XMMRegister dst, XMMRegister src,
                                     XMMRegister scratch) {
   ASM_CODE_COMMENT(this);

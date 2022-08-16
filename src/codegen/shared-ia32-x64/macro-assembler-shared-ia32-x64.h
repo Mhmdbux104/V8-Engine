@@ -450,6 +450,8 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
   void I32x4SConvertI16x8High(XMMRegister dst, XMMRegister src);
   void I32x4UConvertI16x8High(XMMRegister dst, XMMRegister src,
                               XMMRegister scratch);
+  void I32x4Splat(XMMRegister dst, Register src);
+  void I32x4Splat(XMMRegister dst, Operand src);
   void I64x2Neg(XMMRegister dst, XMMRegister src, XMMRegister scratch);
   void I64x2Abs(XMMRegister dst, XMMRegister src, XMMRegister scratch);
   void I64x2GtS(XMMRegister dst, XMMRegister src0, XMMRegister src1,
@@ -520,6 +522,8 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
   void I8x16SplatPreAvx2(XMMRegister dst, Op src, XMMRegister scratch);
   template <typename Op>
   void I16x8SplatPreAvx2(XMMRegister dst, Op src);
+  template <typename Op>
+  void I32x4SplatPreAvx2(XMMRegister dst, Op src);
 };
 
 // Common base class template shared by ia32 and x64 TurboAssembler. This uses
