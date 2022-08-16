@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a713f5fc_fca24f96",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "Makes sense - thanks for trying!",
+      "parentUuid": "60c519b3_a2fc9394",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f3a776_579427e2",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "The `fuchsia.intl.PropertyProvider` is not supplied by the realm that chromium tests are launched into, so if `v8_unittests` wishes to use this protocol then yes, this is required.\n\nI do not know if `v8_unittests` needs this protocol, I\u0027m assuming it because it was listed in `v8.cmx`. I can take this out if that assumption is incorrect.",
       "parentUuid": "880ec342_9f39ed90",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bf5341_2ed83bae",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "I suspect that the V8 tests don\u0027t need it, since it\u0027s only really used for timezone and language information.",
+      "parentUuid": "48ebc5f9_1b1b2057",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -332,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96f7a9b2_77304e82",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "Ah, I suspect that that was just copied across from the old Chromium CMXen when this was landed, then.",
+      "parentUuid": "dae13651_94dc0a38",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a18f2d_e8584185",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -426,6 +498,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ede5a56_ac64b001",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "Checking the v8 codebase, I don\u0027t see any mention of sockets except in d8, so I think we can remove these, but up to you.",
+      "parentUuid": "ac032d3e_d0115faa",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a3d2fd1_aec59399",
         "filename": "test/unittests/v8_unittests.cml",
         "patchSetId": 5
@@ -461,6 +557,30 @@
       "side": 1,
       "message": "I don\u0027t know. Do the tests launch processes? If so, then yes it\u0027s required.",
       "parentUuid": "3a3d2fd1_aec59399",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f8b7ee_5a1d8b48",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "I don\u0027t believe so, no - they\u0027d need platform-specific process launching code for that, which v8 doesn\u0027t have AFAIK.",
+      "parentUuid": "bf3c1e89_4d1fccc1",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -555,6 +675,30 @@
       "side": 1,
       "message": "If they are used, I can\u0027t find where. I can take them out if you want, they\u0027ll be easy to temporarily reintroduce if we find an issue (and the v8_unittests migration off of CFv1 won\u0027t be 100% complete until these are gone).",
       "parentUuid": "b63cc92d_6d95f6f5",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6533f6_f56da0d2",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "I think we should remove them - lots of these were just copied across to v8 without really being used. 😞",
+      "parentUuid": "e1fd78a9_476f1873",
       "range": {
         "startLine": 57,
         "startChar": 0,

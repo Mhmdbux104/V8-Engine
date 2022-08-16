@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea514de_b21c16d7",
+        "filename": "test/unittests/v8_unittests.cmx",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "nit: Indentation is amiss!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "30e58308703b6a0f142137e5cbe4b3694291f13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c607ea_6c7ae0da",
+        "filename": "test/unittests/v8_unittests.cmx",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-16T16:47:37Z",
+      "side": 1,
+      "message": "Similarly, indentation is two too few 😊",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "30e58308703b6a0f142137e5cbe4b3694291f13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
