@@ -2955,13 +2955,20 @@ void v8::TryCatch::operator delete(void*, size_t) { base::OS::Abort(); }
 void v8::TryCatch::operator delete[](void*, size_t) { base::OS::Abort(); }
 
 bool v8::TryCatch::HasCaught() const {
+  CHECK_EQ(i_isolate_->try_catch_handler(), this);
   return !i::Object(reinterpret_cast<i::Address>(exception_))
               .IsTheHole(i_isolate_);
 }
 
-bool v8::TryCatch::CanContinue() const { return can_continue_; }
+bool v8::TryCatch::CanContinue() const {
+  CHECK_EQ(i_isolate_->try_catch_handler(), this);
+  return can_continue_;
+}
 
-bool v8::TryCatch::HasTerminated() const { return has_terminated_; }
+bool v8::TryCatch::HasTerminated() const {
+  CHECK_EQ(i_isolate_->try_catch_handler(), this);
+  return has_terminated_;
+}
 
 v8::Local<v8::Value> v8::TryCatch::ReThrow() {
   if (!HasCaught()) return v8::Local<v8::Value>();
