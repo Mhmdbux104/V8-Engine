@@ -41,6 +41,12 @@ export interface SourcePositionSelectionHandler {
   brokeredSourcePositionSelect(sourcePositions: Array<GenericPosition>, selected: boolean): void;
 }
 
+export interface BytecodeOffsetSelectionHandler {
+  select(offsets: Array<number>, selected: boolean): void;
+  clear(): void;
+  brokeredBytecodeOffsetSelect(offsets: Array<number>, selected: boolean): void;
+}
+
 export interface RegisterAllocationSelectionHandler {
   // These are called instructionIds since the class of the divs is "instruction-id"
   select(instructionIds: Array<number>, selected: boolean): void;
