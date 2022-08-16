@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4084f2_810706ad",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24927d68_57f75785",
+      "range": {
+        "startLine": 1056,
+        "startChar": 8,
+        "endLine": 1056,
+        "endChar": 32
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58d4eb0_0b3db514",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-08-16T14:30:04Z",
       "side": 1,
       "message": "Let\u0027s cache this, and use the version which takes a `Map`.",
+      "range": {
+        "startLine": 1057,
+        "startChar": 36,
+        "endLine": 1057,
+        "endChar": 60
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b392d9c_0950f8d1",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58d4eb0_0b3db514",
       "range": {
         "startLine": 1057,
         "startChar": 36,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a78a9414_c11b1b29",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "not really using offset. Just need the start index here.",
+      "parentUuid": "cc824616_940ee1d4",
+      "range": {
+        "startLine": 1058,
+        "startChar": 10,
+        "endLine": 1061,
+        "endChar": 14
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c852f5e_6c55801b",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2022-08-16T14:30:04Z",
       "side": 1,
       "message": "Use the faster `IsInRange(...)` helpeer",
+      "range": {
+        "startLine": 1064,
+        "startChar": 10,
+        "endLine": 1064,
+        "endChar": 72
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d7ccfb_6c9d145c",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c852f5e_6c55801b",
       "range": {
         "startLine": 1064,
         "startChar": 10,
@@ -141,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c011a5d_28750175",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "does `EmbedderDataSlot::kTaggedPayloadOffset / kTaggedSize` makes sense?",
+      "parentUuid": "f7bd8967_c535940d",
+      "range": {
+        "startLine": 1065,
+        "startChar": 23,
+        "endLine": 1065,
+        "endChar": 24
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbdead0c_f0b9c4e5",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 2
@@ -152,6 +272,30 @@
       "writtenOn": "2022-08-16T14:30:04Z",
       "side": 1,
       "message": "nit: make this an anonymous helper to make the code\u0027s intentions more clear\n\n```\n#ifdef V8_TARGET_BIG_ENDIAN\nnamespace {\n int AdjustEmbedderFieldIndex(...) {\n   ....\n }\n}\n#endif // V8_TARGET_BIG_ENDIAN\n\n...\n#ifdef V8_TARGET_BIG_ENDIAN\n  Map map \u003d parent_obj_.map()\n  if (JSObject::MayHaveEmbedderFields(map) {\n    field_index +\u003d AdjustEmbedderFieldIndex(map, parent_obj_);\n  }\n#endif // V8_TARGET_BIG_ENDIAN\n...\n```",
+      "range": {
+        "startLine": 1057,
+        "startChar": 0,
+        "endLine": 1066,
+        "endChar": 7
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b9dd1b_1ee74550",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-16T21:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdead0c_f0b9c4e5",
       "range": {
         "startLine": 1057,
         "startChar": 0,
