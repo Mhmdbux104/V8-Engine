@@ -45,7 +45,8 @@ namespace compiler {
 #define _ [&]()
 
 class JSCallReducerAssembler : public JSGraphAssembler {
- protected:
+  // protected:
+ public:
   class CatchScope;
 
  private:
@@ -97,7 +98,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   Node* node_ptr() const { return node_; }
 
- protected:
+  // protected:
   using NodeGenerator0 = std::function<TNode<Object>()>;
   using VoidGenerator0 = std::function<void()>;
 
@@ -186,8 +187,8 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     using If1BodyFunction = std::function<TNode<T>()>;
 
    public:
-    IfBuilder1(JSGraphAssembler* gasm, TNode<Boolean> cond)
-        : gasm_(gasm), cond_(cond) {}
+    IfBuilder1(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
+        : gasm_(gasm), cond_(cond), negate_cond_(negate_cond) {}
 
     V8_WARN_UNUSED_RESULT IfBuilder1& ExpectTrue() {
       DCHECK_EQ(hint_, BranchHint::kNone);
@@ -213,6 +214,9 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     V8_WARN_UNUSED_RESULT TNode<T> Value() {
       DCHECK(then_body_);
       DCHECK(else_body_);
+
+      if (negate_cond_) std::swap(then_body_, else_body_);
+
       auto if_true = (hint_ == BranchHint::kFalse) ? gasm_->MakeDeferredLabel()
                                                    : gasm_->MakeLabel();
       auto if_false = (hint_ == BranchHint::kTrue) ? gasm_->MakeDeferredLabel()
@@ -240,6 +244,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
     JSGraphAssembler* const gasm_;
     const TNode<Boolean> cond_;
+    const bool negate_cond_;
     BranchHint hint_ = BranchHint::kNone;
     If1BodyFunction then_body_;
     If1BodyFunction else_body_;
@@ -247,7 +252,11 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   template <typename T>
   IfBuilder1<T> SelectIf(TNode<Boolean> cond) {
-    return {this, cond};
+    return {this, cond, false};
+  }
+  template <typename T>
+  IfBuilder1<T> SelectIfNot(TNode<Boolean> cond) {
+    return {this, cond, true};
   }
 
   // Simplified operators.
@@ -274,6 +283,8 @@ class JSCallReducerAssembler : public JSGraphAssembler {
                         TNode<Object> arg0, TNode<Object> arg1,
                         TNode<Object> arg2, TNode<Object> arg3,
                         FrameState frame_state);
+  TNode<Object> JSCallRuntime1(Runtime::FunctionId function_id,
+                               TNode<Object> arg0, FrameState frame_state);
   TNode<Object> JSCallRuntime2(Runtime::FunctionId function_id,
                                TNode<Object> arg0, TNode<Object> arg1,
                                FrameState frame_state);
@@ -1102,6 +1113,16 @@ TNode<Object> JSCallReducerAssembler::JSCall4(
                            CallFeedbackRelation::kUnrelated),
         function, this_arg, arg0, arg1, arg2, arg3, n.feedback_vector(),
         ContextInput(), frame_state, effect(), control()));
+  });
+}
+
+TNode<Object> JSCallReducerAssembler::JSCallRuntime1(
+    Runtime::FunctionId function_id, TNode<Object> arg0,
+    FrameState frame_state) {
+  return MayThrow(_ {
+    return AddNode<Object>(
+        graph()->NewNode(javascript()->CallRuntime(function_id, 1), arg0,
+                         ContextInput(), frame_state, effect(), control()));
   });
 }
 
@@ -4770,8 +4791,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
           node, JS_TYPED_ARRAY_TYPE,
           AccessBuilder::ForJSArrayBufferViewByteOffset());
     case Builtin::kTypedArrayPrototypeLength:
-      return ReduceArrayBufferViewAccessor(
-          node, JS_TYPED_ARRAY_TYPE, AccessBuilder::ForJSTypedArrayLength());
+      return ReduceTypedArrayPrototypeLength(node);
     case Builtin::kTypedArrayPrototypeToStringTag:
       return ReduceTypedArrayPrototypeToStringTag(node);
     case Builtin::kMathAbs:
@@ -7404,6 +7424,141 @@ Reduction JSCallReducer::ReduceTypedArrayPrototypeToStringTag(Node* node) {
   return Replace(value);
 }
 
+Reduction JSCallReducer::ReduceTypedArrayPrototypeLength(Node* node) {
+  Node* receiver = NodeProperties::GetValueInput(node, 1);
+  Effect effect{NodeProperties::GetEffectInput(node)};
+  Control control{NodeProperties::GetControlInput(node)};
+
+  MapInference inference(broker(), receiver, effect);
+  if (!inference.HaveMaps() ||
+      !inference.AllOfInstanceTypesAre(JS_TYPED_ARRAY_TYPE)) {
+    return inference.NoChange();
+  }
+
+  std::cout << "Checking TypedArray combinations..." << std::endl;
+
+  bool has_no_rab_gsab = false;
+  std::optional<ElementsKind> rab_gsab_elements_kind = std::nullopt;
+  for (const auto& map : inference.GetMaps()) {
+    const ElementsKind kind = map.elements_kind();
+    if (IsRabGsabTypedArrayElementsKind(kind)) {
+      // We optimize only for a single rab/gsab elements kind.
+      if (has_no_rab_gsab) return inference.NoChange();
+      if (rab_gsab_elements_kind) {
+        if (*rab_gsab_elements_kind != kind) return inference.NoChange();
+      } else {
+        rab_gsab_elements_kind = kind;
+      }
+    } else {
+      DCHECK(IsTypedArrayElementsKind(kind));
+      if (rab_gsab_elements_kind) return inference.NoChange();
+      has_no_rab_gsab = true;
+    }
+  }
+  DCHECK_NE(rab_gsab_elements_kind, has_no_rab_gsab);
+
+  if (has_no_rab_gsab) {
+    // We do not perform any change depending on this inference.
+    ((void)inference.NoChange());
+    return ReduceArrayBufferViewAccessor(
+        node, JS_TYPED_ARRAY_TYPE, AccessBuilder::ForJSTypedArrayLength());
+  }
+
+  std::cout << "Optimizing for rab/gsab!" << std::endl;
+
+  const int element_size = ElementsKindToByteSize(*rab_gsab_elements_kind);
+
+  CHECK(inference.RelyOnMapsViaStability(dependencies()));
+
+  JSCallReducerAssembler a(this, node);
+  TNode<HeapObject> typed_array = TNode<HeapObject>::UncheckedCast(receiver);
+
+  // Load buffer and offset from the typed array.
+  TNode<HeapObject> array_buffer = a.LoadField<HeapObject>(
+      AccessBuilder::ForJSArrayBufferViewBuffer(), typed_array);
+  TNode<Number> byte_offset = a.LoadField<Number>(
+      AccessBuilder::ForJSArrayBufferViewByteOffset(), typed_array);
+
+  // Load the array buffer bitfield and check the shared bit.
+  TNode<Word32T> bitfield = a.LoadField<Word32T>(
+      AccessBuilder::ForJSArrayBufferBitField(), array_buffer);
+  TNode<Word32T> shared_bit =
+      a.Word32And(bitfield, a.Uint32Constant(JSArrayBuffer::kIsShared));
+  TNode<BoolT> is_not_gsab = a.Word32Equal(shared_bit, a.Uint32Constant(0));
+
+  TNode<Number> length =
+      a.SelectIf<Number>(TNode<Boolean>::UncheckedCast(is_not_gsab))
+          .Then([&]() {  // Case: RAB
+            // Load the byte length from the array buffer.
+            TNode<Number> byte_length = a.LoadField<Number>(
+                AccessBuilder::ForJSArrayBufferByteLength(), array_buffer);
+
+            // Load the typed array bitfield and check the length tracking bit.
+            TNode<Word32T> bitfield = a.LoadField<Word32T>(
+                AccessBuilder::ForJSArrayBufferViewBitField(), typed_array);
+            TNode<Word32T> length_tracking_bit = a.Word32And(
+                bitfield,
+                a.Uint32Constant(JSArrayBufferView::kIsLengthTracking));
+            TNode<BoolT> is_fixed_length =
+                a.Word32Equal(length_tracking_bit, a.Uint32Constant(0));
+
+            return a
+                .SelectIf<Number>(
+                    TNode<Boolean>::UncheckedCast(is_fixed_length))
+                .Then([&]() {  // Case: Fixed-length RAB
+                  TNode<Number> view_byte_length = a.LoadField<Number>(
+                      AccessBuilder::ForJSArrayBufferViewByteLength(),
+                      typed_array);
+                  // If byte_length < (byte_offset + view_byte_length), the OOB.
+                  return a
+                      .SelectIf<Number>(a.NumberLessThan(
+                          byte_length,
+                          a.NumberAdd(byte_offset, view_byte_length)))
+                      .Then([&]() { return a.NumberConstant(0); })
+                      .Else([&]() {
+                        // Load the length (byte_length * element_size).
+                        return a.LoadField<Number>(
+                            AccessBuilder::ForJSTypedArrayLength(),
+                            typed_array);
+                      })
+                      .Value();
+                })
+                .Else([&]() {  // Case: Length-tracking RAB
+                  // Check that {offset} < {byte_length}, otherwise return 0.
+                  return a
+                      .SelectIf<Number>(
+                          a.NumberLessThan(byte_offset, byte_length))
+                      .Then([&]() {
+                        // length = floor((byte_length - byte_offset) /
+                        // element_size).
+                        return a.NumberFloor(a.NumberDivide(
+                            a.NumberSubtract(byte_length, byte_offset),
+                            a.NumberConstant(element_size)));
+                      })
+                      .Else([&]() { return a.NumberConstant(0); })
+                      .ExpectTrue()
+                      .Value();
+                })
+                .Value();
+          })
+          .Else([&]() {  // Case: Length-tracking GSAB
+            // Note that we don't get here for fixed-length GSABs because they
+            // do have the normal ElementsKinds.
+            FrameState frame_state{NodeProperties::GetFrameStateInput(node)};
+            TNode<Number> byte_length = TNode<Number>::UncheckedCast(
+                a.TypeGuard(Type::Number(),
+                            a.JSCallRuntime1(
+                                Runtime::kGrowableSharedArrayBufferByteLength,
+                                array_buffer, frame_state)));
+            return a.NumberFloor(
+                a.NumberDivide(a.NumberSubtract(byte_length, byte_offset),
+                               a.NumberConstant(element_size)));
+          })
+          .Value();
+
+  return ReplaceWithSubgraph(&a, length);
+}
+
 // ES #sec-number.isfinite
 Reduction JSCallReducer::ReduceNumberIsFinite(Node* node) {
   JSCallNode n(node);
@@ -7923,13 +8078,10 @@ Reduction JSCallReducer::ReduceArrayBufferViewAccessor(
     return inference.NoChange();
   }
 
-  // TODO(v8:11111): We skip this optimization for RAB/GSAB for now. Should
-  // have some optimization here eventually.
-  for (const auto& map : inference.GetMaps()) {
-    if (IsRabGsabTypedArrayElementsKind(map.elements_kind())) {
-      return inference.NoChange();
-    }
-  }
+  DCHECK(std::all_of(inference.GetMaps().begin(), inference.GetMaps().end(),
+                     [](const auto& map) {
+                       return IsTypedArrayElementsKind(map.elements_kind());
+                     }));
 
   CHECK(inference.RelyOnMapsViaStability(dependencies()));
 

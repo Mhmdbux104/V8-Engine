@@ -1174,6 +1174,10 @@ Type OperationTyper::SpeculativeBigIntMultiply(Type lhs, Type rhs) {
   return Type::BigInt();
 }
 
+Type OperationTyper::Word32And(Type lhs, Type rhs) { return cache_->kUint32; }
+
+Type OperationTyper::Word32Equal(Type lhs, Type rhs) { return Type::Boolean(); }
+
 Type OperationTyper::SpeculativeBigIntNegate(Type type) {
   if (type.IsNone()) return type;
   return Type::BigInt();

@@ -9,6 +9,10 @@
 #include "src/compiler/opcodes.h"
 #include "src/compiler/types.h"
 
+#define TYPABLE_MACHINE_BINOP_LIST(V) \
+  V(Word32And)                        \
+  V(Word32Equal)
+
 namespace v8 {
 namespace internal {
 
@@ -54,6 +58,7 @@ class V8_EXPORT_PRIVATE OperationTyper {
   SIMPLIFIED_BIGINT_BINOP_LIST(DECLARE_METHOD)
   SIMPLIFIED_SPECULATIVE_NUMBER_BINOP_LIST(DECLARE_METHOD)
   SIMPLIFIED_SPECULATIVE_BIGINT_BINOP_LIST(DECLARE_METHOD)
+  TYPABLE_MACHINE_BINOP_LIST(DECLARE_METHOD)
 #undef DECLARE_METHOD
 
   // Comparison operators.
