@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "539e3696_d3c4e8c6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T21:09:16Z",
+      "side": 1,
+      "message": "The old JSDateTimeFormat::TimeZoneId could return undefined while ICU encounter error. The comment were there fore many years and mention some issue on Windows. While it is possible such condition may still exist I really suspect that is no longer needed. Let\u0027s remove them for now and if we really get report of problem, we add back the throw.",
+      "parentUuid": "c57f628f_ca7422b7",
+      "revId": "2dcfdd2d07484c3e1dabb46c7b6e9a0ee5ff34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "388813c1_e64b6d31",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-16T19:35:04Z",
       "side": 1,
       "message": "To clarify, CLDR considers \u0027Etc/UTC\u0027 to be different from \u0027Etc/GMT\u0027 to be different from \u0027UTC\u0027?",
+      "revId": "2dcfdd2d07484c3e1dabb46c7b6e9a0ee5ff34ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f256aaa5_a4970ee0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-16T21:09:16Z",
+      "side": 1,
+      "message": "see step 3 in https://tc39.es/ecma402/#sec-canonicalizetimezonename\nalso\nhttps://unicode-org.atlassian.net/browse/CLDR-9943",
+      "parentUuid": "388813c1_e64b6d31",
       "revId": "2dcfdd2d07484c3e1dabb46c7b6e9a0ee5ff34ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
