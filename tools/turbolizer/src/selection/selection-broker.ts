@@ -11,8 +11,10 @@ import {
   BlockSelectionHandler,
   InstructionSelectionHandler,
   RegisterAllocationSelectionHandler,
-  HistoryHandler
+  HistoryHandler,
+  BytecodeOffsetSelectionHandler
 } from "./selection-handler";
+import { BytecodePosition } from "../position";
 
 export class SelectionBroker {
   sourceResolver: SourceResolver;
@@ -22,6 +24,7 @@ export class SelectionBroker {
   blockHandlers: Array<BlockSelectionHandler>;
   instructionHandlers: Array<InstructionSelectionHandler>;
   sourcePositionHandlers: Array<SourcePositionSelectionHandler>;
+  bytecodeOffsetHandlers: Array<BytecodeOffsetSelectionHandler>;
   registerAllocationHandlers: Array<RegisterAllocationSelectionHandler>;
 
   constructor(sourceResolver: SourceResolver) {
@@ -32,6 +35,7 @@ export class SelectionBroker {
     this.blockHandlers = new Array<BlockSelectionHandler>();
     this.instructionHandlers = new Array<InstructionSelectionHandler>();
     this.sourcePositionHandlers = new Array<SourcePositionSelectionHandler>();
+    this.bytecodeOffsetHandlers = new Array<BytecodeOffsetSelectionHandler>();
     this.registerAllocationHandlers = new Array<RegisterAllocationSelectionHandler>();
   }
 
@@ -74,6 +78,12 @@ export class SelectionBroker {
     this.sourcePositionHandlers.push(handler);
   }
 
+  public addBytecodeOffsetHandler(handler: BytecodeOffsetSelectionHandler & ClearableHandler):
+    void {
+    this.allHandlers.push(handler);
+    this.bytecodeOffsetHandlers.push(handler);
+  }
+
   public addRegisterAllocatorHandler(handler: RegisterAllocationSelectionHandler
     & ClearableHandler): void {
     this.allHandlers.push(handler);
@@ -93,7 +103,7 @@ export class SelectionBroker {
       if (handler != from) handler.brokeredInstructionSelect([instructionOffsets], selected);
     }
 
-    // Select the lines from the source panel (left panel)
+    // Select the lines from the source and bytecode panels (left panels)
     const pcOffsets = this.sourceResolver.instructionsPhase
       .instructionsToKeyPcOffsets(instructionOffsets);
 
@@ -102,6 +112,10 @@ export class SelectionBroker {
       const sourcePositions = this.sourceResolver.nodeIdsToSourcePositions(nodes);
       for (const handler of this.sourcePositionHandlers) {
         if (handler != from) handler.brokeredSourcePositionSelect(sourcePositions, selected);
+      }
+      const bytecodePositions = this.sourceResolver.nodeIdsToBytecodePositions(nodes);
+      for (const handler of this.bytecodeOffsetHandlers) {
+        if (handler != from) handler.brokeredBytecodeOffsetSelect(bytecodePositions, selected);
       }
     }
     // The middle panel lines have already been selected so there's no need to reselect them.
@@ -128,6 +142,42 @@ export class SelectionBroker {
       if (handler != from) handler.brokeredNodeSelect(nodes, selected);
     }
 
+    // Select bytecode source panel (left panel)
+    const bytecodePositions = this.sourceResolver.nodeIdsToBytecodePositions(nodes);
+    for (const handler of this.bytecodeOffsetHandlers) {
+      if (handler != from) handler.brokeredBytecodeOffsetSelect(bytecodePositions, selected);
+    }
+
+    this.selectInstructionsAndRegisterAllocations(from, nodes, selected);
+  }
+
+  public broadcastBytecodePositionsSelect(from, bytecodePositions: Array<BytecodePosition>,
+                                       selected: boolean): void {
+    bytecodePositions = bytecodePositions.filter(bytecodePosition => {
+      if (!bytecodePosition.isValid()) {
+        console.warn("Invalid bytecode position");
+        return false;
+      }
+      return true;
+    });
+
+    // Select the lines from the bytecode panel (left panel)
+    for (const handler of this.bytecodeOffsetHandlers) {
+      if (handler != from) handler.brokeredBytecodeOffsetSelect(bytecodePositions, selected);
+    }
+
+    // Select the nodes (middle panel)
+    const nodes = this.sourceResolver.bytecodePositionsToNodeIds(bytecodePositions);
+    for (const handler of this.nodeHandlers) {
+      if (handler != from) handler.brokeredNodeSelect(nodes, selected);
+    }
+
+    // Select the lines from the source panel (left panel)
+    const sourcePositions = this.sourceResolver.nodeIdsToSourcePositions(nodes);
+    for (const handler of this.sourcePositionHandlers) {
+      if (handler != from) handler.brokeredSourcePositionSelect(sourcePositions, selected);
+    }
+
     this.selectInstructionsAndRegisterAllocations(from, nodes, selected);
   }
 
@@ -141,6 +191,12 @@ export class SelectionBroker {
     const sourcePositions = this.sourceResolver.nodeIdsToSourcePositions(nodes);
     for (const handler of this.sourcePositionHandlers) {
       if (handler != from) handler.brokeredSourcePositionSelect(sourcePositions, selected);
+    }
+
+    // Select bytecode source panel (left panel)
+    const bytecodePositions = this.sourceResolver.nodeIdsToBytecodePositions(nodes);
+    for (const handler of this.bytecodeOffsetHandlers) {
+      if (handler != from) handler.brokeredBytecodeOffsetSelect(bytecodePositions, selected);
     }
 
     this.selectInstructionsAndRegisterAllocations(from, nodes, selected);

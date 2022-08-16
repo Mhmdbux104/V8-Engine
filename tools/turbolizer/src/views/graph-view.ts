@@ -12,8 +12,7 @@ import { GraphNode } from "../phases/graph-phase/graph-node";
 import { GraphEdge } from "../phases/graph-phase/graph-edge";
 import { GraphLayout } from "../graph-layout";
 import { GraphPhase, GraphStateType } from "../phases/graph-phase/graph-phase";
-import { BytecodePosition } from "../position";
-import { BytecodeOrigin, NodeOrigin } from "../origin";
+import { NodeOrigin } from "../origin";
 import { MovableView } from "./movable-view";
 import { ClearableHandler, NodeSelectionHandler } from "../selection/selection-handler";
 import { GenericPosition } from "../source-resolver";
@@ -32,8 +31,10 @@ export class GraphView extends MovableView<Graph> {
               toolbox: HTMLElement) {
     super(idOrContainer, broker, showPhaseByName, toolbox);
 
-    this.state.selection = new SelectionMap(node => node.identifier(),
-      node => node.nodeLabel?.origin?.identifier());
+    this.state.selection = new SelectionMap(node => node.identifier(), node => {
+      if (node instanceof GraphNode) return node.nodeLabel?.origin?.identifier();
+      return node?.origin?.identifier();
+    });
 
     this.nodeSelectionHandler = this.initializeNodeSelectionHandler();
     this.svg.on("click", () => this.nodeSelectionHandler.clear());
@@ -410,8 +411,8 @@ export class GraphView extends MovableView<Graph> {
           if (node.nodeLabel.sourcePosition) {
             locations.push(node.nodeLabel.sourcePosition);
           }
-          if (node.nodeLabel.origin && node.nodeLabel.origin instanceof BytecodeOrigin) {
-            locations.push(new BytecodePosition(node.nodeLabel.origin.bytecodePosition));
+          if (node.nodeLabel.bytecodePosition) {
+            // locations.push(node.nodeLabel.bytecodePosition);
           }
         }
         view.state.selection.select(selectedNodes, selected);
