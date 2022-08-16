@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999da8e4_a27b4f09",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4992,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-16T05:36:24Z",
+      "side": 1,
+      "message": "Let\u0027s move this into Snapshot::ClearReconstructableDataForSerialization, and please clarify the comment so the problem is clear. From \u0027serialize BytecodeArray\u0027 it\u0027s hard to understand what the problem is.",
+      "revId": "81d3aed6741f783b6bcb631b80bd0a84830ed331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b73b82_6cd4f7d7",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-16T05:36:24Z",
+      "side": 1,
+      "message": "nit: please use a unique_ptr instead.",
+      "revId": "81d3aed6741f783b6bcb631b80bd0a84830ed331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
