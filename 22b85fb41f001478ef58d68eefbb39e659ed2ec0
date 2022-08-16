@@ -16,6 +16,23 @@
       "message": "Leszek for src/snapshot\nJakob for src/wasm\nThanks!",
       "revId": "22b85fb41f001478ef58d68eefbb39e659ed2ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e946c7d3_2fada90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-16T05:39:13Z",
+      "side": 1,
+      "message": "Leszek is ooo, snapshot lgtm",
+      "revId": "22b85fb41f001478ef58d68eefbb39e659ed2ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
