@@ -2048,6 +2048,17 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       os << ">";
       break;
     }
+#ifdef V8_EXTERNAL_CODE_SPACE
+    case CODE_DATA_CONTAINER_TYPE: {
+      CodeDataContainer code = CodeDataContainer::cast(*this);
+      os << "<CodeDataContainer " << CodeKindToString(code.kind());
+      if (code.is_builtin()) {
+        os << " " << Builtins::name(code.builtin_id());
+      }
+      os << ">";
+      break;
+    }
+#endif  // V8_EXTERNAL_CODE_SPACE
     case CODE_TYPE: {
       Code code = Code::cast(*this);
       os << "<Code " << CodeKindToString(code.kind());
