@@ -33,6 +33,24 @@
       "message": "#ifdef maybe?",
       "revId": "81e094856850f14dcfcaed6c94f91fcdff9f8467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a369b8_349a7905",
+        "filename": "src/objects/embedder-data-slot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-16T12:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a0da8e_d5091fc6",
+      "revId": "81e094856850f14dcfcaed6c94f91fcdff9f8467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
