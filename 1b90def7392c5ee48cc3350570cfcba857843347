@@ -175,6 +175,24 @@
       "parentUuid": "adc7f0f1_5a6fe82f",
       "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5284e7_0b8fd4d8",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-16T14:09:11Z",
+      "side": 1,
+      "message": "My comment was incorrect: both sort and toSorted look up the proto chain. Array#sort \"skips holes\" in the sense that it skips indexed properties that are missing on every object up the proto chain, while to Array#toSorted would use GetProperty and end up with an undefined.\n\nAdam and I chatted more offline and sorted this out.",
+      "parentUuid": "a16929ef_e97c9855",
+      "revId": "1b90def7392c5ee48cc3350570cfcba857843347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
