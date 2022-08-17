@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46b5f8f_227622ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-17T12:01:16Z",
+      "side": 1,
+      "message": "\u003e Patch Set 5: Code-Review+1\n\u003e \n\u003e By voting Code-Review+1 the following files are now code-owner approved by \u003cGERRIT_ACCOUNT_1132654\u003e:\n\u003e * src/profiler/heap-snapshot-generator.cc\n\u003e \n\nThanks for helping!",
+      "revId": "b7397a079616523488dbcf18a5cb8c9540d897da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
