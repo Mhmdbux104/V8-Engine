@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0edebf_e84609e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Let\u0027s not enable the machinery in this CL in order to avoid reverts in case of unexpected crashes.\nWe can enable it temporarily in a follow-up CL but we\u0027ll postpone shipping it until we have bots that are able to test the PKU machinery.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7a9328ba_0d7ccc84",
@@ -35,6 +52,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55697eb5_465a0512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Ah, sorry for delay! I didn\u0027t notice your comments somehow.",
+      "parentUuid": "2d31296f_23c730a3",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d48ec9_3815cc9f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Please add\n  // TODO(v8:13023): enable PKU support when we have a test coverage\n  \nPlease keep the flag set to true while you are working on the CL and set it to false before landing. That would allow us to avoid reverting of the whole CL in case of unexpected crashes.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90695f6_25495336",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "|| V8_HEAP_USE_PKU_JIT_WRITE_PROTECT",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61abe7c0_161aa90f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Here and below, please revert these changes.\nThe CodePageHeaderModificationScope should be typedeffed to RwxMemoryWriteScope when necessary.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43df1009_3882ff24",
@@ -60,6 +146,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db26590a_b1487f9e",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Unfortunately, there\u0027s currently no bottlenecks for thread creations, that\u0027s why resetting permissions has to be done in the Tasks that write to executable memory.\nDefaultWorkerThreadsTaskRunner is just one of the TaskRunner implementations and the embedder might provide its own.\n\nThe following tasks come in mind:\n  ConcurrentBaselineCompiler::JobDispatcher::Run()\n  maybe AsyncCompileJob::PrepareAndStartCompile...\n  \nWe should be able to catch all the places by adding a `DCHECK(is_key_permissions_initialized_for_current_thread_)` to RwxMemoryWriteScope constructor.",
+      "parentUuid": "43df1009_3882ff24",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b3f94d_0d115b7d",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Please introduce a function   `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4a2c52_e7c412f3",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "Please rename it to `is_key_permissions_initialized_for_current_thread_`, make it DEBUG-only, move it to RwxMemoryWriteScope and add a comment:\n```\n// The state of the PKU key permissions are inherited from the parent\n// thread when a new thread is created. Since we don\u0027t always control\n// the parent thread, we ensure that the new thread resets their key\u0027s\n// permissions to the default kDisableWrite state.\n// This flag is used for checking that threads have initialized the\n// permissions.\n```",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc352ce6_99b7638a",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 15
@@ -77,6 +221,64 @@
         "endLine": 11,
         "endChar": 49
       },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75161f5e_c14e653e",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "See the comment below.",
+      "parentUuid": "cc352ce6_99b7638a",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f817430a_ae39fdc6",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "I think this should be done inside Sampler::SampleStack() callbacks.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bb41ae_a573c6a8",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-17T10:52:53Z",
+      "side": 1,
+      "message": "The mid-term plan would be to stop using this scope in favour of resetting the permissions from the threads/tasks.",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
