@@ -372,6 +372,15 @@ Address ExternalReference::Redirect(Address address, Type type) {
 #endif
 }
 
+// static
+Address ExternalReference::UndoRedirect(Address address, Type type) {
+#ifdef USE_SIMULATOR
+  return SimulatorBase::ReverseRedirection(address);
+#else
+  return address;
+#endif
+}
+
 ExternalReference ExternalReference::stress_deopt_count(Isolate* isolate) {
   return ExternalReference(isolate->stress_deopt_count_address());
 }

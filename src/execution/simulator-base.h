@@ -39,6 +39,7 @@ class SimulatorBase {
   // Runtime call support.
   static Address RedirectExternalReference(Address external_function,
                                            ExternalReference::Type type);
+  static Address ReverseRedirection(Address instruction);
 
  protected:
   template <typename Return, typename SimT, typename CallImpl, typename... Args>

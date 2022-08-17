@@ -39,12 +39,8 @@ Handle<AccessorInfo> Accessors::MakeAccessor(
   name = factory->InternalizeName(name);
   info->set_name(*name);
   if (setter == nullptr) setter = &ReconfigureToDataProperty;
-  info->set_setter(isolate, reinterpret_cast<Address>(setter));
   info->set_getter(isolate, reinterpret_cast<Address>(getter));
-  Address redirected = info->redirected_getter();
-  if (redirected != kNullAddress) {
-    info->set_js_getter(isolate, redirected);
-  }
+  info->set_setter(isolate, reinterpret_cast<Address>(setter));
   return info;
 }
 

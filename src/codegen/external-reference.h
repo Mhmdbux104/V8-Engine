@@ -446,14 +446,17 @@ class ExternalReference {
 
   Address address() const { return address_; }
 
+  // TODO
+  static Address Redirect(Address address,
+                          Type type = ExternalReference::BUILTIN_CALL);
+
+  static Address UndoRedirect(Address address, Type type);
+
  private:
   explicit ExternalReference(Address address) : address_(address) {}
 
   explicit ExternalReference(void* address)
       : address_(reinterpret_cast<Address>(address)) {}
-
-  static Address Redirect(Address address_arg,
-                          Type type = ExternalReference::BUILTIN_CALL);
 
   Address address_;
 };

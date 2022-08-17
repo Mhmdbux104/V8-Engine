@@ -65,6 +65,13 @@ Address SimulatorBase::RedirectExternalReference(Address external_function,
   return redirection->address_of_instruction();
 }
 
+// static
+Address SimulatorBase::ReverseRedirection(Address instruction) {
+  base::MutexGuard lock_guard(Simulator::redirection_mutex());
+  return reinterpret_cast<Address>(
+      Redirection::ReverseRedirection(instruction));
+}
+
 Redirection::Redirection(Address external_function,
                          ExternalReference::Type type)
     : external_function_(external_function), type_(type), next_(nullptr) {
