@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71d7f72d_6f3de43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-17T23:33:49Z",
+      "side": 1,
+      "message": "It is decided by a combination of\n1. UNICODE COLLATION ALGORITHM \nhttps://unicode.org/reports/tr10/ \nin particular: https://unicode.org/reports/tr10/#Ignorables_Defn\n\n2. Character Property of each Unicode character\nthe following unicode are all in \"Ignored\" class\nhttps://www.unicode.org/charts/collation/chart_Ignored.html\nthe following unicode are all in \"Punctuation\" class\nhttps://www.unicode.org/charts/collation/chart_Punctuation.html\n\n3. And the setting of the collator",
+      "parentUuid": "895f855d_c731e2e5",
+      "revId": "7d8793e555c7a106118a220c8c502717f57a31bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aefb58d5_f6b84efd",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
