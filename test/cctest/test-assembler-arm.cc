@@ -36,7 +36,7 @@
 #include "src/utils/ostreams.h"
 #include "test/cctest/assembler-helper-arm.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -69,7 +69,6 @@ TEST(0) {
   ::printf("f() = %d\n", res);
   CHECK_EQ(7, res);
 }
-
 
 TEST(1) {
   CcTest::InitializeVM();
@@ -105,7 +104,6 @@ TEST(1) {
   ::printf("f() = %d\n", res);
   CHECK_EQ(5050, res);
 }
-
 
 TEST(2) {
   CcTest::InitializeVM();
@@ -150,7 +148,6 @@ TEST(2) {
   ::printf("f() = %d\n", res);
   CHECK_EQ(3628800, res);
 }
-
 
 TEST(3) {
   CcTest::InitializeVM();
@@ -198,11 +195,10 @@ TEST(3) {
   int res = reinterpret_cast<int>(f.Call(&t, 0, 0, 0, 0));
   ::printf("f() = %d\n", res);
   CHECK_EQ(101010, res);
-  CHECK_EQ(100000/2, t.i);
-  CHECK_EQ(10*4, t.c);
-  CHECK_EQ(1000/8, t.s);
+  CHECK_EQ(100000 / 2, t.i);
+  CHECK_EQ(10 * 4, t.c);
+  CHECK_EQ(1000 / 8, t.s);
 }
-
 
 TEST(4) {
   // Test the VFP floating point instructions.
@@ -356,7 +352,6 @@ TEST(4) {
   }
 }
 
-
 TEST(5) {
   // Test the ARMv7 bitfield instructions.
   CcTest::InitializeVM();
@@ -372,7 +367,7 @@ TEST(5) {
     __ sbfx(r0, r0, 0, 5);   // 0b11..111111110101 = -11
     __ bfc(r0, 1, 3);        // 0b11..111111110001 = -15
     __ mov(r1, Operand(7));
-    __ bfi(r0, r1, 3, 3);    // 0b11..111111111001 = -7
+    __ bfi(r0, r1, 3, 3);  // 0b11..111111111001 = -7
     __ mov(pc, Operand(lr));
 
     CodeDesc desc;
@@ -389,7 +384,6 @@ TEST(5) {
     CHECK_EQ(-7, res);
   }
 }
-
 
 TEST(6) {
   // Test saturating instructions.
@@ -420,16 +414,10 @@ TEST(6) {
   CHECK_EQ(382, res);
 }
 
+enum VCVTTypes { s32_f64, u32_f64 };
 
-enum VCVTTypes {
-  s32_f64,
-  u32_f64
-};
-
-static void TestRoundingMode(VCVTTypes types,
-                             VFPRoundingMode mode,
-                             double value,
-                             int expected,
+static void TestRoundingMode(VCVTTypes types, VFPRoundingMode mode,
+                             double value, int expected,
                              bool expected_exception = false) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
@@ -487,21 +475,20 @@ static void TestRoundingMode(VCVTTypes types,
   CHECK_EQ(expected, res);
 }
 
-
 TEST(7) {
   CcTest::InitializeVM();
   // Test vfp rounding modes.
 
   // s32_f64 (double to integer).
 
-  TestRoundingMode(s32_f64, RN,  0, 0);
-  TestRoundingMode(s32_f64, RN,  0.5, 0);
+  TestRoundingMode(s32_f64, RN, 0, 0);
+  TestRoundingMode(s32_f64, RN, 0.5, 0);
   TestRoundingMode(s32_f64, RN, -0.5, 0);
-  TestRoundingMode(s32_f64, RN,  1.5, 2);
+  TestRoundingMode(s32_f64, RN, 1.5, 2);
   TestRoundingMode(s32_f64, RN, -1.5, -2);
-  TestRoundingMode(s32_f64, RN,  123.7, 124);
+  TestRoundingMode(s32_f64, RN, 123.7, 124);
   TestRoundingMode(s32_f64, RN, -123.7, -124);
-  TestRoundingMode(s32_f64, RN,  123456.2,  123456);
+  TestRoundingMode(s32_f64, RN, 123456.2, 123456);
   TestRoundingMode(s32_f64, RN, -123456.2, -123456);
   TestRoundingMode(s32_f64, RN, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(s32_f64, RN, (kMaxInt + 0.49), kMaxInt);
@@ -512,12 +499,12 @@ TEST(7) {
   TestRoundingMode(s32_f64, RN, (kMinInt - 1.0), kMinInt, true);
   TestRoundingMode(s32_f64, RN, (kMinInt - 0.51), kMinInt, true);
 
-  TestRoundingMode(s32_f64, RM,  0, 0);
-  TestRoundingMode(s32_f64, RM,  0.5, 0);
+  TestRoundingMode(s32_f64, RM, 0, 0);
+  TestRoundingMode(s32_f64, RM, 0.5, 0);
   TestRoundingMode(s32_f64, RM, -0.5, -1);
-  TestRoundingMode(s32_f64, RM,  123.7, 123);
+  TestRoundingMode(s32_f64, RM, 123.7, 123);
   TestRoundingMode(s32_f64, RM, -123.7, -124);
-  TestRoundingMode(s32_f64, RM,  123456.2,  123456);
+  TestRoundingMode(s32_f64, RM, 123456.2, 123456);
   TestRoundingMode(s32_f64, RM, -123456.2, -123457);
   TestRoundingMode(s32_f64, RM, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(s32_f64, RM, (kMaxInt + 0.5), kMaxInt);
@@ -526,12 +513,12 @@ TEST(7) {
   TestRoundingMode(s32_f64, RM, (kMinInt - 0.5), kMinInt, true);
   TestRoundingMode(s32_f64, RM, (kMinInt + 0.5), kMinInt);
 
-  TestRoundingMode(s32_f64, RZ,  0, 0);
-  TestRoundingMode(s32_f64, RZ,  0.5, 0);
+  TestRoundingMode(s32_f64, RZ, 0, 0);
+  TestRoundingMode(s32_f64, RZ, 0.5, 0);
   TestRoundingMode(s32_f64, RZ, -0.5, 0);
-  TestRoundingMode(s32_f64, RZ,  123.7,  123);
+  TestRoundingMode(s32_f64, RZ, 123.7, 123);
   TestRoundingMode(s32_f64, RZ, -123.7, -123);
-  TestRoundingMode(s32_f64, RZ,  123456.2,  123456);
+  TestRoundingMode(s32_f64, RZ, 123456.2, 123456);
   TestRoundingMode(s32_f64, RZ, -123456.2, -123456);
   TestRoundingMode(s32_f64, RZ, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(s32_f64, RZ, (kMaxInt + 0.5), kMaxInt);
@@ -539,7 +526,6 @@ TEST(7) {
   TestRoundingMode(s32_f64, RZ, static_cast<double>(kMinInt), kMinInt);
   TestRoundingMode(s32_f64, RZ, (kMinInt - 0.5), kMinInt);
   TestRoundingMode(s32_f64, RZ, (kMinInt - 1.0), kMinInt, true);
-
 
   // u32_f64 (double to integer).
 
@@ -562,42 +548,41 @@ TEST(7) {
   // Positive values.
   // kMaxInt is the maximum *signed* integer: 0x7FFFFFFF.
   static const uint32_t kMaxUInt = 0xFFFFFFFFu;
-  TestRoundingMode(u32_f64, RZ,  0, 0);
-  TestRoundingMode(u32_f64, RZ,  0.5, 0);
-  TestRoundingMode(u32_f64, RZ,  123.7,  123);
-  TestRoundingMode(u32_f64, RZ,  123456.2,  123456);
+  TestRoundingMode(u32_f64, RZ, 0, 0);
+  TestRoundingMode(u32_f64, RZ, 0.5, 0);
+  TestRoundingMode(u32_f64, RZ, 123.7, 123);
+  TestRoundingMode(u32_f64, RZ, 123456.2, 123456);
   TestRoundingMode(u32_f64, RZ, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(u32_f64, RZ, (kMaxInt + 0.5), kMaxInt);
   TestRoundingMode(u32_f64, RZ, (kMaxInt + 1.0),
-                                static_cast<uint32_t>(kMaxInt) + 1);
+                   static_cast<uint32_t>(kMaxInt) + 1);
   TestRoundingMode(u32_f64, RZ, (kMaxUInt + 0.5), kMaxUInt);
   TestRoundingMode(u32_f64, RZ, (kMaxUInt + 1.0), kMaxUInt, true);
 
-  TestRoundingMode(u32_f64, RM,  0, 0);
-  TestRoundingMode(u32_f64, RM,  0.5, 0);
-  TestRoundingMode(u32_f64, RM,  123.7, 123);
-  TestRoundingMode(u32_f64, RM,  123456.2,  123456);
+  TestRoundingMode(u32_f64, RM, 0, 0);
+  TestRoundingMode(u32_f64, RM, 0.5, 0);
+  TestRoundingMode(u32_f64, RM, 123.7, 123);
+  TestRoundingMode(u32_f64, RM, 123456.2, 123456);
   TestRoundingMode(u32_f64, RM, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(u32_f64, RM, (kMaxInt + 0.5), kMaxInt);
   TestRoundingMode(u32_f64, RM, (kMaxInt + 1.0),
-                                static_cast<uint32_t>(kMaxInt) + 1);
+                   static_cast<uint32_t>(kMaxInt) + 1);
   TestRoundingMode(u32_f64, RM, (kMaxUInt + 0.5), kMaxUInt);
   TestRoundingMode(u32_f64, RM, (kMaxUInt + 1.0), kMaxUInt, true);
 
-  TestRoundingMode(u32_f64, RN,  0, 0);
-  TestRoundingMode(u32_f64, RN,  0.5, 0);
-  TestRoundingMode(u32_f64, RN,  1.5, 2);
-  TestRoundingMode(u32_f64, RN,  123.7, 124);
-  TestRoundingMode(u32_f64, RN,  123456.2,  123456);
+  TestRoundingMode(u32_f64, RN, 0, 0);
+  TestRoundingMode(u32_f64, RN, 0.5, 0);
+  TestRoundingMode(u32_f64, RN, 1.5, 2);
+  TestRoundingMode(u32_f64, RN, 123.7, 124);
+  TestRoundingMode(u32_f64, RN, 123456.2, 123456);
   TestRoundingMode(u32_f64, RN, static_cast<double>(kMaxInt), kMaxInt);
   TestRoundingMode(u32_f64, RN, (kMaxInt + 0.49), kMaxInt);
   TestRoundingMode(u32_f64, RN, (kMaxInt + 0.5),
-                                static_cast<uint32_t>(kMaxInt) + 1);
+                   static_cast<uint32_t>(kMaxInt) + 1);
   TestRoundingMode(u32_f64, RN, (kMaxUInt + 0.49), kMaxUInt);
   TestRoundingMode(u32_f64, RN, (kMaxUInt + 0.5), kMaxUInt, true);
   TestRoundingMode(u32_f64, RN, (kMaxUInt + 1.0), kMaxUInt, true);
 }
-
 
 TEST(8) {
   // Test VFP multi load/store with ia_w.
@@ -702,7 +687,6 @@ TEST(8) {
   CHECK_EQ(5.0f, f.g);
   CHECK_EQ(6.0f, f.h);
 }
-
 
 TEST(9) {
   // Test VFP multi load/store with ia.
@@ -812,7 +796,6 @@ TEST(9) {
   CHECK_EQ(6.0f, f.h);
 }
 
-
 TEST(10) {
   // Test VFP multi load/store with db_w.
   CcTest::InitializeVM();
@@ -917,7 +900,6 @@ TEST(10) {
   CHECK_EQ(6.0f, f.h);
 }
 
-
 TEST(11) {
   // Test instructions using the carry flag.
   CcTest::InitializeVM();
@@ -980,7 +962,6 @@ TEST(11) {
   CHECK_EQ(static_cast<int32_t>(0xFFFFFFFF), i.d);
 }
 
-
 TEST(12) {
   // Test chaining of label usages within instructions (issue 1644).
   CcTest::InitializeVM();
@@ -994,7 +975,6 @@ TEST(12) {
   __ bind(&target);
   __ nop();
 }
-
 
 TEST(13) {
   // Test VFP instructions using registers d16-d31.
@@ -1117,7 +1097,6 @@ TEST(13) {
     CHECK_EQ(1079146608u, t.high);
   }
 }
-
 
 TEST(14) {
   // Test the VFP Canonicalized Nan mode.
@@ -2274,10 +2253,10 @@ TEST(15) {
     CHECK_EQ_SPLAT(vmaxf, 2.0);
     CHECK_EQ_SPLAT(vsubf, -1.0);
     CHECK_EQ_SPLAT(vmulf, 4.0);
-    CHECK_ESTIMATE_SPLAT(vrecpe, 0.5f, 0.1f);  // 1 / 2
-    CHECK_EQ_SPLAT(vrecps, -1.0f);   // 2 - (2 * 1.5)
+    CHECK_ESTIMATE_SPLAT(vrecpe, 0.5f, 0.1f);   // 1 / 2
+    CHECK_EQ_SPLAT(vrecps, -1.0f);              // 2 - (2 * 1.5)
     CHECK_ESTIMATE_SPLAT(vrsqrte, 0.5f, 0.1f);  // 1 / sqrt(4)
-    CHECK_EQ_SPLAT(vrsqrts, -1.0f);  // (3 - (2 * 2.5)) / 2
+    CHECK_EQ_SPLAT(vrsqrts, -1.0f);             // (3 - (2 * 2.5)) / 2
     CHECK_EQ_SPLAT(vceqf, 0xFFFFFFFFu);
     // [0] >= [-1, 1, -0, 0]
     CHECK_EQ_32X4(vcgef, 0u, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu);
@@ -2493,7 +2472,6 @@ TEST(16) {
   CHECK_EQ(0x11121313u, t.dst4);
 }
 
-
 TEST(17) {
   // Test generating labels at high addresses.
   // Should not assert.
@@ -2503,7 +2481,7 @@ TEST(17) {
 
   // Generate a code segment that will be longer than 2^24 bytes.
   Assembler assm(AssemblerOptions{});
-  for (size_t i = 0; i < 1 << 23 ; ++i) {  // 2^23
+  for (size_t i = 0; i < 1 << 23; ++i) {  // 2^23
     __ nop();
   }
 
@@ -2544,7 +2522,7 @@ TEST(sdiv) {
     __ sdiv(r2, r0, r1);
     __ str(r2, MemOperand(r3, offsetof(T, result)));
 
-  __ bx(lr);
+    __ bx(lr);
 
     CodeDesc desc;
     assm.GetCode(isolate, &desc);
@@ -2569,7 +2547,6 @@ TEST(sdiv) {
     TEST_SDIV(3, -10, -3);
   }
 }
-
 
 #undef TEST_SDIV
 
@@ -2622,9 +2599,7 @@ TEST(udiv) {
   }
 }
 
-
 #undef TEST_UDIV
-
 
 TEST(smmla) {
   CcTest::InitializeVM();
@@ -2650,7 +2625,6 @@ TEST(smmla) {
   }
 }
 
-
 TEST(smmul) {
   CcTest::InitializeVM();
   Isolate* const isolate = CcTest::i_isolate();
@@ -2674,7 +2648,6 @@ TEST(smmul) {
     CHECK_EQ(base::bits::SignedMulHigh32(x, y), r);
   }
 }
-
 
 TEST(sxtb) {
   CcTest::InitializeVM();
@@ -2700,7 +2673,6 @@ TEST(sxtb) {
   }
 }
 
-
 TEST(sxtab) {
   CcTest::InitializeVM();
   Isolate* const isolate = CcTest::i_isolate();
@@ -2724,7 +2696,6 @@ TEST(sxtab) {
     CHECK_EQ(static_cast<int32_t>(static_cast<int8_t>(x)) + y, r);
   }
 }
-
 
 TEST(sxth) {
   CcTest::InitializeVM();
@@ -2750,7 +2721,6 @@ TEST(sxth) {
   }
 }
 
-
 TEST(sxtah) {
   CcTest::InitializeVM();
   Isolate* const isolate = CcTest::i_isolate();
@@ -2774,7 +2744,6 @@ TEST(sxtah) {
     CHECK_EQ(static_cast<int32_t>(static_cast<int16_t>(x)) + y, r);
   }
 }
-
 
 TEST(uxtb) {
   CcTest::InitializeVM();
@@ -2800,7 +2769,6 @@ TEST(uxtb) {
   }
 }
 
-
 TEST(uxtab) {
   CcTest::InitializeVM();
   Isolate* const isolate = CcTest::i_isolate();
@@ -2825,7 +2793,6 @@ TEST(uxtab) {
   }
 }
 
-
 TEST(uxth) {
   CcTest::InitializeVM();
   Isolate* const isolate = CcTest::i_isolate();
@@ -2849,7 +2816,6 @@ TEST(uxth) {
     CHECK_EQ(static_cast<int32_t>(static_cast<uint16_t>(x)), r);
   }
 }
-
 
 TEST(uxtah) {
   CcTest::InitializeVM();
@@ -2919,7 +2885,6 @@ TEST(rbit) {
     TEST_RBIT(0x1E6A2C48, 0x12345678);
   }
 }
-
 
 TEST(code_relative_offset) {
   // Test extracting the offset of a label from the beginning of the code
@@ -3083,7 +3048,6 @@ TEST(ARMv8_float32_vrintX) {
   // the floats.
   Assembler assm(AssemblerOptions{});
 
-
   if (CpuFeatures::IsSupported(ARMv8)) {
     CpuFeatureScope scope(&assm, ARMv8);
 
@@ -3163,7 +3127,6 @@ TEST(ARMv8_float32_vrintX) {
   }
 }
 
-
 TEST(ARMv8_vrintX) {
   // Test the vrintX floating point instructions.
   CcTest::InitializeVM();
@@ -3183,7 +3146,6 @@ TEST(ARMv8_vrintX) {
   // Create a function that accepts &t, and loads, manipulates, and stores
   // the doubles and floats.
   Assembler assm(AssemblerOptions{});
-
 
   if (CpuFeatures::IsSupported(ARMv8)) {
     CpuFeatureScope scope(&assm, ARMv8);
@@ -4023,7 +3985,6 @@ TEST(regress4292_b) {
   __ bind(&end);
 }
 
-
 TEST(regress4292_bl) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -4038,7 +3999,6 @@ TEST(regress4292_bl) {
   __ bind(&end);
 }
 
-
 TEST(regress4292_blx) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -4052,7 +4012,6 @@ TEST(regress4292_blx) {
   }
   __ bind(&end);
 }
-
 
 TEST(regress4292_CheckConstPool) {
   CcTest::InitializeVM();
@@ -4423,7 +4382,6 @@ TEST(move_pair) {
   CHECK_EQ(0xbabababa, r[0]);
   CHECK_EQ(0xabababab, r[1]);
 }
-
 
 #undef __
 

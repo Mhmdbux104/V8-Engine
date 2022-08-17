@@ -21,7 +21,7 @@
 #include "src/wasm/wasm-opcodes.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -203,8 +203,8 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
         call_inputs[2 + i] = MakeConstant(&mt, type, i);
       }
 
-      Node* ret_multi = mt.AddNode(mt.common()->Call(desc),
-                                   input_count, call_inputs);
+      Node* ret_multi =
+          mt.AddNode(mt.common()->Call(desc), input_count, call_inputs);
       Node* ret = MakeConstant(&mt, type, 0);
       bool sign = false;
       for (int i = 0; i < count; ++i) {
@@ -265,7 +265,7 @@ void ReturnLastValue(MachineType type) {
                           desc, MachineType::PointerRepresentation(),
                           InstructionSelector::SupportedMachineOperatorFlags());
 
-    std::unique_ptr<Node* []> returns(new Node*[return_count]);
+    std::unique_ptr<Node*[]> returns(new Node*[return_count]);
 
     for (int i = 0; i < return_count; ++i) {
       returns[i] = MakeConstant(&m, type, i);
@@ -328,7 +328,7 @@ void ReturnSumOfReturns(MachineType type) {
                           desc, MachineType::PointerRepresentation(),
                           InstructionSelector::SupportedMachineOperatorFlags());
 
-    std::unique_ptr<Node* []> returns(new Node*[return_count]);
+    std::unique_ptr<Node*[]> returns(new Node*[return_count]);
 
     for (int i = 0; i < return_count; ++i) {
       returns[i] = MakeConstant(&m, type, i);

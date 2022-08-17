@@ -17,13 +17,12 @@
 #include "src/utils/utils.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
 #include "test/common/flag-utils.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
-
 
 TEST(RunInt32Add) {
   RawMachineAssemblerTester<int32_t> m;
@@ -180,7 +179,6 @@ TEST(RunWord32Clz) {
   CHECK_EQ(32, m.Call(uint32_t(0x00000000)));
 }
 
-
 TEST(RunWord32Popcnt) {
   BufferedRawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
   if (!m.machine()->Word32Popcnt().IsSupported()) {
@@ -198,7 +196,6 @@ TEST(RunWord32Popcnt) {
   CHECK_EQ(11, m.Call(uint32_t(0xE00DC103)));
   CHECK_EQ(9, m.Call(uint32_t(0x000DC107)));
 }
-
 
 #if V8_TARGET_ARCH_64_BIT
 TEST(RunWord64ReverseBits) {
@@ -304,7 +301,6 @@ TEST(RunWord64Clz) {
   CHECK_EQ(64, m.Call(uint64_t(0x0000000000000000)));
 }
 
-
 TEST(RunWord64Ctz) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Uint64());
   if (!m.machine()->Word64Ctz().IsSupported()) {
@@ -379,7 +375,6 @@ TEST(RunWord64Ctz) {
   CHECK_EQ(1, m.Call(uint64_t(0x000000009AFDBC82)));
   CHECK_EQ(0, m.Call(uint64_t(0x000000009AFDBC81)));
 }
-
 
 TEST(RunWord64Popcnt) {
   BufferedRawMachineAssemblerTester<int32_t> m(MachineType::Uint64());
@@ -607,8 +602,8 @@ TEST(RunFloat32SelectImmediateIntCompare) {
   float tval = -1.0;
   float fval = 1.0;
   Node* cmp = m.Int32LessThanOrEqual(m.Parameter(0), m.Parameter(1));
-  m.Return(m.Float64Select(cmp, m.Float32Constant(tval),
-                           m.Float32Constant(fval)));
+  m.Return(
+      m.Float64Select(cmp, m.Float32Constant(tval), m.Float32Constant(fval)));
 
   FOR_INT32_INPUTS(pl) {
     FOR_INT32_INPUTS(pr) {
@@ -628,8 +623,8 @@ TEST(RunFloat64SelectImmediateIntCompare) {
   double tval = -1.0;
   double fval = 1.0;
   Node* cmp = m.Int64LessThan(m.Parameter(0), m.Parameter(1));
-  m.Return(m.Float64Select(cmp, m.Float64Constant(tval),
-                           m.Float64Constant(fval)));
+  m.Return(
+      m.Float64Select(cmp, m.Float64Constant(tval), m.Float64Constant(fval)));
 
   FOR_INT64_INPUTS(pl) {
     FOR_INT64_INPUTS(pr) {
@@ -662,7 +657,6 @@ static Node* Int32Input(RawMachineAssemblerTester<int32_t>* m, int index) {
   }
 }
 
-
 TEST(CodeGenInt32Binop) {
   RawMachineAssemblerTester<void> m;
 
@@ -692,13 +686,11 @@ TEST(CodeGenInt32Binop) {
   }
 }
 
-
 TEST(CodeGenNop) {
   RawMachineAssemblerTester<void> m;
   m.Return(m.Int32Constant(0));
   m.GenerateCode();
 }
-
 
 #if V8_TARGET_ARCH_64_BIT
 static Node* Int64Input(RawMachineAssemblerTester<int64_t>* m, int index) {
@@ -724,20 +716,19 @@ static Node* Int64Input(RawMachineAssemblerTester<int64_t>* m, int index) {
   }
 }
 
-
 TEST(CodeGenInt64Binop) {
   RawMachineAssemblerTester<void> m;
 
   const Operator* kOps[] = {
-      m.machine()->Word64And(), m.machine()->Word64Or(),
-      m.machine()->Word64Xor(), m.machine()->Word64Shl(),
-      m.machine()->Word64Shr(), m.machine()->Word64Sar(),
-      m.machine()->Word64Equal(), m.machine()->Int64Add(),
-      m.machine()->Int64Sub(), m.machine()->Int64Mul(), m.machine()->Int64Div(),
-      m.machine()->Uint64Div(), m.machine()->Int64Mod(),
-      m.machine()->Uint64Mod(), m.machine()->Int64LessThan(),
-      m.machine()->Int64LessThanOrEqual(), m.machine()->Uint64LessThan(),
-      m.machine()->Uint64LessThanOrEqual()};
+      m.machine()->Word64And(),      m.machine()->Word64Or(),
+      m.machine()->Word64Xor(),      m.machine()->Word64Shl(),
+      m.machine()->Word64Shr(),      m.machine()->Word64Sar(),
+      m.machine()->Word64Equal(),    m.machine()->Int64Add(),
+      m.machine()->Int64Sub(),       m.machine()->Int64Mul(),
+      m.machine()->Int64Div(),       m.machine()->Uint64Div(),
+      m.machine()->Int64Mod(),       m.machine()->Uint64Mod(),
+      m.machine()->Int64LessThan(),  m.machine()->Int64LessThanOrEqual(),
+      m.machine()->Uint64LessThan(), m.machine()->Uint64LessThanOrEqual()};
 
   for (size_t i = 0; i < arraysize(kOps); ++i) {
     for (int j = 0; j < 8; j++) {
@@ -752,7 +743,6 @@ TEST(CodeGenInt64Binop) {
     }
   }
 }
-
 
 TEST(RunInt64AddWithOverflowP) {
   int64_t actual_val = -1;
@@ -772,7 +762,6 @@ TEST(RunInt64AddWithOverflowP) {
     }
   }
 }
-
 
 TEST(RunInt64AddWithOverflowImm) {
   int64_t actual_val = -1, expected_val = 0;
@@ -818,7 +807,6 @@ TEST(RunInt64AddWithOverflowImm) {
   }
 }
 
-
 TEST(RunInt64AddWithOverflowInBranchP) {
   int constant = 911777;
   RawMachineLabel blocka, blockb;
@@ -845,7 +833,6 @@ TEST(RunInt64AddWithOverflowInBranchP) {
   }
 }
 
-
 TEST(RunInt64SubWithOverflowP) {
   int64_t actual_val = -1;
   RawMachineAssemblerTester<int32_t> m;
@@ -864,7 +851,6 @@ TEST(RunInt64SubWithOverflowP) {
     }
   }
 }
-
 
 TEST(RunInt64SubWithOverflowImm) {
   int64_t actual_val = -1, expected_val = 0;
@@ -909,7 +895,6 @@ TEST(RunInt64SubWithOverflowImm) {
     }
   }
 }
-
 
 TEST(RunInt64SubWithOverflowInBranchP) {
   int constant = 911999;
@@ -973,7 +958,6 @@ TEST(RunInt64AddShift) {
 // TODO(titzer): add tests that run 64-bit integer operations.
 #endif  // V8_TARGET_ARCH_64_BIT
 
-
 TEST(RunGoto) {
   RawMachineAssemblerTester<int32_t> m;
   int constant = 99999;
@@ -985,7 +969,6 @@ TEST(RunGoto) {
 
   CHECK_EQ(constant, m.Call());
 }
-
 
 TEST(RunGotoMultiple) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1001,7 +984,6 @@ TEST(RunGotoMultiple) {
   CHECK_EQ(constant, m.Call());
 }
 
-
 TEST(RunBranch) {
   RawMachineAssemblerTester<int32_t> m;
   int constant = 999777;
@@ -1015,7 +997,6 @@ TEST(RunBranch) {
 
   CHECK_EQ(constant, m.Call());
 }
-
 
 TEST(RunDiamond2) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1034,7 +1015,6 @@ TEST(RunDiamond2) {
   CHECK_EQ(constant, m.Call());
 }
 
-
 TEST(RunLoop) {
   RawMachineAssemblerTester<int32_t> m;
   int constant = 999555;
@@ -1050,7 +1030,6 @@ TEST(RunLoop) {
 
   CHECK_EQ(constant, m.Call());
 }
-
 
 template <typename R>
 static void BuildDiamondPhi(RawMachineAssemblerTester<R>* m, Node* cond_node,
@@ -1068,7 +1047,6 @@ static void BuildDiamondPhi(RawMachineAssemblerTester<R>* m, Node* cond_node,
   m->Return(phi);
 }
 
-
 TEST(RunDiamondPhiConst) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
   int false_val = 0xFF666;
@@ -1080,7 +1058,6 @@ TEST(RunDiamondPhiConst) {
   CHECK_EQ(false_val, m.Call(0));
   CHECK_EQ(true_val, m.Call(1));
 }
-
 
 TEST(RunDiamondPhiNumber) {
   RawMachineAssemblerTester<Object> m(MachineType::Int32());
@@ -1094,7 +1071,6 @@ TEST(RunDiamondPhiNumber) {
   m.CheckNumber(true_val, m.Call(1));
 }
 
-
 TEST(RunDiamondPhiString) {
   RawMachineAssemblerTester<Object> m(MachineType::Int32());
   const char* false_val = "false";
@@ -1106,7 +1082,6 @@ TEST(RunDiamondPhiString) {
   m.CheckString(false_val, m.Call(0));
   m.CheckString(true_val, m.Call(1));
 }
-
 
 TEST(RunDiamondPhiParam) {
   RawMachineAssemblerTester<int32_t> m(
@@ -1120,7 +1095,6 @@ TEST(RunDiamondPhiParam) {
   result = m.Call(1, c1, c2);
   CHECK_EQ(c1, result);
 }
-
 
 TEST(RunLoopPhiConst) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1145,7 +1119,6 @@ TEST(RunLoopPhiConst) {
 
   CHECK_EQ(false_val, m.Call());
 }
-
 
 TEST(RunLoopPhiParam) {
   RawMachineAssemblerTester<int32_t> m(
@@ -1176,7 +1149,6 @@ TEST(RunLoopPhiParam) {
   CHECK_EQ(c2, result);
 }
 
-
 TEST(RunLoopPhiInduction) {
   RawMachineAssemblerTester<int32_t> m;
 
@@ -1203,7 +1175,6 @@ TEST(RunLoopPhiInduction) {
   CHECK_EQ(false_val, m.Call());
 }
 
-
 TEST(RunLoopIncrement) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -1229,7 +1200,6 @@ TEST(RunLoopIncrement) {
   CHECK_EQ(110, bt.call(110, 0));
   CHECK_EQ(176, bt.call(176, 0));
 }
-
 
 TEST(RunLoopIncrement2) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1258,7 +1228,6 @@ TEST(RunLoopIncrement2) {
   CHECK_EQ(0, bt.call(-200, 0));
 }
 
-
 TEST(RunLoopIncrement3) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -1286,7 +1255,6 @@ TEST(RunLoopIncrement3) {
   CHECK_EQ(200, bt.call(200, 0));
 }
 
-
 TEST(RunLoopDecrement) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -1313,7 +1281,6 @@ TEST(RunLoopDecrement) {
   CHECK_EQ(0, bt.call(197, 0));
 }
 
-
 TEST(RunLoopIncrementFloat32) {
   RawMachineAssemblerTester<int32_t> m;
 
@@ -1337,7 +1304,6 @@ TEST(RunLoopIncrementFloat32) {
 
   CHECK_EQ(10, m.Call());
 }
-
 
 TEST(RunLoopIncrementFloat64) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1363,7 +1329,6 @@ TEST(RunLoopIncrementFloat64) {
   CHECK_EQ(10, m.Call());
 }
 
-
 TEST(RunSwitch1) {
   RawMachineAssemblerTester<int32_t> m;
 
@@ -1385,7 +1350,6 @@ TEST(RunSwitch1) {
 
   CHECK_EQ(constant, m.Call());
 }
-
 
 TEST(RunSwitch2) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
@@ -1410,7 +1374,6 @@ TEST(RunSwitch2) {
   }
 }
 
-
 TEST(RunSwitch3) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
 
@@ -1433,7 +1396,6 @@ TEST(RunSwitch3) {
     CHECK_EQ(2, m.Call(i));
   }
 }
-
 
 TEST(RunSwitch4) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
@@ -1473,7 +1435,6 @@ TEST(RunSwitch4) {
   }
 }
 
-
 TEST(RunInt32AddP) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -1489,7 +1450,6 @@ TEST(RunInt32AddP) {
     }
   }
 }
-
 
 TEST(RunInt32AddAndWord32EqualP) {
   {
@@ -1526,12 +1486,9 @@ TEST(RunInt32AddAndWord32EqualP) {
   }
 }
 
-
 TEST(RunInt32AddAndWord32EqualImm) {
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
-                                           MachineType::Int32());
+  {FOR_INT32_INPUTS(i){RawMachineAssemblerTester<int32_t> m(
+      MachineType::Int32(), MachineType::Int32());
   m.Return(m.Int32Add(m.Int32Constant(i),
                       m.Word32Equal(m.Parameter(0), m.Parameter(1))));
   FOR_INT32_INPUTS(j) {
@@ -1542,26 +1499,25 @@ TEST(RunInt32AddAndWord32EqualImm) {
       CHECK_EQ(expected, m.Call(j, k));
     }
   }
-    }
-  }
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
-                                           MachineType::Int32());
-      m.Return(m.Int32Add(m.Word32Equal(m.Int32Constant(i), m.Parameter(0)),
-                          m.Parameter(1)));
-      FOR_INT32_INPUTS(j) {
-        FOR_INT32_INPUTS(k) {
-          // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
-              base::bit_cast<int32_t>((i == j) + base::bit_cast<uint32_t>(k));
-          CHECK_EQ(expected, m.Call(j, k));
-        }
+}
+}  // namespace compiler
+{
+  FOR_INT32_INPUTS(i) {
+    RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
+                                         MachineType::Int32());
+    m.Return(m.Int32Add(m.Word32Equal(m.Int32Constant(i), m.Parameter(0)),
+                        m.Parameter(1)));
+    FOR_INT32_INPUTS(j) {
+      FOR_INT32_INPUTS(k) {
+        // Use uint32_t because signed overflow is UB in C.
+        int32_t const expected =
+            base::bit_cast<int32_t>((i == j) + base::bit_cast<uint32_t>(k));
+        CHECK_EQ(expected, m.Call(j, k));
       }
     }
   }
 }
-
+}  // namespace internal
 
 TEST(RunInt32AddAndWord32NotEqualP) {
   {
@@ -1598,12 +1554,9 @@ TEST(RunInt32AddAndWord32NotEqualP) {
   }
 }
 
-
 TEST(RunInt32AddAndWord32NotEqualImm) {
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
-                                           MachineType::Int32());
+  {FOR_INT32_INPUTS(i){RawMachineAssemblerTester<int32_t> m(
+      MachineType::Int32(), MachineType::Int32());
   m.Return(m.Int32Add(m.Int32Constant(i),
                       m.Word32NotEqual(m.Parameter(0), m.Parameter(1))));
   FOR_INT32_INPUTS(j) {
@@ -1614,26 +1567,25 @@ TEST(RunInt32AddAndWord32NotEqualImm) {
       CHECK_EQ(expected, m.Call(j, k));
     }
   }
-    }
-  }
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
-                                           MachineType::Int32());
-      m.Return(m.Int32Add(m.Word32NotEqual(m.Int32Constant(i), m.Parameter(0)),
-                          m.Parameter(1)));
-      FOR_INT32_INPUTS(j) {
-        FOR_INT32_INPUTS(k) {
-          // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
-              base::bit_cast<int32_t>((i != j) + base::bit_cast<uint32_t>(k));
-          CHECK_EQ(expected, m.Call(j, k));
-        }
+}
+}  // namespace v8
+{
+  FOR_INT32_INPUTS(i) {
+    RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
+                                         MachineType::Int32());
+    m.Return(m.Int32Add(m.Word32NotEqual(m.Int32Constant(i), m.Parameter(0)),
+                        m.Parameter(1)));
+    FOR_INT32_INPUTS(j) {
+      FOR_INT32_INPUTS(k) {
+        // Use uint32_t because signed overflow is UB in C.
+        int32_t const expected =
+            base::bit_cast<int32_t>((i != j) + base::bit_cast<uint32_t>(k));
+        CHECK_EQ(expected, m.Call(j, k));
       }
     }
   }
 }
-
+}
 
 TEST(RunInt32AddAndWord32SarP) {
   {
@@ -1668,7 +1620,6 @@ TEST(RunInt32AddAndWord32SarP) {
   }
 }
 
-
 TEST(RunInt32AddAndWord32ShlP) {
   {
     RawMachineAssemblerTester<int32_t> m(
@@ -1702,7 +1653,6 @@ TEST(RunInt32AddAndWord32ShlP) {
   }
 }
 
-
 TEST(RunInt32AddAndWord32ShrP) {
   {
     RawMachineAssemblerTester<int32_t> m(
@@ -1735,7 +1685,6 @@ TEST(RunInt32AddAndWord32ShrP) {
     }
   }
 }
-
 
 TEST(RunInt32AddInBranch) {
   static const int32_t constant = 987654321;
@@ -1775,84 +1724,80 @@ TEST(RunInt32AddInBranch) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32Equal(m.Int32Add(m.Int32Constant(i), m.Parameter(0)),
-                             m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i + j) == 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  RawMachineLabel blocka, blockb;
+  m.Branch(m.Word32Equal(m.Int32Add(m.Int32Constant(i), m.Parameter(0)),
+                         m.Int32Constant(0)),
+           &blocka, &blockb);
+  m.Bind(&blocka);
+  m.Return(m.Int32Constant(constant));
+  m.Bind(&blockb);
+  m.Return(m.Int32Constant(0 - constant));
+  FOR_UINT32_INPUTS(j) {
+    int32_t expected = (i + j) == 0 ? constant : 0 - constant;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
+RawMachineLabel blocka, blockb;
+m.Branch(m.Word32NotEqual(m.Int32Add(m.Int32Constant(i), m.Parameter(0)),
+                          m.Int32Constant(0)),
+         &blocka, &blockb);
+m.Bind(&blocka);
+m.Return(m.Int32Constant(constant));
+m.Bind(&blockb);
+m.Return(m.Int32Constant(0 - constant));
+FOR_UINT32_INPUTS(j) {
+  int32_t expected = (i + j) != 0 ? constant : 0 - constant;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    RawMachineLabel blocka, blockb;
+    t.Branch(t.Word32Equal(
+                 t.Int32Add(t.Parameter(0), t.AddNode(shops[n], t.Parameter(1),
+                                                      t.Parameter(2))),
+                 t.Int32Constant(0)),
+             &blocka, &blockb);
+    t.Bind(&blocka);
+    t.Return(t.Int32Constant(constant));
+    t.Bind(&blockb);
+    t.Return(t.Int32Constant(0 - constant));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32NotEqual(m.Int32Add(m.Int32Constant(i), m.Parameter(0)),
-                                m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i + j) != 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      t.Branch(t.Word32Equal(t.Int32Add(t.Parameter(0),
-                                        t.AddNode(shops[n], t.Parameter(1),
-                                                  t.Parameter(2))),
-                             t.Int32Constant(0)),
-               &blocka, &blockb);
-      t.Bind(&blocka);
-      t.Return(t.Int32Constant(constant));
-      t.Bind(&blockb);
-      t.Return(t.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = ((i + right) == 0) ? constant : 0 - constant;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = ((i + right) == 0) ? constant : 0 - constant;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunInt32AddInComparison) {
   {
@@ -1879,8 +1824,7 @@ TEST(RunInt32AddInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Equal(m.Int32Add(m.Int32Constant(i), m.Parameter(0)),
                          m.Int32Constant(0)));
@@ -1888,57 +1832,54 @@ TEST(RunInt32AddInComparison) {
     uint32_t expected = (i + j) == 0;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+m.Return(m.Word32Equal(m.Int32Add(m.Parameter(0), m.Int32Constant(i)),
+                       m.Int32Constant(0)));
+FOR_UINT32_INPUTS(j) {
+  uint32_t expected = (j + i) == 0;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    t.Return(t.Word32Equal(
+        t.Int32Add(t.Parameter(0),
+                   t.AddNode(shops[n], t.Parameter(1), t.Parameter(2))),
+        t.Int32Constant(0)));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-  m.Return(m.Word32Equal(m.Int32Add(m.Parameter(0), m.Int32Constant(i)),
-                         m.Int32Constant(0)));
-  FOR_UINT32_INPUTS(j) {
-    uint32_t expected = (j + i) == 0;
-    CHECK_EQ(expected, m.Call(j));
-  }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      t.Return(t.Word32Equal(
-          t.Int32Add(t.Parameter(0),
-                     t.AddNode(shops[n], t.Parameter(1), t.Parameter(2))),
-          t.Int32Constant(0)));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = (i + right) == 0;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = (i + right) == 0;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunInt32SubP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -1955,26 +1896,25 @@ TEST(RunInt32SubP) {
 }
 
 TEST(RunInt32SubImm) {
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)));
   FOR_UINT32_INPUTS(j) {
     uint32_t expected = i - j;
     CHECK_EQ(expected, m.Call(j));
   }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Int32Sub(m.Parameter(0), m.Int32Constant(i)));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = j - i;
+      CHECK_EQ(expected, m.Call(j));
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Int32Sub(m.Parameter(0), m.Int32Constant(i)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = j - i;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
+}
 }
 
 TEST(RunInt32SubImm2) {
@@ -2014,7 +1954,6 @@ TEST(RunInt32SubAndWord32SarP) {
   }
 }
 
-
 TEST(RunInt32SubAndWord32ShlP) {
   {
     RawMachineAssemblerTester<int32_t> m(
@@ -2046,7 +1985,6 @@ TEST(RunInt32SubAndWord32ShlP) {
     }
   }
 }
-
 
 TEST(RunInt32SubAndWord32ShrP) {
   {
@@ -2080,7 +2018,6 @@ TEST(RunInt32SubAndWord32ShrP) {
     }
   }
 }
-
 
 TEST(RunInt32SubInBranch) {
   static const int constant = 987654321;
@@ -2120,84 +2057,80 @@ TEST(RunInt32SubInBranch) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32Equal(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)),
-                             m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i - j) == 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  RawMachineLabel blocka, blockb;
+  m.Branch(m.Word32Equal(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)),
+                         m.Int32Constant(0)),
+           &blocka, &blockb);
+  m.Bind(&blocka);
+  m.Return(m.Int32Constant(constant));
+  m.Bind(&blockb);
+  m.Return(m.Int32Constant(0 - constant));
+  FOR_UINT32_INPUTS(j) {
+    int32_t expected = (i - j) == 0 ? constant : 0 - constant;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
+RawMachineLabel blocka, blockb;
+m.Branch(m.Word32NotEqual(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)),
+                          m.Int32Constant(0)),
+         &blocka, &blockb);
+m.Bind(&blocka);
+m.Return(m.Int32Constant(constant));
+m.Bind(&blockb);
+m.Return(m.Int32Constant(0 - constant));
+FOR_UINT32_INPUTS(j) {
+  int32_t expected = (i - j) != 0 ? constant : 0 - constant;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    RawMachineLabel blocka, blockb;
+    t.Branch(t.Word32Equal(
+                 t.Int32Sub(t.Parameter(0), t.AddNode(shops[n], t.Parameter(1),
+                                                      t.Parameter(2))),
+                 t.Int32Constant(0)),
+             &blocka, &blockb);
+    t.Bind(&blocka);
+    t.Return(t.Int32Constant(constant));
+    t.Bind(&blockb);
+    t.Return(t.Int32Constant(0 - constant));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32NotEqual(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)),
-                                m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i - j) != 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      t.Branch(t.Word32Equal(t.Int32Sub(t.Parameter(0),
-                                        t.AddNode(shops[n], t.Parameter(1),
-                                                  t.Parameter(2))),
-                             t.Int32Constant(0)),
-               &blocka, &blockb);
-      t.Bind(&blocka);
-      t.Return(t.Int32Constant(constant));
-      t.Bind(&blockb);
-      t.Return(t.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = ((i - right) == 0) ? constant : 0 - constant;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = ((i - right) == 0) ? constant : 0 - constant;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunInt32SubInComparison) {
   {
@@ -2224,8 +2157,7 @@ TEST(RunInt32SubInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Equal(m.Int32Sub(m.Int32Constant(i), m.Parameter(0)),
                          m.Int32Constant(0)));
@@ -2233,57 +2165,54 @@ TEST(RunInt32SubInComparison) {
     uint32_t expected = (i - j) == 0;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+m.Return(m.Word32Equal(m.Int32Sub(m.Parameter(0), m.Int32Constant(i)),
+                       m.Int32Constant(0)));
+FOR_UINT32_INPUTS(j) {
+  uint32_t expected = (j - i) == 0;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    t.Return(t.Word32Equal(
+        t.Int32Sub(t.Parameter(0),
+                   t.AddNode(shops[n], t.Parameter(1), t.Parameter(2))),
+        t.Int32Constant(0)));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-  m.Return(m.Word32Equal(m.Int32Sub(m.Parameter(0), m.Int32Constant(i)),
-                         m.Int32Constant(0)));
-  FOR_UINT32_INPUTS(j) {
-    uint32_t expected = (j - i) == 0;
-    CHECK_EQ(expected, m.Call(j));
-  }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      t.Return(t.Word32Equal(
-          t.Int32Sub(t.Parameter(0),
-                     t.AddNode(shops[n], t.Parameter(1), t.Parameter(2))),
-          t.Int32Constant(0)));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = (i - right) == 0;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = (i - right) == 0;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunInt32MulP) {
   {
@@ -2310,7 +2239,6 @@ TEST(RunInt32MulP) {
   }
 }
 
-
 TEST(RunInt32MulHighP) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -2324,35 +2252,31 @@ TEST(RunInt32MulHighP) {
   }
 }
 
-
 TEST(RunInt32MulImm) {
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Int32Mul(m.Int32Constant(i), m.Parameter(0)));
   FOR_UINT32_INPUTS(j) {
     uint32_t expected = i * j;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Int32Mul(m.Parameter(0), m.Int32Constant(i)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = j * i;
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Int32Mul(m.Parameter(0), m.Int32Constant(i)));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = j * i;
+      CHECK_EQ(expected, m.Call(j));
     }
   }
 }
+}
 
 TEST(RunInt32MulAndInt32AddP) {
-  {
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_INPUTS(j) {
-        RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
+  {FOR_INT32_INPUTS(i){FOR_INT32_INPUTS(j){
+      RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
   int32_t p0 = i;
   int32_t p1 = j;
   m.Return(m.Int32Add(m.Int32Constant(p0),
@@ -2362,64 +2286,63 @@ TEST(RunInt32MulAndInt32AddP) {
     int expected = base::AddWithWraparound(p0, base::MulWithWraparound(p1, p2));
     CHECK_EQ(expected, m.Call(p2));
   }
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m(
-        MachineType::Int32(), MachineType::Int32(), MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Parameter(0), m.Int32Mul(m.Parameter(1), m.Parameter(2))));
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_INPUTS(j) {
-        FOR_INT32_INPUTS(k) {
-          int32_t p0 = i;
-          int32_t p1 = j;
-          int32_t p2 = k;
-          int expected =
-              base::AddWithWraparound(p0, base::MulWithWraparound(p1, p2));
-          CHECK_EQ(expected, m.Call(p0, p1, p2));
-        }
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m(
-        MachineType::Int32(), MachineType::Int32(), MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Int32Mul(m.Parameter(0), m.Parameter(1)), m.Parameter(2)));
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_INPUTS(j) {
-        FOR_INT32_INPUTS(k) {
-          int32_t p0 = i;
-          int32_t p1 = j;
-          int32_t p2 = k;
-          int expected =
-              base::AddWithWraparound(base::MulWithWraparound(p0, p1), p2);
-          CHECK_EQ(expected, m.Call(p0, p1, p2));
-        }
-      }
-    }
-  }
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m;
-      Int32BinopTester bt(&m);
-      bt.AddReturn(
-          m.Int32Add(m.Int32Constant(i), m.Int32Mul(bt.param0, bt.param1)));
-      FOR_INT32_INPUTS(j) {
-        FOR_INT32_INPUTS(k) {
-          int32_t p0 = j;
-          int32_t p1 = k;
-          int expected =
-              base::AddWithWraparound(i, base::MulWithWraparound(p0, p1));
-          CHECK_EQ(expected, bt.call(p0, p1));
-        }
+}
+}
+}
+{
+  RawMachineAssemblerTester<int32_t> m(
+      MachineType::Int32(), MachineType::Int32(), MachineType::Int32());
+  m.Return(
+      m.Int32Add(m.Parameter(0), m.Int32Mul(m.Parameter(1), m.Parameter(2))));
+  FOR_INT32_INPUTS(i) {
+    FOR_INT32_INPUTS(j) {
+      FOR_INT32_INPUTS(k) {
+        int32_t p0 = i;
+        int32_t p1 = j;
+        int32_t p2 = k;
+        int expected =
+            base::AddWithWraparound(p0, base::MulWithWraparound(p1, p2));
+        CHECK_EQ(expected, m.Call(p0, p1, p2));
       }
     }
   }
 }
-
+{
+  RawMachineAssemblerTester<int32_t> m(
+      MachineType::Int32(), MachineType::Int32(), MachineType::Int32());
+  m.Return(
+      m.Int32Add(m.Int32Mul(m.Parameter(0), m.Parameter(1)), m.Parameter(2)));
+  FOR_INT32_INPUTS(i) {
+    FOR_INT32_INPUTS(j) {
+      FOR_INT32_INPUTS(k) {
+        int32_t p0 = i;
+        int32_t p1 = j;
+        int32_t p2 = k;
+        int expected =
+            base::AddWithWraparound(base::MulWithWraparound(p0, p1), p2);
+        CHECK_EQ(expected, m.Call(p0, p1, p2));
+      }
+    }
+  }
+}
+{
+  FOR_INT32_INPUTS(i) {
+    RawMachineAssemblerTester<int32_t> m;
+    Int32BinopTester bt(&m);
+    bt.AddReturn(
+        m.Int32Add(m.Int32Constant(i), m.Int32Mul(bt.param0, bt.param1)));
+    FOR_INT32_INPUTS(j) {
+      FOR_INT32_INPUTS(k) {
+        int32_t p0 = j;
+        int32_t p1 = k;
+        int expected =
+            base::AddWithWraparound(i, base::MulWithWraparound(p0, p1));
+        CHECK_EQ(expected, bt.call(p0, p1));
+      }
+    }
+  }
+}
+}
 
 TEST(RunInt32MulAndInt32SubP) {
   {
@@ -2459,7 +2382,6 @@ TEST(RunInt32MulAndInt32SubP) {
   }
 }
 
-
 TEST(RunUint32MulHighP) {
   RawMachineAssemblerTester<int32_t> m;
   Int32BinopTester bt(&m);
@@ -2473,7 +2395,6 @@ TEST(RunUint32MulHighP) {
     }
   }
 }
-
 
 TEST(RunInt32DivP) {
   {
@@ -2509,7 +2430,6 @@ TEST(RunInt32DivP) {
   }
 }
 
-
 TEST(RunUint32DivP) {
   {
     RawMachineAssemblerTester<int32_t> m;
@@ -2542,7 +2462,6 @@ TEST(RunUint32DivP) {
     }
   }
 }
-
 
 TEST(RunInt32ModP) {
   {
@@ -2578,7 +2497,6 @@ TEST(RunInt32ModP) {
   }
 }
 
-
 TEST(RunUint32ModP) {
   {
     RawMachineAssemblerTester<int32_t> m;
@@ -2611,7 +2529,6 @@ TEST(RunUint32ModP) {
     }
   }
 }
-
 
 TEST(RunWord32AndP) {
   {
@@ -2649,7 +2566,6 @@ TEST(RunWord32AndP) {
   }
 }
 
-
 TEST(RunWord32AndAndWord32ShlP) {
   {
     RawMachineAssemblerTester<int32_t> m;
@@ -2676,7 +2592,6 @@ TEST(RunWord32AndAndWord32ShlP) {
     }
   }
 }
-
 
 TEST(RunWord32AndAndWord32ShrP) {
   {
@@ -2705,7 +2620,6 @@ TEST(RunWord32AndAndWord32ShrP) {
   }
 }
 
-
 TEST(RunWord32AndAndWord32SarP) {
   {
     RawMachineAssemblerTester<int32_t> m;
@@ -2733,31 +2647,28 @@ TEST(RunWord32AndAndWord32SarP) {
   }
 }
 
-
 TEST(RunWord32AndImm) {
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32And(m.Int32Constant(i), m.Parameter(0)));
   FOR_UINT32_INPUTS(j) {
     uint32_t expected = i & j;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32And(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = i & ~(j);
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(
+        m.Word32And(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = i & ~(j);
+      CHECK_EQ(expected, m.Call(j));
     }
   }
 }
-
+}
 
 TEST(RunWord32AndInBranch) {
   static const int constant = 987654321;
@@ -2797,84 +2708,80 @@ TEST(RunWord32AndInBranch) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32Equal(m.Word32And(m.Int32Constant(i), m.Parameter(0)),
-                             m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i & j) == 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  RawMachineLabel blocka, blockb;
+  m.Branch(m.Word32Equal(m.Word32And(m.Int32Constant(i), m.Parameter(0)),
+                         m.Int32Constant(0)),
+           &blocka, &blockb);
+  m.Bind(&blocka);
+  m.Return(m.Int32Constant(constant));
+  m.Bind(&blockb);
+  m.Return(m.Int32Constant(0 - constant));
+  FOR_UINT32_INPUTS(j) {
+    int32_t expected = (i & j) == 0 ? constant : 0 - constant;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
+RawMachineLabel blocka, blockb;
+m.Branch(m.Word32NotEqual(m.Word32And(m.Int32Constant(i), m.Parameter(0)),
+                          m.Int32Constant(0)),
+         &blocka, &blockb);
+m.Bind(&blocka);
+m.Return(m.Int32Constant(constant));
+m.Bind(&blockb);
+m.Return(m.Int32Constant(0 - constant));
+FOR_UINT32_INPUTS(j) {
+  int32_t expected = (i & j) != 0 ? constant : 0 - constant;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    RawMachineLabel blocka, blockb;
+    t.Branch(t.Word32Equal(
+                 t.Word32And(t.Parameter(0), t.AddNode(shops[n], t.Parameter(1),
+                                                       t.Parameter(2))),
+                 t.Int32Constant(0)),
+             &blocka, &blockb);
+    t.Bind(&blocka);
+    t.Return(t.Int32Constant(constant));
+    t.Bind(&blockb);
+    t.Return(t.Int32Constant(0 - constant));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32NotEqual(m.Word32And(m.Int32Constant(i), m.Parameter(0)),
-                                m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i & j) != 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      t.Branch(t.Word32Equal(t.Word32And(t.Parameter(0),
-                                         t.AddNode(shops[n], t.Parameter(1),
-                                                   t.Parameter(2))),
-                             t.Int32Constant(0)),
-               &blocka, &blockb);
-      t.Bind(&blocka);
-      t.Return(t.Int32Constant(constant));
-      t.Bind(&blockb);
-      t.Return(t.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = ((i & right) == 0) ? constant : 0 - constant;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = ((i & right) == 0) ? constant : 0 - constant;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunWord32AndInComparison) {
   {
@@ -2901,8 +2808,7 @@ TEST(RunWord32AndInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Equal(m.Word32And(m.Int32Constant(i), m.Parameter(0)),
                          m.Int32Constant(0)));
@@ -2910,21 +2816,20 @@ TEST(RunWord32AndInComparison) {
     uint32_t expected = (i & j) == 0;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Word32Equal(m.Word32And(m.Parameter(0), m.Int32Constant(i)),
-                             m.Int32Constant(0)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = (j & i) == 0;
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Word32Equal(m.Word32And(m.Parameter(0), m.Int32Constant(i)),
+                           m.Int32Constant(0)));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = (j & i) == 0;
+      CHECK_EQ(expected, m.Call(j));
     }
   }
 }
-
+}
 
 TEST(RunWord32OrP) {
   {
@@ -2962,31 +2867,28 @@ TEST(RunWord32OrP) {
   }
 }
 
-
 TEST(RunWord32OrImm) {
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Or(m.Int32Constant(i), m.Parameter(0)));
   FOR_UINT32_INPUTS(j) {
     uint32_t expected = i | j;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Or(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = i | ~(j);
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(
+        m.Word32Or(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = i | ~(j);
+      CHECK_EQ(expected, m.Call(j));
     }
   }
 }
-
+}
 
 TEST(RunWord32OrInBranch) {
   static const int constant = 987654321;
@@ -3026,84 +2928,79 @@ TEST(RunWord32OrInBranch) {
       }
     }
   }
-  {
-    FOR_INT32_INPUTS(i) {
+  {FOR_INT32_INPUTS(i){
       RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32Equal(m.Word32Or(m.Int32Constant(i), m.Parameter(0)),
-                             m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_INT32_INPUTS(j) {
-        int32_t expected = (i | j) == 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  RawMachineLabel blocka, blockb;
+  m.Branch(m.Word32Equal(m.Word32Or(m.Int32Constant(i), m.Parameter(0)),
+                         m.Int32Constant(0)),
+           &blocka, &blockb);
+  m.Bind(&blocka);
+  m.Return(m.Int32Constant(constant));
+  m.Bind(&blockb);
+  m.Return(m.Int32Constant(0 - constant));
+  FOR_INT32_INPUTS(j) {
+    int32_t expected = (i | j) == 0 ? constant : 0 - constant;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
-    FOR_INT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32NotEqual(m.Word32Or(m.Int32Constant(i), m.Parameter(0)),
-                                m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
+}
+}
+{FOR_INT32_INPUTS(i){RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
+RawMachineLabel blocka, blockb;
+m.Branch(m.Word32NotEqual(m.Word32Or(m.Int32Constant(i), m.Parameter(0)),
+                          m.Int32Constant(0)),
+         &blocka, &blockb);
+m.Bind(&blocka);
+m.Return(m.Int32Constant(constant));
+m.Bind(&blockb);
+m.Return(m.Int32Constant(0 - constant));
+FOR_INT32_INPUTS(j) {
+  int32_t expected = (i | j) != 0 ? constant : 0 - constant;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    RawMachineLabel blocka, blockb;
+    t.Branch(t.Word32Equal(
+                 t.Word32Or(t.Parameter(0), t.AddNode(shops[n], t.Parameter(1),
+                                                      t.Parameter(2))),
+                 t.Int32Constant(0)),
+             &blocka, &blockb);
+    t.Bind(&blocka);
+    t.Return(t.Int32Constant(constant));
+    t.Bind(&blockb);
+    t.Return(t.Int32Constant(0 - constant));
+    FOR_UINT32_INPUTS(i) {
       FOR_INT32_INPUTS(j) {
-        int32_t expected = (i | j) != 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      t.Branch(t.Word32Equal(t.Word32Or(t.Parameter(0),
-                                        t.AddNode(shops[n], t.Parameter(1),
-                                                  t.Parameter(2))),
-                             t.Int32Constant(0)),
-               &blocka, &blockb);
-      t.Bind(&blocka);
-      t.Return(t.Int32Constant(constant));
-      t.Bind(&blockb);
-      t.Return(t.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = ((i | right) == 0) ? constant : 0 - constant;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = ((i | right) == 0) ? constant : 0 - constant;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunWord32OrInComparison) {
   {
@@ -3130,8 +3027,7 @@ TEST(RunWord32OrInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Equal(m.Word32Or(m.Int32Constant(i), m.Parameter(0)),
                          m.Int32Constant(0)));
@@ -3139,79 +3035,76 @@ TEST(RunWord32OrInComparison) {
     uint32_t expected = (i | j) == 0;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Word32Equal(m.Word32Or(m.Parameter(0), m.Int32Constant(i)),
-                             m.Int32Constant(0)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = (j | i) == 0;
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Word32Equal(m.Word32Or(m.Parameter(0), m.Int32Constant(i)),
+                           m.Int32Constant(0)));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = (j | i) == 0;
+      CHECK_EQ(expected, m.Call(j));
     }
   }
 }
-
+}
 
 TEST(RunWord32XorP) {
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
   m.Return(m.Word32Xor(m.Int32Constant(i), m.Parameter(0)));
   FOR_UINT32_INPUTS(j) {
     uint32_t expected = i ^ j;
     CHECK_EQ(expected, m.Call(j));
   }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Uint32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Xor(bt.param0, bt.param1));
-    FOR_UINT32_INPUTS(i) {
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = i ^ j;
-        CHECK_EQ(expected, bt.call(i, j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Int32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Xor(bt.param0, m.Word32BitwiseNot(bt.param1)));
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_INPUTS(j) {
-        int32_t expected = i ^ ~(j);
-        CHECK_EQ(expected, bt.call(i, j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Int32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Xor(m.Word32BitwiseNot(bt.param0), bt.param1));
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_INPUTS(j) {
-        int32_t expected = ~(i) ^ j;
-        CHECK_EQ(expected, bt.call(i, j));
-      }
-    }
-  }
-  {
-    FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Xor(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = i ^ ~(j);
-        CHECK_EQ(expected, m.Call(j));
-      }
+}
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Uint32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Xor(bt.param0, bt.param1));
+  FOR_UINT32_INPUTS(i) {
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = i ^ j;
+      CHECK_EQ(expected, bt.call(i, j));
     }
   }
 }
-
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Int32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Xor(bt.param0, m.Word32BitwiseNot(bt.param1)));
+  FOR_INT32_INPUTS(i) {
+    FOR_INT32_INPUTS(j) {
+      int32_t expected = i ^ ~(j);
+      CHECK_EQ(expected, bt.call(i, j));
+    }
+  }
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Int32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Xor(m.Word32BitwiseNot(bt.param0), bt.param1));
+  FOR_INT32_INPUTS(i) {
+    FOR_INT32_INPUTS(j) {
+      int32_t expected = ~(i) ^ j;
+      CHECK_EQ(expected, bt.call(i, j));
+    }
+  }
+}
+{
+  FOR_UINT32_INPUTS(i) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(
+        m.Word32Xor(m.Int32Constant(i), m.Word32BitwiseNot(m.Parameter(0))));
+    FOR_UINT32_INPUTS(j) {
+      uint32_t expected = i ^ ~(j);
+      CHECK_EQ(expected, m.Call(j));
+    }
+  }
+}
+}
 
 TEST(RunWord32XorInBranch) {
   static const uint32_t constant = 987654321;
@@ -3251,109 +3144,103 @@ TEST(RunWord32XorInBranch) {
       }
     }
   }
-  {
-    FOR_UINT32_INPUTS(i) {
+  {FOR_UINT32_INPUTS(i){
       RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32Equal(m.Word32Xor(m.Int32Constant(i), m.Parameter(0)),
-                             m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i ^ j) == 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  RawMachineLabel blocka, blockb;
+  m.Branch(m.Word32Equal(m.Word32Xor(m.Int32Constant(i), m.Parameter(0)),
+                         m.Int32Constant(0)),
+           &blocka, &blockb);
+  m.Bind(&blocka);
+  m.Return(m.Int32Constant(constant));
+  m.Bind(&blockb);
+  m.Return(m.Int32Constant(0 - constant));
+  FOR_UINT32_INPUTS(j) {
+    int32_t expected = (i ^ j) == 0 ? constant : 0 - constant;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
+}
+}
+{FOR_UINT32_INPUTS(i){
+    RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
+RawMachineLabel blocka, blockb;
+m.Branch(m.Word32NotEqual(m.Word32Xor(m.Int32Constant(i), m.Parameter(0)),
+                          m.Int32Constant(0)),
+         &blocka, &blockb);
+m.Bind(&blocka);
+m.Return(m.Int32Constant(constant));
+m.Bind(&blockb);
+m.Return(m.Int32Constant(0 - constant));
+FOR_UINT32_INPUTS(j) {
+  int32_t expected = (i ^ j) != 0 ? constant : 0 - constant;
+  CHECK_EQ(expected, m.Call(j));
+}
+}
+}
+{
+  RawMachineAssemblerTester<void> m;
+  const Operator* shops[] = {m.machine()->Word32Sar(), m.machine()->Word32Shl(),
+                             m.machine()->Word32Shr()};
+  for (size_t n = 0; n < arraysize(shops); n++) {
+    RawMachineAssemblerTester<int32_t> t(
+        MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
+    RawMachineLabel blocka, blockb;
+    t.Branch(t.Word32Equal(
+                 t.Word32Xor(t.Parameter(0), t.AddNode(shops[n], t.Parameter(1),
+                                                       t.Parameter(2))),
+                 t.Int32Constant(0)),
+             &blocka, &blockb);
+    t.Bind(&blocka);
+    t.Return(t.Int32Constant(constant));
+    t.Bind(&blockb);
+    t.Return(t.Int32Constant(0 - constant));
     FOR_UINT32_INPUTS(i) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      m.Branch(m.Word32NotEqual(m.Word32Xor(m.Int32Constant(i), m.Parameter(0)),
-                                m.Int32Constant(0)),
-               &blocka, &blockb);
-      m.Bind(&blocka);
-      m.Return(m.Int32Constant(constant));
-      m.Bind(&blockb);
-      m.Return(m.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = (i ^ j) != 0 ? constant : 0 - constant;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<void> m;
-    const Operator* shops[] = {m.machine()->Word32Sar(),
-                               m.machine()->Word32Shl(),
-                               m.machine()->Word32Shr()};
-    for (size_t n = 0; n < arraysize(shops); n++) {
-      RawMachineAssemblerTester<int32_t> t(
-          MachineType::Uint32(), MachineType::Int32(), MachineType::Uint32());
-      RawMachineLabel blocka, blockb;
-      t.Branch(t.Word32Equal(t.Word32Xor(t.Parameter(0),
-                                         t.AddNode(shops[n], t.Parameter(1),
-                                                   t.Parameter(2))),
-                             t.Int32Constant(0)),
-               &blocka, &blockb);
-      t.Bind(&blocka);
-      t.Return(t.Int32Constant(constant));
-      t.Bind(&blockb);
-      t.Return(t.Int32Constant(0 - constant));
-      FOR_UINT32_INPUTS(i) {
-        FOR_INT32_INPUTS(j) {
-          FOR_UINT32_SHIFTS(shift) {
-            int32_t right;
-            switch (shops[n]->opcode()) {
-              default:
-                UNREACHABLE();
-              case IrOpcode::kWord32Sar:
-                right = j >> shift;
-                break;
-              case IrOpcode::kWord32Shl:
-                right = static_cast<uint32_t>(j) << shift;
-                break;
-              case IrOpcode::kWord32Shr:
-                right = static_cast<uint32_t>(j) >> shift;
-                break;
-            }
-            int32_t expected = ((i ^ right) == 0) ? constant : 0 - constant;
-            CHECK_EQ(expected, t.Call(i, j, shift));
+      FOR_INT32_INPUTS(j) {
+        FOR_UINT32_SHIFTS(shift) {
+          int32_t right;
+          switch (shops[n]->opcode()) {
+            default:
+              UNREACHABLE();
+            case IrOpcode::kWord32Sar:
+              right = j >> shift;
+              break;
+            case IrOpcode::kWord32Shl:
+              right = static_cast<uint32_t>(j) << shift;
+              break;
+            case IrOpcode::kWord32Shr:
+              right = static_cast<uint32_t>(j) >> shift;
+              break;
           }
+          int32_t expected = ((i ^ right) == 0) ? constant : 0 - constant;
+          CHECK_EQ(expected, t.Call(i, j, shift));
         }
       }
     }
   }
 }
-
+}
 
 TEST(RunWord32ShlP) {
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Word32Shl(m.Parameter(0), m.Int32Constant(shift)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = j << shift;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  m.Return(m.Word32Shl(m.Parameter(0), m.Int32Constant(shift)));
+  FOR_UINT32_INPUTS(j) {
+    uint32_t expected = j << shift;
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Uint32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Shl(bt.param0, bt.param1));
-    FOR_UINT32_INPUTS(i) {
-      FOR_UINT32_SHIFTS(shift) {
-        uint32_t expected = i << shift;
-        CHECK_EQ(expected, bt.call(i, shift));
-      }
+}
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Uint32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Shl(bt.param0, bt.param1));
+  FOR_UINT32_INPUTS(i) {
+    FOR_UINT32_SHIFTS(shift) {
+      uint32_t expected = i << shift;
+      CHECK_EQ(expected, bt.call(i, shift));
     }
   }
 }
-
+}
 
 TEST(RunWord32ShlInComparison) {
   {
@@ -3380,56 +3267,51 @@ TEST(RunWord32ShlInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Int32Constant(0),
-                        m.Word32Shl(m.Parameter(0), m.Int32Constant(shift))));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == (i << shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
-    }
+  m.Return(m.Word32Equal(m.Int32Constant(0),
+                         m.Word32Shl(m.Parameter(0), m.Int32Constant(shift))));
+  FOR_UINT32_INPUTS(i) {
+    uint32_t expected = 0 == (i << shift);
+    CHECK_EQ(expected, m.Call(i));
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Word32Shl(m.Parameter(0), m.Int32Constant(shift)),
-                        m.Int32Constant(0)));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == (i << shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
+}
+}
+{
+  FOR_UINT32_SHIFTS(shift) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Word32Equal(m.Word32Shl(m.Parameter(0), m.Int32Constant(shift)),
+                           m.Int32Constant(0)));
+    FOR_UINT32_INPUTS(i) {
+      uint32_t expected = 0 == (i << shift);
+      CHECK_EQ(expected, m.Call(i));
     }
   }
 }
-
+}
 
 TEST(RunWord32ShrP) {
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(m.Word32Shr(m.Parameter(0), m.Int32Constant(shift)));
-      FOR_UINT32_INPUTS(j) {
-        uint32_t expected = j >> shift;
-        CHECK_EQ(expected, m.Call(j));
-      }
+  m.Return(m.Word32Shr(m.Parameter(0), m.Int32Constant(shift)));
+  FOR_UINT32_INPUTS(j) {
+    uint32_t expected = j >> shift;
+    CHECK_EQ(expected, m.Call(j));
+  }
+}
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Uint32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Shr(bt.param0, bt.param1));
+  FOR_UINT32_INPUTS(i) {
+    FOR_UINT32_SHIFTS(shift) {
+      uint32_t expected = i >> shift;
+      CHECK_EQ(expected, bt.call(i, shift));
     }
   }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Uint32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Shr(bt.param0, bt.param1));
-    FOR_UINT32_INPUTS(i) {
-      FOR_UINT32_SHIFTS(shift) {
-        uint32_t expected = i >> shift;
-        CHECK_EQ(expected, bt.call(i, shift));
-      }
-    }
-    CHECK_EQ(0x00010000u, bt.call(0x80000000, 15));
-  }
+  CHECK_EQ(0x00010000u, bt.call(0x80000000, 15));
+}
 }
 
 TEST(RunWordShiftInBranch) {
@@ -3506,58 +3388,52 @@ TEST(RunWord32ShrInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Int32Constant(0),
-                        m.Word32Shr(m.Parameter(0), m.Int32Constant(shift))));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == (i >> shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
-    }
+  m.Return(m.Word32Equal(m.Int32Constant(0),
+                         m.Word32Shr(m.Parameter(0), m.Int32Constant(shift))));
+  FOR_UINT32_INPUTS(i) {
+    uint32_t expected = 0 == (i >> shift);
+    CHECK_EQ(expected, m.Call(i));
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Word32Shr(m.Parameter(0), m.Int32Constant(shift)),
-                        m.Int32Constant(0)));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == (i >> shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
+}
+}
+{
+  FOR_UINT32_SHIFTS(shift) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Word32Equal(m.Word32Shr(m.Parameter(0), m.Int32Constant(shift)),
+                           m.Int32Constant(0)));
+    FOR_UINT32_INPUTS(i) {
+      uint32_t expected = 0 == (i >> shift);
+      CHECK_EQ(expected, m.Call(i));
     }
   }
 }
-
+}
 
 TEST(RunWord32SarP) {
-  {
-    FOR_INT32_SHIFTS(shift) {
+  {FOR_INT32_SHIFTS(shift){
       RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
-      m.Return(m.Word32Sar(m.Parameter(0), m.Int32Constant(shift)));
-      FOR_INT32_INPUTS(j) {
-        int32_t expected = j >> shift;
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
-  }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Int32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Sar(bt.param0, bt.param1));
-    FOR_INT32_INPUTS(i) {
-      FOR_INT32_SHIFTS(shift) {
-        int32_t expected = i >> shift;
-        CHECK_EQ(expected, bt.call(i, shift));
-      }
-    }
-    CHECK_EQ(base::bit_cast<int32_t>(0xFFFF0000), bt.call(0x80000000, 15));
+  m.Return(m.Word32Sar(m.Parameter(0), m.Int32Constant(shift)));
+  FOR_INT32_INPUTS(j) {
+    int32_t expected = j >> shift;
+    CHECK_EQ(expected, m.Call(j));
   }
 }
-
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Int32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Sar(bt.param0, bt.param1));
+  FOR_INT32_INPUTS(i) {
+    FOR_INT32_SHIFTS(shift) {
+      int32_t expected = i >> shift;
+      CHECK_EQ(expected, bt.call(i, shift));
+    }
+  }
+  CHECK_EQ(base::bit_cast<int32_t>(0xFFFF0000), bt.call(0x80000000, 15));
+}
+}
 
 TEST(RunWord32SarInComparison) {
   {
@@ -3584,57 +3460,51 @@ TEST(RunWord32SarInComparison) {
       }
     }
   }
-  {
-    FOR_INT32_SHIFTS(shift) {
+  {FOR_INT32_SHIFTS(shift){
       RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
-      m.Return(
-          m.Word32Equal(m.Int32Constant(0),
-                        m.Word32Sar(m.Parameter(0), m.Int32Constant(shift))));
-      FOR_INT32_INPUTS(i) {
-        int32_t expected = 0 == (i >> shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
-    }
+  m.Return(m.Word32Equal(m.Int32Constant(0),
+                         m.Word32Sar(m.Parameter(0), m.Int32Constant(shift))));
+  FOR_INT32_INPUTS(i) {
+    int32_t expected = 0 == (i >> shift);
+    CHECK_EQ(expected, m.Call(i));
   }
-  {
-    FOR_INT32_SHIFTS(shift) {
-      RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
-      m.Return(
-          m.Word32Equal(m.Word32Sar(m.Parameter(0), m.Int32Constant(shift)),
-                        m.Int32Constant(0)));
-      FOR_INT32_INPUTS(i) {
-        int32_t expected = 0 == (i >> shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
+}
+}
+{
+  FOR_INT32_SHIFTS(shift) {
+    RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
+    m.Return(m.Word32Equal(m.Word32Sar(m.Parameter(0), m.Int32Constant(shift)),
+                           m.Int32Constant(0)));
+    FOR_INT32_INPUTS(i) {
+      int32_t expected = 0 == (i >> shift);
+      CHECK_EQ(expected, m.Call(i));
     }
   }
 }
-
+}
 
 TEST(RunWord32RorP) {
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
-      m.Return(m.Word32Ror(m.Parameter(0), m.Int32Constant(shift)));
-      FOR_UINT32_INPUTS(j) {
-        int32_t expected = base::bits::RotateRight32(j, shift);
-        CHECK_EQ(expected, m.Call(j));
-      }
-    }
+  m.Return(m.Word32Ror(m.Parameter(0), m.Int32Constant(shift)));
+  FOR_UINT32_INPUTS(j) {
+    int32_t expected = base::bits::RotateRight32(j, shift);
+    CHECK_EQ(expected, m.Call(j));
   }
-  {
-    RawMachineAssemblerTester<int32_t> m;
-    Uint32BinopTester bt(&m);
-    bt.AddReturn(m.Word32Ror(bt.param0, bt.param1));
-    FOR_UINT32_INPUTS(i) {
-      FOR_UINT32_SHIFTS(shift) {
-        uint32_t expected = base::bits::RotateRight32(i, shift);
-        CHECK_EQ(expected, bt.call(i, shift));
-      }
+}
+}
+{
+  RawMachineAssemblerTester<int32_t> m;
+  Uint32BinopTester bt(&m);
+  bt.AddReturn(m.Word32Ror(bt.param0, bt.param1));
+  FOR_UINT32_INPUTS(i) {
+    FOR_UINT32_SHIFTS(shift) {
+      uint32_t expected = base::bits::RotateRight32(i, shift);
+      CHECK_EQ(expected, bt.call(i, shift));
     }
   }
 }
-
+}
 
 TEST(RunWord32RorInComparison) {
   {
@@ -3661,30 +3531,27 @@ TEST(RunWord32RorInComparison) {
       }
     }
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
+  {FOR_UINT32_SHIFTS(shift){
       RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Int32Constant(0),
-                        m.Word32Ror(m.Parameter(0), m.Int32Constant(shift))));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == base::bits::RotateRight32(i, shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
+  m.Return(m.Word32Equal(m.Int32Constant(0),
+                         m.Word32Ror(m.Parameter(0), m.Int32Constant(shift))));
+  FOR_UINT32_INPUTS(i) {
+    uint32_t expected = 0 == base::bits::RotateRight32(i, shift);
+    CHECK_EQ(expected, m.Call(i));
+  }
+}
+}
+{
+  FOR_UINT32_SHIFTS(shift) {
+    RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
+    m.Return(m.Word32Equal(m.Word32Ror(m.Parameter(0), m.Int32Constant(shift)),
+                           m.Int32Constant(0)));
+    FOR_UINT32_INPUTS(i) {
+      uint32_t expected = 0 == base::bits::RotateRight32(i, shift);
+      CHECK_EQ(expected, m.Call(i));
     }
   }
-  {
-    FOR_UINT32_SHIFTS(shift) {
-      RawMachineAssemblerTester<uint32_t> m(MachineType::Uint32());
-      m.Return(
-          m.Word32Equal(m.Word32Ror(m.Parameter(0), m.Int32Constant(shift)),
-                        m.Int32Constant(0)));
-      FOR_UINT32_INPUTS(i) {
-        uint32_t expected = 0 == base::bits::RotateRight32(i, shift);
-        CHECK_EQ(expected, m.Call(i));
-      }
-    }
-  }
+}
 }
 
 TEST(RunWord32BitwiseNotP) {
@@ -3696,7 +3563,6 @@ TEST(RunWord32BitwiseNotP) {
   }
 }
 
-
 TEST(RunInt32NegP) {
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
   m.Return(m.Int32Neg(m.Parameter(0)));
@@ -3705,7 +3571,6 @@ TEST(RunInt32NegP) {
     CHECK_EQ(expected, m.Call(i));
   }
 }
-
 
 TEST(RunWord32EqualAndWord32SarP) {
   {
@@ -3738,7 +3603,6 @@ TEST(RunWord32EqualAndWord32SarP) {
   }
 }
 
-
 TEST(RunWord32EqualAndWord32ShlP) {
   {
     RawMachineAssemblerTester<int32_t> m(
@@ -3770,7 +3634,6 @@ TEST(RunWord32EqualAndWord32ShlP) {
   }
 }
 
-
 TEST(RunWord32EqualAndWord32ShrP) {
   {
     RawMachineAssemblerTester<int32_t> m(
@@ -3801,7 +3664,6 @@ TEST(RunWord32EqualAndWord32ShrP) {
     }
   }
 }
-
 
 TEST(RunDeadNodes) {
   for (int i = 0; true; i++) {
@@ -3841,22 +3703,30 @@ TEST(RunDeadNodes) {
   }
 }
 
-
 TEST(RunDeadInt32Binops) {
   RawMachineAssemblerTester<int32_t> m;
 
-  const Operator* kOps[] = {
-      m.machine()->Word32And(),            m.machine()->Word32Or(),
-      m.machine()->Word32Xor(),            m.machine()->Word32Shl(),
-      m.machine()->Word32Shr(),            m.machine()->Word32Sar(),
-      m.machine()->Word32Ror(),            m.machine()->Word32Equal(),
-      m.machine()->Int32Add(),             m.machine()->Int32Sub(),
-      m.machine()->Int32Mul(),             m.machine()->Int32MulHigh(),
-      m.machine()->Int32Div(),             m.machine()->Uint32Div(),
-      m.machine()->Int32Mod(),             m.machine()->Uint32Mod(),
-      m.machine()->Uint32MulHigh(),        m.machine()->Int32LessThan(),
-      m.machine()->Int32LessThanOrEqual(), m.machine()->Uint32LessThan(),
-      m.machine()->Uint32LessThanOrEqual()};
+  const Operator* kOps[] = {m.machine()->Word32And(),
+                            m.machine()->Word32Or(),
+                            m.machine()->Word32Xor(),
+                            m.machine()->Word32Shl(),
+                            m.machine()->Word32Shr(),
+                            m.machine()->Word32Sar(),
+                            m.machine()->Word32Ror(),
+                            m.machine()->Word32Equal(),
+                            m.machine()->Int32Add(),
+                            m.machine()->Int32Sub(),
+                            m.machine()->Int32Mul(),
+                            m.machine()->Int32MulHigh(),
+                            m.machine()->Int32Div(),
+                            m.machine()->Uint32Div(),
+                            m.machine()->Int32Mod(),
+                            m.machine()->Uint32Mod(),
+                            m.machine()->Uint32MulHigh(),
+                            m.machine()->Int32LessThan(),
+                            m.machine()->Int32LessThanOrEqual(),
+                            m.machine()->Uint32LessThan(),
+                            m.machine()->Uint32LessThanOrEqual()};
 
   for (size_t i = 0; i < arraysize(kOps); ++i) {
     RawMachineAssemblerTester<int32_t> t(MachineType::Int32(),
@@ -3869,7 +3739,6 @@ TEST(RunDeadInt32Binops) {
   }
 }
 
-
 TEST(RunFloat32Add) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32(),
                                              MachineType::Float32());
@@ -3879,7 +3748,6 @@ TEST(RunFloat32Add) {
     FOR_FLOAT32_INPUTS(j) { CHECK_FLOAT_EQ(i + j, m.Call(i, j)); }
   }
 }
-
 
 TEST(RunFloat32Sub) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32(),
@@ -3907,7 +3775,6 @@ TEST(RunFloat32Mul) {
   }
 }
 
-
 TEST(RunFloat32Div) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32(),
                                              MachineType::Float32());
@@ -3918,7 +3785,6 @@ TEST(RunFloat32Div) {
   }
 }
 
-
 TEST(RunFloat64Add) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
                                               MachineType::Float64());
@@ -3928,7 +3794,6 @@ TEST(RunFloat64Add) {
     FOR_FLOAT64_INPUTS(j) { CHECK_DOUBLE_EQ(i + j, m.Call(i, j)); }
   }
 }
-
 
 TEST(RunFloat64Sub) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
@@ -3956,7 +3821,6 @@ TEST(RunFloat64Mul) {
   }
 }
 
-
 TEST(RunFloat64Div) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
                                               MachineType::Float64());
@@ -3967,7 +3831,6 @@ TEST(RunFloat64Div) {
   }
 }
 
-
 TEST(RunFloat64Mod) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
                                               MachineType::Float64());
@@ -3977,7 +3840,6 @@ TEST(RunFloat64Mod) {
     FOR_FLOAT64_INPUTS(j) { CHECK_DOUBLE_EQ(Modulo(i, j), m.Call(i, j)); }
   }
 }
-
 
 TEST(RunDeadFloat32Binops) {
   RawMachineAssemblerTester<int32_t> m;
@@ -3995,7 +3857,6 @@ TEST(RunDeadFloat32Binops) {
   }
 }
 
-
 TEST(RunDeadFloat64Binops) {
   RawMachineAssemblerTester<int32_t> m;
 
@@ -4012,7 +3873,6 @@ TEST(RunDeadFloat64Binops) {
   }
 }
 
-
 TEST(RunFloat32AddP) {
   RawMachineAssemblerTester<int32_t> m;
   Float32BinopTester bt(&m);
@@ -4023,7 +3883,6 @@ TEST(RunFloat32AddP) {
     FOR_FLOAT32_INPUTS(pr) { CHECK_FLOAT_EQ(pl + pr, bt.call(pl, pr)); }
   }
 }
-
 
 TEST(RunFloat64AddP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -4045,7 +3904,6 @@ TEST(RunFloat64MaxP) {
     FOR_FLOAT64_INPUTS(pr) { CHECK_DOUBLE_EQ(JSMax(pl, pr), bt.call(pl, pr)); }
   }
 }
-
 
 TEST(RunFloat64MinP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -4108,7 +3966,6 @@ TEST(RunFloat32SubP) {
   }
 }
 
-
 TEST(RunFloat32SubImm1) {
   FOR_FLOAT32_INPUTS(i) {
     BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
@@ -4117,7 +3974,6 @@ TEST(RunFloat32SubImm1) {
     FOR_FLOAT32_INPUTS(j) { CHECK_FLOAT_EQ(i - j, m.Call(j)); }
   }
 }
-
 
 TEST(RunFloat32SubImm2) {
   FOR_FLOAT32_INPUTS(i) {
@@ -4128,7 +3984,6 @@ TEST(RunFloat32SubImm2) {
   }
 }
 
-
 TEST(RunFloat64SubImm1) {
   FOR_FLOAT64_INPUTS(i) {
     BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -4138,7 +3993,6 @@ TEST(RunFloat64SubImm1) {
   }
 }
 
-
 TEST(RunFloat64SubImm2) {
   FOR_FLOAT64_INPUTS(i) {
     BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -4147,7 +4001,6 @@ TEST(RunFloat64SubImm2) {
     FOR_FLOAT64_INPUTS(j) { CHECK_DOUBLE_EQ(j - i, m.Call(j)); }
   }
 }
-
 
 TEST(RunFloat64SubP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -4163,7 +4016,6 @@ TEST(RunFloat64SubP) {
   }
 }
 
-
 TEST(RunFloat32MulP) {
   RawMachineAssemblerTester<int32_t> m;
   Float32BinopTester bt(&m);
@@ -4174,7 +4026,6 @@ TEST(RunFloat32MulP) {
     FOR_FLOAT32_INPUTS(pr) { CHECK_FLOAT_EQ(pl * pr, bt.call(pl, pr)); }
   }
 }
-
 
 TEST(RunFloat64MulP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -4285,7 +4136,6 @@ TEST(RunFloat64MulAndFloat64Add1) {
   }
 }
 
-
 TEST(RunFloat64MulAndFloat64Add2) {
   BufferedRawMachineAssemblerTester<double> m(
       MachineType::Float64(), MachineType::Float64(), MachineType::Float64());
@@ -4298,7 +4148,6 @@ TEST(RunFloat64MulAndFloat64Add2) {
     }
   }
 }
-
 
 TEST(RunFloat64MulAndFloat64Sub1) {
   BufferedRawMachineAssemblerTester<double> m(
@@ -4313,7 +4162,6 @@ TEST(RunFloat64MulAndFloat64Sub1) {
   }
 }
 
-
 TEST(RunFloat64MulAndFloat64Sub2) {
   BufferedRawMachineAssemblerTester<double> m(
       MachineType::Float64(), MachineType::Float64(), MachineType::Float64());
@@ -4327,7 +4175,6 @@ TEST(RunFloat64MulAndFloat64Sub2) {
   }
 }
 
-
 TEST(RunFloat64MulImm1) {
   FOR_FLOAT64_INPUTS(i) {
     BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -4337,7 +4184,6 @@ TEST(RunFloat64MulImm1) {
   }
 }
 
-
 TEST(RunFloat64MulImm2) {
   FOR_FLOAT64_INPUTS(i) {
     BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -4346,7 +4192,6 @@ TEST(RunFloat64MulImm2) {
     FOR_FLOAT64_INPUTS(j) { CHECK_DOUBLE_EQ(j * i, m.Call(j)); }
   }
 }
-
 
 TEST(RunFloat32DivP) {
   RawMachineAssemblerTester<int32_t> m;
@@ -4361,7 +4206,6 @@ TEST(RunFloat32DivP) {
   }
 }
 
-
 TEST(RunFloat64DivP) {
   RawMachineAssemblerTester<int32_t> m;
   Float64BinopTester bt(&m);
@@ -4375,7 +4219,6 @@ TEST(RunFloat64DivP) {
   }
 }
 
-
 TEST(RunFloat64ModP) {
   RawMachineAssemblerTester<int32_t> m;
   Float64BinopTester bt(&m);
@@ -4387,14 +4230,12 @@ TEST(RunFloat64ModP) {
   }
 }
 
-
 TEST(RunChangeInt32ToFloat64_A) {
   int32_t magic = 0x986234;
   BufferedRawMachineAssemblerTester<double> m;
   m.Return(m.ChangeInt32ToFloat64(m.Int32Constant(magic)));
   CHECK_DOUBLE_EQ(static_cast<double>(magic), m.Call());
 }
-
 
 TEST(RunChangeInt32ToFloat64_B) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Int32());
@@ -4403,14 +4244,12 @@ TEST(RunChangeInt32ToFloat64_B) {
   FOR_INT32_INPUTS(i) { CHECK_DOUBLE_EQ(static_cast<double>(i), m.Call(i)); }
 }
 
-
 TEST(RunChangeUint32ToFloat64) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Uint32());
   m.Return(m.ChangeUint32ToFloat64(m.Parameter(0)));
 
   FOR_UINT32_INPUTS(i) { CHECK_DOUBLE_EQ(static_cast<double>(i), m.Call(i)); }
 }
-
 
 TEST(RunTruncateFloat32ToInt32) {
   // The upper bound is (INT32_MAX + 1), which is the lowest float-representable
@@ -4525,14 +4364,12 @@ TEST(RunTruncateFloat32ToUint32) {
   }
 }
 
-
 TEST(RunChangeFloat64ToInt32_A) {
   BufferedRawMachineAssemblerTester<int32_t> m;
   double magic = 11.1;
   m.Return(m.ChangeFloat64ToInt32(m.Float64Constant(magic)));
   CHECK_EQ(static_cast<int32_t>(magic), m.Call());
 }
-
 
 TEST(RunChangeFloat64ToInt32_B) {
   BufferedRawMachineAssemblerTester<int32_t> m(MachineType::Float64());
@@ -4568,7 +4405,6 @@ TEST(RunChangeFloat64ToUint32) {
   // Note we don't check fractional inputs, because these Convert operators
   // really should be Change operators.
 }
-
 
 TEST(RunTruncateFloat64ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float64());
@@ -5000,7 +4836,6 @@ TEST(RunDeadChangeFloat64ToInt32) {
   CHECK_EQ(magic, m.Call());
 }
 
-
 TEST(RunDeadChangeInt32ToFloat64) {
   RawMachineAssemblerTester<int32_t> m;
   const int magic = 0x8834ABCD;
@@ -5008,7 +4843,6 @@ TEST(RunDeadChangeInt32ToFloat64) {
   m.Return(m.Int32Constant(magic));
   CHECK_EQ(magic, m.Call());
 }
-
 
 TEST(RunLoopPhiInduction2) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5031,7 +4865,6 @@ TEST(RunLoopPhiInduction2) {
 
   CHECK_EQ(false_val, m.Call());
 }
-
 
 TEST(RunFloatDiamond) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5058,7 +4891,6 @@ TEST(RunFloatDiamond) {
   CHECK(constant == buffer);
 }
 
-
 TEST(RunDoubleDiamond) {
   RawMachineAssemblerTester<int32_t> m;
 
@@ -5083,7 +4915,6 @@ TEST(RunDoubleDiamond) {
   CHECK_EQ(magic, m.Call());
   CHECK_EQ(constant, buffer);
 }
-
 
 TEST(RunRefDiamond) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5116,7 +4947,6 @@ TEST(RunRefDiamond) {
   CHECK_EQ(magic, m.Call());
   CHECK(rexpected->SameValue(buffer));
 }
-
 
 TEST(RunDoubleRefDiamond) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5157,7 +4987,6 @@ TEST(RunDoubleRefDiamond) {
   CHECK_EQ(dconstant, dbuffer);
   CHECK(rexpected->SameValue(rbuffer));
 }
-
 
 TEST(RunDoubleRefDoubleDiamond) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5209,7 +5038,6 @@ TEST(RunDoubleRefDoubleDiamond) {
   CHECK(rexpected->SameValue(rbuffer));
 }
 
-
 TEST(RunDoubleLoopPhi) {
   RawMachineAssemblerTester<int32_t> m;
   RawMachineLabel header, body, end;
@@ -5235,7 +5063,6 @@ TEST(RunDoubleLoopPhi) {
 
   CHECK_EQ(magic, m.Call());
 }
-
 
 TEST(RunCountToTenAccRaw) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5268,7 +5095,6 @@ TEST(RunCountToTenAccRaw) {
 
   CHECK_EQ(10, m.Call());
 }
-
 
 TEST(RunCountToTenAccRaw2) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5304,7 +5130,6 @@ TEST(RunCountToTenAccRaw2) {
 
   CHECK_EQ(10, m.Call());
 }
-
 
 TEST(RunAddTree) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5342,7 +5167,6 @@ TEST(RunAddTree) {
 
   CHECK_EQ(116, m.Call());
 }
-
 
 static const int kFloat64CompareHelperTestCases = 15;
 static const int kFloat64CompareHelperNodeType = 4;
@@ -5440,7 +5264,6 @@ static int Float64CompareHelper(RawMachineAssemblerTester<int32_t>* m,
   return expected;
 }
 
-
 TEST(RunFloat64Compare) {
   double inf = V8_INFINITY;
   // All pairs (a1, a2) are of the form a1 < a2.
@@ -5459,7 +5282,6 @@ TEST(RunFloat64Compare) {
     }
   }
 }
-
 
 TEST(RunFloat64UnorderedCompare) {
   RawMachineAssemblerTester<int32_t> m;
@@ -5484,7 +5306,6 @@ TEST(RunFloat64UnorderedCompare) {
   }
 }
 
-
 TEST(RunFloat64Equal) {
   double input_a = 0.0;
   double input_b = 0.0;
@@ -5505,7 +5326,6 @@ TEST(RunFloat64Equal) {
   }
 }
 
-
 TEST(RunFloat64LessThan) {
   double input_a = 0.0;
   double input_b = 0.0;
@@ -5525,7 +5345,6 @@ TEST(RunFloat64LessThan) {
     }
   }
 }
-
 
 static void IntPtrCompare(intptr_t left, intptr_t right) {
   for (int test = 0; test < 7; test++) {
@@ -5573,7 +5392,6 @@ static void IntPtrCompare(intptr_t left, intptr_t right) {
   }
 }
 
-
 TEST(RunIntPtrCompare) {
   intptr_t min = std::numeric_limits<intptr_t>::min();
   intptr_t max = std::numeric_limits<intptr_t>::max();
@@ -5583,7 +5401,6 @@ TEST(RunIntPtrCompare) {
     IntPtrCompare(inputs[i], inputs[i + 1]);
   }
 }
-
 
 TEST(RunTestIntPtrArithmetic) {
   static const int kInputSize = 10;
@@ -5611,7 +5428,6 @@ TEST(RunTestIntPtrArithmetic) {
   }
 }
 
-
 TEST(RunSpillLotsOfThings) {
   static const int kInputSize = 1000;
   RawMachineAssemblerTester<int32_t> m;
@@ -5632,7 +5448,6 @@ TEST(RunSpillLotsOfThings) {
     CHECK_EQ(outputs[i], i + 2);
   }
 }
-
 
 TEST(RunSpillConstantsAndParameters) {
   static const int kInputSize = 1000;
@@ -5670,7 +5485,6 @@ TEST(RunSpillConstantsAndParameters) {
   }
 }
 
-
 TEST(RunNewSpaceConstantsInPhi) {
   RawMachineAssemblerTester<Object> m(MachineType::Int32());
 
@@ -5695,7 +5509,6 @@ TEST(RunNewSpaceConstantsInPhi) {
   CHECK_EQ(*true_val, m.Call(1));
 }
 
-
 TEST(RunInt32AddWithOverflowP) {
   int32_t actual_val = -1;
   RawMachineAssemblerTester<int32_t> m;
@@ -5714,7 +5527,6 @@ TEST(RunInt32AddWithOverflowP) {
     }
   }
 }
-
 
 TEST(RunInt32AddWithOverflowImm) {
   int32_t actual_val = -1, expected_val = 0;
@@ -5760,7 +5572,6 @@ TEST(RunInt32AddWithOverflowImm) {
   }
 }
 
-
 TEST(RunInt32AddWithOverflowInBranchP) {
   int constant = 911777;
   RawMachineLabel blocka, blockb;
@@ -5783,7 +5594,6 @@ TEST(RunInt32AddWithOverflowInBranchP) {
   }
 }
 
-
 TEST(RunInt32SubWithOverflowP) {
   int32_t actual_val = -1;
   RawMachineAssemblerTester<int32_t> m;
@@ -5802,7 +5612,6 @@ TEST(RunInt32SubWithOverflowP) {
     }
   }
 }
-
 
 TEST(RunInt32SubWithOverflowImm) {
   int32_t actual_val = -1, expected_val = 0;
@@ -5847,7 +5656,6 @@ TEST(RunInt32SubWithOverflowImm) {
     }
   }
 }
-
 
 TEST(RunInt32SubWithOverflowInBranchP) {
   int constant = 911999;
@@ -5983,7 +5791,6 @@ TEST(RunWord64EqualInBranchP) {
   CHECK_EQ(2, m.Call());
 }
 
-
 TEST(RunChangeInt32ToInt64P) {
   if (kSystemPointerSize < 8) return;
   int64_t actual = -1;
@@ -5998,7 +5805,6 @@ TEST(RunChangeInt32ToInt64P) {
   }
 }
 
-
 TEST(RunChangeUint32ToUint64P) {
   if (kSystemPointerSize < 8) return;
   int64_t actual = -1;
@@ -6012,7 +5818,6 @@ TEST(RunChangeUint32ToUint64P) {
     CHECK_EQ(expected, actual);
   }
 }
-
 
 TEST(RunTruncateInt64ToInt32P) {
   if (kSystemPointerSize < 8) return;
@@ -6113,7 +5918,6 @@ TEST(RunChangeFloat32ToFloat64) {
   FOR_FLOAT32_INPUTS(i) { CHECK_DOUBLE_EQ(static_cast<double>(i), m.Call(i)); }
 }
 
-
 TEST(RunFloat32Constant) {
   FOR_FLOAT32_INPUTS(i) {
     BufferedRawMachineAssemblerTester<float> m;
@@ -6121,7 +5925,6 @@ TEST(RunFloat32Constant) {
     CHECK_FLOAT_EQ(i, m.Call());
   }
 }
-
 
 TEST(RunFloat64ExtractLowWord32) {
   BufferedRawMachineAssemblerTester<uint32_t> m(MachineType::Float64());
@@ -6132,7 +5935,6 @@ TEST(RunFloat64ExtractLowWord32) {
   }
 }
 
-
 TEST(RunFloat64ExtractHighWord32) {
   BufferedRawMachineAssemblerTester<uint32_t> m(MachineType::Float64());
   m.Return(m.Float64ExtractHighWord32(m.Parameter(0)));
@@ -6142,7 +5944,6 @@ TEST(RunFloat64ExtractHighWord32) {
     CHECK_EQ(expected, m.Call(i));
   }
 }
-
 
 TEST(RunFloat64InsertLowWord32) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
@@ -6158,7 +5959,6 @@ TEST(RunFloat64InsertLowWord32) {
   }
 }
 
-
 TEST(RunFloat64InsertHighWord32) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64(),
                                               MachineType::Uint32());
@@ -6173,13 +5973,11 @@ TEST(RunFloat64InsertHighWord32) {
   }
 }
 
-
 TEST(RunFloat32Abs) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
   m.Return(m.Float32Abs(m.Parameter(0)));
   FOR_FLOAT32_INPUTS(i) { CHECK_FLOAT_EQ(std::abs(i), m.Call(i)); }
 }
-
 
 TEST(RunFloat64Abs) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -6483,7 +6281,6 @@ static double kValues[] = {0.1,
                            -two_52 + 1 - 0.5,
                            -two_52 + 1 - 0.7};
 
-
 TEST(RunFloat32RoundDown) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
   if (!m.machine()->Float32RoundDown().IsSupported()) return;
@@ -6493,7 +6290,6 @@ TEST(RunFloat32RoundDown) {
   FOR_FLOAT32_INPUTS(i) { CHECK_FLOAT_EQ(floorf(i), m.Call(i)); }
 }
 
-
 TEST(RunFloat64RoundDown1) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
   if (!m.machine()->Float64RoundDown().IsSupported()) return;
@@ -6502,7 +6298,6 @@ TEST(RunFloat64RoundDown1) {
 
   FOR_FLOAT64_INPUTS(i) { CHECK_DOUBLE_EQ(floor(i), m.Call(i)); }
 }
-
 
 TEST(RunFloat64RoundDown2) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -6516,7 +6311,6 @@ TEST(RunFloat64RoundDown2) {
   }
 }
 
-
 TEST(RunFloat32RoundUp) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
   if (!m.machine()->Float32RoundUp().IsSupported()) return;
@@ -6524,7 +6318,6 @@ TEST(RunFloat32RoundUp) {
 
   FOR_FLOAT32_INPUTS(i) { CHECK_FLOAT_EQ(ceilf(i), m.Call(i)); }
 }
-
 
 TEST(RunFloat64RoundUp) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -6534,7 +6327,6 @@ TEST(RunFloat64RoundUp) {
   FOR_FLOAT64_INPUTS(i) { CHECK_DOUBLE_EQ(ceil(i), m.Call(i)); }
 }
 
-
 TEST(RunFloat32RoundTiesEven) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
   if (!m.machine()->Float32RoundTiesEven().IsSupported()) return;
@@ -6543,7 +6335,6 @@ TEST(RunFloat32RoundTiesEven) {
   FOR_FLOAT32_INPUTS(i) { CHECK_FLOAT_EQ(nearbyint(i), m.Call(i)); }
 }
 
-
 TEST(RunFloat64RoundTiesEven) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
   if (!m.machine()->Float64RoundTiesEven().IsSupported()) return;
@@ -6551,7 +6342,6 @@ TEST(RunFloat64RoundTiesEven) {
 
   FOR_FLOAT64_INPUTS(i) { CHECK_DOUBLE_EQ(nearbyint(i), m.Call(i)); }
 }
-
 
 TEST(RunFloat32RoundTruncate) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Float32());
@@ -6562,7 +6352,6 @@ TEST(RunFloat32RoundTruncate) {
   FOR_FLOAT32_INPUTS(i) { CHECK_FLOAT_EQ(truncf(i), m.Call(i)); }
 }
 
-
 TEST(RunFloat64RoundTruncate) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
   if (!m.machine()->Float64RoundTruncate().IsSupported()) return;
@@ -6571,7 +6360,6 @@ TEST(RunFloat64RoundTruncate) {
     CHECK_EQ(trunc(kValues[i]), m.Call(kValues[i]));
   }
 }
-
 
 TEST(RunFloat64RoundTiesAway) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Float64());
@@ -6582,7 +6370,6 @@ TEST(RunFloat64RoundTiesAway) {
   }
 }
 
-
 #if !USE_SIMULATOR
 
 namespace {
@@ -6590,7 +6377,6 @@ namespace {
 int32_t const kMagicFoo0 = 0xDEADBEEF;
 
 int32_t foo0() { return kMagicFoo0; }
-
 
 int32_t foo1(int32_t x) { return x; }
 
@@ -6608,7 +6394,6 @@ uint32_t foo9(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e,
 
 }  // namespace
 
-
 TEST(RunCallCFunction0) {
   auto* foo0_ptr = &foo0;
   RawMachineAssemblerTester<int32_t> m;
@@ -6616,7 +6401,6 @@ TEST(RunCallCFunction0) {
   m.Return(m.CallCFunction(function, MachineType::Int32()));
   CHECK_EQ(kMagicFoo0, m.Call());
 }
-
 
 TEST(RunCallCFunction1) {
   auto* foo1_ptr = &foo1;
@@ -6630,7 +6414,6 @@ TEST(RunCallCFunction1) {
     CHECK_EQ(expected, m.Call(expected));
   }
 }
-
 
 TEST(RunCallCFunction2) {
   auto* foo2_ptr = &foo2;
@@ -6650,21 +6433,20 @@ TEST(RunCallCFunction2) {
   }
 }
 
-
 TEST(RunCallCFunction8) {
   auto* foo8_ptr = &foo8;
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
   Node* function = m.LoadFromPointer(&foo8_ptr, MachineType::Pointer());
   Node* param = m.Parameter(0);
   m.Return(m.CallCFunction(function, MachineType::Int32(),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param),
-      std::make_pair(MachineType::Int32(), param)));
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param),
+                           std::make_pair(MachineType::Int32(), param)));
   FOR_INT32_INPUTS(i) {
     int32_t const x = i;
     CHECK_EQ(base::MulWithWraparound(x, 8), m.Call(x));
@@ -7045,14 +6827,12 @@ TEST(RunBitcastInt64ToFloat64) {
   }
 }
 
-
 TEST(RunBitcastFloat64ToInt64) {
   BufferedRawMachineAssemblerTester<int64_t> m(MachineType::Float64());
 
   m.Return(m.BitcastFloat64ToInt64(m.Parameter(0)));
   FOR_FLOAT64_INPUTS(i) { CHECK_EQ(base::bit_cast<int64_t>(i), m.Call(i)); }
 }
-
 
 TEST(RunTryTruncateFloat32ToInt64WithoutCheck) {
   BufferedRawMachineAssemblerTester<int64_t> m(MachineType::Float32());
@@ -7066,7 +6846,6 @@ TEST(RunTryTruncateFloat32ToInt64WithoutCheck) {
     }
   }
 }
-
 
 TEST(RunTryTruncateFloat32ToInt64WithCheck) {
   int64_t success = 0;
@@ -7089,7 +6868,6 @@ TEST(RunTryTruncateFloat32ToInt64WithCheck) {
   }
 }
 
-
 TEST(RunTryTruncateFloat64ToInt64WithoutCheck) {
   BufferedRawMachineAssemblerTester<int64_t> m(MachineType::Float64());
   m.Return(m.TryTruncateFloat64ToInt64(m.Parameter(0)));
@@ -7101,7 +6879,6 @@ TEST(RunTryTruncateFloat64ToInt64WithoutCheck) {
     }
   }
 }
-
 
 TEST(RunTryTruncateFloat64ToInt64WithCheck) {
   int64_t success = 0;
@@ -7125,7 +6902,6 @@ TEST(RunTryTruncateFloat64ToInt64WithCheck) {
   }
 }
 
-
 TEST(RunTryTruncateFloat32ToUint64WithoutCheck) {
   BufferedRawMachineAssemblerTester<uint64_t> m(MachineType::Float32());
   m.Return(m.TryTruncateFloat32ToUint64(m.Parameter(0)));
@@ -7139,7 +6915,6 @@ TEST(RunTryTruncateFloat32ToUint64WithoutCheck) {
     }
   }
 }
-
 
 TEST(RunTryTruncateFloat32ToUint64WithCheck) {
   int64_t success = 0;
@@ -7162,7 +6937,6 @@ TEST(RunTryTruncateFloat32ToUint64WithCheck) {
   }
 }
 
-
 TEST(RunTryTruncateFloat64ToUint64WithoutCheck) {
   BufferedRawMachineAssemblerTester<uint64_t> m(MachineType::Float64());
   m.Return(m.TryTruncateFloat64ToUint64(m.Parameter(0)));
@@ -7175,7 +6949,6 @@ TEST(RunTryTruncateFloat64ToUint64WithoutCheck) {
     }
   }
 }
-
 
 TEST(RunTryTruncateFloat64ToUint64WithCheck) {
   int64_t success = 0;
@@ -7198,20 +6971,17 @@ TEST(RunTryTruncateFloat64ToUint64WithCheck) {
   }
 }
 
-
 TEST(RunRoundInt64ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Int64());
   m.Return(m.RoundInt64ToFloat32(m.Parameter(0)));
   FOR_INT64_INPUTS(i) { CHECK_EQ(static_cast<float>(i), m.Call(i)); }
 }
 
-
 TEST(RunRoundInt64ToFloat64) {
   BufferedRawMachineAssemblerTester<double> m(MachineType::Int64());
   m.Return(m.RoundInt64ToFloat64(m.Parameter(0)));
   FOR_INT64_INPUTS(i) { CHECK_EQ(static_cast<double>(i), m.Call(i)); }
 }
-
 
 TEST(RunRoundUint64ToFloat64) {
   struct {
@@ -7301,7 +7071,6 @@ TEST(RunRoundUint64ToFloat64) {
              m.Call(values[i].input));
   }
 }
-
 
 TEST(RunRoundUint64ToFloat32) {
   struct {
@@ -7393,9 +7162,7 @@ TEST(RunRoundUint64ToFloat32) {
   }
 }
 
-
 #endif
-
 
 TEST(RunBitcastFloat32ToInt32) {
   float input = 32.25;
@@ -7409,7 +7176,6 @@ TEST(RunBitcastFloat32ToInt32) {
   }
 }
 
-
 TEST(RunRoundInt32ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Int32());
   m.Return(m.RoundInt32ToFloat32(m.Parameter(0)));
@@ -7419,7 +7185,6 @@ TEST(RunRoundInt32ToFloat32) {
   }
 }
 
-
 TEST(RunRoundUint32ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Uint32());
   m.Return(m.RoundUint32ToFloat32(m.Parameter(0)));
@@ -7428,7 +7193,6 @@ TEST(RunRoundUint32ToFloat32) {
     CHECK_EQ(expected, m.Call(i));
   }
 }
-
 
 TEST(RunBitcastInt32ToFloat32) {
   int32_t input = 1;
@@ -7445,7 +7209,6 @@ TEST(RunBitcastInt32ToFloat32) {
     CHECK_EQ(expected.get_bits(), output.get_bits());
   }
 }
-
 
 TEST(RunComputedCodeObject) {
   RawMachineAssemblerTester<int32_t> a;

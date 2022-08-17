@@ -11,8 +11,8 @@
 #include "src/wasm/code-space-access.h"
 #include "src/wasm/wasm-opcodes-inl.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/value-helper.h"
 #include "test/cctest/wasm/wasm-run-utils.h"
+#include "test/common/value-helper.h"
 #include "test/common/wasm/test-signatures.h"
 #include "test/common/wasm/wasm-macro-gen.h"
 
@@ -379,7 +379,6 @@ WASM_EXEC_TEST(I32Eqz) {
   TestInt32Unop(execution_tier, kExprI32Eqz, 0, 8888888);
   TestInt32Unop(execution_tier, kExprI32Eqz, 1, 0);
 }
-
 
 WASM_EXEC_TEST(Int32DivS_trap) {
   WasmRunner<int32_t, int32_t, int32_t> r(execution_tier);
@@ -1175,8 +1174,9 @@ WASM_EXEC_TEST(LoadStoreLoad) {
   int32_t* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
 
-  BUILD(r, WASM_STORE_MEM(MachineType::Int32(), WASM_ZERO,
-                          WASM_LOAD_MEM(MachineType::Int32(), WASM_ZERO)),
+  BUILD(r,
+        WASM_STORE_MEM(MachineType::Int32(), WASM_ZERO,
+                       WASM_LOAD_MEM(MachineType::Int32(), WASM_ZERO)),
         WASM_LOAD_MEM(MachineType::Int32(), WASM_ZERO));
 
   FOR_INT32_INPUTS(i) {
@@ -2419,12 +2419,13 @@ WASM_EXEC_TEST(Call_Float64Sub) {
   double* memory =
       r.builder().AddMemoryElems<double>(kWasmPageSize / sizeof(double));
 
-  BUILD(r, WASM_STORE_MEM(
-               MachineType::Float64(), WASM_ZERO,
-               WASM_F64_SUB(
-                   WASM_LOAD_MEM(MachineType::Float64(), WASM_ZERO),
-                   WASM_LOAD_MEM(MachineType::Float64(), WASM_I32V_1(8)))),
-        WASM_I32V_2(107));
+  BUILD(
+      r,
+      WASM_STORE_MEM(
+          MachineType::Float64(), WASM_ZERO,
+          WASM_F64_SUB(WASM_LOAD_MEM(MachineType::Float64(), WASM_ZERO),
+                       WASM_LOAD_MEM(MachineType::Float64(), WASM_I32V_1(8)))),
+      WASM_I32V_2(107));
 
   FOR_FLOAT64_INPUTS(i) {
     FOR_FLOAT64_INPUTS(j) {
@@ -3365,12 +3366,10 @@ WASM_EXEC_TEST(I32SConvertSatF32) {
   BUILD(r, WASM_I32_SCONVERT_SAT_F32(WASM_LOCAL_GET(0)));
 
   FOR_FLOAT32_INPUTS(i) {
-    int32_t expected =
-        is_inbounds<int32_t>(i)
-            ? static_cast<int32_t>(i)
-            : std::isnan(i) ? 0
-                            : i < 0.0 ? std::numeric_limits<int32_t>::min()
-                                      : std::numeric_limits<int32_t>::max();
+    int32_t expected = is_inbounds<int32_t>(i) ? static_cast<int32_t>(i)
+                       : std::isnan(i)         ? 0
+                       : i < 0.0 ? std::numeric_limits<int32_t>::min()
+                                 : std::numeric_limits<int32_t>::max();
     int32_t found = r.Call(i);
     CHECK_EQ(expected, found);
   }
@@ -3393,12 +3392,10 @@ WASM_EXEC_TEST(I32SConvertSatF64) {
   WasmRunner<int32_t, double> r(execution_tier);
   BUILD(r, WASM_I32_SCONVERT_SAT_F64(WASM_LOCAL_GET(0)));
   FOR_FLOAT64_INPUTS(i) {
-    int32_t expected =
-        is_inbounds<int32_t>(i)
-            ? static_cast<int32_t>(i)
-            : std::isnan(i) ? 0
-                            : i < 0.0 ? std::numeric_limits<int32_t>::min()
-                                      : std::numeric_limits<int32_t>::max();
+    int32_t expected = is_inbounds<int32_t>(i) ? static_cast<int32_t>(i)
+                       : std::isnan(i)         ? 0
+                       : i < 0.0 ? std::numeric_limits<int32_t>::min()
+                                 : std::numeric_limits<int32_t>::max();
     int32_t found = r.Call(i);
     CHECK_EQ(expected, found);
   }
@@ -3420,12 +3417,10 @@ WASM_EXEC_TEST(I32UConvertSatF32) {
   WasmRunner<uint32_t, float> r(execution_tier);
   BUILD(r, WASM_I32_UCONVERT_SAT_F32(WASM_LOCAL_GET(0)));
   FOR_FLOAT32_INPUTS(i) {
-    int32_t expected =
-        is_inbounds<uint32_t>(i)
-            ? static_cast<uint32_t>(i)
-            : std::isnan(i) ? 0
-                            : i < 0.0 ? std::numeric_limits<uint32_t>::min()
-                                      : std::numeric_limits<uint32_t>::max();
+    int32_t expected = is_inbounds<uint32_t>(i) ? static_cast<uint32_t>(i)
+                       : std::isnan(i)          ? 0
+                       : i < 0.0 ? std::numeric_limits<uint32_t>::min()
+                                 : std::numeric_limits<uint32_t>::max();
     int32_t found = r.Call(i);
     CHECK_EQ(expected, found);
   }
@@ -3447,12 +3442,10 @@ WASM_EXEC_TEST(I32UConvertSatF64) {
   WasmRunner<uint32_t, double> r(execution_tier);
   BUILD(r, WASM_I32_UCONVERT_SAT_F64(WASM_LOCAL_GET(0)));
   FOR_FLOAT64_INPUTS(i) {
-    int32_t expected =
-        is_inbounds<uint32_t>(i)
-            ? static_cast<uint32_t>(i)
-            : std::isnan(i) ? 0
-                            : i < 0.0 ? std::numeric_limits<uint32_t>::min()
-                                      : std::numeric_limits<uint32_t>::max();
+    int32_t expected = is_inbounds<uint32_t>(i) ? static_cast<uint32_t>(i)
+                       : std::isnan(i)          ? 0
+                       : i < 0.0 ? std::numeric_limits<uint32_t>::min()
+                                 : std::numeric_limits<uint32_t>::max();
     int32_t found = r.Call(i);
     CHECK_EQ(expected, found);
   }
@@ -3722,9 +3715,9 @@ void BinOpOnDifferentRegisters(
           for (ctype rhs_value : inputs) {
             if (lhs == rhs) lhs_value = rhs_value;
             for (int i = 0; i < num_locals; ++i) {
-              ctype value =
-                  i == lhs ? lhs_value
-                           : i == rhs ? rhs_value : static_cast<ctype>(i + 47);
+              ctype value = i == lhs   ? lhs_value
+                            : i == rhs ? rhs_value
+                                       : static_cast<ctype>(i + 47);
               WriteLittleEndianValue<ctype>(&memory[i], value);
             }
             bool trap = false;
@@ -3736,9 +3729,9 @@ void BinOpOnDifferentRegisters(
             CHECK_EQ(0, r.Call());
             CHECK_EQ(expect, ReadLittleEndianValue<ctype>(&memory[0]));
             for (int i = 0; i < num_locals; ++i) {
-              ctype value =
-                  i == lhs ? lhs_value
-                           : i == rhs ? rhs_value : static_cast<ctype>(i + 47);
+              ctype value = i == lhs   ? lhs_value
+                            : i == rhs ? rhs_value
+                                       : static_cast<ctype>(i + 47);
               CHECK_EQ(value, ReadLittleEndianValue<ctype>(&memory[i + 1]));
             }
           }
@@ -3988,6 +3981,6 @@ TEST(Regression_1185323_1185492) {
 #undef RET_I8
 
 }  // namespace test_run_wasm
-}  // namespace wasm
+}  // namespace v8
 }  // namespace internal
 }  // namespace v8

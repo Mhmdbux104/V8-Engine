@@ -6,7 +6,7 @@
 #include "src/codegen/external-reference.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-external-refs.h"
