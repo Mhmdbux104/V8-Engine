@@ -70,6 +70,24 @@
       "parentUuid": "15d929c8_5367af79",
       "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eda5958_49ddb44d",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T16:28:47Z",
+      "side": 0,
+      "message": "Thanks that sounds reasonable. Indeed the operator| approach only makes sense if we usually don\u0027t OR different enums.",
+      "parentUuid": "c62a32c1_34787d95",
+      "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
