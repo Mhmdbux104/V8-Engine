@@ -1418,11 +1418,6 @@ int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
     return UCollationResult::UCOL_EQUAL;
   }
 
-  // Early return for empty strings.
-  if (string1->length() == 0 || string2->length() == 0) {
-    return ToUCollationResult(string1->length() - string2->length());
-  }
-
   string1 = String::Flatten(isolate, string1);
   string2 = String::Flatten(isolate, string2);
 
