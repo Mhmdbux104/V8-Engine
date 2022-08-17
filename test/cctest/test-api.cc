@@ -3011,12 +3011,13 @@ THREADED_TEST(GlobalObjectHasRealIndexedProperty) {
   CHECK(global->HasRealIndexedProperty(env.local(), 0).FromJust());
 }
 
-static void CheckAlignedPointerInInternalField(Local<v8::Object> obj,
+static void CheckAlignedPointerInInternalField(v8::Isolate* isolate,
+                                               Local<v8::Object> obj,
                                                void* value) {
   CHECK(HAS_SMI_TAG(reinterpret_cast<i::Address>(value)));
-  obj->SetAlignedPointerInInternalField(0, value);
+  obj->SetAlignedPointerInInternalField(isolate, 0, value);
   CcTest::CollectAllGarbage();
-  CHECK_EQ(value, obj->GetAlignedPointerFromInternalField(0));
+  CHECK_EQ(value, obj->GetAlignedPointerFromInternalField(isolate, 0));
 }
 
 THREADED_TEST(InternalFieldsAlignedPointers) {
@@ -3033,23 +3034,24 @@ THREADED_TEST(InternalFieldsAlignedPointers) {
                               .ToLocalChecked();
   CHECK_EQ(1, obj->InternalFieldCount());
 
-  CheckAlignedPointerInInternalField(obj, nullptr);
+  CheckAlignedPointerInInternalField(isolate, obj, nullptr);
 
   int* heap_allocated = new int[100];
-  CheckAlignedPointerInInternalField(obj, heap_allocated);
+  CheckAlignedPointerInInternalField(isolate, obj, heap_allocated);
   delete[] heap_allocated;
 
   int stack_allocated[100];
-  CheckAlignedPointerInInternalField(obj, stack_allocated);
+  CheckAlignedPointerInInternalField(isolate, obj, stack_allocated);
 
   // The aligned pointer must have the top bits be zero on 64-bit machines (at
   // least if the sandboxed external pointers are enabled).
   void* huge = reinterpret_cast<void*>(0x0000fffffffffffe);
-  CheckAlignedPointerInInternalField(obj, huge);
+  CheckAlignedPointerInInternalField(isolate, obj, huge);
 
   v8::Global<v8::Object> persistent(isolate, obj);
   CHECK_EQ(1, Object::InternalFieldCount(persistent));
-  CHECK_EQ(huge, Object::GetAlignedPointerFromInternalField(persistent, 0));
+  CHECK_EQ(huge,
+           Object::GetAlignedPointerFromInternalField(isolate, persistent, 0));
 }
 
 THREADED_TEST(SetAlignedPointerInInternalFields) {
@@ -3071,33 +3073,37 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
   int indices[] = {0, 1};
   void* values[] = {heap_allocated_1, heap_allocated_2};
 
-  obj->SetAlignedPointerInInternalFields(2, indices, values);
+  obj->SetAlignedPointerInInternalFields(isolate, 2, indices, values);
   CcTest::CollectAllGarbage();
   {
     v8::SealHandleScope no_handle_leak(isolate);
-    CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(0));
-    CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(1));
+    CHECK_EQ(heap_allocated_1,
+             obj->GetAlignedPointerFromInternalField(isolate, 0));
+    CHECK_EQ(heap_allocated_2,
+             obj->GetAlignedPointerFromInternalField(isolate, 1));
   }
 
   indices[0] = 1;
   indices[1] = 0;
-  obj->SetAlignedPointerInInternalFields(2, indices, values);
+  obj->SetAlignedPointerInInternalFields(isolate, 2, indices, values);
   CcTest::CollectAllGarbage();
-  CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(0));
-  CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(1));
+  CHECK_EQ(heap_allocated_2,
+           obj->GetAlignedPointerFromInternalField(isolate, 0));
+  CHECK_EQ(heap_allocated_1,
+           obj->GetAlignedPointerFromInternalField(isolate, 1));
 
   delete[] heap_allocated_1;
   delete[] heap_allocated_2;
 }
 
-static void CheckAlignedPointerInEmbedderData(LocalContext* env, int index,
+static void CheckAlignedPointerInEmbedderData(LocalContext* env,
+                                              v8::Isolate* isolate, int index,
                                               void* value) {
   CHECK_EQ(0, static_cast<int>(reinterpret_cast<uintptr_t>(value) & 0x1));
-  (*env)->SetAlignedPointerInEmbedderData(index, value);
+  (*env)->SetAlignedPointerInEmbedderData(isolate, index, value);
   CcTest::CollectAllGarbage();
-  CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(index));
+  CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(isolate, index));
 }
-
 
 static void* AlignedTestPointer(int i) {
   return reinterpret_cast<void*>(i * 1234);
@@ -3106,34 +3112,36 @@ static void* AlignedTestPointer(int i) {
 
 THREADED_TEST(EmbedderDataAlignedPointers) {
   LocalContext env;
-  v8::HandleScope scope(env->GetIsolate());
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
 
-  CheckAlignedPointerInEmbedderData(&env, 0, nullptr);
+  CheckAlignedPointerInEmbedderData(&env, isolate, 0, nullptr);
   CHECK_EQ(1, (*env)->GetNumberOfEmbedderDataFields());
 
   int* heap_allocated = new int[100];
-  CheckAlignedPointerInEmbedderData(&env, 1, heap_allocated);
+  CheckAlignedPointerInEmbedderData(&env, isolate, 1, heap_allocated);
   CHECK_EQ(2, (*env)->GetNumberOfEmbedderDataFields());
   delete[] heap_allocated;
 
   int stack_allocated[100];
-  CheckAlignedPointerInEmbedderData(&env, 2, stack_allocated);
+  CheckAlignedPointerInEmbedderData(&env, isolate, 2, stack_allocated);
   CHECK_EQ(3, (*env)->GetNumberOfEmbedderDataFields());
 
   // The aligned pointer must have the top bits be zero on 64-bit machines (at
   // least if the sandboxed external pointers are enabled).
   void* huge = reinterpret_cast<void*>(0x0000fffffffffffe);
-  CheckAlignedPointerInEmbedderData(&env, 3, huge);
+  CheckAlignedPointerInEmbedderData(&env, isolate, 3, huge);
   CHECK_EQ(4, (*env)->GetNumberOfEmbedderDataFields());
 
   // Test growing of the embedder data's backing store.
   for (int i = 0; i < 100; i++) {
-    env->SetAlignedPointerInEmbedderData(i, AlignedTestPointer(i));
+    env->SetAlignedPointerInEmbedderData(isolate, i, AlignedTestPointer(i));
   }
   CcTest::CollectAllGarbage();
   for (int i = 0; i < 100; i++) {
-    v8::SealHandleScope no_handle_leak(env->GetIsolate());
-    CHECK_EQ(AlignedTestPointer(i), env->GetAlignedPointerFromEmbedderData(i));
+    v8::SealHandleScope no_handle_leak(isolate);
+    CHECK_EQ(AlignedTestPointer(i),
+             env->GetAlignedPointerFromEmbedderData(isolate, i));
   }
 }
 
@@ -4258,7 +4266,7 @@ Local<v8::Object> NewObjectForIntKey(
     int key) {
   auto local = Local<v8::ObjectTemplate>::New(isolate, templ);
   auto obj = local->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key));
+  obj->SetAlignedPointerInInternalField(isolate, 0, IntKeyToVoidPointer(key));
   return obj;
 }
 
@@ -4291,7 +4299,7 @@ class PhantomStdMapTraits : public v8::StdMapTraits<K, V> {
   static void DisposeCallbackData(WeakCallbackDataType* data) { delete data; }
   static void Dispose(v8::Isolate* isolate, v8::Global<V> value, K key) {
     CHECK_EQ(IntKeyToVoidPointer(key),
-             v8::Object::GetAlignedPointerFromInternalField(value, 0));
+             v8::Object::GetAlignedPointerFromInternalField(isolate, value, 0));
   }
   static void OnWeakCallback(
       const v8::WeakCallbackInfo<WeakCallbackDataType>&) {}
@@ -7730,13 +7738,14 @@ void InternalFieldCallback(bool global_gc) {
     t1 = new Trivial(42);
     t2 = new Trivial2(103, 9);
 
-    obj->SetAlignedPointerInInternalField(0, t1);
-    t1 = reinterpret_cast<Trivial*>(obj->GetAlignedPointerFromInternalField(0));
+    obj->SetAlignedPointerInInternalField(isolate, 0, t1);
+    t1 = reinterpret_cast<Trivial*>(
+        obj->GetAlignedPointerFromInternalField(isolate, 0));
     CHECK_EQ(42, t1->x());
 
-    obj->SetAlignedPointerInInternalField(1, t2);
-    t2 =
-        reinterpret_cast<Trivial2*>(obj->GetAlignedPointerFromInternalField(1));
+    obj->SetAlignedPointerInInternalField(isolate, 1, t2);
+    t2 = reinterpret_cast<Trivial2*>(
+        obj->GetAlignedPointerFromInternalField(isolate, 1));
     CHECK_EQ(103, t2->x());
 
     handle.SetWeak<v8::Persistent<v8::Object>>(
@@ -27721,8 +27730,8 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
       options.fallback = true;
       return;
     }
-    ApiNumberChecker<T>* receiver_ptr =
-        GetInternalField<ApiNumberChecker<T>>(receiver_obj);
+    ApiNumberChecker<T>* receiver_ptr = GetInternalField<ApiNumberChecker<T>>(
+        receiver->GetIsolate(), receiver_obj);
     receiver_ptr->SetCallFast();
     receiver_ptr->fast_value_ = argument;
     if (receiver_ptr->write_to_fallback_ == FallbackPolicy::kRequestFallback) {
@@ -27742,7 +27751,7 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
       return;
     }
     ApiNumberChecker<T>* checker =
-        GetInternalField<ApiNumberChecker<T>>(receiver);
+        GetInternalField<ApiNumberChecker<T>>(info.GetIsolate(), receiver);
     CHECK_EQ(info.Length(), checker->args_count_);
 
     checker->SetCallSlow();
@@ -27769,7 +27778,8 @@ struct UnexpectedObjectChecker
                            v8::Local<v8::Value> argument,
                            v8::FastApiCallbackOptions& options) {
     UnexpectedObjectChecker* receiver_ptr =
-        GetInternalField<UnexpectedObjectChecker>(*receiver);
+        GetInternalField<UnexpectedObjectChecker>(receiver->GetIsolate(),
+                                                  *receiver);
     receiver_ptr->SetCallFast();
     if (argument->IsObject()) {
       v8::Object* argument_obj = v8::Object::Cast(*argument);
@@ -27780,7 +27790,8 @@ struct UnexpectedObjectChecker
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Object* receiver_obj = v8::Object::Cast(*info.Holder());
     UnexpectedObjectChecker* receiver_ptr =
-        GetInternalField<UnexpectedObjectChecker>(receiver_obj);
+        GetInternalField<UnexpectedObjectChecker>(info.GetIsolate(),
+                                                  receiver_obj);
     receiver_ptr->SetCallSlow();
     if (info[0]->IsObject()) {
       v8::Object* argument_obj = v8::Object::Cast(*info[0]);
@@ -27802,11 +27813,12 @@ struct ApiObjectChecker
                            v8::Local<v8::Value> argument,
                            v8::FastApiCallbackOptions& options) {
     ApiObjectChecker* receiver_ptr =
-        GetInternalField<ApiObjectChecker>(*receiver);
+        GetInternalField<ApiObjectChecker>(receiver->GetIsolate(), *receiver);
     receiver_ptr->SetCallFast();
 
     v8::Object* argument_obj = v8::Object::Cast(*argument);
-    EmbedderType* argument_ptr = GetInternalField<EmbedderType>(argument_obj);
+    EmbedderType* argument_ptr =
+        GetInternalField<EmbedderType>(receiver->GetIsolate(), argument_obj);
     CHECK(receiver_ptr->ctor_->IsLeafTemplateForApiObject(argument));
 
     argument_ptr->data = receiver_ptr->initial_data_;
@@ -27814,7 +27826,7 @@ struct ApiObjectChecker
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Object* receiver_obj = v8::Object::Cast(*info.Holder());
     ApiObjectChecker* receiver_ptr =
-        GetInternalField<ApiObjectChecker>(receiver_obj);
+        GetInternalField<ApiObjectChecker>(info.GetIsolate(), receiver_obj);
     receiver_ptr->SetCallSlow();
 
     CHECK(info[0]->IsObject());
@@ -27873,7 +27885,7 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
 
   v8::Local<v8::Object> object =
       object_template->NewInstance(env->local()).ToLocalChecked();
-  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
+  object->SetAlignedPointerInInternalField(isolate, kV8WrapperObjectIndex,
                                            reinterpret_cast<void*>(checker));
 
   CHECK((*env)
@@ -27994,7 +28006,7 @@ void CheckApiObjectArg() {
   v8::Local<v8::Object> api_obj =
       api_obj_template->NewInstance(env.local()).ToLocalChecked();
   api_obj->SetAlignedPointerInInternalField(
-      kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj));
+      isolate, kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj));
   CHECK(env->Global()
             ->Set(env.local(), v8_str("api_object"), api_obj)
             .FromJust());
@@ -28065,7 +28077,8 @@ struct ReturnValueChecker : BasicApiChecker<T, ReturnValueChecker<T>, T> {
   static T FastCallback(v8::Local<v8::Object> receiver, T arg,
                         v8::FastApiCallbackOptions& options) {
     ReturnValueChecker<T>* receiver_ptr =
-        GetInternalField<ReturnValueChecker<T>>(*receiver);
+        GetInternalField<ReturnValueChecker<T>>(receiver->GetIsolate(),
+                                                *receiver);
     receiver_ptr->SetCallFast();
     return arg;
   }
@@ -28073,7 +28086,8 @@ struct ReturnValueChecker : BasicApiChecker<T, ReturnValueChecker<T>, T> {
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Object* receiver_obj = v8::Object::Cast(*info.Holder());
     ReturnValueChecker<T>* receiver_ptr =
-        GetInternalField<ReturnValueChecker<T>>(receiver_obj);
+        GetInternalField<ReturnValueChecker<T>>(info.GetIsolate(),
+                                                receiver_obj);
     receiver_ptr->SetCallSlow();
     info.GetReturnValue().Set(info[0]);
   }
@@ -28780,7 +28794,8 @@ TEST(FastApiCalls) {
 
 #ifndef V8_LITE_MODE
 namespace {
-static Trivial* UnwrapTrivialObject(Local<Object> object) {
+static Trivial* UnwrapTrivialObject(v8::Isolate* isolate,
+                                    Local<Object> object) {
   i::Address addr = *reinterpret_cast<i::Address*>(*object);
   auto instance_type = i::Internals::GetInstanceType(addr);
   bool is_valid =
@@ -28790,15 +28805,16 @@ static Trivial* UnwrapTrivialObject(Local<Object> object) {
   if (!is_valid) {
     return nullptr;
   }
-  Trivial* wrapped = static_cast<Trivial*>(
-      object->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+  Trivial* wrapped =
+      static_cast<Trivial*>(object->GetAlignedPointerFromInternalField(
+          isolate, kV8WrapperObjectIndex));
   CHECK_NOT_NULL(wrapped);
   return wrapped;
 }
 
 void FastCallback1TypedArray(v8::Local<v8::Object> receiver, int arg0,
                              const v8::FastApiTypedArray<int32_t>& arg1) {
-  Trivial* self = UnwrapTrivialObject(receiver);
+  Trivial* self = UnwrapTrivialObject(receiver->GetIsolate(), receiver);
   CHECK_NOT_NULL(self);
   CHECK_EQ(arg0, arg1.length());
   self->set_x(arg0);
@@ -28806,7 +28822,7 @@ void FastCallback1TypedArray(v8::Local<v8::Object> receiver, int arg0,
 
 void FastCallback2JSArray(v8::Local<v8::Object> receiver, int arg0,
                           v8::Local<v8::Array> arg1) {
-  Trivial* self = UnwrapTrivialObject(receiver);
+  Trivial* self = UnwrapTrivialObject(receiver->GetIsolate(), receiver);
   CHECK_NOT_NULL(self);
   CHECK_EQ(arg0, arg1->Length());
   self->set_x(arg0);
@@ -28823,7 +28839,7 @@ void FastCallback5DifferentArity(v8::Local<v8::Object> receiver, int arg0,
 
 void SequenceSlowCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
-  Trivial* self = UnwrapTrivialObject(args.This());
+  Trivial* self = UnwrapTrivialObject(args.GetIsolate(), args.This());
   if (!self) {
     isolate->ThrowError("This method is not defined on the given receiver.");
     return;
@@ -28896,7 +28912,8 @@ TEST(FastApiSequenceOverloads) {
   std::unique_ptr<Trivial> rcv(new Trivial(42));
   v8::Local<v8::Object> object =
       object_template->NewInstance(env.local()).ToLocalChecked();
-  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex, rcv.get());
+  object->SetAlignedPointerInInternalField(isolate, kV8WrapperObjectIndex,
+                                           rcv.get());
 
   CHECK(
       (env)->Global()->Set(env.local(), v8_str("receiver"), object).FromJust());

@@ -5323,17 +5323,15 @@ Local<Object> BuildWrappedObject(v8::Isolate* isolate, T* data) {
   templ->SetInternalFieldCount(1);
   auto instance =
       templ->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  instance->SetAlignedPointerInInternalField(0, data);
+  instance->SetAlignedPointerInInternalField(isolate, 0, data);
   return instance;
 }
 
-
 template <typename T>
-T* GetWrappedObject(Local<Value> data) {
+T* GetWrappedObject(v8::Isolate* isolate, Local<Value> data) {
   return reinterpret_cast<T*>(
-      Object::Cast(*data)->GetAlignedPointerFromInternalField(0));
+      Object::Cast(*data)->GetAlignedPointerFromInternalField(isolate, 0));
 }
-
 
 struct AccessCheckData {
   int count;
@@ -5358,7 +5356,8 @@ struct ShouldInterceptData {
 void ShouldNamedInterceptor(Local<Name> name,
                             const v8::PropertyCallbackInfo<Value>& info) {
   CheckReturnValue(info, FUNCTION_ADDR(ShouldNamedInterceptor));
-  auto data = GetWrappedObject<ShouldInterceptData>(info.Data());
+  auto data =
+      GetWrappedObject<ShouldInterceptData>(info.GetIsolate(), info.Data());
   if (!data->should_intercept) return;
   // Side effects are allowed only when the property is present or throws.
   ApiTestFuzzer::Fuzz();
@@ -5368,7 +5367,8 @@ void ShouldNamedInterceptor(Local<Name> name,
 void ShouldIndexedInterceptor(uint32_t,
                               const v8::PropertyCallbackInfo<Value>& info) {
   CheckReturnValue(info, FUNCTION_ADDR(ShouldIndexedInterceptor));
-  auto data = GetWrappedObject<ShouldInterceptData>(info.Data());
+  auto data =
+      GetWrappedObject<ShouldInterceptData>(info.GetIsolate(), info.Data());
   if (!data->should_intercept) return;
   // Side effects are allowed only when the property is present or throws.
   ApiTestFuzzer::Fuzz();

@@ -4379,7 +4379,7 @@ struct FastApiReceiver {
       return;
     }
     FastApiReceiver* receiver_ptr =
-        GetInternalField<FastApiReceiver>(*receiver);
+        GetInternalField<FastApiReceiver>(receiver->GetIsolate(), *receiver);
 
     receiver_ptr->result_ |= ApiCheckerResult::kFastCalled;
 
@@ -4395,7 +4395,8 @@ struct FastApiReceiver {
       info.GetIsolate()->ThrowError("Called with a non-object.");
       return;
     }
-    FastApiReceiver* receiver = GetInternalField<FastApiReceiver>(receiver_obj);
+    FastApiReceiver* receiver =
+        GetInternalField<FastApiReceiver>(info.GetIsolate(), receiver_obj);
 
     receiver->result_ |= ApiCheckerResult::kSlowCalled;
   }
@@ -4492,7 +4493,7 @@ TEST(FastApiCPUProfiler) {
 
   v8::Local<v8::Object> object =
       object_template->NewInstance(env.local()).ToLocalChecked();
-  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
+  object->SetAlignedPointerInInternalField(isolate, kV8WrapperObjectIndex,
                                            reinterpret_cast<void*>(&receiver));
 
   int num_runs_arg = 100;

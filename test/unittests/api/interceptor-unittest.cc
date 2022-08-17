@@ -120,7 +120,8 @@ class InterceptorLoggingTest : public TestWithNativeContext {
   static void LogCallback(const v8::PropertyCallbackInfo<T>& info,
                           const char* callback_name) {
     InterceptorLoggingTest* test = reinterpret_cast<InterceptorLoggingTest*>(
-        info.This()->GetAlignedPointerFromInternalField(kTestIndex));
+        info.This()->GetAlignedPointerFromInternalField(info.GetIsolate(),
+                                                        kTestIndex));
     test->Log(callback_name);
   }
 
@@ -148,7 +149,7 @@ class InterceptorLoggingTest : public TestWithNativeContext {
         IndexedPropertyDefiner, IndexedPropertyDescriptor));
     v8::Local<v8::Object> instance =
         templ->NewInstance(context()).ToLocalChecked();
-    instance->SetAlignedPointerInInternalField(kTestIndex, this);
+    instance->SetAlignedPointerInInternalField(v8_isolate(), kTestIndex, this);
     SetGlobalProperty("obj", instance);
   }
 

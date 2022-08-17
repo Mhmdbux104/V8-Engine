@@ -61,13 +61,13 @@ cppgc::AllocationHandle& UnifiedHeapTest::allocation_handle() {
 v8::Local<v8::Object> WrapperHelper::CreateWrapper(
     v8::Local<v8::Context> context, void* wrappable_type,
     void* wrappable_object, const char* class_name) {
-  v8::EscapableHandleScope scope(context->GetIsolate());
+  v8::Isolate* isolate = context->GetIsolate();
+  v8::EscapableHandleScope scope(isolate);
   v8::Local<v8::FunctionTemplate> function_t =
-      v8::FunctionTemplate::New(context->GetIsolate());
+      v8::FunctionTemplate::New(isolate);
   if (strlen(class_name) != 0) {
     function_t->SetClassName(
-        v8::String::NewFromUtf8(v8::Isolate::GetCurrent(), class_name)
-            .ToLocalChecked());
+        v8::String::NewFromUtf8(isolate, class_name).ToLocalChecked());
   }
   v8::Local<v8::ObjectTemplate> instance_t = function_t->InstanceTemplate();
   instance_t->SetInternalFieldCount(2);
@@ -75,7 +75,7 @@ v8::Local<v8::Object> WrapperHelper::CreateWrapper(
       function_t->GetFunction(context).ToLocalChecked();
   v8::Local<v8::Object> instance =
       function->NewInstance(context).ToLocalChecked();
-  SetWrappableConnection(instance, wrappable_type, wrappable_object);
+  SetWrappableConnection(isolate, instance, wrappable_type, wrappable_object);
   CHECK(!instance.IsEmpty());
   i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
   CHECK_EQ(i::JS_API_OBJECT_TYPE, js_obj->map().instance_type());
@@ -83,20 +83,22 @@ v8::Local<v8::Object> WrapperHelper::CreateWrapper(
 }
 
 // static
-void WrapperHelper::ResetWrappableConnection(v8::Local<v8::Object> api_object) {
-  api_object->SetAlignedPointerInInternalField(kWrappableTypeEmbedderIndex,
-                                               nullptr);
-  api_object->SetAlignedPointerInInternalField(kWrappableInstanceEmbedderIndex,
-                                               nullptr);
+void WrapperHelper::ResetWrappableConnection(v8::Isolate* isolate,
+                                             v8::Local<v8::Object> api_object) {
+  api_object->SetAlignedPointerInInternalField(
+      isolate, kWrappableTypeEmbedderIndex, nullptr);
+  api_object->SetAlignedPointerInInternalField(
+      isolate, kWrappableInstanceEmbedderIndex, nullptr);
 }
 
 // static
-void WrapperHelper::SetWrappableConnection(v8::Local<v8::Object> api_object,
+void WrapperHelper::SetWrappableConnection(v8::Isolate* isolate,
+                                           v8::Local<v8::Object> api_object,
                                            void* type, void* instance) {
-  api_object->SetAlignedPointerInInternalField(kWrappableTypeEmbedderIndex,
-                                               type);
-  api_object->SetAlignedPointerInInternalField(kWrappableInstanceEmbedderIndex,
-                                               instance);
+  api_object->SetAlignedPointerInInternalField(
+      isolate, kWrappableTypeEmbedderIndex, type);
+  api_object->SetAlignedPointerInInternalField(
+      isolate, kWrappableInstanceEmbedderIndex, instance);
 }
 
 }  // namespace internal

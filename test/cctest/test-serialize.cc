@@ -910,13 +910,14 @@ v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
   if (data == reinterpret_cast<void*>(2000)) {
     // Used for SnapshotCreatorTemplates test. We check that none of the fields
     // have been cleared yet.
-    CHECK_NOT_NULL(holder->GetAlignedPointerFromInternalField(1));
+    CHECK_NOT_NULL(
+        holder->GetAlignedPointerFromInternalField(holder->GetIsolate(), 1));
   } else {
     CHECK_EQ(reinterpret_cast<void*>(2016), data);
   }
   if (index != 1) return {nullptr, 0};
   InternalFieldData* embedder_field = static_cast<InternalFieldData*>(
-      holder->GetAlignedPointerFromInternalField(index));
+      holder->GetAlignedPointerFromInternalField(holder->GetIsolate(), index));
   if (embedder_field == nullptr) return {nullptr, 0};
   int size = sizeof(*embedder_field);
   char* payload = new char[size];
@@ -930,13 +931,15 @@ std::vector<InternalFieldData*> deserialized_data;
 void DeserializeInternalFields(v8::Local<v8::Object> holder, int index,
                                v8::StartupData payload, void* data) {
   if (payload.raw_size == 0) {
-    holder->SetAlignedPointerInInternalField(index, nullptr);
+    holder->SetAlignedPointerInInternalField(holder->GetIsolate(), index,
+                                             nullptr);
     return;
   }
   CHECK_EQ(reinterpret_cast<void*>(2017), data);
   InternalFieldData* embedder_field = new InternalFieldData{0};
   memcpy(embedder_field, payload.data, payload.raw_size);
-  holder->SetAlignedPointerInInternalField(index, embedder_field);
+  holder->SetAlignedPointerInInternalField(holder->GetIsolate(), index,
+                                           embedder_field);
   deserialized_data.push_back(embedder_field);
 }
 
@@ -3471,9 +3474,9 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
       a->SetInternalField(0, b);
       b->SetInternalField(0, c);
 
-      a->SetAlignedPointerInInternalField(1, a1);
-      b->SetAlignedPointerInInternalField(1, b1);
-      c->SetAlignedPointerInInternalField(1, c1);
+      a->SetAlignedPointerInInternalField(isolate, 1, a1);
+      b->SetAlignedPointerInInternalField(isolate, 1, b1);
+      c->SetAlignedPointerInInternalField(isolate, 1, c1);
 
       a->SetInternalField(2, resource_external);
       b->SetInternalField(2, field_external);
@@ -3554,16 +3557,16 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
             b->GetInternalField(0)->ToObject(context).ToLocalChecked();
 
         InternalFieldData* a1 = reinterpret_cast<InternalFieldData*>(
-            a->GetAlignedPointerFromInternalField(1));
+            a->GetAlignedPointerFromInternalField(isolate, 1));
         v8::Local<v8::Value> a2 = a->GetInternalField(2);
 
         InternalFieldData* b1 = reinterpret_cast<InternalFieldData*>(
-            b->GetAlignedPointerFromInternalField(1));
+            b->GetAlignedPointerFromInternalField(isolate, 1));
         v8::Local<v8::Value> b2 = b->GetInternalField(2);
 
         v8::Local<v8::Value> c0 = c->GetInternalField(0);
         InternalFieldData* c1 = reinterpret_cast<InternalFieldData*>(
-            c->GetAlignedPointerFromInternalField(1));
+            c->GetAlignedPointerFromInternalField(isolate, 1));
         v8::Local<v8::Value> c2 = c->GetInternalField(2);
 
         CHECK(c0->IsUndefined());

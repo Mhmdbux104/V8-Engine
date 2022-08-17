@@ -63,7 +63,7 @@ class FastCApiObject {
                                    int64_t arg_i64, uint64_t arg_u64,
                                    float arg_f32, double arg_f64,
                                    FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
 
@@ -110,7 +110,7 @@ class FastCApiObject {
     } else {
       // Fuzzing code can call this function from JS; in this case the receiver
       // should be a FastCApiObject.
-      self = UnwrapObject(receiver);
+      self = UnwrapObject(receiver->GetIsolate(), receiver);
       CHECK_NOT_NULL(self);
     }
     self->fast_call_count_++;
@@ -123,7 +123,7 @@ class FastCApiObject {
   static void AddAllSlowCallback(const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -183,7 +183,7 @@ class FastCApiObject {
                                          bool should_fallback,
                                          Local<Array> seq_arg,
                                          FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
 
@@ -220,7 +220,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
 
     HandleScope handle_scope(isolate);
@@ -340,7 +340,7 @@ class FastCApiObject {
       Local<Object> receiver, bool should_fallback,
       const FastApiTypedArray<T>& typed_array_arg,
       FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
     if (should_fallback) {
@@ -358,7 +358,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -439,7 +439,7 @@ class FastCApiObject {
                                      bool should_fallback, int32_t arg_i32,
                                      uint32_t arg_u32,
                                      FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
 
@@ -453,7 +453,7 @@ class FastCApiObject {
   static void Add32BitIntSlowCallback(const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -498,7 +498,7 @@ class FastCApiObject {
       Local<Object> receiver, bool should_fallback, int32_t arg1_i32,
       int32_t arg2_i32, int32_t arg3_i32, uint32_t arg4_u32, uint32_t arg5_u32,
       uint32_t arg6_u32, FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
 
@@ -525,7 +525,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -574,7 +574,7 @@ class FastCApiObject {
                                            int32_t arg_i32, uint32_t arg_u32,
                                            int64_t arg_i64, uint64_t arg_u64,
                                            FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_NOT_NULL(self);
     self->fast_call_count_++;
 
@@ -591,7 +591,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -665,7 +665,7 @@ class FastCApiObject {
   static bool EnforceRangeCompare(Local<Object> receiver, bool in_range,
                                   double real_arg, IntegerT checked_arg,
                                   FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_NOT_NULL(self);
     self->fast_call_count_++;
 
@@ -682,7 +682,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -714,7 +714,7 @@ class FastCApiObject {
                                            bool should_fallback,
                                            v8::Local<v8::Value> arg,
                                            FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(false);
     self->fast_call_count_++;
 
@@ -743,7 +743,7 @@ class FastCApiObject {
       const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -772,7 +772,7 @@ class FastCApiObject {
   static bool TestWasmMemoryFastCallback(Local<Object> receiver,
                                          uint32_t address,
                                          FastApiCallbackOptions& options) {
-    FastCApiObject* self = UnwrapObject(receiver);
+    FastCApiObject* self = UnwrapObject(receiver->GetIsolate(), receiver);
     CHECK_SELF_OR_FALLBACK(false);
     self->fast_call_count_++;
 
@@ -786,7 +786,7 @@ class FastCApiObject {
 
   static void TestWasmMemorySlowCallback(
       const FunctionCallbackInfo<Value>& args) {
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -794,25 +794,25 @@ class FastCApiObject {
   }
 
   static void FastCallCount(const FunctionCallbackInfo<Value>& args) {
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     args.GetReturnValue().Set(
         Number::New(args.GetIsolate(), self->fast_call_count()));
   }
   static void SlowCallCount(const FunctionCallbackInfo<Value>& args) {
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     args.GetReturnValue().Set(
         Number::New(args.GetIsolate(), self->slow_call_count()));
   }
   static void ResetCounts(const FunctionCallbackInfo<Value>& args) {
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     self->reset_counts();
     args.GetReturnValue().Set(Undefined(args.GetIsolate()));
   }
   static void SupportsFPParams(const FunctionCallbackInfo<Value>& args) {
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self = UnwrapObject(args.GetIsolate(), args.This());
     CHECK_SELF_OR_THROW();
     args.GetReturnValue().Set(self->supports_fp_params_);
   }
@@ -834,12 +834,13 @@ class FastCApiObject {
                             i::Internals::kLastJSApiObjectType) ||
             instance_type == i::Internals::kJSSpecialApiObjectType);
   }
-  static FastCApiObject* UnwrapObject(Local<Object> object) {
+  static FastCApiObject* UnwrapObject(Isolate* isolate, Local<Object> object) {
     if (!IsValidApiObject(object)) {
       return nullptr;
     }
     FastCApiObject* wrapped = reinterpret_cast<FastCApiObject*>(
-        object->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+        object->GetAlignedPointerFromInternalField(isolate,
+                                                   kV8WrapperObjectIndex));
     CHECK_NOT_NULL(wrapped);
     return wrapped;
   }
@@ -870,7 +871,7 @@ void CreateFastCAPIObject(const FunctionCallbackInfo<Value>& info) {
   }
   Local<Object> api_object = info.Holder();
   api_object->SetAlignedPointerInInternalField(
-      FastCApiObject::kV8WrapperObjectIndex,
+      info.GetIsolate(), FastCApiObject::kV8WrapperObjectIndex,
       reinterpret_cast<void*>(&kFastCApiObject));
   api_object->SetAccessorProperty(
       String::NewFromUtf8Literal(info.GetIsolate(), "supports_fp_params"),

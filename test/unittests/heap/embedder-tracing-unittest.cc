@@ -254,8 +254,10 @@ v8::Local<v8::Object> ConstructTraceableJSApiObject(
       function_t->GetFunction(context).ToLocalChecked();
   v8::Local<v8::Object> instance =
       function->NewInstance(context).ToLocalChecked();
-  instance->SetAlignedPointerInInternalField(0, first_field);
-  instance->SetAlignedPointerInInternalField(1, second_field);
+  instance->SetAlignedPointerInInternalField(context->GetIsolate(), 0,
+                                             first_field);
+  instance->SetAlignedPointerInInternalField(context->GetIsolate(), 1,
+                                             second_field);
   EXPECT_FALSE(instance.IsEmpty());
   i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
   EXPECT_EQ(i::JS_API_OBJECT_TYPE, js_obj->map().instance_type());
@@ -858,7 +860,7 @@ class EmbedderHeapTracerNoDestructorNonTracingClearing final
     BasicTracedReference<v8::Value>* original_handle =
         reinterpret_cast<BasicTracedReference<v8::Value>*>(
             v8::Object::GetAlignedPointerFromInternalField(
-                handle.As<v8::Object>(), 0));
+                isolate(), handle.As<v8::Object>(), 0));
     original_handle->Reset();
   }
 

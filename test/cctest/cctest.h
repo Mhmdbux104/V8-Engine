@@ -817,10 +817,10 @@ DEFINE_OPERATORS_FOR_FLAGS(ApiCheckerResultFlags)
 bool IsValidUnwrapObject(v8::Object* object);
 
 template <typename T>
-T* GetInternalField(v8::Object* wrapper) {
+T* GetInternalField(v8::Isolate* isolate, v8::Object* wrapper) {
   assert(kV8WrapperObjectIndex < wrapper->InternalFieldCount());
-  return reinterpret_cast<T*>(
-      wrapper->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+  return reinterpret_cast<T*>(wrapper->GetAlignedPointerFromInternalField(
+      isolate, kV8WrapperObjectIndex));
 }
 
 #endif  // ifndef CCTEST_H_
