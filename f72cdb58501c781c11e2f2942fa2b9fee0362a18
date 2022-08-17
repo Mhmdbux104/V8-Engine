@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1521475_f216f1f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T16:07:50Z",
+      "side": 1,
+      "message": "Mostly questions and nits. Another question though: \"The current logic is incorrect on unlock paths as the Isolate that requested the unlock can point its own waiter_queue_node_external_pointer_ to another Isolate\u0027s WaiterQueueNode.\"\nI\u0027m not sure I understand this, how would that happen? Doesn\u0027t each Isolate allocate a new entry in the shared external pointer table the first time it needs a WaiterQueueNode? The Isolate is also outside of the sandbox, so the ExternalPointerHandle can\u0027t be modified by an attacker.",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb10e5f_4c420d36",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5800,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T16:07:50Z",
+      "side": 1,
+      "message": "Now that I think about it, we may need to always do this. If we don\u0027t set the table entry to some new value, it\u0027ll keep its previous content and will continue to look like a free entry (See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.h;l\u003d102). During the next Sweep, it will then be collected by the GC. Maybe we should change ExternalPointerTable::AllocateEntry to require an initial value for the new entry to avoid this type of issue...",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b038c554_2d8852d8",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T16:07:50Z",
+      "side": 1,
+      "message": "Just to double-check my understanding: \"the Isolate\" is the Isolate of the main thread that is currently blocked on that JSSynchronizationPrimitive?",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81899585_45ab6fdf",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T16:07:50Z",
+      "side": 1,
+      "message": "Nit: here and next method: add `// static`?",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f8fda9_3d9a406a",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T16:07:50Z",
+      "side": 1,
+      "message": "What guarantees that we are at the start of the wait queue in this case? Couldn\u0027t we also be somewhere in the middle?",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
