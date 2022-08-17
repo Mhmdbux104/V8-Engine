@@ -207,6 +207,9 @@ class V8_EXPORT Context : public Data {
    * SetAlignedPointerInEmbedderData with the same index. Note that index 0
    * currently has a special meaning for Chrome's debugger.
    */
+  V8_INLINE void* GetAlignedPointerFromEmbedderData(Isolate* isolate,
+                                                    int index);
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
   V8_INLINE void* GetAlignedPointerFromEmbedderData(int index);
 
   /**
@@ -214,7 +217,10 @@ class V8_EXPORT Context : public Data {
    * index, growing the data as needed. Note that index 0 currently has a
    * special meaning for Chrome's debugger.
    */
-  void SetAlignedPointerInEmbedderData(int index, void* value);
+  void SetAlignedPointerInEmbedderData(Isolate* isolate, int index,
+                                       void* value);
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
+  V8_INLINE void SetAlignedPointerInEmbedderData(int index, void* value);
 
   /**
    * Control whether code generation from strings is allowed. Calling
@@ -343,7 +349,7 @@ class V8_EXPORT Context : public Data {
 
   internal::Address* GetDataFromSnapshotOnce(size_t index);
   Local<Value> SlowGetEmbedderData(int index);
-  void* SlowGetAlignedPointerFromEmbedderData(int index);
+  void* SlowGetAlignedPointerFromEmbedderData(Isolate* isolate, int index);
 };
 
 // --- Implementation ---
@@ -373,23 +379,34 @@ Local<Value> Context::GetEmbedderData(int index) {
 #endif
 }
 
-void* Context::GetAlignedPointerFromEmbedderData(int index) {
+void* Context::GetAlignedPointerFromEmbedderData(Isolate* isolate, int index) {
 #if !defined(V8_ENABLE_CHECKS)
   using A = internal::Address;
   using I = internal::Internals;
   A ctx = *reinterpret_cast<const A*>(this);
   A embedder_data =
       I::ReadTaggedPointerField(ctx, I::kNativeContextEmbedderDataOffset);
-  int value_offset = I::kEmbedderDataArrayHeaderSize +
-                     (I::kEmbedderDataSlotSize * index) +
-                     I::kEmbedderDataSlotExternalPointerOffset;
-  Isolate* isolate = I::GetIsolateForSandbox(ctx);
+  int offset = I::kEmbedderDataArrayHeaderSize +
+               (I::kEmbedderDataSlotSize * index) +
+               I::kEmbedderDataSlotExternalPointerOffset;
   return reinterpret_cast<void*>(
       I::ReadExternalPointerField<internal::kEmbedderDataSlotPayloadTag>(
-          isolate, embedder_data, value_offset));
+          isolate, embedder_data, offset));
 #else
-  return SlowGetAlignedPointerFromEmbedderData(index);
+  return SlowGetAlignedPointerFromEmbedderData(isolate, index);
 #endif
+}
+
+void* Context::GetAlignedPointerFromEmbedderData(int index) {
+  internal::Address ctx = *reinterpret_cast<const internal::Address*>(this);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return GetAlignedPointerFromEmbedderData(isolate, index);
+}
+
+void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
+  internal::Address ctx = *reinterpret_cast<const internal::Address*>(this);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return SetAlignedPointerInEmbedderData(isolate, index, value);
 }
 
 template <class T>

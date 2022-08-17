@@ -773,14 +773,9 @@ class Internals {
 #endif
   }
 
-  V8_INLINE static v8::Isolate* GetIsolateForSandbox(internal::Address obj) {
-#ifdef V8_ENABLE_SANDBOX
+  V8_INLINE static v8::Isolate* GetIsolate(internal::Address obj) {
     return reinterpret_cast<v8::Isolate*>(
         internal::IsolateFromNeverReadOnlySpaceObject(obj));
-#else
-    // Not used in non-sandbox mode.
-    return nullptr;
-#endif
   }
 
   template <ExternalPointerTag tag>

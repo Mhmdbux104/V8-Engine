@@ -484,29 +484,47 @@ class V8_EXPORT Object : public Value {
    * Gets a 2-byte-aligned native pointer from an internal field. This field
    * must have been set by SetAlignedPointerInInternalField, everything else
    * leads to undefined behavior.
+   * New code should use the variant with an Isolate* as first parameter. The
+   * Isolate-less version will eventually be deprecated.
    */
+  V8_INLINE void* GetAlignedPointerFromInternalField(Isolate* isolate,
+                                                     int index);
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
   V8_INLINE void* GetAlignedPointerFromInternalField(int index);
 
   /** Same as above, but works for PersistentBase. */
   V8_INLINE static void* GetAlignedPointerFromInternalField(
-      const PersistentBase<Object>& object, int index) {
-    return object.val_->GetAlignedPointerFromInternalField(index);
+      Isolate* isolate, const PersistentBase<Object>& object, int index) {
+    return object.val_->GetAlignedPointerFromInternalField(isolate, index);
   }
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
+  V8_INLINE static void* GetAlignedPointerFromInternalField(
+      const PersistentBase<Object>& object, int index);
 
   /** Same as above, but works for TracedReference. */
   V8_INLINE static void* GetAlignedPointerFromInternalField(
-      const BasicTracedReference<Object>& object, int index) {
-    return object->GetAlignedPointerFromInternalField(index);
+      Isolate* isolate, const BasicTracedReference<Object>& object, int index) {
+    return object->GetAlignedPointerFromInternalField(isolate, index);
   }
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
+  V8_INLINE static void* GetAlignedPointerFromInternalField(
+      const BasicTracedReference<Object>& object, int index);
 
   /**
    * Sets a 2-byte-aligned native pointer in an internal field. To retrieve such
    * a field, GetAlignedPointerFromInternalField must be used, everything else
    * leads to undefined behavior.
    */
-  void SetAlignedPointerInInternalField(int index, void* value);
-  void SetAlignedPointerInInternalFields(int argc, int indices[],
-                                         void* values[]);
+  void SetAlignedPointerInInternalField(Isolate* isolate, int index,
+                                        void* value);
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
+  V8_INLINE void SetAlignedPointerInInternalField(int index, void* value);
+
+  void SetAlignedPointerInInternalFields(Isolate* isolate, int argc,
+                                         int indices[], void* values[]);
+  V8_DEPRECATE_SOON("Use variant with Isolate as first parameter instead")
+  V8_INLINE void SetAlignedPointerInInternalFields(int argc, int indices[],
+                                                   void* values[]);
 
   /**
    * HasOwnProperty() is like JavaScript's Object.prototype.hasOwnProperty().
@@ -698,7 +716,7 @@ class V8_EXPORT Object : public Value {
   Object();
   static void CheckCast(Value* obj);
   Local<Value> SlowGetInternalField(int index);
-  void* SlowGetAlignedPointerFromInternalField(int index);
+  void* SlowGetAlignedPointerFromInternalField(Isolate* isolate, int index);
 };
 
 // --- Implementation ---
@@ -728,7 +746,7 @@ Local<Value> Object::GetInternalField(int index) {
   return SlowGetInternalField(index);
 }
 
-void* Object::GetAlignedPointerFromInternalField(int index) {
+void* Object::GetAlignedPointerFromInternalField(Isolate* isolate, int index) {
 #if !defined(V8_ENABLE_CHECKS)
   using A = internal::Address;
   using I = internal::Internals;
@@ -739,14 +757,48 @@ void* Object::GetAlignedPointerFromInternalField(int index) {
   if (I::CanHaveInternalField(instance_type)) {
     int offset = I::kJSObjectHeaderSize + (I::kEmbedderDataSlotSize * index) +
                  I::kEmbedderDataSlotExternalPointerOffset;
-    Isolate* isolate = I::GetIsolateForSandbox(obj);
     A value =
         I::ReadExternalPointerField<internal::kEmbedderDataSlotPayloadTag>(
             isolate, obj, offset);
     return reinterpret_cast<void*>(value);
   }
 #endif
-  return SlowGetAlignedPointerFromInternalField(index);
+  return SlowGetAlignedPointerFromInternalField(isolate, index);
+}
+
+void* Object::GetAlignedPointerFromInternalField(int index) {
+  internal::Address ctx = *reinterpret_cast<const internal::Address*>(this);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return GetAlignedPointerFromInternalField(isolate, index);
+}
+
+void* Object::GetAlignedPointerFromInternalField(
+    const PersistentBase<Object>& object, int index) {
+  internal::Address ctx =
+      *reinterpret_cast<const internal::Address*>(object.val_);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return Object::GetAlignedPointerFromInternalField(isolate, object, index);
+}
+
+void* Object::GetAlignedPointerFromInternalField(
+    const BasicTracedReference<Object>& object, int index) {
+  internal::Address ctx =
+      *reinterpret_cast<const internal::Address*>(object.val_);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return Object::GetAlignedPointerFromInternalField(isolate, object, index);
+}
+
+void Object::SetAlignedPointerInInternalField(int index, void* value) {
+  internal::Address ctx = *reinterpret_cast<const internal::Address*>(this);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return SetAlignedPointerInInternalField(isolate, index, value);
+}
+
+void SetAlignedPointerInInternalFields(int argc, int indices[],
+                                       void* values[]) {
+  internal::Address ctx = *reinterpret_cast<const internal::Address*>(this);
+  Isolate* isolate = internal::Internals::GetIsolate(ctx);
+  return SetAlignedPointerInInternalFields(isolate, argc, indices, values);
 }
 
 Private* Private::Cast(Data* data) {
