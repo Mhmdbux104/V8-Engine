@@ -16,6 +16,57 @@
       "message": "PTAL!",
       "revId": "a7480fe54385982f545c214e30cb81ed5b83d091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0842bffe_7fff77cd",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T10:46:29Z",
+      "side": 1,
+      "message": "nit: SmallVector or ZoneVector - no need to do dynamic allocation here in the common case",
+      "revId": "a7480fe54385982f545c214e30cb81ed5b83d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ea6359_7daf3dc0",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T10:46:29Z",
+      "side": 1,
+      "message": "This would be nice as a `HighestPostDominatingHole(vector\u003cControlNode*\u003e\u0026 holes)` helper. It could even handle the case of `holes.size() \u003d\u003d 1`.",
+      "revId": "a7480fe54385982f545c214e30cb81ed5b83d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca77502_c52b5f06",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T10:46:29Z",
+      "side": 1,
+      "message": "Is this guaranteed?",
+      "revId": "a7480fe54385982f545c214e30cb81ed5b83d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
