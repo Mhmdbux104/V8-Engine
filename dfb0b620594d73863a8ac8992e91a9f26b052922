@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ed63c9_dffc0381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-17T09:53:15Z",
+      "side": 1,
+      "message": "The issue causing failures should be fixed in https://chromium.googlesource.com/v8/v8/+/a4840410e55dd79bf56dfabdeee23f1d65756291.",
+      "revId": "dfb0b620594d73863a8ac8992e91a9f26b052922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
