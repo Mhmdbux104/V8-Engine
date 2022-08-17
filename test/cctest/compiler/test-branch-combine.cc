@@ -5,8 +5,8 @@
 #include "src/base/overflowing-math.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/cctest/compiler/codegen-tester.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -16,7 +16,6 @@ static IrOpcode::Value int32cmp_opcodes[] = {
     IrOpcode::kWord32Equal, IrOpcode::kInt32LessThan,
     IrOpcode::kInt32LessThanOrEqual, IrOpcode::kUint32LessThan,
     IrOpcode::kUint32LessThanOrEqual};
-
 
 TEST(BranchCombineWord32EqualZero_1) {
   // Test combining a branch with x == 0
@@ -37,7 +36,6 @@ TEST(BranchCombineWord32EqualZero_1) {
     CHECK_EQ(expect, m.Call(a));
   }
 }
-
 
 TEST(BranchCombineWord32EqualZero_chain) {
   // Test combining a branch with a chain of x == 0 == 0 == 0 ...
@@ -66,7 +64,6 @@ TEST(BranchCombineWord32EqualZero_chain) {
   }
 }
 
-
 TEST(BranchCombineInt32LessThanZero_1) {
   // Test combining a branch with x < 0
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
@@ -86,7 +83,6 @@ TEST(BranchCombineInt32LessThanZero_1) {
     CHECK_EQ(expect, m.Call(a));
   }
 }
-
 
 TEST(BranchCombineUint32LessThan100_1) {
   // Test combining a branch with x < 100
@@ -108,7 +104,6 @@ TEST(BranchCombineUint32LessThan100_1) {
   }
 }
 
-
 TEST(BranchCombineUint32LessThanOrEqual100_1) {
   // Test combining a branch with x <= 100
   RawMachineAssemblerTester<int32_t> m(MachineType::Uint32());
@@ -128,7 +123,6 @@ TEST(BranchCombineUint32LessThanOrEqual100_1) {
     CHECK_EQ(expect, m.Call(a));
   }
 }
-
 
 TEST(BranchCombineZeroLessThanInt32_1) {
   // Test combining a branch with 0 < x
@@ -150,7 +144,6 @@ TEST(BranchCombineZeroLessThanInt32_1) {
   }
 }
 
-
 TEST(BranchCombineInt32GreaterThanZero_1) {
   // Test combining a branch with x > 0
   RawMachineAssemblerTester<int32_t> m(MachineType::Int32());
@@ -170,7 +163,6 @@ TEST(BranchCombineInt32GreaterThanZero_1) {
     CHECK_EQ(expect, m.Call(a));
   }
 }
-
 
 TEST(BranchCombineWord32EqualP) {
   // Test combining a branch with an Word32Equal.
@@ -195,7 +187,6 @@ TEST(BranchCombineWord32EqualP) {
     }
   }
 }
-
 
 TEST(BranchCombineWord32EqualI) {
   int32_t eq_constant = -1135;
@@ -223,7 +214,6 @@ TEST(BranchCombineWord32EqualI) {
     }
   }
 }
-
 
 TEST(BranchCombineInt32CmpP) {
   int32_t eq_constant = -1235;
@@ -254,7 +244,6 @@ TEST(BranchCombineInt32CmpP) {
   }
 }
 
-
 TEST(BranchCombineInt32CmpI) {
   int32_t eq_constant = -1175;
   int32_t ne_constant = 927711;
@@ -283,7 +272,6 @@ TEST(BranchCombineInt32CmpI) {
   }
 }
 
-
 // Now come the sophisticated tests for many input shape combinations.
 
 // Materializes a boolean (1 or 0) from a comparison.
@@ -305,7 +293,6 @@ class CmpMaterializeBoolGen : public BinopGen<int32_t> {
     return w.Int32Compare(a, b) ? 1 : 0;
   }
 };
-
 
 // Generates a branch and return one of two values from a comparison.
 class CmpBranchGen : public BinopGen<int32_t> {
@@ -342,7 +329,6 @@ class CmpBranchGen : public BinopGen<int32_t> {
   }
 };
 
-
 TEST(BranchCombineInt32CmpAllInputShapes_materialized) {
   for (size_t i = 0; i < arraysize(int32cmp_opcodes); i++) {
     CmpMaterializeBoolGen gen(int32cmp_opcodes[i], false);
@@ -350,7 +336,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_materialized) {
     tester.TestAllInputShapes();
   }
 }
-
 
 TEST(BranchCombineInt32CmpAllInputShapes_inverted_materialized) {
   for (size_t i = 0; i < arraysize(int32cmp_opcodes); i++) {
@@ -360,7 +345,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_inverted_materialized) {
   }
 }
 
-
 TEST(BranchCombineInt32CmpAllInputShapes_branch_true) {
   for (int i = 0; i < static_cast<int>(arraysize(int32cmp_opcodes)); i++) {
     CmpBranchGen gen(int32cmp_opcodes[i], false, false, 995 + i, -1011 - i);
@@ -368,7 +352,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_branch_true) {
     tester.TestAllInputShapes();
   }
 }
-
 
 TEST(BranchCombineInt32CmpAllInputShapes_branch_false) {
   for (int i = 0; i < static_cast<int>(arraysize(int32cmp_opcodes)); i++) {
@@ -378,7 +361,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_branch_false) {
   }
 }
 
-
 TEST(BranchCombineInt32CmpAllInputShapes_inverse_branch_true) {
   for (int i = 0; i < static_cast<int>(arraysize(int32cmp_opcodes)); i++) {
     CmpBranchGen gen(int32cmp_opcodes[i], true, false, 695 + i, -3011 - i);
@@ -387,7 +369,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_inverse_branch_true) {
   }
 }
 
-
 TEST(BranchCombineInt32CmpAllInputShapes_inverse_branch_false) {
   for (int i = 0; i < static_cast<int>(arraysize(int32cmp_opcodes)); i++) {
     CmpBranchGen gen(int32cmp_opcodes[i], true, true, 595 + i, -4011 - i);
@@ -395,7 +376,6 @@ TEST(BranchCombineInt32CmpAllInputShapes_inverse_branch_false) {
     tester.TestAllInputShapes();
   }
 }
-
 
 TEST(BranchCombineFloat64Compares) {
   double inf = V8_INFINITY;
