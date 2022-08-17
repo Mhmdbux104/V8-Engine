@@ -16,6 +16,46 @@
       "message": "PTAL. Patchset 2 contains the changes to the initial CL.",
       "revId": "eae07738d9af7e678926bc93cd53bfb61320dd8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4982dc44_41c4a707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-17T13:48:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "eae07738d9af7e678926bc93cd53bfb61320dd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fd3f82_8e8d8fe7",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-17T13:48:01Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t really apply to the new tests (or possibly anything in there already?)",
+      "range": {
+        "startLine": 1569,
+        "startChar": 3,
+        "endLine": 1569,
+        "endChar": 7
+      },
+      "revId": "eae07738d9af7e678926bc93cd53bfb61320dd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
