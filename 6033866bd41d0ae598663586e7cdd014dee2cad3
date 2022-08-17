@@ -34,6 +34,24 @@
       "parentUuid": "0ef87d72_bfc1a30a",
       "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d929c8_5367af79",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T05:28:52Z",
+      "side": 0,
+      "message": "\u003e number of affected places looked to be large (hundreds?), and they\u0027d have had to be converted one-by-one\n\nI see 👍.\n\n\u003e enum class route\n\nI meant something like this:\n\n```\nenum class Foo {\n  A \u003d 1, B \u003d 2, C \u003d 4,\n};\n\nFoo operator|(const Foo\u0026 x, const Foo\u0026 y) {\n  return static_cast\u003cFoo\u003e(static_cast\u003cint\u003e(x) | static_cast\u003cint\u003e(y));\n}\n```\n\nhttps://godbolt.org/z/8vrPqq89f\n\n+1 since we\u0027ve already landed something similar recently but leaving AutoSubmit off to consider the enum class route.",
+      "parentUuid": "16a8249f_fb3f5ba5",
+      "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
