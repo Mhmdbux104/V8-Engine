@@ -33,6 +33,23 @@
       "message": "Dominik, also something I did reset your +1, not sure what happened there...",
       "revId": "0b5e23002d1ad6ef1c573797861d3e67c53b4788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5928b1b5_ba0d3ea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T15:41:21Z",
+      "side": 1,
+      "message": "Very cool work! LGTM with one comment.",
+      "revId": "0b5e23002d1ad6ef1c573797861d3e67c53b4788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
