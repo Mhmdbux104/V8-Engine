@@ -13,9 +13,9 @@
 #include "src/objects/objects-inl.h"
 #include "src/wasm/wasm-linkage.h"
 #include "test/cctest/cctest.h"
+#include "test/cctest/compiler/codegen-tester.h"
 #include "test/cctest/compiler/graph-and-builders.h"
-#include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -75,7 +75,6 @@ class Pairs {
   bool exhaustive() { return max_pairs_ == (range_ * range_); }
 };
 
-
 // Pairs of general purpose registers.
 class RegisterPairs : public Pairs {
  public:
@@ -92,7 +91,6 @@ class Float32RegisterPairs : public Pairs {
               GetRegConfig()->allocatable_float_codes()) {}
 };
 
-
 // Pairs of double registers.
 class Float64RegisterPairs : public Pairs {
  public:
@@ -100,7 +98,6 @@ class Float64RegisterPairs : public Pairs {
       : Pairs(100, GetRegConfig()->num_allocatable_double_registers(),
               GetRegConfig()->allocatable_double_codes()) {}
 };
-
 
 // Helper for allocating either an GP or FP reg, or the next stack slot.
 class Allocator {
@@ -157,7 +154,6 @@ class Allocator {
   std::unique_ptr<wasm::LinkageAllocator> reg_allocator_;
   int stack_offset_;
 };
-
 
 class RegisterConfig {
  public:
@@ -230,7 +226,6 @@ MachineType kIntTypes[kMaxParamCount + 1] = {
     MachineType::Int32(), MachineType::Int32(), MachineType::Int32(),
     MachineType::Int32(), MachineType::Int32(), MachineType::Int32(),
     MachineType::Int32(), MachineType::Int32()};
-
 
 // For making uniform int32 signatures shorter.
 class Int32Signature : public MachineSignature {
@@ -364,7 +359,6 @@ class ArgsBuffer {
   CType output;
 };
 
-
 template <>
 void ArgsBuffer<int32_t>::Mutate() {
   uint32_t base = 1111111111u * seed_;
@@ -374,7 +368,6 @@ void ArgsBuffer<int32_t>::Mutate() {
   output = -1;
   seed_++;
 }
-
 
 template <>
 void ArgsBuffer<int64_t>::Mutate() {
@@ -386,7 +379,6 @@ void ArgsBuffer<int64_t>::Mutate() {
   seed_++;
 }
 
-
 template <>
 void ArgsBuffer<float32>::Mutate() {
   float64 base = -33.25 * seed_;
@@ -396,7 +388,6 @@ void ArgsBuffer<float32>::Mutate() {
   output = std::numeric_limits<float32>::quiet_NaN();
   seed_++;
 }
-
 
 template <>
 void ArgsBuffer<float64>::Mutate() {
@@ -411,7 +402,6 @@ void ArgsBuffer<float64>::Mutate() {
 int ParamCount(CallDescriptor* call_descriptor) {
   return static_cast<int>(call_descriptor->ParameterCount());
 }
-
 
 template <typename CType>
 class Computer {
@@ -513,7 +503,6 @@ class Computer {
 
 }  // namespace
 
-
 static void TestInt32Sub(CallDescriptor* desc) {
   Isolate* isolate = CcTest::InitIsolateOnce();
   HandleScope scope(isolate);
@@ -548,7 +537,6 @@ static void TestInt32Sub(CallDescriptor* desc) {
     }
   }
 }
-
 
 static void CopyTwentyInt32(CallDescriptor* desc) {
   const int kNumParams = 20;
@@ -614,7 +602,6 @@ static void CopyTwentyInt32(CallDescriptor* desc) {
   }
 }
 
-
 static void Test_RunInt32SubWithRet(int retreg) {
   Int32Signature sig(2);
   v8::internal::AccountingAllocator allocator;
@@ -630,7 +617,6 @@ static void Test_RunInt32SubWithRet(int retreg) {
     TestInt32Sub(config.Create(&zone, &sig));
   }
 }
-
 
 // Separate tests for parallelization.
 #define TEST_INT32_SUB_WITH_RET(x)                     \
@@ -662,7 +648,6 @@ TEST_INT32_SUB_WITH_RET(17)
 TEST_INT32_SUB_WITH_RET(18)
 TEST_INT32_SUB_WITH_RET(19)
 
-
 TEST(Run_Int32Sub_all_allocatable_single) {
   Int32Signature sig(2);
   RegisterPairs pairs;
@@ -678,7 +663,6 @@ TEST(Run_Int32Sub_all_allocatable_single) {
     TestInt32Sub(config.Create(&zone, &sig));
   }
 }
-
 
 TEST(Run_CopyTwentyInt32_all_allocatable_pairs) {
   Int32Signature sig(20);
@@ -725,7 +709,6 @@ static int32_t Compute_Int32_WeightedSum(CallDescriptor* desc, int32_t* input) {
   return static_cast<int32_t>(result);
 }
 
-
 static void Test_Int32_WeightedSum_of_size(int count) {
   Int32Signature sig(count);
   for (int p0 = 0; p0 < Register::kNumRegisters; p0++) {
@@ -745,11 +728,9 @@ static void Test_Int32_WeightedSum_of_size(int count) {
   }
 }
 
-
 // Separate tests for parallelization.
 #define TEST_INT32_WEIGHTEDSUM(x) \
   TEST(Run_Int32_WeightedSum_##x) { Test_Int32_WeightedSum_of_size(x); }
-
 
 TEST_INT32_WEIGHTEDSUM(1)
 TEST_INT32_WEIGHTEDSUM(2)
@@ -772,7 +753,6 @@ static CType Compute_Select(CallDescriptor* desc, CType* inputs) {
   return inputs[which];
 }
 
-
 template <typename CType, int which>
 static void RunSelect(CallDescriptor* desc) {
   int count = ParamCount(desc);
@@ -781,7 +761,6 @@ static void RunSelect(CallDescriptor* desc) {
                          Compute_Select<CType, which>,
                          1044 + which + 3 * sizeof(CType));
 }
-
 
 template <int which>
 void Test_Int32_Select() {
@@ -801,11 +780,9 @@ void Test_Int32_Select() {
   }
 }
 
-
 // Separate tests for parallelization.
 #define TEST_INT32_SELECT(x) \
   TEST(Run_Int32_Select_##x) { Test_Int32_Select<x>(); }
-
 
 TEST_INT32_SELECT(0)
 TEST_INT32_SELECT(1)
@@ -820,7 +797,6 @@ TEST_INT32_SELECT(19)
 TEST_INT32_SELECT(45)
 TEST_INT32_SELECT(62)
 TEST_INT32_SELECT(63)
-
 
 TEST(Int64Select_registers) {
   if (GetRegConfig()->num_allocatable_general_registers() < 2) return;
@@ -846,7 +822,6 @@ TEST(Int64Select_registers) {
   }
 }
 
-
 TEST(Float32Select_registers) {
   if (GetRegConfig()->num_allocatable_double_registers() < 2) {
     return;
@@ -871,7 +846,6 @@ TEST(Float32Select_registers) {
   }
 }
 
-
 TEST(Float64Select_registers) {
   if (GetRegConfig()->num_allocatable_double_registers() < 2) return;
   if (GetRegConfig()->num_allocatable_general_registers() < 2) return;
@@ -894,7 +868,6 @@ TEST(Float64Select_registers) {
   }
 }
 
-
 TEST(Float32Select_stack_params_return_reg) {
   int rarray[] = {GetRegConfig()->GetAllocatableFloatCode(0)};
   Allocator params(nullptr, 0, nullptr, 0);
@@ -914,7 +887,6 @@ TEST(Float32Select_stack_params_return_reg) {
     RunSelect<float32, 5>(desc);
   }
 }
-
 
 TEST(Float64Select_stack_params_return_reg) {
   int rarray[] = {GetRegConfig()->GetAllocatableDoubleCode(0)};
@@ -986,7 +958,6 @@ TEST(Float64StackParamsToStackParams) {
   Run_Computation<float64>(desc, Build_Select_With_Call<float64, 1>,
                            Compute_Select<float64, 1>, 1099);
 }
-
 
 void MixedParamTest(int start) {
   if (GetRegConfig()->num_double_registers() < 2) return;
@@ -1116,7 +1087,6 @@ void MixedParamTest(int start) {
     }
   }
 }
-
 
 TEST(MixedParams_0) { MixedParamTest(0); }
 TEST(MixedParams_1) { MixedParamTest(1); }
