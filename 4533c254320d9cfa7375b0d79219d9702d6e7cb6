@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e374eb_290419cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T08:43:20Z",
+      "side": 1,
+      "message": "thanks, lgtm!",
+      "revId": "4533c254320d9cfa7375b0d79219d9702d6e7cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9f51fe_60ffc004",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-17T08:43:20Z",
+      "side": 1,
+      "message": "Please point to more explanation, what\u0027s the smi, where is related logic?",
+      "revId": "4533c254320d9cfa7375b0d79219d9702d6e7cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
