@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d050351_ca30dfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T09:22:39Z",
+      "side": 1,
+      "message": "Seems the existing +1 were removed now for some reason? Please take another look, also at the object-macros.h changes. Thanks!",
+      "revId": "c996bd2090507211179784c589448bb102299690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
