@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e596cbb5_8cf21e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-17T13:04:42Z",
+      "side": 1,
+      "message": "Looks like the fix is solving the other problem that Igor merged, enqueing now.",
+      "revId": "9009b082124e9c5d38a8a5a382421ea3043b4004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
