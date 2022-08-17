@@ -314,7 +314,8 @@ void IncrementalMarking::StartMarkingMajor() {
 
   SetState(MARKING);
 
-  MarkingBarrier::ActivateAll(heap(), is_compacting_);
+  MarkingBarrier::ActivateAll(heap(), is_compacting_,
+                              MarkingBarrierType::MAJOR);
   GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
@@ -360,7 +361,8 @@ void IncrementalMarking::StartMarkingMinor() {
 
   SetState(MARKING);
 
-  // TODO(v8:13012): Activate MarkingBarrier.
+  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::MINOR);
+  GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
@@ -377,12 +379,6 @@ void IncrementalMarking::StartMarkingMinor() {
   }
 
   TryMarkingComplete(StepOrigin::kV8);
-
-  SetState(
-      STOPPED);  // TODO(v8:13012): Remove these two lines once MarkingBarrier
-                 // are in place. If we don't set the state here, a CHECK_EQ
-                 // will fail in Heap::PageFlagsAreConsistent.
-  is_minor_running_ = true;
 }
 
 void IncrementalMarking::StartBlackAllocation() {

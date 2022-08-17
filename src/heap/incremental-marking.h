@@ -164,7 +164,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void MarkRootsForTesting();
 
   bool is_minor() { return current_collector_ == CurrentCollector::kMinorMC; }
-  bool IsMinorRunning() { return is_minor_running_; }
 
  private:
   class IncrementalMarkingRootMarkingVisitor;
