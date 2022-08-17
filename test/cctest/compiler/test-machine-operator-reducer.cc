@@ -11,15 +11,14 @@
 #include "src/compiler/typer.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
 template <typename T>
-const Operator* NewConstantOperator(CommonOperatorBuilder* common,
-                                    T value);
+const Operator* NewConstantOperator(CommonOperatorBuilder* common, T value);
 
 template <>
 const Operator* NewConstantOperator<int32_t>(CommonOperatorBuilder* common,
@@ -71,7 +70,6 @@ double ValueOfOperator<double>(const Operator* op) {
   CHECK_EQ(IrOpcode::kFloat64Constant, op->opcode());
   return OpParameter<double>(op);
 }
-
 
 class ReducerTester : public HandleAndZoneScope {
  public:
@@ -255,7 +253,6 @@ class ReducerTester : public HandleAndZoneScope {
   }
 };
 
-
 TEST(ReduceWord32And) {
   ReducerTester R;
   R.binop = R.machine.Word32And();
@@ -277,7 +274,6 @@ TEST(ReduceWord32And) {
   R.CheckBinop(x, minus_1, x);  // -1 & x  => 0
   R.CheckBinop(x, x, x);        // x  & x  => x
 }
-
 
 TEST(ReduceWord32Or) {
   ReducerTester R;
@@ -301,7 +297,6 @@ TEST(ReduceWord32Or) {
   R.CheckBinop(x, x, x);              // x  & x  => x
 }
 
-
 TEST(ReduceWord32Xor) {
   ReducerTester R;
   R.binop = R.machine.Word32Xor();
@@ -320,7 +315,6 @@ TEST(ReduceWord32Xor) {
   R.CheckBinop(x, zero, x);            // 0 ^ x  => x
   R.CheckFoldBinop<int32_t>(0, x, x);  // x ^ x  => 0
 }
-
 
 TEST(ReduceWord32Shl) {
   ReducerTester R;
@@ -447,7 +441,6 @@ static void CheckJsShift(ReducerTester* R) {
   R->CheckFoldBinop(x, y, x, y_and_thirty_one);
 }
 
-
 TEST(ReduceJsShifts) {
   ReducerTester R(0, MachineOperatorBuilder::kWord32ShiftIsSafe);
 
@@ -460,7 +453,6 @@ TEST(ReduceJsShifts) {
   R.binop = R.machine.Word32Sar();
   CheckJsShift(&R);
 }
-
 
 TEST(Word32Equal) {
   ReducerTester R;
@@ -482,7 +474,6 @@ TEST(Word32Equal) {
   R.CheckFoldBinop(x, y, sub, zero);   // x - y == 0  => x == y
   R.CheckFoldBinop(x, y, zero, sub);   // 0 == x - y  => x == y
 }
-
 
 TEST(ReduceInt32Add) {
   ReducerTester R;
@@ -600,14 +591,13 @@ TEST(ReduceInt32Mul) {
   }
 }
 
-
 TEST(ReduceInt32Div) {
   ReducerTester R;
   R.binop = R.machine.Int32Div();
 
   FOR_INT32_INPUTS(x) {
     FOR_INT32_INPUTS(y) {
-      if (y == 0) continue;              // TODO(titzer): test / 0
+      if (y == 0) continue;  // TODO(titzer): test / 0
       int32_t r = y == -1 ? base::NegateWithWraparound(x)
                           : x / y;  // INT_MIN / -1 may explode in C
       R.CheckFoldBinop<int32_t>(r, x, y);
@@ -627,7 +617,6 @@ TEST(ReduceInt32Div) {
   R.CheckFoldBinop<int32_t>(0, R.machine.Int32Sub(), x, x,
                             minus_one);  // x / -1  => 0 - x
 }
-
 
 TEST(ReduceUint32Div) {
   ReducerTester R;
@@ -656,7 +645,6 @@ TEST(ReduceUint32Div) {
   }
 }
 
-
 TEST(ReduceInt32Mod) {
   ReducerTester R;
   R.binop = R.machine.Int32Mod();
@@ -678,7 +666,6 @@ TEST(ReduceInt32Mod) {
   R.CheckFoldBinop<int32_t>(0, x, one);  // x % 1  => 0
   // TODO(titzer):                       // x % 2^n => x & 2^n-1 and round
 }
-
 
 TEST(ReduceUint32Mod) {
   ReducerTester R;
@@ -706,7 +693,6 @@ TEST(ReduceUint32Mod) {
   }
 }
 
-
 TEST(ReduceInt32LessThan) {
   ReducerTester R;
   R.binop = R.machine.Int32LessThan();
@@ -723,7 +709,6 @@ TEST(ReduceInt32LessThan) {
   R.CheckFoldBinop<int32_t>(0, x, x);  // x < x  => 0
 }
 
-
 TEST(ReduceInt32LessThanOrEqual) {
   ReducerTester R;
   R.binop = R.machine.Int32LessThanOrEqual();
@@ -738,7 +723,6 @@ TEST(ReduceInt32LessThanOrEqual) {
 
   R.CheckFoldBinop<int32_t>(1, x, x);  // x <= x => 1
 }
-
 
 TEST(ReduceUint32LessThan) {
   ReducerTester R;
@@ -760,7 +744,6 @@ TEST(ReduceUint32LessThan) {
   R.CheckFoldBinop<int32_t>(0, x, x);     // x < x  => 0
 }
 
-
 TEST(ReduceUint32LessThanOrEqual) {
   ReducerTester R;
   R.binop = R.machine.Uint32LessThanOrEqual();
@@ -780,7 +763,6 @@ TEST(ReduceUint32LessThanOrEqual) {
   R.CheckFoldBinop<int32_t>(1, zero, x);  // 0 <= x  => 1
   R.CheckFoldBinop<int32_t>(1, x, x);     // x <= x  => 1
 }
-
 
 TEST(ReduceLoadStore) {
   ReducerTester R;
