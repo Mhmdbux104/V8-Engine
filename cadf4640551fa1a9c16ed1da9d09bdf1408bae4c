@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e06ada_13cd26ce",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T09:46:35Z",
+      "side": 1,
+      "message": "sorry, another nit: DCHECK_GE(field_index, 0)",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 10
+      },
+      "revId": "cadf4640551fa1a9c16ed1da9d09bdf1408bae4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

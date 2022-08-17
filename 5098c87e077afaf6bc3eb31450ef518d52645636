@@ -165,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd75af35_40ebb924",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T09:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78a9414_c11b1b29",
+      "range": {
+        "startLine": 1058,
+        "startChar": 10,
+        "endLine": 1061,
+        "endChar": 14
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c852f5e_6c55801b",
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "does `EmbedderDataSlot::kTaggedPayloadOffset / kTaggedSize` makes sense?",
       "parentUuid": "f7bd8967_c535940d",
+      "range": {
+        "startLine": 1065,
+        "startChar": 23,
+        "endLine": 1065,
+        "endChar": 24
+      },
+      "revId": "5098c87e077afaf6bc3eb31450ef518d52645636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c7ea27_022407fb",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T09:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c011a5d_28750175",
       "range": {
         "startLine": 1065,
         "startChar": 23,
