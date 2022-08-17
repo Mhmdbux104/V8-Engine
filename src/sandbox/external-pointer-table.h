@@ -103,11 +103,11 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
                           ExternalPointerTag tag);
 
   // Allocates a new entry in the external pointer table. The caller must
-  // initialize the entry afterwards through set(). In particular, the caller is
-  // responsible for setting the mark bit of the new entry.
+  // provide the initial value and tag.
   //
   // This method is atomic and can be called from background threads.
-  inline ExternalPointerHandle AllocateEntry();
+  inline ExternalPointerHandle AllocateEntry(Address initial_value,
+                                             ExternalPointerTag tag);
 
   // Determines the size of the freelist.
   // The freelist entries encode the freelist size and the next entry on the
