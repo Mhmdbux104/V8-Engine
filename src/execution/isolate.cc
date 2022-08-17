@@ -5788,16 +5788,17 @@ void Isolate::DetachFromSharedIsolate() {
 }
 
 #ifdef V8_COMPRESS_POINTERS
-ExternalPointerHandle
-Isolate::InsertWaiterQueueNodeIntoSharedExternalPointerTable(Address node) {
-  DCHECK_NE(kNullAddress, node);
+ExternalPointerHandle Isolate::GetOrCreateWaiterQueueNodeExternalPointer() {
   ExternalPointerHandle handle;
   if (waiter_queue_node_external_pointer_handle_ !=
       kNullExternalPointerHandle) {
     handle = waiter_queue_node_external_pointer_handle_;
     shared_external_pointer_table().Set(handle, node, kWaiterQueueNodeTag);
   } else {
-    handle = shared_external_pointer_table().AllocateEntry(node,
+    // In debug builds there are extra checks that the external pointer is
+    // null when there is no corresponding WaiterQueueNode on the stack, so
+    // initialize it to kNullAddress.
+    handle = shared_external_pointer_table().AllocateEntry(kNullAddress,
                                                            kWaiterQueueNodeTag);
     waiter_queue_node_external_pointer_handle_ = handle;
   }
