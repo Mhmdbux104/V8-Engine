@@ -56,6 +56,30 @@
       },
       "revId": "b302b9d41928ac8d095271fd0937d952ea6f4311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa93b51_da8df964",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-17T09:19:49Z",
+      "side": 1,
+      "message": "Gave it a shot, needs some changes in src/objects/object-macros.h but seems to work now",
+      "parentUuid": "8eaa3cc1_34540136",
+      "range": {
+        "startLine": 2003,
+        "startChar": 10,
+        "endLine": 2003,
+        "endChar": 20
+      },
+      "revId": "b302b9d41928ac8d095271fd0937d952ea6f4311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
