@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328ff57f_f11ae48e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:00:25Z",
+      "side": 1,
+      "message": "I guess this condition is getting quite tricky, should we just branch here with `if (is_minor()) { ... } else { ... }` as well? I think the FLAG_track_retaining_path should only be used for major MCs as well.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97ab0a0_9078cce9",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:00:25Z",
+      "side": 1,
+      "message": "Nit: If we keep this function (see next comment), I would change the condition to `if (is_minor())`.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d0d27b_ef0a1bfe",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:00:25Z",
+      "side": 1,
+      "message": "This line and the next all depend on `is_minor()`. Should we just have a branch here: `if (is_minor()) { .. } else { ... }`? Then we wouldn\u0027t need GetSkipRootSet and would just invoke IterateRoots directly with the right arguments in each branch.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
