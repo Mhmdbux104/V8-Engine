@@ -169,6 +169,39 @@ def ensure_forward_triggering_properties(ctx):
                 properties["triggers"] = tlist
                 builder.properties = json.encode(properties)
 
+def extract_property(builder, key, default):
+    value = default
+    if builder.properties:
+        properties = json.decode(builder.properties)
+        value = properties.pop(key, default)
+        builder.properties = json.encode(properties)
+    return value
+
+def hide_wip_builders(ctx):
+    """
+    Move builders marked as WIP to a separate console.
+    """
+    wip_console = consoles_map(ctx)["wip"]
+    to_hide = []
+    build_bucket = ctx.output["cr-buildbucket.cfg"]
+    for bucket in build_bucket.buckets:
+        triggers = dict()
+        for builder in bucket.swarming.builders:
+            wip = extract_property(builder, "__wip__", False)
+            if wip:
+                to_hide.append(builder.name)
+
+    milo = ctx.output["luci-milo.cfg"]
+    for console in milo.consoles:
+        to_remove = []
+        for builder in console.builders:
+            for console_builder in to_hide:
+                if builder.name.endswith(console_builder):
+                    to_remove.append(builder)
+        for builder in to_remove:
+            console.builders.remove(builder)
+            wip_console.builders.append(builder)
+
 lucicfg.generator(aggregate_builder_tester_console)
 
 lucicfg.generator(separate_builder_tester_console)
@@ -178,3 +211,5 @@ lucicfg.generator(headless_consoles)
 lucicfg.generator(mirror_dev_consoles)
 
 lucicfg.generator(ensure_forward_triggering_properties)
+
+lucicfg.generator(hide_wip_builders)
