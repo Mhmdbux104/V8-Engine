@@ -111,6 +111,30 @@
       },
       "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04d938d_694c17e2",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-08-17T11:59:53Z",
+      "side": 1,
+      "message": "My take is just that if you always have the trailing comma then you always have the trailing comma - nothing to think about.  I agree with Greg, though, that it (currently) hurts my brain a little when I see it, but for item-per-line code layouts it has the diff benefit, so..... *shruggle*",
+      "parentUuid": "81d45c9d_bf4897a1",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
