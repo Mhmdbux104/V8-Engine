@@ -52,6 +52,24 @@
       "parentUuid": "16a8249f_fb3f5ba5",
       "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62a32c1_34787d95",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2022-08-17T15:51:10Z",
+      "side": 0,
+      "message": "Thanks for the godbolt link, I didn\u0027t realize you could define standalone operator|()s (although I don\u0027t know why I didn\u0027t).\n\nOn thinking more, I don\u0027t think the enum class route is really feasible.\n\nThere are two options.  The first is that we use the existing enums and change them all to enum classes.  The major problem with this is that we\u0027d need to define an operator|() for every different pair of enum classes we try and OR, and people in the future would run into compile errors if they used a new pair.  The other route is that we put all these into one big Instr enum class, but then we don\u0027t really have any type safety in the way I think you want.  And either way, we have to qualify every use everywhere with the enum class name, which is onerous (especially if we go the first route).\n\nI\u0027m going to check this in, but again, let me know if you see something I missed and want to revert and go a different way.",
+      "parentUuid": "15d929c8_5367af79",
+      "revId": "6033866bd41d0ae598663586e7cdd014dee2cad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
