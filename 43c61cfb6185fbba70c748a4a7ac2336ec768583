@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f3850f_a2cec44f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T19:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea60d4a_f4e67aa1",
+      "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eafcec8_bc0abafd",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51887b66_235a252b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T19:32:24Z",
+      "side": 1,
+      "message": "Rename: Done\n\nGlobal: I\u0027m a bit torn about the global var, we get proper protection for flags, so I think flags is a better place.",
+      "parentUuid": "4eafcec8_bc0abafd",
+      "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2dadec7_926e780b",
         "filename": "src/objects/feedback-vector.tq",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-17T05:43:45Z",
       "side": 1,
       "message": "nit: Please briefly explain the purpose, \u0027... such that first-execution events may efficiently be logged\u0027 or so.",
+      "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f8ba2b_ad4f155a",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T19:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2dadec7_926e780b",
       "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e8ed4c_e24c55aa",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T19:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b546d257_788be316",
+      "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c428417_df16fe05",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-08-17T05:43:45Z",
       "side": 1,
       "message": "suggestion: CHECK(FLAG_trace_OSR || FLAG_log_function_events)",
+      "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9f1dcc_2ee0bf32",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-17T19:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c428417_df16fe05",
       "revId": "43c61cfb6185fbba70c748a4a7ac2336ec768583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
