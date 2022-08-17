@@ -11,9 +11,9 @@
 #include "src/compiler/type-cache.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
+#include "test/cctest/compiler/codegen-tester.h"
 #include "test/cctest/compiler/graph-and-builders.h"
-#include "test/cctest/compiler/test-codegen.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -218,14 +218,11 @@ TEST(ToFloat64_constant) {
   }
 }
 
-
 static bool IsFloat32Int32(int32_t val) {
   return val >= -(1 << 23) && val <= (1 << 23);
 }
 
-
 static bool IsFloat32Uint32(uint32_t val) { return val <= (1 << 23); }
-
 
 TEST(ToFloat32_constant) {
   RepresentationChangerTester r;
@@ -618,7 +615,6 @@ TEST(SingleChanges) {
                   MachineRepresentation::kFloat32);
 }
 
-
 TEST(SignednessInWord32) {
   RepresentationChangerTester r;
 
@@ -716,7 +712,6 @@ TEST(Nops) {
   r.CheckNop(MachineRepresentation::kBit, Type::Boolean(),
              MachineRepresentation::kWord32);
 }
-
 
 TEST(TypeErrors) {
   RepresentationChangerTester r;

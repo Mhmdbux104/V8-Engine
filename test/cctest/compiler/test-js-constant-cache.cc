@@ -8,7 +8,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/heap/factory-inl.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/value-helper.h"
+#include "test/common/value-helper.h"
 
 namespace v8 {
 namespace internal {
@@ -26,7 +26,6 @@ class JSCacheTesterHelper {
   JSOperatorBuilder main_javascript_;
   MachineOperatorBuilder main_machine_;
 };
-
 
 // TODO(dcarney): JSConstantCacheTester inherits from JSGraph???
 class JSConstantCacheTester : public HandleAndZoneScope,
@@ -58,7 +57,6 @@ class JSConstantCacheTester : public HandleAndZoneScope,
   JSHeapBroker broker_;
 };
 
-
 TEST(ZeroConstant1) {
   JSConstantCacheTester T;
 
@@ -72,7 +70,6 @@ TEST(ZeroConstant1) {
   CHECK_NE(zero, T.Float64Constant(0));
   CHECK_NE(zero, T.Int32Constant(0));
 }
-
 
 TEST(MinusZeroConstant) {
   JSConstantCacheTester T;
@@ -95,7 +92,6 @@ TEST(MinusZeroConstant) {
         base::bit_cast<uint64_t>(minus_zero_value));
 }
 
-
 TEST(ZeroConstant2) {
   JSConstantCacheTester T;
 
@@ -109,7 +105,6 @@ TEST(ZeroConstant2) {
   CHECK_NE(zero, T.Float64Constant(0));
   CHECK_NE(zero, T.Int32Constant(0));
 }
-
 
 TEST(OneConstant1) {
   JSConstantCacheTester T;
@@ -126,7 +121,6 @@ TEST(OneConstant1) {
   CHECK_NE(one, T.Int32Constant(1));
 }
 
-
 TEST(OneConstant2) {
   JSConstantCacheTester T;
 
@@ -142,7 +136,6 @@ TEST(OneConstant2) {
   CHECK_NE(one, T.Int32Constant(1));
 }
 
-
 TEST(Canonicalizations) {
   JSConstantCacheTester T;
 
@@ -156,7 +149,6 @@ TEST(Canonicalizations) {
   CHECK_EQ(T.OneConstant(), T.OneConstant());
   CHECK_EQ(T.NaNConstant(), T.NaNConstant());
 }
-
 
 TEST(NoAliasing) {
   JSConstantCacheTester T;
@@ -173,7 +165,6 @@ TEST(NoAliasing) {
   }
 }
 
-
 TEST(CanonicalizingNumbers) {
   JSConstantCacheTester T;
 
@@ -184,7 +175,6 @@ TEST(CanonicalizingNumbers) {
     }
   }
 }
-
 
 TEST(HeapNumbers) {
   JSConstantCacheTester T;
@@ -199,7 +189,6 @@ TEST(HeapNumbers) {
     CHECK_EQ(node1, node3);
   }
 }
-
 
 TEST(OddballHandle) {
   JSConstantCacheTester T;
@@ -220,7 +209,6 @@ TEST(OddballHandle) {
            T.Constant(MakeRef<Object>(T.broker(), T.factory()->nan_value())));
 }
 
-
 TEST(OddballValues) {
   JSConstantCacheTester T;
 
@@ -231,11 +219,9 @@ TEST(OddballValues) {
   CHECK_EQ(*T.factory()->null_value(), *T.handle(T.NullConstant()));
 }
 
-
 TEST(ExternalReferences) {
   // TODO(titzer): test canonicalization of external references.
 }
-
 
 static bool Contains(NodeVector* nodes, Node* n) {
   for (size_t i = 0; i < nodes->size(); i++) {
@@ -244,13 +230,11 @@ static bool Contains(NodeVector* nodes, Node* n) {
   return false;
 }
 
-
 static void CheckGetCachedNodesContains(JSConstantCacheTester* T, Node* n) {
   NodeVector nodes(T->main_zone());
   T->GetCachedNodes(&nodes);
   CHECK(Contains(&nodes, n));
 }
-
 
 TEST(JSGraph_GetCachedNodes1) {
   JSConstantCacheTester T;
@@ -264,7 +248,6 @@ TEST(JSGraph_GetCachedNodes1) {
   CheckGetCachedNodesContains(&T, T.OneConstant());
   CheckGetCachedNodesContains(&T, T.NaNConstant());
 }
-
 
 TEST(JSGraph_GetCachedNodes_int32) {
   JSConstantCacheTester T;
@@ -288,7 +271,6 @@ TEST(JSGraph_GetCachedNodes_int32) {
   }
 }
 
-
 TEST(JSGraph_GetCachedNodes_float64) {
   JSConstantCacheTester T;
 
@@ -309,7 +291,6 @@ TEST(JSGraph_GetCachedNodes_float64) {
     CheckGetCachedNodesContains(&T, n);
   }
 }
-
 
 TEST(JSGraph_GetCachedNodes_int64) {
   JSConstantCacheTester T;
@@ -332,7 +313,6 @@ TEST(JSGraph_GetCachedNodes_int64) {
   }
 }
 
-
 TEST(JSGraph_GetCachedNodes_number) {
   JSConstantCacheTester T;
 
@@ -353,7 +333,6 @@ TEST(JSGraph_GetCachedNodes_number) {
     CheckGetCachedNodesContains(&T, n);
   }
 }
-
 
 TEST(JSGraph_GetCachedNodes_external) {
   JSConstantCacheTester T;
@@ -380,7 +359,6 @@ TEST(JSGraph_GetCachedNodes_external) {
     CheckGetCachedNodesContains(&T, n);
   }
 }
-
 
 TEST(JSGraph_GetCachedNodes_together) {
   JSConstantCacheTester T;
