@@ -37,6 +37,17 @@ export class InstructionsPhase extends Phase {
     return -1;
   }
 
+  public merge(other: InstructionsPhase): void {
+    if (!other) return;
+    this.nodeIdToInstructionRange = other.nodeIdToInstructionRange.slice();
+    this.blockIdToInstructionRange = other.blockIdToInstructionRange;
+    this.instructionOffsetToPCOffset = other.instructionOffsetToPCOffset;
+    this.codeOffsetsInfo = other.codeOffsetsInfo;
+    this.instructionToPCOffset = other.instructionToPCOffset;
+    this.pcOffsetToInstructions = other.pcOffsetToInstructions;
+    this.pcOffsets = other.pcOffsets;
+  }
+
   public instructionToPcOffsets(instruction: number): TurbolizerInstructionStartInfo {
     return this.instructionToPCOffset[instruction];
   }
