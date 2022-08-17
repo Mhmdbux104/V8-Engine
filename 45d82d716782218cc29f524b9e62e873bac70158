@@ -488,6 +488,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff7aea3_5f64b0b7",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T17:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e08477_b4aa4802",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "45d82d716782218cc29f524b9e62e873bac70158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "080a92f5_e8b661df",
