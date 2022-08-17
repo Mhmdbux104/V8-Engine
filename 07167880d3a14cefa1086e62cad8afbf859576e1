@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb31a77_b2be4599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Thanks for your comments",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5b0fd8e_acb0ef58",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-08-17T08:50:46Z",
       "side": 1,
       "message": "Nit: I would name this `minor-mc-job.cc` since this matches the camel case name we use (MinorMC).",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976fb45a_134cd9b5",
+        "filename": "BUILD.bazel",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b0fd8e_acb0ef58",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eadf8bd2_4e6fd75a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "I think we chose to implement it analogously to Scavenger using AllocationObserver.",
+      "parentUuid": "1bde6d93_cb3d157a",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2f8c955_3c124d4d",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 15
@@ -65,6 +118,24 @@
       "writtenOn": "2022-08-17T08:50:46Z",
       "side": 1,
       "message": "Is this still true now that minor mc uses color black as well?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02164cb7_62e2cc39",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "It passed all tests. Let\u0027s keep it to find out whether the condition can be violated.",
+      "parentUuid": "e2f8c955_3c124d4d",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1a5b92_369d5181",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328ff57f_f11ae48e",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97ab0a0_9078cce9",
@@ -99,6 +188,24 @@
       "writtenOn": "2022-08-17T08:00:25Z",
       "side": 1,
       "message": "Nit: If we keep this function (see next comment), I would change the condition to `if (is_minor())`.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6a195d_6542e524",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97ab0a0_9078cce9",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b749fd_c6ece07f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d0d27b_ef0a1bfe",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60450c26_f4726de4",
@@ -133,6 +258,24 @@
       "writtenOn": "2022-08-17T08:50:46Z",
       "side": 1,
       "message": "I am not sure whether we need to expose SetIsMinorRunning and ClearIsMinorRunning. We could let StartMarkingMinor() and Stop() set and clear that field as well, couldn\u0027t we?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a09ea09_0a7b87d4",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60450c26_f4726de4",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf18cd8_79e2f0c9",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "The idea is that is_minor_running_ will be removed by the next CL, and I like that we can have kNone with this enum, indicating an idle IncrementalMarking.",
+      "parentUuid": "193abfaa_a79850f3",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e4707f_846c24a1",
@@ -167,6 +328,24 @@
       "writtenOn": "2022-08-17T08:50:46Z",
       "side": 1,
       "message": "Not sure I understand this condition here, when incremental marking isn\u0027t running (we know that from the first condition), then minor incremental marking can\u0027t run either?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9fa9eb_e6b4bf81",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5683,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "IsMarking() is false after IncrementalMarking::StartMarkingMinor returned because it does SetState(STOPPED) in L.385. I agree that this is a bit confusing, but it is currently required because MarkingBarriers are not active. The next CL removes this line again.",
+      "parentUuid": "06e4707f_846c24a1",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +367,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "815016ad_91d48229",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "This should work but I think it makes sense to keep this as-is because we want to schedule a job on the main thread later in StartIncrementalMarkingIfNeeded that checks whether concurrent marking has finished and starts the atomic pause before the hard limit is reached. Also the current design might be more comprehensible because it is consistent with Scavenger.",
+      "parentUuid": "821931ae_24803868",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03dde0fd_fe5f211d",
@@ -201,6 +398,24 @@
       "writtenOn": "2022-08-17T08:50:46Z",
       "side": 1,
       "message": "I suppose one of the IsMarking() or IsMinorRunning() is redundant, could we just check `heap-\u003eincremental_marking()-\u003eIsStopped() instead?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8140c55_bdd6d52f",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-17T12:24:44Z",
+      "side": 1,
+      "message": "See the comment at https://chromium-review.googlesource.com/c/v8/v8/+/3824339/comments/06e4707f_846c24a1 . The IsMinorRunning check will be removed by the next CL, but for this CL it is required.",
+      "parentUuid": "03dde0fd_fe5f211d",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
