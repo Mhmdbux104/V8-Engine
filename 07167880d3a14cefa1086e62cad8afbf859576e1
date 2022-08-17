@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58c22bae_b00e25ff",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T14:56:50Z",
+      "side": 1,
+      "message": "Right, I think the analog of this method would be Heap::StartIncrementalMarkingIfAllocationLimitIsReached though and that one is fully implemented in src/heap/heap.cc.",
+      "parentUuid": "eadf8bd2_4e6fd75a",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2f8c955_3c124d4d",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 15
