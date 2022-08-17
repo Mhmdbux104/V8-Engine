@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa959baa_fbe8bed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T21:21:18Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the normative contents of this change. What says some string contents can be ignored? ICU? CLDR?",
+      "revId": "7d8793e555c7a106118a220c8c502717f57a31bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefb58d5_f6b84efd",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T21:21:18Z",
+      "side": 1,
+      "message": "Is this only true when length is 0? If so, it would be clearer to directly test for `length \u003d\u003d 0`.",
+      "revId": "7d8793e555c7a106118a220c8c502717f57a31bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
