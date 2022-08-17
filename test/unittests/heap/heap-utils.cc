@@ -30,8 +30,8 @@ void HeapInternalsBase::SimulateIncrementalMarking(Heap* heap,
   CHECK(marking->IsMarking() || marking->IsComplete());
   if (!force_completion) return;
 
-  while (!marking->IsComplete()) {
-    marking->Step(kStepSizeInMs, i::StepOrigin::kV8);
+  while (marking->HasMoreWork()) {
+    marking->AdvanceForTesting(kStepSizeInMs);
   }
   CHECK(marking->IsComplete());
 }
