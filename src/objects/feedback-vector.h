@@ -208,8 +208,9 @@ class FeedbackVector
 
   static constexpr uint32_t kTieringStateIsAnyRequestMask =
       kNoneOrInProgressMask << TieringStateBits::kShift;
-  static constexpr uint32_t kHasOptimizedCodeOrTieringStateIsAnyRequestMask =
-      MaybeHasOptimizedCodeBit::kMask | kTieringStateIsAnyRequestMask;
+  static constexpr uint32_t kTieringStateNeedsProcessing =
+      LogNextExecutionBit::kMask | MaybeHasOptimizedCodeBit::kMask |
+      kTieringStateIsAnyRequestMask;
 
   inline bool is_empty() const;
 
@@ -254,6 +255,10 @@ class FeedbackVector
   // the world, thus 'maybe'.
   inline bool maybe_has_optimized_code() const;
   inline void set_maybe_has_optimized_code(bool value);
+
+  inline bool log_next_execution() const;
+  inline void set_log_next_execution(bool value = true);
+
   void SetOptimizedCode(CodeT code);
   void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);
