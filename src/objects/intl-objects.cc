@@ -230,6 +230,9 @@ icu::StringPiece ToICUStringPiece(Isolate* isolate, Handle<String> string,
   if (!flat.IsOneByte()) return icu::StringPiece();
 
   int32_t length = string->length();
+  if (offset == length) {
+    return icu::StringPiece();
+  }
   DCHECK_LT(offset, length);
   const char* char_buffer =
       reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
@@ -1416,11 +1419,6 @@ int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
   // Early return for identical strings.
   if (string1.is_identical_to(string2)) {
     return UCollationResult::UCOL_EQUAL;
-  }
-
-  // Early return for empty strings.
-  if (string1->length() == 0 || string2->length() == 0) {
-    return ToUCollationResult(string1->length() - string2->length());
   }
 
   string1 = String::Flatten(isolate, string1);
