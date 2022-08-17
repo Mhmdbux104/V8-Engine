@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072b2693_77f012db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-17T17:29:38Z",
+      "side": 1,
+      "message": "Philip: PTAL. In addition to the included test case, I\u0027ve also verified manually that the DevTools inspector shows a beautiful string with this patch.\n\nAndy: FYI.",
+      "revId": "f3d3508d048e76e3249c083fb1bd85c45613740c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
