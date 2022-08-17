@@ -87,6 +87,30 @@
       },
       "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d45c9d_bf4897a1",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-08-17T07:42:13Z",
+      "side": 1,
+      "message": "as i understand it, the motivation for the trailing comma is to reduce diff churn when new items are added to a collection. the churn is unavoidable in this case, so the trailing comma doesn\u0027t add anything. although it sticks out to my eye, this is fully in the realm of personal opinion. my nit is a nit in the \"it\u0027s really up to you and i don\u0027t mean to slow you down\" category. i\u0027m happy either way, and would welcome another point of view. :-)",
+      "parentUuid": "0e5feeba_80b1e91c",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "95c6376914b1c814a4a3b463c9b7700eba6a6363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
