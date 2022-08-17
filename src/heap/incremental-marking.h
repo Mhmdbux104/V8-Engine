@@ -7,6 +7,7 @@
 
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-job.h"
 #include "src/heap/mark-compact.h"
@@ -39,6 +40,8 @@ enum class StepResult {
   kNoImmediateWork,
   kMoreWorkRemaining,
 };
+
+enum class CurrentCollector { kNone, kMinorMC, kMajorMC };
 
 class V8_EXPORT_PRIVATE IncrementalMarking final {
  public:
@@ -111,7 +114,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   bool CanBeStarted() const;
 
-  void Start(GarbageCollectionReason gc_reason);
+  void Start(GarbageCollector garbage_collector,
+             GarbageCollectionReason gc_reason);
   // Returns true if incremental marking was running and false otherwise.
   bool Stop();
 
@@ -147,7 +151,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool black_allocation() { return black_allocation_; }
 
   MarkingWorklists::Local* local_marking_worklists() const {
-    return collector_->local_marking_worklists();
+    return current_local_marking_worklists;
   }
 
   bool IsBelowActivationThresholds() const;
@@ -158,6 +162,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   }
 
   void MarkRootsForTesting();
+
+  bool is_minor() { return current_collector_ == CurrentCollector::kMinorMC; }
+  bool IsMinorRunning() { return is_minor_running_; }
 
  private:
   class IncrementalMarkingRootMarkingVisitor;
@@ -174,7 +181,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     IncrementalMarking* incremental_marking_;
   };
 
-  void StartMarking();
+  void StartMarkingMajor();
+  void StartMarkingMinor();
 
   bool ShouldDoEmbedderStep();
   StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
@@ -233,8 +241,15 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   double CurrentTimeToMarkingTask() const;
 
   Heap* const heap_;
-  MarkCompactCollector* const collector_;
+
+  CurrentCollector current_collector_{CurrentCollector::kNone};
+
+  MarkCompactCollector* const major_collector_;
+  MinorMarkCompactCollector* const minor_collector_;
+
   WeakObjects* weak_objects_;
+
+  MarkingWorklists::Local* current_local_marking_worklists;
 
   double start_time_ms_ = 0.0;
   size_t initial_old_generation_size_ = 0;
@@ -246,6 +261,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_ = 0;
+
+  bool is_minor_running_ = false;
 
   // Must use `SetState()` above to update `state_`.
   // Atomic since main thread can complete marking while a background thread's
