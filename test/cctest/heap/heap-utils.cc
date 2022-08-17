@@ -189,9 +189,10 @@ void SimulateIncrementalMarking(i::Heap* heap, bool force_completion) {
   MarkingBarrier::PublishAll(heap);
   marking->MarkRootsForTesting();
 
-  while (!marking->IsComplete()) {
-    marking->Step(kStepSizeInMs, i::StepOrigin::kV8);
+  while (marking->HasMoreWork()) {
+    marking->AdvanceForTesting(kStepSizeInMs);
   }
+
   CHECK(marking->IsComplete());
 }
 
