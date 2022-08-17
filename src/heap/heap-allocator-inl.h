@@ -133,6 +133,9 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
         case AllocationType::kSharedOld:
           allocation = shared_old_allocator_->AllocateRaw(size_in_bytes,
                                                           alignment, origin);
+          if (!allocation.IsFailure()) {
+            heap_->isolate()->set_has_unescaped_shared_objects();
+          }
           break;
       }
     }

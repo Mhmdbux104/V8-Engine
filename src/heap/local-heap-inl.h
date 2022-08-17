@@ -63,12 +63,19 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
   }
 
   DCHECK_EQ(type, AllocationType::kSharedOld);
+  DCHECK(is_main_thread());
+  AllocationResult result;
   if (large_object) {
-    return heap()->code_lo_space()->AllocateRawBackground(this, size_in_bytes);
+    result =
+        heap()->code_lo_space()->AllocateRawBackground(this, size_in_bytes);
   } else {
-    return shared_old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                     origin);
+    result = shared_old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
+                                                       origin);
   }
+  if (!result.IsFailure()) {
+    heap()->isolate()->set_has_unescaped_shared_objects();
+  }
+  return result;
 }
 
 Address LocalHeap::AllocateRawOrFail(int object_size, AllocationType type,
