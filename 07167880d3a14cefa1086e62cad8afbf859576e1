@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5b0fd8e_acb0ef58",
+        "filename": "BUILD.bazel",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "Nit: I would name this `minor-mc-job.cc` since this matches the camel case name we use (MinorMC).",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bde6d93_cb3d157a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "Should we have a separate method for this or should we put that functionality into Heap::StartIncrementalMarkingIfAllocationLimitIsReached instead? This method would already",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f8c955_3c124d4d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "Is this still true now that minor mc uses color black as well?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328ff57f_f11ae48e",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 15
@@ -65,6 +116,91 @@
       "writtenOn": "2022-08-17T08:00:25Z",
       "side": 1,
       "message": "This line and the next all depend on `is_minor()`. Should we just have a branch here: `if (is_minor()) { .. } else { ... }`? Then we wouldn\u0027t need GetSkipRootSet and would just invoke IterateRoots directly with the right arguments in each branch.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60450c26_f4726de4",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "I am not sure whether we need to expose SetIsMinorRunning and ClearIsMinorRunning. We could let StartMarkingMinor() and Stop() set and clear that field as well, couldn\u0027t we?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193abfaa_a79850f3",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "This field seems a bit redundant with is_minor_running, can we remove it and the corresponding enum?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e4707f_846c24a1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5683,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "Not sure I understand this condition here, when incremental marking isn\u0027t running (we know that from the first condition), then minor incremental marking can\u0027t run either?",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821931ae_24803868",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "The corresponding method for this is in Heap, should we move that method over there as well? AFAICS it doesn\u0027t look like this method would need any field from Heap. If we end up moving that method to heap, this class would only have two lines left and I guess we could move that over into the observer class until we have an actual MinorMC task.",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dde0fd_fe5f211d",
+        "filename": "src/heap/minormc-job.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T08:50:46Z",
+      "side": 1,
+      "message": "I suppose one of the IsMarking() or IsMinorRunning() is redundant, could we just check `heap-\u003eincremental_marking()-\u003eIsStopped() instead?",
       "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
