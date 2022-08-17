@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb64fe2_9cf5e265",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T15:14:40Z",
+      "side": 1,
+      "message": "Nit: Formatting is a bit strange, can you move that comment above that line?",
+      "revId": "12e3d19e22631e0dc046c65ece4cf34b1dfa9f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388ee967_991c2327",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T15:14:40Z",
+      "side": 1,
+      "message": "Can we move that line down to e.g. `is_compacting_ \u003d false;`? Seems like this would always be false anyways in case `IsStopped()` returns true in the next line.",
+      "revId": "12e3d19e22631e0dc046c65ece4cf34b1dfa9f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1972a5_dd8d14a2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-17T15:14:40Z",
+      "side": 1,
+      "message": "We have a few `!is_minor()` conditions, I think it makes sense to add a `is_major()` as well.",
+      "revId": "12e3d19e22631e0dc046c65ece4cf34b1dfa9f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
