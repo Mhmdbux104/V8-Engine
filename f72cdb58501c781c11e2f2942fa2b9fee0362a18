@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae0d351_0a80dd5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T18:45:45Z",
+      "side": 1,
+      "message": "That\u0027s a rather embarrassing bug. Yep, each Isolate allocates a new entry, but the current code sometimes just uses the wrong Isolate.\n\nThe bug is in WaiterQueueNode::EncodeHead [1]. When encoding a new WaiterQueueNode as the head of a waiter list, it always uses the *requesting Isolate*\u0027s WaiterQueueNode external pointer, instead of that of the Isolate whose WaiterQueueNode it is.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-atomics-synchronization.cc;drc\u003d36c59c53be1d8852f5087008c45a95797bac9730;bpv\u003d1;bpt\u003d1;l\u003d30",
+      "parentUuid": "e1521475_f216f1f0",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb10e5f_4c420d36",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-17T16:07:50Z",
       "side": 1,
       "message": "Now that I think about it, we may need to always do this. If we don\u0027t set the table entry to some new value, it\u0027ll keep its previous content and will continue to look like a free entry (See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.h;l\u003d102). During the next Sweep, it will then be collected by the GC. Maybe we should change ExternalPointerTable::AllocateEntry to require an initial value for the new entry to avoid this type of issue...",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c3e3be_c049b998",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5800,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T18:45:45Z",
+      "side": 1,
+      "message": "Sgtm, I\u0027ll make a separate CL for the initialization.",
+      "parentUuid": "ecb10e5f_4c420d36",
       "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f16ae51b_a687583a",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T18:45:45Z",
+      "side": 1,
+      "message": "Exactly right.",
+      "parentUuid": "b038c554_2d8852d8",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81899585_45ab6fdf",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-17T16:07:50Z",
       "side": 1,
       "message": "Nit: here and next method: add `// static`?",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36538107_2ed459ef",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T18:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81899585_45ab6fdf",
       "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2022-08-17T16:07:50Z",
       "side": 1,
       "message": "What guarantees that we are at the start of the wait queue in this case? Couldn\u0027t we also be somewhere in the middle?",
+      "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d682b65_2770910b",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-17T18:45:45Z",
+      "side": 1,
+      "message": "Good catch, we can indeed be in the middle. Fixed by refactoring `WaiterQueueNode::Dequeue` into `WaiterQueueNode::DequeueMatching` that takes a lambda matcher.",
+      "parentUuid": "44f8fda9_3d9a406a",
       "revId": "f72cdb58501c781c11e2f2942fa2b9fee0362a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
