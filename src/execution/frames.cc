@@ -1418,17 +1418,26 @@ void MaglevFrame::Iterate(RootVisitor* v) const {
   Address inner_pointer = pc();
   InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
       isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
+
+  const intptr_t marker =
+      Memory<intptr_t>(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
+
+  if (MarkerToType(marker) == StackFrame::INTERNAL) {
+    // An INTERNAL frame can be set up with an associated Maglev code object
+    // when calling into runtime to handle tiering. In this case, all stack
+    // slots are tagged pointers and should be visited through the usual logic.
+    IterateExpressions(v);
+    IteratePc(v, pc_address(), constant_pool_address(), entry->code);
+    return;
+  }
+
+  // A real Maglev frame. The {marker,context} slot contains a context.
+  DCHECK(!StackFrame::IsTypeMarker(marker));
+
   CHECK(entry->code.IsFound());
   DCHECK(entry->code.is_maglevved());
   MaglevSafepointEntry maglev_safepoint_entry =
       GetMaglevSafepointEntryFromCodeCache(isolate(), inner_pointer, entry);
-
-#ifdef DEBUG
-  // Assert that it is a JS frame and it has a context.
-  intptr_t marker =
-      Memory<intptr_t>(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
-  DCHECK(!StackFrame::IsTypeMarker(marker));
-#endif  // DEBUG
 
   // Fixed frame slots.
   FullObjectSlot frame_header_base(
