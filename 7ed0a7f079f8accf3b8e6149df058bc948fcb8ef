@@ -254,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa91a58_4572335c",
+        "filename": "test/js-perf-test/BigInt/divide.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-17T08:35:21Z",
+      "side": 1,
+      "message": "Division-by-multiplicative-inverse probably only makes sense when the divisor is a compile-time constant (so the compiler can compute the inverse). When the divisor is non-constant like in this test, then finding the inverse at runtime is probably more expensive than just doing the division. We can add another benchmark with constant divisor(s) if/when we ever decide to experiment with such division strategies.",
+      "parentUuid": "73eac0ca_1456f58a",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "7ed0a7f079f8accf3b8e6149df058bc948fcb8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c204822_ea4a9c24",
