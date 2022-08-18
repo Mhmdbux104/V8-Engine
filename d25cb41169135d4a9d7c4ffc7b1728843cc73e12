@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90669553_0cc337c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T09:38:23Z",
+      "side": 1,
+      "message": "Should fix these failures here: https://luci-milo.appspot.com/ui/inv/build-8805570865644300065/test-results?q\u003dContextLost_WebGPUStressRequestDeviceAndRemoveLoop",
+      "revId": "d25cb41169135d4a9d7c4ffc7b1728843cc73e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
