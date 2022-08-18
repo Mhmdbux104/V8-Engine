@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db56478b_994e6aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-18T10:52:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b6c6ef_4c882aa2",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-18T10:52:11Z",
+      "side": 1,
+      "message": "I guess this holds because we use Verify only in locations where both were just marked on the same thread? I think this wouldn\u0027t hold when that node was just marked concurrently.",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bfebf0_d24bb3b9",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-18T10:52:11Z",
+      "side": 1,
+      "message": "Should we make this a CHECK for some time? We were already invoking this method so we shouldn\u0027t regress anything.",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
