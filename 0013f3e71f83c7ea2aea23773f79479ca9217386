@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "0013f3e71f83c7ea2aea23773f79479ca9217386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6450aaf1_27eb9bc4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-18T18:15:15Z",
+      "side": 1,
+      "message": "I don\u0027t think resetting is necessary, as each call to SNPrintF is guaranteed to overwrite whatever\u0027s there with a new NUL-terminated string. Am I missing something?",
+      "revId": "0013f3e71f83c7ea2aea23773f79479ca9217386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba8cff0_41053743",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-08-18T18:15:15Z",
+      "side": 1,
+      "message": "This block isn\u0027t needed anymore.",
+      "revId": "0013f3e71f83c7ea2aea23773f79479ca9217386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
