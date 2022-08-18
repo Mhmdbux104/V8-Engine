@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d554989_fdca3aa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T12:14:20Z",
+      "side": 1,
+      "message": "Reviewed all files except .cc/.h files.",
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79001fdc_687c287c",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T12:14:20Z",
+      "side": 1,
+      "message": "Fly-by: I think something might be broken here. I think it\u0027s called mips64el, so this might have never been added here, but also nobody detected that. So maybe it\u0027s obsolete?",
+      "range": {
+        "startLine": 385,
+        "startChar": 55,
+        "endLine": 385,
+        "endChar": 63
+      },
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567084f4_04d6f6cd",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T12:14:20Z",
+      "side": 1,
+      "message": "Some indentation is off here now. What was changed here? Did git cl format change the whole file? Can it maybe be put back into previous state and please outline what has changed.\n\nAnother option to ease review is to format this file in a separate CL, before this CL.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
