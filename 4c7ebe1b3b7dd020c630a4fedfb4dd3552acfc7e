@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f429b36c_e67c4bb9",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d48ec9_3815cc9f",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90695f6_25495336",
@@ -117,6 +135,24 @@
       "writtenOn": "2022-08-17T10:52:53Z",
       "side": 1,
       "message": "Here and below, please revert these changes.\nThe CodePageHeaderModificationScope should be typedeffed to RwxMemoryWriteScope when necessary.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b7ab26_a119d1d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4136,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "If we set `CodePageHeaderModificationScope` as `RwxMemoryWriteScope`, does it means that we could set PKU for all code range instead of just code body, just like Apple Silicon did?",
+      "parentUuid": "61abe7c0_161aa90f",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -170,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85bc6966_df131767",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "I understande that you mean we should move the initialization into `Task.Run()` instead of `TaskRunner.Run()`, is it correct? In that case, if embedder could provide their own `TaskRunner`, is it possiable embedder provide their own `Taks` either? How do we deal with this case if we just reset permission for thread in `Task` which was just provided by v8 source?\nAnd in that case we may not be able to include `src/common/code-memory-access.h` in `src/libplatform/...job.h` file to invoke `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.",
+      "parentUuid": "db26590a_b1487f9e",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b3f94d_0d115b7d",
         "filename": "src/libplatform/default-worker-threads-task-runner.cc",
         "patchSetId": 15
@@ -198,6 +258,24 @@
       "writtenOn": "2022-08-17T10:52:53Z",
       "side": 1,
       "message": "Please rename it to `is_key_permissions_initialized_for_current_thread_`, make it DEBUG-only, move it to RwxMemoryWriteScope and add a comment:\n```\n// The state of the PKU key permissions are inherited from the parent\n// thread when a new thread is created. Since we don\u0027t always control\n// the parent thread, we ensure that the new thread resets their key\u0027s\n// permissions to the default kDisableWrite state.\n// This flag is used for checking that threads have initialized the\n// permissions.\n```",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d2695e_807c159f",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "IIUC, I suppose we can\u0027t make it as DEBUG-only, we may have to check this field before we call `Run()` of each Task or Thread even in release model.",
+      "parentUuid": "4d4a2c52_e7c412f3",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

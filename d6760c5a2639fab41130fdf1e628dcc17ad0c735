@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76a82ce_864fe10f",
+        "filename": "src/base/platform/memory-protection-key.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e40f78_e8123de4",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d91105_0ce85cf4",
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "There should be no more changes in the platform part.",
       "parentUuid": "5c3086b5_781f8d56",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6563b22d_2d621157",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc8573a_744eaa42",
       "range": {
         "startLine": 54,
         "startChar": 2,

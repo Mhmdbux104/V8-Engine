@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a703ebb_598b2bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-18T08:42:27Z",
+      "side": 1,
+      "message": "Hi Igor, thanks for your comments, but there is still something I\u0027m not very clear about, I list them in comments, I would be appreciate if you could give me more details.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
