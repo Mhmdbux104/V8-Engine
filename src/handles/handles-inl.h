@@ -31,7 +31,17 @@ bool HandleBase::is_identical_to(const HandleBase that) const {
               (that.location_ == nullptr || that.IsDereferenceAllowed()));
   if (this->location_ == that.location_) return true;
   if (this->location_ == nullptr || that.location_ == nullptr) return false;
-  return Object(*this->location_) == Object(*that.location_);
+  bool result = Object(*this->location_) == Object(*that.location_);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL && DEBUG_BOOL) {
+    bool full_ptr_result = (*this->location_) == (*that.location_);
+    // This check might fail when V8_EXTERNAL_CODE_SPACE is enabled and we try
+    // to compare Code object with non-Code object.
+    // The only legitimate case when such "mixed" comparison could happen
+    // is comparing two AbstractCode objects, if that's the case one must use
+    // AbstractCode's == operator.
+    DCHECK_EQ(full_ptr_result, result);
+  }
+  return result;
 }
 
 // Allocate a new handle for the object, do not canonicalize.
