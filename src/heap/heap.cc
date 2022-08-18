@@ -5403,7 +5403,7 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap) {
 
   if (ShouldOptimizeForLoadTime()) return true;
 
-  if (incremental_marking()->IsComplete()) {
+  if (local_heap->is_main_thread() && incremental_marking()->IsComplete()) {
     return !AllocationLimitOvershotByLargeMargin();
   }
 
