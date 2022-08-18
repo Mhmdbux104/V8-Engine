@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0643836d_5d6fc996",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T19:09:02Z",
+      "side": 1,
+      "message": "s/GotoIf/Branch here because the assembler complains if GotoIf\u0027s \u0027not taken\u0027 branch has a label (here: skip_check_is_minor).",
+      "range": {
+        "startLine": 378,
+        "startChar": 4,
+        "endLine": 378,
+        "endChar": 10
+      },
+      "revId": "8f6532b582331afaf0a2838431dcd2ca4774b668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
