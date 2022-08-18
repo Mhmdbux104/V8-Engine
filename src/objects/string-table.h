@@ -113,6 +113,9 @@ class StringForwardingTable {
   static constexpr int kInitialBlockVectorCapacity = 4;
   static constexpr Smi deleted_element() { return Smi::FromInt(0); }
 
+  using GcNotifyUpdatedSlotFunction = std::function<void(
+      HeapObject object, ObjectSlot slot, HeapObject target)>;
+
   explicit StringForwardingTable(Isolate* isolate);
   ~StringForwardingTable();
 
@@ -122,7 +125,8 @@ class StringForwardingTable {
   String GetForwardString(Isolate* isolate, int index) const;
   static Address GetForwardStringAddress(Isolate* isolate, int index);
   V8_EXPORT_PRIVATE uint32_t GetRawHash(Isolate* isolate, int index) const;
-  void IterateElements(RootVisitor* visitor);
+  void TransitionStrings(Heap* heap,
+                         GcNotifyUpdatedSlotFunction gc_notify_updated_slot);
   void Reset();
   void UpdateAfterEvacuation();
 

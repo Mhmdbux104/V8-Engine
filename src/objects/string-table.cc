@@ -863,12 +863,9 @@ class StringForwardingTable::Block {
     return raw_hash;
   }
 
-  void IterateElements(RootVisitor* visitor, int up_to_index) {
-    OffHeapObjectSlot first_slot = slot(0);
-    OffHeapObjectSlot end_slot = slot(IndexOfOriginalString(up_to_index));
-    visitor->VisitRootPointers(Root::kStringForwardingTable, nullptr,
-                               first_slot, end_slot);
-  }
+  template <typename GcNotifyUpdatedSlotFunc>
+  void TransitionStrings(Heap* heap, int up_to_index,
+                         GcNotifyUpdatedSlotFunc&& gc_notify_updated_slot);
   void UpdateAfterEvacuation(Isolate* isolate);
   void UpdateAfterEvacuation(Isolate* isolate, int up_to_index);
 
@@ -896,6 +893,11 @@ class StringForwardingTable::Block {
   void Set(int internal_index, Object object) {
     slot(internal_index).Release_Store(object);
   }
+
+  template <typename GcMarkObjectFunc, typename GcNotifyUpdatedSlotFunc>
+  void TryInternalize(Isolate* isolate, int index, String original_string,
+                      GcMarkObjectFunc&& mark_black,
+                      GcNotifyUpdatedSlotFunc&& gc_notify_updated_slots);
 
   const int capacity_;
   Tagged_t elements_[1];
@@ -931,6 +933,57 @@ void StringForwardingTable::Block::operator delete(void* block) {
 std::unique_ptr<StringForwardingTable::Block> StringForwardingTable::Block::New(
     int capacity) {
   return std::unique_ptr<Block>(new (capacity) Block(capacity));
+}
+
+template <typename GcMarkObjectFunc, typename GcNotifyUpdatedSlotFunc>
+void StringForwardingTable::Block::TryInternalize(
+    Isolate* isolate, int index, String original_string,
+    GcMarkObjectFunc&& mark_black,
+    GcNotifyUpdatedSlotFunc&& gc_notify_updated_slot) {
+  if (original_string.IsInternalizedString()) return;
+  String forward_string = GetForwardString(isolate, index);
+
+  // Mark the forwarded string to keep it alive.
+  mark_black(forward_string);
+  // Transition the original string to a ThinString and override the
+  // forwarding index with the correct hash.
+  original_string.MakeThin(isolate, forward_string);
+  // Record the slot in the old-to-old remembered set. This is
+  // required as the internalized string could be relocated during
+  // compaction.
+  ObjectSlot slot =
+      ThinString::cast(original_string).RawField(ThinString::kActualOffset);
+  gc_notify_updated_slot(original_string, slot, forward_string);
+}
+
+template <typename GcNotifyUpdatedSlotFunc>
+void StringForwardingTable::Block::TransitionStrings(
+    Heap* heap, int up_to_index,
+    GcNotifyUpdatedSlotFunc&& gc_notify_updated_slot) {
+  Isolate* isolate = heap->isolate();
+  auto* marking_state =
+      heap->mark_compact_collector()->non_atomic_marking_state();
+  for (int index = 0; index < up_to_index; ++index) {
+    Object original = Get(isolate, IndexOfOriginalString(index));
+    if (!original.IsHeapObject()) {
+      // Only if we always use the forwarding table, the string could be a
+      // smi, indicating that the entry died during scavenge.
+      DCHECK(FLAG_always_use_string_forwarding_table);
+      DCHECK_EQ(original, StringForwardingTable::deleted_element());
+      continue;
+    }
+    if (marking_state->IsBlack(HeapObject::cast(original))) {
+      String original_string = String::cast(original);
+      if (original_string.IsThinString()) {
+        original_string = ThinString::cast(original_string).actual();
+      }
+      TryInternalize(
+          isolate, index, original_string,
+          [&](HeapObject obj) { marking_state->WhiteToBlack(obj); },
+          gc_notify_updated_slot);
+      original_string.set_raw_hash_field(GetRawHash(isolate, index));
+    }
+  }
 }
 
 void StringForwardingTable::Block::UpdateAfterEvacuation(Isolate* isolate) {
@@ -1113,9 +1166,11 @@ uint32_t StringForwardingTable::GetRawHash(Isolate* isolate, int index) const {
   return data->GetRawHash(isolate, index_in_block);
 }
 
-void StringForwardingTable::IterateElements(RootVisitor* visitor) {
+void StringForwardingTable::TransitionStrings(
+    Heap* heap, GcNotifyUpdatedSlotFunction gc_notify_updated_slot) {
   isolate_->heap()->safepoint()->AssertActive();
   DCHECK_NE(isolate_->heap()->gc_state(), Heap::NOT_IN_GC);
+  DCHECK(heap->mark_compact_collector()->in_use());
 
   if (next_free_index_ == 0) return;  // Early exit if table is empty.
 
@@ -1123,12 +1178,12 @@ void StringForwardingTable::IterateElements(RootVisitor* visitor) {
   const uint32_t last_block = static_cast<uint32_t>(blocks->size() - 1);
   for (uint32_t block = 0; block < last_block; ++block) {
     Block* data = blocks->LoadBlock(block);
-    data->IterateElements(visitor, data->capacity());
+    data->TransitionStrings(heap, data->capacity(), gc_notify_updated_slot);
   }
   // Handle last block separately, as it is not filled to capacity.
   const uint32_t max_index = IndexInBlock(next_free_index_ - 1, last_block) + 1;
   Block* data = blocks->LoadBlock(last_block);
-  data->IterateElements(visitor, max_index);
+  data->TransitionStrings(heap, max_index, gc_notify_updated_slot);
 }
 
 void StringForwardingTable::Reset() {
