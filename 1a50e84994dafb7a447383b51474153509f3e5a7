@@ -50,6 +50,24 @@
       "message": "WDYT about renaming this to AllocateAndInitializeEntry(...)?",
       "revId": "1a50e84994dafb7a447383b51474153509f3e5a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be827906_fd4fc5fc",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-18T15:55:13Z",
+      "side": 1,
+      "message": "I like it, done.",
+      "parentUuid": "d8118342_c74d3ec9",
+      "revId": "1a50e84994dafb7a447383b51474153509f3e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Can you move this comment (\"The caller must initialize ...\") to `AllocateInternal`?",
       "revId": "6b682148aa00b2dc9072a19c91001c3f1bcb85e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c5a3b5_da9bc1aa",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-18T15:55:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "524615dd_6d8a12a6",
+      "revId": "6b682148aa00b2dc9072a19c91001c3f1bcb85e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
