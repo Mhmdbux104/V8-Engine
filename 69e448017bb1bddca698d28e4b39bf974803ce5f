@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc9f723_647247e0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-18T16:11:17Z",
+      "side": 1,
+      "message": "Should we make it a switch case?",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5de0403_5e146a5b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-18T16:11:17Z",
+      "side": 1,
+      "message": "This case is the same as the default.\nI was tempted to make default contain the DCHECKs only and then a fallthrough but that looked also rather ugly, having the default case somewhere in between and additionally falling through after some checks.",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3d8759_a92d92fe",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-18T16:11:17Z",
+      "side": 1,
+      "message": "Is there any easy way to do this? Otherwise `eqref` feels somewhat less usable for anything that is used in combination with `externalize` / `internalize`.",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
