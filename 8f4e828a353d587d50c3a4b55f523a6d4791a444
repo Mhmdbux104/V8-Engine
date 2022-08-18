@@ -174,6 +174,30 @@
       },
       "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e559b1_b6847cdd",
+        "filename": "lib/lib.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-08-18T10:36:27Z",
+      "side": 1,
+      "message": "I experimented a bit with this (https://crrev.com/c/3835688) and my conclusion is that this is not hacky at all. Everything gets frozen between .star files and clearly the intention is to add these properties you later remove. \n\nAfter-thought: but really we do not _have_ to remove them, no? We only do that to keep props clean I think.",
+      "parentUuid": "2373b404_b86ca526",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 24
+      },
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
