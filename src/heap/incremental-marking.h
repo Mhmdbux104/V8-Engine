@@ -167,8 +167,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool is_minor() { return current_collector_ == CurrentCollector::kMinorMC; }
   bool is_major() { return current_collector_ == CurrentCollector::kMajorMC; }
 
-  bool IsMinorRunning() { return is_minor_running_; }
-
  private:
   class IncrementalMarkingRootMarkingVisitor;
 
