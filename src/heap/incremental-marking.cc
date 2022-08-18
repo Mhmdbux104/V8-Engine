@@ -132,8 +132,10 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
                                GarbageCollectionReason gc_reason) {
   if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
     current_collector_ = CurrentCollector::kMajorMC;
+    heap_->SetIsMinorMarkingFlag(false);
   } else {
     current_collector_ = CurrentCollector::kMinorMC;
+    heap_->SetIsMinorMarkingFlag(true);
   }
 
   DCHECK(!major_collector_->sweeping_in_progress());
@@ -619,6 +621,7 @@ bool IncrementalMarking::Stop() {
   }
   background_live_bytes_.clear();
   current_collector_ = CurrentCollector::kNone;
+  heap_->SetIsMinorMarkingFlag(false);  // default
 
   return true;
 }
