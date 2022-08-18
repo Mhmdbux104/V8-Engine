@@ -34,7 +34,7 @@ TranslationArrayIterator::TranslationArrayIterator(TranslationArray buffer,
     : buffer_(buffer), index_(index) {
 #ifdef V8_USE_ZLIB
   if (V8_UNLIKELY(FLAG_turbo_compress_translation_arrays)) {
-    const int size = buffer_.get_int(kUncompressedSizeOffset);
+    const int size = buffer_.get<int>(kUncompressedSizeOffset);
     uncompressed_contents_.insert(uncompressed_contents_.begin(), size, 0);
 
     uLongf uncompressed_size = size * kTranslationArrayElementSize;
@@ -148,7 +148,7 @@ Handle<TranslationArray> TranslationArrayBuilder::ToTranslationArray(
     Handle<TranslationArray> result =
         factory->NewByteArray(translation_array_size, AllocationType::kOld);
 
-    result->set_int(kUncompressedSizeOffset, Size());
+    result->set<int>(kUncompressedSizeOffset, Size());
     std::memcpy(result->GetDataStartAddress() + kCompressedDataOffset,
                 compressed_data.data(), compressed_data_size);
 

@@ -5579,7 +5579,7 @@ HEAP_TEST(Regress587004) {
   while (
       AllocateByteArrayForTest(heap, M, AllocationType::kOld).To(&byte_array)) {
     for (int j = 0; j < M; j++) {
-      byte_array.set(j, 0x31);
+      byte_array.set<byte>(j, 0x31);
     }
   }
   // Re-enable old space expansion to avoid OOM crash.
@@ -5615,7 +5615,7 @@ HEAP_TEST(Regress589413) {
     if (Page::FromHeapObject(byte_array) != young_page) break;
 
     for (int j = 0; j < M; j++) {
-      byte_array.set(j, 0x31);
+      byte_array.set<byte>(j, 0x31);
     }
     // Add the array in root set.
     handle(byte_array, isolate);
@@ -6721,7 +6721,7 @@ HEAP_TEST(Regress779503) {
     Handle<ByteArray> byte_array = isolate->factory()->NewByteArray(kArraySize);
     CHECK(Heap::InYoungGeneration(*byte_array));
     for (int i = 0; i < kArraySize; i++) {
-      byte_array->set(i, kHeapObjectTag);
+      byte_array->set<byte>(i, kHeapObjectTag);
     }
 
     {

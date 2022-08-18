@@ -358,7 +358,7 @@ void RegExpMacroAssemblerTracer::CheckBitInTable(
     Handle<ByteArray> table, Label* on_bit_set) {
   PrintF(" CheckBitInTable(label[%08x] ", LabelToInt(on_bit_set));
   for (int i = 0; i < kTableSize; i++) {
-    PrintF("%c", table->get(i) != 0 ? 'X' : '.');
+    PrintF("%c", table->get<byte>(i) != 0 ? 'X' : '.');
     if (i % 32 == 31 && i != kTableMask) {
       PrintF("\n                                 ");
     }

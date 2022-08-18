@@ -2528,7 +2528,7 @@ Handle<CodeT> Factory::NewOffHeapTrampolineFor(Handle<CodeT> code,
     ByteArray reloc_info = raw_result.relocation_info();
     DCHECK_EQ(reloc_info.length(), canonical_reloc_info.length());
     for (int i = 0; i < reloc_info.length(); ++i) {
-      DCHECK_EQ(reloc_info.get(i), canonical_reloc_info.get(i));
+      DCHECK_EQ(reloc_info.get<byte>(i), canonical_reloc_info.get<byte>(i));
     }
 #endif
     raw_result.set_relocation_info(canonical_reloc_info);

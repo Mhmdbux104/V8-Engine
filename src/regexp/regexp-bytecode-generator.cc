@@ -321,7 +321,7 @@ void RegExpBytecodeGenerator::CheckBitInTable(Handle<ByteArray> table,
   for (int i = 0; i < kTableSize; i += kBitsPerByte) {
     int byte = 0;
     for (int j = 0; j < kBitsPerByte; j++) {
-      if (table->get(i + j) != 0) byte |= 1 << j;
+      if (table->get<uint8_t>(i + j) != 0) byte |= 1 << j;
     }
     Emit8(byte);
   }

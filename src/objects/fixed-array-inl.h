@@ -597,16 +597,20 @@ void ArrayList::Clear(int index, Object undefined) {
 
 int ByteArray::Size() { return RoundUp(length() + kHeaderSize, kTaggedSize); }
 
-byte ByteArray::get(int index) const {
+template <typename T>
+T ByteArray::get(int index) const {
+  static_assert(std::is_integral<T>::value);
   DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
-  return ReadField<byte>(kHeaderSize + index * kCharSize);
+  DCHECK_LT(index, length() / sizeof(T));
+  return ReadField<T>(kHeaderSize + index * sizeof(T));
 }
 
-void ByteArray::set(int index, byte value) {
+template <typename T>
+void ByteArray::set(int index, T value) {
+  static_assert(std::is_integral<T>::value);
   DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
-  WriteField<byte>(kHeaderSize + index * kCharSize, value);
+  DCHECK_LT(index, length() / sizeof(T));
+  WriteField<T>(kHeaderSize + index * sizeof(T), value);
 }
 
 void ByteArray::copy_in(int index, const byte* buffer, int slice_length) {
@@ -625,54 +629,6 @@ void ByteArray::copy_out(int index, byte* buffer, int slice_length) {
   DCHECK_LE(index + slice_length, length());
   Address src_addr = field_address(kHeaderSize + index * kCharSize);
   memcpy(buffer, reinterpret_cast<void*>(src_addr), slice_length);
-}
-
-int ByteArray::get_int(int index) const {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kIntSize);
-  return ReadField<int>(kHeaderSize + index * kIntSize);
-}
-
-void ByteArray::set_int(int index, int value) {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kIntSize);
-  WriteField<int>(kHeaderSize + index * kIntSize, value);
-}
-
-uint32_t ByteArray::get_uint32(int index) const {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt32Size);
-  return ReadField<uint32_t>(kHeaderSize + index * kUInt32Size);
-}
-
-void ByteArray::set_uint32(int index, uint32_t value) {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt32Size);
-  WriteField<uint32_t>(kHeaderSize + index * kUInt32Size, value);
-}
-
-uint32_t ByteArray::get_uint32_relaxed(int index) const {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt32Size);
-  return RELAXED_READ_UINT32_FIELD(*this, kHeaderSize + index * kUInt32Size);
-}
-
-void ByteArray::set_uint32_relaxed(int index, uint32_t value) {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt32Size);
-  RELAXED_WRITE_UINT32_FIELD(*this, kHeaderSize + index * kUInt32Size, value);
-}
-
-uint16_t ByteArray::get_uint16(int index) const {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt16Size);
-  return ReadField<uint16_t>(kHeaderSize + index * kUInt16Size);
-}
-
-void ByteArray::set_uint16(int index, uint16_t value) {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length() / kUInt16Size);
-  WriteField<uint16_t>(kHeaderSize + index * kUInt16Size, value);
 }
 
 void ByteArray::clear_padding() {

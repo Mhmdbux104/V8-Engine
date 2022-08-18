@@ -329,7 +329,7 @@ class WeakFixedArray
   int AllocatedSize();
 
   static int OffsetOfElementAt(int index) {
-    static_assert(kObjectsOffset == SizeFor(0));
+    static_assert(kHeaderSize == SizeFor(0));
     return SizeFor(index);
   }
 
@@ -428,7 +428,7 @@ class WeakArrayList
   class Iterator;
 
  private:
-  static int OffsetOfElementAt(int index) {
+  static int OffsetOflementAt(int index) {
     return kHeaderSize + index * kTaggedSize;
   }
 
@@ -518,32 +518,26 @@ inline int Search(T* array, Name name, int valid_entries = 0,
                   int* out_insertion_index = nullptr,
                   bool concurrent_search = false);
 
-// ByteArray represents fixed sized byte arrays.  Used for the relocation info
-// that is attached to code objects.
+// ByteArray represents fixed sized arrays containing raw bytes that will not
+// be scanned by the garbage collector. ByteArrays can also be used as raw
+// integer arrays but should not be used to store (raw) pointers as these would
+// likely allow breaking out of the sandbox if that is enabled.
 class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
  public:
   inline int Size();
 
-  // Setter and getter.
-  inline byte get(int index) const;
-  inline void set(int index, byte value);
+  // Get/set the contents of this array. T must be an integer type.
+  // If the integer type is more than one byte large, the index will be
+  // multiplied with the size of the integer to compute the offset. In other
+  // words, these accessors treat the ByteArray as an integer array.
+  template <typename T>
+  T get(int index) const;
+  template <typename T>
+  void set(int index, T value);
 
   // Copy in / copy out whole byte slices.
   inline void copy_out(int index, byte* buffer, int slice_length);
   inline void copy_in(int index, const byte* buffer, int slice_length);
-
-  // Treat contents as an int array.
-  inline int get_int(int index) const;
-  inline void set_int(int index, int value);
-
-  inline uint32_t get_uint32(int index) const;
-  inline void set_uint32(int index, uint32_t value);
-
-  inline uint32_t get_uint32_relaxed(int index) const;
-  inline void set_uint32_relaxed(int index, uint32_t value);
-
-  inline uint16_t get_uint16(int index) const;
-  inline void set_uint16(int index, uint16_t value);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -571,6 +565,13 @@ class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
 
   // Returns a pointer to the ByteArray object for a given data start address.
   static inline ByteArray FromDataStartAddress(Address address);
+
+  // Code Generation support. These compute the offset similar to get/set.
+  template <typename T>
+  static int OffsetOfElementAt(int index) {
+    static_assert(std::is_integral<T>::value);
+    return kHeaderSize + index * sizeof(T);
+  }
 
   // Dispatched behavior.
   inline int ByteArraySize();

@@ -328,7 +328,14 @@ uint32_t TestingModuleBuilder::AddPassiveDataSegment(
 
   // The vector pointers may have moved, so update the instance object.
   instance_object_->set_data_segment_starts(data_segment_starts_.data());
-  instance_object_->set_data_segment_sizes(data_segment_sizes_.data());
+
+  uint32_t size =
+      static_cast<uint32_t>(data_segment_sizes_.size() * sizeof(uint32_t));
+  Handle<ByteArray> data_segment_sizes =
+      isolate()->factory()->NewByteArray(size);
+  data_segment_sizes->copy_in(
+      0, reinterpret_cast<byte*>(data_segment_sizes_.data()), size);
+  instance_object_->set_data_segment_sizes(*data_segment_sizes);
   return index;
 }
 
@@ -345,9 +352,12 @@ uint32_t TestingModuleBuilder::AddPassiveElementSegment(
     elem_segment.entries.emplace_back(ConstantExpression::RefFunc(entry));
   }
 
-  // The vector pointers may have moved, so update the instance object.
   dropped_elem_segments_.push_back(0);
-  instance_object_->set_dropped_elem_segments(dropped_elem_segments_.data());
+  uint32_t size = static_cast<uint32_t>(dropped_elem_segments_.size());
+  Handle<ByteArray> dropped_elem_segments =
+      isolate()->factory()->NewByteArray(size);
+  dropped_elem_segments->copy_in(0, dropped_elem_segments_.data(), size);
+  instance_object_->set_dropped_elem_segments(*dropped_elem_segments);
   return index;
 }
 

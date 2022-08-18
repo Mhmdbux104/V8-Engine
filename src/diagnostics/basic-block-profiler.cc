@@ -87,11 +87,11 @@ void BasicBlockProfilerData::CopyFromJSHeap(
   code_ = js_heap_data.code().ToCString().get();
   ByteArray counts(js_heap_data.counts());
   for (int i = 0; i < counts.length() / kBlockCountSlotSize; ++i) {
-    counts_.push_back(counts.get_uint32(i));
+    counts_.push_back(counts.get<uint32_t>(i));
   }
   ByteArray block_ids(js_heap_data.block_ids());
   for (int i = 0; i < block_ids.length() / kBlockIdSlotSize; ++i) {
-    block_ids_.push_back(block_ids.get_int(i));
+    block_ids_.push_back(block_ids.get<int>(i));
   }
   PodArray<std::pair<int32_t, int32_t>> branches = js_heap_data.branches();
   for (int i = 0; i < branches.length(); ++i) {
@@ -110,7 +110,7 @@ Handle<OnHeapBasicBlockProfilerData> BasicBlockProfilerData::CopyToJSHeap(
   Handle<ByteArray> block_ids = isolate->factory()->NewByteArray(
       id_array_size_in_bytes, AllocationType::kOld);
   for (int i = 0; i < static_cast<int>(n_blocks()); ++i) {
-    block_ids->set_int(i, block_ids_[i]);
+    block_ids->set<int>(i, block_ids_[i]);
   }
 
   int counts_array_size_in_bytes =
@@ -121,7 +121,7 @@ Handle<OnHeapBasicBlockProfilerData> BasicBlockProfilerData::CopyToJSHeap(
   Handle<ByteArray> counts = isolate->factory()->NewByteArray(
       counts_array_size_in_bytes, AllocationType::kOld);
   for (int i = 0; i < static_cast<int>(n_blocks()); ++i) {
-    counts->set_uint32(i, counts_[i]);
+    counts->set<uint32_t>(i, counts_[i]);
   }
 
   Handle<PodArray<std::pair<int32_t, int32_t>>> branches =
@@ -150,7 +150,7 @@ void BasicBlockProfiler::ResetCounts(Isolate* isolate) {
     Handle<ByteArray> counts(
         OnHeapBasicBlockProfilerData::cast(list->Get(i)).counts(), isolate);
     for (int j = 0; j < counts->length() / kBlockCountSlotSize; ++j) {
-      counts->set_uint32(j, 0);
+      counts->set<uint32_t>(j, 0);
     }
   }
 }

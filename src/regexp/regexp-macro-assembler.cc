@@ -135,9 +135,9 @@ bool Equals(const ZoneList<CharacterRange>* lhs, const Handle<ByteArray>& rhs) {
   if (rhs_length != RangeArrayLengthFor(lhs)) return false;
   for (int i = 0; i < lhs->length(); i++) {
     const CharacterRange& r = lhs->at(i);
-    if (rhs->get_uint16(i * 2 + 0) != r.from()) return false;
+    if (rhs->get<uint16_t>(i * 2 + 0) != r.from()) return false;
     if (i * 2 + 1 == rhs_length) break;
-    if (rhs->get_uint16(i * 2 + 1) != r.to() + 1) return false;
+    if (rhs->get<uint16_t>(i * 2 + 1) != r.to() + 1) return false;
   }
   return true;
 }
@@ -152,14 +152,14 @@ Handle<ByteArray> MakeRangeArray(Isolate* isolate,
   for (int i = 0; i < ranges_length; i++) {
     const CharacterRange& r = ranges->at(i);
     DCHECK_LE(r.from(), kMaxUInt16);
-    range_array->set_uint16(i * 2 + 0, r.from());
+    range_array->set<uint16_t>(i * 2 + 0, r.from());
     const base::uc32 to = MaskEndOfRangeMarker(r.to());
     if (i == ranges_length - 1 && to == kMaxUInt16) {
       DCHECK_EQ(byte_array_length, ranges_length * 2 - 1);
       break;  // Avoid overflow by leaving the last range open-ended.
     }
     DCHECK_LT(to, kMaxUInt16);
-    range_array->set_uint16(i * 2 + 1, to + 1);  // Exclusive.
+    range_array->set<uint16_t>(i * 2 + 1, to + 1);  // Exclusive.
   }
   return range_array;
 }
@@ -196,8 +196,8 @@ uint32_t RegExpMacroAssembler::IsCharacterInRangeArray(uint32_t current_char,
   DCHECK_GE(length, 1);
 
   // Shortcut for fully out of range chars.
-  if (current_char < ranges.get_uint16(0)) return kFalse;
-  if (current_char >= ranges.get_uint16(length - 1)) {
+  if (current_char < ranges.get<uint16_t>(0)) return kFalse;
+  if (current_char >= ranges.get<uint16_t>(length - 1)) {
     // The last range may be open-ended.
     return (length % 2) == 0 ? kFalse : kTrue;
   }
@@ -209,7 +209,7 @@ uint32_t RegExpMacroAssembler::IsCharacterInRangeArray(uint32_t current_char,
   int mid, lower = 0, upper = length;
   do {
     mid = lower + (upper - lower) / 2;
-    const base::uc16 elem = ranges.get_uint16(mid);
+    const base::uc16 elem = ranges.get<uint16_t>(mid);
     if (current_char < elem) {
       upper = mid;
     } else if (current_char > elem) {
@@ -220,7 +220,8 @@ uint32_t RegExpMacroAssembler::IsCharacterInRangeArray(uint32_t current_char,
     }
   } while (lower < upper);
 
-  const bool current_char_ge_last_elem = current_char >= ranges.get_uint16(mid);
+  const bool current_char_ge_last_elem =
+      current_char >= ranges.get<uint16_t>(mid);
   const int current_range_start_index =
       current_char_ge_last_elem ? mid : mid - 1;
 

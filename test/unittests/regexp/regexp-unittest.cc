@@ -1839,9 +1839,9 @@ TEST_F(RegExpTest, PeepholeSkipUntilChar) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_CHAR, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT,
-           array_optimized->get(RegExpBytecodeLength(BC_SKIP_UNTIL_CHAR)));
+  CHECK_EQ(BC_SKIP_UNTIL_CHAR, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(
+                          RegExpBytecodeLength(BC_SKIP_UNTIL_CHAR)));
 }
 
 void CreatePeepholeSkipUntilBitInTableBytecode(RegExpMacroAssembler* m,
@@ -1849,7 +1849,7 @@ void CreatePeepholeSkipUntilBitInTableBytecode(RegExpMacroAssembler* m,
   Handle<ByteArray> bit_table = factory->NewByteArray(
       RegExpMacroAssembler::kTableSize, AllocationType::kOld);
   for (uint32_t i = 0; i < RegExpMacroAssembler::kTableSize; i++) {
-    bit_table->set(i, 0);
+    bit_table->set<byte>(i, 0);
   }
 
   Label start;
@@ -1893,8 +1893,8 @@ TEST_F(RegExpTest, PeepholeSkipUntilBitInTable) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_BIT_IN_TABLE, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT, array_optimized->get(
+  CHECK_EQ(BC_SKIP_UNTIL_BIT_IN_TABLE, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(
                           RegExpBytecodeLength(BC_SKIP_UNTIL_BIT_IN_TABLE)));
 }
 
@@ -1941,8 +1941,8 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharPosChecked) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_CHAR_POS_CHECKED, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT, array_optimized->get(RegExpBytecodeLength(
+  CHECK_EQ(BC_SKIP_UNTIL_CHAR_POS_CHECKED, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(RegExpBytecodeLength(
                           BC_SKIP_UNTIL_CHAR_POS_CHECKED)));
 }
 
@@ -1988,9 +1988,9 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharAnd) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_CHAR_AND, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT,
-           array_optimized->get(RegExpBytecodeLength(BC_SKIP_UNTIL_CHAR_AND)));
+  CHECK_EQ(BC_SKIP_UNTIL_CHAR_AND, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(
+                          RegExpBytecodeLength(BC_SKIP_UNTIL_CHAR_AND)));
 }
 
 void CreatePeepholeSkipUntilCharOrCharBytecode(RegExpMacroAssembler* m) {
@@ -2037,8 +2037,8 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharOrChar) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_CHAR_OR_CHAR, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT, array_optimized->get(
+  CHECK_EQ(BC_SKIP_UNTIL_CHAR_OR_CHAR, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(
                           RegExpBytecodeLength(BC_SKIP_UNTIL_CHAR_OR_CHAR)));
 }
 
@@ -2047,7 +2047,7 @@ void CreatePeepholeSkipUntilGtOrNotBitInTableBytecode(RegExpMacroAssembler* m,
   Handle<ByteArray> bit_table = factory->NewByteArray(
       RegExpMacroAssembler::kTableSize, AllocationType::kOld);
   for (uint32_t i = 0; i < RegExpMacroAssembler::kTableSize; i++) {
-    bit_table->set(i, 0);
+    bit_table->set<byte>(i, 0);
   }
 
   Label start, end, advance;
@@ -2097,8 +2097,8 @@ TEST_F(RegExpTest, PeepholeSkipUntilGtOrNotBitInTable) {
   CHECK_EQ(length, length_expected);
   CHECK_EQ(length_optimized, length_optimized_expected);
 
-  CHECK_EQ(BC_SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE, array_optimized->get(0));
-  CHECK_EQ(BC_POP_BT, array_optimized->get(RegExpBytecodeLength(
+  CHECK_EQ(BC_SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE, array_optimized->get<byte>(0));
+  CHECK_EQ(BC_POP_BT, array_optimized->get<byte>(RegExpBytecodeLength(
                           BC_SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE)));
 }
 
@@ -2160,7 +2160,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsInside) {
   for (int label_idx = 0; label_idx < 3; label_idx++) {
     for (int pos_idx = 0; pos_idx < 2; pos_idx++) {
       CHECK_EQ(labels[label_idx]->pos(),
-               array->get(label_positions[label_idx][pos_idx]));
+               array->get<byte>(label_positions[label_idx][pos_idx]));
     }
   }
 
@@ -2266,7 +2266,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsComplex) {
   for (int label_idx = 0; label_idx < 4; label_idx++) {
     for (int pos_idx = 0; pos_idx < 3; pos_idx++) {
       CHECK_EQ(labels[label_idx]->pos(),
-               array->get(label_positions[label_idx][pos_idx]));
+               array->get<byte>(label_positions[label_idx][pos_idx]));
     }
   }
 

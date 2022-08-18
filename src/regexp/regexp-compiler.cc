@@ -1008,7 +1008,7 @@ void EmitUseLookupTable(RegExpMacroAssembler* masm,
   // TODO(erikcorry): Cache these.
   Handle<ByteArray> ba = factory->NewByteArray(kSize, AllocationType::kOld);
   for (uint32_t i = 0; i < kSize; i++) {
-    ba->set(i, templ[i]);
+    ba->set<byte>(i, templ[i]);
   }
   masm->CheckBitInTable(ba, on_bit_set);
   if (on_bit_clear != fall_through) masm->GoTo(on_bit_clear);
@@ -2882,7 +2882,7 @@ int BoyerMooreLookahead::GetSkipTable(int min_lookahead, int max_lookahead,
     int j;
     while ((j = BitsetFirstSetBit(bitset)) != -1) {
       DCHECK(bitset[j]);  // Sanity check.
-      boolean_skip_table->set(j, kDontSkipArrayEntry);
+      boolean_skip_table->set<byte>(j, kDontSkipArrayEntry);
       bitset.reset(j);
     }
   }

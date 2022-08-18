@@ -1793,7 +1793,7 @@ void TranslatedState::EnsurePropertiesAllocatedAndMarked(
         (representation.IsDouble() || representation.IsHeapObject())) {
       int outobject_index = index.outobject_array_index();
       int array_index = outobject_index * kTaggedSize;
-      object_storage->set(array_index, kStoreHeapObject);
+      object_storage->set<byte>(array_index, kStoreHeapObject);
     }
   }
 }
@@ -1806,7 +1806,7 @@ Handle<ByteArray> TranslatedState::AllocateStorageFor(TranslatedValue* slot) {
   Handle<ByteArray> object_storage =
       isolate()->factory()->NewByteArray(allocate_size, AllocationType::kOld);
   for (int i = 0; i < object_storage->length(); i++) {
-    object_storage->set(i, kStoreTagged);
+    object_storage->set<byte>(i, kStoreTagged);
   }
   return object_storage;
 }
@@ -1829,7 +1829,7 @@ void TranslatedState::EnsureJSObjectAllocated(TranslatedValue* slot,
         (representation.IsDouble() || representation.IsHeapObject())) {
       CHECK_GE(index.index(), FixedArray::kHeaderSize / kTaggedSize);
       int array_index = index.index() * kTaggedSize - FixedArray::kHeaderSize;
-      object_storage->set(array_index, kStoreHeapObject);
+      object_storage->set<byte>(array_index, kStoreHeapObject);
     }
   }
   slot->set_storage(object_storage);

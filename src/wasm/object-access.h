@@ -28,6 +28,13 @@ class ObjectAccess : public AllStatic {
     return ToTagged(FixedArray::OffsetOfElementAt(index));
   }
 
+  // Get the offset of an element of type T (must be an integer type) in a byte
+  // array for a given {index}.
+  template <typename T>
+  static constexpr int ElementOffsetInTaggedByteArray(int index) {
+    return ToTagged(ByteArray::OffsetOfElementAt<T>(index));
+  }
+
   // Get the offset of the context stored in a {JSFunction} object.
   static constexpr int ContextOffsetInTaggedJSFunction() {
     return ToTagged(JSFunction::kContextOffset);
