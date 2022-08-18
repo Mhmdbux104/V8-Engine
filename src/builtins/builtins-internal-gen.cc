@@ -366,13 +366,20 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
   void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
                                SaveFPRegsMode fp_mode) {
-    Label call_incremental_wb(this), next(this);
+    Label call_incremental_wb(this), check_is_minor(this),
+        skip_check_is_minor(this), next(this);
 
-    // No write barrier for minor incremental marking.
-    GotoIf(IsMinorMarking(), &next);
+    // If value is in young generation, the IsMinorMarking check can be skipped.
+    // Else, we bailout if IsMinorMarking.
+    InYoungGeneration(value, &skip_check_is_minor, &check_is_minor);
+
+    // value is not in young generation.
+    BIND(&check_is_minor);
+    Branch(IsMinorMarking(), &next, &skip_check_is_minor);
 
     // There are two cases we need to call incremental write barrier.
     // 1) value_is_white
+    BIND(&skip_check_is_minor);
     GotoIf(IsWhite(value), &call_incremental_wb);
 
     // 2) is_compacting && value_in_EC && obj_isnt_skip
