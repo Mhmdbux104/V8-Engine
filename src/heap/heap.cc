@@ -1582,7 +1582,6 @@ void Heap::StartMinorMCIncrementalMarkingIfNeeded() {
       V8_LIKELY(!FLAG_expose_gc) && FLAG_concurrent_minor_mc &&
       FLAG_separate_gc_phases && !IsTearingDown() &&
       MinorMCSizeTaskTriggerReached() && !incremental_marking()->IsMarking() &&
-      !incremental_marking()->IsMinorRunning() &&
       incremental_marking()->CanBeStarted()) {
     StartIncrementalMarking(Heap::kNoGCFlags, GarbageCollectionReason::kTask,
                             kNoGCCallbackFlags,
@@ -1819,10 +1818,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
-      incremental_marking()->is_minor() &&
-      incremental_marking()->IsMinorRunning()) {
-    // TODO(v8:13012): The IsMinorRunning check will be an IsMarking check
-    // later, when MarkingBarriers are implemented.
+      incremental_marking()->IsMarking() && incremental_marking()->is_minor()) {
     CollectGarbage(NEW_SPACE, GarbageCollectionReason::kFinalizeMinorMC);
   }
 
@@ -2278,9 +2274,10 @@ size_t Heap::PerformGarbageCollection(
       CompleteSweepingFull();
     }
 #endif  // VERIFY_HEAP
-    if (!incremental_marking_->IsMinorRunning()) {
-      // If MinorMC incremental marking was running before, there is already an
-      // active GCTracer cycle.
+    if (!(FLAG_minor_mc && incremental_marking_->IsRunning())) {
+      // If FLAG_minor_mc is false, then the young GC is Scavenger, which may
+      // interrupt an incremental full GC. If MinorMC incremental marking was
+      // running before, there is already an active GCTracer cycle.
       tracer()->StartCycle(collector, gc_reason, collector_reason,
                            GCTracer::MarkingType::kAtomic);
     }
