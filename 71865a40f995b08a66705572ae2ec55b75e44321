@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323679eb_7e21765f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-18T13:53:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97444037_3365cb37",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-18T13:53:21Z",
+      "side": 1,
+      "message": "This pattern is used for other objects as well, but I am a little bit worried about negative performance implications due to using `std::function`.\nSo if you have any better idea to solve the `RecrodSlot` \"problem\", I am happy to hear about it.\ne.g. would it be feasible to move the `RecordSlot` definition to `heap-inl.h` instead of `mark-compact-inl.h`?",
+      "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
