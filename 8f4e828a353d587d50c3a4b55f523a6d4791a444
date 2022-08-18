@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d43690_79968971",
+        "filename": "builders/experiments.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T08:14:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ff89d87d_9ca1a4c9",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 11
+      },
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8f185f_3f0afa5f",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Could you create a new list of builders, which you assign to `console.builders` after the iteration instead?",
       "parentUuid": "ba8f185f_3f0afa5f",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c95482d_b518e040",
+        "filename": "generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T08:14:13Z",
+      "side": 1,
+      "message": "Done. Got rid of one loop. But this required again some extra logic. E.g. need to check to not iterate over the wip console.",
+      "parentUuid": "29760595_5c3b782e",
       "range": {
         "startLine": 199,
         "startChar": 20,
