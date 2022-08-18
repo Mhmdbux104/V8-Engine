@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db4a3322_166ef362",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-18T11:01:13Z",
+      "side": 1,
+      "message": "Yes, exactly. Since this was only added to catch the long-standing issue and it didn\u0027t really help there, maybe we should just remove it.\n\nThe value here is relatively limiting as we can check marking consistency in the atomic pause, same as the young generation predicate.",
+      "parentUuid": "f1b6c6ef_4c882aa2",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bfebf0_d24bb3b9",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 9
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-18T10:52:11Z",
       "side": 1,
       "message": "Should we make this a CHECK for some time? We were already invoking this method so we shouldn\u0027t regress anything.",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bee01d_7e2615e0",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-18T11:01:13Z",
+      "side": 1,
+      "message": "Done, good point",
+      "parentUuid": "54bfebf0_d24bb3b9",
       "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
