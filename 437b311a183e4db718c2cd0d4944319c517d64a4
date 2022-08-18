@@ -34,6 +34,24 @@
       "parentUuid": "4de8259a_3fafbefd",
       "revId": "437b311a183e4db718c2cd0d4944319c517d64a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d245e16_84c11441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-18T05:11:49Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with .gn / no_check_targets at all. Let\u0027s wait for machenbach (currently OOO) to help us on this.",
+      "parentUuid": "a54b2092_b6facf21",
+      "revId": "437b311a183e4db718c2cd0d4944319c517d64a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
