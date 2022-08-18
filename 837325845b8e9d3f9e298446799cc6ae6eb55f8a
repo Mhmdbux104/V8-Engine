@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c0284b_3ef51a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T16:16:12Z",
+      "side": 1,
+      "message": "clemensb@ PTAL src/d8 \nI\u0027m the uploader an gerrit doesn\u0027t accept my +1 (even though I didn\u0027t work on the CL)",
+      "revId": "837325845b8e9d3f9e298446799cc6ae6eb55f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
