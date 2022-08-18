@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05343046_253512c0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "Fine either way:\n• it probably doesn\u0027t make a performance difference (you can use godbolt.org to check if codegen changes; even if it does we probably don\u0027t care about the difference here), \n• which is more readable is debatable, \n• and at any rate this code will very likely go away (per line 606).",
+      "parentUuid": "9fc9f723_647247e0",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5de0403_5e146a5b",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d481510b_8d2ce7f7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "The `default:` case will be extended for structs/arrays, so merging it with the `kFunc:` case isn\u0027t the way to go. We can either accept the duplication (because it\u0027s only ~4 lines, and only occurring twice), or introduce a helper function, or move the `from_js` processing into `SetFunctionTableEntry`, which already is such a helper function.",
+      "parentUuid": "a5de0403_5e146a5b",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df3d8759_a92d92fe",
         "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-18T16:11:17Z",
       "side": 1,
       "message": "Is there any easy way to do this? Otherwise `eqref` feels somewhat less usable for anything that is used in combination with `externalize` / `internalize`.",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d1ee1c_7b14790e",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "There\u0027s currently no `ref.as_eq`; this might change when we get around to resolving https://github.com/WebAssembly/gc/issues/274.\n\nOne simplification you can do is drop the inner block (lines 104 and 108).\n\nAlso, you can add a `TODO` to compare externrefs directly in JS once our JS interop implementation is far enough along.",
+      "parentUuid": "df3d8759_a92d92fe",
       "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

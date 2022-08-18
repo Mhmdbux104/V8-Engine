@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b18c7cbf_1f4b4665",
+        "filename": "test/mjsunit/wasm/array-init-from-segment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "97669ca6a1d440dc4f3fe4275ac2178073f53875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71659100_8fb6ee91",
         "filename": "test/mjsunit/wasm/reference-tables.js",
         "patchSetId": 2

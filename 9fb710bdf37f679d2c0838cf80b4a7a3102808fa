@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a13bbec_3eeec451",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "wat is wams",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc700c6_5060c0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "Nice! Some comments.",
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5b71f2_23a8fac2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "Given that `Get` now has a `forJs` parameter, this check should move there.",
+      "range": {
+        "startLine": 2313,
+        "startChar": 2,
+        "endLine": 2317,
+        "endChar": 3
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c10727_06f52d02",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed: when coming from JS, the entry must always be a `WasmExternalFunction`. So you can do:\n```\n  if (from_js) {\n    entry \u003d i::WasmInternalFunction::FromExternal(entry).ToHandleChecked();\n  }\n```\n(Or prove me wrong with a failing test 😊)",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d921bfc_00d5a56a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "Simpler:\n```\nJSObject::AddProperty(isolate, wrapper,\n                      isolate-\u003efactory()-\u003ewasm_wrapped_object_symbol(), \n                      entry, NONE);\n```",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 31
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61bc1988_b2c5f2e3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "These two cases can\u0027t happen with `!FLAG_wasm_gc_js_interop`, can they?",
+      "range": {
+        "startLine": 2357,
+        "startChar": 35,
+        "endLine": 2358,
+        "endChar": 37
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16db5535_5c839360",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "As a general rule of thumb, use default parameters sparingly. Would it add a lot of verbosity to specify this at all callers explicitly?\n\nAlso: snake_case for parameter names please.\n\nSame in line 206.",
+      "range": {
+        "startLine": 201,
+        "startChar": 47,
+        "endLine": 201,
+        "endChar": 55
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58415642_8d5837e5",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-18T18:12:51Z",
+      "side": 1,
+      "message": "nit: not necessary, the next line implies the same check.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
