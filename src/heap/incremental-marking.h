@@ -103,11 +103,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   void NotifyLeftTrimming(HeapObject from, HeapObject to);
 
-  // TODO(v8:13012): is_minor_running_ conditions will be removed by the next
-  // CL.
-  bool IsStopped() const { return state() == STOPPED && !is_minor_running_; }
+  bool IsStopped() const { return state() == STOPPED; }
   bool IsRunning() const { return !IsStopped(); }
-  bool IsMarking() const { return state() >= MARKING || is_minor_running_; }
+  bool IsMarking() const { return state() >= MARKING; }
   bool IsComplete() const { return state() == COMPLETE; }
 
   bool CollectionRequested() const {
@@ -271,8 +269,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_ = 0;
-
-  bool is_minor_running_ = false;
 
   // Must use `SetState()` above to update `state_`.
   // Atomic since main thread can complete marking while a background thread's

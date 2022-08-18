@@ -6216,7 +6216,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (IsMarkingIncrementally()) {
     heap_->incremental_marking()->Stop();
-    // TODO(v8:13012): MarkingBarrier::PublishAll(heap());
+    MarkingBarrier::PublishAll(heap());
   }
 
   RootMarkingVisitor root_visitor(this);
@@ -6242,7 +6242,8 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   if (IsMarkingIncrementally()) {
     ClearIsMarkingIncrementally();
-    // TODO(v8:13012): Deactivate MarkingBarrier.
+    MarkingBarrier::DeactivateAll(heap());
+    GlobalHandles::DisableMarkingBarrier(heap()->isolate());
   }
 }
 
