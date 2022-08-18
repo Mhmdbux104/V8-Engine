@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e152d12e_d5b9a779",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-18T11:07:20Z",
+      "side": 1,
+      "message": "I think it\u0027s still nice as documentation, I would personally keep it but I am fine either way. My question was more to ensure that this wasn\u0027t an issue in one of the callers that I missed.",
+      "parentUuid": "db4a3322_166ef362",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bfebf0_d24bb3b9",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 9
