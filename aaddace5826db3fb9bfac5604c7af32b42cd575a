@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba63bcd_56af48bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-18T09:01:04Z",
+      "side": 1,
+      "message": "PTAL, thanks!\n\nI also tried alternative solution to reduce BitcastWordToTaggedSigned in MachineOperatorReducer, but it seems that this will fail in some check in machine graph verifier.",
+      "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
