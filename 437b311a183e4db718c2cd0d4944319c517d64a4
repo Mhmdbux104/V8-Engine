@@ -70,6 +70,24 @@
       "parentUuid": "6d245e16_84c11441",
       "revId": "437b311a183e4db718c2cd0d4944319c517d64a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f37ebd_c5c88e2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-18T06:21:06Z",
+      "side": 1,
+      "message": "Ah sorry, he\u0027s out of office :) Please add him as reviewer to the reland CL.",
+      "parentUuid": "75d0f867_26ccd3cf",
+      "revId": "437b311a183e4db718c2cd0d4944319c517d64a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
