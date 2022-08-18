@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4448ad6_59492891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-18T07:46:22Z",
+      "side": 1,
+      "message": "lgtm, but maybe Liviu has an idea how to solve the __wip__ property issue in a more elegant way.",
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff89d87d_9ca1a4c9",
+        "filename": "builders/experiments.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-18T07:46:22Z",
+      "side": 1,
+      "message": "Abbreviations might confuse others. Should we call it work_in_progress? And maybe adding a bug reference as a comment so that we can more easily keep track.",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 11
+      },
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8f185f_3f0afa5f",
@@ -31,6 +71,30 @@
       "writtenOn": "2022-08-18T07:03:56Z",
       "side": 1,
       "message": "starlark prevents deletion during iteration, hence this convoluted code.",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "8f4e828a353d587d50c3a4b55f523a6d4791a444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29760595_5c3b782e",
+        "filename": "generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-08-18T07:46:22Z",
+      "side": 1,
+      "message": "Could you create a new list of builders, which you assign to `console.builders` after the iteration instead?",
+      "parentUuid": "ba8f185f_3f0afa5f",
       "range": {
         "startLine": 199,
         "startChar": 20,
