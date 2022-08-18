@@ -246,6 +246,24 @@
       "parentUuid": "5d54119c_7aa43b60",
       "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bfb067_61440e99",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-18T06:56:01Z",
+      "side": 1,
+      "message": "I guess that also means we can\u0027t store that flag in IsolateData anymore, can we?",
+      "parentUuid": "f18b57f3_2c47c9b4",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
