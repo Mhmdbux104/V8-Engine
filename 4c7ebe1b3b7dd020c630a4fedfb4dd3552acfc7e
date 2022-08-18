@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa319b5_483bc12d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e90695f6_25495336",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61abe7c0_161aa90f",
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "If we set `CodePageHeaderModificationScope` as `RwxMemoryWriteScope`, does it means that we could set PKU for all code range instead of just code body, just like Apple Silicon did?",
       "parentUuid": "61abe7c0_161aa90f",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a3c393_cd78b44a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Ah, right. You set the PKU permissions only for the code page bodies...\n\nBut then why do you have to change this line at all? For the code migration there must be another scope allowing write access to the code pages. Maybe the call to SetDefaultPermissionsForNewThread() is missing for the relevant GC task?",
+      "parentUuid": "13b7ab26_a119d1d2",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ae3ca67_8eec70dc",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "I think we should add this initialization not into the generic Task::Run() but into those Task subclasses in V8 sources that actually modify code pages.",
+      "parentUuid": "85bc6966_df131767",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b3f94d_0d115b7d",
         "filename": "src/libplatform/default-worker-threads-task-runner.cc",
         "patchSetId": 15
@@ -276,6 +336,24 @@
       "side": 1,
       "message": "IIUC, I suppose we can\u0027t make it as DEBUG-only, we may have to check this field before we call `Run()` of each Task or Thread even in release model.",
       "parentUuid": "4d4a2c52_e7c412f3",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5550231c_359fb5e5",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "I think we should insert unconditional PKU permission initialization into all task implementations that modify code pages and DCHECKs in RwxMemoryWriteScope should help us to find all relevant tasks.",
+      "parentUuid": "c5d2695e_807c159f",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

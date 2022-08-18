@@ -16,6 +16,154 @@
       "message": "Hi Igor, thanks for your comments, but there is still something I\u0027m not very clear about, I list them in comments, I would be appreciate if you could give me more details.",
       "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f165ece8_632743bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "I added myself to reviewer list because I\u0027m missing notifications...",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b758fcde_c70da552",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Why did you change this?",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed301b9c_af85b3d0",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 8
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e0dbce_c4696218",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Please introduce a V8_EXPORT_PRIVATE getter for this value defined in .cc file. Otherwise we might have the same problem with cross component access to thread_local values that required RwxMemoryWriteScopeForTesting workaround.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 59
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13f5a00_08f4541f",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b403cf_2547a84a",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Please rewrite it like\n  if (is_...) return;\n  ...",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47345ccc_de67615d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Ah, sorry. Since we are not making code page headers executable as for M1 we don\u0027t need this change. On the other hand the change in mark-compact.cc that you did earlier shouldn\u0027t be necessary too.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9363d423_a41dafb6",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "This call should go into those tasks on V8 side that access PKU-protected pages.\n\nLet\u0027s try to avoid modifying the library code if possible.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

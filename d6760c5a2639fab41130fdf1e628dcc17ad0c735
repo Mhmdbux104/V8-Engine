@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2187cafb_fcc1de5c",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "You reverted the changes in platform code, it this reason still relevant? V8 should call InitializeMemoryProtectionKeySupport() only once per process.",
+      "parentUuid": "f1f51906_2b783c28",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57af2b22_e53fc560",
         "filename": "src/base/platform/memory-protection-key.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-29T15:59:22Z",
       "side": 1,
       "message": "We use `if` instead of using `DCHECK` here, because in some test case, it will not call `NewDefaultPlatform`, so the `DCHECK` will failed.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d62c92_34d2fa0f",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-18T17:12:47Z",
+      "side": 1,
+      "message": "Is this comment still relevant?",
+      "parentUuid": "57af2b22_e53fc560",
       "range": {
         "startLine": 244,
         "startChar": 2,
