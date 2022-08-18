@@ -367,7 +367,7 @@ void WasmTableObject::SetFunctionTableEntry(Isolate* isolate,
 }
 
 void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
-                          uint32_t index, Handle<Object> entry) {
+                          uint32_t index, Handle<Object> entry, bool fromJs) {
   // Callers need to perform bounds checks, type check, and error handling.
   DCHECK(IsInBounds(isolate, table, index));
   DCHECK(IsValidElement(isolate, table, entry));
@@ -384,32 +384,51 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
     case wasm::HeapType::kStringViewIter:
       entries->set(entry_index, *entry);
       return;
-    case wasm::HeapType::kFunc:
-      SetFunctionTableEntry(isolate, table, entries, entry_index, entry);
+    case wasm::HeapType::kFunc: {
+      bool is_external = false;
+      i::Handle<i::Object> external_element;
+      if (fromJs) {
+        is_external = i::WasmInternalFunction::FromExternal(entry, isolate)
+                          .ToHandle(&external_element);
+      }
+      SetFunctionTableEntry(isolate, table, entries, entry_index,
+                            is_external ? external_element : entry);
       return;
+    }
     case wasm::HeapType::kEq:
     case wasm::HeapType::kData:
     case wasm::HeapType::kArray:
     case wasm::HeapType::kAny:
     case wasm::HeapType::kI31:
-      // TODO(7748): Implement once we have struct/arrays/i31ref/string tables.
-      UNREACHABLE();
+      if (!i::FLAG_wasm_gc_js_interop && fromJs) {
+        i::wasm::TryUnpackObjectWrapper(isolate, entry);
+      }
+      entries->set(entry_index, *entry);
+      return;
     case wasm::HeapType::kBottom:
       UNREACHABLE();
-    default:
+    default: {
       DCHECK(!table->instance().IsUndefined());
       // TODO(7748): Relax this once we have struct/array/i31ref tables.
       DCHECK(WasmInstanceObject::cast(table->instance())
                  .module()
                  ->has_signature(table->type().ref_index()));
-      SetFunctionTableEntry(isolate, table, entries, entry_index, entry);
+      bool is_external = false;
+      i::Handle<i::Object> external_element;
+      if (fromJs) {
+        is_external = i::WasmInternalFunction::FromExternal(entry, isolate)
+                          .ToHandle(&external_element);
+      }
+      SetFunctionTableEntry(isolate, table, entries, entry_index,
+                            is_external ? external_element : entry);
       return;
+    }
   }
 }
 
 Handle<Object> WasmTableObject::Get(Isolate* isolate,
                                     Handle<WasmTableObject> table,
-                                    uint32_t index) {
+                                    uint32_t index, bool forJs) {
   Handle<FixedArray> entries(table->entries(), isolate);
   // Callers need to perform bounds checks and error handling.
   DCHECK(IsInBounds(isolate, table, index));
@@ -424,23 +443,34 @@ Handle<Object> WasmTableObject::Get(Isolate* isolate,
   }
 
   switch (table->type().heap_representation()) {
-    case wasm::HeapType::kExtern:
-    case wasm::HeapType::kString:
     case wasm::HeapType::kStringViewWtf8:
     case wasm::HeapType::kStringViewWtf16:
     case wasm::HeapType::kStringViewIter:
+      DCHECK(!forJs);  // No representation in JavaScript.
       return entry;
-    case wasm::HeapType::kFunc:
-      if (entry->IsWasmInternalFunction()) return entry;
-      break;
+    case wasm::HeapType::kExtern:
+    case wasm::HeapType::kString:
+      return entry;
     case wasm::HeapType::kEq:
     case wasm::HeapType::kI31:
     case wasm::HeapType::kData:
     case wasm::HeapType::kArray:
     case wasm::HeapType::kAny:
-      // TODO(7748): Implement once we have a story for struct/arrays/i31ref in
-      // JS.
-      UNIMPLEMENTED();
+      if (forJs && !FLAG_wasm_gc_js_interop && entry->IsWasmObject()) {
+        // Transform wasm object into JS-compliant representation.
+        Handle<JSObject> wrapper =
+            isolate->factory()->NewJSObject(isolate->object_function());
+        CHECK(!Object::SetProperty(
+                   isolate, wrapper,
+                   isolate->factory()->wasm_wrapped_object_symbol(), entry,
+                   StoreOrigin::kMaybeKeyed, Just(ShouldThrow::kThrowOnError))
+                   .is_null());
+        return wrapper;
+      }
+      return entry;
+    case wasm::HeapType::kFunc:
+      if (entry->IsWasmInternalFunction()) return entry;
+      break;
     case wasm::HeapType::kBottom:
       UNREACHABLE();
     default:
@@ -2324,7 +2354,9 @@ bool TypecheckJSObject(Isolate* isolate, const WasmModule* module,
           // TODO(7748): Change this when we have a decision on the JS API for
           // structs/arrays.
           if (!FLAG_wasm_gc_js_interop) {
-            if (!TryUnpackObjectWrapper(isolate, value)) {
+            if (!value->IsSmi() && !value->IsWasmStruct() &&
+                !value->IsWasmArray() && !value->IsString() &&
+                !TryUnpackObjectWrapper(isolate, value)) {
               *error_message =
                   "eqref/dataref/i31ref object must be null (if nullable) or "
                   "wrapped with the wasm object wrapper";
@@ -2340,7 +2372,8 @@ bool TypecheckJSObject(Isolate* isolate, const WasmModule* module,
             return true;
           }
 
-          if (!((repr == HeapType::kEq && value->IsSmi()) ||
+          if (!(((repr == HeapType::kEq || repr == HeapType::kAny) &&
+                 value->IsSmi()) ||
                 (repr != HeapType::kArray && value->IsWasmStruct()) ||
                 value->IsWasmArray())) {
             *error_message = "object incompatible with wasm type";
