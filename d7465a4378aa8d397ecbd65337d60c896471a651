@@ -179,6 +179,24 @@
       "parentUuid": "6c6c6a6c_54769489",
       "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c201c3d_11cbad65",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-18T07:07:23Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "5a638d33_876e7708",
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
