@@ -3513,7 +3513,6 @@ void Isolate::Deinit() {
   // not cause a GC.
   heap_.StartTearDown();
 
-  // This stops cancelable tasks (i.e. concurrent marking tasks).
   // Stop concurrent tasks before destroying resources since they might still
   // use those.
   {
@@ -3570,11 +3569,11 @@ void Isolate::Deinit() {
   simulator_data_ = nullptr;
 #endif
 
+  heap_.TearDown();
+
   // After all concurrent tasks are stopped, we know for sure that stats aren't
   // updated anymore.
   DumpAndResetStats();
-
-  heap_.TearDown();
 
   delete inner_pointer_to_code_cache_;
   inner_pointer_to_code_cache_ = nullptr;
