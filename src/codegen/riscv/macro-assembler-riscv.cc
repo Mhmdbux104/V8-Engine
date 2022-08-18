@@ -4675,15 +4675,23 @@ void MacroAssembler::PopStackHandler() {
 
 void TurboAssembler::FPUCanonicalizeNaN(const DoubleRegister dst,
                                         const DoubleRegister src) {
+  // Ensure kDoubleRegZero has double zero set.
+  Label set;
+  feq_d(kScratchReg, kDoubleRegZero, kDoubleRegZero);
+  bnez(kScratchReg, &set);
+#if V8_TARGET_ARCH_RISCV64
+  fcvt_d_l(kDoubleRegZero, zero_reg);
+#elif V8_TARGET_ARCH_RISCV32
+  fcvt_d_w(kDoubleRegZero, zero_reg);
+#endif
+  bind(&set);
+  has_double_zero_reg_set_ = true;
+  has_single_zero_reg_set_ = false;
+
   // Subtracting 0.0 preserves all inputs except for signalling NaNs, which
   // become quiet NaNs. We use fsub rather than fadd because fsub preserves -0.0
   // inputs: -0.0 + 0.0 = 0.0, but -0.0 - 0.0 = -0.0.
-  if (IsDoubleZeroRegSet()) {
-    fsub_d(dst, src, kDoubleRegZero);
-  } else {
-    LoadFPRImmediate(kDoubleRegZero, 0.0);
-    fsub_d(dst, src, kDoubleRegZero);
-  }
+  fsub_d(dst, src, kDoubleRegZero);
 }
 
 void TurboAssembler::MovFromFloatResult(const DoubleRegister dst) {
