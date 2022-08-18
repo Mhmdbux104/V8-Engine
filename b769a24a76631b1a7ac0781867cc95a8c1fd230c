@@ -282,6 +282,24 @@
       "parentUuid": "52bfb067_61440e99",
       "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0dfafb_264e7570",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-18T23:55:00Z",
+      "side": 1,
+      "message": "I spent some time hacking different approaches to fix the `LocalHeap` issue, but found all the approaches to be too complex and harder to reason about. So I reverted the optimization and went back to unconditionally performing a release fence on allocation.\n\nApproaches I tried:\n\n1. Keep a `has_unescaped_objects` bit on each `LocalHeap` which gets merged into the main IsolateData. The problem here is that there is no bottleneck for the merge points. Each background compiler dispatcher needs to do it manually in its loop while pushing finalizable jobs, for example. I found this to be harder to understand and maintain.\n\n2. For each shared object, have a separate `UNESCAPED_SHARED_OBJ` InstanceType that\u0027s a subtype of the `SHARED_OBJ` InstanceType. Objects would get allocated as `UNESCAPED_SHARED_OBJ` and become `SHARED_OBJ` through the shared value barrier. The problems here are 1) complexity and 2) the two types have identical object layout, but the transition to a different map when sharing may invalidate JIT code needlessly.\n\n(2) is promising and might be what we want in the future (and the optimizing JIT might actually want to know if an object has escaped). For now it seems simpler to keep with an unconditional fence on allocation.\n\nDominik, WDYT?",
+      "parentUuid": "ce8cac53_d0541f8b",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
