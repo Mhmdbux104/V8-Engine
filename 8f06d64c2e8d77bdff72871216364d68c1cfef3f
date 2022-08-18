@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL @ all\nDominik, PTAL @ heap and tests\nCamillo, PTAL @ profiler",
       "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152aa2f0_458f5ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T13:14:26Z",
+      "side": 1,
+      "message": "profiler LGTM",
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fa62ca_c00fbfe9",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T13:14:26Z",
+      "side": 1,
+      "message": "nit: maybe using UnorderedHeapObjectSet here would be minimally better for code navigation (no strong opinion though)",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
