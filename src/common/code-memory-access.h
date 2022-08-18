@@ -63,6 +63,8 @@ class V8_NODISCARD RwxMemoryWriteScope {
   static void InitializeMemoryProtectionKey();
 
   static bool IsPKUWritable();
+
+  static void SetDefaultPermissionsForNewThread();
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
  private:
@@ -71,6 +73,8 @@ class V8_NODISCARD RwxMemoryWriteScope {
   friend class CodeSpaceMemoryModificationScope;
   friend class RwxMemoryWriteScopeForTesting;
   friend class wasm::CodeSpaceWriteScope;
+
+  static int memory_protection_key_;
 
   // {SetWritable} and {SetExecutable} implicitly enters/exits the scope.
   // These methods are exposed only for the purpose of implementing other
@@ -84,11 +88,14 @@ class V8_NODISCARD RwxMemoryWriteScope {
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  static int memory_protection_key_;
-#if DEBUG
-  static bool pkey_initialized;
+  // The state of the PKU key permissions are inherited from the parent
+  // thread when a new thread is created. Since we don't always control
+  // the parent thread, we ensure that the new thread resets their key's
+  // permissions to the default kDisableWrite state.
+  // This flag is used for checking that threads have initialized the
+  // permissions.
+  static thread_local bool is_key_permissions_initialized_for_current_thread_;
 #endif
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 };
 
 // This class is a no-op version of the RwxMemoryWriteScope class above.
@@ -111,8 +118,8 @@ class V8_NODISCARD NopRwxMemoryWriteScope final {
 class V8_NODISCARD ResetPKUPermissionsForThreadSpawning {
  public:
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  ResetPKUPermissionsForThreadSpawning();
-  ~ResetPKUPermissionsForThreadSpawning();
+  V8_EXPORT_PRIVATE ResetPKUPermissionsForThreadSpawning();
+  V8_EXPORT_PRIVATE ~ResetPKUPermissionsForThreadSpawning();
 
  private:
   bool was_writable_;

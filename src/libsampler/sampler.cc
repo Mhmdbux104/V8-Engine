@@ -7,6 +7,10 @@
 #include "include/v8-isolate.h"
 #include "include/v8-unwinder.h"
 
+// #if V8_HAS_PKU_JIT_WRITE_PROTECT
+// #include "src/common/code-memory-access-inl.h"
+// #endif
+
 #ifdef USE_SIGNALS
 
 #include <errno.h>
@@ -234,6 +238,10 @@ void SamplerManager::RemoveSampler(Sampler* sampler) {
 }
 
 void SamplerManager::DoSample(const v8::RegisterState& state) {
+  //{
+  // internal::RwxMemoryWriteScope reset_pku_scope("For Singnal resetting
+  // PKU.");
+  //}
   AtomicGuard atomic_guard(&samplers_access_counter_, false);
   // TODO(petermarshall): Add stat counters for the bailouts here.
   if (!atomic_guard.is_success()) return;

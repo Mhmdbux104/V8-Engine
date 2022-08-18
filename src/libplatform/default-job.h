@@ -13,6 +13,10 @@
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 
+// #if V8_HAS_PKU_JIT_WRITE_PROTECT
+// #include "src/common/code-memory-access.h"
+// #endif
+
 namespace v8 {
 namespace platform {
 
@@ -144,6 +148,9 @@ class DefaultJobWorker : public Task {
   DefaultJobWorker& operator=(const DefaultJobWorker&) = delete;
 
   void Run() override {
+    // #if V8_HAS_PKU_JIT_WRITE_PROTECT
+    // internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+    // #endif
     auto shared_state = state_.lock();
     if (!shared_state) return;
     if (!shared_state->CanRunFirstTask()) return;

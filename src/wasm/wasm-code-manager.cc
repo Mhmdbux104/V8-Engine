@@ -2156,7 +2156,9 @@ bool WasmCodeManager::MemoryProtectionKeysEnabled() {
 // static
 bool WasmCodeManager::MemoryProtectionKeyWritable() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  return RwxMemoryWriteScope::IsPKUWritable();
+  return base::MemoryProtectionKey::GetKeyPermission(
+             RwxMemoryWriteScope::memory_protection_key()) ==
+         base::MemoryProtectionKey::kNoRestrictions;
 #else
   return false;
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
