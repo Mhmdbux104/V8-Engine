@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84526b57_7b901e80",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T12:05:23Z",
+      "side": 1,
+      "message": "Nit: remove `that`?",
+      "revId": "63988bc560b7c2ea2d3462400ce8000ab5bcb2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df20b8f8_2a9f5eab",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T12:05:23Z",
+      "side": 1,
+      "message": "Does the queue lock need to be held when calling this method? If so maybe add a comment about that?",
+      "revId": "63988bc560b7c2ea2d3462400ce8000ab5bcb2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3563eed3_b549468b",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T12:05:23Z",
+      "side": 1,
+      "message": "Do we need to acquire the queue lock here first?",
+      "revId": "63988bc560b7c2ea2d3462400ce8000ab5bcb2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
