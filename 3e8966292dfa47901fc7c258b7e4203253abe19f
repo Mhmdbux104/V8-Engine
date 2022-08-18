@@ -16,6 +16,23 @@
       "message": "Hi Deepti, Could you please help take a look at this change? Thanks!",
       "revId": "3e8966292dfa47901fc7c258b7e4203253abe19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c1e032_5a6feef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552832
+      },
+      "writtenOn": "2022-08-18T16:43:02Z",
+      "side": 1,
+      "message": "This can provide substantial speedup for splat-heavy use cases, for example autovectorized part of the benchmark here gains 20%-25%: https://github.com/penzn/wasm-integer-extend\n\nFor other cases performance does not seem to be affected.",
+      "revId": "3e8966292dfa47901fc7c258b7e4203253abe19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
