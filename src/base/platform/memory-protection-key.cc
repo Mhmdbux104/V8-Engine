@@ -54,7 +54,7 @@ pkey_mprotect_t pkey_mprotect = nullptr;
 pkey_get_t pkey_get = nullptr;
 pkey_set_t pkey_set = nullptr;
 
-#ifdef DEBUG
+#if DEBUG
 bool pkey_api_initialized = false;
 #endif
 
@@ -147,7 +147,7 @@ int MemoryProtectionKey::AllocateKey() {
   // (the latter is the authorative source):
   // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
   static_assert(kNoMemoryProtectionKey == -1);
-  return pkey_alloc(/* flags, unused */ 0, kDisableAccess);
+  return pkey_alloc(/* flags, unused */ 0, kDisableWrite);
 }
 
 // static
@@ -169,6 +169,7 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
     v8::PageAllocator* page_allocator, base::AddressRegion region,
     v8::PageAllocator::Permission page_permissions, int key) {
   DCHECK(pkey_api_initialized);
+  DCHECK(key != kNoMemoryProtectionKey);
 
   void* address = reinterpret_cast<void*>(region.begin());
   size_t size = region.size();
@@ -194,13 +195,7 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 
     return ret == /* success */ 0;
   }
-
-  // If there is no runtime support for {pkey_mprotect()}, no key should have
-  // been allocated in the first place.
-  DCHECK_EQ(kNoMemoryProtectionKey, key);
-
-  // Without PKU support, fallback to regular {mprotect()}.
-  return page_allocator->SetPermissions(address, size, page_permissions);
+  UNREACHABLE();
 }
 
 // static
