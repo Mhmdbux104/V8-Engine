@@ -519,17 +519,20 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
 
   // 27.Let ignorePunctuation be ? GetOption(options,
   // "ignorePunctuation", "boolean", undefined, false).
-  bool ignore_punctuation;
-  Maybe<bool> found_ignore_punctuation = GetBoolOption(
-      isolate, options, "ignorePunctuation", service, &ignore_punctuation);
-  MAYBE_RETURN(found_ignore_punctuation, MaybeHandle<JSCollator>());
+  bool ignore_punctuation = false;
+  bool found_ignore_punctuation;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, found_ignore_punctuation,
+      GetBoolOption(isolate, options, "ignorePunctuation", service,
+                    &ignore_punctuation),
+      MaybeHandle<JSCollator>());
 
   // 28. Set collator.[[IgnorePunctuation]] to ignorePunctuation.
-  if (found_ignore_punctuation.FromJust() && ignore_punctuation) {
-    status = U_ZERO_ERROR;
-    icu_collator->setAttribute(UCOL_ALTERNATE_HANDLING, UCOL_SHIFTED, status);
-    DCHECK(U_SUCCESS(status));
-  }
+  status = U_ZERO_ERROR;
+  icu_collator->setAttribute(
+      UCOL_ALTERNATE_HANDLING,
+      ignore_punctuation ? UCOL_SHIFTED : UCOL_NON_IGNORABLE, status);
+  DCHECK(U_SUCCESS(status));
 
   Handle<Managed<icu::Collator>> managed_collator =
       Managed<icu::Collator>::FromUniquePtr(isolate, 0,

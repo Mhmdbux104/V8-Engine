@@ -32,7 +32,7 @@ function check() {
     assertEquals('Ö'.localeCompare('O\u0308', 'de-u-co-phonebk'), 0);
 
     assertEquals('ch'.localeCompare('ca', 'cs-CZ'), 1);
-    assertEquals('AA'.localeCompare('A-A', 'th'), 0);
+    assertEquals('AA'.localeCompare('A-A', 'th'), 1);
 
     // Attempt to hit different cases of the localeCompare fast path.
     assertEquals('aAaaaö'.localeCompare('aaaaaö', 'en-US'), 1);
