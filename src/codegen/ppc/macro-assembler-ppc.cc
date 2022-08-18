@@ -2104,17 +2104,15 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 // is optimized code or a tiering state that needs to be processed.
 void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
     Register optimization_state, Register feedback_vector,
-    Label* has_optimized_code_or_state) {
+    Label* tiering_state_needs_processing) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   LoadU16(optimization_state,
           FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  CHECK(is_uint16(
-      FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
-  mov(r0,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+  CHECK(is_uint16(FeedbackVector::kTieringStateNeedsProcessing));
+  mov(r0, Operand(FeedbackVector::kTieringStateNeedsProcessing));
   AndU32(r0, optimization_state, r0, SetRC);
-  bne(has_optimized_code_or_state, cr0);
+  bne(tiering_state_needs_processing, cr0);
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
