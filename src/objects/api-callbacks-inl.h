@@ -28,14 +28,17 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(InterceptorInfo)
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(CallHandlerInfo)
 
-EXTERNAL_POINTER_ACCESSORS(AccessorInfo, getter, Address, kGetterOffset,
-                           kAccessorInfoGetterTag)
-EXTERNAL_POINTER_ACCESSORS(AccessorInfo, js_getter, Address, kJsGetterOffset,
-                           kAccessorInfoJsGetterTag)
+EXTERNAL_POINTER_ACCESSORS(AccessorInfo, maybe_redirected_getter, Address,
+                           kMaybeRedirectedGetterOffset, kAccessorInfoGetterTag)
+UNREDIRECTED_EXTERNAL_POINTER_ACCESSORS(AccessorInfo, getter, Address,
+                                        maybe_redirected_getter,
+                                        ExternalReference::DIRECT_GETTER_CALL)
 EXTERNAL_POINTER_ACCESSORS(AccessorInfo, setter, Address, kSetterOffset,
                            kAccessorInfoSetterTag)
 
-bool AccessorInfo::has_getter() { return getter() != kNullAddress; }
+bool AccessorInfo::has_getter() {
+  return maybe_redirected_getter() != kNullAddress;
+}
 
 bool AccessorInfo::has_setter() { return setter() != kNullAddress; }
 
@@ -111,11 +114,13 @@ bool CallHandlerInfo::NextCallHasNoSideEffect() {
   return false;
 }
 
-EXTERNAL_POINTER_ACCESSORS(CallHandlerInfo, callback, Address, kCallbackOffset,
+EXTERNAL_POINTER_ACCESSORS(CallHandlerInfo, maybe_redirected_callback, Address,
+                           kMaybeRedirectedCallbackOffset,
                            kCallHandlerInfoCallbackTag)
 
-EXTERNAL_POINTER_ACCESSORS(CallHandlerInfo, js_callback, Address,
-                           kJsCallbackOffset, kCallHandlerInfoJsCallbackTag)
+UNREDIRECTED_EXTERNAL_POINTER_ACCESSORS(CallHandlerInfo, callback, Address,
+                                        maybe_redirected_callback,
+                                        ExternalReference::DIRECT_API_CALL)
 
 }  // namespace internal
 }  // namespace v8
