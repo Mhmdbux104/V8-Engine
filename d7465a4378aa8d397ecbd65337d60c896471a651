@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c922a6e_579eed2a",
+        "filename": "src/objects/module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f41ca79_b2199417",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 79
+      },
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b4b29e_a991f68b",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe97a3a_5e6d75ab",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T06:59:37Z",
+      "side": 1,
+      "message": "Changed to `MaybeHandleEvaluationException` and added class comment",
+      "parentUuid": "a1b4b29e_a991f68b",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 4
+      },
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6c6a6c_54769489",
@@ -111,6 +159,24 @@
       "writtenOn": "2022-08-16T10:16:00Z",
       "side": 1,
       "message": "This was not immediately obvious to me.\nMy assumption is that the Status is ordered (as indicated by the comment on the enum) and thus kErrored implies Evaluated. Is this correct?",
+      "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a638d33_876e7708",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-18T06:59:37Z",
+      "side": 1,
+      "message": "Yes, correct. And typically we only increment the status. However in the case of a termination exception we might be in a in-between state and thus we force update it.",
+      "parentUuid": "6c6c6a6c_54769489",
       "revId": "d7465a4378aa8d397ecbd65337d60c896471a651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
