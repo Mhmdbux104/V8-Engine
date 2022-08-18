@@ -1182,6 +1182,18 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& args) {
     } else if (enabled_features.has_stringref() &&
                string->StringEquals(v8_str(isolate, "stringref"))) {
       type = i::wasm::kWasmStringRef;
+    } else if (enabled_features.has_gc() &&
+               string->StringEquals(v8_str(isolate, "anyref"))) {
+      type = i::wasm::kWasmAnyRef;
+    } else if (enabled_features.has_gc() &&
+               string->StringEquals(v8_str(isolate, "eqref"))) {
+      type = i::wasm::kWasmEqRef;
+    } else if (enabled_features.has_gc() &&
+               string->StringEquals(v8_str(isolate, "dataref"))) {
+      type = i::wasm::kWasmDataRef;
+    } else if (enabled_features.has_gc() &&
+               string->StringEquals(v8_str(isolate, "arrayref"))) {
+      type = i::wasm::kWasmArrayRef;
     } else {
       thrower.TypeError(
           "Descriptor property 'element' must be a WebAssembly reference type");
@@ -2301,7 +2313,7 @@ void WebAssemblyTableGet(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
 
   i::Handle<i::Object> result =
-      i::WasmTableObject::Get(i_isolate, receiver, index);
+      i::WasmTableObject::Get(i_isolate, receiver, index, /*forJs*/ true);
   if (result->IsWasmInternalFunction()) {
     result =
         handle(i::Handle<i::WasmInternalFunction>::cast(result)->external(),
@@ -2342,14 +2354,47 @@ void WebAssemblyTableSet(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
 
-  i::Handle<i::Object> external_element;
-  // TODO(7748): Make sure externref tables don't convert any values.
-  bool is_external = table_object->type() != i::wasm::kWasmExternRef &&
-                     i::WasmInternalFunction::FromExternal(element, i_isolate)
-                         .ToHandle(&external_element);
+  bool is_ext_func = false;
+  i::Handle<i::Object> external_func;
+  if (table_object->type().is_object_reference()) {
+    switch (table_object->type().heap_representation()) {
+      case i::wasm::HeapType::kAny:
+      case i::wasm::HeapType::kArray:
+      case i::wasm::HeapType::kData:
+      case i::wasm::HeapType::kEq:
+      case i::wasm::HeapType::kI31:
+        if (!i::FLAG_wasm_gc_js_interop) {
+          i::wasm::TryUnpackObjectWrapper(i_isolate, element);
+        }
+        break;
+      case i::wasm::HeapType::kExtern:
+      case i::wasm::HeapType::kString:
+        break;
+      case i::wasm::HeapType::kStringViewIter:
+      case i::wasm::HeapType::kStringViewWtf8:
+      case i::wasm::HeapType::kStringViewWtf16:
+      case i::wasm::HeapType::kNoExtern:
+      case i::wasm::HeapType::kNoFunc:
+      case i::wasm::HeapType::kNone:
+      case i::wasm::HeapType::kBottom:
+        UNREACHABLE();
+      case i::wasm::HeapType::kFunc:
+        is_ext_func = i::WasmInternalFunction::FromExternal(element, i_isolate)
+                          .ToHandle(&external_func);
+        break;
+      default:
+        DCHECK(table_object->type().has_index());
+        // TODO(7748): Relax this once we have struct/array tables.
+        DCHECK(i::WasmInstanceObject::cast(table_object->instance())
+                   .module()
+                   ->has_signature(table_object->type().ref_index()));
+        element = i::WasmInternalFunction::FromExternal(element, i_isolate)
+                      .ToHandleChecked();
+    }
+  }
 
   i::WasmTableObject::Set(i_isolate, table_object, index,
-                          is_external ? external_element : element);
+                          is_ext_func ? external_func : element);
 }
 
 // WebAssembly.Table.type() -> TableType
