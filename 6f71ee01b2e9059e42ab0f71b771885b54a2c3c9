@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6edc39be_891cdceb",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-18T11:11:26Z",
+      "side": 1,
+      "message": "We usually don\u0027t verify colors across objects during marking. I will check what we can do in a follow up.",
+      "parentUuid": "e152d12e_d5b9a779",
+      "revId": "6f71ee01b2e9059e42ab0f71b771885b54a2c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bfebf0_d24bb3b9",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 9
