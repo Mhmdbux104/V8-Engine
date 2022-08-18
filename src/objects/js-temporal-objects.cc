@@ -5120,6 +5120,55 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
 Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
     Isolate* isolate, Unit largest_unit, Handle<Object> relative_to_obj,
     const TimeDurationRecord& value, const char* method_name) {
+  // https://github.com/tc39/proposal-temporal/pull/2381/
+  // For each value v of « days, hours, minutes, seconds, milliseconds,
+  // microseconds, nanoseconds », do a. If 𝔽(v) is not finite, then i. If v < 0,
+  // then
+  //   1. Return negative overflow.
+  // 1. Return positive overflow.
+  if (std::isinf(value.days)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.days < 0 ? BalanceOverflow::kNegative
+                        : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.hours)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.hours < 0 ? BalanceOverflow::kNegative
+                         : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.minutes)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.minutes < 0 ? BalanceOverflow::kNegative
+                           : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.seconds)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.seconds < 0 ? BalanceOverflow::kNegative
+                           : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.milliseconds)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.milliseconds < 0 ? BalanceOverflow::kNegative
+                                : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.microseconds)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.microseconds < 0 ? BalanceOverflow::kNegative
+                                : BalanceOverflow::kPositive}));
+  }
+  if (std::isinf(value.nanoseconds)) {
+    return Just(BalancePossiblyInfiniteDurationResult(
+        {{0, 0, 0, 0, 0, 0, 0},
+         value.nanoseconds < 0 ? BalanceOverflow::kNegative
+                               : BalanceOverflow::kPositive}));
+  }
+
   TEMPORAL_ENTER_FUNC();
   TimeDurationRecord duration = value;
   Handle<BigInt> nanoseconds;
@@ -5331,9 +5380,10 @@ Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
   double milliseconds_value = BigInt::ToNumber(isolate, milliseconds)->Number();
   double microseconds_value = BigInt::ToNumber(isolate, microseconds)->Number();
   double nanoseconds_value = BigInt::ToNumber(isolate, nanoseconds)->Number();
-  if (!std::isfinite(hours_value) || !std::isfinite(minutes_value) ||
-      !std::isfinite(seconds_value) || !std::isfinite(milliseconds_value) ||
-      !std::isfinite(microseconds_value) || !std::isfinite(nanoseconds_value)) {
+  if (std::isinf(days) || std::isinf(hours_value) ||
+      std::isinf(minutes_value) || std::isinf(seconds_value) ||
+      std::isinf(milliseconds_value) || std::isinf(microseconds_value) ||
+      std::isinf(nanoseconds_value)) {
     return Just(BalancePossiblyInfiniteDurationResult(
         {{0, 0, 0, 0, 0, 0, 0},
          sign == 1 ? BalanceOverflow::kPositive : BalanceOverflow::kNegative}));
@@ -8399,9 +8449,10 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
                                    NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                                    Nothing<DurationRecord>());
     }
-    // b. Let result be ! BalanceDuration(d1 + d2, h1 + h2, min1 + min2, s1 +
+    // b. Let result be ? BalanceDuration(d1 + d2, h1 + h2, min1 + min2, s1 +
     // s2, ms1 + ms2, mus1 + mus2, ns1 + ns2, largestUnit).
-    result.time_duration =
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result.time_duration,
         BalanceDuration(
             isolate, largest_unit,
             {dur1.time_duration.days + dur2.time_duration.days,
@@ -8411,8 +8462,9 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
              dur1.time_duration.milliseconds + dur2.time_duration.milliseconds,
              dur1.time_duration.microseconds + dur2.time_duration.microseconds,
              dur1.time_duration.nanoseconds + dur2.time_duration.nanoseconds},
-            method_name)
-            .ToChecked();
+            method_name),
+        Nothing<DurationRecord>());
+
     // c. Return ! CreateDurationRecord(0, 0, 0, result.[[Days]],
     // result.[[Hours]], result.[[Minutes]], result.[[Seconds]],
     // result.[[Milliseconds]], result.[[Microseconds]],
@@ -8488,9 +8540,10 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
         CalendarDateUntil(isolate, calendar, relative_to, end,
                           difference_options),
         Nothing<DurationRecord>());
-    // n. Let result be ! BalanceDuration(dateDifference.[[Days]], h1 + h2, min1
+    // n. Let result be ? BalanceDuration(dateDifference.[[Days]], h1 + h2, min1
     // + min2, s1 + s2, ms1 + ms2, mus1 + mus2, ns1 + ns2, largestUnit).
-    result.time_duration =
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result.time_duration,
         BalanceDuration(
             isolate, largest_unit,
             {date_difference->days().Number(),
@@ -8500,8 +8553,8 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
              dur1.time_duration.milliseconds + dur2.time_duration.milliseconds,
              dur1.time_duration.microseconds + dur2.time_duration.microseconds,
              dur1.time_duration.nanoseconds + dur2.time_duration.nanoseconds},
-            method_name)
-            .ToChecked();
+            method_name),
+        Nothing<DurationRecord>());
     // l. Return ! CreateDurationRecord(dateDifference.[[Years]],
     // dateDifference.[[Months]], dateDifference.[[Weeks]], result.[[Days]],
     // result.[[Hours]], result.[[Minutes]], result.[[Seconds]],
