@@ -86,6 +86,24 @@
       "parentUuid": "9cdd8987_7665a30d",
       "revId": "fe17d87a7f955089e8dca1c7a1987d29430f5bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0a6edb_876a21ff",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T10:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72aa3f4a_fa1230c1",
+      "revId": "fe17d87a7f955089e8dca1c7a1987d29430f5bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
