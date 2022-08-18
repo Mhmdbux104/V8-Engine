@@ -45,6 +45,14 @@ bool IsCompressed(Node* const node) {
   return false;
 }
 
+void TrySkipBitcastWordToTaggedSigned(Node* node, int input_index) {
+  Node* input = node->InputAt(input_index);
+  if (input->opcode() == IrOpcode::kBitcastWordToTaggedSigned &&
+      input->InputAt(0)->opcode() == IrOpcode::kInt64Constant) {
+    node->ReplaceInput(input_index, input->InputAt(0));
+  }
+}
+
 }  // namespace
 
 // Adds X64-specific methods for generating operands.
@@ -591,6 +599,7 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
   X64OperandGenerator g(selector);
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
+  TrySkipBitcastWordToTaggedSigned(node, 2);
   Node* value = node->InputAt(2);
 
   DCHECK_NE(store_rep.representation(), MachineRepresentation::kMapWord);
@@ -2437,6 +2446,8 @@ void RemoveUnnecessaryWordAnd(InstructionCode opcode, Node** and_node) {
 void VisitWordCompare(InstructionSelector* selector, Node* node,
                       InstructionCode opcode, FlagsContinuation* cont) {
   X64OperandGenerator g(selector);
+  TrySkipBitcastWordToTaggedSigned(node, 0);
+  TrySkipBitcastWordToTaggedSigned(node, 1);
   Node* left = node->InputAt(0);
   Node* right = node->InputAt(1);
 
