@@ -16,6 +16,63 @@
       "message": "Clemens Wasm test, Tobias for compiler review + OWNERS.",
       "revId": "868f660e2eecb9fc051eb0c9cacc8b6b4e0c8046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a8331d_3f01be9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-18T11:46:23Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "868f660e2eecb9fc051eb0c9cacc8b6b4e0c8046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0596c12f_eae345f0",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2844,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-18T11:46:23Z",
+      "side": 1,
+      "message": "nit: there is a typo here. As this is a very short #if section, you can also just drop the comment on the #endif.",
+      "range": {
+        "startLine": 2844,
+        "startChar": 12,
+        "endLine": 2844,
+        "endChar": 31
+      },
+      "revId": "868f660e2eecb9fc051eb0c9cacc8b6b4e0c8046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf9a150_f7fdfcb5",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-18T11:46:23Z",
+      "side": 1,
+      "message": "Please add a colon, and while you are here capitalize Liftoff and add a period:\n  // TODO(v8:12609): Complete Liftoff implementation.",
+      "revId": "868f660e2eecb9fc051eb0c9cacc8b6b4e0c8046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
