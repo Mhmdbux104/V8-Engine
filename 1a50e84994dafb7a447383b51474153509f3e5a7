@@ -16,6 +16,40 @@
       "message": "PTAL Samuel. +Adam for src/execution/ OWNER stamp.",
       "revId": "1a50e84994dafb7a447383b51474153509f3e5a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c2e541_4c2455ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T09:40:39Z",
+      "side": 1,
+      "message": "Nice, thanks for implementing this!",
+      "revId": "1a50e84994dafb7a447383b51474153509f3e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8118342_c74d3ec9",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-18T09:40:39Z",
+      "side": 1,
+      "message": "WDYT about renaming this to AllocateAndInitializeEntry(...)?",
+      "revId": "1a50e84994dafb7a447383b51474153509f3e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
