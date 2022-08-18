@@ -6305,7 +6305,7 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   Lhu(optimization_state,
       FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
   And(scratch, optimization_state,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+      Operand(FeedbackVector::kTieringStateNeedsProcessing));
   Branch(has_optimized_code_or_state, ne, scratch, Operand(zero_reg));
 }
 
