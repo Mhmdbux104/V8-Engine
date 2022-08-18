@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817241c9_34550d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-18T15:26:56Z",
+      "side": 1,
+      "message": "Followed up on this revert with this bug:\nhttps://crbug.com/1354182\n\nIn theory, the gn analyze and check tools should work together, but apparently they don\u0027t here.",
+      "revId": "07b0574a3955d35a35b688480decb6b55cb39547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
