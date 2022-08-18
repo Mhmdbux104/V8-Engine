@@ -106,7 +106,7 @@ struct ParsedISO8601Duration {
   double minutes_fraction;  // DurationMinuteFraction, in unit of 1e-9 minutes
   double whole_seconds;     // DurationWholeSeconds production
   double seconds_fraction;  // DurationSecondFraction, in unit of nanosecond (
-                             // 1e-9 seconds).
+                            // 1e-9 seconds).
 
   static constexpr double kEmpty = -1;
   ParsedISO8601Duration()
