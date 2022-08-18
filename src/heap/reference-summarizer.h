@@ -27,14 +27,16 @@ class ReferenceSummary {
   static ReferenceSummary SummarizeReferencesFrom(Heap* heap, HeapObject obj);
 
   // All objects which the chosen object has strong pointers to.
-  std::unordered_set<HeapObject, Object::Hasher>& strong_references() {
+  std::unordered_set<HeapObject, Object::Hasher, Object::KeyEqualSafe>&
+  strong_references() {
     return strong_references_;
   }
 
   // All objects which the chosen object has weak pointers to. The values in
   // ephemeron hash tables are also included here, even though they aren't
   // normal weak pointers.
-  std::unordered_set<HeapObject, Object::Hasher>& weak_references() {
+  std::unordered_set<HeapObject, Object::Hasher, Object::KeyEqualSafe>&
+  weak_references() {
     return weak_references_;
   }
 
@@ -44,8 +46,10 @@ class ReferenceSummary {
   }
 
  private:
-  std::unordered_set<HeapObject, Object::Hasher> strong_references_;
-  std::unordered_set<HeapObject, Object::Hasher> weak_references_;
+  std::unordered_set<HeapObject, Object::Hasher, Object::KeyEqualSafe>
+      strong_references_;
+  std::unordered_set<HeapObject, Object::Hasher, Object::KeyEqualSafe>
+      weak_references_;
   DISALLOW_GARBAGE_COLLECTION(no_gc)
 };
 
