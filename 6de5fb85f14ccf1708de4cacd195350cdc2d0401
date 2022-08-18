@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6746607_756ab360",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T14:22:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "811900a2_8e26248a",
+      "range": {
+        "startLine": 900,
+        "startChar": 10,
+        "endLine": 900,
+        "endChar": 41
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2acdfc_95759eb9",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e055c8_816ac1f3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T14:22:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "864eb54b_5d0e75ed",
+      "range": {
+        "startLine": 5660,
+        "startChar": 7,
+        "endLine": 5660,
+        "endChar": 18
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb5686a_0e0a0eba",
@@ -132,6 +180,30 @@
       "side": 0,
       "message": "PageMarkingItem is now used in IncrementalMarking::MarkRoots.",
       "parentUuid": "9fb5686a_0e0a0eba",
+      "range": {
+        "startLine": 5911,
+        "startChar": 6,
+        "endLine": 5911,
+        "endChar": 21
+      },
+      "revId": "6de5fb85f14ccf1708de4cacd195350cdc2d0401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59d0e35_c9580cb4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T14:22:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "73e54682_e3c593d3",
       "range": {
         "startLine": 5911,
         "startChar": 6,

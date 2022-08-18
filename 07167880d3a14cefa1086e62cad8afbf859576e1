@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552b3824_c1d066f7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-18T14:22:34Z",
+      "side": 1,
+      "message": "Changed to support both MinorMC and MajorMC.",
+      "parentUuid": "02164cb7_62e2cc39",
+      "revId": "07167880d3a14cefa1086e62cad8afbf859576e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328ff57f_f11ae48e",
