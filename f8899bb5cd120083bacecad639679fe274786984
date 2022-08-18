@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9887311_e7291434",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-18T17:56:18Z",
+      "side": 1,
+      "message": "added comment",
+      "parentUuid": "0d00d9ef_a4065a36",
+      "range": {
+        "startLine": 1407,
+        "startChar": 53,
+        "endLine": 1407,
+        "endChar": 56
+      },
+      "revId": "f8899bb5cd120083bacecad639679fe274786984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4a50bb_94359b9d",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad59c43e_b330e691",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-18T17:56:18Z",
+      "side": 1,
+      "message": "ah. Thanks",
+      "parentUuid": "2d4a50bb_94359b9d",
+      "revId": "f8899bb5cd120083bacecad639679fe274786984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6c9dea_5a13f9c4",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-08-18T17:10:04Z",
       "side": 1,
       "message": "Do you need a new buf every time, or could you re-use the same one?",
+      "revId": "f8899bb5cd120083bacecad639679fe274786984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d3cfb3_cc674816",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-18T17:56:18Z",
+      "side": 1,
+      "message": "ok, I reuse one and reset it after every time I use it (except the last usage).",
+      "parentUuid": "6c6c9dea_5a13f9c4",
       "revId": "f8899bb5cd120083bacecad639679fe274786984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
