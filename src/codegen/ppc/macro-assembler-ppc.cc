@@ -2109,10 +2109,8 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   LoadU16(optimization_state,
           FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  CHECK(is_uint16(
-      FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
-  mov(r0,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
+  CHECK(is_uint16(FeedbackVector::kTieringStateNeedsProcessing));
+  mov(r0, Operand(FeedbackVector::kTieringStateNeedsProcessing));
   AndU32(r0, optimization_state, r0, SetRC);
   bne(has_optimized_code_or_state, cr0);
 }
