@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bebf734_b4ceecb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-18T05:39:46Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "b4c6a03931225e318dab67120cdcc8d55a3727e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea402c6_bdd358da",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-18T05:39:46Z",
+      "side": 1,
+      "message": "Please add a comment here to avoid the same mistake in the future, something like:  \n\n```\n // We cannot return early for 0-length strings because of Unicode \n // ignorable characters. See also crbug.com/1347690.\n```",
+      "revId": "b4c6a03931225e318dab67120cdcc8d55a3727e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
