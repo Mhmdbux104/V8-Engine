@@ -3770,9 +3770,7 @@ size_t Heap::NewSpaceCapacity() {
 
 void Heap::FinalizeIncrementalMarkingIfComplete(
     GarbageCollectionReason gc_reason) {
-  if (incremental_marking()->IsComplete() ||
-      (incremental_marking()->IsMarking() &&
-       incremental_marking()->ShouldFinalize())) {
+  if (incremental_marking()->IsComplete()) {
     CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
   }
 }
