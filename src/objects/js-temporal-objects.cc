@@ -3713,7 +3713,7 @@ Maybe<DurationRecord> CreateDurationRecord(Isolate* isolate,
   return Just(duration);
 }
 
-inline int64_t IfEmptyReturnZero(int64_t value) {
+inline double IfEmptyReturnZero(double value) {
   return value == ParsedISO8601Duration::kEmpty ? 0 : value;
 }
 
@@ -3802,7 +3802,7 @@ Maybe<DurationRecord> ParseTemporalDurationString(Isolate* isolate,
     // 12. Else if seconds is not empty, then
   } else if (parsed->whole_seconds != ParsedISO8601Duration::kEmpty) {
     // a. Let secondsMV be ! ToIntegerOrInfinity(CodePointsToString(seconds)).
-    seconds_mv = parsed->whole_seconds;
+    seconds_mv = IfEmptyReturnZero(parsed->whole_seconds);
     // 13. Else,
   } else {
     // a. Let secondsMV be remainder(minutesMV, 1) × 60.
