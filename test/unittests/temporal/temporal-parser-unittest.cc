@@ -1,11 +1,12 @@
-// Copyright 2021 the V8 project authors. All rights reserved.
+// Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/temporal/temporal-parser.h"
+
 #include "src/execution/isolate.h"
 #include "src/heap/factory-inl.h"
-#include "src/temporal/temporal-parser.h"
-#include "test/cctest/cctest.h"
+#include "test/unittests/test-utils.h"
 
 namespace v8 {
 namespace internal {
@@ -51,11 +52,35 @@ void CheckTimeZoneNumericUTCOffset(const ParsedISO8601Result& actual,
   CHECK_EQ(tzuo_nanosecond, actual.tzuo_nanosecond);
 }
 
+void CheckDuration(const ParsedISO8601Duration& actual, int64_t sign,
+                   int64_t years, int64_t months, int64_t weeks, int64_t days,
+                   int64_t whole_hours, int64_t hours_fraction,
+                   int64_t whole_minutes, int64_t minutes_fraction,
+                   int64_t whole_seconds, int64_t seconds_fraction) {
+  CHECK_EQ(sign, actual.sign);
+  CHECK_EQ(years, actual.years);
+  CHECK_EQ(months, actual.months);
+  CHECK_EQ(weeks, actual.weeks);
+  CHECK_EQ(days, actual.days);
+  CHECK_EQ(whole_hours, actual.whole_hours);
+  CHECK_EQ(hours_fraction, actual.hours_fraction);
+  CHECK_EQ(whole_minutes, actual.whole_minutes);
+  CHECK_EQ(minutes_fraction, actual.minutes_fraction);
+  CHECK_EQ(whole_seconds, actual.whole_seconds);
+  CHECK_EQ(seconds_fraction, actual.seconds_fraction);
+}
+
+char commatoperiod(char in) { return (in == ',') ? '.' : in; }
+
+char asciitolower(char in) {
+  return (in <= 'Z' && in >= 'A') ? (in - ('Z' - 'z')) : in;
+}
+
 #define IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(R)                \
   void VerifyParseTemporal##R##StringSuccess(                            \
       Isolate* isolate, const char* str, int32_t date_year,              \
       int32_t date_month, int32_t date_day, const char* calendar_name) { \
-    Handle<String> input = CcTest::MakeString(str);                      \
+    Handle<String> input = MakeString(str);                              \
     ParsedISO8601Result actual =                                         \
         *TemporalParser::ParseTemporal##R##String(isolate, input);       \
     CheckDate(actual, date_year, date_month, date_day);                  \
@@ -63,16 +88,13 @@ void CheckTimeZoneNumericUTCOffset(const ParsedISO8601Result& actual,
                   actual.calendar_name_length, calendar_name);           \
   }
 
-IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(YearMonth)
-IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(MonthDay)
-
 #define IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(R)               \
   void VerifyParseTemporal##R##StringSuccess(                                \
       Isolate* isolate, const char* str, int32_t date_year,                  \
       int32_t date_month, int32_t date_day, int32_t time_hour,               \
       int32_t time_minute, int32_t time_second, int32_t time_nanosecond,     \
       const char* calendar_name) {                                           \
-    Handle<String> input = CcTest::MakeString(str);                          \
+    Handle<String> input = MakeString(str);                                  \
     ParsedISO8601Result actual =                                             \
         *TemporalParser::ParseTemporal##R##String(isolate, input);           \
     CheckDate(actual, date_year, date_month, date_day);                      \
@@ -80,8 +102,6 @@ IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(MonthDay)
                   actual.calendar_name_length, calendar_name);               \
     CheckTime(actual, time_hour, time_minute, time_second, time_nanosecond); \
   }
-
-IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(DateTime)
 
 #define IMPL_VERIFY_PARSE_TEMPORAL_ZONED_DATE_TIME_STRING_SUCCESS(R)           \
   void VerifyParseTemporal##R##StringSuccess(                                  \
@@ -91,7 +111,7 @@ IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(DateTime)
       const char* calendar_name, int32_t tzuo_sign, int32_t tzuo_hour,         \
       int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond,       \
       bool utc_designator, const char* tzi_name) {                             \
-    Handle<String> input = CcTest::MakeString(str);                            \
+    Handle<String> input = MakeString(str);                                    \
     ParsedISO8601Result actual =                                               \
         *TemporalParser::ParseTemporal##R##String(isolate, input);             \
     CheckDate(actual, date_year, date_month, date_day);                        \
@@ -108,47 +128,128 @@ IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(DateTime)
     }                                                                          \
   }
 
-IMPL_VERIFY_PARSE_TEMPORAL_ZONED_DATE_TIME_STRING_SUCCESS(ZonedDateTime)
+class TemporalParserTest : public TestWithIsolate {
+ protected:
+  IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(YearMonth)
+  IMPL_VERIFY_PARSE_TEMPORAL_DATE_STRING_SUCCESS(MonthDay)
+  IMPL_VERIFY_PARSE_TEMPORAL_DATE_TIME_STRING_SUCCESS(DateTime)
+  IMPL_VERIFY_PARSE_TEMPORAL_ZONED_DATE_TIME_STRING_SUCCESS(ZonedDateTime)
 
-void VerifyParseTemporalInstantStringSuccess(
-    Isolate* isolate, const char* str, bool utc_designator, int32_t tzuo_sign,
-    int32_t tzuo_hour, int32_t tzuo_minute, int32_t tzuo_second,
-    int32_t tzuo_nanosecond) {
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalInstantString(isolate, input);
-  CHECK_EQ(utc_designator, actual.utc_designator);
-  if (!utc_designator) {
-    CheckTimeZoneNumericUTCOffset(actual, tzuo_sign, tzuo_hour, tzuo_minute,
-                                  tzuo_second, tzuo_nanosecond);
+  void VerifyParseTemporalInstantStringSuccess(
+      Isolate* isolate, const char* str, bool utc_designator, int32_t tzuo_sign,
+      int32_t tzuo_hour, int32_t tzuo_minute, int32_t tzuo_second,
+      int32_t tzuo_nanosecond) {
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Result actual =
+        *TemporalParser::ParseTemporalInstantString(isolate, input);
+    CHECK_EQ(utc_designator, actual.utc_designator);
+    if (!utc_designator) {
+      CheckTimeZoneNumericUTCOffset(actual, tzuo_sign, tzuo_hour, tzuo_minute,
+                                    tzuo_second, tzuo_nanosecond);
+    }
   }
-}
 
-void VerifyParseTemporalCalendarStringSuccess(
-    Isolate* isolate, const char* str, const std::string& calendar_name) {
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalCalendarString(isolate, input);
-  CheckCalendar(isolate, input, actual.calendar_name_start,
-                actual.calendar_name_length, calendar_name);
-}
+  void VerifyParseTemporalCalendarStringSuccess(
+      Isolate* isolate, const char* str, const std::string& calendar_name) {
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Result actual =
+        *TemporalParser::ParseTemporalCalendarString(isolate, input);
+    CheckCalendar(isolate, input, actual.calendar_name_start,
+                  actual.calendar_name_length, calendar_name);
+  }
+
+  void VerifyParseTemporalTimeStringSuccess(
+      Isolate* isolate, const char* str, int32_t time_hour, int32_t time_minute,
+      int32_t time_second, int32_t time_nanosecond, const char* calendar_name) {
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Result actual =
+        *TemporalParser::ParseTemporalTimeString(isolate, input);
+    CheckTime(actual, time_hour, time_minute, time_second, time_nanosecond);
+    CheckCalendar(isolate, input, actual.calendar_name_start,
+                  actual.calendar_name_length, calendar_name);
+  }
+
+  void VerifyTemporalTimeStringTimeUndefined(Isolate* isolate,
+                                             const char* str) {
+    VerifyParseTemporalTimeStringSuccess(isolate, str, kUndefined, kUndefined,
+                                         kUndefined, kUndefined, "");
+  }
+
+  void VerifyParseDurationSuccess(
+      Isolate* isolate, const char* str, int64_t sign, int64_t years,
+      int64_t months, int64_t weeks, int64_t days, int64_t whole_hours,
+      int64_t hours_fraction, int64_t whole_minutes, int64_t minutes_fraction,
+      int64_t whole_seconds, int64_t seconds_fraction) {
+    Handle<String> input = MakeString(str);
+    CheckDuration(*TemporalParser::ParseTemporalDurationString(isolate, input),
+                  sign, years, months, weeks, days, whole_hours, hours_fraction,
+                  whole_minutes, minutes_fraction, whole_seconds,
+                  seconds_fraction);
+  }
+
+  void VerifyParseDurationSuccess(Isolate* isolate, const char* str,
+                                  const ParsedISO8601Duration& expected) {
+    VerifyParseDurationSuccess(
+        isolate, str, expected.sign, expected.years, expected.months,
+        expected.weeks, expected.days, expected.whole_hours,
+        expected.hours_fraction, expected.whole_minutes,
+        expected.minutes_fraction, expected.whole_seconds,
+        expected.seconds_fraction);
+  }
+
+  void VerifyParseDurationWithPositiveSign(Isolate* isolate, const char* str) {
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Duration expected =
+        *TemporalParser::ParseTemporalDurationString(isolate, input);
+    std::string with_sign("+");
+    with_sign += str;
+    VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
+  }
+
+  void VerifyParseDurationWithMinusSign(Isolate* isolate, const char* str) {
+    std::string with_sign("-");
+    with_sign += str;
+    Handle<String> input = MakeString(with_sign.c_str());
+    ParsedISO8601Duration expected =
+        *TemporalParser::ParseTemporalDurationString(isolate, input);
+    with_sign = "\u2212";
+    with_sign += str;
+    VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
+  }
+
+  void VerifyParseDurationWithLowerCase(Isolate* isolate, const char* str) {
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Duration expected =
+        *TemporalParser::ParseTemporalDurationString(isolate, input);
+    std::string lower(str);
+    std::transform(lower.begin(), lower.end(), lower.begin(), asciitolower);
+    VerifyParseDurationSuccess(isolate, lower.c_str(), expected);
+  }
+
+  void VerifyParseDurationWithComma(Isolate* isolate, const char* str) {
+    std::string period(str);
+    std::transform(period.begin(), period.end(), period.begin(), commatoperiod);
+    Handle<String> input = MakeString(str);
+    ParsedISO8601Duration expected =
+        *TemporalParser::ParseTemporalDurationString(isolate, input);
+    VerifyParseDurationSuccess(isolate, str, expected);
+  }
+
+  void VerifyParseTimeZoneNumericUTCOffsetSuccess(
+      Isolate* isolate, const char* str, int32_t tzuo_sign, int32_t tzuo_hour,
+      int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond) {
+    Handle<String> input = MakeString(str);
+    CheckTimeZoneNumericUTCOffset(
+        *TemporalParser::ParseTimeZoneNumericUTCOffset(isolate, input),
+        tzuo_sign, tzuo_hour, tzuo_minute, tzuo_second, tzuo_nanosecond);
+  }
+};
 
 #define VERIFY_PARSE_FAIL(R, str)                                 \
   do {                                                            \
-    Handle<String> input = CcTest::MakeString(str);               \
+    Handle<String> input = MakeString(str);                       \
     CHECK(!TemporalParser::Parse##R(isolate, input).has_value()); \
   } while (false)
-
-void VerifyParseTemporalTimeStringSuccess(
-    Isolate* isolate, const char* str, int32_t time_hour, int32_t time_minute,
-    int32_t time_second, int32_t time_nanosecond, const char* calendar_name) {
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Result actual =
-      *TemporalParser::ParseTemporalTimeString(isolate, input);
-  CheckTime(actual, time_hour, time_minute, time_second, time_nanosecond);
-  CheckCalendar(isolate, input, actual.calendar_name_start,
-                actual.calendar_name_length, calendar_name);
-}
 
 #define VERIFY_PARSE_FAIL_ON_DATE(R)                            \
   do {                                                          \
@@ -318,15 +419,9 @@ void VerifyParseTemporalTimeStringSuccess(
     VERIFY_PARSE_FAIL(R, "1900-12-31[u-ca=abc-def-ghijklmno]"); \
   } while (false)
 
-void VerifyTemporalTimeStringTimeUndefined(Isolate* isolate, const char* str) {
-  VerifyParseTemporalTimeStringSuccess(isolate, str, kUndefined, kUndefined,
-                                       kUndefined, kUndefined, "");
-}
-
-TEST(TemporalTimeStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalTimeStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   // DateTime
   // DateYear - DateMonth - DateDay
@@ -554,10 +649,9 @@ TEST(TemporalTimeStringSuccess) {
       kUndefined, "123456-789");
 }
 
-TEST(TemporalTimeStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalTimeStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_DATE(TemporalTimeString);
   VERIFY_PARSE_FAIL(TemporalTimeString, "");
 
@@ -873,17 +967,15 @@ TEST(TemporalTimeStringIllegal) {
                             11, 9, 1, 23, 45, 678912345, "");                  \
   } while (false)
 
-TEST(TemporalDateTimeStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDateTimeStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   IMPL_DATE_TIME_STRING_SUCCESS(TemporalDateTimeString);
 }
 
-TEST(TemporalDateTimeStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDateTimeStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_DATE(TemporalDateTimeString);
   VERIFY_PARSE_FAIL(TemporalDateTimeString, "+20210304");
   VERIFY_PARSE_FAIL(TemporalDateTimeString, "-20210304");
@@ -894,10 +986,9 @@ TEST(TemporalDateTimeStringIllegal) {
   VERIFY_PARSE_FAIL(TemporalDateTimeString, "\u22120000000304");
 }
 
-TEST(TemporalYearMonthStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalYearMonthStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   // TemporalYearMonthString :
   //   DateSpecYearMonth
@@ -1109,10 +1200,9 @@ TEST(TemporalYearMonthStringSuccess) {
       isolate, "2021-11-09[\u221200:34:56.789123456]", 2021, 11, 9, "");
 }
 
-TEST(TemporalYearMonthStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalYearMonthStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_DATE(TemporalYearMonthString);
   // DateYear -opt DateMonth
   VERIFY_PARSE_FAIL(TemporalYearMonthString, "+2021-12");
@@ -1165,10 +1255,9 @@ TEST(TemporalYearMonthStringIllegal) {
   VERIFY_PARSE_FAIL(TemporalYearMonthString, "\u221200000001");
 }
 
-TEST(TemporalMonthDayStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalMonthDayStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // TemporalMonthDayString :
   //   DateSpecMonthDay
   //   DateTime
@@ -1375,10 +1464,9 @@ TEST(TemporalMonthDayStringSuccess) {
       isolate, "2021-11-09[\u221200:34:56.789123456]", 2021, 11, 9, "");
 }
 
-TEST(TemporalMonthDayStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalMonthDayStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_DATE(TemporalMonthDayString);
   // TwoDashesopt DateMonth -opt DateDay
   VERIFY_PARSE_FAIL(TemporalMonthDayString, "--13-23");
@@ -1402,10 +1490,9 @@ TEST(TemporalMonthDayStringIllegal) {
   VERIFY_PARSE_FAIL(TemporalMonthDayString, "-1-2");
 }
 
-TEST(TemporalInstantStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalInstantStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // Date TimeZoneOffsetRequired
   VerifyParseTemporalInstantStringSuccess(isolate, "2021-11-09z", true,
                                           kUndefined, kUndefined, kUndefined,
@@ -1476,10 +1563,9 @@ TEST(TemporalInstantStringSuccess) {
                                           false, -1, 23, 0, 35, 890000000);
 }
 
-TEST(TemporalInstantStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalInstantStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_DATE(TemporalInstantString);
 
   // Without TimeZoneUTCOffsetSign
@@ -1582,10 +1668,9 @@ TEST(TemporalInstantStringIllegal) {
         789012340, false, "Europe/San_Marino");                               \
   } while (false)
 
-TEST(TemporalZonedDateTimeStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalZonedDateTimeStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   IMPL_ZONED_DATE_TIME_STRING_SUCCESS(TemporalZonedDateTimeString);
 }
 
@@ -1631,17 +1716,15 @@ TEST(TemporalZonedDateTimeStringSuccess) {
     VERIFY_PARSE_FAIL(R, "\u2212000000-03-04t23:59:20.1234[+123456,]");    \
   } while (false)
 
-TEST(TemporalZonedDateTimeStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalZonedDateTimeStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL_ON_ZONED_DATE_TIME(TemporalZonedDateTimeString);
 }
 
-TEST(TemporalCalendarStringSuccess) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalCalendarStringSuccess) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // CalendarName
   VerifyParseTemporalCalendarStringSuccess(isolate, "chinese", "chinese");
   VerifyParseTemporalCalendarStringSuccess(isolate, "roc", "roc");
@@ -1671,10 +1754,9 @@ TEST(TemporalCalendarStringSuccess) {
   VerifyParseTemporalCalendarStringSuccess(isolate, "--1231", "");
 }
 
-TEST(TemporalCalendarStringIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalCalendarStringIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL(TemporalCalendarString, "20210304[u-ca=]");
   VERIFY_PARSE_FAIL(TemporalCalendarString, "20210304[u-ca=a]");
   VERIFY_PARSE_FAIL(TemporalCalendarString, "20210304[u-ca=ab]");
@@ -1685,96 +1767,12 @@ TEST(TemporalCalendarStringIllegal) {
   VERIFY_PARSE_FAIL(TemporalCalendarString, "\u22120000000304[u-ca=abcdef-ab]");
 }
 
-void CheckDuration(const ParsedISO8601Duration& actual, int64_t sign,
-                   int64_t years, int64_t months, int64_t weeks, int64_t days,
-                   int64_t whole_hours, int64_t hours_fraction,
-                   int64_t whole_minutes, int64_t minutes_fraction,
-                   int64_t whole_seconds, int64_t seconds_fraction) {
-  CHECK_EQ(sign, actual.sign);
-  CHECK_EQ(years, actual.years);
-  CHECK_EQ(months, actual.months);
-  CHECK_EQ(weeks, actual.weeks);
-  CHECK_EQ(days, actual.days);
-  CHECK_EQ(whole_hours, actual.whole_hours);
-  CHECK_EQ(hours_fraction, actual.hours_fraction);
-  CHECK_EQ(whole_minutes, actual.whole_minutes);
-  CHECK_EQ(minutes_fraction, actual.minutes_fraction);
-  CHECK_EQ(whole_seconds, actual.whole_seconds);
-  CHECK_EQ(seconds_fraction, actual.seconds_fraction);
-}
-
-void VerifyParseDurationSuccess(Isolate* isolate, const char* str, int64_t sign,
-                                int64_t years, int64_t months, int64_t weeks,
-                                int64_t days, int64_t whole_hours,
-                                int64_t hours_fraction, int64_t whole_minutes,
-                                int64_t minutes_fraction, int64_t whole_seconds,
-                                int64_t seconds_fraction) {
-  Handle<String> input = CcTest::MakeString(str);
-  CheckDuration(*TemporalParser::ParseTemporalDurationString(isolate, input),
-                sign, years, months, weeks, days, whole_hours, hours_fraction,
-                whole_minutes, minutes_fraction, whole_seconds,
-                seconds_fraction);
-}
-
-void VerifyParseDurationSuccess(Isolate* isolate, const char* str,
-                                const ParsedISO8601Duration& expected) {
-  VerifyParseDurationSuccess(isolate, str, expected.sign, expected.years,
-                             expected.months, expected.weeks, expected.days,
-                             expected.whole_hours, expected.hours_fraction,
-                             expected.whole_minutes, expected.minutes_fraction,
-                             expected.whole_seconds, expected.seconds_fraction);
-}
-
-void VerifyParseDurationWithPositiveSign(Isolate* isolate, const char* str) {
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
-  std::string with_sign("+");
-  with_sign += str;
-  VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
-}
-
-void VerifyParseDurationWithMinusSign(Isolate* isolate, const char* str) {
-  std::string with_sign("-");
-  with_sign += str;
-  Handle<String> input = CcTest::MakeString(with_sign.c_str());
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
-  with_sign = "\u2212";
-  with_sign += str;
-  VerifyParseDurationSuccess(isolate, with_sign.c_str(), expected);
-}
-
-char asciitolower(char in) {
-  return (in <= 'Z' && in >= 'A') ? (in - ('Z' - 'z')) : in;
-}
-
-void VerifyParseDurationWithLowerCase(Isolate* isolate, const char* str) {
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
-  std::string lower(str);
-  std::transform(lower.begin(), lower.end(), lower.begin(), asciitolower);
-  VerifyParseDurationSuccess(isolate, lower.c_str(), expected);
-}
-
-char commatoperiod(char in) { return (in == ',') ? '.' : in; }
-void VerifyParseDurationWithComma(Isolate* isolate, const char* str) {
-  std::string period(str);
-  std::transform(period.begin(), period.end(), period.begin(), commatoperiod);
-  Handle<String> input = CcTest::MakeString(str);
-  ParsedISO8601Duration expected =
-      *TemporalParser::ParseTemporalDurationString(isolate, input);
-  VerifyParseDurationSuccess(isolate, str, expected);
-}
-
 constexpr int64_t empty = ParsedISO8601Duration::kEmpty;
 
 // Test basic cases.
-TEST(TemporalDurationStringBasic) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringBasic) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   VerifyParseDurationSuccess(isolate, "PT0S", 1, empty, empty, empty, empty,
                              empty, empty, empty, empty, 0, empty);
@@ -1820,10 +1818,9 @@ TEST(TemporalDurationStringBasic) {
 }
 
 // Test duration with ascii minus sign parsed correctly.
-TEST(TemporalDurationStringNegative) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringNegative) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VerifyParseDurationSuccess(isolate, "-P1Y", -1, 1, empty, empty, empty, empty,
                              empty, empty, empty, empty, empty);
   VerifyParseDurationSuccess(isolate, "-P2M", -1, empty, 2, empty, empty, empty,
@@ -1851,10 +1848,9 @@ TEST(TemporalDurationStringNegative) {
 }
 
 // Test duration with + sign parsed the same as without + sign.
-TEST(TemporalDurationStringPlus) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringPlus) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // Check + Sign
   VerifyParseDurationWithPositiveSign(isolate, "P1Y");
   VerifyParseDurationWithPositiveSign(isolate, "P2M");
@@ -1871,10 +1867,9 @@ TEST(TemporalDurationStringPlus) {
 }
 
 // Test duration with Unicode U+2212 minus sign parsed the same as ascii - sign.
-TEST(TemporalDurationStringMinus) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringMinus) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // Check + Sign
   VerifyParseDurationWithMinusSign(isolate, "P1Y");
   VerifyParseDurationWithMinusSign(isolate, "P2M");
@@ -1891,10 +1886,9 @@ TEST(TemporalDurationStringMinus) {
 }
 
 // Test duration in lower case mark parsed the same as with upper case mark.
-TEST(TemporalDurationStringLowerCase) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringLowerCase) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   // Check + Sign
   VerifyParseDurationWithLowerCase(isolate, "P1Y");
   VerifyParseDurationWithLowerCase(isolate, "P2M");
@@ -1910,10 +1904,9 @@ TEST(TemporalDurationStringLowerCase) {
   VerifyParseDurationWithLowerCase(isolate, "PT3.345678912S");
 }
 
-TEST(TemporalDurationStringComma) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringComma) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   VerifyParseDurationWithComma(isolate, "PT1,987654321H");
   VerifyParseDurationWithComma(isolate, "PT2,9H");
@@ -1922,10 +1915,9 @@ TEST(TemporalDurationStringComma) {
   VerifyParseDurationWithComma(isolate, "PT3,345678912S");
 }
 
-TEST(TemporalDurationStringLongDigits) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringLongDigits) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   VerifyParseDurationSuccess(isolate, "P8999999999999999999Y", 1,
                              8999999999999999999, empty, empty, empty, empty,
@@ -1992,10 +1984,9 @@ TEST(TemporalDurationStringLongDigits) {
                              999999999);
 }
 
-TEST(TemporalDurationStringNotSatisfy) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TemporalDurationStringNotSatisfy) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
   VERIFY_PARSE_FAIL(TemporalDurationString, "");
 
   // Missing P
@@ -2058,19 +2049,9 @@ TEST(TemporalDurationStringNotSatisfy) {
   VERIFY_PARSE_FAIL(TemporalDurationString, "PT");
 }
 
-void VerifyParseTimeZoneNumericUTCOffsetSuccess(
-    Isolate* isolate, const char* str, int32_t tzuo_sign, int32_t tzuo_hour,
-    int32_t tzuo_minute, int32_t tzuo_second, int32_t tzuo_nanosecond) {
-  Handle<String> input = CcTest::MakeString(str);
-  CheckTimeZoneNumericUTCOffset(
-      *TemporalParser::ParseTimeZoneNumericUTCOffset(isolate, input), tzuo_sign,
-      tzuo_hour, tzuo_minute, tzuo_second, tzuo_nanosecond);
-}
-
-TEST(TimeZoneNumericUTCOffsetBasic) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TimeZoneNumericUTCOffsetBasic) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   // TimeZoneUTCOffsetSign TimeZoneUTCOffsetHour
   VerifyParseTimeZoneNumericUTCOffsetSuccess(isolate, "+00", 1, 0, kUndefined,
@@ -2151,10 +2132,9 @@ TEST(TimeZoneNumericUTCOffsetBasic) {
                                              9, 59, 00, 1);
 }
 
-TEST(TimeZoneNumericUTCOffsetIllegal) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  v8::HandleScope scope(CcTest::isolate());
+TEST_F(TemporalParserTest, TimeZoneNumericUTCOffsetIllegal) {
+  Isolate* isolate = i_isolate();
+  v8::HandleScope scope(v8_isolate());
 
   // Without TimeZoneUTCOffsetSign
   VERIFY_PARSE_FAIL(TimeZoneNumericUTCOffset, "");
