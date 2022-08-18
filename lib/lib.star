@@ -7,6 +7,8 @@ load("//lib/description.star", "to_html")
 
 V8_ICON = "https://storage.googleapis.com/chrome-infra-public/logo/v8.ico"
 
+wip_builders = list()
+
 def branch_descriptor(
         bucket,
         poller_name,
@@ -315,7 +317,26 @@ def v8_builder(defaults = None, **kwargs):
         )
     return kwargs["name"]
 
-def v8_basic_builder(defaults, **kwargs):
+def starlark_context_constructor():
+    context = dict()
+    context["wip"] = list()
+
+    def with_unfrozen_dict(context):
+        # return a function that takes a function and returns a function with the context arg applies
+        def function_with_context(fn):
+            # takes a function and returns the same function with context param applied
+            def with_context_applied(*args, **kwargs):
+                return fn(context, *args, **kwargs)
+
+            return with_context_applied
+
+        return function_with_context
+
+    return with_unfrozen_dict(context)
+
+with_starlark_context = starlark_context_constructor()
+
+def _v8_basic_builder(starlark_context, defaults, **kwargs):
     cq_properties = kwargs.pop("cq_properties", None)
     if cq_properties:
         luci.cq_tryjob_verifier(
@@ -337,6 +358,14 @@ def v8_basic_builder(defaults, **kwargs):
     ))
     properties.update(_reclient_properties(kwargs.pop("use_remoteexec", None), kwargs["name"]))
     properties.update(_gclient_vars_properties(kwargs.pop("gclient_vars", [])))
+
+    # Fake property to move WIP builders to a special console by a generator
+    # in the end.
+    is_wip = kwargs.pop("work_in_progress", False)
+    properties["__wip__"] = is_wip
+    if is_wip:
+        starlark_context["wip"].append(kwargs["name"])
+
     kwargs["properties"] = properties
     kwargs.setdefault("resultdb_settings", resultdb.settings(enable = True))
     kwargs = fix_args(defaults, **kwargs)
@@ -349,6 +378,8 @@ def v8_basic_builder(defaults, **kwargs):
             description,
         )
     luci.builder(**kwargs)
+
+v8_basic_builder = with_starlark_context(_v8_basic_builder)
 
 def multibranch_builder(**kwargs):
     added_builders = []
