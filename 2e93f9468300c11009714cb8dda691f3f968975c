@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2e0e41_24b14461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-19T12:13:24Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "2e93f9468300c11009714cb8dda691f3f968975c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf015c8_310046f7",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-19T12:13:24Z",
+      "side": 1,
+      "message": "Nit: I think you could pass the \"next\" label as an argument to both IncrementalWriteBarrierMinor and IncrementalWriteBarrierMajor. Then you don\u0027t need to define that label in each methods.",
+      "revId": "2e93f9468300c11009714cb8dda691f3f968975c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
