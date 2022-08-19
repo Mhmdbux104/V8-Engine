@@ -22,6 +22,30 @@
       },
       "revId": "da5c9926d8e4874b58d900b127732726d49463a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06be9a8d_cbfdf2bc",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-19T09:03:51Z",
+      "side": 0,
+      "message": "The call is already a Nop (since it became `V8_DEPRECATE_SOON`). All of this should still be considered an experimental API, so I think just removing it is ok. I\u0027ve updated all places in Chromium/pdfium that use this API.",
+      "parentUuid": "b496e5e8_bcdc1838",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "da5c9926d8e4874b58d900b127732726d49463a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
