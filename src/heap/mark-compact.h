@@ -363,10 +363,14 @@ class CollectorBase {
   virtual void Finish() = 0;
 
   bool IsMajorMC();
+  bool IsMarkingIncrementally() { return is_marking_incrementally; }
+  void SetIsMarkingIncrementally() { is_marking_incrementally = true; }
+  void ClearIsMarkingIncrementally() { is_marking_incrementally = false; }
 
  private:
   std::vector<Page*> new_space_evacuation_pages_;
   std::vector<LargePage*> promoted_large_pages_;
+  bool is_marking_incrementally{false};
 
  protected:
   Heap* heap_;
