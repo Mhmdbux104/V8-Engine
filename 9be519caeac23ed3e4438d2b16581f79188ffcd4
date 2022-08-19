@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47c3d96_9f307916",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T07:57:27Z",
+      "side": 1,
+      "message": "Pages were never shared (even if completely empty) across spaces. So, there\u0027s no type confusion across spaces.\n\nGiven that \n(a) we should assume that GC is not buggy, and\n(b) we already have types with vtable in most spaces,\nI don\u0027t think it\u0027s worth the trade off at this point, especially with shared cages that put a virtual memory constraint on the GC. \n\nLet\u0027s rephrase this paragraph a bit.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "9be519caeac23ed3e4438d2b16581f79188ffcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64a486e_9b13fa48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T07:57:27Z",
+      "side": 1,
+      "message": "Great data!",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "9be519caeac23ed3e4438d2b16581f79188ffcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc1df7e_3aa6c140",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T07:57:27Z",
+      "side": 1,
+      "message": "Let\u0027s add chromium:1352649 as well.",
+      "revId": "9be519caeac23ed3e4438d2b16581f79188ffcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbad2b2_a14a027d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T07:57:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9be519caeac23ed3e4438d2b16581f79188ffcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
