@@ -364,29 +364,47 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Branch(object_is_young, true_label, false_label);
   }
 
-  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                               SaveFPRegsMode fp_mode) {
-    Label call_incremental_wb(this), next(this);
+  void IncrementalWriteBarrierMinorChecks(TNode<IntPtrT> value,
+                                          Label* true_label,
+                                          Label* false_label) {
+    // If value is not in young generation, we bail out.
+    // Else, we additionally need to pass major checks.
+    InYoungGeneration(value, true_label, false_label);
+  }
 
-    // No write barrier for minor incremental marking.
-    GotoIf(IsMinorMarking(), &next);
-
+  void IncrementalWriteBarrierMajorChecks(TNode<IntPtrT> value,
+                                          Label* true_label,
+                                          Label* false_label) {
     // There are two cases we need to call incremental write barrier.
     // 1) value_is_white
-    GotoIf(IsWhite(value), &call_incremental_wb);
+    GotoIf(IsWhite(value), true_label);
 
     // 2) is_compacting && value_in_EC && obj_isnt_skip
     // is_compacting = true when is_marking = true
     GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
-              &next);
+              false_label);
 
     {
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
       Branch(
           IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
-          &next, &call_incremental_wb);
+          false_label, true_label);
     }
+  }
+
+  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
+                               SaveFPRegsMode fp_mode) {
+    Label call_incremental_wb(this), is_minor(this), is_major(this), next(this);
+
+    Branch(IsMinorMarking(), &is_minor, &is_major);
+
+    BIND(&is_minor);
+    IncrementalWriteBarrierMinorChecks(value, &is_major, &next);
+
+    BIND(&is_major);
+    IncrementalWriteBarrierMajorChecks(value, &call_incremental_wb, &next);
+
     BIND(&call_incremental_wb);
     {
       TNode<ExternalReference> function = ExternalConstant(
