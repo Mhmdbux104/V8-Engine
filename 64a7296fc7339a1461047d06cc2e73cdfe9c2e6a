@@ -34,6 +34,24 @@
       "parentUuid": "58fd50fe_1b700e2c",
       "revId": "64a7296fc7339a1461047d06cc2e73cdfe9c2e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7023c82_0bf2f569",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-19T10:29:47Z",
+      "side": 1,
+      "message": "Ah, I see. But I guess we don\u0027t want the evacuation page flag checks right now in minor incremental marking. I would prefer if we have that IsWhite() check in IncrementalWriteBarrierMinorChecks as well.\n\nWe could even duplicate call_incremental_wb for each minor and marking. That way we could invoke different C++ methods and don\u0027t have to branch in there again.",
+      "parentUuid": "3c205868_e8c664ee",
+      "revId": "64a7296fc7339a1461047d06cc2e73cdfe9c2e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
