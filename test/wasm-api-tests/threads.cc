@@ -4,6 +4,10 @@
 
 #include "test/wasm-api-tests/wasm-api-test.h"
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/common/code-memory-access.h"
+#endif
+
 #include <mutex>
 #include <thread>
 
@@ -26,6 +30,7 @@ own<Trap> Callback(void* env, const Val args[], Val results[]) {
 }
 
 void Main(Engine* engine, Shared<Module>* shared, std::mutex* mutex, int id) {
+  v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   own<Store> store = Store::make(engine);
   own<Module> module = Module::obtain(store.get(), shared);
   EXPECT_NE(nullptr, module.get());

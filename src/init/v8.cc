@@ -257,6 +257,7 @@ void V8::Initialize() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   base::MemoryProtectionKey::InitializeMemoryProtectionKeySupport();
   RwxMemoryWriteScope::InitializeMemoryProtectionKey();
+  RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
 #endif
 
 #if V8_ENABLE_WEBASSEMBLY

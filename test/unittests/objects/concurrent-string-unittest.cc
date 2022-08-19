@@ -78,6 +78,7 @@ class ConcurrentStringThread final : public v8::base::Thread {
         chars_(chars) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
     local_isolate.heap()->AttachPersistentHandles(std::move(ph_));
     UnparkedScope unparked_scope(local_isolate.heap());

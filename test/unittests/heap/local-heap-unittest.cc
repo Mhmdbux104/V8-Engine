@@ -52,6 +52,7 @@ class BackgroundThread final : public v8::base::Thread {
         heap_(heap) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     CHECK_NULL(LocalHeap::Current());
     {
       LocalHeap lh(heap_, ThreadKind::kBackground);
@@ -129,6 +130,7 @@ class BackgroundThreadForGCEpilogue final : public v8::base::Thread {
         epilogue_(epilogue) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalHeap lh(heap_, ThreadKind::kBackground);
     base::Optional<UnparkedScope> unparked_scope;
     if (!parked_) {
