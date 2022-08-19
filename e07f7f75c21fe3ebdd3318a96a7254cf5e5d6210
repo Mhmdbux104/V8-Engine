@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a68e07_5b1129f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-19T15:59:16Z",
+      "side": 1,
+      "message": "The `ScanDigits` change lgtm, but the `ScanFraction` change looks incorrect.",
+      "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d00a9e_ec71a7c9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-19T15:59:16Z",
+      "side": 1,
+      "message": "`parsed-\u003ewhole_seconds` can never been `kEmpty` since it\u0027s guarded by the if. What\u0027s this supposed to do?",
+      "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1086894c_3b72188f",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-19T15:59:16Z",
+      "side": 1,
+      "message": "How does this actually parse very large numbers as Infinity? INT32_MAX is exactly representable in doubles.",
+      "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
