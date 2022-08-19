@@ -22,6 +22,30 @@
       },
       "revId": "65034fdf545d2f937dd05f1aa535c39ba21ccac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef180ce_fbdfb80f",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-19T08:58:03Z",
+      "side": 0,
+      "message": "I\u0027d consider this for a followup. I guess the only benefit now is that it allows the code to be uniform across cage/non-cage configurations.\n\nKeeping a cache of some committed pages sgtm",
+      "parentUuid": "58e27457_24335cb7",
+      "range": {
+        "startLine": 202,
+        "startChar": 32,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "65034fdf545d2f937dd05f1aa535c39ba21ccac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
