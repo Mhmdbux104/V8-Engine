@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5bb6e9_8f61bf22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-19T13:18:10Z",
+      "side": 1,
+      "message": "Hi Clemens, this is a back-port to beta, PTAL.",
+      "revId": "40864907c29ddb32ce3b790574c5f131dfe59949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
