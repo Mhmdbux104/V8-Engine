@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3518bb4_51fce772",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-08-19T10:13:19Z",
+      "side": 1,
+      "message": "Yes, it should be \"mips64el\".\nGcc and clang on mips64 seem to always ignore -ffp-contract.\nBut we still think it is necessary to reserve mips64 and mips64el here.",
+      "parentUuid": "79001fdc_687c287c",
+      "range": {
+        "startLine": 385,
+        "startChar": 55,
+        "endLine": 385,
+        "endChar": 63
+      },
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "567084f4_04d6f6cd",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-18T12:14:20Z",
       "side": 1,
       "message": "Some indentation is off here now. What was changed here? Did git cl format change the whole file? Can it maybe be put back into previous state and please outline what has changed.\n\nAnother option to ease review is to format this file in a separate CL, before this CL.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f14f6f6_2165a85a",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-08-19T10:13:19Z",
+      "side": 1,
+      "message": "I just deleted the \"mipsel\" in this file, other modifications were made by git cl format.",
+      "parentUuid": "567084f4_04d6f6cd",
       "range": {
         "startLine": 93,
         "startChar": 4,
