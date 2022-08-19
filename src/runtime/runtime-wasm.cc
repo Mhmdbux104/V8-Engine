@@ -738,7 +738,7 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
     DCHECK_EQ(length_in_bytes / element_size, length);
     if (!base::IsInBounds<uint32_t>(
             offset, length_in_bytes,
-            instance->data_segment_sizes()[segment_index])) {
+            instance->data_segment_sizes().get(segment_index))) {
       return ThrowWasmError(isolate,
                             MessageTemplate::kWasmTrapDataSegmentOutOfBounds);
     }
@@ -750,7 +750,7 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
         &instance->module()->elem_segments[segment_index];
     if (!base::IsInBounds<size_t>(
             offset, length,
-            instance->dropped_elem_segments()[segment_index]
+            instance->dropped_elem_segments().get(segment_index)
                 ? 0
                 : elem_segment->entries.size())) {
       return ThrowWasmError(
