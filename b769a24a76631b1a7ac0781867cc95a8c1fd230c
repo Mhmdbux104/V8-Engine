@@ -300,6 +300,24 @@
       "parentUuid": "ce8cac53_d0541f8b",
       "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3e279c_54fab735",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-19T07:59:33Z",
+      "side": 1,
+      "message": "Sounds good to me. While it\u0027s definitely unfortunate, I guess it could also be a good thing that we have the simpler solution first for correctness and optimize later with a concrete workload.",
+      "parentUuid": "4c0dfafb_264e7570",
+      "revId": "b769a24a76631b1a7ac0781867cc95a8c1fd230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
