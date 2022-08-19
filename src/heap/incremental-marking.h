@@ -156,6 +156,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // Performs incremental marking step for unit tests.
   void AdvanceForTesting(double max_step_size_in_ms);
 
+  // TODO(v8:13012): Implement in root marking on MinorMC soft limit CL.
+  bool is_minor() { return false; }
+
  private:
   class IncrementalMarkingRootMarkingVisitor;
 
