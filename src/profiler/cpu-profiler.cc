@@ -39,6 +39,10 @@ class CpuSampler : public sampler::Sampler {
         perThreadData_(isolate->FindPerThreadDataForThisThread()) {}
 
   void SampleStack(const v8::RegisterState& regs) override {
+    {
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "For Singnal resetting PKU.");
+    }
     Isolate* isolate = reinterpret_cast<Isolate*>(this->isolate());
     if (isolate->was_locker_ever_used() &&
         (!isolate->thread_manager()->IsLockedByThread(

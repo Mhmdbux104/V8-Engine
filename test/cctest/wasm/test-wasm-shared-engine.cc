@@ -89,6 +89,7 @@ class SharedEngineThread : public v8::base::Thread {
       : Thread(Options("SharedEngineThread")), callback_(callback) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     SharedEngineIsolate isolate;
     callback_(&isolate);
   }

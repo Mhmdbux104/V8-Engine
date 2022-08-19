@@ -110,6 +110,7 @@ class IsolateAllocatingThread final : public v8::base::Thread {
       : v8::base::Thread(base::Thread::Options("IsolateAllocatingThread")) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     std::vector<v8::Isolate*> isolates;
     v8::Isolate::CreateParams create_params;
     create_params.array_buffer_allocator = CcTest::array_buffer_allocator();

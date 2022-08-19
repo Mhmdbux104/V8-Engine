@@ -12,6 +12,10 @@
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/common/code-memory-access.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -151,6 +155,7 @@ class V8_EXPORT_PRIVATE CancelableTask : public Cancelable,
 
   // Task overrides.
   void Run() final {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     if (TryRun()) {
       RunInternal();
     }

@@ -35,6 +35,7 @@ class ParkedThread final : public v8::base::Thread {
         mutex_(mutex) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalHeap local_heap(heap_, ThreadKind::kBackground);
 
     if (mutex_) {
@@ -92,6 +93,7 @@ class RunningThread final : public v8::base::Thread {
         counter_(counter) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalHeap local_heap(heap_, ThreadKind::kBackground);
     UnparkedScope unparked_scope(&local_heap);
 

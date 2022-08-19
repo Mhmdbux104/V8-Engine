@@ -71,6 +71,7 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryJob : public JobTask {
   UnmapFreeMemoryJob& operator=(const UnmapFreeMemoryJob&) = delete;
 
   void Run(JobDelegate* delegate) override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     if (delegate->IsJoiningThread()) {
       TRACE_GC(tracer_, GCTracer::Scope::UNMAPPER);
       RunImpl(delegate);
@@ -738,6 +739,14 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
                 code_area, area_size,
                 jitless ? PageAllocator::kReadWrite
                         : MemoryChunk::GetCodeModificationPermission())) {
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+          if (!jitless && RwxMemoryWriteScope::IsSupported()) {
+            base::AddressRegion region(code_area, area_size);
+            base::MemoryProtectionKey::SetPermissionsAndKey(
+                code_page_allocator_, region, PageAllocator::kReadWriteExecute,
+                RwxMemoryWriteScope::memory_protection_key());
+          }
+#endif
           // Create the post-code guard page.
           if (vm->SetPermissions(post_guard_page, page_size,
                                  PageAllocator::kNoAccess)) {

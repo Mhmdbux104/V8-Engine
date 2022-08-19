@@ -1032,6 +1032,10 @@ class Ticker : public sampler::Sampler {
   }
 
   void SampleStack(const v8::RegisterState& state) override {
+    {
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "For Singnal resetting PKU.");
+    }
     if (!profiler_) return;
     Isolate* isolate = reinterpret_cast<Isolate*>(this->isolate());
     if (isolate->was_locker_ever_used() &&

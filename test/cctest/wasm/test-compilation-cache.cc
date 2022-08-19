@@ -239,6 +239,7 @@ void TestModuleSharingBetweenIsolates() {
           register_module_(std::move(register_module)) {}
 
     void Run() override {
+      RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
       v8::Isolate::CreateParams isolate_create_params;
       auto* ab_allocator = v8::ArrayBuffer::Allocator::NewDefaultAllocator();
       isolate_create_params.array_buffer_allocator = ab_allocator;

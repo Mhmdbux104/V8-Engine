@@ -50,6 +50,7 @@ class LockingThread final : public v8::base::Thread {
         sema_execute_complete_(sema_execute_complete) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate_);
     Isolate* isolate = client_isolate_wrapper.isolate();
 

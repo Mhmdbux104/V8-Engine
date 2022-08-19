@@ -37,6 +37,7 @@ class LazyCompileDispatcher::JobTask : public v8::JobTask {
       : lazy_compile_dispatcher_(lazy_compile_dispatcher) {}
 
   void Run(JobDelegate* delegate) final {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     lazy_compile_dispatcher_->DoBackgroundWork(delegate);
   }
 
