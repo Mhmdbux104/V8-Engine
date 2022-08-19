@@ -51,6 +51,24 @@
       "parentUuid": "97444037_3365cb37",
       "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288b1b70_1dc7cb05",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-19T11:45:47Z",
+      "side": 1,
+      "message": "If you don\u0027t have any immediate concerns, that SGTM",
+      "parentUuid": "78eaebe7_641f4add",
+      "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
