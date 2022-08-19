@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161ce32d_e3e1f179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:58:18Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7e7d82_634f4ed9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:58:18Z",
+      "side": 1,
+      "message": "Here and in line 1067, please spell out the types, they are not obvious.",
+      "range": {
+        "startLine": 1065,
+        "startChar": 6,
+        "endLine": 1065,
+        "endChar": 10
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1179cf1e_d35266ec",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:58:18Z",
+      "side": 1,
+      "message": "`std::map` here was chosen in accordance with the advice given at https://chromium.googlesource.com/chromium/src/base/+/master/containers/#Map-and-set-selection . I don\u0027t feel strongly about changing it, but that linked reference says quite clearly that we should only change it when there is a concrete reason to do so, not just by default.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 7,
+        "endLine": 1322,
+        "endChar": 20
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9e8c66_a9cf43c6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:58:18Z",
+      "side": 1,
+      "message": "Same here; although here it could be argued that the expected number of entries is significantly larger than in a single `TransitiveTypeFeedbackProcessor` instance, so an `unordered_map` could make more sense. The number of lookups will be relatively small though (typically no more than a handful of times per entry).",
+      "range": {
+        "startLine": 480,
+        "startChar": 7,
+        "endLine": 480,
+        "endChar": 20
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
