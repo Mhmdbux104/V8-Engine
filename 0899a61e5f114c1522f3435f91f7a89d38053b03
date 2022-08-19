@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6bb268_d5d49579",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-19T11:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bf62c2_2d8698b8",
+      "range": {
+        "startLine": 1997,
+        "startChar": 5,
+        "endLine": 1997,
+        "endChar": 28
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecebf552_23aeca5d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19de389b_8a833eb7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-19T11:29:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecebf552_23aeca5d",
+      "range": {
+        "startLine": 1998,
+        "startChar": 5,
+        "endLine": 1998,
+        "endChar": 15
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dca8d0d_8672a88b",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-30T08:22:57Z",
       "side": 1,
       "message": "I think this is a good idea. +1",
+      "range": {
+        "startLine": 2341,
+        "startChar": 2,
+        "endLine": 2341,
+        "endChar": 65
+      },
+      "revId": "0899a61e5f114c1522f3435f91f7a89d38053b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948df1a3_93e99384",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-19T11:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dca8d0d_8672a88b",
       "range": {
         "startLine": 2341,
         "startChar": 2,
