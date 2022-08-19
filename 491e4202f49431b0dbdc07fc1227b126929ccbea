@@ -16,6 +16,23 @@
       "message": "lgtm!",
       "revId": "491e4202f49431b0dbdc07fc1227b126929ccbea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5e2755_f37d0869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-19T15:14:50Z",
+      "side": 1,
+      "message": "Switching out Jakob for Adam for src/execution/ OWNER stamp since Adam is OOO for a few weeks.",
+      "revId": "491e4202f49431b0dbdc07fc1227b126929ccbea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
