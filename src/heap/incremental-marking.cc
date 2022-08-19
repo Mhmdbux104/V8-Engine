@@ -453,7 +453,9 @@ void IncrementalMarking::UpdateMarkedBytesAfterScavenge(
 
 StepResult IncrementalMarking::EmbedderStep(double expected_duration_ms,
                                             double* duration_ms) {
-  if (!ShouldDoEmbedderStep()) {
+  DCHECK(IsMarking());
+  if (!heap_->local_embedder_heap_tracer()
+           ->SupportsIncrementalEmbedderSteps()) {
     *duration_ms = 0.0;
     return StepResult::kNoImmediateWork;
   }
@@ -648,11 +650,6 @@ void IncrementalMarking::MarkingComplete() {
     heap()->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Complete (normal).\n");
   }
-}
-
-bool IncrementalMarking::ShouldDoEmbedderStep() {
-  return state_ == MARKING && FLAG_incremental_marking_wrappers &&
-         heap_->local_embedder_heap_tracer()->InUse();
 }
 
 void IncrementalMarking::FastForwardSchedule() {
