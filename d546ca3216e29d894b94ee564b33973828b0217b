@@ -110,6 +110,30 @@
       },
       "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9737b911_63dbc78e",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-19T20:50:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f14f6f6_2165a85a",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "d546ca3216e29d894b94ee564b33973828b0217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
