@@ -16,6 +16,24 @@
       "message": "This should work as \u0026\u0026 has higher precedence than ||, but please add parentheses to make this more explicit.",
       "revId": "195da5ac8f673b2bf970006b033c45fe88b94167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecde4173_08873979",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-08-19T10:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f072d0_20a3f7b6",
+      "revId": "195da5ac8f673b2bf970006b033c45fe88b94167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
