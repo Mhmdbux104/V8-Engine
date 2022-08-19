@@ -16,6 +16,24 @@
       "message": "shouldn\u0027t this be call_incremental_wb instead of is_major?",
       "revId": "64a7296fc7339a1461047d06cc2e73cdfe9c2e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c205868_e8c664ee",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-19T10:24:43Z",
+      "side": 1,
+      "message": "I think we still need to do the GotoIf(IsWhite(value), true_label); check which is in IncrementalWriteBarrierMajorChecks.",
+      "parentUuid": "58fd50fe_1b700e2c",
+      "revId": "64a7296fc7339a1461047d06cc2e73cdfe9c2e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
