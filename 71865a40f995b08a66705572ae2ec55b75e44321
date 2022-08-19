@@ -33,6 +33,24 @@
       "message": "This pattern is used for other objects as well, but I am a little bit worried about negative performance implications due to using `std::function`.\nSo if you have any better idea to solve the `RecrodSlot` \"problem\", I am happy to hear about it.\ne.g. would it be feasible to move the `RecordSlot` definition to `heap-inl.h` instead of `mark-compact-inl.h`?",
       "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eaebe7_641f4add",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-19T11:23:05Z",
+      "side": 1,
+      "message": "With the scope above (MC_CLEAR_STRING_FORWARDING_TABLE) we should be able to measure this. So if this eventually becomes a bottleneck we can try devirtualizing this method. Wdyt?",
+      "parentUuid": "97444037_3365cb37",
+      "revId": "71865a40f995b08a66705572ae2ec55b75e44321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
