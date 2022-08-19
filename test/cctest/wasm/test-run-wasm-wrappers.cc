@@ -17,7 +17,7 @@ namespace test_run_wasm_wrappers {
 
 using testing::CompileAndInstantiateForTesting;
 
-#ifdef V8_TARGET_ARCH_X64
+#if (V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64)
 namespace {
 Handle<WasmInstanceObject> CompileModule(Zone* zone, Isolate* isolate,
                                          WasmModuleBuilder* builder) {
