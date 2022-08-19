@@ -4123,7 +4123,36 @@ class RepresentationSelector {
         }
         return;
       }
-
+      case IrOpcode::kDebugBreak:
+        return;
+      case IrOpcode::kWord32And:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kWord32);
+        return;
+      case IrOpcode::kWord32Equal:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kBit);
+        return;
+      case IrOpcode::kWord32Or:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kBit);
+        return;
+      case IrOpcode::kWord32Shr:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kWord32);
+        return;
+      case IrOpcode::kInt32Sub:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kWord32);
+        return;
+      case IrOpcode::kUint32LessThan:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kBit);
+        return;
+      case IrOpcode::kUint32LessThanOrEqual:
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kBit);
+        return;
       default:
         FATAL(
             "Representation inference: unsupported opcode %i (%s), node #%i\n.",

@@ -1063,6 +1063,11 @@ bool MapRef::CanInlineElementAccess() const {
       kind != BIGINT64_ELEMENTS) {
     return true;
   }
+  //  if (IsRabGsabTypedArrayElementsKind(kind) &&
+  //      kind != RAB_GSAB_BIGUINT64_ELEMENTS &&
+  //      kind != RAB_GSAB_BIGINT64_ELEMENTS) {
+  //    return true;
+  //  }
   return false;
 }
 
