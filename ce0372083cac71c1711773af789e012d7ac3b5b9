@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359b4524_01954b21",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "I will revert this.",
+      "parentUuid": "b758fcde_c70da552",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed301b9c_af85b3d0",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-08-18T17:12:47Z",
       "side": 1,
       "message": "DCHECK_NE",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 8
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ad5119_9e5ff015",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed301b9c_af85b3d0",
       "range": {
         "startLine": 172,
         "startChar": 2,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc32ff87_ad54b7d0",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Thanks for your reminder! I will do this.",
+      "parentUuid": "04e0dbce_c4696218",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 59
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13f5a00_08f4541f",
@@ -111,6 +177,24 @@
       "writtenOn": "2022-08-18T17:12:47Z",
       "side": 1,
       "message": "Spurious change.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf43383_92e3bda7",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Reverted.",
+      "parentUuid": "f13f5a00_08f4541f",
       "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9539676_413fc064",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "You said we should  import `unconditional PKU permission initialization into all task implementations that modify code pages`, IIUC, shall we remove this `if` check?",
+      "parentUuid": "27b403cf_2547a84a",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47345ccc_de67615d",
         "filename": "src/heap/heap.h",
         "patchSetId": 17
@@ -145,6 +247,24 @@
       "writtenOn": "2022-08-18T17:12:47Z",
       "side": 1,
       "message": "Ah, sorry. Since we are not making code page headers executable as for M1 we don\u0027t need this change. On the other hand the change in mark-compact.cc that you did earlier shouldn\u0027t be necessary too.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500a9853_0cd3b4fe",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Yes, thanks for your remider! I will revert it.",
+      "parentUuid": "47345ccc_de67615d",
       "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +282,24 @@
       "writtenOn": "2022-08-18T17:12:47Z",
       "side": 1,
       "message": "This call should go into those tasks on V8 side that access PKU-protected pages.\n\nLet\u0027s try to avoid modifying the library code if possible.",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0b80ff_f4921bc2",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Reverted",
+      "parentUuid": "9363d423_a41dafb6",
       "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

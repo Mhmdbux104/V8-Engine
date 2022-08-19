@@ -193,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dd5049_7237e75b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4136,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Done, please see comment in `heap.h`",
+      "parentUuid": "25a3c393_cd78b44a",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43df1009_3882ff24",
@@ -290,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "889a4780_53175def",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Thanks for your clarify, I got it! I will try to find all tasks which modify code pages.",
+      "parentUuid": "5ae3ca67_8eec70dc",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b3f94d_0d115b7d",
         "filename": "src/libplatform/default-worker-threads-task-runner.cc",
         "patchSetId": 15
@@ -301,6 +343,24 @@
       "writtenOn": "2022-08-17T10:52:53Z",
       "side": 1,
       "message": "Please introduce a function   `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bab8f8d_829ca1ad",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b3f94d_0d115b7d",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

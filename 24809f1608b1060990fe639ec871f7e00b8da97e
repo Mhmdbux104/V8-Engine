@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514024a1_c95b9efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Hi Igor, I add PKU permission reset for each tasks which really modify code pages, is it correct? If it make sense, I suppose we could set a macro \n for `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`, How does that sounds for you?",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd30bd0_3e57583f",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "This avoid `DCHECK` failed in main thread.",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 59
+      },
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a1e4ae_3cc74154",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "Yes, it\u0027s not a issue now, we just use `pkey_api_initialized` in DEBUG-only to track whether PKU APIs were initialized only once per process.",
+      "parentUuid": "2187cafb_fcc1de5c",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57af2b22_e53fc560",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Is this comment still relevant?",
       "parentUuid": "57af2b22_e53fc560",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "d6760c5a2639fab41130fdf1e628dcc17ad0c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517f4ec4_290d25e9",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "It\u0027s not relevant, because we don\u0027t initialize PKU in `NewDefaultPlatform` now.",
+      "parentUuid": "69d62c92_34d2fa0f",
       "range": {
         "startLine": 244,
         "startChar": 2,

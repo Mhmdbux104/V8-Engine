@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355c3855_838c32bd",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-19T16:19:33Z",
+      "side": 1,
+      "message": "We can\u0027t include this `.h` here, because it violate presubmit rules, I try to do this just like you told me in `libsample`, but I didn\u0027t find a better place to invoke `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
