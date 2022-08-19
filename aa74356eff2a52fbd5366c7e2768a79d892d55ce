@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9777fed_1a948338",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-19T14:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7e7d82_634f4ed9",
+      "range": {
+        "startLine": 1065,
+        "startChar": 6,
+        "endLine": 1065,
+        "endChar": 10
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1179cf1e_d35266ec",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ee9f76_333a5c78",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-19T14:03:29Z",
+      "side": 1,
+      "message": "That link is interesting, thanks, I was not aware of that advice. I kept the unordered_map now for the map in the WasmModule, which is expected to be big (hence unordered_map has smaller memory footprint and better performance), and switched to std::map and std::set for temporary data structures where this is not clear.",
+      "parentUuid": "1179cf1e_d35266ec",
+      "range": {
+        "startLine": 1322,
+        "startChar": 7,
+        "endLine": 1322,
+        "endChar": 20
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c9e8c66_a9cf43c6",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-19T09:58:18Z",
       "side": 1,
       "message": "Same here; although here it could be argued that the expected number of entries is significantly larger than in a single `TransitiveTypeFeedbackProcessor` instance, so an `unordered_map` could make more sense. The number of lookups will be relatively small though (typically no more than a handful of times per entry).",
+      "range": {
+        "startLine": 480,
+        "startChar": 7,
+        "endLine": 480,
+        "endChar": 20
+      },
+      "revId": "aa74356eff2a52fbd5366c7e2768a79d892d55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f97de9_9f93da22",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-19T14:03:29Z",
+      "side": 1,
+      "message": "This is actually exactly the same datastructure as above. The TransitiveTypeFeedbackProcessor just keeps a reference to this data structure.",
+      "parentUuid": "7c9e8c66_a9cf43c6",
       "range": {
         "startLine": 480,
         "startChar": 7,
