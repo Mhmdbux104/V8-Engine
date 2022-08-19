@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b496e5e8_bcdc1838",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T08:59:08Z",
+      "side": 0,
+      "message": "Strictly speaking, we\u0027d have to go throuhg `V8_DEPRECATE()` and delete after next branch.\n\nSince upgrading only requires the embedder to drop the call as a whole, I think this is fine here. Alternatively, you can go through deprecation and make the call a nop.",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "da5c9926d8e4874b58d900b127732726d49463a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
