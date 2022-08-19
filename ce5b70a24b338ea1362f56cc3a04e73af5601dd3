@@ -33,6 +33,24 @@
       "message": "That\u0027s great and exactly what I had in mind!\nOne question remains: Should we have this only in DEBUG builds? Tobias wdyt?",
       "revId": "ce5b70a24b338ea1362f56cc3a04e73af5601dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373caf55_9d89e9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536964
+      },
+      "writtenOn": "2022-08-19T09:13:06Z",
+      "side": 1,
+      "message": "I think make it only in debug builds is a good idea.",
+      "parentUuid": "5cc1bba6_9c9dd48b",
+      "revId": "ce5b70a24b338ea1362f56cc3a04e73af5601dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
