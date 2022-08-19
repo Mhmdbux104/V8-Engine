@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd40f3f_1ab1e596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T15:56:53Z",
+      "side": 1,
+      "message": "ptal, I think this is what embedders using EmbedderHeapTracer may need",
+      "revId": "115116d4a3c2a8350efc158207162bf58bf6be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a028f694_69a89ede",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-19T15:56:53Z",
+      "side": 1,
+      "message": "I was considering passing these in as parameters as well over the API.\n\nThe problem really is that I think we still want the runtime flags. So you can end up in a situation where the embedder specifies e.g. kAtomic at compile time as constraint and the runtime flags specify --cppheap-concurrent-marking for which the compile-time flag would win which may be confusing.",
+      "range": {
+        "startLine": 484,
+        "startChar": 23,
+        "endLine": 484,
+        "endChar": 30
+      },
+      "revId": "115116d4a3c2a8350efc158207162bf58bf6be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
