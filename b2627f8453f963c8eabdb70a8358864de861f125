@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2233ee3_74a882b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:42:27Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "b2627f8453f963c8eabdb70a8358864de861f125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b957a7e9_ae9b2a55",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-19T09:42:27Z",
+      "side": 1,
+      "message": "nit: it\u0027s better to put your username, so anyone finding the TODO knows who to ask for more context.",
+      "range": {
+        "startLine": 473,
+        "startChar": 10,
+        "endLine": 473,
+        "endChar": 14
+      },
+      "revId": "b2627f8453f963c8eabdb70a8358864de861f125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
