@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3f0a01_e7a22862",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4992,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-20T09:30:26Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "999da8e4_a27b4f09",
+      "revId": "81d3aed6741f783b6bcb631b80bd0a84830ed331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b73b82_6cd4f7d7",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-16T05:36:24Z",
       "side": 1,
       "message": "nit: please use a unique_ptr instead.",
+      "revId": "81d3aed6741f783b6bcb631b80bd0a84830ed331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981befc3_c13552fd",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-08-20T09:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b73b82_6cd4f7d7",
       "revId": "81d3aed6741f783b6bcb631b80bd0a84830ed331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
