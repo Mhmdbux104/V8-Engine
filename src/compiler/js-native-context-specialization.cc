@@ -1,35 +1,48 @@
-// Copyright 2015 the V8 project authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
 
-#include "src/compiler/js-native-context-specialization.h"
+#include "
+/api/api-inl.h"
+#include "
+/base/optional.h"
+#include "
+/builtins/accessors.h"
+#include "
+/codegen/code-factory.h"
+#include "
+/codegen/string-constants.h"
+#include "
+/compiler/access-.h"
+#include "
+/compiler/access-info.h"
+#include "
+/compiler/allocation--inl.h"
+#include "
+/compiler/allocation-.h"
+#include "
+/compiler/compilation-dependencies.h"
+#include "
+/compiler/js-graph.h"
+#include "
+/compiler/js-operator.h"
+#include "
+/compiler/linkage.h"
+#include "
+/compiler/map-inference.h"
+#include "
+/compiler/node-matchers.h"
+#include "
+/compiler/property-access-.h"
+#include "
+/compiler/type-cache.h"
+#include "
+/execution/isolate-inl.h"
+#include "
+/objects/feedback-vector.h"
+#include "
+/objects/field-index-inl.h"
+#include "
+/objects/heap-number.h"
 
-#include "src/api/api-inl.h"
-#include "src/base/optional.h"
-#include "src/builtins/accessors.h"
-#include "src/codegen/code-factory.h"
-#include "src/codegen/string-constants.h"
-#include "src/compiler/access-builder.h"
-#include "src/compiler/access-info.h"
-#include "src/compiler/allocation-builder-inl.h"
-#include "src/compiler/allocation-builder.h"
-#include "src/compiler/compilation-dependencies.h"
-#include "src/compiler/js-graph.h"
-#include "src/compiler/js-operator.h"
-#include "src/compiler/linkage.h"
-#include "src/compiler/map-inference.h"
-#include "src/compiler/node-matchers.h"
-#include "src/compiler/property-access-builder.h"
-#include "src/compiler/type-cache.h"
-#include "src/execution/isolate-inl.h"
-#include "src/objects/feedback-vector.h"
-#include "src/objects/field-index-inl.h"
-#include "src/objects/heap-number.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/templates.h"
 
-namespace v8 {
 namespace internal {
 namespace compiler {
 
@@ -76,7 +89,6 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
       return ReduceJSAsyncFunctionReject(node);
     case IrOpcode::kJSAsyncFunctionResolve:
       return ReduceJSAsyncFunctionResolve(node);
-    case IrOpcode::kJSGetSuperConstructor:
       return ReduceJSGetSuperConstructor(node);
     case IrOpcode::kJSInstanceOf:
       return ReduceJSInstanceOf(node);
