@@ -33,6 +33,24 @@
       "message": "LGTM. There are probably strategies to avoid the quadratic complexity and still detect all potential interferences, like doing a binary search of the nearest offsets (they are already sorted afaik), or representing the spill slots as bitvectors and doing a bitwise \u0026. But I don\u0027t insist on implementing them, your solution is simpler and should cover most cases already.",
       "revId": "66f5327da00fa7405b8fb2a6871cf650480c70d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179772ef_fdb4adb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-22T12:04:15Z",
+      "side": 1,
+      "message": "Ack, we could do better, but I think the simpler version serves the purpose.",
+      "parentUuid": "a04ed345_6138cd48",
+      "revId": "66f5327da00fa7405b8fb2a6871cf650480c70d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
