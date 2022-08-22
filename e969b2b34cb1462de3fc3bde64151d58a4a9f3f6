@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10e1a3b9_60453358",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-22T13:38:53Z",
+      "side": 1,
+      "message": "Look for existing tests in test/inspector/debugger/ (e.g. grep for `addTable` there) to find inspiration for new tests. For manual testing, just define a module with a table (pro tip: `\u003cscript src\u003d\"test/mjsunit/wasm/wasm-module-builder.js\"\u003e\u003c/script\u003e` works in a HTML file), set a breakpoint, run until that breakpoint, and inspect the table.\n\nI think we want to be very permissive here and allow inspection of anything. So `for_js \u003d true` isn\u0027t a good fit; instead we\u0027ll want essentially the `case wasm::kRefNull` of `WasmValueObject::New` above, probably pulled out into a shared helper. I\u0027m not sure whether more adaptations are necessary to account for tables holding values that aren\u0027t funcref or externref.\n\nFeel free to do all that in a separate follow-up CL (and keep what you have for now, maybe with a `TODO(mliedtke): Allow inspecting non-JS-exportable elements.` or similar).",
+      "parentUuid": "66a4c18e_f15efe69",
+      "revId": "e969b2b34cb1462de3fc3bde64151d58a4a9f3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6e5f4a8_4a5a5026",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 5

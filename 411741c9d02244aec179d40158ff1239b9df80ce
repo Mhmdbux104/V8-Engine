@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96432f41_4f8b2ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-22T13:38:53Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "411741c9d02244aec179d40158ff1239b9df80ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438036ae_14a5eb30",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-22T13:38:53Z",
+      "side": 1,
+      "message": "Seeing how often you need these comments now is an indicator that we should introduce an enum instead of using bools, so we can write `kForJs` and `kForWasm` (or similar; would it help to be able to express all four combinations of {to,from}{js,wasm}?). I\u0027m fine with doing that as a follow-up cleanup, if you don\u0027t want to touch everything in this CL yet again.",
+      "range": {
+        "startLine": 454,
+        "startChar": 60,
+        "endLine": 454,
+        "endChar": 70
+      },
+      "revId": "411741c9d02244aec179d40158ff1239b9df80ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

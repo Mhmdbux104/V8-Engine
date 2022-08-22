@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33f949ce_f7640486",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-22T13:38:53Z",
+      "side": 1,
+      "message": "OK, fine, keep it as-is until FLAG_wasm_gc_js_interop becomes the default, then this problem should disappear. Maybe add a comment (roughly \"... can happen because this function is also used for checking objects not coming from JS\").",
+      "parentUuid": "4ec673d5_f271c550",
+      "range": {
+        "startLine": 2357,
+        "startChar": 35,
+        "endLine": 2358,
+        "endChar": 37
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16db5535_5c839360",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 3
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "While I think it does add some verbosity, I also noticed some places where maybe the default value wasn\u0027t the intended one, so probably safer to make it explicit.",
       "parentUuid": "16db5535_5c839360",
+      "range": {
+        "startLine": 201,
+        "startChar": 47,
+        "endLine": 201,
+        "endChar": 55
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7003dc8e_57be1737",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-22T13:38:53Z",
+      "side": 1,
+      "message": "Yes, that safety is the point.",
+      "parentUuid": "5597dbf1_3605bf71",
       "range": {
         "startLine": 201,
         "startChar": 47,
