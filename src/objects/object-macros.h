@@ -434,6 +434,77 @@
     Object::WriteExternalPointerField<tag>(offset, isolate, the_value);     \
   }
 
+// Declares accessors for "unredirected" callbacks which are stored in
+// redirected form. See ExternalReference::Redirect() and
+// ExternalReference::UnwrapRedirection() for details.
+#define DECL_UNREDIRECTED_EXTERNAL_POINTER_ACCESSORS(name, type) \
+  DECL_EXTERNAL_POINTER_ACCESSORS(name, type)                    \
+  inline void init_##name##_redirection(i::Isolate* isolate);    \
+  inline void remove_##name##_redirection(i::Isolate* isolate);
+
+// Defines accessors for "unredirected" callbacks which are stored in
+// redirected form as |redirected_accessor_name|.
+// See ExternalReference::Redirect() and ExternalReference::UnwrapRedirection()
+// for details.
+#define UNREDIRECTED_EXTERNAL_POINTER_ACCESSORS(                            \
+    holder, name, type, redirected_accessor_name, external_reference_type)  \
+  type holder::name() const {                                               \
+    i::Isolate* isolate_for_sandbox = GetIsolateForSandbox(*this);          \
+    return holder::name(isolate_for_sandbox);                               \
+  }                                                                         \
+  type holder::name(i::Isolate* isolate_for_sandbox) const {                \
+    type value = redirected_accessor_name(isolate_for_sandbox);             \
+    if (!USE_SIMULATOR_BOOL) {                                              \
+      return value;                                                         \
+    }                                                                       \
+    /* This is a workaround for MSVC error C2440 not allowing  */           \
+    /* reinterpret casts to the same type. */                               \
+    struct C2440 {};                                                        \
+    Address result =                                                        \
+        reinterpret_cast<Address>(reinterpret_cast<C2440*>(value));         \
+    if (result == kNullAddress) {                                           \
+      return kNullAddress;                                                  \
+    }                                                                       \
+    result = ExternalReference::UnwrapRedirection(result);                  \
+    return reinterpret_cast<type>(reinterpret_cast<C2440*>(result));        \
+  }                                                                         \
+  void holder::init_##name(i::Isolate* isolate, type initial_value) {       \
+    init_##redirected_accessor_name(isolate, initial_value);                \
+    if (USE_SIMULATOR_BOOL) {                                               \
+      init_##name##_redirection(isolate);                                   \
+    }                                                                       \
+  }                                                                         \
+  void holder::set_##name(i::Isolate* isolate, type value) {                \
+    set_##redirected_accessor_name(isolate, value);                         \
+    if (USE_SIMULATOR_BOOL) {                                               \
+      init_##name##_redirection(isolate);                                   \
+    }                                                                       \
+  }                                                                         \
+  void holder::init_##name##_redirection(i::Isolate* isolate) {             \
+    CHECK(USE_SIMULATOR_BOOL);                                              \
+    /* This is a workaround for MSVC error C2440 not allowing  */           \
+    /* reinterpret casts to the same type. */                               \
+    struct C2440 {};                                                        \
+    Address value = reinterpret_cast<Address>(                              \
+        reinterpret_cast<C2440*>(redirected_accessor_name(isolate)));       \
+    if (value == kNullAddress) {                                            \
+      return;                                                               \
+    }                                                                       \
+    value = ExternalReference::Redirect(value, external_reference_type);    \
+    set_##redirected_accessor_name(                                         \
+        isolate, reinterpret_cast<type>(reinterpret_cast<C2440*>(value)));  \
+  }                                                                         \
+  void holder::remove_##name##_redirection(i::Isolate* isolate) {           \
+    CHECK(USE_SIMULATOR_BOOL);                                              \
+    /* This is a workaround for MSVC error C2440 not allowing  */           \
+    /* reinterpret casts to the same type. */                               \
+    struct C2440 {};                                                        \
+    Address value =                                                         \
+        reinterpret_cast<Address>(reinterpret_cast<C2440*>(name(isolate))); \
+    set_##redirected_accessor_name(                                         \
+        isolate, reinterpret_cast<type>(reinterpret_cast<C2440*>(value)));  \
+  }
+
 #define BIT_FIELD_ACCESSORS2(holder, get_field, set_field, name, BitField) \
   typename BitField::FieldType holder::name() const {                      \
     return BitField::decode(get_field());                                  \
