@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/js-operator.h"
+#include "test/cctest/cctest.h"
 #include "test/cctest/compiler/node-observer-tester.h"
 #include "test/common/flag-utils.h"
 
