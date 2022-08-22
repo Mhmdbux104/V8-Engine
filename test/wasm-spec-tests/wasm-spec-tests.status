@@ -114,6 +114,9 @@
    'simd*': [SKIP],
 
    'func': ['variant == stress', SKIP],
+   'i64': ['variant == stress', SKIP],
+   'proposals/js-types/i64': ['variant == stress', SKIP],
+   'proposals/memory64/i64': ['variant == stress', SKIP],
 }],  # 'arch == riscv32'
 
 ['arch == ppc or arch == ppc64', {
@@ -169,8 +172,7 @@
 ##############################################################################
 # Skip tests that require a large amount of virtual address space (inside the
 # sandbox if that is enabled) if tsan is enabled.
-['tsan == True or variant == stress', {
-  # https://crbug.com/v8/13195
+['tsan == True', {
   'memory_copy': [SKIP],
 }],
 

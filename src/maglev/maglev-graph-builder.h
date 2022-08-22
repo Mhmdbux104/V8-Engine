@@ -53,17 +53,23 @@ class MaglevGraphBuilder {
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
-  ValueNode* GetArgument(int i) const;
   void BuildRegisterFrameInitialization();
   BasicBlock* EndPrologue();
 
   void BuildBody() {
     for (iterator_.Reset(); !iterator_.done(); iterator_.Advance()) {
       VisitSingleBytecode();
+      // TODO(v8:7700): Clean up after all bytecodes are supported.
+      if (found_unsupported_bytecode()) break;
     }
   }
 
   Graph* graph() const { return graph_; }
+
+  // TODO(v8:7700): Clean up after all bytecodes are supported.
+  bool found_unsupported_bytecode() const {
+    return found_unsupported_bytecode_;
+  }
 
  private:
   BasicBlock* CreateEmptyBlock(int offset, BasicBlock* predecessor) {
@@ -309,21 +315,15 @@ class MaglevGraphBuilder {
 #ifdef DEBUG
     // Check that the last parameters are kSlot and kVector.
     using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
-    int slot_index = call_builtin->InputCountWithoutContext();
+    int slot_index = call_builtin->num_args(Descriptor::HasContextParameter());
     int vector_index = slot_index + 1;
     DCHECK_EQ(slot_index, Descriptor::kSlot);
     // TODO(victorgomes): Rename all kFeedbackVector parameters in the builtins
     // to kVector.
     DCHECK_EQ(vector_index, Descriptor::kVector);
-    // Also check that the builtin does not allow var args.
-    DCHECK_EQ(Descriptor::kAllowVarArgs, false);
 #endif  // DEBUG
     return call_builtin;
   }
-
-  void BuildLoadGlobal(compiler::NameRef name,
-                       compiler::FeedbackSource& feedback_source,
-                       TypeofMode typeof_mode);
 
   CallRuntime* BuildCallRuntime(Runtime::FunctionId function_id,
                                 std::initializer_list<ValueNode*> inputs) {
@@ -604,11 +604,6 @@ class MaglevGraphBuilder {
     return GetFloat64(iterator_.GetRegisterOperand(operand_index));
   }
 
-  ValueNode* LoadFixedArrayElement(ValueNode* node, int index) {
-    return AddNewNode<LoadTaggedField>({node},
-                                       FixedArray::OffsetOfElementAt(index));
-  }
-
   template <typename NodeT>
   void SetAccumulator(NodeT* node) {
     // Accumulator stores are equivalent to stores to the virtual accumulator
@@ -727,9 +722,8 @@ class MaglevGraphBuilder {
   template <typename ControlNodeT, typename... Args>
   BasicBlock* CreateBlock(std::initializer_list<ValueNode*> control_inputs,
                           Args&&... args) {
-    ControlNode* control_node = CreateNewNode<ControlNodeT>(
-        control_inputs, std::forward<Args>(args)...);
-    current_block_->set_control_node(control_node);
+    current_block_->set_control_node(CreateNewNode<ControlNodeT>(
+        control_inputs, std::forward<Args>(args)...));
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
@@ -737,13 +731,6 @@ class MaglevGraphBuilder {
     graph()->Add(block);
     if (has_graph_labeller()) {
       graph_labeller()->RegisterBasicBlock(block);
-      if (FLAG_trace_maglev_graph_building) {
-        bool kSkipTargets = true;
-        std::cout << "  " << control_node << "  "
-                  << PrintNodeLabel(graph_labeller(), control_node) << ": "
-                  << PrintNode(graph_labeller(), control_node, kSkipTargets)
-                  << std::endl;
-      }
     }
     return block;
   }
@@ -924,7 +911,6 @@ class MaglevGraphBuilder {
   LocalIsolate* local_isolate() const { return local_isolate_; }
   Zone* zone() const { return compilation_unit_->zone(); }
   int parameter_count() const { return compilation_unit_->parameter_count(); }
-  int parameter_count_without_receiver() { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
   bool has_graph_labeller() const {
     return compilation_unit_->has_graph_labeller();
@@ -959,6 +945,12 @@ class MaglevGraphBuilder {
   MergePointInterpreterFrameState** merge_states_;
 
   InterpreterFrameState current_interpreter_frame_;
+
+  // Allow marking some bytecodes as unsupported during graph building, so that
+  // we can test maglev incrementally.
+  // TODO(v8:7700): Clean up after all bytecodes are supported.
+  bool found_unsupported_bytecode_ = false;
+  bool this_field_will_be_unused_once_all_bytecodes_are_supported_;
 
 #ifdef DEBUG
   std::unordered_set<Node*> new_nodes_;

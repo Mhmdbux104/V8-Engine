@@ -129,7 +129,6 @@ class MaglevGraphVerifier {
       case Opcode::kCreateFunctionContext:
       case Opcode::kCreateClosure:
       case Opcode::kFastCreateClosure:
-      case Opcode::kGeneratorRestoreRegister:
       case Opcode::kGetTemplateObject:
       case Opcode::kLogicalNot:
       case Opcode::kSetPendingMessage:
@@ -174,7 +173,6 @@ class MaglevGraphVerifier {
       case Opcode::kGenericLessThan:
       case Opcode::kGenericLessThanOrEqual:
       case Opcode::kGenericStrictEqual:
-      case Opcode::kGetIterator:
       case Opcode::kTaggedEqual:
       case Opcode::kTaggedNotEqual:
       case Opcode::kStoreGlobal:
@@ -260,7 +258,6 @@ class MaglevGraphVerifier {
       case Opcode::kCallWithSpread:
       case Opcode::kConstruct:
       case Opcode::kConstructWithSpread:
-      case Opcode::kGeneratorStore:
       case Opcode::kForInNext:
       case Opcode::kPhi:
         // All inputs should be tagged.
@@ -279,22 +276,9 @@ class MaglevGraphVerifier {
                             ValueRepresentation::kTagged);
           count--;
         }
-
-// {all_input_count} includes the feedback slot and vector.
-#ifdef DEBUG
-        int all_input_count = count + (call_builtin->has_feedback() ? 2 : 0);
-        if (descriptor.AllowVarArgs()) {
-          DCHECK_GE(all_input_count, descriptor.GetParameterCount());
-        } else {
-          DCHECK_EQ(all_input_count, descriptor.GetParameterCount());
-        }
-#endif
-        int i = 0;
-        // Check the rest of inputs.
-        for (; i < count; ++i) {
-          MachineType type = i < descriptor.GetParameterCount()
-                                 ? descriptor.GetParameterType(i)
-                                 : MachineType::AnyTagged();
+        // Check rest of the inputs.
+        for (int i = 0; i < count; ++i) {
+          MachineType type = descriptor.GetParameterType(i);
           CheckValueInputIs(call_builtin, i, ToValueRepresentation(type));
         }
         break;

@@ -338,9 +338,6 @@ struct IsValidExternalReferenceType<Result (Class::*)(Args...)> {
 FUNCTION_REFERENCE(write_barrier_marking_from_code_function,
                    WriteBarrier::MarkingFromCode)
 
-FUNCTION_REFERENCE(shared_barrier_from_code_function,
-                   WriteBarrier::SharedFromCode)
-
 FUNCTION_REFERENCE(insert_remembered_set_function,
                    Heap::InsertIntoRememberedSetFromCode)
 
@@ -498,11 +495,6 @@ ExternalReference ExternalReference::address_of_real_jslimit(Isolate* isolate) {
 ExternalReference ExternalReference::heap_is_marking_flag_address(
     Isolate* isolate) {
   return ExternalReference(isolate->heap()->IsMarkingFlagAddress());
-}
-
-ExternalReference ExternalReference::heap_is_minor_marking_flag_address(
-    Isolate* isolate) {
-  return ExternalReference(isolate->heap()->IsMinorMarkingFlagAddress());
 }
 
 ExternalReference ExternalReference::new_space_allocation_top_address(

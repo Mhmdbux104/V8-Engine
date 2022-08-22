@@ -132,23 +132,6 @@ void PushInput(MaglevCodeGenState* code_gen_state, const Input& input) {
   }
 }
 
-Register FromAnyToRegister(MaglevCodeGenState* code_gen_state, Register scratch,
-                           const Input& input) {
-  if (input.operand().IsConstant()) {
-    input.node()->LoadToRegister(code_gen_state, scratch);
-    return scratch;
-  }
-  const compiler::AllocatedOperand& operand =
-      compiler::AllocatedOperand::cast(input.operand());
-  if (operand.IsRegister()) {
-    return ToRegister(input);
-  } else {
-    DCHECK(operand.IsStackSlot());
-    __ movq(scratch, code_gen_state->ToMemOperand(input));
-    return scratch;
-  }
-}
-
 class SaveRegisterStateForCall {
  public:
   SaveRegisterStateForCall(MaglevCodeGenState* code_gen_state,
@@ -583,32 +566,28 @@ void PrintTargets(std::ostream& os, MaglevGraphLabeller* graph_labeller,
     const BasicBlockRef& target = node->Cast<Switch>()->targets()[i];
     os << " b" << graph_labeller->BlockId(target.block_ptr());
   }
-  if (node->Cast<Switch>()->has_fallthrough()) {
-    BasicBlock* fallthrough_target = node->Cast<Switch>()->fallthrough();
-    os << " b" << graph_labeller->BlockId(fallthrough_target);
-  }
+  BasicBlock* fallthrough_target = node->Cast<Switch>()->fallthrough();
+  os << " b" << graph_labeller->BlockId(fallthrough_target);
 }
 
 template <typename NodeT>
 void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
-               const NodeT* node, bool skip_targets) {
+               const NodeT* node) {
   os << node->opcode();
   node->PrintParams(os, graph_labeller);
   PrintInputs(os, graph_labeller, node);
   PrintResult(os, graph_labeller, node);
-  if (!skip_targets) {
-    PrintTargets(os, graph_labeller, node);
-  }
+  PrintTargets(os, graph_labeller, node);
 }
 
 }  // namespace
 
-void NodeBase::Print(std::ostream& os, MaglevGraphLabeller* graph_labeller,
-                     bool skip_targets) const {
+void NodeBase::Print(std::ostream& os,
+                     MaglevGraphLabeller* graph_labeller) const {
   switch (opcode()) {
 #define V(Name)         \
   case Opcode::k##Name: \
-    return PrintImpl(os, graph_labeller, this->Cast<Name>(), skip_targets);
+    return PrintImpl(os, graph_labeller, this->Cast<Name>());
     NODE_BASE_LIST(V)
 #undef V
   }
@@ -811,59 +790,6 @@ void DeleteProperty::PrintParams(std::ostream& os,
   os << "(" << LanguageMode2String(mode()) << ")";
 }
 
-void GeneratorStore::AllocateVreg(MaglevVregAllocationState* vreg_state) {
-  UseAny(context_input());
-  UseRegister(generator_input());
-  for (int i = 0; i < num_parameters_and_registers(); i++) {
-    UseAny(parameters_and_registers(i));
-  }
-  set_temporaries_needed(1);
-}
-void GeneratorStore::GenerateCode(MaglevCodeGenState* code_gen_state,
-                                  const ProcessingState& state) {
-  Register generator = ToRegister(generator_input());
-  Register array = temporaries().PopFirst();
-  __ DecompressAnyTagged(
-      array, FieldOperand(generator,
-                          JSGeneratorObject::kParametersAndRegistersOffset));
-  for (int i = 0; i < num_parameters_and_registers(); i++) {
-    Register value = FromAnyToRegister(code_gen_state, kScratchRegister,
-                                       parameters_and_registers(i));
-    __ StoreTaggedField(FieldOperand(array, FixedArray::OffsetOfElementAt(i)),
-                        value);
-  }
-
-  Register context =
-      FromAnyToRegister(code_gen_state, kScratchRegister, context_input());
-  __ StoreTaggedField(
-      FieldOperand(generator, JSGeneratorObject::kContextOffset), context);
-  __ StoreTaggedSignedField(
-      FieldOperand(generator, JSGeneratorObject::kContinuationOffset),
-      Smi::FromInt(suspend_id()));
-  __ StoreTaggedSignedField(
-      FieldOperand(generator, JSGeneratorObject::kInputOrDebugPosOffset),
-      Smi::FromInt(bytecode_offset()));
-}
-
-void GeneratorRestoreRegister::AllocateVreg(
-    MaglevVregAllocationState* vreg_state) {
-  UseRegister(array_input());
-  DefineAsRegister(vreg_state, this);
-}
-void GeneratorRestoreRegister::GenerateCode(MaglevCodeGenState* code_gen_state,
-                                            const ProcessingState& state) {
-  Register array = ToRegister(array_input());
-  // Loads the current value in the generator register file.
-  __ DecompressAnyTagged(
-      ToRegister(result()),
-      FieldOperand(array, FixedArray::OffsetOfElementAt(index())));
-  // And trashs it with StaleRegisterConstant.
-  __ LoadRoot(kScratchRegister, RootIndex::kStaleRegister);
-  __ StoreTaggedField(
-      FieldOperand(array, FixedArray::OffsetOfElementAt(index())),
-      kScratchRegister);
-}
-
 void ForInPrepare::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kForInPrepare>::type;
   UseFixed(context(), kContextRegister);
@@ -905,25 +831,6 @@ void ForInNext::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ Push(feedback().vector);
   __ CallBuiltin(Builtin::kForInNext);
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
-}
-
-void GetIterator::AllocateVreg(MaglevVregAllocationState* vreg_state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kGetIteratorWithFeedback>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(receiver(), D::GetRegisterParameter(D::kReceiver));
-  DefineAsFixed(vreg_state, this, kReturnRegister0);
-}
-void GetIterator::GenerateCode(MaglevCodeGenState* code_gen_state,
-                               const ProcessingState& state) {
-  using D = CallInterfaceDescriptorFor<Builtin::kGetIteratorWithFeedback>::type;
-  DCHECK_EQ(ToRegister(context()), kContextRegister);
-  DCHECK_EQ(ToRegister(receiver()), D::GetRegisterParameter(D::kReceiver));
-  __ Move(D::GetRegisterParameter(D::kLoadSlot),
-          TaggedIndex::FromIntptr(load_slot()));
-  __ Move(D::GetRegisterParameter(D::kCallSlot),
-          TaggedIndex::FromIntptr(call_slot()));
-  __ Move(D::GetRegisterParameter(D::kMaybeFeedbackVector), feedback());
-  __ CallBuiltin(Builtin::kGetIteratorWithFeedback);
 }
 
 void GetSecondReturnedValue::AllocateVreg(
@@ -974,28 +881,16 @@ void LoadGlobal::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 void LoadGlobal::GenerateCode(MaglevCodeGenState* code_gen_state,
                               const ProcessingState& state) {
   // TODO(leszeks): Port the nice Sparkplug CallBuiltin helper.
-  if (typeof_mode() == TypeofMode::kNotInside) {
-    using D = CallInterfaceDescriptorFor<Builtin::kLoadGlobalIC>::type;
-    DCHECK_EQ(ToRegister(context()), kContextRegister);
-    __ Move(D::GetRegisterParameter(D::kName), name().object());
-    __ Move(D::GetRegisterParameter(D::kSlot),
-            TaggedIndex::FromIntptr(feedback().index()));
-    __ Move(D::GetRegisterParameter(D::kVector), feedback().vector);
+  using D = CallInterfaceDescriptorFor<Builtin::kLoadGlobalIC>::type;
 
-    __ CallBuiltin(Builtin::kLoadGlobalIC);
-  } else {
-    DCHECK_EQ(typeof_mode(), TypeofMode::kInside);
-    using D =
-        CallInterfaceDescriptorFor<Builtin::kLoadGlobalICInsideTypeof>::type;
-    DCHECK_EQ(ToRegister(context()), kContextRegister);
-    __ Move(D::GetRegisterParameter(D::kName), name().object());
-    __ Move(D::GetRegisterParameter(D::kSlot),
-            TaggedIndex::FromIntptr(feedback().index()));
-    __ Move(D::GetRegisterParameter(D::kVector), feedback().vector);
+  DCHECK_EQ(ToRegister(context()), kContextRegister);
 
-    __ CallBuiltin(Builtin::kLoadGlobalICInsideTypeof);
-  }
+  __ Move(D::GetRegisterParameter(D::kName), name().object());
+  __ Move(D::GetRegisterParameter(D::kSlot),
+          TaggedIndex::FromIntptr(feedback().index()));
+  __ Move(D::GetRegisterParameter(D::kVector), feedback().vector);
 
+  __ CallBuiltin(Builtin::kLoadGlobalIC);
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }
 void LoadGlobal::PrintParams(std::ostream& os,
@@ -1581,10 +1476,9 @@ void StoreTaggedFieldWithWriteBarrier::GenerateCode(
          StoreTaggedFieldWithWriteBarrier* node) {
         ASM_CODE_COMMENT_STRING(code_gen_state->masm(),
                                 "Write barrier slow path");
-        __ CheckPageFlag(
-            value, kScratchRegister,
-            MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask, zero,
-            return_label);
+        __ CheckPageFlag(value, kScratchRegister,
+                         MemoryChunk::kPointersToHereAreInterestingMask, zero,
+                         return_label);
 
         Register slot_reg = WriteBarrierDescriptor::SlotAddressRegister();
         RegList saved;
@@ -2819,14 +2713,14 @@ void Construct::GenerateCode(MaglevCodeGenState* code_gen_state,
 }
 
 void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  // TODO(v8:7700): Support stack arguments.
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
   bool has_context = descriptor.HasContextParameter();
+  DCHECK_EQ(descriptor.GetRegisterParameterCount(),
+            num_args(has_context) + (has_feedback() ? 2 : 0));
   int i = 0;
-  for (; i < InputsInRegisterCount(); i++) {
+  for (; i < num_args(has_context); i++) {
     UseFixed(input(i), descriptor.GetRegisterParameter(i));
-  }
-  for (; i < InputCountWithoutContext(); i++) {
-    UseAny(input(i));
   }
   if (has_context) {
     UseFixed(input(i), kContextRegister);
@@ -2834,89 +2728,23 @@ void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DCHECK_EQ(descriptor.GetReturnCount(), 1);
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
-
-void CallBuiltin::PassFeedbackSlotOnStack(MaglevCodeGenState* code_gen_state) {
-  DCHECK(has_feedback());
-  switch (slot_type()) {
-    case kTaggedIndex:
-      __ Push(TaggedIndex::FromIntptr(feedback().index()));
-      break;
-    case kSmi:
-      __ Push(Smi::FromInt(feedback().index()));
-      break;
-  }
-}
-
-void CallBuiltin::PassFeedbackSlotInRegister(
-    MaglevCodeGenState* code_gen_state) {
-  DCHECK(has_feedback());
-  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-  int slot_index = InputCountWithoutContext();
-  switch (slot_type()) {
-    case kTaggedIndex:
-      __ Move(descriptor.GetRegisterParameter(slot_index),
-              TaggedIndex::FromIntptr(feedback().index()));
-      break;
-    case kSmi:
-      __ Move(descriptor.GetRegisterParameter(slot_index),
-              Smi::FromInt(feedback().index()));
-      break;
-  }
-}
-
-void CallBuiltin::PushFeedback(MaglevCodeGenState* code_gen_state) {
-  DCHECK(has_feedback());
-
-  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-  int slot_index = InputCountWithoutContext();
-  int vector_index = slot_index + 1;
-
-  // There are three possibilities:
-  // 1. Feedback slot and vector are in register.
-  // 2. Feedback slot is in register and vector is on stack.
-  // 3. Feedback slot and vector are on stack.
-  if (vector_index < descriptor.GetRegisterParameterCount()) {
-    PassFeedbackSlotInRegister(code_gen_state);
-    __ Move(descriptor.GetRegisterParameter(vector_index), feedback().vector);
-  } else if (vector_index == descriptor.GetRegisterParameterCount()) {
-    PassFeedbackSlotInRegister(code_gen_state);
-    // We do not allow var args if has_feedback(), so here we have only one
-    // parameter on stack and do not need to check stack arguments order.
-    __ Push(feedback().vector);
-  } else {
-    // Same as above. We does not allow var args if has_feedback(), so feedback
-    // slot and vector must be last two inputs.
-    if (descriptor.GetStackArgumentOrder() == StackArgumentOrder::kDefault) {
-      PassFeedbackSlotOnStack(code_gen_state);
-      __ Push(feedback().vector);
-    } else {
-      DCHECK_EQ(descriptor.GetStackArgumentOrder(), StackArgumentOrder::kJS);
-      __ Push(feedback().vector);
-      PassFeedbackSlotOnStack(code_gen_state);
-    }
-  }
-}
-
 void CallBuiltin::GenerateCode(MaglevCodeGenState* code_gen_state,
                                const ProcessingState& state) {
-  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-
-  if (descriptor.GetStackArgumentOrder() == StackArgumentOrder::kDefault) {
-    for (int i = InputsInRegisterCount(); i < InputCountWithoutContext(); ++i) {
-      PushInput(code_gen_state, input(i));
+  if (has_feedback()) {
+    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+    int slot_index = num_args(descriptor.HasContextParameter());
+    int vector_index = slot_index + 1;
+    switch (slot_type()) {
+      case kTaggedIndex:
+        __ Move(descriptor.GetRegisterParameter(slot_index),
+                TaggedIndex::FromIntptr(feedback().index()));
+        break;
+      case kSmi:
+        __ Move(descriptor.GetRegisterParameter(slot_index),
+                Smi::FromInt(feedback().index()));
+        break;
     }
-    if (has_feedback()) {
-      PushFeedback(code_gen_state);
-    }
-  } else {
-    DCHECK_EQ(descriptor.GetStackArgumentOrder(), StackArgumentOrder::kJS);
-    if (has_feedback()) {
-      PushFeedback(code_gen_state);
-    }
-    for (int i = InputCountWithoutContext() - 1; i >= InputsInRegisterCount();
-         --i) {
-      PushInput(code_gen_state, input(i));
-    }
+    __ Move(descriptor.GetRegisterParameter(vector_index), feedback().vector);
   }
   __ CallBuiltin(builtin());
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
@@ -3230,11 +3058,7 @@ void Switch::GenerateCode(MaglevCodeGenState* code_gen_state,
   }
   __ Switch(kScratchRegister, ToRegister(value()), value_base(), labels.get(),
             size());
-  if (has_fallthrough()) {
-    DCHECK_EQ(fallthrough(), state.next_block());
-  } else {
-    __ Trap();
-  }
+  DCHECK_EQ(fallthrough(), state.next_block());
 }
 
 void Jump::AllocateVreg(MaglevVregAllocationState* vreg_state) {}

@@ -40,7 +40,6 @@
 #include "src/objects/debug-objects.h"
 #include "src/objects/js-objects.h"
 #include "src/runtime/runtime.h"
-#include "src/sandbox/external-pointer.h"
 #include "src/utils/allocation.h"
 
 #ifdef DEBUG
@@ -1972,11 +1971,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
         &isolate_data_.shared_external_pointer_table_);
   }
 
-  ExternalPointerHandle* GetWaiterQueueNodeExternalPointerHandleLocation() {
-    return &waiter_queue_node_external_pointer_handle_;
+  Maybe<ExternalPointerHandle> GetWaiterQueueNodeExternalPointer() const {
+    return waiter_queue_node_external_pointer_;
   }
 
-  ExternalPointerHandle GetOrCreateWaiterQueueNodeExternalPointer();
+  ExternalPointerHandle InsertWaiterQueueNodeIntoSharedExternalPointerTable(
+      Address node);
 #endif  // V8_COMPRESS_POINTERS
 
   struct PromiseHookFields {
@@ -2449,8 +2449,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #ifdef V8_COMPRESS_POINTERS
   // The external pointer handle to the Isolate's main thread's WaiterQueueNode.
   // It is used to wait for JS-exposed mutex or condition variable.
-  ExternalPointerHandle waiter_queue_node_external_pointer_handle_ =
-      kNullExternalPointerHandle;
+  Maybe<ExternalPointerHandle> waiter_queue_node_external_pointer_ =
+      Nothing<ExternalPointerHandle>();
 #endif
 
 #if DEBUG
@@ -2580,15 +2580,10 @@ class StackLimitCheck {
   static bool HasOverflowed(LocalIsolate* local_isolate);
 
   // Use this to check for interrupt request in C++ code.
-  V8_INLINE bool InterruptRequested() {
+  bool InterruptRequested() {
     StackGuard* stack_guard = isolate_->stack_guard();
     return GetCurrentStackPosition() < stack_guard->climit();
   }
-
-  // Handle interripts if InterruptRequested was true.
-  // Returns true if any interrupt (overflow or termination) was handled, in
-  // which case the caller should prevent further JS execution.
-  V8_EXPORT_PRIVATE bool HandleInterrupt(Isolate* isolate);
 
   // Use this to check for stack-overflow when entering runtime from JS code.
   bool JsHasOverflowed(uintptr_t gap = 0) const;
@@ -2599,14 +2594,19 @@ class StackLimitCheck {
 
 // This macro may be used in context that disallows JS execution.
 // That is why it checks only for a stack overflow and termination.
-#define STACK_CHECK(isolate, result_value)        \
-  do {                                            \
-    StackLimitCheck stack_check(isolate);         \
-    if (stack_check.InterruptRequested()) {       \
-      if (stack_check.HandleInterrupt(isolate)) { \
-        return result_value;                      \
-      }                                           \
-    }                                             \
+#define STACK_CHECK(isolate, result_value)                   \
+  do {                                                       \
+    StackLimitCheck stack_check(isolate);                    \
+    if (stack_check.InterruptRequested()) {                  \
+      if (stack_check.HasOverflowed()) {                     \
+        isolate->StackOverflow();                            \
+        return result_value;                                 \
+      }                                                      \
+      if (isolate->stack_guard()->HasTerminationRequest()) { \
+        isolate->TerminateExecution();                       \
+        return result_value;                                 \
+      }                                                      \
+    }                                                        \
   } while (false)
 
 class StackTraceFailureMessage {

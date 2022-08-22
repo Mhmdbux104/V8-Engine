@@ -1065,7 +1065,8 @@ void TurboAssembler::SmiUntag(Register dst, Register src) {
   }
   DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
   if (COMPRESS_POINTERS_BOOL) {
-    Sbfx(dst, src.W(), kSmiShift, kSmiValueSize);
+    Asr(dst.W(), src.W(), kSmiShift);
+    Sxtw(dst, dst);
   } else {
     Asr(dst, src, kSmiShift);
   }

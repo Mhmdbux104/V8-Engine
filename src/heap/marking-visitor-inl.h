@@ -147,10 +147,11 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitExternalPointer(
 #ifdef V8_ENABLE_SANDBOX
   if (IsSandboxedExternalPointerType(tag)) {
     ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-    ExternalPointerTable* table = IsSharedExternalPointerType(tag)
-                                      ? shared_external_pointer_table_
-                                      : external_pointer_table_;
-    table->Mark(handle, slot.address());
+    if (IsSharedExternalPointerType(tag)) {
+      shared_external_pointer_table_->Mark(handle);
+    } else {
+      external_pointer_table_->Mark(handle);
+    }
   }
 #endif  // V8_ENABLE_SANDBOX
 }

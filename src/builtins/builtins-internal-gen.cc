@@ -118,13 +118,6 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     return Word32NotEqual(Load<Uint8T>(is_marking_addr), Int32Constant(0));
   }
 
-  TNode<BoolT> IsMinorMarking() {
-    TNode<ExternalReference> is_minor_marking_addr = ExternalConstant(
-        ExternalReference::heap_is_minor_marking_flag_address(this->isolate()));
-    return Word32NotEqual(Load<Uint8T>(is_minor_marking_addr),
-                          Int32Constant(0));
-  }
-
   TNode<BoolT> IsPageFlagSet(TNode<IntPtrT> object, int mask) {
     TNode<IntPtrT> page = PageFromAddress(object);
     TNode<IntPtrT> flags = UncheckedCast<IntPtrT>(
@@ -253,33 +246,18 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Branch(IsMarking(), &marking_is_on, &marking_is_off);
 
     BIND(&marking_is_off);
-    GenerationalOrSharedBarrierSlow(slot, &next, fp_mode);
+    // When incremental marking is not on, we skip cross generation pointer
+    // checking here, because there are checks for
+    // `kPointersFromHereAreInterestingMask` and
+    // `kPointersToHereAreInterestingMask` in
+    // `src/compiler/<arch>/code-generator-<arch>.cc` before calling this
+    // stub, which serves as the cross generation checking.
+    GenerationalBarrierSlow(slot, &next, fp_mode);
 
     BIND(&marking_is_on);
     WriteBarrierDuringMarking(slot, &next, fp_mode);
 
     BIND(&next);
-  }
-
-  void GenerationalOrSharedBarrierSlow(TNode<IntPtrT> slot, Label* next,
-                                       SaveFPRegsMode fp_mode) {
-    // When incremental marking is not on, the fast and out-of-line fast path of
-    // the write barrier already checked whether we need to run the generational
-    // or shared barrier slow path.
-    Label generational_barrier(this), shared_barrier(this);
-
-    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
-
-    InYoungGeneration(value, &generational_barrier, &shared_barrier);
-
-    BIND(&generational_barrier);
-    CSA_DCHECK(this,
-               IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask));
-    GenerationalBarrierSlow(slot, next, fp_mode);
-
-    BIND(&shared_barrier);
-    CSA_DCHECK(this, IsPageFlagSet(value, MemoryChunk::kInSharedHeap));
-    SharedBarrierSlow(slot, next, fp_mode);
   }
 
   void GenerationalBarrierSlow(TNode<IntPtrT> slot, Label* next,
@@ -290,27 +268,16 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Goto(next);
   }
 
-  void SharedBarrierSlow(TNode<IntPtrT> slot, Label* next,
-                         SaveFPRegsMode fp_mode) {
-    TNode<ExternalReference> function = ExternalConstant(
-        ExternalReference::shared_barrier_from_code_function());
-    TNode<IntPtrT> object = BitcastTaggedToWord(
-        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-    CallCFunctionWithCallerSavedRegisters(
-        function, MachineTypeOf<Int32T>::value, fp_mode,
-        std::make_pair(MachineTypeOf<IntPtrT>::value, object),
-        std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
-    Goto(next);
-  }
-
   void WriteBarrierDuringMarking(TNode<IntPtrT> slot, Label* next,
                                  SaveFPRegsMode fp_mode) {
-    // When incremental marking is on, we need to perform generational, shared
-    // and incremental marking write barrier.
+    // When incremental marking is on, we need to perform generational and
+    // incremental marking write barrier.
     Label incremental_barrier(this);
 
-    GenerationalOrSharedBarrierDuringMarking(slot, &incremental_barrier,
-                                             fp_mode);
+    // During incremental marking we always reach this slow path, so we need to
+    // check whether this is a old-to-new reference before calling into the
+    // generational barrier slow path.
+    GenerationalBarrier(slot, &incremental_barrier, fp_mode);
 
     BIND(&incremental_barrier);
     TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
@@ -318,77 +285,37 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Goto(next);
   }
 
-  void GenerationalOrSharedBarrierDuringMarking(TNode<IntPtrT> slot,
-                                                Label* next,
-                                                SaveFPRegsMode fp_mode) {
-    Label generational_barrier_check(this), shared_barrier_check(this),
-        shared_barrier_slow(this), generational_barrier_slow(this);
+  void GenerationalBarrier(TNode<IntPtrT> slot, Label* next,
+                           SaveFPRegsMode fp_mode) {
+    Label generational_barrier_slow(this);
 
-    // During incremental marking we always reach this slow path, so we need to
-    // check whether this is a old-to-new or old-to-shared reference.
-    TNode<IntPtrT> object = BitcastTaggedToWord(
-        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-
-    InYoungGeneration(object, next, &generational_barrier_check);
-
-    BIND(&generational_barrier_check);
-
-    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
-    InYoungGeneration(value, &generational_barrier_slow, &shared_barrier_check);
+    IsGenerationalBarrierNeeded(slot, &generational_barrier_slow, next);
 
     BIND(&generational_barrier_slow);
     GenerationalBarrierSlow(slot, next, fp_mode);
-
-    BIND(&shared_barrier_check);
-
-    InSharedHeap(value, &shared_barrier_slow, next);
-
-    BIND(&shared_barrier_slow);
-
-    SharedBarrierSlow(slot, next, fp_mode);
   }
 
-  void InYoungGeneration(TNode<IntPtrT> object, Label* true_label,
-                         Label* false_label) {
+  void IsGenerationalBarrierNeeded(TNode<IntPtrT> slot, Label* true_label,
+                                   Label* false_label) {
+    // TODO(ishell): do a new-space range check instead.
+    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
+
+    // TODO(albertnetymk): Try to cache the page flag for value and
+    // object, instead of calling IsPageFlagSet each time.
+    TNode<BoolT> value_is_young =
+        IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask);
+    GotoIfNot(value_is_young, false_label);
+
+    TNode<IntPtrT> object = BitcastTaggedToWord(
+        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
     TNode<BoolT> object_is_young =
         IsPageFlagSet(object, MemoryChunk::kIsInYoungGenerationMask);
-
-    Branch(object_is_young, true_label, false_label);
+    Branch(object_is_young, false_label, true_label);
   }
 
-  void InSharedHeap(TNode<IntPtrT> object, Label* true_label,
-                    Label* false_label) {
-    TNode<BoolT> object_is_young =
-        IsPageFlagSet(object, MemoryChunk::kInSharedHeap);
-
-    Branch(object_is_young, true_label, false_label);
-  }
-
-  void IncrementalWriteBarrierMinor(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                                    SaveFPRegsMode fp_mode, Label* next) {
-    Label check_is_white(this);
-
-    InYoungGeneration(value, &check_is_white, next);
-
-    BIND(&check_is_white);
-    GotoIfNot(IsWhite(value), next);
-
-    {
-      TNode<ExternalReference> function = ExternalConstant(
-          ExternalReference::write_barrier_marking_from_code_function());
-      TNode<IntPtrT> object = BitcastTaggedToWord(
-          UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-      CallCFunctionWithCallerSavedRegisters(
-          function, MachineTypeOf<Int32T>::value, fp_mode,
-          std::make_pair(MachineTypeOf<IntPtrT>::value, object),
-          std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
-      Goto(next);
-    }
-  }
-
-  void IncrementalWriteBarrierMajor(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                                    SaveFPRegsMode fp_mode, Label* next) {
-    Label call_incremental_wb(this);
+  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
+                               SaveFPRegsMode fp_mode) {
+    Label call_incremental_wb(this), next(this);
 
     // There are two cases we need to call incremental write barrier.
     // 1) value_is_white
@@ -397,14 +324,14 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     // 2) is_compacting && value_in_EC && obj_isnt_skip
     // is_compacting = true when is_marking = true
     GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
-              next);
+              &next);
 
     {
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
       Branch(
           IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
-          next, &call_incremental_wb);
+          &next, &call_incremental_wb);
     }
     BIND(&call_incremental_wb);
     {
@@ -416,22 +343,8 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
           function, MachineTypeOf<Int32T>::value, fp_mode,
           std::make_pair(MachineTypeOf<IntPtrT>::value, object),
           std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
-      Goto(next);
+      Goto(&next);
     }
-  }
-
-  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                               SaveFPRegsMode fp_mode) {
-    Label call_incremental_wb(this), is_minor(this), is_major(this), next(this);
-
-    Branch(IsMinorMarking(), &is_minor, &is_major);
-
-    BIND(&is_minor);
-    IncrementalWriteBarrierMinor(slot, value, fp_mode, &next);
-
-    BIND(&is_major);
-    IncrementalWriteBarrierMajor(slot, value, fp_mode, &next);
-
     BIND(&next);
   }
 

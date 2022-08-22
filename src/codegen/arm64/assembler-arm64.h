@@ -82,10 +82,11 @@ class Operand {
   inline Operand(Register reg, Extend extend, unsigned shift_amount = 0);
 
   static Operand EmbeddedNumber(double number);  // Smi or HeapNumber.
+  static Operand EmbeddedStringConstant(const StringConstantBase* str);
 
-  inline bool IsHeapNumberRequest() const;
-  inline HeapNumberRequest heap_number_request() const;
-  inline Immediate immediate_for_heap_number_request() const;
+  inline bool IsHeapObjectRequest() const;
+  inline HeapObjectRequest heap_object_request() const;
+  inline Immediate immediate_for_heap_object_request() const;
 
   // Implicit constructor for all int types, ExternalReference, and Smi.
   template <typename T>
@@ -119,7 +120,7 @@ class Operand {
   bool NeedsRelocation(const Assembler* assembler) const;
 
  private:
-  base::Optional<HeapNumberRequest> heap_number_request_;
+  base::Optional<HeapObjectRequest> heap_object_request_;
   Immediate immediate_;
   Register reg_;
   Shift shift_;
@@ -238,8 +239,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // instruction.
   void near_call(int offset, RelocInfo::Mode rmode);
   // Generate a BL immediate instruction with the corresponding relocation info
-  // for the input HeapNumberRequest.
-  void near_call(HeapNumberRequest request);
+  // for the input HeapObjectRequest.
+  void near_call(HeapObjectRequest request);
 
   // Return the address in the constant pool of the code target address used by
   // the branch/call instruction at pc.
@@ -2566,7 +2567,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void NEON3DifferentHN(const VRegister& vd, const VRegister& vn,
                         const VRegister& vm, NEON3DifferentOp vop);
   void NEONFP2RegMisc(const VRegister& vd, const VRegister& vn,
-                      NEON2RegMiscOp vop, double value);
+                      NEON2RegMiscOp vop, double value = 0.0);
   void NEON2RegMisc(const VRegister& vd, const VRegister& vn,
                     NEON2RegMiscOp vop, int value = 0);
   void NEONFP2RegMisc(const VRegister& vd, const VRegister& vn, Instr op);
@@ -2756,7 +2757,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // the length of the label chain.
   void DeleteUnresolvedBranchInfoForLabelTraverse(Label* label);
 
-  void AllocateAndInstallRequestedHeapNumbers(Isolate* isolate);
+  void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);
 
   int WriteCodeComments();
 

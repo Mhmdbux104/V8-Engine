@@ -239,17 +239,20 @@ class TranslationArrayProcessor {
       : local_isolate_(local_isolate) {}
 
   void PreProcessGraph(MaglevCompilationInfo* compilation_info, Graph* graph) {
-    translation_array_builder_.reset(
-        new TranslationArrayBuilder(compilation_info->zone()));
-    deopt_literals_.reset(new IdentityMap<int, base::DefaultAllocationPolicy>(
-        local_isolate_->heap()->heap()));
+    translation_array_builder_ =
+        compilation_info->zone()->New<TranslationArrayBuilder>(
+            compilation_info->zone());
+    deopt_literals_ =
+        compilation_info->zone()
+            ->New<IdentityMap<int, base::DefaultAllocationPolicy>>(
+                local_isolate_->heap()->heap());
 
     tagged_slots_ = graph->tagged_stack_slots();
   }
 
   void PostProcessGraph(MaglevCompilationInfo* compilation_info, Graph* graph) {
-    compilation_info->set_translation_array_builder(
-        std::move(translation_array_builder_), std::move(deopt_literals_));
+    compilation_info->set_translation_array_builder(translation_array_builder_,
+                                                    deopt_literals_);
   }
   void PreProcessBasicBlock(MaglevCompilationInfo*, BasicBlock* block) {}
 
@@ -423,7 +426,7 @@ class TranslationArrayProcessor {
 
   bool InReturnValues(interpreter::Register reg,
                       interpreter::Register result_location, int result_size) {
-    if (result_size == 0 || !result_location.is_valid()) {
+    if (result_size == 0) {
       return false;
     }
     return base::IsInRange(reg.index(), result_location.index(),
@@ -525,9 +528,8 @@ class TranslationArrayProcessor {
   };
 
   LocalIsolate* local_isolate_;
-  std::unique_ptr<TranslationArrayBuilder> translation_array_builder_;
-  std::unique_ptr<IdentityMap<int, base::DefaultAllocationPolicy>>
-      deopt_literals_;
+  TranslationArrayBuilder* translation_array_builder_;
+  IdentityMap<int, base::DefaultAllocationPolicy>* deopt_literals_;
   int tagged_slots_;
 };
 
@@ -566,6 +568,11 @@ void MaglevCompiler::Compile(LocalIsolate* local_isolate,
       local_isolate, compilation_info->toplevel_compilation_unit(), graph);
 
   graph_builder.Build();
+
+  // TODO(v8:7700): Clean up after all bytecodes are supported.
+  if (graph_builder.found_unsupported_bytecode()) {
+    return;
+  }
 
   if (FLAG_print_maglev_graph) {
     std::cout << "\nAfter graph buiding" << std::endl;
@@ -628,12 +635,9 @@ MaybeHandle<CodeT> MaglevCompiler::GenerateCode(
     return {};
   }
 
-  if (!compilation_info->broker()->dependencies()->Commit(code)) {
-    // Don't `set_maglev_compilation_failed` s.t. we may reattempt compilation.
-    // TODO(v8:7700): Make this more robust, i.e.: don't recompile endlessly,
-    // and possibly attempt to recompile as early as possible.
-    return {};
-  }
+  compiler::JSHeapBroker* const broker = compilation_info->broker();
+  const bool deps_committed_successfully = broker->dependencies()->Commit(code);
+  CHECK(deps_committed_successfully);
 
   if (FLAG_print_maglev_code) {
     code->Print();

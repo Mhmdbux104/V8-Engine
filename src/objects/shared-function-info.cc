@@ -294,7 +294,7 @@ CoverageInfo SharedFunctionInfo::GetCoverageInfo() const {
   return CoverageInfo::cast(GetDebugInfo().coverage_info());
 }
 
-std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() const {
+std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() {
 #if V8_ENABLE_WEBASSEMBLY
   if (HasWasmExportedFunctionData()) {
     return WasmExportedFunction::GetDebugName(

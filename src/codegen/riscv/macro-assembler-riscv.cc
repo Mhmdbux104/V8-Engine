@@ -91,145 +91,6 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   return bytes;
 }
 
-#define __ ACCESS_MASM(masm)
-namespace {
-static void TailCallOptimizedCodeSlot(MacroAssembler* masm,
-                                      Register optimized_code_entry,
-                                      Register scratch1, Register scratch2) {
-  // ----------- S t a t e -------------
-  //  -- a0 : actual argument count
-  //  -- a3 : new target (preserved for callee if needed, and caller)
-  //  -- a1 : target function (preserved for callee if needed, and caller)
-  // -----------------------------------
-  ASM_CODE_COMMENT(masm);
-  DCHECK(!AreAliased(optimized_code_entry, a1, a3, scratch1, scratch2));
-
-  Register closure = a1;
-  Label heal_optimized_code_slot;
-
-  // If the optimized code is cleared, go to runtime to update the optimization
-  // marker field.
-  __ LoadWeakValue(optimized_code_entry, optimized_code_entry,
-                   &heal_optimized_code_slot);
-
-  // Check if the optimized code is marked for deopt. If it is, call the
-  // runtime to clear it.
-  __ JumpIfCodeTIsMarkedForDeoptimization(optimized_code_entry, scratch1,
-                                          &heal_optimized_code_slot);
-
-  // Optimized code is good, get it into the closure and link the closure into
-  // the optimized functions list, then tail call the optimized code.
-  // The feedback vector is no longer used, so re-use it as a scratch
-  // register.
-  __ ReplaceClosureCodeWithOptimizedCode(optimized_code_entry, closure);
-
-  static_assert(kJavaScriptCallCodeStartRegister == a2, "ABI mismatch");
-  __ LoadCodeObjectEntry(a2, optimized_code_entry);
-  __ Jump(a2);
-
-  // Optimized code slot contains deoptimized code or code is cleared and
-  // optimized code marker isn't updated. Evict the code, update the marker
-  // and re-enter the closure's code.
-  __ bind(&heal_optimized_code_slot);
-  __ GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot);
-}
-
-}  // namespace
-#ifdef V8_ENABLE_DEBUG_CODE
-void MacroAssembler::AssertFeedbackVector(Register object, Register scratch) {
-  if (FLAG_debug_code) {
-    GetObjectType(object, scratch, scratch);
-    Assert(eq, AbortReason::kExpectedFeedbackVector, scratch,
-           Operand(FEEDBACK_VECTOR_TYPE));
-  }
-}
-#endif  // V8_ENABLE_DEBUG_CODE
-
-void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
-    Register optimized_code, Register closure) {
-  ASM_CODE_COMMENT(this);
-  DCHECK(!AreAliased(optimized_code, closure));
-  // Store code entry in the closure.
-  StoreTaggedField(optimized_code,
-                   FieldMemOperand(closure, JSFunction::kCodeOffset));
-  RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
-                   kRAHasNotBeenSaved, SaveFPRegsMode::kIgnore,
-                   SmiCheck::kOmit);
-}
-
-void MacroAssembler::GenerateTailCallToReturnedCode(
-    Runtime::FunctionId function_id) {
-  // ----------- S t a t e -------------
-  //  -- a0 : actual argument count
-  //  -- a1 : target function (preserved for callee)
-  //  -- a3 : new target (preserved for callee)
-  // -----------------------------------
-  {
-    FrameScope scope(this, StackFrame::INTERNAL);
-    // Push a copy of the target function, the new target and the actual
-    // argument count.
-    // Push function as parameter to the runtime call.
-    SmiTag(kJavaScriptCallArgCountRegister);
-    Push(kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
-         kJavaScriptCallArgCountRegister, kJavaScriptCallTargetRegister);
-
-    CallRuntime(function_id, 1);
-    // Use the return value before restoring a0
-    AddWord(a2, a0, Operand(Code::kHeaderSize - kHeapObjectTag));
-    // Restore target function, new target and actual argument count.
-    Pop(kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
-        kJavaScriptCallArgCountRegister);
-    SmiUntag(kJavaScriptCallArgCountRegister);
-  }
-
-  static_assert(kJavaScriptCallCodeStartRegister == a2, "ABI mismatch");
-  Jump(a2);
-}
-
-// Read off the optimization state in the feedback vector and check if there
-// is optimized code or a tiering state that needs to be processed.
-void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
-    Register optimization_state, Register feedback_vector,
-    Label* has_optimized_code_or_state) {
-  ASM_CODE_COMMENT(this);
-  DCHECK(!AreAliased(optimization_state, feedback_vector));
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  Lhu(optimization_state,
-      FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  And(scratch, optimization_state,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
-  Branch(has_optimized_code_or_state, ne, scratch, Operand(zero_reg));
-}
-
-void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
-    Register optimization_state, Register feedback_vector) {
-  ASM_CODE_COMMENT(this);
-  DCHECK(!AreAliased(optimization_state, feedback_vector));
-  UseScratchRegisterScope temps(this);
-  temps.Include(t0, t1);
-  Label maybe_has_optimized_code;
-  // Check if optimized code is available.
-  {
-    UseScratchRegisterScope temps(this);
-    Register scratch = temps.Acquire();
-    And(scratch, optimization_state,
-        Operand(FeedbackVector::kTieringStateIsAnyRequestMask));
-    Branch(&maybe_has_optimized_code, eq, scratch, Operand(zero_reg),
-           Label::Distance::kNear);
-  }
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
-
-  bind(&maybe_has_optimized_code);
-  Register optimized_code_entry = optimization_state;
-  LoadAnyTaggedField(
-      optimized_code_entry,
-      FieldMemOperand(feedback_vector,
-                      FeedbackVector::kMaybeOptimizedCodeOffset));
-  TailCallOptimizedCodeSlot(this, optimized_code_entry, temps.Acquire(),
-                            temps.Acquire());
-}
-
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
   LoadWord(destination,
            MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
@@ -380,7 +241,20 @@ void TurboAssembler::CallRecordWriteStub(Register object, Register slot_address,
     Call(wasm_target, RelocInfo::WASM_STUB_CALL);
   } else {
     auto builtin = Builtins::GetRecordWriteStub(fp_mode);
-    CallBuiltin(builtin);
+    if (options().inline_offheap_trampolines) {
+      // Inline the trampoline. //qj
+      RecordCommentForOffHeapTrampoline(builtin);
+
+      UseScratchRegisterScope temps(this);
+      BlockTrampolinePoolScope block_trampoline_pool(this);
+      Register scratch = temps.Acquire();
+      li(scratch, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+      Call(scratch);
+      RecordComment("]");
+    } else {
+      Handle<Code> code_target = isolate()->builtins()->code_handle(builtin);
+      Call(code_target, RelocInfo::CODE_TARGET);
+    }
   }
 }
 
@@ -2085,6 +1959,11 @@ void TurboAssembler::li(Register dst, ExternalReference value, LiFlags mode) {
   li(dst, Operand(value), mode);
 }
 
+void TurboAssembler::li(Register dst, const StringConstantBase* string,
+                        LiFlags mode) {
+  li(dst, Operand::EmbeddedStringConstant(string), mode);
+}
+
 static inline int InstrCountForLiLower32Bit(int64_t value) {
   int64_t Hi20 = ((value + 0x800) >> 12);
   int64_t Lo12 = value << 52 >> 52;
@@ -2134,8 +2013,8 @@ void TurboAssembler::li(Register rd, Operand j, LiFlags mode) {
     }
   } else if (MustUseReg(j.rmode())) {
     int64_t immediate;
-    if (j.IsHeapNumberRequest()) {
-      RequestHeapNumber(j.heap_number_request());
+    if (j.IsHeapObjectRequest()) {
+      RequestHeapObject(j.heap_object_request());
       immediate = 0;
     } else {
       immediate = j.immediate();
@@ -2399,25 +2278,10 @@ void TurboAssembler::ShlPair(Register dst_low, Register dst_high,
 void TurboAssembler::ShlPair(Register dst_low, Register dst_high,
                              Register src_low, Register src_high, int32_t shift,
                              Register scratch1, Register scratch2) {
-  DCHECK_GE(63, shift);
-  DCHECK_NE(dst_low, src_low);
-  DCHECK_NE(dst_high, src_low);
-  if (shift == 0) {
-    Move(dst_high, src_high);
-    Move(dst_low, src_low);
-  } else if (shift == 32) {
-    Move(dst_high, src_low);
-    li(dst_low, Operand(0));
-  } else if (shift > 32) {
-    shift &= 0x1F;
-    slli(dst_high, src_low, shift);
-    li(dst_low, Operand(0));
-  } else {
-    slli(dst_high, src_high, shift);
-    slli(dst_low, src_low, shift);
-    srli(scratch1, src_low, 32 - shift);
-    Or(dst_high, dst_high, scratch1);
-  }
+  UseScratchRegisterScope temps(this);
+  Register scratch3 = temps.Acquire();
+  li(scratch3, shift);
+  ShlPair(dst_low, dst_high, src_low, src_high, scratch3, scratch1, scratch2);
 }
 
 void TurboAssembler::ShrPair(Register dst_low, Register dst_high,
@@ -2468,26 +2332,10 @@ void TurboAssembler::ShrPair(Register dst_low, Register dst_high,
 void TurboAssembler::ShrPair(Register dst_low, Register dst_high,
                              Register src_low, Register src_high, int32_t shift,
                              Register scratch1, Register scratch2) {
-  DCHECK_GE(63, shift);
-  DCHECK_NE(dst_low, src_high);
-  DCHECK_NE(dst_high, src_high);
-
-  if (shift == 32) {
-    mv(dst_low, src_high);
-    li(dst_high, Operand(0));
-  } else if (shift > 32) {
-    shift &= 0x1F;
-    srli(dst_low, src_high, shift);
-    li(dst_high, Operand(0));
-  } else if (shift == 0) {
-    Move(dst_low, src_low);
-    Move(dst_high, src_high);
-  } else {
-    srli(dst_low, src_low, shift);
-    srli(dst_high, src_high, shift);
-    slli(scratch1, src_high, 32 - shift);
-    Or(dst_low, dst_low, scratch1);
-  }
+  UseScratchRegisterScope temps(this);
+  Register scratch3 = temps.Acquire();
+  li(scratch3, shift);
+  ShrPair(dst_low, dst_high, src_low, src_high, scratch3, scratch1, scratch2);
 }
 
 void TurboAssembler::SarPair(Register dst_low, Register dst_high,
@@ -2536,25 +2384,10 @@ void TurboAssembler::SarPair(Register dst_low, Register dst_high,
 void TurboAssembler::SarPair(Register dst_low, Register dst_high,
                              Register src_low, Register src_high, int32_t shift,
                              Register scratch1, Register scratch2) {
-  DCHECK_GE(63, shift);
-  DCHECK_NE(dst_low, src_high);
-  DCHECK_NE(dst_high, src_high);
-  shift = shift & 0x3F;
-  if (shift == 0) {
-    mv(dst_low, src_low);
-    mv(dst_high, src_high);
-  } else if (shift < 32) {
-    srli(dst_low, src_low, shift);
-    srai(dst_high, src_high, shift);
-    slli(scratch1, src_high, 32 - shift);
-    Or(dst_low, dst_low, scratch1);
-  } else if (shift == 32) {
-    srai(dst_high, src_high, 31);
-    mv(dst_low, src_high);
-  } else {
-    srai(dst_high, src_high, 31);
-    srai(dst_low, src_high, shift - 32);
-  }
+  UseScratchRegisterScope temps(this);
+  Register scratch3 = temps.Acquire();
+  li(scratch3, shift);
+  SarPair(dst_low, dst_high, src_low, src_high, scratch3, scratch1, scratch2);
 }
 #endif
 
@@ -3786,15 +3619,11 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   push(ra);
   SubWord(sp, sp, Operand(kDoubleSize));  // Put input on stack.
   fsd(double_input, sp, 0);
-#if V8_ENABLE_WEBASSEMBLY
+
   if (stub_mode == StubCallMode::kCallWasmRuntimeStub) {
     Call(wasm::WasmCode::kDoubleToI, RelocInfo::WASM_STUB_CALL);
-#else
-  // For balance.
-  if (false) {
-#endif  // V8_ENABLE_WEBASSEMBLY
   } else {
-    CallBuiltin(Builtin::kDoubleToI);
+    Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
   }
   LoadWord(result, MemOperand(sp, 0));
 
@@ -4247,26 +4076,24 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
                  Builtins::IsIsolateIndependentBuiltin(*code));
 
   Builtin builtin = Builtin::kNoBuiltinId;
-  if (isolate()->builtins()->IsBuiltinHandle(code, &builtin)) {
+  bool target_is_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin);
+
+  if (root_array_available_ && options().isolate_independent_code) {
+    Label skip;
+    LoadWord(t6, EntryFromBuiltinAsOperand(code->builtin_id()));
+    if (cond != al) Branch(&skip, NegateCondition(cond), rs, rt);
+    Jump(t6);
+    bind(&skip);
+    return;
+  } else if (options().inline_offheap_trampolines && target_is_builtin) {
     // Inline the trampoline.
     Label skip;
+    RecordCommentForOffHeapTrampoline(builtin);
     if (cond != al) Branch(&skip, NegateCondition(cond), rs, rt);
     TailCallBuiltin(builtin);
     bind(&skip);
     return;
-  }
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
-  if (CanUseNearCallOrJump(rmode)) {
-    EmbeddedObjectIndex index = AddEmbeddedObject(code);
-    DCHECK(is_int32(index));
-    Label skip;
-    if (cond != al) Branch(&skip, NegateCondition(cond), rs, rt);
-    RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET,
-                    static_cast<int32_t>(index));
-    GenPCRelativeJump(t6, static_cast<int32_t>(index));
-    bind(&skip);
-  } else {
-    Jump(code.address(), rmode, cond);
   }
 
   int32_t target_index = AddCodeTarget(code);
@@ -4320,7 +4147,18 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
                  Builtins::IsIsolateIndependentBuiltin(*code));
 
   Builtin builtin = Builtin::kNoBuiltinId;
-  if (isolate()->builtins()->IsBuiltinHandle(code, &builtin)) {
+  bool target_is_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin);
+
+  if ((target_is_builtin && options().builtin_calls_as_table_load) ||
+      (root_array_available_ && options().isolate_independent_code)) {
+    Label skip;
+    LoadWord(t6, EntryFromBuiltinAsOperand(builtin));
+    if (cond != al) Branch(&skip, NegateCondition(cond), rs, rt);
+    Call(t6);
+    bind(&skip);
+    return;
+  } else if (options().inline_offheap_trampolines && target_is_builtin) {
     // Inline the trampoline.
     CHECK_EQ(cond, Condition::al);  // Implement if necessary.
     CallBuiltin(builtin);
@@ -4329,22 +4167,8 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
 
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK(code->IsExecutable());
-
-  if (CanUseNearCallOrJump(rmode)) {
-    EmbeddedObjectIndex index = AddEmbeddedObject(code);
-    DCHECK(is_int32(index));
-    Label skip;
-    if (cond != al) Branch(&skip, NegateCondition(cond), rs, rt);
-    RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET,
-                    static_cast<int32_t>(index));
-    GenPCRelativeJumpAndLink(t6, static_cast<int32_t>(index));
-    bind(&skip);
-  } else {
-    Call(code.address(), rmode);
-  }
-
-  // int32_t target_index = AddCodeTarget(code);
-  // Call(static_cast<Address>(target_index), rmode, cond, rs, rt);
+  int32_t target_index = AddCodeTarget(code);
+  Call(static_cast<Address>(target_index), rmode, cond, rs, rt);
 }
 
 void TurboAssembler::LoadEntryFromBuiltinIndex(Register builtin) {
@@ -4369,70 +4193,35 @@ void TurboAssembler::CallBuiltinByIndex(Register builtin) {
 }
 
 void TurboAssembler::CallBuiltin(Builtin builtin) {
-  ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
-  switch (options().builtin_call_jump_mode) {
-    case BuiltinCallJumpMode::kAbsolute: {
-      li(t6, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
-      Call(t6);
-      break;
-    }
-    case BuiltinCallJumpMode::kPCRelative:
-      Call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
-      break;
-    case BuiltinCallJumpMode::kIndirect: {
+  ASM_CODE_COMMENT(this);
+  RecordCommentForOffHeapTrampoline(builtin);
+  if (options().short_builtin_calls) {
+    Call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
+  } else {
+    if (options().builtin_calls_as_table_load) {
       LoadEntryFromBuiltin(builtin, t6);
-      Call(t6);
-      break;
+    } else {
+      li(t6, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
     }
-    case BuiltinCallJumpMode::kForMksnapshot: {
-      if (options().use_pc_relative_calls_and_jumps_for_mksnapshot) {
-        Handle<Code> code = isolate()->builtins()->code_handle(builtin);
-        EmbeddedObjectIndex index = AddEmbeddedObject(code);
-        DCHECK(is_int32(index));
-        RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET,
-                        static_cast<int32_t>(index));
-        GenPCRelativeJumpAndLink(t6, static_cast<int32_t>(index));
-      } else {
-        LoadEntryFromBuiltin(builtin, t6);
-        Call(t6);
-      }
-      break;
-    }
+    Call(t6);
   }
+  RecordComment("]");
 }
 
 void TurboAssembler::TailCallBuiltin(Builtin builtin) {
-  ASM_CODE_COMMENT_STRING(this,
-                          CommentForOffHeapTrampoline("tail call", builtin));
-  switch (options().builtin_call_jump_mode) {
-    case BuiltinCallJumpMode::kAbsolute: {
-      li(t6, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
-      Jump(t6);
-      break;
-    }
-    case BuiltinCallJumpMode::kPCRelative:
-      Jump(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
-      break;
-    case BuiltinCallJumpMode::kIndirect: {
+  ASM_CODE_COMMENT(this);
+  RecordCommentForOffHeapTrampoline(builtin);
+  if (options().short_builtin_calls) {
+    Jump(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
+  } else {
+    if (options().builtin_calls_as_table_load) {
       LoadEntryFromBuiltin(builtin, t6);
-      Jump(t6);
-      break;
+    } else {
+      li(t6, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
     }
-    case BuiltinCallJumpMode::kForMksnapshot: {
-      if (options().use_pc_relative_calls_and_jumps_for_mksnapshot) {
-        Handle<CodeT> code = isolate()->builtins()->code_handle(builtin);
-        EmbeddedObjectIndex index = AddEmbeddedObject(code);
-        DCHECK(is_int32(index));
-        RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET,
-                        static_cast<int32_t>(index));
-        GenPCRelativeJump(t6, static_cast<int32_t>(index));
-      } else {
-        LoadEntryFromBuiltin(builtin, t6);
-        Jump(t6);
-      }
-      break;
-    }
+    Jump(t6);
   }
+  RecordComment("]");
 }
 
 void TurboAssembler::LoadEntryFromBuiltin(Builtin builtin,
@@ -6317,6 +6106,6 @@ void MacroAssembler::DropArgumentsAndPushNewReceiver(Register argc,
     push(receiver);
   }
 }
-#undef __
+
 }  // namespace internal
 }  // namespace v8

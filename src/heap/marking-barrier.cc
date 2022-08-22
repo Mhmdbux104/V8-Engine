@@ -24,10 +24,10 @@ namespace internal {
 
 MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
     : heap_(local_heap->heap()),
-      major_collector_(heap_->mark_compact_collector()),
+      collector_(heap_->mark_compact_collector()),
       minor_collector_(heap_->minor_mark_compact_collector()),
       incremental_marking_(heap_->incremental_marking()),
-      major_worklist_(major_collector_->marking_worklists()->shared()),
+      major_worklist_(collector_->marking_worklists()->shared()),
       minor_worklist_(minor_collector_->marking_worklists()->shared()),
       marking_state_(heap_->isolate()),
       is_main_thread_barrier_(local_heap->is_main_thread()),
@@ -38,10 +38,9 @@ MarkingBarrier::~MarkingBarrier() { DCHECK(typed_slots_map_.empty()); }
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
-  if (MarkValue(host, value)) {
+  if (MarkValue(host, slot, value)) {
     if (is_compacting_ && slot.address()) {
-      DCHECK(is_major());
-      major_collector_->RecordSlot(host, slot, value);
+      collector_->RecordSlot(host, slot, value);
     }
   }
 }
@@ -49,9 +48,10 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
 void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   DCHECK(is_main_thread_barrier_);
   if (is_minor() && !Heap::InYoungGeneration(value)) return;
-
   if (WhiteToGreyAndPush(value)) {
-    if (V8_UNLIKELY(FLAG_track_retaining_path) && is_major()) {
+    incremental_marking_->RestartIfNotMarking();
+
+    if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainingRoot(Root::kWriteBarrier, value);
     }
   }
@@ -59,13 +59,12 @@ void MarkingBarrier::WriteWithoutHost(HeapObject value) {
 
 void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
-  if (MarkValue(host, value)) {
+  if (MarkValue(host, HeapObjectSlot(static_cast<Address>(0)), value)) {
     if (is_compacting_) {
-      DCHECK(is_major());
       if (is_main_thread_barrier_) {
         // An optimization to avoid allocating additional typed slots for the
         // main thread.
-        major_collector_->RecordRelocSlot(host, reloc_info, value);
+        collector_->RecordRelocSlot(host, reloc_info, value);
       } else {
         RecordRelocSlot(host, reloc_info, value);
       }
@@ -91,11 +90,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
                            int number_of_own_descriptors) {
   DCHECK(IsCurrentMarkingBarrier());
   DCHECK(IsReadOnlyHeapObject(descriptor_array.map()));
-
-  // DescriptorArrays can be in the young generation. Concurrent MinorMC marks
-  // the full DescriptorArray in this case.
-  if (is_minor() && !heap_->InYoungGeneration(descriptor_array)) return;
-
+  if (is_minor()) return;
   // The DescriptorArray needs to be marked black here to ensure that slots are
   // recorded by the Scavenger in case the DescriptorArray is promoted while
   // incremental marking is running. This is needed as the regular marking
@@ -108,10 +103,8 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
     MarkRange(descriptor_array, descriptor_array.GetFirstPointerSlot(),
               descriptor_array.GetDescriptorSlot(0));
   }
-  const int16_t old_marked =
-      is_minor() ? 0
-                 : descriptor_array.UpdateNumberOfMarkedDescriptors(
-                       major_collector_->epoch(), number_of_own_descriptors);
+  const int16_t old_marked = descriptor_array.UpdateNumberOfMarkedDescriptors(
+      collector_->epoch(), number_of_own_descriptors);
   if (old_marked < number_of_own_descriptors) {
     // This marks the range from [old_marked, number_of_own_descriptors) instead
     // of registering weak slots which may temporarily hold alive more objects

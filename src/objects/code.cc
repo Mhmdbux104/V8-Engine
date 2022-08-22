@@ -468,8 +468,17 @@ SharedFunctionInfo DeoptimizationData::GetInlinedFunction(int index) {
 
 #ifdef ENABLE_DISASSEMBLER
 
-namespace {
+const char* Code::GetName(Isolate* isolate) const {
+  if (is_builtin()) {
+    return Builtins::name(builtin_id());
+  } else {
+    // There are some handlers and ICs that we can also find names for with
+    // Builtins::Lookup.
+    return isolate->builtins()->Lookup(raw_instruction_start());
+  }
+}
 
+namespace {
 void print_pc(std::ostream& os, int pc) {
   if (pc == -1) {
     os << "NA";
@@ -526,9 +535,8 @@ void DeoptimizationData::DeoptimizationDataPrint(std::ostream& os) {
 
 namespace {
 
-template <typename CodeOrCodeT>
-inline void DisassembleCodeRange(Isolate* isolate, std::ostream& os,
-                                 CodeOrCodeT code, Address begin, size_t size,
+inline void DisassembleCodeRange(Isolate* isolate, std::ostream& os, Code code,
+                                 Address begin, size_t size,
                                  Address current_pc) {
   Address end = begin + size;
   AllowHandleAllocation allow_handles;
@@ -539,49 +547,47 @@ inline void DisassembleCodeRange(Isolate* isolate, std::ostream& os,
                        CodeReference(handle(code, isolate)), current_pc);
 }
 
-template <typename CodeOrCodeT>
-void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
-                 CodeOrCodeT code, Address current_pc) {
-  CodeKind kind = code.kind();
-  os << "kind = " << CodeKindToString(kind) << "\n";
-  if (name == nullptr && code.is_builtin()) {
-    name = Builtins::name(code.builtin_id());
+}  // namespace
+
+void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
+                       Address current_pc) {
+  os << "kind = " << CodeKindToString(kind()) << "\n";
+  if (name == nullptr) {
+    name = GetName(isolate);
   }
   if ((name != nullptr) && (name[0] != '\0')) {
     os << "name = " << name << "\n";
   }
-  if (CodeKindIsOptimizedJSFunction(kind) && kind != CodeKind::BASELINE) {
-    os << "stack_slots = " << code.stack_slots() << "\n";
+  if (CodeKindIsOptimizedJSFunction(kind()) && kind() != CodeKind::BASELINE) {
+    os << "stack_slots = " << stack_slots() << "\n";
   }
   os << "compiler = "
-     << (code.is_turbofanned()        ? "turbofan"
-         : code.is_maglevved()        ? "maglev"
-         : kind == CodeKind::BASELINE ? "baseline"
-                                      : "unknown")
+     << (is_turbofanned()               ? "turbofan"
+         : is_maglevved()               ? "maglev"
+         : kind() == CodeKind::BASELINE ? "baseline"
+                                        : "unknown")
      << "\n";
-  os << "address = " << reinterpret_cast<void*>(code.ptr()) << "\n\n";
+  os << "address = " << reinterpret_cast<void*>(ptr()) << "\n\n";
 
-  if (code.IsCode() && code.is_off_heap_trampoline()) {
-    Code trampoline_code = Code::cast(code);
-    int trampoline_size = trampoline_code.raw_instruction_size();
+  if (is_off_heap_trampoline()) {
+    int trampoline_size = raw_instruction_size();
     os << "Trampoline (size = " << trampoline_size << ")\n";
-    DisassembleCodeRange(isolate, os, trampoline_code,
-                         trampoline_code.raw_instruction_start(),
+    DisassembleCodeRange(isolate, os, *this, raw_instruction_start(),
                          trampoline_size, current_pc);
     os << "\n";
   }
 
   {
-    int code_size = code.InstructionSize();
+    int code_size = InstructionSize();
     os << "Instructions (size = " << code_size << ")\n";
-    DisassembleCodeRange(isolate, os, code, code.InstructionStart(), code_size,
+    DisassembleCodeRange(isolate, os, *this, InstructionStart(), code_size,
                          current_pc);
 
-    if (int pool_size = code.constant_pool_size()) {
+    if (int pool_size = constant_pool_size()) {
       DCHECK_EQ(pool_size & kPointerAlignmentMask, 0);
       os << "\nConstant Pool (size = " << pool_size << ")\n";
       base::Vector<char> buf = base::Vector<char>::New(50);
-      intptr_t* ptr = reinterpret_cast<intptr_t*>(code.constant_pool());
+      intptr_t* ptr = reinterpret_cast<intptr_t*>(constant_pool());
       for (int i = 0; i < pool_size; i += kSystemPointerSize, ptr++) {
         SNPrintF(buf, "%4d %08" V8PRIxPTR, i, *ptr);
         os << static_cast<const void*>(ptr) << "  " << buf.begin() << "\n";
@@ -591,10 +597,10 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   os << "\n";
 
   // TODO(cbruni): add support for baseline code.
-  if (kind != CodeKind::BASELINE) {
+  if (kind() != CodeKind::BASELINE) {
     {
       SourcePositionTableIterator it(
-          code.source_position_table(),
+          source_position_table(),
           SourcePositionTableIterator::kJavaScriptOnly);
       if (!it.done()) {
         os << "Source positions:\n pc offset  position\n";
@@ -609,8 +615,7 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
 
     {
       SourcePositionTableIterator it(
-          code.source_position_table(),
-          SourcePositionTableIterator::kExternalOnly);
+          source_position_table(), SourcePositionTableIterator::kExternalOnly);
       if (!it.done()) {
         os << "External Source positions:\n pc offset  fileid  line\n";
         for (; !it.done(); it.Advance()) {
@@ -624,124 +629,49 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
     }
   }
 
-  if (CodeKindCanDeoptimize(kind)) {
+  if (CodeKindCanDeoptimize(kind())) {
     DeoptimizationData data =
-        DeoptimizationData::cast(code.deoptimization_data());
+        DeoptimizationData::cast(this->deoptimization_data());
     data.DeoptimizationDataPrint(os);
   }
   os << "\n";
 
-  if (code.uses_safepoint_table()) {
-    if (code.is_maglevved()) {
-      MaglevSafepointTable table(isolate, current_pc, code);
+  if (uses_safepoint_table()) {
+    if (is_maglevved()) {
+      MaglevSafepointTable table(isolate, current_pc, *this);
       table.Print(os);
     } else {
-      SafepointTable table(isolate, current_pc, code);
+      SafepointTable table(isolate, current_pc, *this);
       table.Print(os);
     }
     os << "\n";
   }
 
-  if (code.has_handler_table()) {
-    HandlerTable table(code);
+  if (has_handler_table()) {
+    HandlerTable table(*this);
     os << "Handler Table (size = " << table.NumberOfReturnEntries() << ")\n";
-    if (CodeKindIsOptimizedJSFunction(kind)) {
+    if (CodeKindIsOptimizedJSFunction(kind())) {
       table.HandlerTableReturnPrint(os);
     }
     os << "\n";
   }
 
-  os << "RelocInfo (size = " << code.relocation_size() << ")\n";
-  if (code.IsCode()) {
-    for (RelocIterator it(Code::cast(code)); !it.done(); it.next()) {
-      it.rinfo()->Print(isolate, os);
-    }
+  os << "RelocInfo (size = " << relocation_size() << ")\n";
+  for (RelocIterator it(*this); !it.done(); it.next()) {
+    it.rinfo()->Print(isolate, os);
   }
   os << "\n";
 
-  if (code.has_unwinding_info()) {
-    os << "UnwindingInfo (size = " << code.unwinding_info_size() << ")\n";
+  if (has_unwinding_info()) {
+    os << "UnwindingInfo (size = " << unwinding_info_size() << ")\n";
     EhFrameDisassembler eh_frame_disassembler(
-        reinterpret_cast<byte*>(code.unwinding_info_start()),
-        reinterpret_cast<byte*>(code.unwinding_info_end()));
+        reinterpret_cast<byte*>(unwinding_info_start()),
+        reinterpret_cast<byte*>(unwinding_info_end()));
     eh_frame_disassembler.DisassembleToStream(os);
     os << "\n";
   }
 }
-
-}  // namespace
-
-void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
-                       Address current_pc) {
-  i::Disassemble(name, os, isolate, *this, current_pc);
-}
-
-#ifdef V8_EXTERNAL_CODE_SPACE
-void CodeDataContainer::Disassemble(const char* name, std::ostream& os,
-                                    Isolate* isolate, Address current_pc) {
-  i::Disassemble(name, os, isolate, *this, current_pc);
-}
-#endif  // V8_EXTERNAL_CODE_SPACE
-
 #endif  // ENABLE_DISASSEMBLER
-
-void BytecodeArray::PrintJson(std::ostream& os) {
-  DisallowGarbageCollection no_gc;
-
-  Address base_address = GetFirstBytecodeAddress();
-  BytecodeArray handle_storage = *this;
-  Handle<BytecodeArray> handle(reinterpret_cast<Address*>(&handle_storage));
-  interpreter::BytecodeArrayIterator iterator(handle);
-  bool first_data = true;
-
-  os << "{\"data\": [";
-
-  while (!iterator.done()) {
-    if (!first_data) os << ", ";
-    Address current_address = base_address + iterator.current_offset();
-    first_data = false;
-
-    os << "{\"offset\":" << iterator.current_offset() << ", \"disassembly\":\"";
-    interpreter::BytecodeDecoder::Decode(
-        os, reinterpret_cast<byte*>(current_address), false);
-
-    if (interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
-      os << " (" << iterator.GetJumpTargetOffset() << ")";
-    }
-
-    if (interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
-      os << " {";
-      bool first_entry = true;
-      for (interpreter::JumpTableTargetOffset entry :
-           iterator.GetJumpTableTargetOffsets()) {
-        if (!first_entry) os << ", ";
-        first_entry = false;
-        os << entry.target_offset;
-      }
-      os << "}";
-    }
-
-    os << "\"}";
-    iterator.Advance();
-  }
-
-  os << "]";
-
-  int constant_pool_lenght = constant_pool().length();
-  if (constant_pool_lenght > 0) {
-    os << ", \"constantPool\": [";
-    for (int i = 0; i < constant_pool_lenght; i++) {
-      HeapObject heapObject = HeapObject::cast(constant_pool().get(i));
-      if (i > 0) os << ", ";
-      os << "\"";
-      heapObject.HeapObjectShortPrint(os);
-      os << "\"";
-    }
-    os << "]";
-  }
-
-  os << "}";
-}
 
 void BytecodeArray::Disassemble(std::ostream& os) {
   DisallowGarbageCollection no_gc;
@@ -970,9 +900,11 @@ bool DependentCode::MarkCodeForDeoptimization(
   DisallowGarbageCollection no_gc;
 
   bool marked_something = false;
-  IterateAndCompact([&](CodeT code, DependencyGroups groups) {
+  IterateAndCompact([&](CodeT codet, DependencyGroups groups) {
     if ((groups & deopt_groups) == 0) return false;
 
+    // TODO(v8:11880): avoid roundtrips between cdc and code.
+    Code code = FromCodeT(codet);
     if (!code.marked_for_deoptimization()) {
       code.SetMarkedForDeoptimization("code dependencies");
       marked_something = true;
@@ -1018,13 +950,6 @@ void Code::SetMarkedForDeoptimization(const char* reason) {
   set_marked_for_deoptimization(true);
   Deoptimizer::TraceMarkForDeoptimization(*this, reason);
 }
-
-#ifdef V8_EXTERNAL_CODE_SPACE
-void CodeDataContainer::SetMarkedForDeoptimization(const char* reason) {
-  set_marked_for_deoptimization(true);
-  Deoptimizer::TraceMarkForDeoptimization(FromCodeT(*this), reason);
-}
-#endif
 
 const char* DependentCode::DependencyGroupName(DependencyGroup group) {
   switch (group) {

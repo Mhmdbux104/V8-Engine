@@ -65,14 +65,6 @@ bool JSFunction::HasAttachedOptimizedCode() const {
   return (result & kOptimizedJSFunctionCodeKindsMask) != 0;
 }
 
-bool JSFunction::HasAvailableHigherTierCodeThan(CodeKind kind) const {
-  const int kind_as_int_flag = static_cast<int>(CodeKindToCodeKindFlag(kind));
-  DCHECK(base::bits::IsPowerOfTwo(kind_as_int_flag));
-  // Smear right - any higher present bit means we have a higher tier available.
-  const int mask = kind_as_int_flag | (kind_as_int_flag - 1);
-  return (GetAvailableCodeKinds() & static_cast<CodeKinds>(~mask)) != 0;
-}
-
 bool JSFunction::HasAvailableOptimizedCode() const {
   CodeKinds result = GetAvailableCodeKinds();
   return (result & kOptimizedJSFunctionCodeKindsMask) != 0;
@@ -625,10 +617,9 @@ void JSFunction::InitializeFeedbackCell(
     EnsureClosureFeedbackCellArray(function,
                                    reset_budget_for_feedback_allocation);
   }
-  // TODO(jgruber): Unduplicate these conditions from tiering-manager.cc.
   if (function->shared().sparkplug_compiled() &&
       CanCompileWithBaseline(isolate, function->shared()) &&
-      function->ActiveTierIsIgnition()) {
+      !function->ActiveTierIsBaseline()) {
     if (FLAG_baseline_batch_compilation) {
       isolate->baseline_batch_compiler()->EnqueueFunction(function);
     } else {

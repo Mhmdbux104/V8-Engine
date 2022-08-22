@@ -137,10 +137,31 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK_IMPLIES(options().isolate_independent_code,
                  Builtins::IsIsolateIndependentBuiltin(*code));
+  DCHECK_IMPLIES(options().use_pc_relative_calls_and_jumps,
+                 Builtins::IsIsolateIndependentBuiltin(*code));
 
   Builtin builtin = Builtin::kNoBuiltinId;
-  if (isolate()->builtins()->IsBuiltinHandle(code, &builtin)) {
-    TailCallBuiltin(builtin, cond);
+  bool target_is_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin);
+
+  if (options().use_pc_relative_calls_and_jumps && target_is_builtin) {
+    int32_t code_target_index = AddCodeTarget(code);
+    b(code_target_index * kInstrSize, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    return;
+  } else if (root_array_available_ && options().isolate_independent_code) {
+    // This branch is taken only for specific cctests, where we force isolate
+    // creation at runtime. At this point, Code space isn't restricted to a
+    // size s.t. pc-relative calls may be used.
+    ldr(ip, EntryFromBuiltinAsOperand(code->builtin_id()));
+    Jump(ip, cond);
+    return;
+  } else if (options().inline_offheap_trampolines && target_is_builtin) {
+    // Inline the trampoline.
+    RecordCommentForOffHeapTrampoline(builtin);
+    // Use ip directly instead of using UseScratchRegisterScope, as we do not
+    // preserve scratch registers across calls.
+    mov(ip, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+    Jump(ip, cond);
     return;
   }
 
@@ -202,9 +223,29 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK_IMPLIES(options().isolate_independent_code,
                  Builtins::IsIsolateIndependentBuiltin(*code));
+  DCHECK_IMPLIES(options().use_pc_relative_calls_and_jumps,
+                 Builtins::IsIsolateIndependentBuiltin(*code));
 
   Builtin builtin = Builtin::kNoBuiltinId;
-  if (isolate()->builtins()->IsBuiltinHandle(code, &builtin)) {
+  bool target_is_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin);
+  if (target_is_builtin && options().builtin_calls_as_table_load) {
+    ldr(ip, EntryFromBuiltinAsOperand(builtin));
+    Call(ip, cond);
+    return;
+  } else if (target_is_builtin && options().use_pc_relative_calls_and_jumps) {
+    int32_t code_target_index = AddCodeTarget(code);
+    bl(code_target_index * kInstrSize, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    return;
+  } else if (root_array_available_ && options().isolate_independent_code) {
+    // This branch is taken only for specific cctests, where we force isolate
+    // creation at runtime. At this point, Code space isn't restricted to a
+    // size s.t. pc-relative calls may be used.
+    ldr(ip, EntryFromBuiltinAsOperand(builtin));
+    Call(ip, cond);
+    return;
+  } else if (target_is_builtin && options().inline_offheap_trampolines) {
+    // Inline the trampoline.
     CallBuiltin(builtin);
     return;
   }
@@ -252,62 +293,12 @@ void TurboAssembler::CallBuiltin(Builtin builtin, Condition cond) {
   ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
   // Use ip directly instead of using UseScratchRegisterScope, as we do not
   // preserve scratch registers across calls.
-  switch (options().builtin_call_jump_mode) {
-    case BuiltinCallJumpMode::kAbsolute: {
-      mov(ip, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
-      Call(ip, cond);
-      break;
-    }
-    case BuiltinCallJumpMode::kPCRelative:
-      UNREACHABLE();
-    case BuiltinCallJumpMode::kIndirect:
-      ldr(ip, EntryFromBuiltinAsOperand(builtin));
-      Call(ip, cond);
-      break;
-    case BuiltinCallJumpMode::kForMksnapshot: {
-      if (options().use_pc_relative_calls_and_jumps_for_mksnapshot) {
-        Handle<CodeT> code = isolate()->builtins()->code_handle(builtin);
-        int32_t code_target_index = AddCodeTarget(code);
-        bl(code_target_index * kInstrSize, cond,
-           RelocInfo::RELATIVE_CODE_TARGET);
-      } else {
-        ldr(ip, EntryFromBuiltinAsOperand(builtin));
-        Call(ip, cond);
-      }
-      break;
-    }
-  }
-}
-
-void TurboAssembler::TailCallBuiltin(Builtin builtin, Condition cond) {
-  ASM_CODE_COMMENT_STRING(this,
-                          CommentForOffHeapTrampoline("tail call", builtin));
-  // Use ip directly instead of using UseScratchRegisterScope, as we do not
-  // preserve scratch registers across calls.
-  switch (options().builtin_call_jump_mode) {
-    case BuiltinCallJumpMode::kAbsolute: {
-      mov(ip, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
-      Jump(ip, cond);
-      break;
-    }
-    case BuiltinCallJumpMode::kPCRelative:
-      UNREACHABLE();
-    case BuiltinCallJumpMode::kIndirect:
-      ldr(ip, EntryFromBuiltinAsOperand(builtin));
-      Jump(ip, cond);
-      break;
-    case BuiltinCallJumpMode::kForMksnapshot: {
-      if (options().use_pc_relative_calls_and_jumps_for_mksnapshot) {
-        Handle<CodeT> code = isolate()->builtins()->code_handle(builtin);
-        int32_t code_target_index = AddCodeTarget(code);
-        b(code_target_index * kInstrSize, cond,
-          RelocInfo::RELATIVE_CODE_TARGET);
-      } else {
-        ldr(ip, EntryFromBuiltinAsOperand(builtin));
-        Jump(ip, cond);
-      }
-      break;
-    }
+  if (options().builtin_calls_as_table_load) {
+    LoadEntryFromBuiltin(builtin, ip);
+    Call(ip, cond);
+  } else {
+    mov(ip, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+    Call(ip, cond);
   }
 }
 
@@ -748,7 +739,13 @@ void TurboAssembler::CallRecordWriteStub(Register object, Register slot_address,
 #endif
   } else {
     Builtin builtin = Builtins::GetRecordWriteStub(fp_mode);
-    CallBuiltin(builtin);
+    if (options().inline_offheap_trampolines ||
+        options().builtin_calls_as_table_load) {
+      CallBuiltin(builtin);
+    } else {
+      Handle<Code> code_target = isolate()->builtins()->code_handle(builtin);
+      Call(code_target, RelocInfo::CODE_TARGET);
+    }
   }
 }
 
@@ -815,9 +812,8 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
     JumpIfSmi(value, &done);
   }
 
-  CheckPageFlag(value,
-                MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask,
-                eq, &done);
+  CheckPageFlag(value, MemoryChunk::kPointersToHereAreInterestingMask, eq,
+                &done);
   CheckPageFlag(object, MemoryChunk::kPointersFromHereAreInterestingMask, eq,
                 &done);
 
@@ -1924,8 +1920,10 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   // For balance.
   if (false) {
 #endif  // V8_ENABLE_WEBASSEMBLY
-  } else {
+  } else if (options().inline_offheap_trampolines) {
     CallBuiltin(Builtin::kDoubleToI);
+  } else {
+    Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
   }
   ldr(result, MemOperand(sp, 0));
 
@@ -1936,6 +1934,39 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 }
 
 namespace {
+
+// Tail-call |function_id| if |actual_state| == |expected_state|
+void TailCallRuntimeIfStateEquals(MacroAssembler* masm, Register actual_state,
+                                  TieringState expected_state,
+                                  Runtime::FunctionId function_id) {
+  ASM_CODE_COMMENT(masm);
+  Label no_match;
+  __ cmp_raw_immediate(actual_state, static_cast<int>(expected_state));
+  __ b(ne, &no_match);
+  __ GenerateTailCallToReturnedCode(function_id);
+  __ bind(&no_match);
+}
+
+void MaybeOptimizeCode(MacroAssembler* masm, Register tiering_state) {
+  // ----------- S t a t e -------------
+  //  -- r0 : actual argument count
+  //  -- r3 : new target (preserved for callee if needed, and caller)
+  //  -- r1 : target function (preserved for callee if needed, and caller)
+  //  -- feedback vector (preserved for caller if needed)
+  //  -- tiering_state : a int32 containing a non-zero optimization
+  //  marker.
+  // -----------------------------------
+  DCHECK(!AreAliased(r1, r3, tiering_state));
+
+  TailCallRuntimeIfStateEquals(masm, tiering_state,
+                               TieringState::kRequestTurbofan_Synchronous,
+                               Runtime::kCompileTurbofan_Synchronous);
+  TailCallRuntimeIfStateEquals(masm, tiering_state,
+                               TieringState::kRequestTurbofan_Concurrent,
+                               Runtime::kCompileTurbofan_Concurrent);
+
+  __ stop();
+}
 
 void TailCallOptimizedCodeSlot(MacroAssembler* masm,
                                Register optimized_code_entry,
@@ -2054,11 +2085,13 @@ void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
       Operand(FeedbackVector::kTieringStateIsAnyRequestMask));
   b(eq, &maybe_has_optimized_code);
 
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
+  Register tiering_state = optimization_state;
+  DecodeField<FeedbackVector::TieringStateBits>(tiering_state);
+  MaybeOptimizeCode(this, tiering_state);
 
   bind(&maybe_has_optimized_code);
   Register optimized_code_entry = optimization_state;
-  ldr(optimized_code_entry,
+  ldr(tiering_state,
       FieldMemOperand(feedback_vector,
                       FeedbackVector::kMaybeOptimizedCodeOffset));
   TailCallOptimizedCodeSlot(this, optimized_code_entry, r6);

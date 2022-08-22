@@ -246,6 +246,7 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
               decoder, pc,
               "invalid heap type '%s', enable with --experimental-wasm-gc",
               HeapType::from_code(code).name().c_str());
+          return HeapType(HeapType::kBottom);
         }
         V8_FALLTHROUGH;
       case kExternRefCode:
@@ -260,6 +261,7 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
                                 "invalid heap type '%s', enable with "
                                 "--experimental-wasm-stringref",
                                 HeapType::from_code(code).name().c_str());
+          return HeapType(HeapType::kBottom);
         }
         return HeapType::from_code(code);
       default:
@@ -272,6 +274,7 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
       DecodeError<validate>(decoder, pc,
                             "Invalid indexed heap type, enable with "
                             "--experimental-wasm-typed-funcref");
+      return HeapType(HeapType::kBottom);
     }
     uint32_t type_index = static_cast<uint32_t>(heap_index);
     if (!VALIDATE(type_index < kV8MaxWasmTypes)) {
@@ -286,6 +289,7 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
     if (!VALIDATE(module == nullptr || type_index < module->types.capacity())) {
       DecodeError<validate>(decoder, pc, "Type index %u is out of bounds",
                             type_index);
+      return HeapType(HeapType::kBottom);
     }
     return HeapType(type_index);
   }
@@ -1979,7 +1983,7 @@ class WasmDecoder : public Decoder {
       case kGCPrefix: {
         uint32_t length = 0;
         opcode =
-            decoder->read_prefixed_opcode<validate>(pc, &length, "gc_index");
+            decoder->read_two_byte_opcode<validate>(pc, &length, "gc_index");
         switch (opcode) {
           case kExprStructNew:
           case kExprStructNewDefault: {
@@ -2065,8 +2069,6 @@ class WasmDecoder : public Decoder {
           case kExprRefIsArray:
           case kExprRefIsData:
           case kExprRefIsI31:
-          case kExprExternInternalize:
-          case kExprExternExternalize:
             return length;
           case kExprStringNewWtf16:
           case kExprStringEncodeWtf16:
@@ -2254,7 +2256,7 @@ class WasmDecoder : public Decoder {
       }
       case kGCPrefix: {
         uint32_t unused_length;
-        opcode = this->read_prefixed_opcode<validate>(pc, &unused_length);
+        opcode = this->read_two_byte_opcode<validate>(pc, &unused_length);
         switch (opcode) {
           case kExprStructGet:
           case kExprStructGetS:
@@ -3666,7 +3668,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
 
   DECODE(GC) {
     uint32_t opcode_length = 0;
-    WasmOpcode full_opcode = this->template read_prefixed_opcode<validate>(
+    WasmOpcode full_opcode = this->template read_two_byte_opcode<validate>(
         this->pc_, &opcode_length, "gc index");
     trace_msg->AppendOpcode(full_opcode);
     if (full_opcode >= kExprStringNewWtf8) {
@@ -5082,28 +5084,6 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
         Drop(obj);
         Push(value_on_fallthrough);
         return opcode_length + branch_depth.length;
-      }
-      case kExprExternInternalize: {
-        Value extern_val = Peek(0, 0, kWasmExternRef);
-        ValueType intern_type = ValueType::RefMaybeNull(
-            HeapType::kAny, Nullability(extern_val.type.is_nullable()));
-        Value intern_val = CreateValue(intern_type);
-        CALL_INTERFACE_IF_OK_AND_REACHABLE(UnOp, kExprExternInternalize,
-                                           extern_val, &intern_val);
-        Drop(extern_val);
-        Push(intern_val);
-        return opcode_length;
-      }
-      case kExprExternExternalize: {
-        Value val = Peek(0, 0, kWasmAnyRef);
-        ValueType extern_type = ValueType::RefMaybeNull(
-            HeapType::kExtern, Nullability(val.type.is_nullable()));
-        Value extern_val = CreateValue(extern_type);
-        CALL_INTERFACE_IF_OK_AND_REACHABLE(UnOp, kExprExternExternalize, val,
-                                           &extern_val);
-        Drop(val);
-        Push(extern_val);
-        return opcode_length;
       }
       default:
         this->DecodeError("invalid gc opcode: %x", opcode);

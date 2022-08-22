@@ -13,7 +13,8 @@
 namespace v8 {
 namespace internal {
 
-bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
+bool MarkingBarrier::MarkValue(HeapObject host, HeapObjectSlot slot,
+                               HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
   DCHECK(is_activated_);
   DCHECK(!marking_state_.IsImpossible(value));
@@ -33,21 +34,27 @@ bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   if (is_shared_heap_ != target_page->InSharedHeap()) return false;
 
   if (is_minor()) {
-    // We do not need to insert into RememberedSet<OLD_TO_NEW> here because the
-    // C++ marking barrier already does this for us.
-    if (!(Heap::InYoungGeneration(value) && Heap::InYoungGeneration(host)))
+    if (!Heap::InYoungGeneration(value)) {
       return false;
-
-    // NEW->NEW
-    WhiteToGreyAndPush(value);
-  } else {
-    if (WhiteToGreyAndPush(value)) {
-      if (V8_UNLIKELY(FLAG_track_retaining_path)) {
-        heap_->AddRetainingRoot(Root::kWriteBarrier, value);
+    } else if (!Heap::InYoungGeneration(host)) {
+      if (heap_->InOldSpace(host)) {
+        DCHECK_NE(slot.address(), kNullAddress);
+        RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+            MemoryChunk::FromHeapObject(host), slot.address());
       }
+      return false;
     }
   }
 
+  if (WhiteToGreyAndPush(value)) {
+    if (is_main_thread_barrier_) {
+      incremental_marking_->RestartIfNotMarking();
+    }
+
+    if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+      heap_->AddRetainingRoot(Root::kWriteBarrier, value);
+    }
+  }
   return true;
 }
 
@@ -59,9 +66,9 @@ inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
     HeapObject heap_object;
     // Mark both, weak and strong edges.
     if (object.GetHeapObject(isolate, &heap_object)) {
-      if (MarkValue(host, heap_object) && is_compacting_) {
-        DCHECK(is_major());
-        major_collector_->RecordSlot(host, HeapObjectSlot(slot), heap_object);
+      if (MarkValue(host, HeapObjectSlot(slot.address()), heap_object) &&
+          is_compacting_) {
+        collector_->RecordSlot(host, HeapObjectSlot(slot), heap_object);
       }
     }
   }

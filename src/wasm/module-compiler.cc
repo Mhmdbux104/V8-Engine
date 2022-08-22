@@ -1325,11 +1325,12 @@ class TransitiveTypeFeedbackProcessor {
 
 class FeedbackMaker {
  public:
-  FeedbackMaker(WasmInstanceObject instance, int func_index, int num_calls)
+  FeedbackMaker(WasmInstanceObject instance, int func_index_, int num_calls)
       : instance_(instance),
         num_imported_functions_(
             static_cast<int>(instance.module()->num_imported_functions)),
-        func_index_(func_index) {
+        targets_cache_(kMaxPolymorphism),
+        counts_cache_(kMaxPolymorphism) {
     result_.reserve(num_calls);
   }
 
@@ -1388,18 +1389,16 @@ class FeedbackMaker {
     cache_usage_ = 0;
   }
 
-  // {GetResult} can only be called on a r-value reference to make it more
-  // obvious at call sites that {this} should not be used after this operation.
-  std::vector<CallSiteFeedback>&& GetResult() && { return std::move(result_); }
+  std::vector<CallSiteFeedback>&& GetResult() { return std::move(result_); }
 
  private:
-  const WasmInstanceObject instance_;
+  WasmInstanceObject instance_;
   std::vector<CallSiteFeedback> result_;
-  const int num_imported_functions_;
-  const int func_index_;
+  int num_imported_functions_;
+  int func_index_;
   int cache_usage_{0};
-  int targets_cache_[kMaxPolymorphism];
-  int counts_cache_[kMaxPolymorphism];
+  std::vector<int> targets_cache_;
+  std::vector<int> counts_cache_;
 };
 
 void TransitiveTypeFeedbackProcessor::Process(int func_index) {
@@ -1407,8 +1406,8 @@ void TransitiveTypeFeedbackProcessor::Process(int func_index) {
   Object maybe_feedback = instance_.feedback_vectors().get(which_vector);
   if (!maybe_feedback.IsFixedArray()) return;
   FixedArray feedback = FixedArray::cast(maybe_feedback);
-  const std::vector<uint32_t>& call_direct_targets =
-      module_->type_feedback.feedback_for_function[func_index].call_targets;
+  const std::vector<uint32_t>& call_direct_targets(
+      module_->type_feedback.feedback_for_function[func_index].call_targets);
   FeedbackMaker fm(instance_, func_index, feedback.length() / 2);
   for (int i = 0; i < feedback.length(); i += 2) {
     Object value = feedback.get(i);
@@ -1440,7 +1439,7 @@ void TransitiveTypeFeedbackProcessor::Process(int func_index) {
     }
     fm.FinalizeCall();
   }
-  std::vector<CallSiteFeedback> result = std::move(fm).GetResult();
+  std::vector<CallSiteFeedback> result(fm.GetResult());
   EnqueueCallees(result);
   feedback_for_function_[func_index].feedback_vector = std::move(result);
 }

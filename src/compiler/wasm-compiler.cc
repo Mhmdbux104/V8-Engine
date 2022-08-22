@@ -117,6 +117,17 @@ bool ContainsInt64(const wasm::FunctionSig* sig) {
 
 }  // namespace
 
+JSWasmCallData::JSWasmCallData(const wasm::FunctionSig* wasm_signature)
+    : result_needs_conversion_(wasm_signature->return_count() == 1 &&
+                               wasm_signature->GetReturn().kind() ==
+                                   wasm::kI64) {
+  arg_needs_conversion_.resize(wasm_signature->parameter_count());
+  for (size_t i = 0; i < wasm_signature->parameter_count(); i++) {
+    // TODO(panq): Remove JSWasmCallData if conversion is not needed anymore
+    arg_needs_conversion_[i] = false;
+  }
+}
+
 WasmGraphBuilder::WasmGraphBuilder(
     wasm::CompilationEnv* env, Zone* zone, MachineGraph* mcgraph,
     const wasm::FunctionSig* sig,
@@ -1016,10 +1027,6 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       return BuildAsmjsLoadMem(MachineType::Float32(), input);
     case wasm::kExprF64AsmjsLoadMem:
       return BuildAsmjsLoadMem(MachineType::Float64(), input);
-    case wasm::kExprExternInternalize:
-      return gasm_->WasmExternInternalize(input);
-    case wasm::kExprExternExternalize:
-      return gasm_->WasmExternExternalize(input);
     default:
       FATAL_UNSUPPORTED_OPCODE(opcode);
   }
@@ -3076,7 +3083,7 @@ void WasmGraphBuilder::InitInstanceCache(
   // elimination.
 
   // Load the memory start.
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_SANDBOXED_POINTERS
   instance_cache->mem_start = LOAD_INSTANCE_FIELD_NO_ELIMINATION(
       MemoryStart, MachineType::SandboxedPointer());
 #else
@@ -3281,7 +3288,7 @@ void WasmGraphBuilder::GetGlobalBaseAndOffset(const wasm::WasmGlobal& global,
     *offset = gasm_->IntPtrConstant(
         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(global.offset));
   } else {
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_SANDBOXED_POINTERS
     *base = LOAD_INSTANCE_FIELD(GlobalsStart, MachineType::SandboxedPointer());
 #else
     *base = LOAD_INSTANCE_FIELD(GlobalsStart, MachineType::UintPtr());
@@ -4998,9 +5005,8 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 }
 
 void WasmGraphBuilder::AtomicFence() {
-  SetEffect(graph()->NewNode(
-      mcgraph()->machine()->MemoryBarrier(AtomicMemoryOrder::kSeqCst), effect(),
-      control()));
+  SetEffect(graph()->NewNode(mcgraph()->machine()->MemBarrier(), effect(),
+                             control()));
 }
 
 void WasmGraphBuilder::MemoryInit(uint32_t data_segment_index, Node* dst,
@@ -5835,9 +5841,8 @@ Node* WasmGraphBuilder::StringConcat(Node* head, CheckForNull head_null_check,
                                      wasm::WasmCodePosition position) {
   if (head_null_check == kWithNullCheck) head = AssertNotNull(head, position);
   if (tail_null_check == kWithNullCheck) tail = AssertNotNull(tail, position);
-  return gasm_->CallBuiltin(
-      Builtin::kStringAdd_CheckNone, Operator::kEliminatable, head, tail,
-      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
+  return gasm_->CallBuiltin(Builtin::kWasmStringConcat, Operator::kNoDeopt,
+                            head, tail);
 }
 
 Node* WasmGraphBuilder::StringEqual(Node* a, CheckForNull a_null_check, Node* b,
@@ -6292,6 +6297,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           case wasm::HeapType::kEq:
           case wasm::HeapType::kData:
           case wasm::HeapType::kArray:
+          case wasm::HeapType::kI31:
             // TODO(7748): Update this when JS interop is settled.
             if (type.kind() == wasm::kRefNull) {
               auto done =
@@ -6310,13 +6316,37 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
             // already to JS.
             return node;
           case wasm::HeapType::kExtern:
-            return node;
-          case wasm::HeapType::kNone:
-          case wasm::HeapType::kNoFunc:
-          case wasm::HeapType::kNoExtern:
-          case wasm::HeapType::kI31:
-          case wasm::HeapType::kAny:
-            UNREACHABLE();
+          case wasm::HeapType::kAny: {
+            if (!enabled_features_.has_gc()) return node;
+            // Wrap {node} in object wrapper if it is an array/struct.
+            // Extract external function if this is a WasmInternalFunction.
+            // Otherwise (i.e. null and external refs), return input.
+            // Treat i31 as externref because they are indistinguishable from
+            // Smis.
+            // TODO(7748): Update this when JS interop is settled.
+            auto wrap = gasm_->MakeLabel();
+            auto function = gasm_->MakeLabel();
+            auto done = gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
+            gasm_->GotoIf(IsSmi(node), &done, node);
+            gasm_->GotoIf(gasm_->IsDataRefMap(gasm_->LoadMap(node)), &wrap);
+            gasm_->GotoIf(
+                gasm_->HasInstanceType(node, WASM_INTERNAL_FUNCTION_TYPE),
+                &function);
+            // This includes the case where {node == null}.
+            gasm_->Goto(&done, node);
+
+            gasm_->Bind(&wrap);
+            gasm_->Goto(&done, BuildAllocateObjectWrapper(node, context));
+
+            gasm_->Bind(&function);
+            gasm_->Goto(&done, gasm_->LoadFromObject(
+                                   MachineType::TaggedPointer(), node,
+                                   wasm::ObjectAccess::ToTagged(
+                                       WasmInternalFunction::kExternalOffset)));
+
+            gasm_->Bind(&done);
+            return done.PhiAt(0);
+          }
           default:
             DCHECK(type.has_index());
             if (module_->has_signature(type.ref_index())) {
@@ -6438,14 +6468,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                                      target, input, context);
   }
 
-  enum class I31Check : bool { Invalid, Valid };
-
   void BuildCheckValidRefValue(Node* input, Node* js_context,
-                               wasm::ValueType type, I31Check i31_check) {
+                               wasm::ValueType type) {
     // Make sure ValueType fits in a Smi.
     static_assert(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
-
-    auto done = gasm_->MakeLabel();
     // The instance node is always defined: if an instance is not available, it
     // is the undefined value.
     Node* inputs[] = {GetInstance(), input,
@@ -6455,15 +6481,16 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* check = gasm_->BuildChangeSmiToInt32(BuildCallToRuntimeWithContext(
         Runtime::kWasmIsValidRefValue, js_context, inputs, 3));
 
-    gasm_->GotoIf(check, &done, BranchHint::kTrue);
-    if (i31_check == I31Check::Valid) {
-      Node* is_smi = IsSmi(input);
-      gasm_->GotoIf(is_smi, &done, BranchHint::kTrue);
-    }
+    Diamond type_check(graph(), mcgraph()->common(), check, BranchHint::kTrue);
+    type_check.Chain(control());
+    SetControl(type_check.if_false);
+
+    Node* old_effect = effect();
     BuildCallToRuntimeWithContext(Runtime::kWasmThrowJSTypeError, js_context,
                                   nullptr, 0);
-    gasm_->Goto(&done);
-    gasm_->Bind(&done);
+
+    SetEffectControl(type_check.EffectPhi(old_effect, effect()),
+                     type_check.merge);
   }
 
   Node* BuildCheckString(Node* input, Node* js_context, wasm::ValueType type) {
@@ -6492,38 +6519,40 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kRefNull: {
         switch (type.heap_representation()) {
           case wasm::HeapType::kExtern:
-            return input;
+          case wasm::HeapType::kAny:
+            if (!enabled_features_.has_gc()) return input;
+            // If this is a wrapper for arrays/structs/i31s, unpack it.
+            // TODO(7748): Update this when JS interop has settled.
+            // We prefer not to unwrap functions here, because deciding whether
+            // that's valid for a given function is expensive (specifically,
+            // it's not valid for plain JS functions, because they don't have
+            // a WasmFunctionData/WasmInternalFunction inside). The consequence
+            // is that passing a funcref to JS and taking it back as {anyref}
+            // turns it into an opaque pointer that can't be cast back to
+            // {funcref}.
+            return BuildUnpackObjectWrapper(input, js_context,
+                                            kLeaveFunctionsAlone);
           case wasm::HeapType::kFunc:
-            BuildCheckValidRefValue(input, js_context, type, I31Check::Invalid);
+            BuildCheckValidRefValue(input, js_context, type);
             return BuildUnpackObjectWrapper(input, js_context,
                                             kUnwrapWasmExternalFunctions);
           case wasm::HeapType::kData:
           case wasm::HeapType::kArray:
-            // TODO(7748): Update this when JS interop has settled.
-            BuildCheckValidRefValue(input, js_context, type, I31Check::Invalid);
-            // This will just return {input} if the object is not wrapped, i.e.
-            // if it is null (given the check just above).
-            return BuildUnpackObjectWrapper(input, js_context,
-                                            kLeaveFunctionsAlone);
           case wasm::HeapType::kEq:
+          case wasm::HeapType::kI31:
             // TODO(7748): Update this when JS interop has settled.
-            BuildCheckValidRefValue(input, js_context, type, I31Check::Valid);
+            BuildCheckValidRefValue(input, js_context, type);
             // This will just return {input} if the object is not wrapped, i.e.
             // if it is null (given the check just above).
+            // Skip function unpacking here to save code size (they can't occur
+            // anyway).
             return BuildUnpackObjectWrapper(input, js_context,
                                             kLeaveFunctionsAlone);
           case wasm::HeapType::kString:
             return BuildCheckString(input, js_context, type);
-          case wasm::HeapType::kNone:
-          case wasm::HeapType::kNoFunc:
-          case wasm::HeapType::kNoExtern:
-          case wasm::HeapType::kAny:
-          case wasm::HeapType::kI31:
-            UNREACHABLE();
           default:
             if (module_->has_signature(type.ref_index())) {
-              BuildCheckValidRefValue(input, js_context, type,
-                                      I31Check::Invalid);
+              BuildCheckValidRefValue(input, js_context, type);
               return BuildUnpackObjectWrapper(input, js_context,
                                               kUnwrapWasmExternalFunctions);
             }
@@ -6702,7 +6731,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildCallAndReturn(bool is_import, Node* js_context,
                            Node* function_data,
                            base::SmallVector<Node*, 16> args,
-                           bool do_conversion, Node* frame_state) {
+                           const JSWasmCallData* js_wasm_call_data,
+                           Node* frame_state) {
     const int rets_count = static_cast<int>(sig_->return_count());
     base::SmallVector<Node*, 1> rets(rets_count);
 
@@ -6739,8 +6769,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     if (sig_->return_count() == 0) {
       jsval = UndefinedValue();
     } else if (sig_->return_count() == 1) {
-      jsval = !do_conversion ? rets[0]
-                             : ToJS(rets[0], sig_->GetReturn(), js_context);
+      jsval = js_wasm_call_data && !js_wasm_call_data->result_needs_conversion()
+                  ? rets[0]
+                  : ToJS(rets[0], sig_->GetReturn(), js_context);
     } else {
       int32_t return_count = static_cast<int32_t>(sig_->return_count());
       Node* size = gasm_->NumberConstant(return_count);
@@ -6825,7 +6856,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     }
   }
 
-  void BuildJSToWasmWrapper(bool is_import, bool do_conversion = true,
+  void BuildJSToWasmWrapper(bool is_import,
+                            const JSWasmCallData* js_wasm_call_data = nullptr,
                             Node* frame_state = nullptr) {
     const int wasm_param_count = static_cast<int>(sig_->parameter_count());
 
@@ -6853,7 +6885,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Check whether the signature of the function allows for a fast
     // transformation (if any params exist that need transformation).
     // Create a fast transformation path, only if it does.
-    bool include_fast_path = do_conversion && wasm_param_count > 0 &&
+    bool include_fast_path = !js_wasm_call_data && wasm_param_count > 0 &&
                              QualifiesForFastTransform(sig_);
 
     // Prepare Param() nodes. Param() nodes can only be created once,
@@ -6879,7 +6911,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         args[i + 1] = wasm_param;
       }
       Node* jsval = BuildCallAndReturn(is_import, js_context, function_data,
-                                       args, do_conversion, frame_state);
+                                       args, js_wasm_call_data, frame_state);
       gasm_->Goto(&done, jsval);
       gasm_->Bind(&slow_path);
     }
@@ -6887,6 +6919,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // and build the call.
     base::SmallVector<Node*, 16> args(args_count);
     for (int i = 0; i < wasm_param_count; ++i) {
+      bool do_conversion =
+          !js_wasm_call_data || js_wasm_call_data->arg_needs_conversion(i);
       if (do_conversion) {
         args[i + 1] =
             FromJS(params[i + 1], js_context, sig_->GetParam(i), frame_state);
@@ -6905,7 +6939,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       }
     }
     Node* jsval = BuildCallAndReturn(is_import, js_context, function_data, args,
-                                     do_conversion, frame_state);
+                                     js_wasm_call_data, frame_state);
     // If both the default and a fast transformation paths are present,
     // get the return value based on the path used.
     if (include_fast_path) {
@@ -7347,7 +7381,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         },
         // Initialize wasm-specific callback options fields
         [this](Node* options_stack_slot) {
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_SANDBOXED_POINTERS
           Node* mem_start = LOAD_INSTANCE_FIELD_NO_ELIMINATION(
               MemoryStart, MachineType::SandboxedPointer());
 #else
@@ -7606,11 +7640,12 @@ void BuildInlinedJSToWasmWrapper(
     Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
     const wasm::WasmModule* module, Isolate* isolate,
     compiler::SourcePositionTable* spt, StubCallMode stub_mode,
-    wasm::WasmFeatures features, Node* frame_state) {
+    wasm::WasmFeatures features, const JSWasmCallData* js_wasm_call_data,
+    Node* frame_state) {
   WasmWrapperGraphBuilder builder(zone, mcgraph, signature, module,
                                   WasmGraphBuilder::kNoSpecialParameterMode,
                                   isolate, spt, stub_mode, features);
-  builder.BuildJSToWasmWrapper(false, false, frame_state);
+  builder.BuildJSToWasmWrapper(false, js_wasm_call_data, frame_state);
 }
 
 std::unique_ptr<TurbofanCompilationJob> NewJSToWasmCompilationJob(

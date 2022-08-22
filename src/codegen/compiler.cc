@@ -102,31 +102,22 @@ void ResetProfilerTicks(JSFunction function, BytecodeOffset osr_offset) {
 
 class CompilerTracer : public AllStatic {
  public:
+  static void TracePrepareJob(Isolate* isolate, OptimizedCompilationInfo* info,
+                              const char* compiler_name) {
+    if (!FLAG_trace_opt || !info->IsOptimizing()) return;
+    CodeTracer::Scope scope(isolate->GetCodeTracer());
+    PrintTracePrefix(scope, "compiling method", info);
+    PrintF(scope.file(), " using %s%s", compiler_name,
+           info->is_osr() ? " OSR" : "");
+    PrintTraceSuffix(scope);
+  }
+
   static void TraceStartBaselineCompile(Isolate* isolate,
                                         Handle<SharedFunctionInfo> shared) {
     if (!FLAG_trace_baseline) return;
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "compiling method", shared, CodeKind::BASELINE);
-    PrintTraceSuffix(scope);
-  }
-
-  static void TraceStartMaglevCompile(Isolate* isolate,
-                                      Handle<JSFunction> function,
-                                      ConcurrencyMode mode) {
-    if (!FLAG_trace_opt) return;
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintTracePrefix(scope, "compiling method", function, CodeKind::MAGLEV);
-    PrintF(scope.file(), ", mode: %s", ToString(mode));
-    PrintTraceSuffix(scope);
-  }
-
-  static void TracePrepareJob(Isolate* isolate, OptimizedCompilationInfo* info,
-                              ConcurrencyMode mode) {
-    if (!FLAG_trace_opt || !info->IsOptimizing()) return;
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintTracePrefix(scope, "compiling method", info);
-    if (info->is_osr()) PrintF(scope.file(), " OSR");
-    PrintF(scope.file(), ", mode: %s", ToString(mode));
+    PrintF(scope.file(), " using Sparkplug");
     PrintTraceSuffix(scope);
   }
 
@@ -195,14 +186,6 @@ class CompilerTracer : public AllStatic {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "compiling", shared, CodeKind::BASELINE);
     PrintF(scope.file(), " - took %0.3f ms", ms_timetaken);
-    PrintTraceSuffix(scope);
-  }
-
-  static void TraceFinishMaglevCompile(Isolate* isolate,
-                                       Handle<JSFunction> function) {
-    if (!FLAG_trace_opt) return;
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintTracePrefix(scope, "completed compiling", function, CodeKind::MAGLEV);
     PrintTraceSuffix(scope);
   }
 
@@ -298,9 +281,10 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
                                       Handle<AbstractCode> abstract_code,
                                       CodeKind kind, double time_taken_ms) {
   DCHECK(!abstract_code.is_null());
-  DCHECK(!abstract_code.is_identical_to(BUILTIN_CODE(isolate, CompileLazy)));
-  if (!V8_REMOVE_BUILTINS_CODE_OBJECTS && V8_EXTERNAL_CODE_SPACE_BOOL) {
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     DCHECK_NE(*abstract_code, FromCodeT(*BUILTIN_CODE(isolate, CompileLazy)));
+  } else {
+    DCHECK(!abstract_code.is_identical_to(BUILTIN_CODE(isolate, CompileLazy)));
   }
 
   // Log the code generation. If source information is available include
@@ -989,11 +973,11 @@ class OptimizedCodeCache : public AllStatic {
 // allocated in a persistent handle scope that is detached and handed off to the
 // {compilation_info} after PrepareJob.
 bool PrepareJobWithHandleScope(OptimizedCompilationJob* job, Isolate* isolate,
-                               OptimizedCompilationInfo* compilation_info,
-                               ConcurrencyMode mode) {
+                               OptimizedCompilationInfo* compilation_info) {
   CompilationHandleScope compilation(isolate, compilation_info);
   CanonicalHandleScopeForTurbofan canonical(isolate, compilation_info);
-  CompilerTracer::TracePrepareJob(isolate, compilation_info, mode);
+  CompilerTracer::TracePrepareJob(isolate, compilation_info,
+                                  job->compiler_name());
   compilation_info->ReopenHandlesInNewHandleScope(isolate);
   return job->PrepareJob(isolate) == CompilationJob::SUCCEEDED;
 }
@@ -1008,8 +992,7 @@ bool CompileTurbofan_NotConcurrent(Isolate* isolate,
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.OptimizeNonConcurrent");
 
-  if (!PrepareJobWithHandleScope(job, isolate, compilation_info,
-                                 ConcurrencyMode::kSynchronous)) {
+  if (!PrepareJobWithHandleScope(job, isolate, compilation_info)) {
     CompilerTracer::TraceAbortedJob(isolate, compilation_info);
     return false;
   }
@@ -1070,8 +1053,7 @@ bool CompileTurbofan_Concurrent(Isolate* isolate,
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.OptimizeConcurrentPrepare");
 
-  if (!PrepareJobWithHandleScope(job.get(), isolate, compilation_info,
-                                 ConcurrencyMode::kConcurrent)) {
+  if (!PrepareJobWithHandleScope(job.get(), isolate, compilation_info)) {
     return false;
   }
 
@@ -1156,8 +1138,8 @@ MaybeHandle<CodeT> CompileTurbofan(Isolate* isolate,
 void RecordMaglevFunctionCompilation(Isolate* isolate,
                                      Handle<JSFunction> function) {
   PtrComprCageBase cage_base(isolate);
-  Handle<AbstractCode> abstract_code(ToAbstractCode(function->code(cage_base)),
-                                     isolate);
+  Handle<AbstractCode> abstract_code(
+      AbstractCode::cast(FromCodeT(function->code(cage_base))), isolate);
   Handle<SharedFunctionInfo> shared(function->shared(cage_base), isolate);
   Handle<Script> script(Script::cast(shared->script(cage_base)), isolate);
   Handle<FeedbackVector> feedback_vector(function->feedback_vector(cage_base),
@@ -1198,30 +1180,30 @@ MaybeHandle<CodeT> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
 
   // Prepare the job.
   auto job = maglev::MaglevCompilationJob::New(isolate, function);
-
-  {
-    CompilerTracer::TraceStartMaglevCompile(isolate, function, mode);
-    CompilationJob::Status status = job->PrepareJob(isolate);
-    CHECK_EQ(status, CompilationJob::SUCCEEDED);  // TODO(v8:7700): Use status.
-  }
+  CompilationJob::Status status = job->PrepareJob(isolate);
+  CHECK_EQ(status, CompilationJob::SUCCEEDED);  // TODO(v8:7700): Use status.
 
   if (IsSynchronous(mode)) {
+    function->reset_tiering_state();
     {
       // Park the main thread Isolate here, to be in the same state as
       // background threads.
       ParkedScope parked_scope(isolate->main_thread_local_isolate());
-      CompilationJob::Status status =
-          job->ExecuteJob(isolate->counters()->runtime_call_stats(),
-                          isolate->main_thread_local_isolate());
-      CHECK_EQ(status, CompilationJob::SUCCEEDED);
+      if (job->ExecuteJob(isolate->counters()->runtime_call_stats(),
+                          isolate->main_thread_local_isolate()) !=
+          CompilationJob::SUCCEEDED) {
+        return {};
+      }
     }
 
-    {
-      // TODO(v8:7700): Support OSR in FinalizeMaglevCompilationJob.
-      DCHECK(osr_offset.IsNone());
-      Compiler::FinalizeMaglevCompilationJob(job.get(), isolate);
+    if (job->FinalizeJob(isolate) != CompilationJob::SUCCEEDED) {
+      return {};
     }
 
+    RecordMaglevFunctionCompilation(isolate, function);
+    const bool kIsContextSpecializing = false;
+    OptimizedCodeCache::Insert(isolate, *function, osr_offset, function->code(),
+                               kIsContextSpecializing);
     return handle(function->code(), isolate);
   }
 
@@ -3924,7 +3906,7 @@ void Compiler::DisposeTurbofanCompilationJob(TurbofanCompilationJob* job,
 }
 
 // static
-void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
+bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
                                               Isolate* isolate) {
   VMState<COMPILER> state(isolate);
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
@@ -3972,7 +3954,7 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
           function->set_code(*compilation_info->code(), kReleaseStore);
         }
       }
-      return;
+      return CompilationJob::SUCCEEDED;
     }
   }
 
@@ -3984,41 +3966,20 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
       function->set_code(shared->GetCode(), kReleaseStore);
     }
   }
+  return CompilationJob::FAILED;
 }
 
 // static
-void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
+bool Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
                                             Isolate* isolate) {
 #ifdef V8_ENABLE_MAGLEV
   VMState<COMPILER> state(isolate);
-
-  const CompilationJob::Status status = job->FinalizeJob(isolate);
-
-  // TODO(v8:7700): Use the result and check if job succeed
-  // when all the bytecodes are implemented.
-  USE(status);
-
-  // TODO(v8:7700): Re-enable caching in a separate feedback vector slot. We
-  // probably shouldn't reuse the same slot as TF since that makes tiering
-  // logic from ML to TF more involved (it'd have to check the cached code
-  // kind).
-  // const bool kIsContextSpecializing = false;
-  // OptimizedCodeCache::Insert(isolate, *job->function(),
-  //                            BytecodeOffset::None(),
-  //                            job->function()->code(),
-  //                            kIsContextSpecializing);
-
-  static constexpr BytecodeOffset osr_offset = BytecodeOffset::None();
-  ResetTieringState(*job->function(), osr_offset);
-
-  if (status == CompilationJob::SUCCEEDED) {
-    // Note the finalized Code object has already been installed on the
-    // function by MaglevCompilationJob::FinalizeJobImpl.
-
-    RecordMaglevFunctionCompilation(isolate, job->function());
-    CompilerTracer::TraceFinishMaglevCompile(isolate, job->function());
-  }
+  const bool kIsContextSpecializing = false;
+  OptimizedCodeCache::Insert(isolate, *job->function(), BytecodeOffset::None(),
+                             job->function()->code(), kIsContextSpecializing);
+  RecordMaglevFunctionCompilation(isolate, job->function());
 #endif
+  return CompilationJob::SUCCEEDED;
 }
 
 // static

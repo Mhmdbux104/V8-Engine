@@ -263,10 +263,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
 
   const bool is_marked_for_any_optimization =
       (static_cast<uint32_t>(tiering_state) & kNoneOrInProgressMask) != 0;
-  // TODO(v8:7700): Change the condition below for Maglev OSR once it is
-  // implemented.
-  if (is_marked_for_any_optimization ||
-      function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
+  if (is_marked_for_any_optimization || function.HasAvailableOptimizedCode()) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in the unoptimized frame (this implies a long-running loop).
     if (SmallEnoughForOSR(isolate_, function)) {
@@ -279,7 +276,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
   }
 
   DCHECK(!is_marked_for_any_optimization &&
-         !function.HasAvailableCodeKind(CodeKind::TURBOFAN));
+         !function.HasAvailableOptimizedCode());
   OptimizationDecision d = ShouldOptimize(function, code_kind);
   if (d.should_optimize()) Optimize(function, d);
 }
@@ -375,7 +372,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function) {
   // compile request and fulfillment, which doesn't work with strictly linear
   // tiering.
   if (CanCompileWithBaseline(isolate_, function->shared()) &&
-      function->ActiveTierIsIgnition()) {
+      !function->ActiveTierIsBaseline()) {
     if (FLAG_baseline_batch_compilation) {
       isolate_->baseline_batch_compiler()->EnqueueFunction(function);
     } else {

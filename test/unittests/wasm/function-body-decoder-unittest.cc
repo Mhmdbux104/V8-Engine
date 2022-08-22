@@ -4526,52 +4526,6 @@ TEST_F(FunctionBodyDecoderTest, DropOnEmptyStack) {
   ExpectValidates(sigs.v_v(), {kExprUnreachable, kExprDrop}, kAppendEnd);
 }
 
-TEST_F(FunctionBodyDecoderTest, ExternInternalize) {
-  WASM_FEATURE_SCOPE(gc);
-  ExpectValidates(FunctionSig::Build(zone(), {kWasmAnyRef}, {}),
-                  {WASM_GC_INTERNALIZE(WASM_REF_NULL(kNoExternCode))});
-  ExpectValidates(FunctionSig::Build(zone(), {kWasmAnyRef}, {kWasmExternRef}),
-                  {WASM_GC_INTERNALIZE(WASM_LOCAL_GET(0))});
-  ExpectValidates(
-      FunctionSig::Build(zone(), {kWasmAnyRef}, {kWasmExternRef.AsNonNull()}),
-      {WASM_GC_INTERNALIZE(WASM_LOCAL_GET(0))});
-  ExpectFailure(FunctionSig::Build(zone(), {kWasmAnyRef}, {}),
-                {WASM_GC_INTERNALIZE(kExprNop)}, kAppendEnd,
-                "not enough arguments on the stack for extern.internalize "
-                "(need 1, got 0)");
-  ExpectFailure(
-      FunctionSig::Build(zone(), {kWasmAnyRef.AsNonNull()}, {kWasmExternRef}),
-      {WASM_GC_INTERNALIZE(WASM_LOCAL_GET(0))}, kAppendEnd,
-      "type error in fallthru[0] (expected (ref any), got anyref)");
-  ExpectFailure(FunctionSig::Build(zone(), {kWasmAnyRef}, {kWasmAnyRef}),
-                {WASM_GC_INTERNALIZE(WASM_LOCAL_GET(0))}, kAppendEnd,
-                "extern.internalize[0] expected type externref, found "
-                "local.get of type anyref");
-}
-
-TEST_F(FunctionBodyDecoderTest, ExternExternalize) {
-  WASM_FEATURE_SCOPE(gc);
-  ExpectValidates(FunctionSig::Build(zone(), {kWasmExternRef}, {}),
-                  {WASM_GC_EXTERNALIZE(WASM_REF_NULL(kNoneCode))});
-  ExpectValidates(FunctionSig::Build(zone(), {kWasmExternRef}, {kWasmAnyRef}),
-                  {WASM_GC_EXTERNALIZE(WASM_LOCAL_GET(0))});
-  ExpectValidates(
-      FunctionSig::Build(zone(), {kWasmExternRef}, {kWasmAnyRef.AsNonNull()}),
-      {WASM_GC_EXTERNALIZE(WASM_LOCAL_GET(0))});
-  ExpectFailure(FunctionSig::Build(zone(), {kWasmExternRef}, {}),
-                {WASM_GC_EXTERNALIZE(kExprNop)}, kAppendEnd,
-                "not enough arguments on the stack for extern.externalize "
-                "(need 1, got 0)");
-  ExpectFailure(
-      FunctionSig::Build(zone(), {kWasmExternRef.AsNonNull()}, {kWasmAnyRef}),
-      {WASM_GC_EXTERNALIZE(WASM_LOCAL_GET(0))}, kAppendEnd,
-      "type error in fallthru[0] (expected (ref extern), got externref)");
-  ExpectFailure(FunctionSig::Build(zone(), {kWasmExternRef}, {kWasmExternRef}),
-                {WASM_GC_EXTERNALIZE(WASM_LOCAL_GET(0))}, kAppendEnd,
-                "extern.externalize[0] expected type anyref, found "
-                "local.get of type externref");
-}
-
 class BranchTableIteratorTest : public TestWithZone {
  public:
   BranchTableIteratorTest() : TestWithZone() {}
@@ -4867,15 +4821,17 @@ TEST_F(WasmOpcodeLengthTest, GCOpcodes) {
   ExpectLength(4, 0xfb, kExprBrOnCastStatic & 0xFF);
   ExpectLength(4, 0xfb, kExprBrOnCastStaticFail & 0xFF);
 
+  // GC opcodes aren't parsed as LEBs.
+
   // struct.new, with leb immediate operand.
   ExpectLength(3, 0xfb, 0x07, 0x42);
   ExpectLength(4, 0xfb, 0x07, 0x80, 0x00);
 
   // string.new_wtf8 with $mem=0, $policy=0.
-  ExpectLength(5, 0xfb, 0x80, 0x01, 0x00, 0x00);
+  ExpectLength(4, 0xfb, 0x80, 0x00, 0x00);
 
   // string.as_wtf8.
-  ExpectLength(3, 0xfb, 0x90, 0x01);
+  ExpectLength(2, 0xfb, 0x90);
 }
 
 TEST_F(WasmOpcodeLengthTest, PrefixedOpcodesLEB) {

@@ -1276,12 +1276,8 @@ bool StringRef::SupportedStringKind() const {
   return IsInternalizedString() || object()->IsThinString();
 }
 
-bool StringRef::IsContentAccessible() const {
-  return data_->kind() != kNeverSerializedHeapObject || SupportedStringKind();
-}
-
 base::Optional<Handle<String>> StringRef::ObjectIfContentAccessible() {
-  if (!IsContentAccessible()) {
+  if (data_->kind() == kNeverSerializedHeapObject && !SupportedStringKind()) {
     TRACE_BROKER_MISSING(
         broker(),
         "content for kNeverSerialized unsupported string kind " << *this);
@@ -1291,12 +1287,21 @@ base::Optional<Handle<String>> StringRef::ObjectIfContentAccessible() {
   }
 }
 
-int StringRef::length() const { return object()->length(kAcquireLoad); }
+base::Optional<int> StringRef::length() const {
+  if (data_->kind() == kNeverSerializedHeapObject && !SupportedStringKind()) {
+    TRACE_BROKER_MISSING(
+        broker(),
+        "length for kNeverSerialized unsupported string kind " << *this);
+    return base::nullopt;
+  } else {
+    return object()->length(kAcquireLoad);
+  }
+}
 
 base::Optional<uint16_t> StringRef::GetFirstChar() const { return GetChar(0); }
 
 base::Optional<uint16_t> StringRef::GetChar(int index) const {
-  if (!IsContentAccessible()) {
+  if (data_->kind() == kNeverSerializedHeapObject && !SupportedStringKind()) {
     TRACE_BROKER_MISSING(
         broker(),
         "get char for kNeverSerialized unsupported string kind " << *this);
@@ -1313,7 +1318,7 @@ base::Optional<uint16_t> StringRef::GetChar(int index) const {
 }
 
 base::Optional<double> StringRef::ToNumber() {
-  if (!IsContentAccessible()) {
+  if (data_->kind() == kNeverSerializedHeapObject && !SupportedStringKind()) {
     TRACE_BROKER_MISSING(
         broker(),
         "number for kNeverSerialized unsupported string kind " << *this);
@@ -2161,9 +2166,11 @@ BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP_C
 
-CodeTRef JSFunctionRef::code() const {
+CodeRef JSFunctionRef::code() const {
   CodeT code = object()->code(kAcquireLoad);
-  return MakeRefAssumeMemoryFence(broker(), code);
+  // Safe to do a relaxed conversion to Code here since CodeT::code field is
+  // modified only by GC and the CodeT was acquire-loaded.
+  return MakeRefAssumeMemoryFence(broker(), FromCodeT(code, kRelaxedLoad));
 }
 
 NativeContextRef JSFunctionRef::native_context() const {
@@ -2245,38 +2252,14 @@ std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
   }
 }
 
-namespace {
-
-unsigned GetInlinedBytecodeSizeImpl(Code code) {
-  unsigned value = code.inlined_bytecode_size();
+unsigned CodeRef::GetInlinedBytecodeSize() const {
+  unsigned value = object()->inlined_bytecode_size();
   if (value > 0) {
     // Don't report inlined bytecode size if the code object was already
     // deoptimized.
-    value = code.marked_for_deoptimization() ? 0 : value;
+    value = object()->marked_for_deoptimization() ? 0 : value;
   }
   return value;
-}
-
-}  // namespace
-
-unsigned CodeRef::GetInlinedBytecodeSize() const {
-  return GetInlinedBytecodeSizeImpl(*object());
-}
-
-unsigned CodeDataContainerRef::GetInlinedBytecodeSize() const {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  CodeDataContainer codet = *object();
-  if (codet.is_off_heap_trampoline()) {
-    return 0;
-  }
-
-  // Safe to do a relaxed conversion to Code here since CodeT::code field is
-  // modified only by GC and the CodeT was acquire-loaded.
-  Code code = codet.code(kRelaxedLoad);
-  return GetInlinedBytecodeSizeImpl(code);
-#else
-  UNREACHABLE();
-#endif  // V8_EXTERNAL_CODE_SPACE
 }
 
 #undef BIMODAL_ACCESSOR

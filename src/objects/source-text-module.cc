@@ -683,34 +683,6 @@ MaybeHandle<JSObject> SourceTextModule::GetImportMeta(
   return Handle<JSObject>::cast(import_meta);
 }
 
-bool SourceTextModule::MaybeHandleEvaluationException(
-    Isolate* isolate, ZoneForwardList<Handle<SourceTextModule>>* stack) {
-  DisallowGarbageCollection no_gc;
-  Object pending_exception = isolate->pending_exception();
-  if (isolate->is_catchable_by_javascript(pending_exception)) {
-    //  a. For each Cyclic Module Record m in stack, do
-    for (Handle<SourceTextModule>& descendant : *stack) {
-      //   i. Assert: m.[[Status]] is "evaluating".
-      CHECK_EQ(descendant->status(), kEvaluating);
-      //  ii. Set m.[[Status]] to "evaluated".
-      // iii. Set m.[[EvaluationError]] to result.
-      descendant->RecordError(isolate, pending_exception);
-    }
-    return true;
-  }
-  // If the exception was a termination exception, rejecting the promise
-  // would resume execution, and our API contract is to return an empty
-  // handle. The module's status should be set to kErrored and the
-  // exception field should be set to `null`.
-  RecordError(isolate, pending_exception);
-  for (Handle<SourceTextModule>& descendant : *stack) {
-    descendant->RecordError(isolate, pending_exception);
-  }
-  CHECK_EQ(status(), kErrored);
-  CHECK_EQ(exception(), *isolate->factory()->null_value());
-  return false;
-}
-
 MaybeHandle<Object> SourceTextModule::Evaluate(
     Isolate* isolate, Handle<SourceTextModule> module) {
   CHECK(module->status() == kLinked || module->status() == kEvaluated);
@@ -732,8 +704,26 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
   Handle<Object> unused_result;
   if (!InnerModuleEvaluation(isolate, module, &stack, &dfs_index)
            .ToHandle(&unused_result)) {
-    if (!module->MaybeHandleEvaluationException(isolate, &stack)) return {};
+    //  a. For each Cyclic Module Record m in stack, do
+    for (auto& descendant : stack) {
+      //   i. Assert: m.[[Status]] is "evaluating".
+      CHECK_EQ(descendant->status(), kEvaluating);
+      //  ii. Set m.[[Status]] to "evaluated".
+      // iii. Set m.[[EvaluationError]] to result.
+      Module::RecordErrorUsingPendingException(isolate, descendant);
+    }
+
+    // If the exception was a termination exception, rejecting the promise
+    // would resume execution, and our API contract is to return an empty
+    // handle. The module's status should be set to kErrored and the
+    // exception field should be set to `null`.
+    if (!isolate->is_catchable_by_javascript(isolate->pending_exception())) {
+      CHECK_EQ(module->status(), kErrored);
+      CHECK_EQ(module->exception(), *isolate->factory()->null_value());
+      return {};
+    }
     CHECK_EQ(module->exception(), isolate->pending_exception());
+
     //  d. Perform ! Call(capability.[[Reject]], undefined,
     //                    «result.[[Value]]»).
     isolate->clear_pending_exception();
@@ -885,7 +875,7 @@ void SourceTextModule::AsyncModuleExecutionRejected(
   }
 
   // 5. Set module.[[EvaluationError]] to ThrowCompletion(error).
-  module->RecordError(isolate, *exception);
+  Module::RecordError(isolate, module, exception);
 
   // 6. Set module.[[AsyncEvaluating]] to false.
   isolate->DidFinishModuleAsyncEvaluation(module->async_evaluating_ordinal());
@@ -1032,56 +1022,49 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
     Isolate* isolate, Handle<SourceTextModule> module,
     ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
   STACK_CHECK(isolate, MaybeHandle<Object>());
-  int module_status = module->status();
+
   // InnerModuleEvaluation(module, stack, index)
   // 2. If module.[[Status]] is "evaluated", then
   //    a. If module.[[EvaluationError]] is undefined, return index.
   //       (We return undefined instead)
-  if (module_status == kEvaluated || module_status == kEvaluating) {
+  if (module->status() == kEvaluated || module->status() == kEvaluating) {
     return isolate->factory()->undefined_value();
   }
 
   //    b. Otherwise return module.[[EvaluationError]].
   //       (We throw on isolate and return a MaybeHandle<Object>
   //        instead)
-  if (module_status == kErrored) {
+  if (module->status() == kErrored) {
     isolate->Throw(module->exception());
     return MaybeHandle<Object>();
   }
 
   // 4. Assert: module.[[Status]] is "linked".
-  CHECK_EQ(module_status, kLinked);
+  CHECK_EQ(module->status(), kLinked);
 
-  Handle<FixedArray> requested_modules;
+  // 5. Set module.[[Status]] to "evaluating".
+  module->SetStatus(kEvaluating);
 
-  {
-    DisallowGarbageCollection no_gc;
-    SourceTextModule raw_module = *module;
-    // 5. Set module.[[Status]] to "evaluating".
-    raw_module.SetStatus(kEvaluating);
+  // 6. Set module.[[DFSIndex]] to index.
+  module->set_dfs_index(*dfs_index);
 
-    // 6. Set module.[[DFSIndex]] to index.
-    raw_module.set_dfs_index(*dfs_index);
+  // 7. Set module.[[DFSAncestorIndex]] to index.
+  module->set_dfs_ancestor_index(*dfs_index);
 
-    // 7. Set module.[[DFSAncestorIndex]] to index.
-    raw_module.set_dfs_ancestor_index(*dfs_index);
+  // 8. Set module.[[PendingAsyncDependencies]] to 0.
+  DCHECK(!module->HasPendingAsyncDependencies());
 
-    // 8. Set module.[[PendingAsyncDependencies]] to 0.
-    DCHECK(!raw_module.HasPendingAsyncDependencies());
+  // 9. Set module.[[AsyncParentModules]] to a new empty List.
+  module->set_async_parent_modules(ReadOnlyRoots(isolate).empty_array_list());
 
-    // 9. Set module.[[AsyncParentModules]] to a new empty List.
-    raw_module.set_async_parent_modules(
-        ReadOnlyRoots(isolate).empty_array_list());
+  // 10. Set index to index + 1.
+  (*dfs_index)++;
 
-    // 10. Set index to index + 1.
-    (*dfs_index)++;
+  // 11. Append module to stack.
+  stack->push_front(module);
 
-    // 11. Append module to stack.
-    stack->push_front(module);
-
-    // Recursion.
-    requested_modules = handle(raw_module.requested_modules(), isolate);
-  }
+  // Recursion.
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
 
   // 12. For each String required that is an element of
   //     module.[[RequestedModules]], do
@@ -1096,14 +1079,13 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
           isolate,
           InnerModuleEvaluation(isolate, required_module, stack, dfs_index),
           Object);
-      int required_module_status = required_module->status();
 
       //    i. Assert: requiredModule.[[Status]] is either "evaluating" or
       //       "evaluated".
       //       (We also assert the module cannot be errored, because if it was
       //        we would have already returned from InnerModuleEvaluation)
-      CHECK_GE(required_module_status, kEvaluating);
-      CHECK_NE(required_module_status, kErrored);
+      CHECK_GE(required_module->status(), kEvaluating);
+      CHECK_NE(required_module->status(), kErrored);
 
       //   ii.  Assert: requiredModule.[[Status]] is "evaluating" if and
       //        only if requiredModule is in stack.
@@ -1114,7 +1096,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
           }));
 
       //  iii.  If requiredModule.[[Status]] is "evaluating", then
-      if (required_module_status == kEvaluating) {
+      if (required_module->status() == kEvaluating) {
         //      1. Set module.[[DFSAncestorIndex]] to
         //         min(
         //           module.[[DFSAncestorIndex]],
@@ -1126,10 +1108,9 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
         //   iv. Otherwise,
         //      1. Set requiredModule to requiredModule.[[CycleRoot]].
         required_module = required_module->GetCycleRoot(isolate);
-        required_module_status = required_module->status();
 
         //      2. Assert: requiredModule.[[Status]] is "evaluated".
-        CHECK_GE(required_module_status, kEvaluated);
+        CHECK_GE(required_module->status(), kEvaluated);
 
         //      3. If requiredModule.[[EvaluationError]] is not undefined,
         //         return module.[[EvaluationError]].
@@ -1138,7 +1119,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
         //          where the AsyncCycleRoot has an error. Instead of returning
         //          the exception, we throw on isolate and return a
         //          MaybeHandle<Object>)
-        if (required_module_status == kErrored) {
+        if (required_module->status() == kErrored) {
           isolate->Throw(required_module->exception());
           return MaybeHandle<Object>();
         }

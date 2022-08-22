@@ -135,7 +135,7 @@ class ScopeIterator {
   void AdvanceContext();
   void CollectLocalsFromCurrentScope();
 
-  int GetSourcePosition() const;
+  int GetSourcePosition();
 
   void TryParseAndRetrieveScopes(ReparseStrategy strategy);
 

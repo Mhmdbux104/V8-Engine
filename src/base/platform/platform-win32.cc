@@ -19,8 +19,7 @@
 
 // This has to come after windows.h.
 #include <VersionHelpers.h>
-#include <dbghelp.h>  // For SymLoadModule64 and al.
-#include <malloc.h>   // For _msize()
+#include <dbghelp.h>   // For SymLoadModule64 and al.
 #include <mmsystem.h>  // For timeGetTime().
 #include <tlhelp32.h>  // For Module32First and al.
 
@@ -1016,15 +1015,6 @@ bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
   return result != nullptr;
 }
 
-void OS::SetDataReadOnly(void* address, size_t size) {
-  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
-  DCHECK_EQ(0, size % CommitPageSize());
-
-  unsigned long old_protection;
-  CHECK(VirtualProtect(address, size, PAGE_READONLY, &old_protection));
-  CHECK_EQ(PAGE_READWRITE, old_protection);
-}
-
 // static
 bool OS::RecommitPages(void* address, size_t size, MemoryPermission access) {
   return SetPermissions(address, size, access);
@@ -1765,9 +1755,6 @@ Stack::StackSlot Stack::GetCurrentStackPosition() {
   return __builtin_frame_address(0);
 #endif
 }
-
-// static
-size_t Malloc::GetUsableSize(void* ptr) { return _msize(ptr); }
 
 }  // namespace base
 }  // namespace v8

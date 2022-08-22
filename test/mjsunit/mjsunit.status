@@ -46,6 +46,7 @@
   # Temporal tests to be implemented
   # https://crbug.com/v8/11544
   'temporal/calendar-week-of-year': [FAIL],
+  'temporal/duration-add': [FAIL],
 
   ##############################################################################
   # Open bugs.
@@ -923,6 +924,8 @@
 }],  # 'arch == riscv64 or arch == riscv32'
 
 [ 'arch == riscv32' , {
+'wasm/generic-wrapper':[SKIP],
+'wasm/many-parameters':[SKIP],
 'wasm/compare-exchange64-stress':[SKIP],
 }], # 'arch == riscv32'
 
@@ -1106,9 +1109,6 @@
     'compiler/regress-1224277': [SKIP],
     'regress/regress-1220974': [SKIP],
     'regress/regress-992389': [SKIP],
-
-    # BUG(v8:13153) Skipped until issue is fixed to reduce noise on alerts.
-    'regress/regress-1034322': [SKIP],
 }], # gc_fuzzer or deopt_fuzzer
 
 ##############################################################################
@@ -1355,10 +1355,7 @@
   # which in turn can lead to different deopt behavior.
   'compiler/number-abs': [SKIP],
   'compiler/number-toboolean': [SKIP],
-  # Type assertions block the propagation of word64 truncation useinfo,
-  # leading to differences in representation selection.
-  'compiler/bigint-multiply-truncate': [SKIP],
-  'wasm/bigint-opt': [SKIP]
+  'wasm/bigint-opt': [SKIP],
 }],  # variant == assert_types
 
 ##############################################################################
@@ -1433,9 +1430,6 @@
   # Script referenced only through context-dependent SourceTextModule
   # https://bugs.chromium.org/p/v8/issues/detail?id=11073
   'tools/processor': [SKIP],
-
-  # https://crbug.com/v8/13181
-  'maglev/get-template-object': [SKIP],
 }],  # variant == stress_snapshot and arch == x64
 
 ##############################################################################
@@ -1585,9 +1579,6 @@
   'default-nospec': [SKIP],
   'es6/collections-constructor-*': [SKIP],
   'es6/map-constructor-entry-side-effect*': [SKIP],
-
-  'shared-memory/shared-string-promotion-minor': [SKIP],
-  'shared-memory/shared-string-promotion-major': [SKIP],
 }], # single_generation
 
 ################################################################################

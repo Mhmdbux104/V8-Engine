@@ -123,11 +123,8 @@ let kWasmExternRef = -0x11;
 let kWasmAnyRef = -0x12;
 let kWasmEqRef = -0x13;
 let kWasmI31Ref = -0x16;
-let kWasmNullExternRef = -0x17;
-let kWasmNullFuncRef = -0x18;
 let kWasmDataRef = -0x19;
 let kWasmArrayRef = -0x1a;
-let kWasmNullRef = -0x1b;
 let kWasmStringRef = -0x1c;
 let kWasmStringViewWtf8 = -0x1d;
 let kWasmStringViewWtf16 = -0x1e;
@@ -141,11 +138,8 @@ let kExternRefCode = kWasmExternRef & kLeb128Mask;
 let kAnyRefCode = kWasmAnyRef & kLeb128Mask;
 let kEqRefCode = kWasmEqRef & kLeb128Mask;
 let kI31RefCode = kWasmI31Ref & kLeb128Mask;
-let kNullExternRefCode = kWasmNullExternRef & kLeb128Mask;
-let kNullFuncRefCode = kWasmNullFuncRef & kLeb128Mask;
 let kDataRefCode = kWasmDataRef & kLeb128Mask;
 let kArrayRefCode = kWasmArrayRef & kLeb128Mask;
-let kNullRefCode = kWasmNullRef & kLeb128Mask;
 let kStringRefCode = kWasmStringRef & kLeb128Mask;
 let kStringViewWtf8Code = kWasmStringViewWtf8 & kLeb128Mask;
 let kStringViewWtf16Code = kWasmStringViewWtf16 & kLeb128Mask;
@@ -475,16 +469,6 @@ for (let prefix in kPrefixOpcodes) {
   defineWasmOpcode(`k${prefix}Prefix`, kPrefixOpcodes[prefix]);
 }
 
-// Use these for multi-byte instructions (opcode > 0x7F needing two LEB bytes):
-function SimdInstr(opcode) {
-  if (opcode <= 0x7F) return [kSimdPrefix, opcode];
-  return [kSimdPrefix, 0x80 | (opcode & 0x7F), opcode >> 7];
-}
-function GCInstr(opcode) {
-  if (opcode <= 0x7F) return [kGCPrefix, opcode];
-  return [kGCPrefix, 0x80 | (opcode & 0x7F), opcode >> 7];
-}
-
 // GC opcodes
 let kExprStructGet = 0x03;
 let kExprStructGetS = 0x04;
@@ -523,8 +507,6 @@ let kExprBrOnArray = 0x66;
 let kExprBrOnNonData = 0x64;
 let kExprBrOnNonI31 = 0x65;
 let kExprBrOnNonArray = 0x67;
-let kExprExternInternalize = 0x70;
-let kExprExternExternalize = 0x71;
 let kExprStringNewWtf8 = 0x80;
 let kExprStringNewWtf16 = 0x81;
 let kExprStringConst = 0x82;

@@ -4,6 +4,7 @@
 
 #include "src/heap/new-spaces.h"
 
+#include "paged-spaces.h"
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
@@ -495,21 +496,11 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
   PtrComprCageBase cage_base(isolate);
   VerifyPointersVisitor visitor(heap());
   const Page* page = current_page;
-  while (true) {
-    if (current_address == top()) {
-      if (FLAG_minor_mc) {
-        // Jump over the current allocation area.
-        current_address = limit();
-      } else {
-        // Early bailout since everything after top() should be free space.
-        break;
-      }
-    }
+  while (current_address != top()) {
     if (!Page::IsAlignedToPageSize(current_address)) {
       // The allocation pointer should not be in the middle of an object.
-      CHECK_IMPLIES(!FLAG_minor_mc,
-                    !Page::FromAddress(current_address)->ContainsLimit(top()) ||
-                        current_address < top());
+      CHECK(!Page::FromAddress(current_address)->ContainsLimit(top()) ||
+            current_address < top());
 
       HeapObject object = HeapObject::FromAddress(current_address);
 
@@ -542,7 +533,6 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
     } else {
       // At end of page, switch to next page.
       page = page->next_page();
-      if (!page) break;
       CHECK(!page->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
       CHECK(!page->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
       current_address = page->area_start();
@@ -909,9 +899,10 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(
       target_capacity_(initial_capacity_) {
   DCHECK_LE(initial_capacity_, max_capacity_);
 
-  if (!PreallocatePages()) {
-    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
-  }
+  // Adding entries to the free list requires having a map for free space. Not
+  // preallocating pages yet because the map may not be available yet when the
+  // space is initialized. `EnsureCurrentCapacity()` should be called after maps
+  // are allocated to preallocate pages.
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -957,7 +948,6 @@ void PagedSpaceForNewSpace::Shrink() {
       Page* current_page = page;
       page = page->next_page();
       if (current_page->allocated_bytes() == 0) {
-        memory_chunk_list().Remove(current_page);
         ReleasePage(current_page);
       }
     }
@@ -991,26 +981,19 @@ void PagedSpaceForNewSpace::ReleasePage(Page* page) {
 }
 
 bool PagedSpaceForNewSpace::AddFreshPage() {
-  DCHECK_LE(TotalCapacity(), MaximumCapacity());
-  if (current_capacity_ >= target_capacity_) return false;
-  return EnsureCurrentCapacity();
-}
-
-bool PagedSpaceForNewSpace::PreallocatePages() {
-  // Verify that the free space map is already initialized. Otherwise, new free
-  // list entries will be invalid.
-  while (current_capacity_ < target_capacity_) {
-    if (!TryExpandImpl()) return false;
-  }
-  DCHECK_EQ(current_capacity_, target_capacity_);
-  return true;
+  if (TotalCapacity() >= MaximumCapacity()) return false;
+  return TryExpandImpl();
 }
 
 bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
   // Verify that the free space map is already initialized. Otherwise, new free
   // list entries will be invalid.
   DCHECK_NE(0, heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
-  return PreallocatePages();
+  while (current_capacity_ < target_capacity_) {
+    if (!TryExpandImpl()) return false;
+  }
+  DCHECK_EQ(current_capacity_, target_capacity_);
+  return true;
 }
 
 void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
@@ -1052,7 +1035,7 @@ PagedNewSpace::~PagedNewSpace() {
 void PagedNewSpace::Verify(Isolate* isolate) const {
   const Page* first_page = paged_space_.first_page();
 
-  if (first_page) VerifyImpl(isolate, first_page, first_page->area_start());
+  VerifyImpl(isolate, first_page, first_page->area_start());
 
   // Check paged-spaces.
   VerifyPointersVisitor visitor(heap());

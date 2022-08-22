@@ -10,12 +10,12 @@ function TestMultiply(a, b) {
 
 function OptimizeAndTest(fn) {
   %PrepareFunctionForOptimization(fn);
-  assertEquals(12n, fn(3n, 4n));
-  assertEquals(30n, fn(5n, 6n));
+  assertEquals(fn(3n, 4n), 12n);
+  assertEquals(fn(5n, 6n), 30n);
   %OptimizeFunctionOnNextCall(fn);
-  assertEquals(56n, fn(7n, 8n));
+  assertEquals(fn(7n, 8n), 56n);
   assertOptimized(fn);
-  assertEquals(56, fn(7, 8));
+  assertEquals(fn(7, 8), 56);
   assertUnoptimized(fn);
 }
 

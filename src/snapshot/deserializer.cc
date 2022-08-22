@@ -345,7 +345,7 @@ void PostProcessExternalString(ExternalString string, Isolate* isolate) {
   uint32_t index = string.GetResourceRefForDeserialization();
   Address address =
       static_cast<Address>(isolate->api_external_references()[index]);
-  string.InitExternalPointerFields(isolate);
+  string.AllocateExternalPointerEntries(isolate);
   string.set_address_as_resource(isolate, address);
   isolate->heap()->UpdateExternalString(string, 0,
                                         string.ExternalPayloadSize());
@@ -486,20 +486,9 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
              InstanceTypeChecker::IsCodeDataContainer(instance_type)) {
     auto code_data_container = CodeDataContainer::cast(raw_obj);
     code_data_container.set_code_cage_base(isolate()->code_cage_base());
-    code_data_container.init_code_entry_point(main_thread_isolate(),
-                                              kNullAddress);
-#ifdef V8_EXTERNAL_CODE_SPACE
-    if (V8_REMOVE_BUILTINS_CODE_OBJECTS &&
-        code_data_container.is_off_heap_trampoline()) {
-      Address entry = OffHeapInstructionStart(code_data_container,
-                                              code_data_container.builtin_id());
-      code_data_container.SetEntryPointForOffHeapBuiltin(main_thread_isolate(),
-                                                         entry);
-    } else {
-      code_data_container.UpdateCodeEntryPoint(main_thread_isolate(),
-                                               code_data_container.code());
-    }
-#endif
+    code_data_container.AllocateExternalPointerEntries(main_thread_isolate());
+    code_data_container.UpdateCodeEntryPoint(main_thread_isolate(),
+                                             code_data_container.code());
   } else if (InstanceTypeChecker::IsMap(instance_type)) {
     if (FLAG_log_maps) {
       // Keep track of all seen Maps to log them later since they might be only
@@ -527,8 +516,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     Handle<DescriptorArray> descriptors = Handle<DescriptorArray>::cast(obj);
     new_descriptor_arrays_.push_back(descriptors);
   } else if (InstanceTypeChecker::IsNativeContext(instance_type)) {
-    NativeContext::cast(raw_obj).init_microtask_queue(main_thread_isolate(),
-                                                      nullptr);
+    NativeContext::cast(raw_obj).AllocateExternalPointerEntries(
+        main_thread_isolate());
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     LogScriptEvents(Script::cast(*obj));
   }

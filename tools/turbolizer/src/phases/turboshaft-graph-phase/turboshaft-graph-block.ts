@@ -13,7 +13,7 @@ export class TurboshaftGraphBlock extends Node<TurboshaftGraphEdge<TurboshaftGra
   deferred: boolean;
   predecessors: Array<string>;
   nodes: Array<TurboshaftGraphNode>;
-  showCustomData: boolean;
+  showProperties: boolean;
   collapsed: boolean;
   collapsedLabel: string;
   collapsedLabelBox: { width: number, height: number };
@@ -30,14 +30,14 @@ export class TurboshaftGraphBlock extends Node<TurboshaftGraphEdge<TurboshaftGra
     this.visible = true;
   }
 
-  public getHeight(showCustomData: boolean): number {
+  public getHeight(showProperties: boolean): number {
     if (this.collapsed) return this.labelBox.height + this.collapsedLabelBox.height;
 
-    if (this.showCustomData != showCustomData) {
+    if (this.showProperties != showProperties) {
       this.height = this.nodes.reduce<number>((accumulator: number, node: TurboshaftGraphNode) => {
-        return accumulator + node.getHeight(showCustomData);
+        return accumulator + node.getHeight(showProperties);
       }, this.labelBox.height);
-      this.showCustomData = showCustomData;
+      this.showProperties = showProperties;
     }
 
     return this.height;
@@ -58,7 +58,7 @@ export class TurboshaftGraphBlock extends Node<TurboshaftGraphEdge<TurboshaftGra
   public compressHeight(): void {
     if (this.collapsed) {
       this.height = this.getHeight(null);
-      this.showCustomData = null;
+      this.showProperties = null;
     }
   }
 

@@ -181,7 +181,7 @@ declare_args() {
   # 2. Run your chosen workload with the --turbo-profiling-log-builtins flag.
   #    For Chrome, the invocation might look like this:
   #      chrome --no-sandbox --disable-extensions
-  #        --js-flags="--turbo-profiler-output=v8.builtins.pgo"
+  #        --js-flags="--turbo-profiling-log-builtins --logfile=path/to/v8.log"
   #        "http://localhost/test-suite"
   # 3. Run tools/builtins-pgo/get_hints.py to produce the branch hints,
   #    selecting min_count and threshold_ratio as you wish.
@@ -311,6 +311,10 @@ declare_args() {
   # Sets -DV8_SANDBOXED_EXTERNAL_POINTERS.
   v8_enable_sandboxed_external_pointers = false
 
+  # Enable sandboxed pointers. Requires v8_enable_sandbox.
+  # Sets -DV8_SANDBOXED_POINTERS.
+  v8_enable_sandboxed_pointers = false
+
   # Enable all available sandbox features. Implies v8_enable_sandbox.
   v8_enable_sandbox_future = false
 
@@ -373,10 +377,6 @@ declare_args() {
   # Enables pointer compression for 8GB heaps.
   # Sets -DV8_COMPRESS_POINTERS_8GB.
   v8_enable_pointer_compression_8gb = ""
-
-  # Compile V8 using zlib as dependency.
-  # Sets -DV8_USE_ZLIB
-  v8_use_zlib = true
 }
 
 # Derived defaults.
@@ -496,12 +496,6 @@ if (v8_multi_arch_build &&
   v8_enable_external_code_space = v8_enable_pointer_compression
 }
 
-# Ensure the sandbox is on/off in the same way as pointer compression for
-# correctness fuzzing builds.
-if (v8_multi_arch_build) {
-  v8_enable_sandbox = v8_enable_pointer_compression
-}
-
 # Check if it is a Chromium build and activate PAC/BTI if needed.
 # TODO(cavalcantii): have a single point of integration with PAC/BTI flags.
 if (build_with_chromium && v8_current_cpu == "arm64" &&
@@ -532,8 +526,14 @@ if (v8_enable_sandbox == "") {
       v8_enable_external_code_space && target_os != "fuchsia"
 }
 
+# Enable sandboxed pointers when the sandbox is enabled.
+if (v8_enable_sandbox) {
+  v8_enable_sandboxed_pointers = true
+}
+
 # Enable all available sandbox features if sandbox future is enabled.
 if (v8_enable_sandbox_future) {
+  v8_enable_sandboxed_pointers = true
   v8_enable_sandboxed_external_pointers = true
   v8_enable_sandbox = true
 }
@@ -568,6 +568,9 @@ assert(!v8_enable_sandbox || v8_enable_pointer_compression_shared_cage,
 
 assert(!v8_enable_sandbox || v8_enable_external_code_space,
        "The sandbox requires the external code space")
+
+assert(!v8_enable_sandboxed_pointers || v8_enable_sandbox,
+       "Sandboxed pointers require the sandbox")
 
 assert(!v8_enable_sandboxed_external_pointers || v8_enable_sandbox,
        "Sandboxed external pointers require the sandbox")
@@ -612,9 +615,6 @@ if (v8_enable_single_generation == true) {
 if (v8_fuchsia_use_vmex_resource) {
   assert(target_os == "fuchsia", "VMEX resource only available on Fuchsia")
 }
-
-assert(!v8_enable_snapshot_compression || v8_use_zlib,
-       "Snapshot compression requires zlib")
 
 v8_random_seed = "314159265"
 v8_toolset_for_shell = "host"
@@ -749,6 +749,7 @@ external_v8_defines = [
   "V8_31BIT_SMIS_ON_64BIT_ARCH",
   "V8_COMPRESS_ZONES",
   "V8_ENABLE_SANDBOX",
+  "V8_SANDBOXED_POINTERS",
   "V8_SANDBOXED_EXTERNAL_POINTERS",
   "V8_DEPRECATION_WARNINGS",
   "V8_IMMINENT_DEPRECATION_WARNINGS",
@@ -779,6 +780,9 @@ if (v8_enable_zone_compression) {
 }
 if (v8_enable_sandbox) {
   enabled_external_v8_defines += [ "V8_ENABLE_SANDBOX" ]
+}
+if (v8_enable_sandboxed_pointers) {
+  enabled_external_v8_defines += [ "V8_SANDBOXED_POINTERS" ]
 }
 if (v8_enable_sandboxed_external_pointers) {
   enabled_external_v8_defines += [ "V8_SANDBOXED_EXTERNAL_POINTERS" ]
@@ -833,10 +837,11 @@ if (cppgc_enable_caged_heap) {
   # Always enable young generation compile time flag if caged heap is enabled.
   cppgc_enable_young_generation = true
 
-  # Pointer compression regresses binary size on Fuchsia by about 300K.
-  # However, the change improves Oilpan memory by 15-20% (2-4% of PMF),
-  # which is beneficial for memory-impoverished platforms.
-  cppgc_enable_pointer_compression = true
+  if (is_linux || is_mac || is_win) {
+    # Always enable on desktop but avoid on ChromeOS for now (for stability
+    # reasons).
+    cppgc_enable_pointer_compression = true
+  }
 }
 if (cppgc_enable_young_generation) {
   enabled_external_cppgc_defines += [ "CPPGC_YOUNG_GENERATION" ]
@@ -1066,9 +1071,6 @@ config("features") {
   }
   if (v8_enable_pointer_compression_8gb) {
     defines += [ "V8_COMPRESS_POINTERS_8GB" ]
-  }
-  if (v8_use_zlib) {
-    defines += [ "V8_USE_ZLIB" ]
   }
 }
 
@@ -1741,7 +1743,6 @@ torque_files = [
   "src/builtins/array-some.tq",
   "src/builtins/array-splice.tq",
   "src/builtins/array-to-reversed.tq",
-  "src/builtins/array-to-sorted.tq",
   "src/builtins/array-to-spliced.tq",
   "src/builtins/array-unshift.tq",
   "src/builtins/array-with.tq",
@@ -2208,7 +2209,7 @@ template("run_mksnapshot") {
     if (v8_builtins_profiling_log_file != "") {
       sources += [ v8_builtins_profiling_log_file ]
       args += [
-        "--turbo-profiling-input",
+        "--turbo-profiling-log-file",
         rebase_path(v8_builtins_profiling_log_file, root_build_dir),
       ]
     }
@@ -2848,6 +2849,7 @@ v8_header_set("v8_internal_headers") {
     "src/codegen/signature.h",
     "src/codegen/source-position-table.h",
     "src/codegen/source-position.h",
+    "src/codegen/string-constants.h",
     "src/codegen/tick-counter.h",
     "src/codegen/tnode.h",
     "src/codegen/turbo-assembler.h",
@@ -3116,11 +3118,9 @@ v8_header_set("v8_internal_headers") {
     "src/heap/finalization-registry-cleanup-task.h",
     "src/heap/free-list-inl.h",
     "src/heap/free-list.h",
-    "src/heap/gc-callbacks.h",
     "src/heap/gc-idle-time-handler.h",
     "src/heap/gc-tracer-inl.h",
     "src/heap/gc-tracer.h",
-    "src/heap/global-handle-marking-visitor.h",
     "src/heap/heap-allocator-inl.h",
     "src/heap/heap-allocator.h",
     "src/heap/heap-controller.h",
@@ -3158,6 +3158,7 @@ v8_header_set("v8_internal_headers") {
     "src/heap/memory-measurement-inl.h",
     "src/heap/memory-measurement.h",
     "src/heap/memory-reducer.h",
+    "src/heap/minormc-job.h",
     "src/heap/new-spaces-inl.h",
     "src/heap/new-spaces.h",
     "src/heap/object-stats.h",
@@ -3534,6 +3535,7 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/serializer.h",
     "src/snapshot/shared-heap-deserializer.h",
     "src/snapshot/shared-heap-serializer.h",
+    "src/snapshot/snapshot-compression.h",
     "src/snapshot/snapshot-data.h",
     "src/snapshot/snapshot-source-sink.h",
     "src/snapshot/snapshot-utils.h",
@@ -3595,10 +3597,6 @@ v8_header_set("v8_internal_headers") {
     "src/zone/zone-utils.h",
     "src/zone/zone.h",
   ]
-
-  if (v8_enable_snapshot_compression) {
-    sources += [ "src/snapshot/snapshot-compression.h" ]
-  }
 
   if (v8_use_perfetto) {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
@@ -4418,6 +4416,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/codegen/safepoint-table.cc",
     "src/codegen/source-position-table.cc",
     "src/codegen/source-position.cc",
+    "src/codegen/string-constants.cc",
     "src/codegen/tick-counter.cc",
     "src/codegen/tnode.cc",
     "src/codegen/turbo-assembler.cc",
@@ -4508,7 +4507,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/free-list.cc",
     "src/heap/gc-idle-time-handler.cc",
     "src/heap/gc-tracer.cc",
-    "src/heap/global-handle-marking-visitor.cc",
     "src/heap/heap-allocator.cc",
     "src/heap/heap-controller.cc",
     "src/heap/heap-layout-tracer.cc",
@@ -4530,6 +4528,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/memory-chunk.cc",
     "src/heap/memory-measurement.cc",
     "src/heap/memory-reducer.cc",
+    "src/heap/minormc-job.cc",
     "src/heap/new-spaces.cc",
     "src/heap/object-stats.cc",
     "src/heap/objects-visiting.cc",
@@ -4744,6 +4743,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/serializer.cc",
     "src/snapshot/shared-heap-deserializer.cc",
     "src/snapshot/shared-heap-serializer.cc",
+    "src/snapshot/snapshot-compression.cc",
     "src/snapshot/snapshot-data.cc",
     "src/snapshot/snapshot-source-sink.cc",
     "src/snapshot/snapshot-utils.cc",
@@ -4781,10 +4781,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/zone/zone-segment.cc",
     "src/zone/zone.cc",
   ]
-
-  if (v8_enable_snapshot_compression) {
-    sources += [ "src/snapshot/snapshot-compression.cc" ]
-  }
 
   if (v8_enable_maglev) {
     sources += [
@@ -5222,12 +5218,10 @@ v8_source_set("v8_base_without_compiler") {
     ]
   }
 
-  if (v8_use_zlib) {
-    deps += [
-      "//third_party/zlib",
-      "//third_party/zlib/google:compression_utils_portable",
-    ]
-  }
+  deps += [
+    "//third_party/zlib",
+    "//third_party/zlib/google:compression_utils_portable",
+  ]
 
   if (v8_postmortem_support) {
     sources += [ "$target_gen_dir/debug-support.cc" ]

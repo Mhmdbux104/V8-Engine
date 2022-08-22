@@ -120,6 +120,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(ShadowRealmImportValueFulfilledSFI,                                        \
     shadow_realm_import_value_fulfilled_sfi,                                   \
     ShadowRealmImportValueFulfilledSFI)                                        \
+  V(SingleCharacterStringTable, single_character_string_table,                 \
+    SingleCharacterStringTable)                                                \
   V(StringIteratorProtector, string_iterator_protector,                        \
     StringIteratorProtector)                                                   \
   V(TypedArraySpeciesProtector, typed_array_species_protector,                 \
@@ -208,8 +210,6 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(resolve_string, resolve_string, ResolveString)                           \
   V(return_string, return_string, ReturnString)                              \
   V(search_symbol, search_symbol, SearchSymbol)                              \
-  V(SingleCharacterStringTable, single_character_string_table,               \
-    SingleCharacterStringTable)                                              \
   V(species_symbol, species_symbol, SpeciesSymbol)                           \
   V(StaleRegister, stale_register, StaleRegister)                            \
   V(StoreHandler0Map, store_handler0_map, StoreHandler0Map)                  \
@@ -1166,11 +1166,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return LoadExternalPointerFromObject(
         object, WasmInternalFunction::kCallTargetOffset,
         kWasmInternalFunctionCallTargetTag);
-  }
-
-  TNode<RawPtrT> LoadWasmTypeInfoNativeTypePtr(TNode<WasmTypeInfo> object) {
-    return LoadExternalPointerFromObject(
-        object, WasmTypeInfo::kNativeTypeOffset, kWasmTypeInfoNativeTypeTag);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -2955,19 +2950,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     TNode<Word32T> masked_word32 =
         Word32And(word32, Int32Constant(BitField::kMask));
     return Word32Equal(masked_word32, Int32Constant(BitField::encode(value)));
-  }
-
-  // Checks if two values of non-overlapping bitfields are both set.
-  template <typename BitField1, typename BitField2>
-  TNode<BoolT> IsBothEqualInWord32(TNode<Word32T> word32,
-                                   typename BitField1::FieldType value1,
-                                   typename BitField2::FieldType value2) {
-    static_assert((BitField1::kMask & BitField2::kMask) == 0);
-    TNode<Word32T> combined_masked_word32 =
-        Word32And(word32, Int32Constant(BitField1::kMask | BitField2::kMask));
-    TNode<Int32T> combined_value =
-        Int32Constant(BitField1::encode(value1) | BitField2::encode(value2));
-    return Word32Equal(combined_masked_word32, combined_value);
   }
 
   // Returns true if the bit field |BitField| in |word32| is not equal to a

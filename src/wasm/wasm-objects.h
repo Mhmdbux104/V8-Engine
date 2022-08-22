@@ -16,7 +16,6 @@
 #include "src/objects/foreign.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
-#include "src/objects/objects-body-descriptors.h"
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "src/wasm/module-instantiate.h"
@@ -77,8 +76,11 @@ class V8_EXPORT_PRIVATE FunctionTargetAndRef {
 };
 
 namespace wasm {
-enum Suspend : bool { kSuspend = true, kNoSuspend = false };
-enum Promise : bool { kPromise = true, kNoPromise = false };
+// TODO(thibaudm): Use a bool instead when this is resolved:
+// https://github.com/llvm/llvm-project/issues/56560. See also
+// crbug.com/1344641.
+enum Suspend : uint8_t { kSuspend = 1, kNoSuspend = 0 };
+enum Promise : uint8_t { kPromise = 1, kNoPromise = 0 };
 enum class OnResume : int { kContinue, kThrow };
 }  // namespace wasm
 
@@ -711,8 +713,7 @@ class WasmFunctionData
 
   DECL_PRINTER(WasmFunctionData)
 
-  using BodyDescriptor = FixedBodyDescriptor<kStartOfStrongFieldsOffset,
-                                             kEndOfStrongFieldsOffset, kSize>;
+  using BodyDescriptor = FlexibleBodyDescriptor<kStartOfStrongFieldsOffset>;
 
   using SuspendField = base::BitField<wasm::Suspend, 0, 1>;
   using PromiseField = base::BitField<wasm::Promise, 1, 1>;
@@ -727,13 +728,14 @@ class WasmExportedFunctionData
     : public TorqueGeneratedWasmExportedFunctionData<WasmExportedFunctionData,
                                                      WasmFunctionData> {
  public:
-  DECL_EXTERNAL_POINTER_ACCESSORS(sig, wasm::FunctionSig*);
+  inline wasm::FunctionSig* sig() const;
 
   // Dispatched behavior.
   DECL_PRINTER(WasmExportedFunctionData)
   DECL_VERIFIER(WasmExportedFunctionData)
 
-  class BodyDescriptor;
+  using BodyDescriptor =
+      FlexibleBodyDescriptor<WasmFunctionData::kStartOfStrongFieldsOffset>;
 
   TQ_OBJECT_CONSTRUCTORS(WasmExportedFunctionData)
 };
@@ -766,6 +768,11 @@ class WasmInternalFunction
   class BodyDescriptor;
 
   TQ_OBJECT_CONSTRUCTORS(WasmInternalFunction)
+
+ private:
+  friend class Factory;
+
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
 };
 
 // Information for a WasmJSFunction which is referenced as the function data of
@@ -902,11 +909,8 @@ class AsmWasmData : public TorqueGeneratedAsmWasmData<AsmWasmData, Struct> {
   TQ_OBJECT_CONSTRUCTORS(AsmWasmData)
 };
 
-class WasmTypeInfo
-    : public TorqueGeneratedWasmTypeInfo<WasmTypeInfo, HeapObject> {
+class WasmTypeInfo : public TorqueGeneratedWasmTypeInfo<WasmTypeInfo, Foreign> {
  public:
-  DECL_EXTERNAL_POINTER_ACCESSORS(native_type, Address);
-
   DECL_PRINTER(WasmTypeInfo)
 
   class BodyDescriptor;
@@ -1036,12 +1040,16 @@ class WasmContinuationObject
   class BodyDescriptor;
 
  private:
+  friend class Factory;
+
   static Handle<WasmContinuationObject> New(
       Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack,
       Handle<HeapObject> parent,
       AllocationType allocation_type = AllocationType::kYoung);
 
   TQ_OBJECT_CONSTRUCTORS(WasmContinuationObject)
+
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
 };
 
 // The suspender object provides an API to suspend and resume wasm code using

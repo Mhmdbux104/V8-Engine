@@ -5,6 +5,7 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/concurrent-marking.h"
@@ -51,20 +52,24 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
 
 IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
     : heap_(heap),
-      collector_(heap->mark_compact_collector()),
+      major_collector_(heap->mark_compact_collector()),
+      minor_collector_(heap->minor_mark_compact_collector()),
       weak_objects_(weak_objects),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold),
       marking_state_(heap->isolate()),
       atomic_marking_state_(heap->isolate()),
-      non_atomic_marking_state_(heap->isolate()) {}
+      non_atomic_marking_state_(heap->isolate()) {
+  SetState(STOPPED);
+}
 
 void IncrementalMarking::MarkBlackAndVisitObjectDueToLayoutChange(
     HeapObject obj) {
   TRACE_EVENT0("v8", "V8.GCIncrementalMarkingLayoutChange");
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_LAYOUT_CHANGE);
   marking_state()->WhiteToGrey(obj);
-  collector_->VisitObject(obj);
+  DCHECK(!is_minor());
+  major_collector_->VisitObject(obj);
 }
 
 void IncrementalMarking::MarkBlackBackground(HeapObject obj, int object_size) {
@@ -120,8 +125,15 @@ bool IncrementalMarking::IsBelowActivationThresholds() const {
          heap_->EmbedderSizeOfObjects() <= kEmbedderActivationThreshold;
 }
 
-void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
-  DCHECK(!collector_->sweeping_in_progress());
+void IncrementalMarking::Start(GarbageCollector garbage_collector,
+                               GarbageCollectionReason gc_reason) {
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    current_collector_ = CurrentCollector::kMajorMC;
+  } else {
+    current_collector_ = CurrentCollector::kMinorMC;
+  }
+
+  DCHECK(!major_collector_->sweeping_in_progress());
   DCHECK(!heap_->IsShared());
 
   if (FLAG_trace_incremental_marking) {
@@ -144,7 +156,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
                                          : global_limit_mb - global_size_mb);
   }
   DCHECK(FLAG_incremental_marking);
-  DCHECK(IsStopped());
+  DCHECK_EQ(state_, STOPPED);
   DCHECK_EQ(heap_->gc_state(), Heap::NOT_IN_GC);
   DCHECK(!heap_->isolate()->serializer_enabled());
 
@@ -171,11 +183,16 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
 
-  StartMarking();
-
-  heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
-                                           &new_generation_observer_);
-  incremental_marking_job()->Start(heap_);
+  if (is_minor()) {
+    // Allocation observers are not currently used by MinorMC because we don't
+    // do incremental marking.
+    StartMarkingMinor();
+  } else {
+    StartMarkingMajor();
+    heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
+                                             &new_generation_observer_);
+    incremental_marking_job()->Start(heap_);
+  }
 }
 
 bool IncrementalMarking::WhiteToGreyAndPush(HeapObject obj) {
@@ -215,9 +232,12 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
 
     if (heap_object.InSharedHeap()) return;
 
-    if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
-      if (V8_UNLIKELY(FLAG_track_retaining_path)) {
-        heap_->AddRetainingRoot(root, heap_object);
+    if (!incremental_marking_->is_minor() ||
+        Heap::InYoungGeneration(heap_object)) {
+      if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
+        if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+          heap_->AddRetainingRoot(root, heap_object);
+        }
       }
     }
   }
@@ -226,20 +246,44 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
   IncrementalMarking* const incremental_marking_;
 };
 
+namespace {
+base::EnumSet<SkipRoot> GetSkipRootSet(bool is_minor) {
+  if (!is_minor) {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack, SkipRoot::kMainThreadHandles, SkipRoot::kWeak};
+  } else {
+    return base::EnumSet<SkipRoot>{
+        SkipRoot::kStack,         SkipRoot::kMainThreadHandles,
+        SkipRoot::kWeak,          SkipRoot::kExternalStringTable,
+        SkipRoot::kGlobalHandles, SkipRoot::kOldGeneration};
+  }
+}
+}  // anonymous namespace
+
 void IncrementalMarking::MarkRoots() {
   IncrementalMarkingRootMarkingVisitor visitor(heap_);
   CodePageHeaderModificationScope rwx_write_scope(
       "Marking of builtins table entries require write access to Code page "
       "header");
-  heap_->IterateRoots(
-      &visitor,
-      base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kMainThreadHandles,
-                              SkipRoot::kWeak});
+  heap_->IterateRoots(&visitor, GetSkipRootSet(is_minor()));
+
+  if (is_minor()) {
+    heap()->isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
+        &visitor);
+    // Create items for each page.
+    std::vector<PageMarkingItem> marking_items;
+    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap(), [&marking_items](MemoryChunk* chunk) {
+          marking_items.emplace_back(chunk);
+        });
+    // TODO(v8:13012): Process "marking_items" during concurrent marking.
+  }
 }
 
 void IncrementalMarking::MarkRootsForTesting() { MarkRoots(); }
 
-void IncrementalMarking::StartMarking() {
+void IncrementalMarking::StartMarkingMajor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMajor>\n");
   if (heap_->isolate()->serializer_enabled()) {
     // Black allocation currently starts when we start incremental marking,
     // but we cannot enable black allocation while deserializing. Hence, we
@@ -257,12 +301,8 @@ void IncrementalMarking::StartMarking() {
 
   heap_->InvokeIncrementalMarkingPrologueCallbacks();
 
-  is_compacting_ = collector_->StartCompaction(
+  is_compacting_ = major_collector_->StartCompaction(
       MarkCompactCollector::StartCompactionMode::kIncremental);
-
-#ifdef V8_COMPRESS_POINTERS
-  heap_->isolate()->external_pointer_table().StartCompactingIfNeeded();
-#endif  // V8_COMPRESS_POINTERS
 
   auto embedder_flags = heap_->flags_for_embedder_tracer();
   {
@@ -273,10 +313,12 @@ void IncrementalMarking::StartMarking() {
     heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
   }
 
-  collector_->StartMarking();
+  major_collector_->StartMarking();
+  major_collector_->SetIsMarkingIncrementally();
 
-  is_marking_ = true;
-  heap_->SetIsMarkingFlag(true);
+  current_local_marking_worklists = major_collector_->local_marking_worklists();
+
+  SetState(MARKING);
 
   MarkingBarrier::ActivateAll(heap(), is_compacting_,
                               MarkingBarrierType::MAJOR);
@@ -292,7 +334,7 @@ void IncrementalMarking::StartMarking() {
   }
 
   if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
-    heap_->concurrent_marking()->ScheduleJob();
+    heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
   // Ready to start incremental marking.
@@ -309,6 +351,45 @@ void IncrementalMarking::StartMarking() {
   }
 
   heap_->InvokeIncrementalMarkingEpilogueCallbacks();
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMajor>\n");
+}
+
+void IncrementalMarking::StartMarkingMinor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMinor>\n");
+  // Removed serializer_enabled() check because we don't do black allocation.
+
+  if (FLAG_trace_incremental_marking) {
+    heap()->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] (MinorMC) Start marking\n");
+  }
+
+  minor_collector_->StartMarking();
+  minor_collector_->SetIsMarkingIncrementally();
+  current_local_marking_worklists = minor_collector_->local_marking_worklists();
+
+  SetState(MARKING);
+
+  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::MINOR);
+  GlobalHandles::EnableMarkingBarrier(heap()->isolate());
+
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
+    MarkRoots();
+  }
+
+  local_marking_worklists()->Publish();
+
+  if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
+    heap_->concurrent_marking()->ScheduleJob(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+  }
+
+  if (FLAG_trace_incremental_marking) {
+    heap()->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] (MinorMC) Running\n");
+  }
+
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMinor>\n");
 }
 
 void IncrementalMarking::StartBlackAllocation() {
@@ -361,87 +442,82 @@ void IncrementalMarking::FinishBlackAllocation() {
 
 void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
   if (!IsMarking()) return;
-
+  DCHECK(!FLAG_separate_gc_phases && !is_minor());
   Map filler_map = ReadOnlyRoots(heap_).one_pointer_filler_map();
 
   MarkingState* minor_marking_state =
       heap()->minor_mark_compact_collector()->marking_state();
 
-  collector_->local_marking_worklists()->Publish();
+  major_collector_->local_marking_worklists()->Publish();
   MarkingBarrier::PublishAll(heap());
   PtrComprCageBase cage_base(heap_->isolate());
-  collector_->marking_worklists()->Update([
+  major_collector_->marking_worklists()->Update(
+      [
 #ifdef DEBUG
-                                              // this is referred inside DCHECK.
-                                              this,
+          // this is referred inside DCHECK.
+          this,
 #endif
-                                              minor_marking_state, cage_base,
-                                              filler_map](
-                                              HeapObject obj,
-                                              HeapObject* out) -> bool {
-    DCHECK(obj.IsHeapObject());
-    // Only pointers to from space have to be updated.
-    if (Heap::InFromPage(obj)) {
-      DCHECK(!FLAG_minor_mc);
-      MapWord map_word = obj.map_word(cage_base, kRelaxedLoad);
-      if (!map_word.IsForwardingAddress()) {
-        // There may be objects on the marking deque that do not exist
-        // anymore, e.g. left trimmed objects or objects from the root set
-        // (frames). If these object are dead at scavenging time, their
-        // marking deque entries will not point to forwarding addresses.
-        // Hence, we can discard them.
-        return false;
-      }
-      HeapObject dest = map_word.ToForwardingAddress();
-      DCHECK_IMPLIES(marking_state()->IsWhite(obj), obj.IsFreeSpaceOrFiller());
-      if (dest.InSharedHeap()) {
-        // Object got promoted into the shared heap. Drop it from the client
-        // heap marking worklist.
-        return false;
-      }
-      *out = dest;
-      return true;
-    } else if (Heap::InToPage(obj)) {
-      // The object may be on a large page or on a page that was moved in
-      // new space.
-      DCHECK(Heap::IsLargeObject(obj) || Page::FromHeapObject(obj)->IsFlagSet(
-                                             Page::PAGE_NEW_NEW_PROMOTION));
-      DCHECK_IMPLIES(FLAG_minor_mc, !Page::FromHeapObject(obj)->IsFlagSet(
-                                        Page::PAGE_NEW_NEW_PROMOTION));
-      DCHECK_IMPLIES(
-          FLAG_minor_mc,
-          !obj.map_word(cage_base, kRelaxedLoad).IsForwardingAddress());
-      if (minor_marking_state->IsWhite(obj)) {
-        return false;
-      }
-      // Either a large object or an object marked by the minor
-      // mark-compactor.
-      *out = obj;
-      return true;
-    } else {
-      // The object may be on a page that was moved from new to old space.
-      // Only applicable during minor MC garbage collections.
-      if (!Heap::IsLargeObject(obj) &&
-          Page::FromHeapObject(obj)->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION)) {
-        if (minor_marking_state->IsWhite(obj)) {
+          minor_marking_state, cage_base,
+          filler_map](HeapObject obj, HeapObject* out) -> bool {
+        DCHECK(obj.IsHeapObject());
+        // Only pointers to from space have to be updated.
+        if (Heap::InFromPage(obj)) {
+          MapWord map_word = obj.map_word(cage_base, kRelaxedLoad);
+          if (!map_word.IsForwardingAddress()) {
+            // There may be objects on the marking deque that do not exist
+            // anymore, e.g. left trimmed objects or objects from the root set
+            // (frames). If these object are dead at scavenging time, their
+            // marking deque entries will not point to forwarding addresses.
+            // Hence, we can discard them.
+            return false;
+          }
+          HeapObject dest = map_word.ToForwardingAddress();
+          DCHECK_IMPLIES(marking_state()->IsWhite(obj),
+                         obj.IsFreeSpaceOrFiller());
+          if (dest.InSharedHeap()) {
+            // Object got promoted into the shared heap. Drop it from the client
+            // heap marking worklist.
+            return false;
+          }
+          *out = dest;
+          return true;
+        } else if (Heap::InToPage(obj)) {
+          // The object may be on a large page or on a page that was moved in
+          // new space.
+          DCHECK(Heap::IsLargeObject(obj) ||
+                 Page::FromHeapObject(obj)->IsFlagSet(
+                     Page::PAGE_NEW_NEW_PROMOTION));
+          if (minor_marking_state->IsWhite(obj)) {
+            return false;
+          }
+          // Either a large object or an object marked by the minor
+          // mark-compactor.
+          *out = obj;
+          return true;
+        } else {
+          // The object may be on a page that was moved from new to old space.
+          // Only applicable during minor MC garbage collections.
+          if (!Heap::IsLargeObject(obj) && Page::FromHeapObject(obj)->IsFlagSet(
+                                               Page::PAGE_NEW_OLD_PROMOTION)) {
+            if (minor_marking_state->IsWhite(obj)) {
+              return false;
+            }
+            *out = obj;
+            return true;
+          }
+          DCHECK_IMPLIES(marking_state()->IsWhite(obj),
+                         obj.IsFreeSpaceOrFiller(cage_base));
+          // Skip one word filler objects that appear on the
+          // stack when we perform in place array shift.
+          if (obj.map(cage_base) != filler_map) {
+            *out = obj;
+            return true;
+          }
           return false;
         }
-        *out = obj;
-        return true;
-      }
-      DCHECK_IMPLIES(marking_state()->IsWhite(obj),
-                     obj.IsFreeSpaceOrFiller(cage_base));
-      // Skip one word filler objects that appear on the
-      // stack when we perform in place array shift.
-      if (obj.map(cage_base) != filler_map) {
-        *out = obj;
-        return true;
-      }
-      return false;
-    }
-  });
+      });
 
-  collector_->local_weak_objects()->Publish();
+  major_collector_->local_weak_objects()->Publish();
   weak_objects_->UpdateAfterScavenge();
 }
 
@@ -511,20 +587,21 @@ bool IncrementalMarking::Stop() {
         std::max(0, old_generation_size_mb - old_generation_limit_mb));
   }
 
-  for (SpaceIterator it(heap_); it.HasNext();) {
-    Space* space = it.Next();
-    if (space == heap_->new_space()) {
-      space->RemoveAllocationObserver(&new_generation_observer_);
-    } else {
-      space->RemoveAllocationObserver(&old_generation_observer_);
+  if (!is_minor()) {
+    for (SpaceIterator it(heap_); it.HasNext();) {
+      Space* space = it.Next();
+      if (space == heap_->new_space()) {
+        space->RemoveAllocationObserver(&new_generation_observer_);
+      } else {
+        space->RemoveAllocationObserver(&old_generation_observer_);
+      }
     }
   }
 
   collection_requested_via_stack_guard_ = false;
   heap_->isolate()->stack_guard()->ClearGC();
 
-  is_marking_ = false;
-  heap_->SetIsMarkingFlag(false);
+  SetState(STOPPED);
   is_compacting_ = false;
   FinishBlackAllocation();
 
@@ -537,6 +614,7 @@ bool IncrementalMarking::Stop() {
     }
   }
   background_live_bytes_.clear();
+  current_collector_ = CurrentCollector::kNone;
 
   return true;
 }
@@ -548,6 +626,36 @@ double IncrementalMarking::CurrentTimeToMarkingTask() const {
       incremental_marking_job_.CurrentTimeToTask(heap_);
   if (recorded_time_to_marking_task == 0.0) return 0.0;
   return std::max(recorded_time_to_marking_task, current_time_to_marking_task);
+}
+
+void IncrementalMarking::TryMarkingComplete(StepOrigin step_origin) {
+  switch (step_origin) {
+    case StepOrigin::kTask:
+      MarkingComplete();
+      break;
+
+    case StepOrigin::kV8:
+      // The caller (e.g. allocation observer) cannot finalize marking. Schedule
+      // a completion task instead.
+
+      if (ShouldWaitForTask()) {
+        // Stay in MARKING state while waiting for the completion task. This
+        // ensures that subsequent Step() invocations will still perform
+        // marking.
+      } else {
+        // When task isn't run soon enough, fall back to stack guard to force
+        // completion.
+        MarkingComplete();
+
+        collection_requested_via_stack_guard_ = true;
+        heap_->isolate()->stack_guard()->RequestGC();
+      }
+
+      break;
+
+    default:
+      UNREACHABLE();
+  }
 }
 
 bool IncrementalMarking::ShouldWaitForTask() {
@@ -612,8 +720,17 @@ bool IncrementalMarking::TryInitializeTaskTimeout() {
   }
 }
 
+void IncrementalMarking::MarkingComplete() {
+  SetState(COMPLETE);
+
+  if (FLAG_trace_incremental_marking) {
+    heap()->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] Complete (normal).\n");
+  }
+}
+
 bool IncrementalMarking::ShouldDoEmbedderStep() {
-  return IsRunning() && FLAG_incremental_marking_wrappers &&
+  return state_ == MARKING && FLAG_incremental_marking_wrappers &&
          heap_->local_embedder_heap_tracer()->InUse();
 }
 
@@ -656,71 +773,28 @@ void IncrementalMarking::ScheduleBytesToMarkBasedOnTime(double time_ms) {
   }
 }
 
-void IncrementalMarking::AdvanceFromTask() {
-  AdvanceWithDeadline(StepOrigin::kTask);
-  heap()->FinalizeIncrementalMarkingIfComplete(
-      GarbageCollectionReason::kFinalizeMarkingViaTask);
+namespace {
+StepResult CombineStepResults(StepResult a, StepResult b) {
+  if (a == StepResult::kMoreWorkRemaining ||
+      b == StepResult::kMoreWorkRemaining)
+    return StepResult::kMoreWorkRemaining;
+  return StepResult::kNoImmediateWork;
 }
+}  // anonymous namespace
 
-void IncrementalMarking::AdvanceForTesting(double max_step_size_in_ms) {
-  Step(max_step_size_in_ms, StepOrigin::kV8);
-}
-
-void IncrementalMarking::AdvanceOnAllocation() {
-  DCHECK_EQ(heap_->gc_state(), Heap::NOT_IN_GC);
-  DCHECK(FLAG_incremental_marking);
-  DCHECK(IsRunning());
-
-  // Code using an AlwaysAllocateScope assumes that the GC state does not
-  // change; that implies that no marking steps must be performed.
-  if (heap_->always_allocate()) {
-    return;
-  }
-
-  NestedTimedHistogramScope incremental_marking_scope(
-      heap_->isolate()->counters()->gc_incremental_marking());
-  TRACE_EVENT0("v8", "V8.GCIncrementalMarking");
-  TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_INCREMENTAL,
-                 ThreadKind::kMain);
-  ScheduleBytesToMarkBasedOnAllocation();
-  Step(kMaxStepSizeInMs, StepOrigin::kV8);
-
-  if (IsComplete()) {
-    // Marking cannot be finalized here. Schedule a completion task instead.
-
-    if (!ShouldWaitForTask()) {
-      // When task isn't run soon enough, fall back to stack guard to force
-      // completion.
-      collection_requested_via_stack_guard_ = true;
-      heap_->isolate()->stack_guard()->RequestGC();
-    }
-  }
-}
-
-void IncrementalMarking::AdvanceWithDeadline(StepOrigin step_origin) {
+StepResult IncrementalMarking::AdvanceWithDeadline(double deadline_in_ms,
+                                                   StepOrigin step_origin) {
   NestedTimedHistogramScope incremental_marking_scope(
       heap_->isolate()->counters()->gc_incremental_marking());
   TRACE_EVENT1("v8", "V8.GCIncrementalMarking", "epoch",
                heap_->tracer()->CurrentEpoch(GCTracer::Scope::MC_INCREMENTAL));
   TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_INCREMENTAL,
                  ThreadKind::kMain);
-  DCHECK(IsRunning());
+  DCHECK(!IsStopped());
 
   ScheduleBytesToMarkBasedOnTime(heap()->MonotonicallyIncreasingTimeInMs());
   FastForwardScheduleIfCloseToFinalization();
-  Step(kStepSizeInMs, step_origin);
-}
-
-bool IncrementalMarking::ShouldFinalize() const {
-  DCHECK(IsRunning());
-
-  return heap()
-             ->mark_compact_collector()
-             ->local_marking_worklists()
-             ->IsEmpty() &&
-         heap()
-             ->local_embedder_heap_tracer()
-             ->ShouldFinalizeIncrementalMarking();
+  return Step(kStepSizeInMs, step_origin);
 }
 
 size_t IncrementalMarking::StepSizeToKeepUpWithAllocations() {
@@ -809,92 +883,115 @@ size_t IncrementalMarking::ComputeStepSizeInBytes(StepOrigin step_origin) {
   return scheduled_bytes_to_mark_ - bytes_marked_ - kScheduleMarginInBytes;
 }
 
-void IncrementalMarking::Step(double max_step_size_in_ms,
-                              StepOrigin step_origin) {
-  DCHECK(IsRunning());
+void IncrementalMarking::AdvanceOnAllocation() {
+  // Code using an AlwaysAllocateScope assumes that the GC state does not
+  // change; that implies that no marking steps must be performed.
+  if (heap_->gc_state() != Heap::NOT_IN_GC || !FLAG_incremental_marking ||
+      state_ != MARKING || heap_->always_allocate()) {
+    return;
+  }
+  NestedTimedHistogramScope incremental_marking_scope(
+      heap_->isolate()->counters()->gc_incremental_marking());
+  TRACE_EVENT0("v8", "V8.GCIncrementalMarking");
+  TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_INCREMENTAL,
+                 ThreadKind::kMain);
+  ScheduleBytesToMarkBasedOnAllocation();
+  Step(kMaxStepSizeInMs, StepOrigin::kV8);
+}
+
+StepResult IncrementalMarking::Step(double max_step_size_in_ms,
+                                    StepOrigin step_origin) {
+  DCHECK(!is_minor());  // SimulateIncrementalMarking calls Step directly.
+
   double start = heap_->MonotonicallyIncreasingTimeInMs();
 
+  StepResult combined_result = StepResult::kMoreWorkRemaining;
   size_t bytes_to_process = 0;
   size_t v8_bytes_processed = 0;
   double embedder_duration = 0.0;
   double embedder_deadline = 0.0;
-
-  if (FLAG_concurrent_marking) {
-    // It is safe to merge back all objects that were on hold to the shared
-    // work list at Step because we are at a safepoint where all objects
-    // are properly initialized.
-    local_marking_worklists()->MergeOnHold();
-  }
+  if (state_ == MARKING) {
+    if (FLAG_concurrent_marking) {
+      // It is safe to merge back all objects that were on hold to the shared
+      // work list at Step because we are at a safepoint where all objects
+      // are properly initialized.
+      local_marking_worklists()->MergeOnHold();
+    }
 
 // Only print marking worklist in debug mode to save ~40KB of code size.
 #ifdef DEBUG
-  if (FLAG_trace_incremental_marking && FLAG_trace_concurrent_marking &&
-      FLAG_trace_gc_verbose) {
-    collector_->marking_worklists()->Print();
-  }
+    if (FLAG_trace_incremental_marking && FLAG_trace_concurrent_marking &&
+        FLAG_trace_gc_verbose) {
+      major_collector_->marking_worklists()->Print();
+    }
 #endif
+    if (FLAG_trace_incremental_marking) {
+      heap_->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Marking speed %.fKB/ms\n",
+          heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
+    }
+    // The first step after Scavenge will see many allocated bytes.
+    // Cap the step size to distribute the marking work more uniformly.
+    const double marking_speed =
+        heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond();
+    size_t max_step_size = GCIdleTimeHandler::EstimateMarkingStepSize(
+        max_step_size_in_ms, marking_speed);
+    bytes_to_process =
+        std::min(ComputeStepSizeInBytes(step_origin), max_step_size);
+    bytes_to_process = std::max({bytes_to_process, kMinStepSizeInBytes});
+
+    // Perform a single V8 and a single embedder step. In case both have been
+    // observed as empty back to back, we can finalize.
+    //
+    // This ignores that case where the embedder finds new V8-side objects. The
+    // assumption is that large graphs are well connected and can mostly be
+    // processed on their own. For small graphs, helping is not necessary.
+    std::tie(v8_bytes_processed, std::ignore) =
+        major_collector_->ProcessMarkingWorklist(bytes_to_process);
+    StepResult v8_result = local_marking_worklists()->IsEmpty()
+                               ? StepResult::kNoImmediateWork
+                               : StepResult::kMoreWorkRemaining;
+    StepResult embedder_result = StepResult::kNoImmediateWork;
+    if (heap_->local_embedder_heap_tracer()->InUse()) {
+      embedder_deadline =
+          std::min(max_step_size_in_ms,
+                   static_cast<double>(bytes_to_process) / marking_speed);
+      // TODO(chromium:1056170): Replace embedder_deadline with bytes_to_process
+      // after migrating blink to the cppgc library and after v8 can directly
+      // push objects to Oilpan.
+      embedder_result = EmbedderStep(embedder_deadline, &embedder_duration);
+    }
+    bytes_marked_ += v8_bytes_processed;
+    combined_result = CombineStepResults(v8_result, embedder_result);
+
+    if (combined_result == StepResult::kNoImmediateWork) {
+      // TODO(v8:12775): Try to remove.
+      FastForwardSchedule();
+
+      TryMarkingComplete(step_origin);
+    }
+
+    if (FLAG_concurrent_marking) {
+      local_marking_worklists()->ShareWork();
+      DCHECK(heap_->concurrent_marking()->garbage_collector() ==
+             GarbageCollector::MARK_COMPACTOR);
+      heap_->concurrent_marking()->RescheduleJobIfNeeded();
+    }
+  }
+  if (state_ == MARKING) {
+    const double v8_duration =
+        heap_->MonotonicallyIncreasingTimeInMs() - start - embedder_duration;
+    heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
+  }
   if (FLAG_trace_incremental_marking) {
     heap_->isolate()->PrintWithTimestamp(
-        "[IncrementalMarking] Marking speed %.fKB/ms\n",
-        heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
-  }
-  // The first step after Scavenge will see many allocated bytes.
-  // Cap the step size to distribute the marking work more uniformly.
-  const double marking_speed =
-      heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond();
-  size_t max_step_size = GCIdleTimeHandler::EstimateMarkingStepSize(
-      max_step_size_in_ms, marking_speed);
-  bytes_to_process =
-      std::min(ComputeStepSizeInBytes(step_origin), max_step_size);
-  bytes_to_process = std::max({bytes_to_process, kMinStepSizeInBytes});
-
-  // Perform a single V8 and a single embedder step. In case both have been
-  // observed as empty back to back, we can finalize.
-  //
-  // This ignores that case where the embedder finds new V8-side objects. The
-  // assumption is that large graphs are well connected and can mostly be
-  // processed on their own. For small graphs, helping is not necessary.
-  std::tie(v8_bytes_processed, std::ignore) =
-      collector_->ProcessMarkingWorklist(bytes_to_process);
-  StepResult v8_result = local_marking_worklists()->IsEmpty()
-                             ? StepResult::kNoImmediateWork
-                             : StepResult::kMoreWorkRemaining;
-  StepResult embedder_result = StepResult::kNoImmediateWork;
-  if (heap_->local_embedder_heap_tracer()->InUse()) {
-    embedder_deadline =
-        std::min(max_step_size_in_ms,
-                 static_cast<double>(bytes_to_process) / marking_speed);
-    // TODO(chromium:1056170): Replace embedder_deadline with bytes_to_process
-    // after migrating blink to the cppgc library and after v8 can directly
-    // push objects to Oilpan.
-    embedder_result = EmbedderStep(embedder_deadline, &embedder_duration);
-  }
-  bytes_marked_ += v8_bytes_processed;
-
-  if (v8_result == StepResult::kNoImmediateWork &&
-      embedder_result == StepResult::kNoImmediateWork) {
-    // TODO(v8:12775): Try to remove.
-    FastForwardSchedule();
-  }
-
-  if (FLAG_concurrent_marking) {
-    local_marking_worklists()->ShareWork();
-    heap_->concurrent_marking()->RescheduleJobIfNeeded();
-  }
-
-  const double current_time = heap_->MonotonicallyIncreasingTimeInMs();
-  const double v8_duration = current_time - start - embedder_duration;
-  heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
-
-  if (FLAG_trace_incremental_marking) {
-    heap_->isolate()->PrintWithTimestamp(
-        "[IncrementalMarking] Step %s V8: %zuKB (%zuKB), embedder: %fms "
-        "(%fms) "
+        "[IncrementalMarking] Step %s V8: %zuKB (%zuKB), embedder: %fms (%fms) "
         "in %.1f\n",
         step_origin == StepOrigin::kV8 ? "in v8" : "in task",
         v8_bytes_processed / KB, bytes_to_process / KB, embedder_duration,
-        embedder_deadline, current_time - start);
+        embedder_deadline, heap_->MonotonicallyIncreasingTimeInMs() - start);
   }
+  return combined_result;
 }
 
 }  // namespace internal

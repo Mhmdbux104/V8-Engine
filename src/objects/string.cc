@@ -198,7 +198,7 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   // transition is OK.
   DCHECK_IMPLIES(
       initial_shape.IsShared() && !isolate->has_active_deserializer(),
-      HasForwardingIndex(kAcquireLoad));
+      HasForwardingIndex());
 
   bool has_pointers = initial_shape.IsIndirect();
   int old_size = SizeFromMap(initial_map);
@@ -309,7 +309,7 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   this->set_map(new_map, kReleaseStore);
 
   ExternalTwoByteString self = ExternalTwoByteString::cast(*this);
-  self.InitExternalPointerFields(isolate);
+  self.AllocateExternalPointerEntries(isolate);
   self.SetResource(isolate, resource);
   isolate->heap()->RegisterExternalString(*this);
   // Force regeneration of the hash value.
@@ -393,7 +393,7 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
   this->set_map(new_map, kReleaseStore);
 
   ExternalOneByteString self = ExternalOneByteString::cast(*this);
-  self.InitExternalPointerFields(isolate);
+  self.AllocateExternalPointerEntries(isolate);
   self.SetResource(isolate, resource);
   isolate->heap()->RegisterExternalString(*this);
   // Force regeneration of the hash value.
@@ -1495,21 +1495,32 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed,
 
 }  // namespace
 
-uint32_t String::ComputeAndSetRawHash() {
+uint32_t String::ComputeAndSetHash() {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
-  return ComputeAndSetRawHash(SharedStringAccessGuardIfNeeded::NotNeeded());
+  return ComputeAndSetHash(SharedStringAccessGuardIfNeeded::NotNeeded());
 }
-
-uint32_t String::ComputeAndSetRawHash(
+uint32_t String::ComputeAndSetHash(
     const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
   // Should only be called if hash code has not yet been computed.
   //
   // If in-place internalizable strings are shared, there may be calls to
-  // ComputeAndSetRawHash in parallel. Since only flat strings are in-place
+  // ComputeAndSetHash in parallel. Since only flat strings are in-place
   // internalizable and their contents do not change, the result hash is the
   // same. The raw hash field is stored with relaxed ordering.
   DCHECK_IMPLIES(!FLAG_shared_string_table, !HasHashCode());
+
+  uint32_t field = raw_hash_field(kAcquireLoad);
+  if (Name::IsForwardingIndex(field)) {
+    // Get the real hash from the forwarded string.
+    Isolate* isolate = GetIsolateFromWritableObject(*this);
+    const int forward_index = Name::HashBits::decode(field);
+    String internalized = isolate->string_forwarding_table()->GetForwardString(
+        isolate, forward_index);
+    uint32_t hash = internalized.raw_hash_field();
+    DCHECK(IsHashFieldComputed(hash));
+    return HashBits::decode(hash);
+  }
 
   // Store the hash code in the object.
   uint64_t seed = HashSeed(GetReadOnlyRoots());
@@ -1531,10 +1542,8 @@ uint32_t String::ComputeAndSetRawHash(
     string = ThinString::cast(string).actual(cage_base);
     shape = StringShape(string, cage_base);
     if (length() == string.length()) {
-      uint32_t raw_hash = string.raw_hash_field();
-      DCHECK(IsHashFieldComputed(raw_hash));
-      set_raw_hash_field(raw_hash);
-      return raw_hash;
+      set_raw_hash_field(string.raw_hash_field());
+      return hash();
     }
   }
   uint32_t raw_hash_field =
@@ -1544,19 +1553,21 @@ uint32_t String::ComputeAndSetRawHash(
           : HashString<uint16_t>(string, start, length(), seed, cage_base,
                                  access_guard);
   set_raw_hash_field_if_empty(raw_hash_field);
+
   // Check the hash code is there (or a forwarding index if the string was
   // internalized in parallel).
-  DCHECK(HasHashCode() || HasForwardingIndex(kAcquireLoad));
-  // Ensure that the hash value of 0 is never computed.
-  DCHECK_NE(HashBits::decode(raw_hash_field), 0);
-  return raw_hash_field;
+  DCHECK(HasHashCode() || HasForwardingIndex());
+  uint32_t result = HashBits::decode(raw_hash_field);
+  DCHECK_NE(result, 0);  // Ensure that the hash value of 0 is never computed.
+  return result;
 }
 
 bool String::SlowAsArrayIndex(uint32_t* index) {
   DisallowGarbageCollection no_gc;
   int length = this->length();
   if (length <= kMaxCachedArrayIndexLength) {
-    uint32_t field = EnsureRawHash();  // Force computation of hash code.
+    EnsureHash();  // Force computation of hash code.
+    uint32_t field = raw_hash_field();
     if (!IsIntegerIndex(field)) return false;
     *index = ArrayIndexValueBits::decode(field);
     return true;
@@ -1570,7 +1581,8 @@ bool String::SlowAsIntegerIndex(size_t* index) {
   DisallowGarbageCollection no_gc;
   int length = this->length();
   if (length <= kMaxCachedArrayIndexLength) {
-    uint32_t field = EnsureRawHash();  // Force computation of hash code.
+    EnsureHash();  // Force computation of hash code.
+    uint32_t field = raw_hash_field();
     if (!IsIntegerIndex(field)) return false;
     *index = ArrayIndexValueBits::decode(field);
     return true;

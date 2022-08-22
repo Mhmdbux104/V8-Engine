@@ -389,9 +389,7 @@ constexpr uint64_t kAllExternalPointerTypeTags[] = {
   V(kAccessorInfoJsGetterTag,               sandboxed, TAG(18)) \
   V(kAccessorInfoSetterTag,                 sandboxed, TAG(19)) \
   V(kWasmInternalFunctionCallTargetTag,     sandboxed, TAG(20)) \
-  V(kWasmTypeInfoNativeTypeTag,             sandboxed, TAG(21)) \
-  V(kWasmExportedFunctionDataSignatureTag,  sandboxed, TAG(22)) \
-  V(kWasmContinuationJmpbufTag,             sandboxed, TAG(23))
+  V(kWasmContinuationJmpbufTag,             sandboxed, TAG(21))
 
 // All external pointer tags.
 #define ALL_EXTERNAL_POINTER_TAGS(V) \
@@ -433,8 +431,6 @@ enum ExternalPointerTag : uint64_t {
   // different type fails. It also doesn't have the mark bit set as free
   // entries are (by definition) not alive.
   kExternalPointerFreeEntryTag =   MAKE_TAG(0, 0b11111111),
-  // Evacuation entries are used during external pointer table compaction.
-  kEvacuationEntryTag =            MAKE_TAG(1, 0b11100111),
 
   ALL_EXTERNAL_POINTER_TAGS(EXTERNAL_POINTER_TAG_ENUM)
 };
@@ -535,7 +531,10 @@ class Internals {
       kExternalPointerTableBufferOffset + kApiSystemPointerSize;
   static const int kExternalPointerTableFreelistHeadOffset =
       kExternalPointerTableCapacityOffset + kApiInt32Size;
-  static const int kExternalPointerTableSize = 4 * kApiSystemPointerSize;
+  static const int kExternalPointerTableMutexOffset =
+      kExternalPointerTableFreelistHeadOffset + kApiInt32Size;
+  static const int kExternalPointerTableSize =
+      kExternalPointerTableMutexOffset + kApiSystemPointerSize;
 
   // IsolateData layout guarantees.
   static const int kIsolateCageBaseOffset = 0;

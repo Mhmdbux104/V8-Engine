@@ -405,6 +405,7 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
         CreateJSWasmCallBuiltinContinuationFrameState(
             jsgraph(), n.context(), n.frame_state(),
             wasm_call_params.signature());
+    JSWasmCallData js_wasm_call_data(wasm_call_params.signature());
 
     // All the nodes inserted by the inlined subgraph will have
     // id >= subgraph_min_node_id. We use this later to avoid wire nodes that
@@ -416,7 +417,7 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
         graph()->zone(), jsgraph(), wasm_call_params.signature(),
         wasm_call_params.module(), isolate(), source_positions_,
         StubCallMode::kCallBuiltinPointer, wasm::WasmFeatures::FromFlags(),
-        continuation_frame_state);
+        &js_wasm_call_data, continuation_frame_state);
 
     // Extract the inlinee start/end nodes.
     start_node = graph()->start();
@@ -578,8 +579,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
       CallFrequency frequency = call.frequency();
       BuildGraphFromBytecode(broker(), zone(), *shared_info, feedback_cell,
                              BytecodeOffset::None(), jsgraph(), frequency,
-                             source_positions_, node_origins_, inlining_id,
-                             info_->code_kind(), flags, &info_->tick_counter());
+                             source_positions_, inlining_id, info_->code_kind(),
+                             flags, &info_->tick_counter());
     }
 
     // Extract the inlinee start/end nodes.

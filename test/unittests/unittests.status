@@ -15,7 +15,6 @@
   'PlatformTest.StackAlignment': [PASS, ['not is_clang', SKIP]],
 
   # These tests are supposed to fail in a slow DCHECK, skip them otherwise.
-  'LocalHandlesTest.DereferenceLocalHandleFailsWhenDisallowed': [SKIP, ['mode == debug', FAIL]],
   'PersistentHandlesTest.DereferencePersistentHandleFailsWhenDisallowed': [SKIP, ['mode == debug', FAIL]],
 
   'IntlTest.StringLocaleCompareFastPath': [['mode != release', SKIP], SLOW, NO_VARIANTS],
@@ -105,12 +104,6 @@
   'Torque.UsingUnderscorePrefixedIdentifierError': [SKIP],
 }],  # system == windows and arch == x64 and mode == release
 
-##############################################################################
-['asan == True', {
-  # Skip tests not suitable for ASAN.
-  'AssemblerX64.AssemblerX64XchglOperations': [SKIP],
-}],  # 'asan == True'
-
 ['tsan == True', {
   # https://crbug.com/v8/9380
   # The test is broken and needs to be fixed to use separate isolates.
@@ -125,10 +118,6 @@
   'LogMapsCodeTest.LogMapsDetailsCode': [SKIP],
   'LogMapsTest.LogMapsDetailsStartup': [SKIP],
   'LogMapsTest.LogMapsDetailsContexts': [SKIP],
-
-  # https://crbug.com/v8/13185
-  # Test sets a flag that's read in another thread by the GC.
-  'HeapTest.GrowAndShrinkNewSpace': [SKIP],
 }],  # tsan == True
 
 ##############################################################################
@@ -212,7 +201,6 @@
   'UnifiedHeapTest.FindingV8ToBlinkReference': [SKIP],
   'ManagedTest.GCCausesDestruction': [SKIP],
   'WeakSetsTest.WeakSet_Weakness': [SKIP],
-  'WebSnapshotTest.SFIDeduplicationAfterBytecodeFlushing': [SKIP],
 
   # CodeRange tests
   'CodePagesTest.LargeCodeObjectWithSignalHandler': [SKIP],
@@ -230,13 +218,6 @@
   'FactoryCodeBuilderOOMTest.Factory_CodeBuilder_TryBuildOOM': [SKIP],
 }], # third_party_heap
 
-################################################################################
-['variant == always_sparkplug', {
-  # SFI deduplication tests check compilation state, which always_sparkplug
-  # can break.
-  'WebSnapshotTest.SFIDeduplication*': [SKIP],
-}],
-
 ##############################################################################
 ['byteorder == big', {
   # Peephole optimization not supported on big-endian machines.
@@ -247,7 +228,6 @@
 ['lite_mode or variant == jitless', {
 
   # Tests that generate code at runtime.
-  'MacroAssemblerX64Test.EmbeddedObj': [SKIP],
   'RegExpTest.MacroAssemblernativeAtStart': [SKIP],
   'RegExpTest.MacroAssemblerNativeBackReferenceLATIN1': [SKIP],
   'RegExpTest.MacroAssemblerNativeBackReferenceUC16': [SKIP],

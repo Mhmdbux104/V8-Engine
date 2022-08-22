@@ -1453,14 +1453,6 @@ void InstructionSelector::VisitInt32MulWithOverflow(Node* node) {
 }
 
 void InstructionSelector::VisitInt64Mul(Node* node) {
-  Int64ScaleMatcher m(node, true);
-  if (m.matches()) {
-    Node* index = node->InputAt(0);
-    Node* base = m.power_of_two_plus_one() ? index : nullptr;
-    EmitLea(this, kX64Lea, node, index, m.scale(), base, nullptr,
-            kPositiveDisplacement);
-    return;
-  }
   VisitMul(this, node, kX64Imul);
 }
 
@@ -3055,15 +3047,8 @@ void InstructionSelector::VisitFloat64SilenceNaN(Node* node) {
 }
 
 void InstructionSelector::VisitMemoryBarrier(Node* node) {
-  // x64 is no weaker than release-acquire and only needs to emit an instruction
-  // for SeqCst memory barriers.
-  AtomicMemoryOrder order = OpParameter<AtomicMemoryOrder>(node->op());
-  if (order == AtomicMemoryOrder::kSeqCst) {
-    X64OperandGenerator g(this);
-    Emit(kX64MFence, g.NoOutput());
-    return;
-  }
-  DCHECK_EQ(AtomicMemoryOrder::kAcqRel, order);
+  X64OperandGenerator g(this);
+  Emit(kX64MFence, g.NoOutput());
 }
 
 void InstructionSelector::VisitWord32AtomicLoad(Node* node) {
@@ -3309,7 +3294,6 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I16x8ExtMulLowI8x16U)          \
   V(I16x8ExtMulHighI8x16U)         \
   V(I16x8Q15MulRSatS)              \
-  V(I16x8RelaxedQ15MulRS)          \
   V(I8x16SConvertI16x8)            \
   V(I8x16UConvertI16x8)            \
   V(I8x16Add)                      \

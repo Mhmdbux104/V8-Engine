@@ -76,11 +76,6 @@ ol.linenums {
   -webkit-padding-start: 8px;
 }
 
-ol.linenums.constants {
-  margin-top: 3px;
-  color: #298f45;
-}
-
 .line-number {
   display: inline-block;
   min-width: 3ex;
@@ -115,7 +110,7 @@ li.selected .line-number {
   display: block;
 }
 
-.source-container, .bytecode-source-container {
+.source-container {
   border-bottom: 2px solid #AAAAAA;
 }
 
@@ -170,7 +165,6 @@ body {
   display: flex;
   flex-direction: row;
   width: 100vw;
-  height: 100vh;
 }
 
 p {
@@ -363,11 +357,8 @@ input:hover,
   display: inline-flex;
 }
 
-#multiview {
-  height: 100vh;
-}
-
 .viewpane {
+  height: 100vh;
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -800,8 +791,4 @@ svg.history-svg-container .history-item tspan {
 svg.history-svg-container .history-item-record tspan:hover {
   fill: #606060;
   cursor: pointer;
-}
-
-svg.history-svg-container .current-history-item tspan {
-  font-weight: bold;
 }

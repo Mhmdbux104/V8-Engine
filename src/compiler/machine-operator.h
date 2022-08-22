@@ -1003,7 +1003,8 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   // Runtime::kStackGuardWithGap call.
   const Operator* LoadStackCheckOffset();
 
-  const Operator* MemoryBarrier(AtomicMemoryOrder order);
+  // Memory barrier.
+  const Operator* MemBarrier();
 
   // atomic-load [base + index]
   const Operator* Word32AtomicLoad(AtomicLoadParameters params);

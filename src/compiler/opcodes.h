@@ -421,6 +421,7 @@
   V(ConvertReceiver)                    \
   V(ConvertTaggedHoleToUndefined)       \
   V(DateNow)                            \
+  V(DelayedStringConstant)              \
   V(EnsureWritableFastElements)         \
   V(FastApiCall)                        \
   V(FindOrderedHashMapEntry)            \
@@ -514,9 +515,7 @@
   V(Null)                          \
   V(RttCanon)                      \
   V(WasmTypeCast)                  \
-  V(WasmTypeCheck)                 \
-  V(WasmExternInternalize)         \
-  V(WasmExternExternalize)
+  V(WasmTypeCheck)
 
 #define SIMPLIFIED_OP_LIST(V)                 \
   SIMPLIFIED_CHANGE_OP_LIST(V)                \

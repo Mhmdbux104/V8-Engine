@@ -70,10 +70,6 @@
 #include "src/utils/utils.h"
 #include "src/web-snapshot/web-snapshot.h"
 
-#if V8_OS_POSIX
-#include <signal.h>
-#endif  // V8_OS_POSIX
-
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
 #endif  // V8_FUZZILLI
@@ -2296,16 +2292,6 @@ void Shell::AsyncHooksTriggerAsyncId(
       PerIsolateData::Get(isolate)->GetAsyncHooks()->GetTriggerAsyncId()));
 }
 
-static v8::debug::DebugDelegate dummy_delegate;
-
-void Shell::EnableDebugger(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  v8::debug::SetDebugDelegate(args.GetIsolate(), &dummy_delegate);
-}
-
-void Shell::DisableDebugger(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  v8::debug::SetDebugDelegate(args.GetIsolate(), nullptr);
-}
-
 void Shell::SetPromiseHooks(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Isolate* isolate = args.GetIsolate();
   if (i::FLAG_correctness_fuzzer_suppressions) {
@@ -3387,18 +3373,6 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
         FunctionTemplate::New(isolate, SetPromiseHooks, Local<Value>(),
                               Local<Signature>(), 4));
     d8_template->Set(isolate, "promise", promise_template);
-  }
-  {
-    Local<ObjectTemplate> debugger_template = ObjectTemplate::New(isolate);
-    debugger_template->Set(
-        isolate, "enable",
-        FunctionTemplate::New(isolate, EnableDebugger, Local<Value>(),
-                              Local<Signature>(), 0));
-    debugger_template->Set(
-        isolate, "disable",
-        FunctionTemplate::New(isolate, DisableDebugger, Local<Value>(),
-                              Local<Signature>(), 0));
-    d8_template->Set(isolate, "debugger", debugger_template);
   }
   {
     Local<ObjectTemplate> serializer_template = ObjectTemplate::New(isolate);
@@ -5541,37 +5515,11 @@ bool HasFlagThatRequiresSharedIsolate() {
   return i::FLAG_shared_string_table || i::FLAG_harmony_struct;
 }
 
-#ifdef V8_OS_POSIX
-void d8_sigterm_handler(int signal, siginfo_t* info, void* context) {
-  // Dump stacktraces when terminating d8 instances with SIGTERM.
-  // SIGKILL is not intercepted.
-  if (signal == SIGTERM) {
-    FATAL("d8: Received SIGTERM signal (likely due to a TIMEOUT)\n");
-  } else {
-    UNREACHABLE();
-  }
-}
-#endif  // V8_OS_POSIX
-
-void d8_install_sigterm_handler() {
-#ifdef V8_OS_POSIX
-  CHECK(!i::FLAG_fuzzing);
-  struct sigaction sa;
-  sa.sa_sigaction = d8_sigterm_handler;
-  sigemptyset(&sa.sa_mask);
-  sa.sa_flags = 0;
-  if (sigaction(SIGTERM, &sa, NULL) == -1) {
-    FATAL("Could not install SIGTERM handler");
-  }
-#endif  // V8_OS_POSIX
-}
-
 }  // namespace
 
 int Shell::Main(int argc, char* argv[]) {
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
-  if (!i::FLAG_fuzzing) d8_install_sigterm_handler();
 
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
 

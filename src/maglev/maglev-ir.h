@@ -136,8 +136,6 @@ class CompactInterpreterFrameState;
   V(DeleteProperty)               \
   V(ForInPrepare)                 \
   V(ForInNext)                    \
-  V(GeneratorRestoreRegister)     \
-  V(GetIterator)                  \
   V(GetSecondReturnedValue)       \
   V(GetTemplateObject)            \
   V(InitialValue)                 \
@@ -190,7 +188,6 @@ class CompactInterpreterFrameState;
   V(CheckSymbol)                      \
   V(CheckString)                      \
   V(CheckMapsWithMigration)           \
-  V(GeneratorStore)                   \
   V(StoreTaggedFieldNoWriteBarrier)   \
   V(StoreTaggedFieldWithWriteBarrier) \
   V(IncreaseInterruptBudget)          \
@@ -719,8 +716,7 @@ class NodeBase : public ZoneObject {
 
   void assign_temporaries(RegList list) { temporaries_ = list; }
 
-  void Print(std::ostream& os, MaglevGraphLabeller*,
-             bool skip_targets = false) const;
+  void Print(std::ostream& os, MaglevGraphLabeller*) const;
 
   EagerDeoptInfo* eager_deopt_info() {
     DCHECK(properties().can_eager_deopt());
@@ -1792,49 +1788,6 @@ class DeleteProperty : public FixedInputValueNodeT<3, DeleteProperty> {
   const LanguageMode mode_;
 };
 
-class GeneratorStore : public NodeT<GeneratorStore> {
-  using Base = NodeT<GeneratorStore>;
-
- public:
-  // We assume the context as fixed input.
-  static constexpr int kContextIndex = 0;
-  static constexpr int kGeneratorIndex = 1;
-  static constexpr int kFixedInputCount = 2;
-
-  // This ctor is used when for variable input counts.
-  // Inputs must be initialized manually.
-  GeneratorStore(uint64_t bitfield, ValueNode* context, ValueNode* generator,
-                 int suspend_id, int bytecode_offset)
-      : Base(bitfield),
-        suspend_id_(suspend_id),
-        bytecode_offset_(bytecode_offset) {
-    set_input(kContextIndex, context);
-    set_input(kGeneratorIndex, generator);
-  }
-
-  int suspend_id() const { return suspend_id_; }
-  int bytecode_offset() const { return bytecode_offset_; }
-
-  Input& context_input() { return input(kContextIndex); }
-  Input& generator_input() { return input(kGeneratorIndex); }
-
-  int num_parameters_and_registers() const {
-    return input_count() - kFixedInputCount;
-  }
-  Input& parameters_and_registers(int i) { return input(i + kFixedInputCount); }
-  void set_parameters_and_registers(int i, ValueNode* node) {
-    set_input(i + kFixedInputCount, node);
-  }
-
-  void AllocateVreg(MaglevVregAllocationState*);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
- private:
-  const int suspend_id_;
-  const int bytecode_offset_;
-};
-
 class ForInPrepare : public FixedInputValueNodeT<2, ForInPrepare> {
   using Base = FixedInputValueNodeT<2, ForInPrepare>;
 
@@ -1882,36 +1835,6 @@ class ForInNext : public FixedInputValueNodeT<5, ForInNext> {
   const compiler::FeedbackSource feedback_;
 };
 
-class GetIterator : public FixedInputValueNodeT<2, GetIterator> {
-  using Base = FixedInputValueNodeT<2, GetIterator>;
-
- public:
-  explicit GetIterator(uint64_t bitfield, int load_slot, int call_slot,
-                       const compiler::FeedbackVectorRef& feedback)
-      : Base(bitfield),
-        load_slot_(load_slot),
-        call_slot_(call_slot),
-        feedback_(feedback.object()) {}
-
-  static constexpr OpProperties kProperties = OpProperties::JSCall();
-
-  Input& context() { return input(0); }
-  Input& receiver() { return input(1); }
-
-  int load_slot() const { return load_slot_; }
-  int call_slot() const { return call_slot_; }
-  Handle<FeedbackVector> feedback() const { return feedback_; }
-
-  void AllocateVreg(MaglevVregAllocationState*);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
- private:
-  const int load_slot_;
-  const int call_slot_;
-  const Handle<FeedbackVector> feedback_;
-};
-
 class GetSecondReturnedValue
     : public FixedInputValueNodeT<0, GetSecondReturnedValue> {
   using Base = FixedInputValueNodeT<0, GetSecondReturnedValue>;
@@ -1957,26 +1880,6 @@ class ToString : public FixedInputValueNodeT<2, ToString> {
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
-
-class GeneratorRestoreRegister
-    : public FixedInputValueNodeT<1, GeneratorRestoreRegister> {
-  using Base = FixedInputValueNodeT<1, GeneratorRestoreRegister>;
-
- public:
-  explicit GeneratorRestoreRegister(uint64_t bitfield, int index)
-      : Base(bitfield), index_(index) {}
-
-  Input& array_input() { return input(0); }
-  int index() const { return index_; }
-
-  void AllocateVreg(MaglevVregAllocationState*);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
- private:
-  const int index_;
-};
-
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
   using Base = FixedInputValueNodeT<0, InitialValue>;
 
@@ -2669,19 +2572,14 @@ class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
 
  public:
   explicit LoadGlobal(uint64_t bitfield, const compiler::NameRef& name,
-                      const compiler::FeedbackSource& feedback,
-                      TypeofMode typeof_mode)
-      : Base(bitfield),
-        name_(name),
-        feedback_(feedback),
-        typeof_mode_(typeof_mode) {}
+                      const compiler::FeedbackSource& feedback)
+      : Base(bitfield), name_(name), feedback_(feedback) {}
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   const compiler::NameRef& name() const { return name_; }
   compiler::FeedbackSource feedback() const { return feedback_; }
-  TypeofMode typeof_mode() const { return typeof_mode_; }
 
   Input& context() { return input(0); }
 
@@ -2692,7 +2590,6 @@ class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
  private:
   const compiler::NameRef name_;
   const compiler::FeedbackSource feedback_;
-  const TypeofMode typeof_mode_;
 };
 
 class StoreGlobal : public FixedInputValueNodeT<2, StoreGlobal> {
@@ -3166,34 +3063,13 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
 
   Builtin builtin() const { return builtin_; }
 
-  int InputCountWithoutContext() const {
-    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
-    bool has_context = descriptor.HasContextParameter();
+  int num_args(bool has_context) const {
+    DCHECK_EQ(
+        has_context,
+        Builtins::CallInterfaceDescriptorFor(builtin_).HasContextParameter());
     int extra_input_count = has_context ? 1 : 0;
     return input_count() - extra_input_count;
   }
-
-  int InputsInRegisterCount() const {
-    auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin_);
-    if (has_feedback()) {
-      int slot_index = InputCountWithoutContext();
-      int vector_index = slot_index + 1;
-
-      // There are three possibilities:
-      // 1. Feedback slot and vector are in register.
-      // 2. Feedback slot is in register and vector is on stack.
-      // 3. Feedback slot and vector are on stack.
-      if (vector_index < descriptor.GetRegisterParameterCount()) {
-        return descriptor.GetRegisterParameterCount() - 2;
-      } else if (vector_index == descriptor.GetRegisterParameterCount()) {
-        return descriptor.GetRegisterParameterCount() - 1;
-      } else {
-        return descriptor.GetRegisterParameterCount();
-      }
-    }
-    return descriptor.GetRegisterParameterCount();
-  }
-
   void set_arg(int i, ValueNode* node) { set_input(i, node); }
 
   void AllocateVreg(MaglevVregAllocationState*);
@@ -3201,10 +3077,6 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
  private:
-  void PassFeedbackSlotOnStack(MaglevCodeGenState*);
-  void PassFeedbackSlotInRegister(MaglevCodeGenState*);
-  void PushFeedback(MaglevCodeGenState*);
-
   Builtin builtin_;
   base::Optional<compiler::FeedbackSource> feedback_;
   FeedbackSlotType slot_type_ = kTaggedIndex;
@@ -3556,8 +3428,7 @@ class ControlNode : public NodeBase {
   void set_next_post_dominating_hole(ControlNode* node) {
     DCHECK_IMPLIES(node != nullptr,
                    node->Is<UnconditionalControlNode>() || node->Is<Abort>() ||
-                       node->Is<Return>() || node->Is<Deopt>() ||
-                       node->Is<Switch>());
+                       node->Is<Return>() || node->Is<Deopt>());
     next_post_dominating_hole_ = node;
   }
 
@@ -3784,14 +3655,6 @@ class Deopt : public ControlNode {
 class Switch : public ConditionalControlNode {
  public:
   explicit Switch(uint64_t bitfield, int value_base, BasicBlockRef* targets,
-                  int size)
-      : ConditionalControlNode(bitfield),
-        value_base_(value_base),
-        targets_(targets),
-        size_(size),
-        fallthrough_() {}
-
-  explicit Switch(uint64_t bitfield, int value_base, BasicBlockRef* targets,
                   int size, BasicBlockRef* fallthrough)
       : ConditionalControlNode(bitfield),
         value_base_(value_base),
@@ -3803,11 +3666,7 @@ class Switch : public ConditionalControlNode {
   const BasicBlockRef* targets() const { return targets_; }
   int size() const { return size_; }
 
-  bool has_fallthrough() const { return fallthrough_.has_value(); }
-  BasicBlock* fallthrough() const {
-    DCHECK(has_fallthrough());
-    return fallthrough_.value().block_ptr();
-  }
+  BasicBlock* fallthrough() const { return fallthrough_.block_ptr(); }
 
   Input& value() { return input(0); }
 
@@ -3819,7 +3678,7 @@ class Switch : public ConditionalControlNode {
   const int value_base_;
   const BasicBlockRef* targets_;
   const int size_;
-  base::Optional<BasicBlockRef> fallthrough_;
+  BasicBlockRef fallthrough_;
 };
 
 class BranchIfRootConstant

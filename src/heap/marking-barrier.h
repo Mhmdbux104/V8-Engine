@@ -43,7 +43,8 @@ class MarkingBarrier {
   void WriteWithoutHost(HeapObject value);
 
   // Returns true if the slot needs to be recorded.
-  inline bool MarkValue(HeapObject host, HeapObject value);
+  inline bool MarkValue(HeapObject host, HeapObjectSlot slot_address,
+                        HeapObject value);
 
  private:
   inline bool WhiteToGreyAndPush(HeapObject value);
@@ -62,10 +63,9 @@ class MarkingBarrier {
   inline void MarkRange(HeapObject value, TSlot start, TSlot end);
 
   bool is_minor() { return marking_barrier_type_ == MarkingBarrierType::MINOR; }
-  bool is_major() { return marking_barrier_type_ == MarkingBarrierType::MAJOR; }
 
   Heap* heap_;
-  MarkCompactCollector* major_collector_;
+  MarkCompactCollector* collector_;
   MinorMarkCompactCollector* minor_collector_;
   IncrementalMarking* incremental_marking_;
   MarkingWorklist::Local major_worklist_;

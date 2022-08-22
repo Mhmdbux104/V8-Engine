@@ -59,67 +59,7 @@ ControlNode* NearestPostDominatingHole(ControlNode* node) {
     }
   }
 
-  // If the node is a Switch, it can only have a hole if there is no
-  // fallthrough.
-  if (Switch* _switch = node->TryCast<Switch>()) {
-    if (_switch->has_fallthrough()) {
-      return _switch->next_post_dominating_hole();
-    }
-  }
-
   return node;
-}
-
-ControlNode* HighestPostDominatingHole(ControlNode* first,
-                                       ControlNode* second) {
-  // Either find the merge-point of both branches, or the highest reachable
-  // control-node of the longest branch after the last node of the shortest
-  // branch.
-
-  // As long as there's no merge-point.
-  while (first != second) {
-    // Walk the highest branch to find where it goes.
-    if (first->id() > second->id()) std::swap(first, second);
-
-    // If the first branch returns or jumps back, we've found highest
-    // reachable control-node of the longest branch (the second control
-    // node).
-    if (first->Is<Return>() || first->Is<Deopt>() || first->Is<Abort>() ||
-        first->Is<JumpLoop>()) {
-      return second;
-    }
-
-    // Continue one step along the highest branch. This may cross over the
-    // lowest branch in case it returns or loops. If labelled blocks are
-    // involved such swapping of which branch is the highest branch can
-    // occur multiple times until a return/jumploop/merge is discovered.
-    first = first->next_post_dominating_hole();
-  }
-
-  // Once the branches merged, we've found the gap-chain that's relevant
-  // for the control node.
-  return first;
-}
-
-template <size_t kSize>
-ControlNode* HighestPostDominatingHole(
-    base::SmallVector<ControlNode*, kSize>& holes) {
-  // Sort them from highest to shortest.
-  std::sort(holes.begin(), holes.end(),
-            [](ControlNode* first, ControlNode* second) {
-              return first->id() > second->id();
-            });
-  DCHECK_GT(holes.size(), 1);
-  // Find the highest post dominating hole.
-  ControlNode* post_dominating_hole = holes.back();
-  holes.pop_back();
-  while (holes.size() > 0) {
-    ControlNode* next_hole = holes.back();
-    holes.pop_back();
-    post_dominating_hole =
-        HighestPostDominatingHole(post_dominating_hole, next_hole);
-  }
-  return post_dominating_hole;
 }
 
 bool IsLiveAtTarget(ValueNode* node, ControlNode* source, BasicBlock* target) {
@@ -159,7 +99,8 @@ void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT> registers,
 StraightForwardRegisterAllocator::StraightForwardRegisterAllocator(
     MaglevCompilationInfo* compilation_info, Graph* graph)
     : compilation_info_(compilation_info), graph_(graph) {
-  ComputePostDominatingHoles();
+  // TODO(v8:7700): Extend ComputePostDominatingHoles to support Switch.
+  // ComputePostDominatingHoles();
   AllocateRegisters();
   graph_->set_tagged_stack_slots(tagged_.top);
   graph_->set_untagged_stack_slots(untagged_.top);
@@ -241,29 +182,35 @@ void StraightForwardRegisterAllocator::ComputePostDominatingHoles() {
           NearestPostDominatingHole(node->if_true()->control_node());
       ControlNode* second =
           NearestPostDominatingHole(node->if_false()->control_node());
-      control->set_next_post_dominating_hole(
-          HighestPostDominatingHole(first, second));
-    } else if (auto node = control->TryCast<Switch>()) {
-      int num_targets = node->size() + (node->has_fallthrough() ? 1 : 0);
-      if (num_targets == 1) {
-        // If we have a single target, the next post dominating hole
-        // is the same one as the target.
-        DCHECK(!node->has_fallthrough());
-        control->set_next_post_dominating_hole(NearestPostDominatingHole(
-            node->targets()[0].block_ptr()->control_node()));
-        continue;
+
+      // Either find the merge-point of both branches, or the highest reachable
+      // control-node of the longest branch after the last node of the shortest
+      // branch.
+
+      // As long as there's no merge-point.
+      while (first != second) {
+        // Walk the highest branch to find where it goes.
+        if (first->id() > second->id()) std::swap(first, second);
+
+        // If the first branch returns or jumps back, we've found highest
+        // reachable control-node of the longest branch (the second control
+        // node).
+        if (first->Is<Return>() || first->Is<Deopt>() || first->Is<Abort>() ||
+            first->Is<JumpLoop>()) {
+          control->set_next_post_dominating_hole(second);
+          break;
+        }
+
+        // Continue one step along the highest branch. This may cross over the
+        // lowest branch in case it returns or loops. If labelled blocks are
+        // involved such swapping of which branch is the highest branch can
+        // occur multiple times until a return/jumploop/merge is discovered.
+        first = first->next_post_dominating_hole();
       }
-      // Calculate the post dominating hole for each target.
-      base::SmallVector<ControlNode*, 16> holes(num_targets);
-      for (int i = 0; i < node->size(); i++) {
-        holes[i] = NearestPostDominatingHole(
-            node->targets()[i].block_ptr()->control_node());
-      }
-      if (node->has_fallthrough()) {
-        holes[node->size()] =
-            NearestPostDominatingHole(node->fallthrough()->control_node());
-      }
-      control->set_next_post_dominating_hole(HighestPostDominatingHole(holes));
+
+      // Once the branches merged, we've found the gap-chain that's relevant for
+      // the control node.
+      control->set_next_post_dominating_hole(first);
     }
   }
 }
@@ -331,16 +278,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
             BasicBlock* target = control->Cast<Jump>()->target();
             printing_visitor_->os()
                 << " " << control->id() << "-" << target->first_id();
-            control = control->next_post_dominating_hole();
-            DCHECK_NOT_NULL(control);
-            continue;
-          } else if (control->Is<Switch>()) {
-            Switch* _switch = control->Cast<Switch>();
-            DCHECK(!_switch->has_fallthrough());
-            DCHECK_GE(_switch->size(), 1);
-            BasicBlock* first_target = _switch->targets()[0].block_ptr();
-            printing_visitor_->os()
-                << " " << control->id() << "-" << first_target->first_id();
             control = control->next_post_dominating_hole();
             DCHECK_NOT_NULL(control);
             continue;
@@ -867,10 +804,8 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
       for (int i = 0; i < control_node->size(); i++) {
         InitializeConditionalBranchTarget(control_node, targets[i].block_ptr());
       }
-      if (control_node->has_fallthrough()) {
-        InitializeConditionalBranchTarget(control_node,
-                                          control_node->fallthrough());
-      }
+      InitializeConditionalBranchTarget(control_node,
+                                        control_node->fallthrough());
     }
   }
 
@@ -964,12 +899,21 @@ void StraightForwardRegisterAllocator::AssignFixedInput(Input& input) {
       return;
 
     case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
-      // Allocated in AssignAnyInput.
+      // TODO(leszeks): These can be invalidated by arbitrary register inputs
+      // dropping a register's value. In practice this currently won't happen,
+      // because this policy is only used for Call/Construct arguments and there
+      // won't be any "MUST_HAVE_REGISTER" inputs after those. But if it ever
+      // were to happen (VerifyInputs will catch this issue), we'd need to do it
+      // in a third loop, after AssignArbitraryRegisterInput.
+      input.InjectLocation(location);
       if (FLAG_trace_maglev_regalloc) {
         printing_visitor_->os()
             << "- " << PrintNodeLabel(graph_labeller(), input.node())
-            << " has arbitrary location\n";
+            << " in original " << location << "\n";
       }
+      // We return insted of breaking since we might not be able to cast to an
+      // allocated operand and we definitely don't want to allocate a gap move
+      // anyway.
       return;
 
     case compiler::UnallocatedOperand::FIXED_REGISTER: {
@@ -1009,17 +953,6 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
   // Already assigned in AssignFixedInput
   if (!input.operand().IsUnallocated()) return;
 
-  compiler::UnallocatedOperand operand =
-      compiler::UnallocatedOperand::cast(input.operand());
-  if (operand.extended_policy() ==
-      compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT) {
-    // Allocated in AssignAnyInput.
-    return;
-  }
-
-  DCHECK_EQ(operand.extended_policy(),
-            compiler::UnallocatedOperand::MUST_HAVE_REGISTER);
-
   ValueNode* node = input.node();
   compiler::InstructionOperand location = node->allocation();
 
@@ -1028,6 +961,10 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
         << "- " << PrintNodeLabel(graph_labeller(), input.node()) << " in "
         << location << "\n";
   }
+
+  DCHECK_EQ(
+      compiler::UnallocatedOperand::cast(input.operand()).extended_policy(),
+      compiler::UnallocatedOperand::MUST_HAVE_REGISTER);
 
   if (location.IsAnyRegister()) {
     compiler::AllocatedOperand location =
@@ -1043,37 +980,13 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
   }
 }
 
-void StraightForwardRegisterAllocator::AssignAnyInput(Input& input) {
-  // Already assigned in AssignFixedInput or AssignArbitraryRegisterInput.
-  if (!input.operand().IsUnallocated()) return;
-
-  DCHECK_EQ(
-      compiler::UnallocatedOperand::cast(input.operand()).extended_policy(),
-      compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT);
-
-  ValueNode* node = input.node();
-  compiler::InstructionOperand location = node->allocation();
-
-  input.InjectLocation(location);
-  if (FLAG_trace_maglev_regalloc) {
-    printing_visitor_->os()
-        << "- " << PrintNodeLabel(graph_labeller(), input.node())
-        << " in original " << location << "\n";
-  }
-}
-
 void StraightForwardRegisterAllocator::AssignInputs(NodeBase* node) {
   // We allocate arbitrary register inputs after fixed inputs, since the fixed
-  // inputs may clobber the arbitrarily chosen ones. Finally we assign the
-  // location for the remaining inputs. Since inputs can alias a node, one of
-  // the inputs could be assigned a register in AssignArbitraryRegisterInput
-  // (and respectivelly its node location), therefore we wait until all
-  // registers are allocated before assigning any location for these inputs.
+  // inputs may clobber the arbitrarily chosen ones.
   for (Input& input : *node) AssignFixedInput(input);
   AssignFixedTemporaries(node);
   for (Input& input : *node) AssignArbitraryRegisterInput(input);
   AssignArbitraryTemporaries(node);
-  for (Input& input : *node) AssignAnyInput(input);
 }
 
 void StraightForwardRegisterAllocator::VerifyInputs(NodeBase* node) {
@@ -1094,6 +1007,7 @@ void StraightForwardRegisterAllocator::VerifyInputs(NodeBase* node) {
               graph_labeller()->NodeId(input.node()), RegisterName(reg));
       }
     } else {
+      DCHECK_EQ(input.operand(), input.node()->allocation());
       if (input.operand() != input.node()->allocation()) {
         std::stringstream ss;
         ss << input.operand();

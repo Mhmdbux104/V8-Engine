@@ -14,11 +14,6 @@ namespace baseline {
 
 #define __ basm_.
 
-// A builtin call/jump mode that is used then short builtin calls feature is
-// not enabled.
-constexpr BuiltinCallJumpMode kFallbackBuiltinCallJumpModeForBaseline =
-    BuiltinCallJumpMode::kIndirect;
-
 void BaselineCompiler::Prologue() {
   // Enter the frame here, since CallBuiltin will override lr.
   __ masm()->EnterFrame(StackFrame::BASELINE);

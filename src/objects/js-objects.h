@@ -911,8 +911,12 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 class JSExternalObject
     : public TorqueGeneratedJSExternalObject<JSExternalObject, JSObject> {
  public:
+  inline void AllocateExternalPointerEntries(Isolate* isolate);
+
   // [value]: field containing the pointer value.
-  DECL_EXTERNAL_POINTER_ACCESSORS(value, void*)
+  DECL_GETTER(value, void*)
+
+  inline void set_value(Isolate* isolate, void* value);
 
   static constexpr int kEndOfTaggedFieldsOffset = JSObject::kHeaderSize;
 

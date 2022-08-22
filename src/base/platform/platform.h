@@ -30,7 +30,6 @@
 #include "src/base/base-export.h"
 #include "src/base/build_config.h"
 #include "src/base/compiler-specific.h"
-#include "src/base/macros.h"
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/semaphore.h"
@@ -39,10 +38,6 @@
 #if V8_OS_QNX
 #include "src/base/qnx-math.h"
 #endif
-
-#if V8_CC_MSVC
-#include <intrin.h>
-#endif  // V8_CC_MSVC
 
 #if V8_OS_FUCHSIA
 #include <zircon/types.h>
@@ -339,9 +334,6 @@ class V8_BASE_EXPORT OS {
                                                void* new_address,
                                                MemoryPermission access);
 
-  // Make part of the process's data memory read-only.
-  static void SetDataReadOnly(void* address, size_t size);
-
  private:
   // These classes use the private memory management API below.
   friend class AddressSpaceReservation;
@@ -627,21 +619,10 @@ class V8_BASE_EXPORT Stack {
   static StackSlot GetStackStart();
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
-  //
   // GetCurrentStackPosition() should not be inlined, because it works on stack
   // frames if it were inlined into a function with a huge stack frame it would
   // return an address significantly above the actual current stack position.
   static V8_NOINLINE StackSlot GetCurrentStackPosition();
-
-  // Same as `GetCurrentStackPosition()` with the difference that it is always
-  // inlined and thus always returns the current frame's stack top.
-  static V8_INLINE StackSlot GetCurrentFrameAddress() {
-#if V8_CC_MSVC
-    return _AddressOfReturnAddress();
-#else
-    return __builtin_frame_address(0);
-#endif
-  }
 
   // Returns the real stack frame if slot is part of a fake frame, and slot
   // otherwise.
@@ -659,42 +640,6 @@ class V8_BASE_EXPORT Stack {
                : slot;
 #endif  // V8_USE_ADDRESS_SANITIZER
     return slot;
-  }
-};
-
-class V8_BASE_EXPORT Malloc final {
- public:
-  // Returns the usable size in bytes for a `ptr` allocated using `malloc()`.
-  // Note that the bytes returned may not be generally accessed on e.g. UBSan
-  // builds. Use `AllocateAtLeast()` for a malloc version that works with UBSan.
-  static size_t GetUsableSize(void* ptr);
-
-  // Mimics C++23 `allocation_result`.
-  template <class Pointer>
-  struct AllocationResult {
-    Pointer ptr;
-    std::size_t count;
-  };
-
-  // Allocates at least `n * sizeof(T)` uninitialized storage but may allocate
-  // more which is indicated by the return value. Mimics C++23
-  // `allocate_ate_least()`.
-  template <typename T>
-  V8_NODISCARD static AllocationResult<T*> AllocateAtLeast(std::size_t n) {
-    const size_t min_wanted_size = n * sizeof(T);
-    auto* memory = static_cast<T*>(malloc(min_wanted_size));
-    const size_t usable_size = v8::base::Malloc::GetUsableSize(memory);
-#if V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
-    // UBSan (specifically, -fsanitize=bounds) assumes that any access outside
-    // of the requested size for malloc is UB and will trap in ud2 instructions.
-    // This can be worked around by using `realloc()` on the specific memory
-    // regon, assuming that the allocator doesn't actually reallocate the
-    // buffer.
-    if (usable_size != min_wanted_size) {
-      CHECK_EQ(static_cast<T*>(realloc(memory, usable_size)), memory);
-    }
-#endif  // V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
-    return {memory, usable_size};
   }
 };
 

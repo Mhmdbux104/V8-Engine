@@ -86,17 +86,6 @@ class JSONEscaped {
   const std::string str_;
 };
 
-void JsonPrintBytecodeSource(std::ostream& os, int source_id,
-                             std::unique_ptr<char[]> function_name,
-                             Handle<BytecodeArray> bytecode_array) {
-  os << "\"" << source_id << "\" : {";
-  os << "\"sourceId\": " << source_id;
-  os << ", \"functionName\": \"" << function_name.get() << "\"";
-  os << ", \"bytecodeSource\": ";
-  bytecode_array->PrintJson(os);
-  os << "}";
-}
-
 void JsonPrintFunctionSource(std::ostream& os, int source_id,
                              std::unique_ptr<char[]> function_name,
                              Handle<Script> script, Isolate* isolate,
@@ -169,27 +158,6 @@ void JsonPrintInlinedFunctionInfo(
 
 }  // namespace
 
-void JsonPrintAllBytecodeSources(std::ostream& os,
-                                 OptimizedCompilationInfo* info) {
-  os << "\"bytecodeSources\" : {";
-
-  JsonPrintBytecodeSource(os, -1, info->shared_info()->DebugNameCStr(),
-                          info->bytecode_array());
-
-  const auto& inlined = info->inlined_functions();
-  SourceIdAssigner id_assigner(info->inlined_functions().size());
-
-  for (unsigned id = 0; id < inlined.size(); id++) {
-    os << ", ";
-    Handle<SharedFunctionInfo> shared_info = inlined[id].shared_info;
-    const int source_id = id_assigner.GetIdFor(shared_info);
-    JsonPrintBytecodeSource(os, source_id, shared_info->DebugNameCStr(),
-                            inlined[id].bytecode_array);
-  }
-
-  os << "}";
-}
-
 void JsonPrintAllSourceWithPositions(std::ostream& os,
                                      OptimizedCompilationInfo* info,
                                      Isolate* isolate) {
@@ -232,17 +200,15 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
                                                  const char* suffix) {
   base::EmbeddedVector<char, 256> filename(0);
   std::unique_ptr<char[]> debug_name = info->GetDebugName();
-  const char* file_prefix = FLAG_trace_turbo_file_prefix.value();
   int optimization_id = info->IsOptimizing() ? info->optimization_id() : 0;
   if (strlen(debug_name.get()) > 0) {
-    SNPrintF(filename, "%s-%s-%i", file_prefix, debug_name.get(),
-             optimization_id);
+    SNPrintF(filename, "turbo-%s-%i", debug_name.get(), optimization_id);
   } else if (info->has_shared_info()) {
-    SNPrintF(filename,  "%s-%p-%i", file_prefix,
-            reinterpret_cast<void*>(info->shared_info()->address()),
-            optimization_id);
+    SNPrintF(filename, "turbo-%p-%i",
+             reinterpret_cast<void*>(info->shared_info()->address()),
+             optimization_id);
   } else {
-    SNPrintF(filename, "%s-none-%i", file_prefix, optimization_id);
+    SNPrintF(filename, "turbo-none-%i", optimization_id);
   }
   base::EmbeddedVector<char, 256> source_file(0);
   bool source_available = false;

@@ -101,6 +101,8 @@ class ScopeChainRetriever {
       : scope_(scope),
         break_scope_start_(function->shared().StartPosition()),
         break_scope_end_(function->shared().EndPosition()),
+        is_default_constructor_(
+            IsDefaultConstructor(function->shared().kind())),
         position_(position) {
     DCHECK_NOT_NULL(scope);
     RetrieveScopes();
@@ -113,12 +115,45 @@ class ScopeChainRetriever {
   DeclarationScope* scope_;
   const int break_scope_start_;
   const int break_scope_end_;
+  const bool is_default_constructor_;
   const int position_;
 
   DeclarationScope* closure_scope_ = nullptr;
   Scope* start_scope_ = nullptr;
 
   void RetrieveScopes() {
+    if (is_default_constructor_) {
+      // Even though the DefaultBaseConstructor is a child of a Class scope, the
+      // source positions are *not* nested. This means the actual scope for the
+      // DefaultBaseConstructor needs to be found by doing a DFS.
+      RetrieveScopeChainDefaultConstructor(scope_);
+    } else {
+      RetrieveScopeChain();
+    }
+    DCHECK_NOT_NULL(closure_scope_);
+    DCHECK_NOT_NULL(start_scope_);
+  }
+
+  bool RetrieveScopeChainDefaultConstructor(Scope* scope) {
+    const int beg_pos = scope->start_position();
+    const int end_pos = scope->end_position();
+    if (beg_pos == position_ && end_pos == position_) {
+      DCHECK(scope->is_function_scope());
+      DCHECK(
+          IsDefaultConstructor(scope->AsDeclarationScope()->function_kind()));
+      start_scope_ = scope;
+      closure_scope_ = scope->AsDeclarationScope();
+      return true;
+    }
+
+    for (Scope* inner_scope = scope->inner_scope(); inner_scope != nullptr;
+         inner_scope = inner_scope->sibling()) {
+      if (RetrieveScopeChainDefaultConstructor(inner_scope)) return true;
+    }
+    return false;
+  }
+
+  void RetrieveScopeChain() {
     // 1. Find the closure scope with a DFS.
     RetrieveClosureScope(scope_);
     DCHECK_NOT_NULL(closure_scope_);
@@ -128,17 +163,10 @@ class ScopeChainRetriever {
     //    scopes and pick the one with the tightest bounds around `position_`.
     start_scope_ = closure_scope_;
     RetrieveStartScope(closure_scope_);
-    DCHECK_NOT_NULL(start_scope_);
   }
 
   bool RetrieveClosureScope(Scope* scope) {
-    // The closure scope is the scope that matches exactly the function we
-    // paused in. There is one quirk though, member initializder functions have
-    // the same source position as their class scope, so when looking for the
-    // declaration scope of the member initializer, we need to skip the
-    // corresponding class scope and keep looking.
-    if (!scope->is_class_scope() &&
-        break_scope_start_ == scope->start_position() &&
+    if (break_scope_start_ == scope->start_position() &&
         break_scope_end_ == scope->end_position()) {
       closure_scope_ = scope->AsDeclarationScope();
       return true;
@@ -196,6 +224,16 @@ void ScopeIterator::TryParseAndRetrieveScopes(ReparseStrategy strategy) {
   if (shared_info->script().IsUndefined(isolate_)) {
     current_scope_ = closure_scope_ = nullptr;
     context_ = handle(function_->context(), isolate_);
+    function_ = Handle<JSFunction>();
+    return;
+  }
+
+  // Class fields initializer functions don't have any scope
+  // information. We short circuit the parsing of the class literal
+  // and return an empty context here.
+  if (IsClassMembersInitializerFunction(shared_info->kind())) {
+    current_scope_ = closure_scope_ = nullptr;
+    context_ = Handle<Context>();
     function_ = Handle<JSFunction>();
     return;
   }
@@ -716,7 +754,7 @@ void ScopeIterator::DebugPrint() {
 }
 #endif
 
-int ScopeIterator::GetSourcePosition() const {
+int ScopeIterator::GetSourcePosition() {
   if (frame_inspector_) {
     return frame_inspector_->GetSourcePosition();
   } else {
@@ -861,14 +899,6 @@ bool ScopeIterator::VisitLocals(const Visitor& visitor, Mode mode,
                 current_scope_->AsDeclarationScope()->arguments() == var) {
               continue;
             }
-          } else if (value->IsUndefined(isolate_) &&
-                     GetSourcePosition() != kNoSourcePosition &&
-                     GetSourcePosition() <= var->initializer_position()) {
-            // Variables that are `undefined` could also mean an elided hole
-            // write. We explicitly check the static scope information if we
-            // are currently stopped before the variable is actually initialized
-            // which means we are in the middle of that var's TDZ.
-            value = isolate_->factory()->the_hole_value();
           }
         }
         break;

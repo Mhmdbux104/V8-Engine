@@ -70,6 +70,7 @@ class Isolate;
 class SCTableReference;
 class SourcePosition;
 class StatsCounter;
+class StringConstantBase;
 
 // -----------------------------------------------------------------------------
 // Optimization for far-jmp like instructions that can be replaced by shorter.
@@ -102,11 +103,23 @@ class JumpOptimizationInfo {
   size_t hash_code_ = 0u;
 };
 
-class HeapNumberRequest {
+class HeapObjectRequest {
  public:
-  explicit HeapNumberRequest(double heap_number, int offset = -1);
+  explicit HeapObjectRequest(double heap_number, int offset = -1);
+  explicit HeapObjectRequest(const StringConstantBase* string, int offset = -1);
 
-  double heap_number() const { return value_; }
+  enum Kind { kHeapNumber, kStringConstant };
+  Kind kind() const { return kind_; }
+
+  double heap_number() const {
+    DCHECK_EQ(kind(), kHeapNumber);
+    return value_.heap_number;
+  }
+
+  const StringConstantBase* string() const {
+    DCHECK_EQ(kind(), kStringConstant);
+    return value_.string;
+  }
 
   // The code buffer offset at the time of the request.
   int offset() const {
@@ -120,7 +133,13 @@ class HeapNumberRequest {
   }
 
  private:
-  double value_;
+  Kind kind_;
+
+  union {
+    double heap_number;
+    const StringConstantBase* string;
+  } value_;
+
   int offset_;
 };
 
@@ -128,28 +147,6 @@ class HeapNumberRequest {
 // Platform independent assembler base class.
 
 enum class CodeObjectRequired { kNo, kYes };
-
-enum class BuiltinCallJumpMode {
-  // The builtin entry point address is embedded into the instruction stream as
-  // an absolute address.
-  kAbsolute,
-  // Generate builtin calls/jumps using PC-relative instructions. This mode
-  // assumes that the target is guaranteed to be within the
-  // kMaxPCRelativeCodeRangeInMB distance.
-  kPCRelative,
-  // Generate builtin calls/jumps as an indirect instruction which loads the
-  // target address from the builtins entry point table.
-  kIndirect,
-  // Same as kPCRelative but used only for generating embedded builtins.
-  // Currently we use RelocInfo::RUNTIME_ENTRY for generating kPCRelative but
-  // it's not supported yet for mksnapshot yet because of various reasons:
-  // 1) we encode the target as an offset from the code range which is not
-  // always available (32-bit architectures don't have it),
-  // 2) serialization of RelocInfo::RUNTIME_ENTRY is not implemented yet.
-  // TODO(v8:11527): Address the resons above and remove the kForMksnapshot in
-  // favor of kPCRelative or kIndirect.
-  kForMksnapshot,
-};
 
 struct V8_EXPORT_PRIVATE AssemblerOptions {
   // Recording reloc info for external references and off-heap targets is
@@ -161,6 +158,22 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
   // assembler is used on existing code directly (e.g. JumpTableAssembler)
   // without any buffer to hold reloc information.
   bool disable_reloc_info_for_patching = false;
+  // Generate calls/jumps to builtins via builtins entry table instead of
+  // using RelocInfo::CODE_TARGET. Currently, it's enabled only for
+  // InterpreterEntryTrampolineForProfiling builtin which is used as a template
+  // for creation of interpreter entry trampoline Code objects when
+  // FLAG_interpreted_frames_native_stack is enabled.
+  // By default builtins use RelocInfo::CODE_TARGET for calling other builtins
+  // but it's not allowed to use the same instruction stream for Code objects
+  // because the builtins are generated in assumption that it's allowed to use
+  // PC-relative instructions for builtin-to-builtins calls/jumps. However,
+  // this is not the case for regular V8 instance because the code range might
+  // be bigger than the maximum PC-relative call/jump distance which means that
+  // the InterpreterEntryTrampoline builtin can't be used as a template.
+  // TODO(ishell): consider combining builtin_calls_as_table_load,
+  // short_builtin_calls, inline_offheap_trampolines and
+  // use_pc_relative_calls_and_jumps flags to an enum.
+  bool builtin_calls_as_table_load = false;
   // Enables root-relative access to arbitrary untagged addresses (usually
   // external references). Only valid if code will not survive the process.
   bool enable_root_relative_access = false;
@@ -170,21 +183,21 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
   // root array.
   // (macro assembler feature).
   bool isolate_independent_code = false;
-
-  // Defines how builtin calls and tail calls should be generated.
-  BuiltinCallJumpMode builtin_call_jump_mode = BuiltinCallJumpMode::kAbsolute;
-  // Mksnapshot ensures that the code range is small enough to guarantee that
-  // PC-relative call/jump instructions can be used for builtin to builtin
-  // calls/tail calls. The embedded builtins blob generator also ensures that.
-  // However, there are serializer tests, where we force isolate creation at
-  // runtime and at this point, Code space isn't restricted to a size s.t.
-  // PC-relative calls may be used. So, we fall back to an indirect mode.
-  // TODO(v8:11527): remove once kForMksnapshot is removed.
-  bool use_pc_relative_calls_and_jumps_for_mksnapshot = false;
-
+  // Enables the use of isolate-independent builtins through an off-heap
+  // trampoline. (macro assembler feature).
+  bool inline_offheap_trampolines = true;
+  // Enables generation of pc-relative calls to builtins if the off-heap
+  // builtins are guaranteed to be within the reach of pc-relative call or jump
+  // instructions. For example, when the bultins code is re-embedded into the
+  // code range.
+  bool short_builtin_calls = false;
   // On some platforms, all code is created within a certain address range in
   // the process, and the base of this code range is configured here.
   Address code_range_base = 0;
+  // Enable pc-relative calls/jumps on platforms that support it. When setting
+  // this flag, the code range must be small enough to fit all offsets into
+  // the instruction immediates.
+  bool use_pc_relative_calls_and_jumps = false;
   // Enables the collection of information useful for the generation of unwind
   // info. This is useful in some platform (Win64) where the unwind info depends
   // on a function prologue/epilogue.
@@ -369,7 +382,7 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   std::unique_ptr<AssemblerBuffer> buffer_;
   // Cached from {buffer_->start()}, for faster access.
   byte* buffer_start_;
-  std::forward_list<HeapNumberRequest> heap_number_requests_;
+  std::forward_list<HeapObjectRequest> heap_object_requests_;
   // The program counter, which points into the buffer above and moves forward.
   // TODO(jkummerow): This should probably have type {Address}.
   byte* pc_;
@@ -383,12 +396,12 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
     }
   }
 
-  // {RequestHeapNumber} records the need for a future heap number allocation,
+  // {RequestHeapObject} records the need for a future heap number allocation,
   // code stub generation or string allocation. After code assembly, each
-  // platform's {Assembler::AllocateAndInstallRequestedHeapNumbers} will
+  // platform's {Assembler::AllocateAndInstallRequestedHeapObjects} will
   // allocate these objects and place them where they are expected (determined
   // by the pc offset associated with each request).
-  void RequestHeapNumber(HeapNumberRequest request);
+  void RequestHeapObject(HeapObjectRequest request);
 
   bool ShouldRecordRelocInfo(RelocInfo::Mode rmode) const {
     DCHECK(!RelocInfo::IsNoInfo(rmode));

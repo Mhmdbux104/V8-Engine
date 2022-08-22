@@ -255,7 +255,10 @@ void FunctionBodyDisassembler::DecodeGlobalInitializer(StringBuilder& out) {
 WasmOpcode FunctionBodyDisassembler::GetOpcode() {
   WasmOpcode opcode = static_cast<WasmOpcode>(*pc_);
   if (!WasmOpcodes::IsPrefixOpcode(opcode)) return opcode;
-  uint32_t opcode_length;
+  uint32_t opcode_length = 1;
+  if (opcode == kGCPrefix) {
+    return read_two_byte_opcode<validate>(pc_, &opcode_length);
+  }
   return read_prefixed_opcode<validate>(pc_, &opcode_length);
 }
 
@@ -608,7 +611,6 @@ class OffsetsProvider {
   void DataOffset(uint32_t offset) { data_offsets_.push_back(offset); }
 
   // Unused by this tracer:
-  void ImportsDone() {}
   void Bytes(const byte* start, uint32_t count) {}
   void Description(const char* desc) {}
   void Description(const char* desc, size_t length) {}
