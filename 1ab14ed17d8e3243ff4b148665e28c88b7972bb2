@@ -16,6 +16,24 @@
       "message": "Hello,\nThis is reverting the change on 10.6 and the code is still there on the main branch, was this intentional?",
       "revId": "1ab14ed17d8e3243ff4b148665e28c88b7972bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa3aa60_01669a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-22T13:51:03Z",
+      "side": 1,
+      "message": "Hi. Yes, this is intentional: the fix being fairly simple, I\u0027ve landed it on ToT directly (https://crrev.com/c/3840940) without going through a revert-reland. Thanks for checking though :) \nStill, is that an issue for the PPC porters somehow? If so, I can avoid doing that again in the future ;)",
+      "parentUuid": "5302fe69_5b7b759d",
+      "revId": "1ab14ed17d8e3243ff4b148665e28c88b7972bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
