@@ -277,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5b3bb4_ab947eba",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T15:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f949ce_f7640486",
+      "range": {
+        "startLine": 2357,
+        "startChar": 35,
+        "endLine": 2358,
+        "endChar": 37
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16db5535_5c839360",
