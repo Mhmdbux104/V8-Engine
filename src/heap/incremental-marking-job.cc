@@ -49,7 +49,7 @@ void IncrementalMarkingJob::ScheduleTask(Heap* heap, TaskType task_type) {
   base::MutexGuard guard(&mutex_);
 
   if (IsTaskPending(task_type) || heap->IsTearingDown() ||
-      !FLAG_incremental_marking_task) {
+      !v8_flags.incremental_marking_task) {
     return;
   }
 

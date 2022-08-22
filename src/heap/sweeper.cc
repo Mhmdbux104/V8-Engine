@@ -165,14 +165,14 @@ void Sweeper::StartSweeping() {
 }
 
 int Sweeper::NumberOfConcurrentSweepers() const {
-  DCHECK(FLAG_concurrent_sweeping);
+  DCHECK(v8_flags.concurrent_sweeping);
   return std::min(Sweeper::kMaxSweeperTasks,
                   V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1);
 }
 
 void Sweeper::StartSweeperTasks() {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  if (FLAG_concurrent_sweeping && sweeping_in_progress_ &&
+  if (v8_flags.concurrent_sweeping && sweeping_in_progress_ &&
       !heap_->delay_sweeper_tasks_for_testing_) {
     if (concurrent_sweepers_.empty()) {
       for (int i = 0; i < NumberOfConcurrentSweepers(); ++i) {
@@ -554,7 +554,8 @@ void Sweeper::AddPage(AllocationSpace space, Page* page,
                       Sweeper::AddPageMode mode) {
   base::MutexGuard guard(&mutex_);
   DCHECK(IsValidSweepingSpace(space));
-  DCHECK(!FLAG_concurrent_sweeping || !job_handle_ || !job_handle_->IsValid());
+  DCHECK(!v8_flags.concurrent_sweeping || !job_handle_ ||
+         !job_handle_->IsValid());
   if (mode == Sweeper::REGULAR) {
     PrepareToBeSweptPage(space, page);
   } else {

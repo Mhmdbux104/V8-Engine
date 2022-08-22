@@ -581,13 +581,13 @@ CppHeap::SweepingType CppHeap::SelectSweepingType() const {
 void CppHeap::UpdateSupportedGCTypesFromFlags() {
   // Keep the selection simple for now as production configurations do not turn
   // off parallel and/or concurrent marking independently.
-  if (!FLAG_parallel_marking || !FLAG_concurrent_marking) {
+  if (!v8_flags.parallel_marking || !v8_flags.concurrent_marking) {
     marking_support_ = MarkingType::kIncremental;
   } else {
     marking_support_ = MarkingType::kIncrementalAndConcurrent;
   }
 
-  sweeping_support_ = FLAG_single_threaded_gc
+  sweeping_support_ = v8_flags.single_threaded_gc
                           ? CppHeap::SweepingType::kIncremental
                           : CppHeap::SweepingType::kIncrementalAndConcurrent;
 }
@@ -712,7 +712,7 @@ void CppHeap::TraceEpilogue() {
   // Check if the young generation was enabled via flag. We must enable young
   // generation before calling the custom weak callbacks to make sure that the
   // callbacks for old objects are registered in the remembered set.
-  if (FLAG_cppgc_young_generation) {
+  if (v8_flags.cppgc_young_generation) {
     EnableGenerationalGC();
   }
 #endif  // defined(CPPGC_YOUNG_GENERATION)

@@ -267,7 +267,7 @@ void AllocateInSharedHeap(Isolate* shared_isolate, int iterations = 100) {
 }
 
 UNINITIALIZED_TEST(SharedCollectionWithOneClient) {
-  FLAG_max_old_space_size = 8;
+  v8_flags.max_old_space_size = 8;
   if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;
   std::unique_ptr<v8::ArrayBuffer::Allocator> allocator(
       v8::ArrayBuffer::Allocator::NewDefaultAllocator());
@@ -296,7 +296,7 @@ class SharedFixedArrayAllocationThread final : public v8::base::Thread {
 }  // namespace
 
 UNINITIALIZED_TEST(SharedCollectionWithMultipleClients) {
-  FLAG_max_old_space_size = 8;
+  v8_flags.max_old_space_size = 8;
   if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;
   std::unique_ptr<v8::ArrayBuffer::Allocator> allocator(
       v8::ArrayBuffer::Allocator::NewDefaultAllocator());

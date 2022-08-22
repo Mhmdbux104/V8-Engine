@@ -90,7 +90,7 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
   if (Heap::IsYoungGenerationCollector(collector)) {
     type_timer_ = nullptr;
     type_priority_timer_ = nullptr;
-    if (!FLAG_minor_mc) {
+    if (!v8_flags.minor_mc) {
       mode_ = Mode::Scavenger;
       trace_event_name_ = "V8.GCScavenger";
     } else {
@@ -397,15 +397,15 @@ void GCTracer::UpdateStatistics(GarbageCollector collector) {
 
   heap_->UpdateTotalGCTime(duration);
 
-  if (FLAG_trace_gc_ignore_scavenger && is_young) return;
+  if (v8_flags.trace_gc_ignore_scavenger && is_young) return;
 
-  if (FLAG_trace_gc_nvp) {
+  if (v8_flags.trace_gc_nvp) {
     PrintNVP();
   } else {
     Print();
   }
 
-  if (FLAG_trace_gc) {
+  if (v8_flags.trace_gc) {
     heap_->PrintShortHeapStatistics();
   }
 
@@ -472,7 +472,7 @@ void GCTracer::StopCycle(GarbageCollector collector) {
     heap_->isolate()->counters()->mark_compact_reason()->AddSample(
         static_cast<int>(current_.gc_reason));
 
-    if (FLAG_trace_gc_freelists) {
+    if (v8_flags.trace_gc_freelists) {
       PrintIsolate(heap_->isolate(),
                    "FreeLists statistics before collection:\n");
       heap_->PrintFreeListsStats();
@@ -512,19 +512,19 @@ void GCTracer::NotifySweepingCompleted() {
   DCHECK((current_.type == Event::MARK_COMPACTOR ||
           current_.type == Event::INCREMENTAL_MARK_COMPACTOR) &&
          (current_.state == Event::State::SWEEPING ||
-          (FLAG_verify_heap && current_.state == Event::State::ATOMIC)));
+          (v8_flags.verify_heap && current_.state == Event::State::ATOMIC)));
 #else
   DCHECK(IsSweepingInProgress());
 #endif
 
   // Stop a full GC cycle only when both v8 and cppgc (if available) GCs have
   // finished sweeping. This method is invoked by v8.
-  if (FLAG_trace_gc_freelists) {
+  if (v8_flags.trace_gc_freelists) {
     PrintIsolate(heap_->isolate(),
                  "FreeLists statistics after sweeping completed:\n");
     heap_->PrintFreeListsStats();
   }
-  if (FLAG_trace_allocations_origins) {
+  if (v8_flags.trace_allocations_origins) {
     heap_->new_space()->PrintAllocationsOrigins();
     heap_->old_space()->PrintAllocationsOrigins();
     heap_->code_space()->PrintAllocationsOrigins();
@@ -640,7 +640,7 @@ void GCTracer::AddIncrementalSweepingStep(double duration) {
 }
 
 void GCTracer::Output(const char* format, ...) const {
-  if (FLAG_trace_gc) {
+  if (v8_flags.trace_gc) {
     va_list arguments;
     va_start(arguments, format);
     base::OS::VPrint(format, arguments);
