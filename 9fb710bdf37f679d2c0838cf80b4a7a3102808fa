@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "555a554c_2255c8ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a13bbec_3eeec451",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bdc700c6_5060c0b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0657c77c_6e837075",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5b71f2_23a8fac2",
+      "range": {
+        "startLine": 2313,
+        "startChar": 2,
+        "endLine": 2317,
+        "endChar": 3
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c10727_06f52d02",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e43fef_0ef8db14",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Actually, I tried this already when working on it and the issue was that it would fail for `null` values. However, as I moved it now to `WasmTableObject::SetFunctionTableEntry`, it can simply be moved after the null check. 😊",
+      "parentUuid": "d5c10727_06f52d02",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d921bfc_00d5a56a",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-18T18:12:51Z",
       "side": 1,
       "message": "Simpler:\n```\nJSObject::AddProperty(isolate, wrapper,\n                      isolate-\u003efactory()-\u003ewasm_wrapped_object_symbol(), \n                      entry, NONE);\n```",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 31
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bbaaaa_1ba8fcd4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d921bfc_00d5a56a",
       "range": {
         "startLine": 463,
         "startChar": 8,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ec673d5_f271c550",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Yes, they can. `WasmTableObject::IsValidElement` (which is a `DCHECK` in `WasmTableObject::Set`) calls `wasm::TypeCheckJSObject`. Removing the cases results e.g. in failures for tests using active / passive element segments in combination with `Table\u003cany\u003e`.\nOption a) Rename `TypeCheckJSObject` or make the DCHECK in `TableObject::Set` smarter.\nOption b) `IsValidElement` already externalizes internal functions. So we could also externalize structs and arrays there by wrapping it. However I\u0027m not sure if that\u0027s a bit expensive for producing a boolean result? (It\u0027s also used outside of `DCHECK`s and furthermore it gets unpacked directly below in the `TryUnpackObjectWrapper`...)",
+      "parentUuid": "61bc1988_b2c5f2e3",
+      "range": {
+        "startLine": 2357,
+        "startChar": 35,
+        "endLine": 2358,
+        "endChar": 37
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16db5535_5c839360",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 3
@@ -146,6 +266,30 @@
       "writtenOn": "2022-08-18T18:12:51Z",
       "side": 1,
       "message": "As a general rule of thumb, use default parameters sparingly. Would it add a lot of verbosity to specify this at all callers explicitly?\n\nAlso: snake_case for parameter names please.\n\nSame in line 206.",
+      "range": {
+        "startLine": 201,
+        "startChar": 47,
+        "endLine": 201,
+        "endChar": 55
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5597dbf1_3605bf71",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "While I think it does add some verbosity, I also noticed some places where maybe the default value wasn\u0027t the intended one, so probably safer to make it explicit.",
+      "parentUuid": "16db5535_5c839360",
       "range": {
         "startLine": 201,
         "startChar": 47,
@@ -169,6 +313,30 @@
       "writtenOn": "2022-08-18T18:12:51Z",
       "side": 1,
       "message": "nit: not necessary, the next line implies the same check.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "9fb710bdf37f679d2c0838cf80b4a7a3102808fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5669121_e75dbfd3",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58415642_8d5837e5",
       "range": {
         "startLine": 143,
         "startChar": 2,

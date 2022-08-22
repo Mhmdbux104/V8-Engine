@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "798863a1_090cf845",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Agree, I\u0027ll keep it as is for now as it should be removed soonish.",
+      "parentUuid": "05343046_253512c0",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5de0403_5e146a5b",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f97d82_db141cd3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Right, I moved it into `SetFunctionTableEntry`.",
+      "parentUuid": "d481510b_8d2ce7f7",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3d8759_a92d92fe",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "There\u0027s currently no `ref.as_eq`; this might change when we get around to resolving https://github.com/WebAssembly/gc/issues/274.\n\nOne simplification you can do is drop the inner block (lines 104 and 108).\n\nAlso, you can add a `TODO` to compare externrefs directly in JS once our JS interop implementation is far enough along.",
       "parentUuid": "df3d8759_a92d92fe",
+      "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a669257b_b9611f50",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d1ee1c_7b14790e",
       "revId": "69e448017bb1bddca698d28e4b39bf974803ce5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
