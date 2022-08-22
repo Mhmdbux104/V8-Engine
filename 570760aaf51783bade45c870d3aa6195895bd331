@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4181bdc4_959c5b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-22T16:34:48Z",
+      "side": 1,
+      "message": "Camillo:, PTAL overall.\nDominik: PTAL at heap/\n\nTo ease the review of this CL, I tried my best to separate it into Patchsets, such that moving code from one file to another is always in a single patchset that doesn\u0027t include any other changes:\nBase -\u003e PS1: Move StringForwardingTable from string-table files to its own; no code change.\nPS1 -\u003e PS3: Introduce record class.\nPS3 -\u003e PS4: Minor cleanups.\nPS4 -\u003e PS5: Make IterateElements inline (+ move Block and BlockVector definitions to inl.h); no code change.\nPS5 -\u003e PS6: Rework transitions during GC.",
+      "revId": "570760aaf51783bade45c870d3aa6195895bd331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
