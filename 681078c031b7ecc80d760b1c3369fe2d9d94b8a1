@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbfb984_a753d724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-22T20:32:30Z",
+      "side": 1,
+      "message": "Anton ptal. I checked the usages of `Swap()` after our discussion and realized that we should just be abl to use `Merge()`. I cleaned up the surrounding code a bit.\n\nDominik, fyi",
+      "revId": "681078c031b7ecc80d760b1c3369fe2d9d94b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055b010d_b42e7e10",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-22T20:32:30Z",
+      "side": 1,
+      "message": "I think this is the case now which is why I spelled it out.",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "681078c031b7ecc80d760b1c3369fe2d9d94b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
