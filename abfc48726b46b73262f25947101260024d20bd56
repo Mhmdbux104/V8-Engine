@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980e2c2d_53cccc54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-22T13:59:48Z",
+      "side": 1,
+      "message": "ptal, this is the baseline version with explicit other worklist",
+      "revId": "abfc48726b46b73262f25947101260024d20bd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb92cc0_b2bb8451",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-22T13:59:48Z",
+      "side": 1,
+      "message": "I believe we need to add the explicit lists here as they are not covered in `worklist_by_context_`.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "abfc48726b46b73262f25947101260024d20bd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
