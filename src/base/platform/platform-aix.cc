@@ -35,6 +35,17 @@
 namespace v8 {
 namespace base {
 
+size_t malloc_usable_size_aix(void *ptr) {
+  // replacement for malloc_usable_size() that is missing on aix.
+  // Reads malloc() metadata preceding the address at ptr
+  char *c = reinterpret_cast<char *>(ptr);
+  return *reinterpret_cast<size_t *>(c - sizeof(size_t));
+}
+
+// static
+size_t Malloc::GetUsableSize(void* ptr) {
+  return malloc_usable_size_aix(ptr);
+}
 
 int64_t get_gmt_offset(const tm& localtm) {
   // replacement for tm->tm_gmtoff field in glibc

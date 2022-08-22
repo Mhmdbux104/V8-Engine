@@ -1265,6 +1265,8 @@ Stack::StackSlot Stack::GetCurrentStackPosition() {
 #undef MAP_ANONYMOUS
 #undef MADV_FREE
 
+#if !defined(V8_OS_AIX)
+// See AIX version for details.
 // static
 size_t Malloc::GetUsableSize(void* ptr) {
 #if defined(V8_OS_DARWIN)
@@ -1273,6 +1275,7 @@ size_t Malloc::GetUsableSize(void* ptr) {
   return malloc_usable_size(ptr);
 #endif  // !defined(V8_OS_DARWIN)
 }
+#endif // !defined(V8_OS_AIX)
 
 }  // namespace base
 }  // namespace v8
