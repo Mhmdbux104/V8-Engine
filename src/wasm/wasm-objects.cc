@@ -52,26 +52,19 @@ class WasmInstanceNativeAllocations {
   WasmInstanceNativeAllocations(Handle<WasmInstanceObject> instance,
                                 size_t num_imported_functions,
                                 size_t num_imported_mutable_globals,
-                                size_t num_data_segments,
-                                size_t num_elem_segments)
+                                size_t num_data_segments)
       : imported_function_targets_(new Address[num_imported_functions]),
         imported_mutable_globals_(new Address[num_imported_mutable_globals]),
-        data_segment_starts_(new Address[num_data_segments]),
-        data_segment_sizes_(new uint32_t[num_data_segments]),
-        dropped_elem_segments_(new uint8_t[num_elem_segments]) {
+        data_segment_starts_(new Address[num_data_segments]) {
     instance->set_imported_function_targets(imported_function_targets_.get());
     instance->set_imported_mutable_globals(imported_mutable_globals_.get());
     instance->set_data_segment_starts(data_segment_starts_.get());
-    instance->set_data_segment_sizes(data_segment_sizes_.get());
-    instance->set_dropped_elem_segments(dropped_elem_segments_.get());
   }
 
  private:
   const std::unique_ptr<Address[]> imported_function_targets_;
   const std::unique_ptr<Address[]> imported_mutable_globals_;
   const std::unique_ptr<Address[]> data_segment_starts_;
-  const std::unique_ptr<uint32_t[]> data_segment_sizes_;
-  const std::unique_ptr<uint8_t[]> dropped_elem_segments_;
 };
 
 size_t EstimateNativeAllocationsSize(const WasmModule* module) {
@@ -1206,9 +1199,16 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
   size_t native_allocations_size = EstimateNativeAllocationsSize(module);
   auto native_allocations = Managed<WasmInstanceNativeAllocations>::Allocate(
       isolate, native_allocations_size, instance, num_imported_functions,
-      num_imported_mutable_globals, num_data_segments,
-      module->elem_segments.size());
+      num_imported_mutable_globals, num_data_segments);
   instance->set_managed_native_allocations(*native_allocations);
+
+  Handle<FixedUInt32Array> data_segment_sizes = FixedUInt32Array::New(
+      isolate, base::checked_cast<int>(num_data_segments * 4));
+  instance->set_data_segment_sizes(*data_segment_sizes);
+
+  Handle<FixedUInt8Array> dropped_elem_segments = FixedUInt8Array::New(
+      isolate, static_cast<int>(module->elem_segments.size()));
+  instance->set_dropped_elem_segments(*dropped_elem_segments);
 
   Handle<FixedArray> imported_function_refs =
       isolate->factory()->NewFixedArray(num_imported_functions);
@@ -1287,8 +1287,8 @@ void WasmInstanceObject::InitDataSegmentArrays(
     // Set the active segments to being already dropped, since memory.init on
     // a dropped passive segment and an active segment have the same
     // behavior.
-    instance->data_segment_sizes()[i] =
-        segment.active ? 0 : source_bytes.length();
+    instance->data_segment_sizes().set(
+        static_cast<int>(i), segment.active ? 0 : source_bytes.length());
   }
 }
 
@@ -1298,11 +1298,11 @@ void WasmInstanceObject::InitElemSegmentArrays(
   auto module = module_object->module();
   auto num_elem_segments = module->elem_segments.size();
   for (size_t i = 0; i < num_elem_segments; ++i) {
-    instance->dropped_elem_segments()[i] =
-        module->elem_segments[i].status ==
-                wasm::WasmElemSegment::kStatusDeclarative
-            ? 1
-            : 0;
+    instance->dropped_elem_segments().set(
+        static_cast<int>(i), module->elem_segments[i].status ==
+                                     wasm::WasmElemSegment::kStatusDeclarative
+                                 ? 1
+                                 : 0);
   }
 }
 

@@ -2024,7 +2024,7 @@ base::Optional<MessageTemplate> LoadElemSegmentImpl(
   }
   if (!base::IsInBounds<uint64_t>(
           src, count,
-          instance->dropped_elem_segments()[segment_index] == 0
+          instance->dropped_elem_segments().get(segment_index) == 0
               ? elem_segment.entries.size()
               : 0)) {
     return {MessageTemplate::kWasmTrapElementSegmentOutOfBounds};
@@ -2080,7 +2080,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
         table_index, segment_index, dst, src, count);
     // Set the active segments to being already dropped, since table.init on
     // a dropped passive segment and an active segment have the same behavior.
-    instance->dropped_elem_segments()[segment_index] = 1;
+    instance->dropped_elem_segments().set(segment_index, 1);
     if (opt_error.has_value()) {
       thrower_->RuntimeError(
           "%s", MessageFormatter::TemplateString(opt_error.value()));
