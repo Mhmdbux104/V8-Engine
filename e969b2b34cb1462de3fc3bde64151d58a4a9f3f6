@@ -33,6 +33,24 @@
       "message": "Ah, this one should be `true` and the if above removed. Will do so in another patchset.",
       "revId": "e969b2b34cb1462de3fc3bde64151d58a4a9f3f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0189d9ff_46bd11ff",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T10:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e5f4a8_4a5a5026",
+      "revId": "e969b2b34cb1462de3fc3bde64151d58a4a9f3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
