@@ -284,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e26dc88_27c57fa1",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-22T13:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bf5341_2ed83bae",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26fb0af0_985881e8",
@@ -392,6 +416,30 @@
       "side": 1,
       "message": "Ah, I suspect that that was just copied across from the old Chromium CMXen when this was landed, then.",
       "parentUuid": "dae13651_94dc0a38",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1e361b_2de2e494",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-22T13:14:48Z",
+      "side": 1,
+      "message": "I\u0027ll remove it.",
+      "parentUuid": "96f7a9b2_77304e82",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -520,6 +568,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "113bdfb9_8e5dc908",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-22T13:14:48Z",
+      "side": 1,
+      "message": "I\u0027ll remove them. It\u0027ll be easy enough to add back in later if we discover this was a mistake.",
+      "parentUuid": "1ede5a56_ac64b001",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3d2fd1_aec59399",
@@ -581,6 +653,30 @@
       "side": 1,
       "message": "I don\u0027t believe so, no - they\u0027d need platform-specific process launching code for that, which v8 doesn\u0027t have AFAIK.",
       "parentUuid": "bf3c1e89_4d1fccc1",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e863e662_e48ac750",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-22T13:14:48Z",
+      "side": 1,
+      "message": "I tried removing it and running the tests. Something tries to connect to the protocol, fails, and then the tests crash. I don\u0027t know why but this is required for the tests to pass, so I\u0027m going to leave this in.",
+      "parentUuid": "80f8b7ee_5a1d8b48",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -699,6 +795,30 @@
       "side": 1,
       "message": "I think we should remove them - lots of these were just copied across to v8 without really being used. 😞",
       "parentUuid": "e1fd78a9_476f1873",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "517ef96b4600da94175606472f66c0b58575d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3e5256_b07b0377",
+        "filename": "test/unittests/v8_unittests.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1551707
+      },
+      "writtenOn": "2022-08-22T13:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6533f6_f56da0d2",
       "range": {
         "startLine": 57,
         "startChar": 0,
