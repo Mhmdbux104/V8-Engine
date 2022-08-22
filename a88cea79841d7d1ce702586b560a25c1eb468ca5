@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a12726_61d70a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-22T15:33:39Z",
+      "side": 1,
+      "message": "I am sorry. CQ dry run failed because `test-verify-type.cc` missing a `cctest/cctest.h` include after I migrate `node-observer-tester.h`. I added it. PTAL. Thanks.",
+      "revId": "a88cea79841d7d1ce702586b560a25c1eb468ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
