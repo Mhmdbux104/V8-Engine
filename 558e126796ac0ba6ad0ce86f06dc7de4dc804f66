@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad48382_f0699802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-22T15:53:59Z",
+      "side": 1,
+      "message": "The CQ build fail issue has been resolved. PTAL. Thanks.",
+      "revId": "558e126796ac0ba6ad0ce86f06dc7de4dc804f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
