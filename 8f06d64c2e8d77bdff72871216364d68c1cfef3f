@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7549a73f_ae4f3f7c",
+        "filename": "src/objects/tagged-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T08:33:04Z",
+      "side": 1,
+      "message": "Well, the benefit is to be able to use it in SLOW_DCHECK macro while keeping the implementation in .cc file (in order to avoid the mess with including the \"src/heap/heap-write-barrier-inl.h\" into .h files).\nThen it\u0027s also clear from the call site how/when does this check kick in.\nWe could have returned the result instead failing the CHECK_EQ below but I thought that this kind of failure points exactly to where the problem is.\n\nHow about this: I renamed the function to `CheckObjectComparisonAllowed()` but kept the bool result.",
+      "parentUuid": "b57ed1e7_6385cba1",
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1434ffc_dd995b9e",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-08-22T06:14:34Z",
       "side": 1,
       "message": "There are other cases you fixed in this CL, e.g. the comparison in serializer. Perhaps rephrase to say \u0027the main legitimate case\u0027 instead of \u0027only\u0027?",
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cbf321_dab77bcb",
+        "filename": "src/objects/tagged-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T08:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1434ffc_dd995b9e",
       "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +159,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "c7fa62ca_c00fbfe9",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8b3deb_c11109df",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T08:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbdd825_446cd74d",
       "range": {
         "startLine": 81,
         "startChar": 6,
