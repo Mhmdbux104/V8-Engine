@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c41d4d_bb7f319b",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-08-22T05:20:17Z",
+      "side": 1,
+      "message": "I think we judge it by has_double_zero_reg_set.\nAnd using LoadFPRImmediate(kDoubleRegZero, uint64_t(0)) to Load a double zero,  which will set has_double_zero_reg_set_.",
+      "revId": "9615c01baaf42b668417248798c7ee594aef8e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
