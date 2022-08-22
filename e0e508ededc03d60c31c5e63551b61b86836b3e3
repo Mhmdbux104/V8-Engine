@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d7bda5_d06a76d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-22T14:09:55Z",
+      "side": 1,
+      "message": "Hi! Could I get some high-level initial feedback on this CL? Feel free to pull in additional reviewers! I\u0027m adding these new FixedArray variants as that seems a bit more intuitive than adding `get_uint32`, `get_uint64`, etc. methods to the ByteArray class. I need a bunch of these FixedIntegerArray types for the follow-up CL (still WIP).",
+      "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
