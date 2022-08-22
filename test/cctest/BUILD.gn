@@ -217,7 +217,6 @@ v8_source_set("cctest_sources") {
     "test-usecounters.cc",
     "test-utils.cc",
     "test-verifiers.cc",
-    "test-weakmaps.cc",
     "torque/test-torque.cc",
     "trace-extension.cc",
     "trace-extension.h",
@@ -274,9 +273,7 @@ v8_source_set("cctest_sources") {
       "test-macro-assembler-mips64.cc",
     ]
   } else if (v8_current_cpu == "x64") {
-    sources += [  ### gcmole(arch:x64) ###
-      "test-log-stack-tracer.cc",
-    ]
+    sources += [ "test-log-stack-tracer.cc" ]  ### gcmole(arch:x64) ###
     if (is_win) {
       sources += [ "test-stack-unwinding-win64.cc" ]
     }
