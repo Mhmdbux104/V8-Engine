@@ -34,6 +34,24 @@
       "parentUuid": "5302fe69_5b7b759d",
       "revId": "1ab14ed17d8e3243ff4b148665e28c88b7972bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90a0187_a29cb290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-08-22T15:10:35Z",
+      "side": 1,
+      "message": "Thank you for the information, I just wanted to make sure main remains unchanged, here is the revert on 10.6 for ppc and s390: https://chromium-review.googlesource.com/c/v8/v8/+/3845790",
+      "parentUuid": "2aa3aa60_01669a5d",
+      "revId": "1ab14ed17d8e3243ff4b148665e28c88b7972bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
