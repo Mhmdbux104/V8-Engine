@@ -16,6 +16,24 @@
       "message": "I think we judge it by has_double_zero_reg_set.\nAnd using LoadFPRImmediate(kDoubleRegZero, uint64_t(0)) to Load a double zero,  which will set has_double_zero_reg_set_.",
       "revId": "9615c01baaf42b668417248798c7ee594aef8e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434adc0d_6a76532a",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-08-22T05:41:10Z",
+      "side": 1,
+      "message": "Yahan, thanks for your response.\n\nYes, but the builtin Builtins_KeyedStoreIC_Megamorphic() which is generated from KeyedStoreGenericAssembler::KeyedStoreGeneric() has more than one Float64SilenceNaN() calls. And only the first invocation could generate code setting |kDoubleRegZero|, the others do not because |has_double_zero_reg_set_| has set to true.\n\nI\u0027ve attached a minimal test case in the bug to reproduce it.",
+      "parentUuid": "55c41d4d_bb7f319b",
+      "revId": "9615c01baaf42b668417248798c7ee594aef8e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
