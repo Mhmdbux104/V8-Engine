@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69743dcc_60ec0530",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-22T14:56:13Z",
+      "side": 1,
+      "message": "You mean like this?",
+      "parentUuid": "0159270a_61df7ca9",
+      "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a54dcb50_12e37dbc",
         "filename": "src/objects/fixed-array.h",
         "patchSetId": 6
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-22T14:45:24Z",
       "side": 1,
       "message": "Spurious change.",
+      "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71c5157_69e6a9a5",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-22T14:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54dcb50_12e37dbc",
       "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,30 @@
       "writtenOn": "2022-08-22T14:45:24Z",
       "side": 1,
       "message": "Shouldn\u0027t you change this field definition too?",
+      "range": {
+        "startLine": 1839,
+        "startChar": 30,
+        "endLine": 1839,
+        "endChar": 50
+      },
+      "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504bb857_f7c76a6e",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-22T14:56:13Z",
+      "side": 1,
+      "message": "Ah whoops, those are artefacts from splitting up the CL. They should go into the follow-up CL, sorry!",
+      "parentUuid": "2cd1a0a8_bd08a7c5",
       "range": {
         "startLine": 1839,
         "startChar": 30,
