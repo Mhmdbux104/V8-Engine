@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49905834_a22ddfc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-22T22:45:42Z",
+      "side": 1,
+      "message": "Previously the int64_t or int32_t will overflow if the length of the fraction digit is very long. Now it will become infinity. ",
+      "revId": "7b7f747a58faa94a4cf3543efac8b276a4e5fe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

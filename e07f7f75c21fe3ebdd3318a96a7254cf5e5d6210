@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925e3a9e_74e166f6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-22T22:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d00a9e_ec71a7c9",
+      "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1086894c_3b72188f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-19T15:59:16Z",
       "side": 1,
       "message": "How does this actually parse very large numbers as Infinity? INT32_MAX is exactly representable in doubles.",
+      "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832ddac3_009b23ba",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-22T22:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1086894c_3b72188f",
       "revId": "e07f7f75c21fe3ebdd3318a96a7254cf5e5d6210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
