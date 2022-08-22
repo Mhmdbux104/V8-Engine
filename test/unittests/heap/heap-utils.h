@@ -66,6 +66,15 @@ class WithHeapInternals : public TMixin, HeapInternalsBase {
   void SimulateFullSpace(v8::internal::PagedSpace* space) {
     return HeapInternalsBase::SimulateFullSpace(space);
   }
+
+  void GcAndSweep(i::AllocationSpace space) {
+    heap()->CollectGarbage(space, GarbageCollectionReason::kTesting);
+    if (heap()->mark_compact_collector()->sweeping_in_progress()) {
+      SafepointScope scope(heap());
+      heap()->mark_compact_collector()->EnsureSweepingCompleted(
+          MarkCompactCollector::SweepingForcedFinalizationMode::kV8Only);
+    }
+  }
 };
 
 using TestWithHeapInternals =                  //
