@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed5c9be_a6b959b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-22T15:14:27Z",
+      "side": 1,
+      "message": "could you please help to submit this CL to CQ? thanks.",
+      "revId": "0e85f6c4aaf2d235f4eab1e504cffb194f0f3ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
