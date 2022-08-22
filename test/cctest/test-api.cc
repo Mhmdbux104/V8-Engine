@@ -27625,9 +27625,8 @@ struct BasicApiChecker {
   static Ret FastCallback(v8::Local<v8::Object> receiver, Value argument,
                           v8::FastApiCallbackOptions& options) {
     // TODO(mslekova): Refactor the data checking.
-    v8::Value* data = &(options.data);
-    CHECK(data->IsNumber());
-    CHECK_EQ(v8::Number::Cast(data)->Value(), 42.0);
+    CHECK(options.data->IsNumber());
+    CHECK_EQ(v8::Number::Cast(options.data)->Value(), 42.0);
     return Impl::FastCallback(receiver, argument, options);
   }
   static Ret FastCallbackNoFallback(v8::Local<v8::Object> receiver,
