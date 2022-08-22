@@ -54,6 +54,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b57ed1e7_6385cba1",
+        "filename": "src/objects/tagged-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-22T06:14:34Z",
+      "side": 1,
+      "message": "Does a bool return type make sense when the function only ever returns true? We could either extract the CHECK: `CHECK(IsObjectComparisonAllowed(...))` or remove the returns: `CheckObjectComparisonAllowed(...)`. The latter seems better to me.",
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1434ffc_dd995b9e",
+        "filename": "src/objects/tagged-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-22T06:14:34Z",
+      "side": 1,
+      "message": "There are other cases you fixed in this CL, e.g. the comparison in serializer. Perhaps rephrase to say \u0027the main legitimate case\u0027 instead of \u0027only\u0027?",
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7fa62ca_c00fbfe9",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 1
@@ -65,6 +99,30 @@
       "writtenOn": "2022-08-18T13:14:26Z",
       "side": 1,
       "message": "nit: maybe using UnorderedHeapObjectSet here would be minimally better for code navigation (no strong opinion though)",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "8f06d64c2e8d77bdff72871216364d68c1cfef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbdd825_446cd74d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-22T06:14:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c7fa62ca_c00fbfe9",
       "range": {
         "startLine": 81,
         "startChar": 6,
