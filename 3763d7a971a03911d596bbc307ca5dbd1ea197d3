@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a1396d_858b1d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-22T16:55:12Z",
+      "side": 1,
+      "message": "@Benedikt: Could you approve the changes in src/debug/debug-wasm-objects.cc?",
+      "revId": "3763d7a971a03911d596bbc307ca5dbd1ea197d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
