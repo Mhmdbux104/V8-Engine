@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3ee68f_c3f21fe6",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T09:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b663784_6c732d09",
+      "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dee5f4b_c51e85e7",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-22T07:36:41Z",
       "side": 1,
       "message": "The name is a bit unclear to me. What is a \u0027reversed\u0027 redirection? Perhaps \u0027Unwrap\u0027 or \u0027Extract\u0027 or similar?",
+      "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbb5320_8b0f41e7",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T09:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dee5f4b_c51e85e7",
       "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37db5d83_0163f7cb",
+        "filename": "src/objects/api-callbacks.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T09:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed7ed60_fe7b4efc",
+      "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8194dd20_b9a2554e",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-22T07:36:41Z",
       "side": 1,
       "message": "Since this is such a special case, I think it\u0027d be clearer to do this all inline instead of defining new macros. Wdyt?",
+      "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8559ac93_8266ba06",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T09:58:33Z",
+      "side": 1,
+      "message": "Well... with macros it\u0027s harder to read what\u0027s going on there, but one you understand it - it\u0027s less boilerplate for the readers... I inlined macros, see the diff in https://chromium-review.googlesource.com/c/v8/v8/+/3835686/11..13.",
+      "parentUuid": "8194dd20_b9a2554e",
       "revId": "ff6bce13b0fbb468c3620269a911799af26fbdb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
