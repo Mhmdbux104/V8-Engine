@@ -1990,14 +1990,8 @@ auto Table::get(size_t index) const -> own<Ref> {
   if (index >= static_cast<size_t>(table->current_length())) return own<Ref>();
   i::Isolate* isolate = table->GetIsolate();
   i::HandleScope handle_scope(isolate);
-  i::Handle<i::Object> result =
-      i::WasmTableObject::Get(isolate, table, static_cast<uint32_t>(index));
-  // TODO(jkummerow): If we support both JavaScript and the C-API at the same
-  // time, we need to handle Smis and other JS primitives here.
-  if (result->IsWasmInternalFunction()) {
-    result = handle(
-        i::Handle<i::WasmInternalFunction>::cast(result)->external(), isolate);
-  }
+  i::Handle<i::Object> result = i::WasmTableObject::Get(
+      isolate, table, static_cast<uint32_t>(index), /*for_js*/ true);
   DCHECK(result->IsNull(isolate) || result->IsJSReceiver());
   return V8RefValueToWasm(impl(this)->store(), result);
 }
@@ -2014,7 +2008,8 @@ auto Table::set(size_t index, const Ref* ref) -> bool {
       !obj->IsNull()) {
     obj = i::WasmInternalFunction::FromExternal(obj, isolate).ToHandleChecked();
   }
-  i::WasmTableObject::Set(isolate, table, static_cast<uint32_t>(index), obj);
+  i::WasmTableObject::Set(isolate, table, static_cast<uint32_t>(index), obj,
+                          /*from_js*/ false);
   return true;
 }
 

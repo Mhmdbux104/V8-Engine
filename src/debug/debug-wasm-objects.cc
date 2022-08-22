@@ -1021,11 +1021,8 @@ Handle<ArrayList> AddWasmTableObjectInternalProperties(
   int length = table->current_length();
   Handle<FixedArray> entries = isolate->factory()->NewFixedArray(length);
   for (int i = 0; i < length; ++i) {
-    Handle<Object> entry = WasmTableObject::Get(isolate, table, i);
-    if (entry->IsWasmInternalFunction()) {
-      entry = handle(Handle<WasmInternalFunction>::cast(entry)->external(),
-                     isolate);
-    }
+    Handle<Object> entry =
+        WasmTableObject::Get(isolate, table, i, /*for_js*/ true);
     entries->set(i, *entry);
   }
   Handle<JSArray> final_entries = isolate->factory()->NewJSArrayWithElements(
