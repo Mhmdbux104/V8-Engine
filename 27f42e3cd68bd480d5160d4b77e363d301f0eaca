@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c8ee60_c02b7f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-22T14:47:44Z",
+      "side": 1,
+      "message": "CQ build failed because I forgot remove `test-weakmaps.cc` in `cctest/BUILD.gn`. I removed it. PTAL.",
+      "revId": "27f42e3cd68bd480d5160d4b77e363d301f0eaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
