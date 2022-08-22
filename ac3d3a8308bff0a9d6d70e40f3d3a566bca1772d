@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f53dc0_57001918",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-22T15:35:03Z",
+      "side": 1,
+      "message": "As discussed offline: I think in this branch we should always return false (the major branch could always return true).\n\nAs a follow-up work: We can move the RecordSlot invocation into MarkValue\u0027s is_major() branch. That way we don\u0027t need that return value from MarkValue anymore.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24784cf6_61853e3c",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-22T15:35:03Z",
+      "side": 1,
+      "message": "I think we are only allowed to do this when host is in the young gen. So we should add a if statement before that: `if (InYoungGeneration(host)) extension-\u003eYoungMark()`.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8698370f_007427ad",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-22T15:35:03Z",
+      "side": 1,
+      "message": "Nit: Please add a comment here to explain why this is necessary.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c934da_d8c75054",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-22T15:35:03Z",
+      "side": 1,
+      "message": "Nit: I think we usually use kMinor and kMajor in V8 in such cases.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
