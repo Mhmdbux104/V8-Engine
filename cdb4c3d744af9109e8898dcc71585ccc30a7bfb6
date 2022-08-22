@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0661da0b_042c65a0",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T12:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "269f926d_9571ebc3",
+      "revId": "cdb4c3d744af9109e8898dcc71585ccc30a7bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616b6e64_9871d129",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-22T12:34:33Z",
       "side": 1,
       "message": "nit: trying to access the object\u0027s page header",
+      "revId": "cdb4c3d744af9109e8898dcc71585ccc30a7bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a31a66_a5337c2e",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-22T12:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616b6e64_9871d129",
       "revId": "cdb4c3d744af9109e8898dcc71585ccc30a7bfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
