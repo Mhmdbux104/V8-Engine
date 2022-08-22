@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494519ce_dfa8cb75",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-22T16:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f53dc0_57001918",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24784cf6_61853e3c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-22T15:35:03Z",
       "side": 1,
       "message": "I think we are only allowed to do this when host is in the young gen. So we should add a if statement before that: `if (InYoungGeneration(host)) extension-\u003eYoungMark()`.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34d44af_28875bf9",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-22T16:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24784cf6_61853e3c",
       "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a413f68_7b7badad",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-22T16:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8698370f_007427ad",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c934da_d8c75054",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-08-22T15:35:03Z",
       "side": 1,
       "message": "Nit: I think we usually use kMinor and kMajor in V8 in such cases.",
+      "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040cc690_7dc62ff1",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-22T16:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c934da_d8c75054",
       "revId": "ac3d3a8308bff0a9d6d70e40f3d3a566bca1772d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
