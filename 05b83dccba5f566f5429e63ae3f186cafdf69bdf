@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fe2264_fa544a56",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-22T14:01:22Z",
+      "side": 0,
+      "message": "I don\u0027t see why we need `active_owner`...",
+      "range": {
+        "startLine": 206,
+        "startChar": 26,
+        "endLine": 206,
+        "endChar": 39
+      },
+      "revId": "05b83dccba5f566f5429e63ae3f186cafdf69bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
