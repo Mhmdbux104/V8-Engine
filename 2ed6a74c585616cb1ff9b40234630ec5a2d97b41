@@ -16,6 +16,24 @@
       "message": "I uploaded a patch:\n1. resolved conflict with main branch\n2. fix the wrong #include `scope-test-helper.h` and `unicode-helpers.h` path in `cctest/test-parsing.cc` and `unittests/parser/preparser-unittest.cc`",
       "revId": "2ed6a74c585616cb1ff9b40234630ec5a2d97b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b9b1d0_d8cc9870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-23T05:23:10Z",
+      "side": 1,
+      "message": "PTAL. Thanks.",
+      "parentUuid": "2be9b062_05f3c651",
+      "revId": "2ed6a74c585616cb1ff9b40234630ec5a2d97b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
