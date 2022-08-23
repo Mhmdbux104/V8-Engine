@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a1ec29_76b56c5e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-23T14:31:40Z",
+      "side": 1,
+      "message": "can you move this to the other future weak implications please? otherwise lgtm.",
+      "range": {
+        "startLine": 1562,
+        "startChar": 0,
+        "endLine": 1562,
+        "endChar": 23
+      },
+      "revId": "f2fa3f69f24e33c28b6a6fdfacc787010dbf1265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
