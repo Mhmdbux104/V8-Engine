@@ -16,6 +16,23 @@
       "message": "bikineev@, mlippautz@, PTAL and let me know what you think. Very open to suggestions if there\u0027s a better place to put this, but I think it would be helpful to have the steps written down somewhere. Thanks!",
       "revId": "75740377ffd10ad9b93aac6c308fecacaf2f3580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c0d7ee_5fe38346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T17:57:08Z",
+      "side": 1,
+      "message": "Thanks a lot for sending this. Unfortunately, I don\u0027t think it\u0027s the right place here as V8 doesn\u0027t generally provide DevTools.\n\nHowever, we do plan on adding a detailed document on how to use (and get proper binaries) to the Chromium docs folder later this quarter.",
+      "revId": "75740377ffd10ad9b93aac6c308fecacaf2f3580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
