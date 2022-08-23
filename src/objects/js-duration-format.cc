@@ -1,0 +1,664 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_INTL_SUPPORT
+#error Internationalization is expected to be enabled.
+#endif  // V8_INTL_SUPPORT
+
+#include "src/objects/js-duration-format.h"
+
+#include <map>
+#include <memory>
+#include <string>
+#include <string_view>
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/intl-objects.h"
+#include "src/objects/js-duration-format-inl.h"
+#include "src/objects/js-number-format.h"
+#include "src/objects/js-temporal-objects.h"
+#include "src/objects/option-utils.h"
+#include "unicode/listformatter.h"
+#include "unicode/locid.h"
+#include "unicode/numberformatter.h"
+#include "unicode/ulistformatter.h"
+#include "unicode/unumberformatter.h"
+
+namespace v8 {
+namespace internal {
+
+using temporal::DurationRecord;
+
+namespace {
+
+// #sec-getdurationunitoptions
+enum class StylesList { k3Styles, k4Styles, k5Styles };
+struct DurationUnitOptions {
+  JSDurationFormat::FieldStyle style;
+  JSDurationFormat::Display display;
+};
+Maybe<DurationUnitOptions> GetDurationUnitOptions(
+    Isolate* isolate, const char* unit, const char* display_field,
+    Handle<JSReceiver> options, JSDurationFormat::Style base_style,
+    StylesList styles_list, JSDurationFormat::FieldStyle prev_style,
+    bool unit_is_minutes_or_seconds, const char* method_name) {
+  JSDurationFormat::FieldStyle style;
+  JSDurationFormat::FieldStyle digital_base;
+  // 1. Let style be ? GetOption(options, unit, "string", stylesList,
+  // undefined).
+  switch (styles_list) {
+    case StylesList::k3Styles:
+      // For years, months, weeks, days
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, style,
+          GetStringOption<JSDurationFormat::FieldStyle>(
+              isolate, options, unit, method_name, {"long", "short", "narrow"},
+              {JSDurationFormat::FieldStyle::kLong,
+               JSDurationFormat::FieldStyle::kShort,
+               JSDurationFormat::FieldStyle::kNarrow},
+              JSDurationFormat::FieldStyle::kUndefined),
+          Nothing<DurationUnitOptions>());
+      digital_base = JSDurationFormat::FieldStyle::kNarrow;
+      break;
+    case StylesList::k4Styles:
+      // For milliseconds, microseconds, nanoseconds
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, style,
+          GetStringOption<JSDurationFormat::FieldStyle>(
+              isolate, options, unit, method_name,
+              {"long", "short", "narrow", "numeric"},
+              {
+                  JSDurationFormat::FieldStyle::kLong,
+                  JSDurationFormat::FieldStyle::kShort,
+                  JSDurationFormat::FieldStyle::kNarrow,
+                  JSDurationFormat::FieldStyle::kNumeric,
+              },
+              JSDurationFormat::FieldStyle::kUndefined),
+          Nothing<DurationUnitOptions>());
+      digital_base = JSDurationFormat::FieldStyle::kNumeric;
+      break;
+    case StylesList::k5Styles:
+      // For hours, minutes, seconds
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, style,
+          GetStringOption<JSDurationFormat::FieldStyle>(
+              isolate, options, unit, method_name,
+              {"long", "short", "narrow", "numeric", "2-digit"},
+              {JSDurationFormat::FieldStyle::kLong,
+               JSDurationFormat::FieldStyle::kShort,
+               JSDurationFormat::FieldStyle::kNarrow,
+               JSDurationFormat::FieldStyle::kNumeric,
+               JSDurationFormat::FieldStyle::k2Digit},
+              JSDurationFormat::FieldStyle::kUndefined),
+          Nothing<DurationUnitOptions>());
+      digital_base = JSDurationFormat::FieldStyle::kNumeric;
+      break;
+  }
+
+  // 2. Let displayDefault be "always".
+  JSDurationFormat::Display display_default =
+      JSDurationFormat::Display::kAlways;
+  // 3. If style is undefined, then
+  if (style == JSDurationFormat::FieldStyle::kUndefined) {
+    // a. Set displayDefault to "auto".
+    display_default = JSDurationFormat::Display::kAuto;
+    // b. If baseStyle is "digital", then
+    if (base_style == JSDurationFormat::Style::kDigital) {
+      // i. Set style to digitalBase.
+      style = digital_base;
+      // c. Else if prevStyle is "numeric" or "2-digit", then
+    } else if (prev_style == JSDurationFormat::FieldStyle::kNumeric ||
+               prev_style == JSDurationFormat::FieldStyle::k2Digit) {
+      // i. Set style to "numeric".
+      style = JSDurationFormat::FieldStyle::kNumeric;
+      // d. Else,
+    } else {
+      // i. Set style to baseStyle.
+      switch (base_style) {
+        case JSDurationFormat::Style::kLong:
+          style = JSDurationFormat::FieldStyle::kLong;
+          break;
+        case JSDurationFormat::Style::kShort:
+          style = JSDurationFormat::FieldStyle::kShort;
+          break;
+        case JSDurationFormat::Style::kNarrow:
+          style = JSDurationFormat::FieldStyle::kNarrow;
+          break;
+        default:
+          UNREACHABLE();
+      }
+    }
+  }
+  // 4. Let displayField be the string-concatenation of unit and "Display".
+  // 5. Let display be ? GetOption(options, displayField, "string", « "auto",
+  // "always" », displayDefault).
+  JSDurationFormat::Display display;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, display,
+      GetStringOption<JSDurationFormat::Display>(
+          isolate, options, display_field, method_name, {"auto", "always"},
+          {JSDurationFormat::Display::kAuto,
+           JSDurationFormat::Display::kAlways},
+          display_default),
+      Nothing<DurationUnitOptions>());
+  // 6. If prevStyle is "numeric" or "2-digit", then
+  if (prev_style == JSDurationFormat::FieldStyle::kNumeric ||
+      prev_style == JSDurationFormat::FieldStyle::k2Digit) {
+    // a. If style is not "numeric" or "2-digit", then
+    if (style != JSDurationFormat::FieldStyle::kNumeric &&
+        style != JSDurationFormat::FieldStyle::k2Digit) {
+      // i. Throw a RangeError exception.
+      // b. Else if unit is "minutes" or "seconds", then
+    } else if (unit_is_minutes_or_seconds) {
+      // i. Set style to "2-digit".
+      style = JSDurationFormat::FieldStyle::k2Digit;
+    }
+  }
+  // 7. Return the Record { [[Style]]: style, [[Display]]: display }.
+  return Just(DurationUnitOptions({style, display}));
+}
+
+}  // namespace
+MaybeHandle<JSDurationFormat> JSDurationFormat::New(
+    Isolate* isolate, Handle<Map> map, Handle<Object> locales,
+    Handle<Object> input_options) {
+  Factory* factory = isolate->factory();
+  const char* method_name = "Intl.DurationFormat";
+
+  // 3. Let requestedLocales be ? CanonicalizeLocaleList(locales).
+  std::vector<std::string> requested_locales;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, requested_locales,
+      Intl::CanonicalizeLocaleList(isolate, locales),
+      Handle<JSDurationFormat>());
+
+  // 4. Let options be ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, input_options, method_name),
+      JSDurationFormat);
+
+  // 5. Let matcher be ? GetOption(options, "localeMatcher", "string", «
+  // "lookup", "best fit" », "best fit").
+  Intl::MatcherOption matcher;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, matcher, Intl::GetLocaleMatcher(isolate, options, method_name),
+      Handle<JSDurationFormat>());
+
+  // 6. Let numberingSystem be ? GetOption(options, "numberingSystem", "string",
+  // undefined, undefined).
+  std::unique_ptr<char[]> numbering_system_str = nullptr;
+  bool get;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, get,
+      Intl::GetNumberingSystem(isolate, options, method_name,
+                               &numbering_system_str),
+      Handle<JSDurationFormat>());
+  // 7. If numberingSystem is not *undefined, then
+  // a. If numberingSystem does not match the Unicode Locale Identifier type
+  // nonterminal, throw a RangeError exception.
+
+  // 8. Let opt be the Record { [[localeMatcher]]: matcher, [[nu]]:
+  // numberingSystem }.
+  // 9. Let r be ResolveLocale(%DurationFormat%.[[AvailableLocales]],
+  // requestedLocales, opt, %DurationFormat%.[[RelevantExtensionKeys]],
+  // %DurationFormat%.[[LocaleData]]).
+
+  std::set<std::string> relevant_extension_keys{"nu"};
+  Intl::ResolvedLocale r;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, r,
+      Intl::ResolveLocale(isolate, JSDurationFormat::GetAvailableLocales(),
+                          requested_locales, matcher, relevant_extension_keys),
+      Handle<JSDurationFormat>());
+
+  // 10. Let locale be r.[[locale]].
+  icu::Locale icu_locale = r.icu_locale;
+  UErrorCode status = U_ZERO_ERROR;
+  // 11. Set durationFormat.[[Locale]] to locale.
+  // 12. Set durationFormat.[[NumberingSystem]] to r.[[nu]].
+  if (numbering_system_str != nullptr) {
+    auto nu_extension_it = r.extensions.find("nu");
+    if (nu_extension_it != r.extensions.end() &&
+        nu_extension_it->second != numbering_system_str.get()) {
+      icu_locale.setUnicodeKeywordValue("nu", nullptr, status);
+      DCHECK(U_SUCCESS(status));
+    }
+  }
+  std::string numbering_system = Intl::GetNumberingSystem(icu_locale);
+
+  // 13. Let style be ? GetOption(options, "style", "string", « "long", "short",
+  // "narrow", "digital" », "long").
+  Style style;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, style,
+      GetStringOption<Style>(
+          isolate, options, "style", method_name,
+          {"long", "short", "narrow", "digital"},
+          {Style::kLong, Style::kShort, Style::kNarrow, Style::kDigital},
+          Style::kLong),
+      Handle<JSDurationFormat>());
+
+  // 14. Set durationFormat.[[Style]] to style.
+  // 15. Set durationFormat.[[DataLocale]] to r.[[dataLocale]].
+  Handle<Managed<icu::Locale>> managed_locale =
+      Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
+  // 16. Let prevStyle be the empty String.
+  FieldStyle prev_style = FieldStyle::kUndefined;
+  // 17. For each row of Table 1, except the header row, in table order, do
+  // a. Let styleSlot be the Style Slot value of the current row.
+  // b. Let displaySlot be the Display Slot value of the current row.
+  // c. Let unit be the Unit value.
+  // d. Let valueList be the Values value.
+  // e. Let digitalBase be the Digital Default value.
+  // f. Let unitOptions be ? GetDurationUnitOptions(unit, options, style,
+  // valueList, digitalBase, prevStyle).
+  // of durationFormat to unitOptions.[[Style]].
+  // h. Set the value of the
+  // displaySlot slot of durationFormat to unitOptions.[[Display]].
+  // i. If unit
+  // is one of "hours", "minutes", "seconds", "milliseconds", or "microseconds",
+  // then i. Set prevStyle to unitOptions.[[Style]].
+  // g. Set the value of the styleSlot slot
+  DurationUnitOptions years_option;
+  DurationUnitOptions months_option;
+  DurationUnitOptions weeks_option;
+  DurationUnitOptions days_option;
+  DurationUnitOptions hours_option;
+  DurationUnitOptions minutes_option;
+  DurationUnitOptions seconds_option;
+  DurationUnitOptions milliseconds_option;
+  DurationUnitOptions microseconds_option;
+  DurationUnitOptions nanoseconds_option;
+
+#define CALL_GET_DURATION_UNIT_OPTIONS(u, l, minutes_or_seconds)        \
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(                               \
+      isolate, u##_option,                                              \
+      GetDurationUnitOptions(isolate, #u, #u "Display", options, style, \
+                             StylesList::k##l##Styles, prev_style,      \
+                             minutes_or_seconds, method_name),          \
+      Handle<JSDurationFormat>());
+  CALL_GET_DURATION_UNIT_OPTIONS(years, 3, false)
+  CALL_GET_DURATION_UNIT_OPTIONS(months, 3, false)
+  CALL_GET_DURATION_UNIT_OPTIONS(weeks, 3, false)
+  CALL_GET_DURATION_UNIT_OPTIONS(days, 3, false)
+  CALL_GET_DURATION_UNIT_OPTIONS(hours, 5, false)
+  prev_style = hours_option.style;
+  CALL_GET_DURATION_UNIT_OPTIONS(minutes, 5, true)
+  prev_style = minutes_option.style;
+  CALL_GET_DURATION_UNIT_OPTIONS(seconds, 5, true)
+  prev_style = seconds_option.style;
+  CALL_GET_DURATION_UNIT_OPTIONS(milliseconds, 4, false)
+  prev_style = milliseconds_option.style;
+  CALL_GET_DURATION_UNIT_OPTIONS(microseconds, 4, false)
+  prev_style = microseconds_option.style;
+  CALL_GET_DURATION_UNIT_OPTIONS(nanoseconds, 4, false)
+#undef CALL_GET_DURATION_UNIT_OPTIONS
+  // 18. Set durationFormat.[[FractionalDigits]] to ? GetNumberOption(options,
+  // "fractionalDigits", 0, 9, undefined).
+  int fractional_digits;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, fractional_digits,
+      GetNumberOption(isolate, options, factory->fractionalDigits_string(), 0,
+                      9, 0),
+      Handle<JSDurationFormat>());
+
+  // 19. Return durationFormat.
+  Handle<JSDurationFormat> duration_format = Handle<JSDurationFormat>::cast(
+      factory->NewFastOrSlowJSObjectFromMap(map));
+  duration_format->set_style_flags(0);
+  duration_format->set_display_flags(0);
+  // to be replaced
+  duration_format->set_style(style);
+  duration_format->set_years_style(years_option.style);
+  duration_format->set_months_style(months_option.style);
+  duration_format->set_weeks_style(weeks_option.style);
+  duration_format->set_days_style(days_option.style);
+  duration_format->set_hours_style(hours_option.style);
+  duration_format->set_minutes_style(minutes_option.style);
+  duration_format->set_seconds_style(seconds_option.style);
+  duration_format->set_milliseconds_style(milliseconds_option.style);
+  duration_format->set_microseconds_style(microseconds_option.style);
+  duration_format->set_nanoseconds_style(nanoseconds_option.style);
+
+  duration_format->set_years_display(years_option.display);
+  duration_format->set_months_display(months_option.display);
+  duration_format->set_weeks_display(weeks_option.display);
+  duration_format->set_days_display(days_option.display);
+  duration_format->set_hours_display(hours_option.display);
+  duration_format->set_minutes_display(minutes_option.display);
+  duration_format->set_seconds_display(seconds_option.display);
+  duration_format->set_milliseconds_display(milliseconds_option.display);
+  duration_format->set_microseconds_display(microseconds_option.display);
+  duration_format->set_nanoseconds_display(nanoseconds_option.display);
+
+  duration_format->set_fractional_digits(fractional_digits);
+
+  duration_format->set_icu_locale(*managed_locale);
+
+  return duration_format;
+}
+
+namespace {
+
+Handle<String> StyleToString(Isolate* isolate, JSDurationFormat::Style style) {
+  switch (style) {
+    case JSDurationFormat::Style::kLong:
+      return ReadOnlyRoots(isolate).long_string_handle();
+    case JSDurationFormat::Style::kShort:
+      return ReadOnlyRoots(isolate).short_string_handle();
+    case JSDurationFormat::Style::kNarrow:
+      return ReadOnlyRoots(isolate).narrow_string_handle();
+    case JSDurationFormat::Style::kDigital:
+      return ReadOnlyRoots(isolate).digital_string_handle();
+  }
+}
+
+Handle<String> StyleToString(Isolate* isolate,
+                             JSDurationFormat::FieldStyle style) {
+  switch (style) {
+    case JSDurationFormat::FieldStyle::kLong:
+      return ReadOnlyRoots(isolate).long_string_handle();
+    case JSDurationFormat::FieldStyle::kShort:
+      return ReadOnlyRoots(isolate).short_string_handle();
+    case JSDurationFormat::FieldStyle::kNarrow:
+      return ReadOnlyRoots(isolate).narrow_string_handle();
+    case JSDurationFormat::FieldStyle::kNumeric:
+      return ReadOnlyRoots(isolate).numeric_string_handle();
+    case JSDurationFormat::FieldStyle::k2Digit:
+      return ReadOnlyRoots(isolate).two_digit_string_handle();
+    case JSDurationFormat::FieldStyle::kUndefined:
+      UNREACHABLE();
+  }
+}
+
+Handle<String> DisplayToString(Isolate* isolate,
+                               JSDurationFormat::Display display) {
+  switch (display) {
+    case JSDurationFormat::Display::kAuto:
+      return ReadOnlyRoots(isolate).auto_string_handle();
+    case JSDurationFormat::Display::kAlways:
+      return ReadOnlyRoots(isolate).always_string_handle();
+  }
+}
+
+}  // namespace
+Handle<JSObject> JSDurationFormat::ResolvedOptions(
+    Isolate* isolate, Handle<JSDurationFormat> format) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
+
+  Handle<String> locale = factory->NewStringFromAsciiChecked(
+      Intl::ToLanguageTag(*format->icu_locale().raw()).FromJust().c_str());
+  Handle<String> numbering_system = factory->NewStringFromAsciiChecked(
+      Intl::GetNumberingSystem(*format->icu_locale().raw()).c_str());
+  Handle<Smi> fractional_digits =
+      handle(Smi::FromInt(format->fractional_digits()), isolate);
+
+  bool created;
+
+#define OUTPUT_PROPERTY(s, f)                                           \
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(                               \
+      isolate, created,                                                 \
+      JSReceiver::CreateDataProperty(isolate, options, factory->s(), f, \
+                                     Just(kDontThrow)),                 \
+      Handle<JSObject>());                                              \
+  CHECK(created);
+#define OUTPUT_STYLE_PROPERTY(p) \
+  OUTPUT_PROPERTY(p##_string, StyleToString(isolate, format->p##_style()))
+#define OUTPUT_DISPLAY_PROPERTY(p)   \
+  OUTPUT_PROPERTY(p##Display_string, \
+                  DisplayToString(isolate, format->p##_display()))
+#define OUTPUT_PROPERTY_PAIR(p) \
+  OUTPUT_STYLE_PROPERTY(p);     \
+  OUTPUT_DISPLAY_PROPERTY(p);
+
+  OUTPUT_PROPERTY(locale_string, locale);
+  OUTPUT_PROPERTY(style_string, StyleToString(isolate, format->style()));
+
+  OUTPUT_PROPERTY_PAIR(years);
+  OUTPUT_PROPERTY_PAIR(months);
+  OUTPUT_PROPERTY_PAIR(weeks);
+  OUTPUT_PROPERTY_PAIR(days);
+  OUTPUT_PROPERTY_PAIR(hours);
+  OUTPUT_PROPERTY_PAIR(minutes);
+  OUTPUT_PROPERTY_PAIR(seconds);
+  OUTPUT_PROPERTY_PAIR(milliseconds);
+  OUTPUT_PROPERTY_PAIR(microseconds);
+  OUTPUT_PROPERTY_PAIR(nanoseconds);
+
+  OUTPUT_PROPERTY(fractionalDigits_string, fractional_digits);
+  OUTPUT_PROPERTY(numberingSystem_string, numbering_system);
+#undef OUTPUT_PROPERTY
+#undef OUTPUT_STYLE_PROPERTY
+#undef OUTPUT_DISPLAY_PROPERTY
+#undef OUTPUT_PROPERTY_PAIR
+
+  return options;
+}
+
+namespace {
+
+UNumberUnitWidth ToUNumberUnitWidth(JSDurationFormat::FieldStyle style) {
+  switch (style) {
+    case JSDurationFormat::FieldStyle::kShort:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT;
+    case JSDurationFormat::FieldStyle::kLong:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME;
+    case JSDurationFormat::FieldStyle::kNarrow:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW;
+    default:
+      UNREACHABLE();
+  }
+}
+
+void Output(std::vector<icu::UnicodeString>* out, double value,
+            const icu::Locale& icu_locale,
+            const icu::number::UnlocalizedNumberFormatter& settings) {
+  UErrorCode status = U_ZERO_ERROR;
+  out->push_back(
+      settings.locale(icu_locale).formatDouble(value, status).toString(status));
+  CHECK(U_SUCCESS(status));
+}
+
+void OutputThreeStyles(std::vector<icu::UnicodeString>* out, double value,
+                       JSDurationFormat::Display display,
+                       JSDurationFormat::FieldStyle style,
+                       const icu::Locale& icu_locale,
+                       const icu::number::UnlocalizedNumberFormatter& settings,
+                       const icu::MeasureUnit& icu_unit) {
+  CHECK(style == JSDurationFormat::FieldStyle::kLong ||
+        style == JSDurationFormat::FieldStyle::kShort ||
+        style == JSDurationFormat::FieldStyle::kNarrow);
+  if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
+  Output(out, value, icu_locale,
+         settings.unit(icu_unit).unitWidth(ToUNumberUnitWidth(style)));
+}
+
+void OutputFourStyles(std::vector<icu::UnicodeString>* out, double value,
+                      JSDurationFormat::Display display,
+                      JSDurationFormat::FieldStyle style,
+                      const icu::Locale& icu_locale,
+                      const icu::number::UnlocalizedNumberFormatter& settings,
+                      const icu::MeasureUnit& icu_unit) {
+  if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
+  if (style == JSDurationFormat::FieldStyle::kNumeric) {
+    return Output(out, value, icu_locale, settings);
+  }
+  OutputThreeStyles(out, value, display, style, icu_locale, settings, icu_unit);
+}
+void OutputFiveStyles(std::vector<icu::UnicodeString>* out, double value,
+                      JSDurationFormat::Display display,
+                      JSDurationFormat::FieldStyle style,
+                      const icu::Locale& icu_locale,
+                      const icu::number::UnlocalizedNumberFormatter& settings,
+                      const icu::MeasureUnit& icu_unit) {
+  if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
+  if (style == JSDurationFormat::FieldStyle::k2Digit) {
+    return Output(
+        out, value, icu_locale,
+        settings.integerWidth(icu::number::IntegerWidth::zeroFillTo(2)));
+  }
+  OutputFourStyles(out, value, display, style, icu_locale, settings, icu_unit);
+}
+
+template <typename T,
+          MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&)>
+MaybeHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
+                                              Handle<JSDurationFormat> df,
+                                              const DurationRecord& record) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::Locale icu_locale = *df->icu_locale().raw();
+  std::unique_ptr<icu::ListFormatter> formatter(
+      icu::ListFormatter::createInstance(icu_locale, ULISTFMT_TYPE_AND,
+                                         ULISTFMT_WIDTH_WIDE, status));
+  CHECK(U_SUCCESS(status));
+
+  std::vector<icu::UnicodeString> array;
+
+  icu::number::UnlocalizedNumberFormatter settings =
+      icu::number::UnlocalizedNumberFormatter().roundingMode(UNUM_ROUND_HALFUP);
+
+  do {
+    OutputThreeStyles(&array, record.years, df->years_display(),
+                      df->years_style(), icu_locale, settings,
+                      icu::MeasureUnit::getYear());
+    OutputThreeStyles(&array, record.months, df->months_display(),
+                      df->months_style(), icu_locale, settings,
+                      icu::MeasureUnit::getMonth());
+    OutputThreeStyles(&array, record.weeks, df->weeks_display(),
+                      df->weeks_style(), icu_locale, settings,
+                      icu::MeasureUnit::getWeek());
+    OutputThreeStyles(&array, record.time_duration.days, df->days_display(),
+                      df->days_style(), icu_locale, settings,
+                      icu::MeasureUnit::getDay());
+    OutputFiveStyles(&array, record.time_duration.hours, df->hours_display(),
+                     df->hours_style(), icu_locale, settings,
+                     icu::MeasureUnit::getHour());
+    OutputFiveStyles(&array, record.time_duration.minutes,
+                     df->minutes_display(), df->minutes_style(), icu_locale,
+                     settings, icu::MeasureUnit::getMinute());
+    bool done = false;
+    double value = record.time_duration.seconds;
+    JSDurationFormat::FieldStyle next_style = df->milliseconds_style();
+    if (next_style == JSDurationFormat::FieldStyle::kNumeric) {
+      // a. Set value to value + duration.[[Milliseconds]] / 10^3 +
+      // duration.[[Microseconds]] / 10^6 + duration.[[Nanoseconds]] / 10^9.
+      value += record.time_duration.milliseconds / 1e3 +
+               record.time_duration.microseconds / 1e6 +
+               record.time_duration.nanoseconds / 1e9;
+      settings = settings.precision(icu::number::Precision::minMaxFraction(
+          df->fractional_digits(), df->fractional_digits()));
+      done = true;
+    }
+    OutputFiveStyles(&array, value, df->seconds_display(), df->seconds_style(),
+                     icu_locale, settings, icu::MeasureUnit::getSecond());
+    if (done) break;
+
+    value = record.time_duration.milliseconds;
+    next_style = df->microseconds_style();
+    if (next_style == JSDurationFormat::FieldStyle::kNumeric) {
+      // a. Set value to value + duration.[[Microseconds]] / 10^3 +
+      // duration.[[Nanoseconds]] / 10^6.
+      value += record.time_duration.microseconds / 1e3 +
+               record.time_duration.nanoseconds / 1e6;
+      settings = settings.precision(icu::number::Precision::minMaxFraction(
+          df->fractional_digits(), df->fractional_digits()));
+      done = true;
+    }
+    OutputFourStyles(&array, value, df->milliseconds_display(),
+                     df->milliseconds_style(), icu_locale, settings,
+                     icu::MeasureUnit::getMillisecond());
+    if (done) break;
+
+    value = record.time_duration.microseconds;
+    next_style = df->nanoseconds_style();
+    if (next_style == JSDurationFormat::FieldStyle::kNumeric) {
+      // a. Set value to value + duration.[[Nanoseconds]] / 10^3.
+      value += record.time_duration.nanoseconds / 1e3;
+      settings = settings.precision(icu::number::Precision::minMaxFraction(
+          df->fractional_digits(), df->fractional_digits()));
+      done = true;
+    }
+    OutputFourStyles(&array, value, df->microseconds_display(),
+                     df->microseconds_style(), icu_locale, settings,
+                     icu::MeasureUnit::getMicrosecond());
+    if (done) break;
+
+    OutputFourStyles(&array, record.time_duration.nanoseconds,
+                     df->nanoseconds_display(), df->nanoseconds_style(),
+                     icu_locale, settings, icu::MeasureUnit::getNanosecond());
+  } while (false);
+
+  icu::FormattedList formatted = formatter->formatStringsToValue(
+      array.data(), static_cast<int32_t>(array.size()), status);
+  CHECK(U_SUCCESS(status));
+  return Format(isolate, formatted);
+}
+
+template <typename T,
+          MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&)>
+MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
+                            Handle<Object> duration, const char* method_name) {
+  // 1. Let df be this value.
+  // 2. Perform ? RequireInternalSlot(df, [[InitializedDurationFormat]]).
+  // 3. Let record be ? ToDurationRecord(duration).
+  DurationRecord record;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, record,
+      temporal::ToTemporalDurationRecord(isolate, duration, method_name),
+      Handle<T>());
+  // 4. If IsValidDurationRecord(record) is false, throw a RangeError exception.
+  if (!temporal::IsValidDuration(isolate, record)) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      isolate->factory()->object_string(), duration),
+        T);
+  }
+  // 5. Let parts be ! PartitionDurationFormatPattern(df, record).
+  return PartitionDurationFormatPattern<T, Format>(isolate, df, record);
+}
+
+}  // namespace
+
+MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
+                                             Handle<JSDurationFormat> df,
+                                             Handle<Object> duration) {
+  const char* method_name = "Intl.DurationFormat.prototype.format";
+  return FormatCommon<String, Intl::FormattedToString>(isolate, df, duration,
+                                                       method_name);
+}
+
+MaybeHandle<JSArray> JSDurationFormat::FormatToParts(
+    Isolate* isolate, Handle<JSDurationFormat> df, Handle<Object> duration) {
+  const char* method_name = "Intl.DurationFormat.prototype.formatToParts";
+  // 1. Let df be this value.
+  // 2. Perform ? RequireInternalSlot(df, [[InitializedDurationFormat]]).
+  // 3. Let record be ? ToDurationRecord(duration).
+  DurationRecord record;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, record,
+      temporal::ToTemporalDurationRecord(isolate, duration, method_name),
+      Handle<JSArray>());
+  // 4. If IsValidDurationRecord(record) is false, throw a RangeError exception.
+  if (!temporal::IsValidDuration(isolate, record)) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      isolate->factory()->object_string(), duration),
+        JSArray);
+  }
+  // 5. Let parts be ! PartitionDurationFormatPattern(df, record).
+  Handle<JSArray> array = isolate->factory()->NewJSArray(0);
+  return array;
+}
+
+const std::set<std::string>& JSDurationFormat::GetAvailableLocales() {
+  return JSNumberFormat::GetAvailableLocales();
+}
+
+}  // namespace internal
+}  // namespace v8
