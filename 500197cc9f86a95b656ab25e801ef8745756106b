@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1b4085_f62b8c05",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-23T16:28:50Z",
+      "side": 1,
+      "message": "Why does this have to be specified manually and isn\u0027t something that torque would take care of internally?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 53
+      },
+      "revId": "500197cc9f86a95b656ab25e801ef8745756106b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
