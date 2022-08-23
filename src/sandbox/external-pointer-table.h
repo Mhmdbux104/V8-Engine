@@ -77,10 +77,10 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
 
   // Initializes this external pointer table by reserving the backing memory
   // and initializing the freelist.
-  inline void Init(Isolate* isolate);
+  void Init(Isolate* isolate);
 
   // Resets this external pointer table and deletes all associated memory.
-  inline void TearDown();
+  void TearDown();
 
   // Retrieves the entry referenced by the given handle.
   //
@@ -125,7 +125,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // comments about table compaction below for more details.
   //
   // This method is atomic and can be called from background threads.
-  inline void Mark(ExternalPointerHandle handle, Address handle_location);
+  void Mark(ExternalPointerHandle handle, Address handle_location);
 
   // Frees unmarked entries and finishes table compaction (if running).
   //
@@ -184,7 +184,10 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   void StartCompactingIfNeeded();
 
   // Returns true if table compaction is currently running.
-  bool IsCompacting() { return start_of_evacuation_area_ != 0; }
+  inline bool IsCompacting();
+
+  // Returns true if table compaction was aborted during the GC marking phase.
+  inline bool CompactingWasAbortedDuringMarking();
 
  private:
   // Required for Isolate::CheckIsolateLayout().
@@ -202,11 +205,18 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   static constexpr uint32_t kTableIsCurrentlySweepingMarker =
       (kExternalPointerTableReservationSize / kSystemPointerSize) - 1;
 
-  // During table compaction, this value is used to indicate that table
-  // compaction had to be aborted during the marking phase because the freelist
-  // grew to short. See Mark() for more details.
-  static constexpr uint32_t kTableCompactionAbortedMarker =
+  // This value is used for start_of_evacuation_area to indicate that the table
+  // is not currently being compacted. It is set to uint32_t max so that
+  // determining whether an entry should be evacuated becomes a single
+  // comparison: `bool should_be_evacuated = index >= start_of_evacuation_area`.
+  static constexpr uint32_t kNotCompactingMarker =
       std::numeric_limits<uint32_t>::max();
+
+  // This value may be ORed into the start_of_evacuation_area value during the
+  // GC marking phase to indicate that table compaction has been aborted
+  // because the freelist grew to short. This will prevent further evacuation
+  // attempts as `should_be_evacuated` (see above) will always be false.
+  static constexpr uint32_t kCompactionAbortedMarker = 0xf0000000;
 
   // Outcome of external pointer table compaction to use for the
   // ExternalPointerTableCompactionOutcome histogram.
@@ -240,25 +250,28 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     base::Relaxed_Store(&capacity_, new_capacity);
   }
 
-  // Implementation of entry allocation. Called from AllocateAndInitializeEntry
-  // and AllocateEvacuationEntry.
-  //
-  // If this method is used to allocate an evacuation entry, it is guaranteed to
-  // return an entry before the start of the evacuation area or fail by
-  // returning kNullExternalPointerHandle. In particular, it will never grow the
-  // table. See the explanation of the compaction algorithm for more details.
-  //
-  // The caller must initialize the entry afterwards through Set(). In
-  // particular, the caller is responsible for setting the mark bit of the new
-  // entry.
-  //
-  // This method is atomic and can be called from background threads.
-  inline ExternalPointerHandle AllocateInternal(bool is_evacuation_entry);
+  // Start of evacuation area accessors.
+  uint32_t start_of_evacuation_area() const {
+    return base::Relaxed_Load(&start_of_evacuation_area_);
+  }
+  void set_start_of_evacuation_area(uint32_t value) {
+    base::Relaxed_Store(&start_of_evacuation_area_, value);
+  }
 
   // Allocate an entry suitable as evacuation entry during table compaction.
   //
+  // This method will always return an entry before the start of the evacuation
+  // area or fail by returning kNullExternalPointerHandle. It expects the
+  // current start of the evacuation area to be passed as parameter (instead of
+  // loading it from memory) as that value may be modified by another marking
+  // thread when compaction is aborted. See the explanation of the compaction
+  // algorithm for more details.
+  //
+  // The caller is responsible for initializing the entry.
+  //
   // This method is atomic and can be called from background threads.
-  inline ExternalPointerHandle AllocateEvacuationEntry();
+  inline ExternalPointerHandle AllocateEvacuationEntry(
+      uint32_t start_of_evacuation_area);
 
   // Extends the table and adds newly created entries to the freelist. Returns
   // the new freelist head. When calling this method, mutex_ must be locked.
@@ -410,7 +423,16 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // entry in the evacuation area. The evacuation area is the region at the end
   // of the table from which entries are moved out of so that the underyling
   // memory pages can be freed after sweeping.
-  uint32_t start_of_evacuation_area_ = 0;
+  // This field can have the following values:
+  // - kNotCompactingMarker: compaction is not currently running.
+  // - A kEntriesPerBlock aligned value within (0, capacity): table compaction
+  //   is running and all entries after this value should be evacuated.
+  // - A value that has kCompactionAbortedMarker in its top bits: table
+  //   compaction has been aborted during marking. The original start of the
+  //   evacuation area is still contained in the lower bits.
+  // This field must be accessed atomically as it may be written to from
+  // background threads during GC marking (for example to abort compaction).
+  base::Atomic32 start_of_evacuation_area_ = kNotCompactingMarker;
 
   // Lock protecting the slow path for entry allocation, in particular Grow().
   // As the size of this structure must be predictable (it's part of

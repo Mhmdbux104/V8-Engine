@@ -17,6 +17,129 @@ namespace internal {
 
 static_assert(sizeof(ExternalPointerTable) == ExternalPointerTable::kSize);
 
+void ExternalPointerTable::Init(Isolate* isolate) {
+  DCHECK(!is_initialized());
+
+  VirtualAddressSpace* root_space = GetPlatformVirtualAddressSpace();
+  DCHECK(IsAligned(kExternalPointerTableReservationSize,
+                   root_space->allocation_granularity()));
+
+  size_t reservation_size = kExternalPointerTableReservationSize;
+#if defined(LEAK_SANITIZER)
+  // When LSan is active, we use a "shadow table" which contains the raw
+  // pointers stored in this external pointer table so that LSan can scan them.
+  // This is necessary to avoid false leak reports. The shadow table is located
+  // right after the real table in memory. See also lsan_record_ptr().
+  reservation_size *= 2;
+#endif  // LEAK_SANITIZER
+
+  buffer_ = root_space->AllocatePages(
+      VirtualAddressSpace::kNoHint, reservation_size,
+      root_space->allocation_granularity(), PagePermissions::kNoAccess);
+  if (!buffer_) {
+    V8::FatalProcessOutOfMemory(
+        isolate,
+        "Failed to reserve memory for ExternalPointerTable backing buffer");
+  }
+
+  mutex_ = new base::Mutex;
+  if (!mutex_) {
+    V8::FatalProcessOutOfMemory(
+        isolate, "Failed to allocate mutex for ExternalPointerTable");
+  }
+
+#if defined(LEAK_SANITIZER)
+  // Make the shadow table accessible.
+  if (!root_space->SetPagePermissions(
+          buffer_ + kExternalPointerTableReservationSize,
+          kExternalPointerTableReservationSize, PagePermissions::kReadWrite)) {
+    V8::FatalProcessOutOfMemory(isolate,
+                                "Failed to allocate memory for the "
+                                "ExternalPointerTable LSan shadow table");
+  }
+#endif  // LEAK_SANITIZER
+
+  // Allocate the initial block. Mutex must be held for that.
+  base::MutexGuard guard(mutex_);
+  Grow();
+
+  // Set up the special null entry. This entry must contain nullptr so that
+  // empty EmbedderDataSlots represent nullptr.
+  static_assert(kNullExternalPointerHandle == 0);
+  store(kNullExternalPointerHandle, kNullAddress);
+}
+
+void ExternalPointerTable::TearDown() {
+  DCHECK(is_initialized());
+
+  size_t reservation_size = kExternalPointerTableReservationSize;
+#if defined(LEAK_SANITIZER)
+  reservation_size *= 2;
+#endif  // LEAK_SANITIZER
+
+  GetPlatformVirtualAddressSpace()->FreePages(buffer_, reservation_size);
+  delete mutex_;
+
+  buffer_ = kNullAddress;
+  capacity_ = 0;
+  freelist_head_ = 0;
+  mutex_ = nullptr;
+}
+
+void ExternalPointerTable::Mark(ExternalPointerHandle handle,
+                                Address handle_location) {
+  static_assert(sizeof(base::Atomic64) == sizeof(Address));
+  DCHECK_EQ(handle, *reinterpret_cast<ExternalPointerHandle*>(handle_location));
+
+  uint32_t index = handle_to_index(handle);
+
+  // Check if the entry should be evacuated for table compaction.
+  // The current value of the start of the evacuation area is cached in a local
+  // variable here as it otherwise may be changed by another marking thread
+  // while this method runs, causing non-optimal behaviour (for example, the
+  // allocation of an evacuation entry _after_ the entry that is evacuated).
+  uint32_t current_start_of_evacuation_area = start_of_evacuation_area();
+  if (index >= current_start_of_evacuation_area) {
+    DCHECK(IsCompacting());
+    ExternalPointerHandle new_handle =
+        AllocateEvacuationEntry(current_start_of_evacuation_area);
+    if (new_handle) {
+      DCHECK_LT(handle_to_index(new_handle), current_start_of_evacuation_area);
+      uint32_t index = handle_to_index(new_handle);
+      // No need for an atomic store as the entry will only be accessed during
+      // sweeping.
+      store(index, make_evacuation_entry(handle_location));
+    } else {
+      // In this case, the application has allocated a sufficiently large
+      // number of entries from the freelist so that new entries would now be
+      // allocated inside the area that is being compacted. While it would be
+      // possible to shrink that area and continue compacting, we probably do
+      // not want to put more pressure on the freelist and so instead simply
+      // abort compaction here. Entries that have already been visited will
+      // still be compacted during Sweep, but there is no guarantee that any
+      // blocks at the end of the table will now be completely free.
+      uint32_t compaction_aborted_marker =
+          current_start_of_evacuation_area | kCompactionAbortedMarker;
+      set_start_of_evacuation_area(compaction_aborted_marker);
+    }
+  }
+  // Even if the entry is marked for evacuation, it still needs to be marked as
+  // alive as it may be visited during sweeping before being evacuation.
+
+  base::Atomic64 old_val = load_atomic(index);
+  base::Atomic64 new_val = set_mark_bit(old_val);
+  DCHECK(!is_free(old_val));
+
+  // We don't need to perform the CAS in a loop: if the new value is not equal
+  // to the old value, then the mutator must've just written a new value into
+  // the entry. This in turn must've set the marking bit already (see
+  // ExternalPointerTable::Set), so we don't need to do it again.
+  base::Atomic64* ptr = reinterpret_cast<base::Atomic64*>(entry_address(index));
+  base::Atomic64 val = base::Relaxed_CompareAndSwap(ptr, old_val, new_val);
+  DCHECK((val == old_val) || is_marked(val));
+  USE(val);
+}
+
 uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
   // There must not be any entry allocations while the table is being swept as
   // that would not be safe. Set the freelist head to this special marker value
@@ -32,18 +155,19 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
 
   // When compacting, we can compute the number of unused blocks at the end of
   // the table and skip those during sweeping.
+  uint32_t first_block_of_evacuation_area = start_of_evacuation_area();
   if (IsCompacting()) {
-    DCHECK(IsAligned(start_of_evacuation_area_, kEntriesPerBlock));
-
     TableCompactionOutcome outcome;
-    if (start_of_evacuation_area_ == kTableCompactionAbortedMarker) {
+    if (CompactingWasAbortedDuringMarking()) {
       // Compaction was aborted during marking because the freelist grew to
-      // short. This is not great because there is now no guarantee that any
-      // blocks will be completely emtpy and so the entire table needs to be
-      // swept.
+      // short. This is not great because now there is no guarantee that any
+      // blocks will be emtpy and so the entire table needs to be swept.
       outcome = TableCompactionOutcome::kAbortedDuringMarking;
+      // Extract the original start_of_evacuation_area value so that the
+      // DCHECKs below work correctly.
+      first_block_of_evacuation_area &= ~kCompactionAbortedMarker;
     } else if (!old_freelist_head ||
-               old_freelist_head > start_of_evacuation_area_) {
+               old_freelist_head > first_block_of_evacuation_area) {
       // In this case, marking finished successfully, but the application
       // afterwards allocated entries inside the area that is being compacted.
       // In this case, we can still compute how many blocks at the end of the
@@ -53,13 +177,13 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
       }
       outcome = TableCompactionOutcome::kPartialSuccess;
     } else {
-      // Marking was successful so the entire area that we are compacting is now
-      // free.
-      last_in_use_block = start_of_evacuation_area_ - kEntriesPerBlock;
+      // Marking was successful so the entire evacuation area is now free.
+      last_in_use_block = first_block_of_evacuation_area - kEntriesPerBlock;
       outcome = TableCompactionOutcome::kSuccess;
     }
     isolate->counters()->external_pointer_table_compaction_outcome()->AddSample(
         static_cast<int>(outcome));
+    DCHECK(IsAligned(first_block_of_evacuation_area, kEntriesPerBlock));
   }
 
   // Sweep top to bottom and rebuild the freelist from newly dead and
@@ -93,8 +217,8 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
 
       ExternalPointerHandle old_handle = *handle_location;
       ExternalPointerHandle new_handle = index_to_handle(i);
-      DCHECK_GE(handle_to_index(old_handle), start_of_evacuation_area_);
-      DCHECK_LT(handle_to_index(new_handle), start_of_evacuation_area_);
+      DCHECK_GE(handle_to_index(old_handle), first_block_of_evacuation_area);
+      DCHECK_LT(handle_to_index(new_handle), first_block_of_evacuation_area);
 
       Address entry_to_evacuate = load(handle_to_index(old_handle));
       store(i, clear_mark_bit(entry_to_evacuate));
@@ -187,14 +311,13 @@ void ExternalPointerTable::StartCompactingIfNeeded() {
   if (should_compact) {
     uint32_t num_entries_to_evacuate =
         num_blocks_to_evacuate * kEntriesPerBlock;
-    // A non-zero value for this member indicates that compaction is running.
-    start_of_evacuation_area_ = current_capacity - num_entries_to_evacuate;
+    set_start_of_evacuation_area(current_capacity - num_entries_to_evacuate);
   }
 }
 
 void ExternalPointerTable::StopCompacting() {
   DCHECK(IsCompacting());
-  start_of_evacuation_area_ = 0;
+  set_start_of_evacuation_area(kNotCompactingMarker);
 }
 
 uint32_t ExternalPointerTable::Grow() {
