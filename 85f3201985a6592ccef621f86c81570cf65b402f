@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e473c17_89c54a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2022-08-23T16:30:20Z",
+      "side": 1,
+      "message": "Hello Jakob and Camillo, would you please recommand a way for proper fix on BE?",
+      "revId": "85f3201985a6592ccef621f86c81570cf65b402f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
