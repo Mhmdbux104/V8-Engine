@@ -53,13 +53,13 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     const bool resume_on_exit_;
   };
 
-  ConcurrentMarking(Heap* heap, MarkingWorklists* marking_worklists,
-                    WeakObjects* weak_objects);
+  ConcurrentMarking(Heap* heap, WeakObjects* weak_objects);
 
   // Schedules asynchronous job to perform concurrent marking at |priority|.
   // Objects in the heap should not be moved while these are active (can be
   // stopped safely via Stop() or PauseScope).
-  void ScheduleJob(TaskPriority priority = TaskPriority::kUserVisible);
+  void ScheduleJob(GarbageCollector garbage_collector,
+                   TaskPriority priority = TaskPriority::kUserVisible);
 
   // Waits for scheduled job to complete.
   void Join();
@@ -92,6 +92,8 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     return another_ephemeron_iteration_.load();
   }
 
+  GarbageCollector garbage_collector() { return garbage_collector_; }
+
  private:
   struct TaskState {
     size_t marked_bytes = 0;
@@ -107,11 +109,19 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
 
   std::unique_ptr<JobHandle> job_handle_;
   Heap* const heap_;
-  MarkingWorklists* const marking_worklists_;
+  // marking_worklists_ points to MinorMC's or MajorMC's worklists depending on
+  // garbage_collector_.
+  MarkingWorklists* marking_worklists_;
   WeakObjects* const weak_objects_;
   std::vector<std::unique_ptr<TaskState>> task_state_;
   std::atomic<size_t> total_marked_bytes_{0};
   std::atomic<bool> another_ephemeron_iteration_{false};
+  GarbageCollector garbage_collector_{GarbageCollector::MARK_COMPACTOR};
+
+  // This flag is set on ScheduleJob. We bail out in RescheduleJobIfNeeded if
+  // this flag is not set. The only case where RescheduleJobIfNeeded can be
+  // called without calling ScheduleJob before should be in tests.
+  bool was_started{false};
 };
 
 }  // namespace internal
