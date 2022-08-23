@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "692219d8_1503cbee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-23T14:02:01Z",
+      "side": 1,
+      "message": "Thanks for your reply! If you think current solution of pku initialization and permission resetting in thread is suitable, I suppose I could finish left parts and clean up, then start review, how does that sounds to you?",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168f5e44_05c92165",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-08-23T13:13:06Z",
       "side": 1,
       "message": "Here and elsewhere: this should be surrounded by\n #if V8_HAS_PKU_JIT_WRITE_PROTECT",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b46485f_1d6692c9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-23T14:02:01Z",
+      "side": 1,
+      "message": "Yes, I suppose we could define a macro for wrapping\n```\n#if V8_HAS_PKU_JIT_WRITE_PROTECT\nRwxMemoryWriteScope::SetDefaultPermissionsForNewThread();\n#endif\n```\nand add it to everywhere, which modify code pages, is it better than now?",
+      "parentUuid": "168f5e44_05c92165",
       "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
