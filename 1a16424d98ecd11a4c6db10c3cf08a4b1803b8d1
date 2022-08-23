@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afd7036_2a6c7d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-23T14:45:46Z",
+      "side": 1,
+      "message": "Cool, LGTM!\n\n@mlippautz: Could you PTAL as well?",
+      "revId": "1a16424d98ecd11a4c6db10c3cf08a4b1803b8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcafda6_5a7e52cf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-23T14:45:46Z",
+      "side": 1,
+      "message": "Nit: can you please rewrite this to `!FLAG_minor_mc || incremental_marking-\u003eIsStopped()`?",
+      "revId": "1a16424d98ecd11a4c6db10c3cf08a4b1803b8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21dea25_a75c0f8d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-23T14:45:46Z",
+      "side": 1,
+      "message": "Nit: Since you are already here: Does it make sense to remove that #if and just add `USE(this)`? Maybe a question for when Michael is reviewing this.",
+      "revId": "1a16424d98ecd11a4c6db10c3cf08a4b1803b8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
