@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3615759_37898ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-23T08:47:28Z",
+      "side": 1,
+      "message": "No strong feelings on the high-level approach. Seems fine.",
+      "revId": "fb5b07b939298812128f59edb996556adff58d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8161cb8_20dff487",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-23T08:47:28Z",
+      "side": 1,
+      "message": "I don\u0027t know how performance sensitive this loop is, but adding handle derefs to loops can cause regressions. (In fact, since this loop doesn\u0027t allocate, _if it is perf sensitive_, it might make sense to deref both handles before the loop, and use unhandlified pointers inside the loop.)",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "fb5b07b939298812128f59edb996556adff58d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
