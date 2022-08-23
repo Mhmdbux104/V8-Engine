@@ -33,6 +33,24 @@
       "message": "This might be related to a previous CL so add Tobias as reviewer.\n\nWe might be able to do this optimization in MachineOperatorReducer like\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3803227\n\nBut this fails in some check in machine graph verifier. I\u0027m not sure whether this optimization is arch independent, what do you think?",
       "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6c1d4e_4d640b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-23T15:17:54Z",
+      "side": 1,
+      "message": "The situation is a bit confusing. BitcastWordToTaggedSigned is not really needed, it is only used by CSA/Torque but not by the JIT pipelines. On the other hand, CSA/Torque use the MachineGraphVerifier, which does require this node to be there. So we could freely remove it after running this verification. However, we run MachineGraphVerifier right before instruction selection. If we would run MachineGraphVerifier earlier, before applying MachineOperatorReducer, then we could remove it there. But since this is a bit involved, I\u0027m also fine with landing the CL as it is.",
+      "parentUuid": "219451f9_ed519938",
+      "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
