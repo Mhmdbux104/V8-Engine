@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3617eb31_e0a53008",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-23T23:14:10Z",
+      "side": 1,
+      "message": "This code is limited to parse at most 9 \"digits\" (notice the \u0027\u003c 9\u0027 in the line above), which mean the biggest value *out will hold is 999,999,999 which is way less than Number.MAX_SAFE_INTEGER. The key issue is not the in the fractional part, but the \"whole\" part. both double, int32_t or int64_t can hold the max value of the fractional part since the grammar cap it to 999,999,999 which can be hold by either of that three type. But for the \"whole\" part, we want to use the double so if we have a long string of digit in the whole, it turn into infinity after the parsing and the later code will check the infinity to throw. The test for the \"whole\" part is in https://github.com/tc39/test262/blob/main/test/built-ins/Temporal/PlainTime/prototype/add/argument-string-duration-too-large.js\n\nthe change for the fractional part is to be align with the whole part to use the same type.",
+      "parentUuid": "459cd6d4_c9ed6246",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da91f7ae_5a8abdd1",
         "filename": "src/temporal/temporal-parser.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-23T00:59:12Z",
       "side": 1,
       "message": "What is supposed to happen when the double to int32 conversion is lossy?",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b014fa_9d8d66f5",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-23T23:14:10Z",
+      "side": 1,
+      "message": "it worn\u0027t ever happen because ScanFractionalPart only output the out_double between 0 - 999,999,999 since it only scan up to 9 digits.",
+      "parentUuid": "da91f7ae_5a8abdd1",
       "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
