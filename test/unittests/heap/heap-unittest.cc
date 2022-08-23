@@ -370,6 +370,14 @@ TEST_F(HeapTest, Regress978156) {
   if (FLAG_single_generation) return;
   ManualGCScope manual_gc_scope(isolate());
 
+  // Without this, there would be an inconsistency: Inside this ManualGCScope,
+  // FLAG_concurrent_marking=false, so IncrementalMarking won't
+  // ConcurrentMarking::ScheduleJob. On IncrementalMarking::Step, we're in a
+  // different job, i.e. a different scope, and FLAG_concurrent_marking=true
+  // again, so then it will call RescheduleJobIfNeeded, but ScheduleJob was
+  // never called before, and the MarkingWorklists are not initialized.
+  FLAG_concurrent_marking = true;
+
   HandleScope handle_scope(isolate());
   Heap* heap = isolate()->heap();
 

@@ -7354,7 +7354,14 @@ TEST(LongTaskStatsFullAtomic) {
 }
 
 TEST(LongTaskStatsFullIncremental) {
-  if (!FLAG_incremental_marking) return;
+  if (!FLAG_incremental_marking || FLAG_concurrent_minor_mc)
+    return;  // We don't want concurrent MinorMC to kick in on a soft limit in
+             // this test, because this test calls Step() explicitly which could
+             // erroneously be called while IncrementalMarking is in MinorMC
+             // state. Incremental steps are currently not supported for
+             // MinorMC, and would break the test.
+             // Alternatively, we could actively disable the concurrent MinorMC
+             // flag in this test.
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(CcTest::isolate());
