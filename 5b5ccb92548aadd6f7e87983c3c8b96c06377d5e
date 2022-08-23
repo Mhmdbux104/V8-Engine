@@ -33,6 +33,29 @@
       "message": "Tobias, ptal (Maya is still OOO).",
       "revId": "5b5ccb92548aadd6f7e87983c3c8b96c06377d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d87282_aa22b94d",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-23T14:59:39Z",
+      "side": 1,
+      "message": "I think this creates an untagged stack slot that won\u0027t be tracked by the GC. Unfortunately, I\u0027m not aware we have an equivalent that for tagged stack slots. @Thibaud: Do you maybe know of a way to achieve this?",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 80
+      },
+      "revId": "5b5ccb92548aadd6f7e87983c3c8b96c06377d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
