@@ -33,6 +33,24 @@
       "message": "Maybe instead of enabling it by default like this, enabled it behind --future (i.e. add an implication from future to this). We have separate perf bots that run --future and that way can A/B test on bots.",
       "revId": "f49e895ffe3450c728ff20d32021f4d6bd49818f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b48c8c_707a38a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-08-23T14:22:14Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "4d8fb426_d93efa2f",
+      "revId": "f49e895ffe3450c728ff20d32021f4d6bd49818f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
