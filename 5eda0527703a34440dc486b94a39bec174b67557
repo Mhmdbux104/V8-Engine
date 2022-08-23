@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2193f7e_2692d7c4",
+        "filename": "src/heap/incremental-marking-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-23T09:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38219916_05f52a5e",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "5eda0527703a34440dc486b94a39bec174b67557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f570672_1a808646",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-23T07:20:51Z",
       "side": 1,
       "message": "Can we remove the getter/setter and just use the bool? It\u0027s all internal uses, no?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "5eda0527703a34440dc486b94a39bec174b67557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e8090c_72da9951",
+        "filename": "src/heap/incremental-marking-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-23T09:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f570672_1a808646",
       "range": {
         "startLine": 32,
         "startChar": 0,
