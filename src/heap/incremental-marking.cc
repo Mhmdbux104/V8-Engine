@@ -551,8 +551,7 @@ double IncrementalMarking::CurrentTimeToMarkingTask() const {
 
 bool IncrementalMarking::ShouldWaitForTask() {
   if (!completion_task_scheduled_) {
-    incremental_marking_job_.ScheduleTask(
-        heap(), IncrementalMarkingJob::TaskType::kNormal);
+    incremental_marking_job_.ScheduleTask(heap());
     completion_task_scheduled_ = true;
   }
 
