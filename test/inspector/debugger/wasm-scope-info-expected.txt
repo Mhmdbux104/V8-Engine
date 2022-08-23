@@ -6,14 +6,14 @@ Waiting for wasm script to be parsed.
 Got wasm script!
 Setting breakpoint on line 2 (first instruction) of third function
 {
-    columnNumber : 169
+    columnNumber : 197
     lineNumber : 0
     scriptId : <scriptId>
 }
 Paused:
-Script wasm://wasm/e33badc2 byte offset 169: Wasm opcode 0x20 (kExprLocalGet)
+Script wasm://wasm/42127e82 byte offset 197: Wasm opcode 0x20 (kExprLocalGet)
 Scope:
-at $C (interpreted) (0:169):
+at $C (interpreted) (0:197):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -28,7 +28,7 @@ at $C (interpreted) (0:169):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $B (liftoff) (0:158):
+at $B (liftoff) (0:186):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -38,6 +38,8 @@ at $B (liftoff) (0:158):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -46,7 +48,7 @@ at $B (liftoff) (0:158):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -64,9 +66,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 171: Wasm opcode 0x24 (kExprGlobalSet)
+Script wasm://wasm/42127e82 byte offset 199: Wasm opcode 0x24 (kExprGlobalSet)
 Scope:
-at $C (interpreted) (0:171):
+at $C (interpreted) (0:199):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32)
  - scope (local):
@@ -81,7 +83,7 @@ at $C (interpreted) (0:171):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $B (liftoff) (0:158):
+at $B (liftoff) (0:186):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -91,6 +93,8 @@ at $B (liftoff) (0:158):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -99,7 +103,7 @@ at $B (liftoff) (0:158):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -117,9 +121,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 173: Wasm opcode 0x41 (kExprI32Const)
+Script wasm://wasm/42127e82 byte offset 201: Wasm opcode 0x41 (kExprI32Const)
 Scope:
-at $C (interpreted) (0:173):
+at $C (interpreted) (0:201):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -134,7 +138,7 @@ at $C (interpreted) (0:173):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $B (liftoff) (0:158):
+at $B (liftoff) (0:186):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -144,6 +148,8 @@ at $B (liftoff) (0:158):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -152,7 +158,7 @@ at $B (liftoff) (0:158):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -170,9 +176,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 175: Wasm opcode 0x21 (kExprLocalSet)
+Script wasm://wasm/42127e82 byte offset 203: Wasm opcode 0x21 (kExprLocalSet)
 Scope:
-at $C (interpreted) (0:175):
+at $C (interpreted) (0:203):
  - scope (wasm-expression-stack):
    stack: "0": 47 (i32)
  - scope (local):
@@ -187,7 +193,7 @@ at $C (interpreted) (0:175):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $B (liftoff) (0:158):
+at $B (liftoff) (0:186):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -197,6 +203,8 @@ at $B (liftoff) (0:158):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -205,7 +213,7 @@ at $B (liftoff) (0:158):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -223,9 +231,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 177: Wasm opcode 0x0b (kExprEnd)
+Script wasm://wasm/42127e82 byte offset 205: Wasm opcode 0x0b (kExprEnd)
 Scope:
-at $C (interpreted) (0:177):
+at $C (interpreted) (0:205):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -240,7 +248,7 @@ at $C (interpreted) (0:177):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $B (liftoff) (0:158):
+at $B (liftoff) (0:186):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -250,6 +258,8 @@ at $B (liftoff) (0:158):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -258,7 +268,7 @@ at $B (liftoff) (0:158):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -276,9 +286,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 160: Wasm opcode 0x1a (kExprDrop)
+Script wasm://wasm/42127e82 byte offset 188: Wasm opcode 0x1a (kExprDrop)
 Scope:
-at $B (liftoff) (0:160):
+at $B (liftoff) (0:188):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32), "1": 3 (i32)
  - scope (local):
@@ -288,6 +298,8 @@ at $B (liftoff) (0:160):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -296,7 +308,7 @@ at $B (liftoff) (0:160):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -314,9 +326,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 161: Wasm opcode 0x1a (kExprDrop)
+Script wasm://wasm/42127e82 byte offset 189: Wasm opcode 0x1a (kExprDrop)
 Scope:
-at $B (liftoff) (0:161):
+at $B (liftoff) (0:189):
  - scope (wasm-expression-stack):
    stack: "0": 42 (i32)
  - scope (local):
@@ -326,6 +338,8 @@ at $B (liftoff) (0:161):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -334,7 +348,7 @@ at $B (liftoff) (0:161):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -352,9 +366,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 162: Wasm opcode 0x0b (kExprEnd)
+Script wasm://wasm/42127e82 byte offset 190: Wasm opcode 0x0b (kExprEnd)
 Scope:
-at $B (liftoff) (0:162):
+at $B (liftoff) (0:190):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -364,6 +378,8 @@ at $B (liftoff) (0:162):
    $0: 0 (f32)
    $var5: 0 (f32)
    $v128_local: i32x4 0x00000017 0x00000017 0x00000017 0x00000017 (v128)
+   $anyref_local: Struct (anyref)
+   $anyref_local2: Array (anyref)
  - scope (module):
    instance: exports: "exported_global" (Global), "exported_memory" (Memory), "exported_table" (Table), "main" (Function)
    module: Module
@@ -372,7 +388,7 @@ at $B (liftoff) (0:162):
    memories: "$exported_memory": (Memory)
    tables: 
       $exported_table: 0: function js_func() { [native code] }, 1: function () { [native code] }, 2: undefined, 3: function $A (liftoff)() { [native code] }
-at $A (liftoff) (0:128):
+at $A (liftoff) (0:137):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
@@ -390,9 +406,9 @@ at (anonymous) (0:17):
    -- skipped globals
 
 Paused:
-Script wasm://wasm/e33badc2 byte offset 130: Wasm opcode 0x0b (kExprEnd)
+Script wasm://wasm/42127e82 byte offset 139: Wasm opcode 0x0b (kExprEnd)
 Scope:
-at $A (liftoff) (0:130):
+at $A (liftoff) (0:139):
  - scope (wasm-expression-stack):
    stack: 
  - scope (local):
