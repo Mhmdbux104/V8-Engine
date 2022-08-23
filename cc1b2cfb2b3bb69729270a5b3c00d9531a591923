@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459cd6d4_c9ed6246",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-23T00:59:12Z",
+      "side": 1,
+      "message": "Are there any tests for the Infinity case?",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da91f7ae_5a8abdd1",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-23T00:59:12Z",
+      "side": 1,
+      "message": "What is supposed to happen when the double to int32 conversion is lossy?",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
