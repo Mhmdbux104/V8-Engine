@@ -10,6 +10,7 @@
 #include <type_traits>
 
 #include "cppgc/internal/api-constants.h"
+#include "cppgc/internal/caged-heap.h"
 #include "cppgc/internal/logging.h"
 #include "cppgc/sentinel-pointer.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
@@ -123,6 +124,7 @@ class CompressedPointer final {
     CPPGC_DCHECK(!ptr || ptr == kSentinelPointer ||
                  (base & kGigaCageMask) ==
                      (reinterpret_cast<uintptr_t>(ptr) & kGigaCageMask));
+    CPPGC_DCHECK(CagedHeapBase::IsWithinNormalPageReservation(ptr));
 
     // Truncate the pointer.
     auto compressed =

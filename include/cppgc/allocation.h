@@ -15,6 +15,7 @@
 #include "cppgc/custom-space.h"
 #include "cppgc/internal/api-constants.h"
 #include "cppgc/internal/gc-info.h"
+#include "cppgc/internal/logging.h"
 #include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -150,10 +151,8 @@ class MakeGarbageCollectedTraitBase
  private:
   static_assert(internal::IsGarbageCollectedType<T>::value,
                 "T needs to be a garbage collected object");
-  static_assert(!IsGarbageCollectedWithMixinTypeV<T> ||
-                    sizeof(T) <=
-                        internal::api_constants::kLargeObjectSizeThreshold,
-                "GarbageCollectedMixin may not be a large object");
+  static_assert(sizeof(T) <= internal::api_constants::kLargeObjectSizeThreshold,
+                "Only backing stores can be large objects");
 
  protected:
   /**
@@ -247,8 +246,13 @@ class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
   template <typename... Args>
   static T* Call(AllocationHandle& handle, AdditionalBytes additional_bytes,
                  Args&&... args) {
-    void* memory = MakeGarbageCollectedTraitBase<T>::Allocate(
-        handle, sizeof(T) + additional_bytes.value);
+    const size_t bytes_to_allocate = sizeof(T) + additional_bytes.value;
+    // Check that no large objects are allocated through this primary
+    // MakeGarbageCollectedTrait.
+    CPPGC_CHECK(internal::api_constants::kLargeObjectSizeThreshold >=
+                bytes_to_allocate);
+    void* memory =
+        MakeGarbageCollectedTraitBase<T>::Allocate(handle, bytes_to_allocate);
     T* object = ::new (memory) T(std::forward<Args>(args)...);
     MakeGarbageCollectedTraitBase<T>::MarkObjectAsFullyConstructed(object);
     return object;

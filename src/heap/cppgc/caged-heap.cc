@@ -33,8 +33,7 @@ static_assert(api_constants::kCagedHeapReservationSize ==
               kCagedHeapReservationSize);
 static_assert(api_constants::kCagedHeapReservationAlignment ==
               kCagedHeapReservationAlignment);
-static_assert(api_constants::kCagedHeapNormalPageReservationSize ==
-              kCagedHeapNormalPageReservationSize);
+static_assert(api_constants::kCagedHeapSplitSize == kCagedHeapSplitSize);
 
 uintptr_t CagedHeapBase::g_heap_base_ = 0u;
 
@@ -48,7 +47,6 @@ VirtualMemory ReserveCagedHeap(PageAllocator& platform_allocator) {
 
   static constexpr size_t kAllocationTries = 4;
   for (size_t i = 0; i < kAllocationTries; ++i) {
-#if defined(CPPGC_POINTER_COMPRESSION)
     // If pointer compression is enabled, reserve 2x of cage size and leave only
     // the upper half. This is needed to make sure that compressed pointers have
     // the most significant bit set to 1, so that on decompression the bit will
@@ -56,14 +54,9 @@ VirtualMemory ReserveCagedHeap(PageAllocator& platform_allocator) {
     // compression.
     // TODO(chromium:1325007): Provide API in PageAllocator to left trim
     // allocations and return the half of the reservation back to the OS.
-    static constexpr size_t kTryReserveSize = 2 * kCagedHeapReservationSize;
-    static constexpr size_t kTryReserveAlignment =
-        2 * kCagedHeapReservationAlignment;
-#else   // !defined(CPPGC_POINTER_COMPRESSION)
     static constexpr size_t kTryReserveSize = kCagedHeapReservationSize;
     static constexpr size_t kTryReserveAlignment =
         kCagedHeapReservationAlignment;
-#endif  // !defined(CPPGC_POINTER_COMPRESSION)
     void* hint = reinterpret_cast<void*>(RoundDown(
         reinterpret_cast<uintptr_t>(platform_allocator.GetRandomMmapAddr()),
         kTryReserveAlignment));
@@ -93,15 +86,7 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator)
     : reserved_area_(ReserveCagedHeap(platform_allocator)) {
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
-#if defined(CPPGC_POINTER_COMPRESSION)
-  static constexpr size_t kBaseOffset = kCagedHeapReservationSize;
-#else   // !defined(CPPGC_POINTER_COMPRESSION)
-  static constexpr size_t kBaseOffset = 0;
-#endif  //! defined(CPPGC_POINTER_COMPRESSION)
-
-  void* const cage_start =
-      static_cast<uint8_t*>(reserved_area_.address()) + kBaseOffset;
-
+  void* const cage_start = static_cast<uint8_t*>(reserved_area_.address());
   CagedHeapBase::g_heap_base_ = reinterpret_cast<uintptr_t>(cage_start);
 
 #if defined(CPPGC_POINTER_COMPRESSION)
@@ -124,20 +109,18 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator)
   const size_t local_data_size_with_padding =
       caged_heap_start - reinterpret_cast<CagedAddress>(cage_start);
 
-  normal_page_bounded_allocator_ = std::make_unique<
+  large_page_bounded_allocator_ = std::make_unique<
       v8::base::BoundedPageAllocator>(
       &platform_allocator, caged_heap_start,
-      kCagedHeapNormalPageReservationSize - local_data_size_with_padding,
-      kPageSize,
+      kCagedHeapSplitSize - local_data_size_with_padding, kPageSize,
       v8::base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,
       v8::base::PageFreeingMode::kMakeInaccessible);
 
-  large_page_bounded_allocator_ = std::make_unique<
+  normal_page_bounded_allocator_ = std::make_unique<
       v8::base::BoundedPageAllocator>(
       &platform_allocator,
-      reinterpret_cast<uintptr_t>(cage_start) +
-          kCagedHeapNormalPageReservationSize,
-      kCagedHeapNormalPageReservationSize, kPageSize,
+      reinterpret_cast<uintptr_t>(cage_start) + kCagedHeapSplitSize,
+      kCagedHeapReservationSize - kCagedHeapSplitSize, kPageSize,
       v8::base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,
       v8::base::PageFreeingMode::kMakeInaccessible);
 

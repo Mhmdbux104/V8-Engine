@@ -32,7 +32,7 @@ class V8_EXPORT CagedHeapBase {
   }
 
   V8_INLINE static bool AreWithinCage(const void* addr1, const void* addr2) {
-    static constexpr size_t kHalfWordShift = sizeof(uint32_t) * CHAR_BIT - 1;
+    static constexpr size_t kHalfWordShift = sizeof(uint32_t) * CHAR_BIT;
     static_assert((static_cast<size_t>(1) << kHalfWordShift) ==
                   api_constants::kCagedHeapReservationSize);
     CPPGC_DCHECK(g_heap_base_);
@@ -41,16 +41,15 @@ class V8_EXPORT CagedHeapBase {
              kHalfWordShift);
   }
 
-  V8_INLINE static bool IsWithinNormalPageReservation(void* address) {
+  V8_INLINE static bool IsWithinLargePageReservation(const void* address) {
     return (reinterpret_cast<uintptr_t>(address) - g_heap_base_) <
-           api_constants::kCagedHeapNormalPageReservationSize;
+           api_constants::kCagedHeapSplitSize;
   }
 
-  V8_INLINE static bool IsWithinLargePageReservation(const void* ptr) {
+  V8_INLINE static bool IsWithinNormalPageReservation(const void* ptr) {
     CPPGC_DCHECK(g_heap_base_);
     auto uptr = reinterpret_cast<uintptr_t>(ptr);
-    return (uptr >= g_heap_base_ +
-                        api_constants::kCagedHeapNormalPageReservationSize) &&
+    return (uptr >= g_heap_base_ + api_constants::kCagedHeapSplitSize) &&
            (uptr < g_heap_base_ + api_constants::kCagedHeapReservationSize);
   }
 

@@ -73,13 +73,18 @@ constexpr size_t kLargeObjectSizeThreshold = kPageSize / 2;
 constexpr GCInfoIndex kFreeListGCInfoIndex = 0;
 constexpr size_t kFreeListEntrySize = 2 * sizeof(uintptr_t);
 
-constexpr size_t kCagedHeapReservationSize = static_cast<size_t>(2) * kGB;
+// Oilpan heap is stored in a cage of 4GB size. The cage is split in two halves:
+// the first is for large pages, the second is for normal ones. Since
+// - only backings can be stored in a large page, and
+// - all the pointers to backings are guaranteed to be uncompressed,
+// there is a guarantee that all Members (compressed pointers) point within the
+// normal half. To support fast compression and decompression based on sign
+// extension, we place normal pages on the upper half of the cage, so that the
+// compressed pointers have the most significant bit set. This saves us a branch
+// and 'or' operation during compression.
+constexpr size_t kCagedHeapReservationSize = static_cast<size_t>(4) * kGB;
 constexpr size_t kCagedHeapReservationAlignment = kCagedHeapReservationSize;
-// TODO(v8:12231): To reduce OOM probability, instead of the fixed-size
-// reservation consider to use a moving needle implementation or simply
-// calibrating this 2GB/2GB split.
-constexpr size_t kCagedHeapNormalPageReservationSize =
-    kCagedHeapReservationSize / 2;
+constexpr size_t kCagedHeapSplitSize = kCagedHeapReservationSize / 2;
 
 }  // namespace internal
 }  // namespace cppgc

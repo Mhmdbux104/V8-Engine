@@ -46,10 +46,6 @@ class V8_EXPORT_PRIVATE CagedHeap final {
            ~(kCagedHeapReservationAlignment - 1);
   }
 
-  static bool IsWithinNormalPageReservation(const void* address) {
-    return OffsetFromAddress(address) < kCagedHeapNormalPageReservationSize;
-  }
-
   static void InitializeIfNeeded(PageAllocator&);
 
   static CagedHeap& Instance();
@@ -99,8 +95,8 @@ class V8_EXPORT_PRIVATE CagedHeap final {
   const VirtualMemory reserved_area_;
   // BoundedPageAllocator is thread-safe, no need to use external
   // synchronization.
-  std::unique_ptr<AllocatorType> normal_page_bounded_allocator_;
   std::unique_ptr<AllocatorType> large_page_bounded_allocator_;
+  std::unique_ptr<AllocatorType> normal_page_bounded_allocator_;
 
   std::set<LargePage*> large_pages_;
   // TODO(chromium:1325007): Since writes are rare, consider using read-write
