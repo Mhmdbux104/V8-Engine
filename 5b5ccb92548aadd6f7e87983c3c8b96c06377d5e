@@ -80,6 +80,30 @@
       },
       "revId": "5b5ccb92548aadd6f7e87983c3c8b96c06377d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63dbb136_bc4fc9a8",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-23T18:00:19Z",
+      "side": 1,
+      "message": "But the `StackSlot` operator produces the address to the stack slot as a value. Wouldn\u0027t this mark the address instead of the stack slot as tagged?",
+      "parentUuid": "68c8e0e2_082ca71e",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 80
+      },
+      "revId": "5b5ccb92548aadd6f7e87983c3c8b96c06377d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
