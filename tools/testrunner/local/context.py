@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from ..local.android import Driver
+from ..local.fuchsia.presence import getFuchsiaContextClass
 from .command import AndroidCommand, PosixCommand, WindowsCommand, taskkill_windows
 from .pool import DefaultExecutionPool
 from ..testproc.util import list_processes_linux
@@ -62,7 +63,7 @@ class AndroidOSContext(DefaultOSContext):
   def handle_context(self, options):
     try:
       AndroidCommand.driver = Driver.instance(options.device)
-      yield
+      yield self
     finally:
       AndroidCommand.driver.tear_down()
 
@@ -71,7 +72,10 @@ class AndroidOSContext(DefaultOSContext):
 # its components gets initialized and eventually teared down and how does it
 # interact with both tests and underlying platform specific concerns.
 def find_os_context_factory(target_os):
-  registry = dict(android=AndroidOSContext, windows=WindowsContext)
+  registry = dict(
+      android=AndroidOSContext,
+      windows=WindowsContext,
+      fuchsia=getFuchsiaContextClass())
   default = LinuxContext
   return registry.get(target_os, default)
 
