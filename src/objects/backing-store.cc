@@ -178,8 +178,7 @@ BackingStore::~BackingStore() {
 
 #if V8_ENABLE_WEBASSEMBLY
   if (is_wasm_memory_) {
-    // TODO(v8:11111): RAB / GSAB - Wasm integration.
-    DCHECK(!is_resizable_);
+    DCHECK(!FLAG_wasm_rab_integration && !is_resizable_);
     DCHECK(free_on_destruct_);
     DCHECK(!custom_deleter_);
     size_t reservation_size =
@@ -406,8 +405,10 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
                                   : AllocationStatus::kSuccess);
 
   const bool is_wasm_memory = wasm_memory != WasmMemoryFlag::kNotWasm;
-  ResizableFlag resizable =
-      is_wasm_memory ? ResizableFlag::kNotResizable : ResizableFlag::kResizable;
+  // TODO(v8:12746): Wasm shared memory GSAB integration
+  ResizableFlag resizable = (is_wasm_memory && shared == SharedFlag::kShared)
+                                ? ResizableFlag::kNotResizable
+                                : ResizableFlag::kResizable;
 
   auto result = new BackingStore(buffer_start,     // start
                                  byte_length,      // length

@@ -5,6 +5,7 @@
 #include "src/wasm/wasm-js.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <cstring>
 
 #include "include/v8-function.h"
@@ -2418,9 +2419,6 @@ void WebAssemblyMemoryGetBuffer(
   i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(*buffer_obj),
                                      i_isolate);
   if (buffer->is_shared()) {
-    // TODO(gdeepti): More needed here for when cached buffer, and current
-    // buffer are out of sync, handle that here when bounds checks, and Grow
-    // are handled correctly.
     Maybe<bool> result =
         buffer->SetIntegrityLevel(buffer, i::FROZEN, i::kDontThrow);
     if (!result.FromJust()) {
@@ -2430,6 +2428,72 @@ void WebAssemblyMemoryGetBuffer(
   }
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
   return_value.Set(Utils::ToLocal(buffer));
+}
+
+// WebAssembly.Memory.toFixedLengthBuffer -> ArrayBuffer
+void WebAssemblyMemoryToFixedLengthBuffer(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  HandleScope scope(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Memory.buffer");
+  EXTRACT_THIS(receiver, WasmMemoryObject);
+
+  i::Handle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
+  DCHECK(buffer_obj->IsJSArrayBuffer());
+  i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(*buffer_obj),
+                                     i_isolate);
+  if (!buffer->is_resizable()) {
+    // Return the buffer if not resizable.
+    v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+    return_value.Set(Utils::ToLocal(buffer));
+    return;
+  }
+  // Create new fixed length ArrayBuffer, update the
+  // instances with the new buffer, and detach the old buffer.
+  i::MaybeHandle<i::JSArrayBuffer> maybe_buffer =
+      receiver->AddNewFixedLengthBuffer(i_isolate);
+  i::Handle<i::JSArrayBuffer> new_buffer;
+  if (!maybe_buffer.ToHandle(&new_buffer)) {
+    thrower.TypeError(
+        "This wasm buffer cannot be detached, toFixedLengthBuffer failed.");
+    return;
+  }
+  v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+  return_value.Set(Utils::ToLocal(new_buffer));
+}
+
+// WebAssembly.Memory.toResizableBuffer -> ArrayBuffer
+void WebAssemblyMemoryToResizeableBuffer(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  HandleScope scope(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Memory.buffer");
+  EXTRACT_THIS(receiver, WasmMemoryObject);
+
+  i::Handle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
+  DCHECK(buffer_obj->IsJSArrayBuffer());
+  i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(*buffer_obj),
+                                     i_isolate);
+  if (buffer->is_resizable()) {
+    // Return the buffer if not resizable.
+    v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+    return_value.Set(Utils::ToLocal(buffer));
+    return;
+  }
+  // Create new fixed length ArrayBuffer if it is resizable, update the
+  // instances with the new buffer, and detach the old buffer.
+  i::MaybeHandle<i::JSArrayBuffer> maybe_buffer =
+      receiver->AddNewResizableBuffer(i_isolate);
+  i::Handle<i::JSArrayBuffer> new_buffer;
+  if (!maybe_buffer.ToHandle(&new_buffer)) {
+    thrower.TypeError(
+        "This wasm buffer cannot be detached, toResizableBuffer failed.");
+    return;
+  }
+  v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+  return_value.Set(Utils::ToLocal(new_buffer));
 }
 
 // WebAssembly.Memory.type() -> MemoryType
@@ -3103,6 +3167,12 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   if (enabled_features.has_type_reflection()) {
     InstallFunc(isolate, memory_proto, "type", WebAssemblyMemoryType, 0, false,
                 NONE, SideEffectType::kHasNoSideEffect);
+  }
+  if (FLAG_wasm_rab_integration) {
+    InstallFunc(isolate, memory_proto, "toFixedLengthBuffer",
+                WebAssemblyMemoryToFixedLengthBuffer, 1);
+    InstallFunc(isolate, memory_proto, "toResizableBuffer",
+                WebAssemblyMemoryToResizeableBuffer, 1);
   }
 
   // Setup Global

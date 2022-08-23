@@ -274,6 +274,9 @@ class WasmMemoryObject
 
   void update_instances(Isolate* isolate, Handle<JSArrayBuffer> buffer);
 
+  MaybeHandle<JSArrayBuffer> AddNewFixedLengthBuffer(Isolate* isolate);
+  MaybeHandle<JSArrayBuffer> AddNewResizableBuffer(Isolate* isolate);
+
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*, Handle<WasmMemoryObject>,
                                         uint32_t pages);
 

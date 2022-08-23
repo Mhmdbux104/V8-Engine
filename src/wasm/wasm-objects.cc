@@ -1045,6 +1045,42 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   return static_cast<int32_t>(old_pages);  // success
 }
 
+MaybeHandle<JSArrayBuffer> WasmMemoryObject::AddNewFixedLengthBuffer(
+    Isolate* isolate) {
+  TRACE_EVENT0("v8.wasm", "wasm.AddNewResizableBuffer");
+  // Any buffer used as an asmjs memory cannot be detached, and
+  // therefore not supported in this method.
+  Handle<JSArrayBuffer> old_buffer(array_buffer(), isolate);
+  if (old_buffer->is_asmjs_memory()) return {};
+  if (old_buffer->is_shared()) return {};
+
+  std::shared_ptr<BackingStore> backing_store = old_buffer->GetBackingStore();
+  if (!backing_store) return {};
+  Handle<JSArrayBuffer> new_buffer =
+      isolate->factory()->NewJSArrayBuffer(std::move(backing_store));
+  update_instances(isolate, new_buffer);
+  old_buffer->Detach(true);
+  return new_buffer;
+}
+
+MaybeHandle<JSArrayBuffer> WasmMemoryObject::AddNewResizableBuffer(
+    Isolate* isolate) {
+  TRACE_EVENT0("v8.wasm", "wasm.AddNewResizableBuffer");
+  // Any buffer used as an asmjs memory cannot be detached, and
+  // therefore this memory cannot be grown.
+  Handle<JSArrayBuffer> old_buffer(array_buffer(), isolate);
+  if (old_buffer->is_asmjs_memory()) return {};
+  if (old_buffer->is_shared()) return {};
+
+  std::shared_ptr<BackingStore> backing_store = old_buffer->GetBackingStore();
+  if (!backing_store) return {};
+  Handle<JSArrayBuffer> new_buffer =
+      isolate->factory()->NewJSArrayBuffer(std::move(backing_store));
+  update_instances(isolate, new_buffer);
+  old_buffer->Detach(true);
+  return new_buffer;
+}
+
 // static
 MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
     Isolate* isolate, Handle<WasmInstanceObject> instance,
