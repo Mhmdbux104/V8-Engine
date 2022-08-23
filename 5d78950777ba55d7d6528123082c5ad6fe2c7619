@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249a0afd_07e780e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T09:39:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5d78950777ba55d7d6528123082c5ad6fe2c7619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf27af9_1e9bff34",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T09:39:59Z",
+      "side": 1,
+      "message": "The TODO seems a bit misplaced here.",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 18
+      },
+      "revId": "5d78950777ba55d7d6528123082c5ad6fe2c7619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfef115d_dd76bcac",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T09:39:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 160,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 18
+      },
+      "revId": "5d78950777ba55d7d6528123082c5ad6fe2c7619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ef862c_5b8c15b6",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T09:39:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "5d78950777ba55d7d6528123082c5ad6fe2c7619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6796d8f6_f702a2d3",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T09:39:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "5d78950777ba55d7d6528123082c5ad6fe2c7619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
