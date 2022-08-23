@@ -5,6 +5,7 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/concurrent-marking.h"
@@ -275,6 +276,7 @@ void IncrementalMarking::MarkRoots() {
 void IncrementalMarking::MarkRootsForTesting() { MarkRoots(); }
 
 void IncrementalMarking::StartMarkingMajor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMajor>\n");
   if (heap_->isolate()->serializer_enabled()) {
     // Black allocation currently starts when we start incremental marking,
     // but we cannot enable black allocation while deserializing. Hence, we
@@ -329,7 +331,7 @@ void IncrementalMarking::StartMarkingMajor() {
   }
 
   if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
-    heap_->concurrent_marking()->ScheduleJob();
+    heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
   // Ready to start incremental marking.
@@ -346,9 +348,11 @@ void IncrementalMarking::StartMarkingMajor() {
   }
 
   heap_->InvokeIncrementalMarkingEpilogueCallbacks();
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMajor>\n");
 }
 
 void IncrementalMarking::StartMarkingMinor() {
+  fprintf(stderr, "<IncrementalMarking::StartMarkingMinor>\n");
   // Removed serializer_enabled() check because we don't do black allocation.
 
   if (FLAG_trace_incremental_marking) {
@@ -363,7 +367,7 @@ void IncrementalMarking::StartMarkingMinor() {
   is_marking_ = true;
   heap_->SetIsMarkingFlag(true);
 
-  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::MINOR);
+  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::kMinor);
   GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   {
@@ -373,12 +377,17 @@ void IncrementalMarking::StartMarkingMinor() {
 
   local_marking_worklists()->Publish();
 
-  // TODO(v8:13012): Schedule concurrent marking.
+  if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
+    heap_->concurrent_marking()->ScheduleJob(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+  }
 
   if (FLAG_trace_incremental_marking) {
     heap()->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] (MinorMC) Running\n");
   }
+
+  fprintf(stderr, "</IncrementalMarking::StartMarkingMinor>\n");
 }
 
 void IncrementalMarking::StartBlackAllocation() {
@@ -887,6 +896,7 @@ size_t IncrementalMarking::ComputeStepSizeInBytes(StepOrigin step_origin) {
 void IncrementalMarking::Step(double max_step_size_in_ms,
                               StepOrigin step_origin) {
   DCHECK(IsRunning());
+  DCHECK(!is_minor());  // SimulateIncrementalMarking calls Step directly.
   double start = heap_->MonotonicallyIncreasingTimeInMs();
 
   size_t bytes_to_process = 0;
@@ -954,6 +964,8 @@ void IncrementalMarking::Step(double max_step_size_in_ms,
 
   if (FLAG_concurrent_marking) {
     local_marking_worklists()->ShareWork();
+    DCHECK(heap_->concurrent_marking()->garbage_collector() ==
+           GarbageCollector::MARK_COMPACTOR);
     heap_->concurrent_marking()->RescheduleJobIfNeeded();
   }
 
