@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d68918b_fd06b8ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T14:54:59Z",
+      "side": 1,
+      "message": "lgtm with nits from my side, adding Jakob as a snapshot owner",
+      "revId": "40f4fae9e5818060493b57ef8cfd08ed8a1cf3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70001fb6_78428e15",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T14:54:59Z",
+      "side": 1,
+      "message": "Nit: you could store this to a local variable.",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "40f4fae9e5818060493b57ef8cfd08ed8a1cf3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226287fa_2949050e",
@@ -14,6 +54,24 @@
       "writtenOn": "2022-08-23T14:18:13Z",
       "side": 1,
       "message": "This code was setting the `DeoptimizedCodeListHead` to the `optimized_code_list_` and vice versa. I assume that wasn\u0027t the intention?",
+      "revId": "40f4fae9e5818060493b57ef8cfd08ed8a1cf3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823982ba_5a96387a",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T14:54:59Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "226287fa_2949050e",
       "revId": "40f4fae9e5818060493b57ef8cfd08ed8a1cf3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
