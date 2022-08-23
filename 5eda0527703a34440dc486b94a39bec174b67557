@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "5eda0527703a34440dc486b94a39bec174b67557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834f7f4b_03f91a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T07:20:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5eda0527703a34440dc486b94a39bec174b67557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38219916_05f52a5e",
+        "filename": "src/heap/incremental-marking-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T07:20:51Z",
+      "side": 1,
+      "message": "Since you are here? Should we set Heap as dependency in the ctor?",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "5eda0527703a34440dc486b94a39bec174b67557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f570672_1a808646",
+        "filename": "src/heap/incremental-marking-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T07:20:51Z",
+      "side": 1,
+      "message": "Can we remove the getter/setter and just use the bool? It\u0027s all internal uses, no?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "5eda0527703a34440dc486b94a39bec174b67557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
