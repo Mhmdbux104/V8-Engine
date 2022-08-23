@@ -549,7 +549,8 @@ void CppHeap::DetachIsolate() {
 namespace {
 
 bool IsMemoryReducingGC(CppHeap::GarbageCollectionFlags flags) {
-  return flags & CppHeap::GarbageCollectionFlagValues::kReduceMemory;
+  return true;
+  //return flags & CppHeap::GarbageCollectionFlagValues::kReduceMemory;
 }
 
 bool IsForceGC(CppHeap::GarbageCollectionFlags flags) {
