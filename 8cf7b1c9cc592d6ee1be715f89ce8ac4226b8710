@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35553fc_86f51dcd",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-23T14:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f459d82_c979aa36",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 29
+      },
+      "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b37c3397_a27b7d80",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-23T14:19:41Z",
       "side": 1,
       "message": "Since the result length computation is a bit nontrivial, let\u0027s add\n```\nDCHECK_GE(result.length(), bigint::DivideResultLength(GetDigits(x), GetDigits(y)));\n```\nhere. (It\u0027ll also be checked implicitly in the `Divide` call below, but in this case an explicit check seems nice to have.)",
+      "range": {
+        "startLine": 1654,
+        "startChar": 16,
+        "endLine": 1654,
+        "endChar": 22
+      },
+      "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0e2b5e_9a5780e1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-08-23T14:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b37c3397_a27b7d80",
       "range": {
         "startLine": 1654,
         "startChar": 16,
