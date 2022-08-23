@@ -610,9 +610,8 @@ bool SetFunctionBreakpoint(v8::Local<v8::Function> function,
 
 v8::Platform* GetCurrentPlatform();
 
-void ForceGarbageCollection(
-    v8::Isolate* isolate,
-    v8::EmbedderHeapTracer::EmbedderStackState embedder_stack_state);
+void ForceGarbageCollection(v8::Isolate* isolate,
+                            cppgc::EmbedderStackState embedder_stack_state);
 
 class V8_NODISCARD PostponeInterruptsScope {
  public:

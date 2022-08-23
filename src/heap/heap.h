@@ -14,6 +14,7 @@
 
 // Clients of this interface shouldn't depend on lots of heap internals.
 // Do not include anything from src/heap here!
+#include "include/cppgc/common.h"
 #include "include/v8-callbacks.h"
 #include "include/v8-embedder-heap.h"
 #include "include/v8-internal.h"
@@ -1185,12 +1186,15 @@ class Heap {
     return local_embedder_heap_tracer_.get();
   }
 
+  START_ALLOW_USE_DEPRECATED()
+
   V8_EXPORT_PRIVATE void SetEmbedderHeapTracer(EmbedderHeapTracer* tracer);
   EmbedderHeapTracer* GetEmbedderHeapTracer() const;
+  EmbedderHeapTracer::TraceFlags flags_for_embedder_tracer() const;
+
+  END_ALLOW_USE_DEPRECATED()
 
   void RegisterExternallyReferencedObject(Address* location);
-
-  EmbedderHeapTracer::TraceFlags flags_for_embedder_tracer() const;
 
   // ===========================================================================
   // Unified heap (C++) support. ===============================================
@@ -2877,18 +2881,18 @@ class V8_EXPORT_PRIVATE V8_NODISCARD EmbedderStackStateScope final {
   // Only used for testing where the Origin is always an explicit invocation.
   static EmbedderStackStateScope ExplicitScopeForTesting(
       LocalEmbedderHeapTracer* local_tracer,
-      EmbedderHeapTracer::EmbedderStackState stack_state);
+      cppgc::EmbedderStackState stack_state);
 
   EmbedderStackStateScope(Heap* heap, Origin origin,
-                          EmbedderHeapTracer::EmbedderStackState stack_state);
+                          cppgc::EmbedderStackState stack_state);
   ~EmbedderStackStateScope();
 
  private:
   EmbedderStackStateScope(LocalEmbedderHeapTracer* local_tracer,
-                          EmbedderHeapTracer::EmbedderStackState stack_state);
+                          cppgc::EmbedderStackState stack_state);
 
   LocalEmbedderHeapTracer* const local_tracer_;
-  const EmbedderHeapTracer::EmbedderStackState old_stack_state_;
+  const cppgc::EmbedderStackState old_stack_state_;
 };
 
 class V8_NODISCARD CppClassNamesAsHeapObjectNameScope final {

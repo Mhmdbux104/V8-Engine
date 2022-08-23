@@ -21,7 +21,7 @@ namespace internal {
 class IncrementalMarkingJob::Task : public CancelableTask {
  public:
   Task(Isolate* isolate, IncrementalMarkingJob* job,
-       EmbedderHeapTracer::EmbedderStackState stack_state, TaskType task_type)
+       cppgc::EmbedderStackState stack_state, TaskType task_type)
       : CancelableTask(isolate),
         isolate_(isolate),
         job_(job),
@@ -36,7 +36,7 @@ class IncrementalMarkingJob::Task : public CancelableTask {
  private:
   Isolate* const isolate_;
   IncrementalMarkingJob* const job_;
-  const EmbedderHeapTracer::EmbedderStackState stack_state_;
+  const cppgc::EmbedderStackState stack_state_;
   const TaskType task_type_;
 };
 
@@ -57,10 +57,10 @@ void IncrementalMarkingJob::ScheduleTask(Heap* heap, TaskType task_type) {
   SetTaskPending(task_type, true);
   auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
 
-  const EmbedderHeapTracer::EmbedderStackState stack_state =
+  const auto stack_state =
       taskrunner->NonNestableTasksEnabled()
-          ? EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers
-          : EmbedderHeapTracer::EmbedderStackState::kMayContainHeapPointers;
+          ? cppgc::EmbedderStackState::kNoHeapPointers
+          : cppgc::EmbedderStackState::kMayContainHeapPointers;
 
   auto task =
       std::make_unique<Task>(heap->isolate(), this, stack_state, task_type);
