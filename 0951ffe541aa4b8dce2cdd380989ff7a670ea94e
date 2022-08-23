@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb75434_81108054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-23T20:51:31Z",
+      "side": 1,
+      "message": "syg@ Adam is OOO so could you review this last function for Temporal. Adam previously asked me to hold the review because the spec text is way too vague w/o details. I just work with the Temporal champions to update the spec and it should be very clear how the c++ code map to that now in https://tc39.es/proposal-temporal/#sec-temporal-toisoweekofyear",
+      "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
