@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a6b328_b0959962",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715fb89a_c3e61cd9",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1a98a97_3a3b10bc",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-23T16:57:06Z",
       "side": 1,
       "message": "I\u0027d inline the bool below (L1577) and avoid the function",
+      "range": {
+        "startLine": 1572,
+        "startChar": 11,
+        "endLine": 1572,
+        "endChar": 40
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b691315_e17dca14",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a98a97_3a3b10bc",
       "range": {
         "startLine": 1572,
         "startChar": 11,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf9e17d_9f457cdb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d4c887_76ba9e35",
+      "range": {
+        "startLine": 1577,
+        "startChar": 34,
+        "endLine": 1577,
+        "endChar": 58
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2540b14_a34b58ef",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-08-23T16:57:06Z",
       "side": 1,
       "message": "We may have regular invocations of `CollectGarbage(NEW_SPACE, kFinalizeMinorMC)` as well? The reason string only works for the case where we have to finalize before doing a full GC.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 4,
+        "endLine": 1809,
+        "endChar": 20
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932c2a4d_5630af26",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Good point. I think at this position, there should always be a full GC following, but in general we could also finalize MinorMC in isolation. I\u0027ll update the strings.",
+      "parentUuid": "e2540b14_a34b58ef",
       "range": {
         "startLine": 1809,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d689f1_34d2d8ae",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2ffbfe_87c2f238",
+      "range": {
+        "startLine": 4406,
+        "startChar": 6,
+        "endLine": 4406,
+        "endChar": 12
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ffbc1b1_f2f6e4ca",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-08-23T16:57:06Z",
       "side": 1,
       "message": "const",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c42055_63767b5b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffbc1b1_f2f6e4ca",
       "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c03d210_b3a8e6cb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb4bc74_48cd668b",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c08849fa_9e7c09fb",
@@ -157,6 +307,30 @@
       "writtenOn": "2022-08-23T16:57:06Z",
       "side": 1,
       "message": "Let\u0027s make the state protected and refer to it from the derived classes directly where possible.",
+      "range": {
+        "startLine": 370,
+        "startChar": 1,
+        "endLine": 370,
+        "endChar": 8
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929354a0_a11a1cb0",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c08849fa_9e7c09fb",
       "range": {
         "startLine": 370,
         "startChar": 1,

@@ -22,6 +22,30 @@
       },
       "revId": "655866de4525f9c91f9c7773525b225acb68ec0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3dc999_b0900015",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-23T19:18:42Z",
+      "side": 0,
+      "message": "I think we want to have a notion of IsMarkingIncrementally in the collectors, and then this becomes redundant. See also this comment: https://chromium-review.googlesource.com/c/v8/v8/+/3824339/12..39/src/heap/mark-compact.cc#b2656",
+      "parentUuid": "817bc2ad_1fc8a6ed",
+      "range": {
+        "startLine": 2724,
+        "startChar": 7,
+        "endLine": 2724,
+        "endChar": 31
+      },
+      "revId": "655866de4525f9c91f9c7773525b225acb68ec0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
