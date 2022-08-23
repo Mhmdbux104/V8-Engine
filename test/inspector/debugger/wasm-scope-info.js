@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-type-reflection
+// Flags: --experimental-wasm-type-reflection --experimental-wasm-gc
 
 utils.load('test/inspector/wasm-inspector-test.js');
 
@@ -64,6 +64,8 @@ async function printPauseLocationsAndContinue(msg) {
 
 async function instantiateWasm() {
   var builder = new WasmModuleBuilder();
+  let struct_type = builder.addStruct([makeField(kWasmI32, false)]);
+  let array_type = builder.addArray(kWasmI32);
   // Add a global, memory and exports to populate the module scope.
   builder.addGlobal(kWasmI32, true).exportAs('exported_global');
   builder.addMemory(1,1).exportMemoryAs('exported_memory');
@@ -86,6 +88,8 @@ async function instantiateWasm() {
       .addLocals(kWasmI32, 1, ['i32_local'])
       .addLocals(kWasmF32, 4, ['f32_local', '0', '0'])
       .addLocals(kWasmS128, 1, ['v128_local'])
+      .addLocals(kWasmAnyRef, 1, ['anyref_local'])
+      .addLocals(kWasmAnyRef, 1, ['anyref_local2'])
       .addBody([
         // Load a parameter and a constant onto the operand stack.
         kExprLocalGet, 0, kExprI32Const, 3,
@@ -93,6 +97,14 @@ async function instantiateWasm() {
         kExprI32Const, 23,
         kSimdPrefix, kExprI32x4Splat,
         kExprLocalSet, 6,
+        // set local anyref_local to new struct
+        ...wasmI32Const(12),
+        kGCPrefix, kExprStructNew, struct_type,
+        kExprLocalSet, 7,
+        // set local anyref_local2 to new array
+        ...wasmI32Const(21),
+        kGCPrefix, kExprArrayNewFixedStatic, array_type, 1,
+        kExprLocalSet, 8,
         // Set local 2 to 7.2.
         ...wasmF32Const(7.2), kExprLocalSet, 2,
         // Call function 'C', forwarding param 0.
