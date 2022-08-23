@@ -22,18 +22,19 @@ void HeapInternalsBase::SimulateIncrementalMarking(Heap* heap,
     collector->EnsureSweepingCompleted(
         MarkCompactCollector::SweepingForcedFinalizationMode::kV8Only);
   }
-  CHECK(marking->IsMarking() || marking->IsStopped() || marking->IsComplete());
+  CHECK(marking->IsMarking() || marking->IsStopped() ||
+        marking->IsMarkingComplete());
   if (marking->IsStopped()) {
     heap->StartIncrementalMarking(i::Heap::kNoGCFlags,
                                   i::GarbageCollectionReason::kTesting);
   }
-  CHECK(marking->IsMarking() || marking->IsComplete());
+  CHECK(marking->IsMarking() || marking->IsMarkingComplete());
   if (!force_completion) return;
 
-  while (!marking->IsComplete()) {
+  while (!marking->IsMarkingComplete()) {
     marking->AdvanceForTesting(kStepSizeInMs);
   }
-  CHECK(marking->IsComplete());
+  CHECK(marking->IsMarkingComplete());
 }
 
 void HeapInternalsBase::SimulateFullSpace(
