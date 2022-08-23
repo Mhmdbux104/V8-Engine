@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715fb89a_c3e61cd9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "final",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a98a97_3a3b10bc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "I\u0027d inline the bool below (L1577) and avoid the function",
+      "range": {
+        "startLine": 1572,
+        "startChar": 11,
+        "endLine": 1572,
+        "endChar": 40
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d4c887_76ba9e35",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "Can we have an implication here that makes `FLAG_concurrent_minor_mc \u003d\u003e FLAG_incremental_marking`? One without the other makes no sense.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 34,
+        "endLine": 1577,
+        "endChar": 58
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2540b14_a34b58ef",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "We may have regular invocations of `CollectGarbage(NEW_SPACE, kFinalizeMinorMC)` as well? The reason string only works for the case where we have to finalize before doing a full GC.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 4,
+        "endLine": 1809,
+        "endChar": 20
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2ffbfe_87c2f238",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "Again: There should be a regular young gen finalization without a follow up major GC?",
+      "range": {
+        "startLine": 4406,
+        "startChar": 6,
+        "endLine": 4406,
+        "endChar": 12
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffbc1b1_f2f6e4ca",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "const",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb4bc74_48cd668b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "const",
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08849fa_9e7c09fb",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "Let\u0027s make the state protected and refer to it from the derived classes directly where possible.",
+      "range": {
+        "startLine": 370,
+        "startChar": 1,
+        "endLine": 370,
+        "endChar": 8
+      },
+      "revId": "2891f6ed8939f0e7c33d616c72845e17bb6873a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

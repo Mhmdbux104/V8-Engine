@@ -68,6 +68,24 @@
       "message": "Nit: Since you are already here: Does it make sense to remove that #if and just add `USE(this)`? Maybe a question for when Michael is reviewing this.",
       "revId": "1a16424d98ecd11a4c6db10c3cf08a4b1803b8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfba3a92_cb9c00cc",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-23T16:57:06Z",
+      "side": 1,
+      "message": "I would use `USE(this)` indeed.",
+      "parentUuid": "d21dea25_a75c0f8d",
+      "revId": "1a16424d98ecd11a4c6db10c3cf08a4b1803b8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
