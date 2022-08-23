@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "168f5e44_05c92165",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T13:13:06Z",
+      "side": 1,
+      "message": "Here and elsewhere: this should be surrounded by\n #if V8_HAS_PKU_JIT_WRITE_PROTECT",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cd30bd0_3e57583f",
         "filename": "src/init/v8.cc",
         "patchSetId": 19

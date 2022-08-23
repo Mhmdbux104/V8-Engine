@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c68b7b3_0e58160a",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T13:13:06Z",
+      "side": 1,
+      "message": "Please don\u0027t resolve the comments that you didn\u0027t address in the uploaded patch sets. Just let them be around as reminders.",
+      "parentUuid": "fc32ff87_ad54b7d0",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 59
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f13f5a00_08f4541f",
         "filename": "src/common/code-memory-access-inl.h",
         "patchSetId": 17
@@ -230,6 +254,24 @@
       "side": 1,
       "message": "You said we should  import `unconditional PKU permission initialization into all task implementations that modify code pages`, IIUC, shall we remove this `if` check?",
       "parentUuid": "27b403cf_2547a84a",
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd12fdd_8d376555",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T13:13:06Z",
+      "side": 1,
+      "message": "Right...\nPlease add a \n  // TODO(v8:13023): consider initializing the permissions only once per thread if the SetPermissionsForKey() call is too heavy.",
+      "parentUuid": "b9539676_413fc064",
       "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
