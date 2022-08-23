@@ -773,9 +773,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void FloatMinMaxHelper(FPURegister dst, FPURegister src1, FPURegister src2,
                          MaxMinKind kind);
 
-  bool IsDoubleZeroRegSet() { return has_double_zero_reg_set_; }
-  bool IsSingleZeroRegSet() { return has_single_zero_reg_set_; }
-
   inline void Move(Register dst, Smi smi) { li(dst, Operand(smi)); }
 
   inline void Move(Register dst, Register src) {
@@ -1140,9 +1137,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   inline int32_t GetOffset(int32_t offset, Label* L, OffsetSize bits);
 
  private:
-  bool has_double_zero_reg_set_ = false;
-  bool has_single_zero_reg_set_ = false;
-
   // Performs a truncating conversion of a floating point number as used by
   // the JS bitwise operations. See ECMA-262 9.5: ToInt32. Goes to 'done' if it
   // succeeds, otherwise falls through if result is saturated. On return

@@ -928,6 +928,12 @@
 'wasm/compare-exchange64-stress':[SKIP],
 }], # 'arch == riscv32'
 
+['arch != riscv64 and arch != riscv32', {
+  # Only RISCV implementation pre-allocates registers for both single and double
+  # precision zero.
+  'canonicalize-nan': [SKIP],
+}], # 'arch != riscv64 and arch != riscv32'
+
 ##############################################################################
 ['system == macos', {
   # TODO(machenbach): These tests are x25 slower on 4-core Mac Minis. They can

@@ -79,7 +79,7 @@ class RiscvOperandConverter final : public InstructionOperandConverter {
   }
 
   DoubleRegister InputOrZeroSingleRegister(size_t index) {
-    if (instr_->InputAt(index)->IsImmediate()) return kDoubleRegZero;
+    if (instr_->InputAt(index)->IsImmediate()) return kSingleRegZero;
 
     return InputSingleRegister(index);
   }
@@ -1258,11 +1258,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       bool predicate;
       FPUCondition cc =
           FlagsConditionToConditionCmpFPU(&predicate, instr->flags_condition());
-
-      if ((left == kDoubleRegZero || right == kDoubleRegZero) &&
-          !__ IsSingleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0f);
-      }
       // compare result set to kScratchReg
       __ CompareF32(kScratchReg, cc, left, right);
     } break;
@@ -1321,10 +1316,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       bool predicate;
       FPUCondition cc =
           FlagsConditionToConditionCmpFPU(&predicate, instr->flags_condition());
-      if ((left == kDoubleRegZero || right == kDoubleRegZero) &&
-          !__ IsDoubleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0);
-      }
       // compare result set to kScratchReg
       __ CompareF64(kScratchReg, cc, left, right);
     } break;
@@ -1776,9 +1767,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       MemOperand operand = i.MemoryOperand(&index);
       FPURegister ft = i.InputOrZeroSingleRegister(index);
-      if (ft == kDoubleRegZero && !__ IsSingleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0f);
-      }
       __ StoreFloat(ft, operand);
       break;
     }
@@ -1786,9 +1774,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       MemOperand operand = i.MemoryOperand(&index);
       FPURegister ft = i.InputOrZeroSingleRegister(index);
-      if (ft == kDoubleRegZero && !__ IsSingleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0f);
-      }
       __ UStoreFloat(ft, operand, kScratchReg);
       break;
     }
@@ -1800,17 +1785,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kRiscvStoreDouble: {
       FPURegister ft = i.InputOrZeroDoubleRegister(2);
-      if (ft == kDoubleRegZero && !__ IsDoubleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0);
-      }
       __ StoreDouble(ft, i.MemoryOperand());
       break;
     }
     case kRiscvUStoreDouble: {
       FPURegister ft = i.InputOrZeroDoubleRegister(2);
-      if (ft == kDoubleRegZero && !__ IsDoubleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0);
-      }
       __ UStoreDouble(ft, i.MemoryOperand(), kScratchReg);
       break;
     }
@@ -4058,17 +4037,6 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
     return;
   } else if (instr->arch_opcode() == kRiscvCmpD ||
              instr->arch_opcode() == kRiscvCmpS) {
-    FPURegister left = i.InputOrZeroDoubleRegister(0);
-    FPURegister right = i.InputOrZeroDoubleRegister(1);
-    if ((instr->arch_opcode() == kRiscvCmpD) &&
-        (left == kDoubleRegZero || right == kDoubleRegZero) &&
-        !__ IsDoubleZeroRegSet()) {
-      __ LoadFPRImmediate(kDoubleRegZero, 0.0);
-    } else if ((instr->arch_opcode() == kRiscvCmpS) &&
-               (left == kDoubleRegZero || right == kDoubleRegZero) &&
-               !__ IsSingleZeroRegSet()) {
-      __ LoadFPRImmediate(kDoubleRegZero, 0.0f);
-    }
     bool predicate;
     FlagsConditionToConditionCmpFPU(&predicate, condition);
     // RISCV compare returns 0 or 1, do nothing when predicate; otherwise

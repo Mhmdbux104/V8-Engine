@@ -3353,81 +3353,57 @@ void TurboAssembler::InsertLowWordF64(FPURegister dst, Register src_low) {
 
 void TurboAssembler::LoadFPRImmediate(FPURegister dst, uint32_t src) {
   ASM_CODE_COMMENT(this);
-  // Handle special values first.
-  if (src == base::bit_cast<uint32_t>(0.0f) && has_single_zero_reg_set_) {
-    if (dst != kDoubleRegZero) fmv_s(dst, kDoubleRegZero);
-  } else if (src == base::bit_cast<uint32_t>(-0.0f) &&
-             has_single_zero_reg_set_) {
-    Neg_s(dst, kDoubleRegZero);
+  if (dst == kSingleRegZero) {
+    DCHECK(src == base::bit_cast<uint32_t>(0.0f));
+    fcvt_s_w(dst, zero_reg);
   } else {
-    if (dst == kDoubleRegZero) {
-      DCHECK(src == base::bit_cast<uint32_t>(0.0f));
-      fcvt_s_w(dst, zero_reg);
-      has_single_zero_reg_set_ = true;
-      has_double_zero_reg_set_ = false;
+    // Handle special values first.
+    if (src == base::bit_cast<uint32_t>(0.0f)) {
+      fmv_s(dst, kSingleRegZero);
+    } else if (src == base::bit_cast<uint32_t>(-0.0f)) {
+      Neg_s(dst, kSingleRegZero);
     } else {
-      if (src == base::bit_cast<uint32_t>(0.0f)) {
-        fcvt_s_w(dst, zero_reg);
-      } else {
-        UseScratchRegisterScope temps(this);
-        Register scratch = temps.Acquire();
-        li(scratch, Operand(static_cast<int32_t>(src)));
-        fmv_w_x(dst, scratch);
-      }
+      UseScratchRegisterScope temps(this);
+      Register scratch = temps.Acquire();
+      li(scratch, Operand(static_cast<int32_t>(src)));
+      fmv_w_x(dst, scratch);
     }
   }
 }
 
 void TurboAssembler::LoadFPRImmediate(FPURegister dst, uint64_t src) {
   ASM_CODE_COMMENT(this);
-  // Handle special values first.
-  if (src == base::bit_cast<uint64_t>(0.0) && has_double_zero_reg_set_) {
-    if (dst != kDoubleRegZero) fmv_d(dst, kDoubleRegZero);
-  } else if (src == base::bit_cast<uint64_t>(-0.0) &&
-             has_double_zero_reg_set_) {
-    Neg_d(dst, kDoubleRegZero);
-  } else {
+  if (dst == kDoubleRegZero) {
+    DCHECK(src == base::bit_cast<uint64_t>(0.0));
 #if V8_TARGET_ARCH_RISCV64
-    if (dst == kDoubleRegZero) {
-      DCHECK(src == base::bit_cast<uint64_t>(0.0));
-      fcvt_d_l(dst, zero_reg);
-      has_double_zero_reg_set_ = true;
-      has_single_zero_reg_set_ = false;
+    fcvt_d_l(dst, zero_reg);
+#elif V8_TARGET_ARCH_RISCV32
+    fcvt_d_w(dst, zero_reg);
+#endif
+  } else {
+    // Handle special values first.
+    if (src == base::bit_cast<uint64_t>(0.0)) {
+      fmv_d(dst, kDoubleRegZero);
+    } else if (src == base::bit_cast<uint64_t>(-0.0)) {
+      Neg_d(dst, kDoubleRegZero);
     } else {
       UseScratchRegisterScope temps(this);
       Register scratch = temps.Acquire();
-      if (src == base::bit_cast<uint64_t>(0.0)) {
-        fcvt_d_l(dst, zero_reg);
-      } else {
-        li(scratch, Operand(src));
-        fmv_d_x(dst, scratch);
-      }
-    }
+#if V8_TARGET_ARCH_RISCV64
+      li(scratch, Operand(src));
+      fmv_d_x(dst, scratch);
 #elif V8_TARGET_ARCH_RISCV32
-    if (dst == kDoubleRegZero) {
-      DCHECK(src == base::bit_cast<uint64_t>(0.0));
-      fcvt_d_w(dst, zero_reg);
-      has_double_zero_reg_set_ = true;
-      has_single_zero_reg_set_ = false;
-    } else {
-      // Todo: need to clear the stack content?
-      if (src == base::bit_cast<uint64_t>(0.0)) {
-        fcvt_d_w(dst, zero_reg);
-      } else {
-        UseScratchRegisterScope temps(this);
-        Register scratch = temps.Acquire();
-        uint32_t low_32 = src & 0xffffffffull;
-        uint32_t up_32 = src >> 32;
-        AddWord(sp, sp, Operand(-8));
-        li(scratch, Operand(static_cast<int32_t>(low_32)));
-        Sw(scratch, MemOperand(sp, 0));
-        li(scratch, Operand(static_cast<int32_t>(up_32)));
-        Sw(scratch, MemOperand(sp, 4));
-        LoadDouble(dst, MemOperand(sp, 0));
-        AddWord(sp, sp, Operand(8));
-      }
-    }
+      uint32_t low_32 = src & 0xffffffffull;
+      uint32_t up_32 = src >> 32;
+      AddWord(sp, sp, Operand(-8));
+      li(scratch, Operand(static_cast<int32_t>(low_32)));
+      Sw(scratch, MemOperand(sp, 0));
+      li(scratch, Operand(static_cast<int32_t>(up_32)));
+      Sw(scratch, MemOperand(sp, 4));
+      LoadDouble(dst, MemOperand(sp, 0));
+      AddWord(sp, sp, Operand(8));
 #endif
+    }
   }
 }
 
@@ -4678,12 +4654,7 @@ void TurboAssembler::FPUCanonicalizeNaN(const DoubleRegister dst,
   // Subtracting 0.0 preserves all inputs except for signalling NaNs, which
   // become quiet NaNs. We use fsub rather than fadd because fsub preserves -0.0
   // inputs: -0.0 + 0.0 = 0.0, but -0.0 - 0.0 = -0.0.
-  if (IsDoubleZeroRegSet()) {
-    fsub_d(dst, src, kDoubleRegZero);
-  } else {
-    LoadFPRImmediate(kDoubleRegZero, 0.0);
-    fsub_d(dst, src, kDoubleRegZero);
-  }
+  fsub_d(dst, src, kDoubleRegZero);
 }
 
 void TurboAssembler::MovFromFloatResult(const DoubleRegister dst) {
