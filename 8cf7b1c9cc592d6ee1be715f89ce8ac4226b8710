@@ -16,6 +16,69 @@
       "message": "Please take a look",
       "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e06f361_9a415783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-23T14:19:41Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f459d82_c979aa36",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-23T14:19:41Z",
+      "side": 1,
+      "message": "This is only needed because of the assumption in line 302; the actual result will never be bigger than `x`, and the pessimistic allocation can only fail when `ylength \u003d\u003d 1`, in which case the extra scratch digit won\u0027t be needed.\n\nI would be fine fine with keeping this for now for simplicity, but seeing the rest of the CL it doesn\u0027t actually make things simpler. So I would suggest to fix the result length computation here, and drop all the BigIntTooBig handling elsewhere. Something like the following should do it:\n```\n  const resultLength \u003d xlength - ylength + 1;\n  // This implies a *very* conservative estimate that kBarrettThreshold \u003e 10.\n  if (ylength \u003e 10) resultLength++;\n  const result \u003d AllocateEmptyBigIntNoThrow(resultSign, resultLength);\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 29
+      },
+      "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37c3397_a27b7d80",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-23T14:19:41Z",
+      "side": 1,
+      "message": "Since the result length computation is a bit nontrivial, let\u0027s add\n```\nDCHECK_GE(result.length(), bigint::DivideResultLength(GetDigits(x), GetDigits(y)));\n```\nhere. (It\u0027ll also be checked implicitly in the `Divide` call below, but in this case an explicit check seems nice to have.)",
+      "range": {
+        "startLine": 1654,
+        "startChar": 16,
+        "endLine": 1654,
+        "endChar": 22
+      },
+      "revId": "8cf7b1c9cc592d6ee1be715f89ce8ac4226b8710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
