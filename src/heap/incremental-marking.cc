@@ -373,7 +373,10 @@ void IncrementalMarking::StartMarkingMinor() {
 
   local_marking_worklists()->Publish();
 
-  // TODO(v8:13012): Schedule concurrent marking.
+  if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
+    heap_->concurrent_marking()->ScheduleJob(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+  }
 
   if (FLAG_trace_incremental_marking) {
     heap()->isolate()->PrintWithTimestamp(
@@ -881,6 +884,7 @@ void IncrementalMarking::Step(double max_step_size_in_ms,
   TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_INCREMENTAL,
                  ThreadKind::kMain);
   DCHECK(IsRunning());
+  DCHECK(!is_minor());
   double start = heap_->MonotonicallyIncreasingTimeInMs();
 
   size_t bytes_to_process = 0;
@@ -938,6 +942,8 @@ void IncrementalMarking::Step(double max_step_size_in_ms,
 
   if (FLAG_concurrent_marking) {
     local_marking_worklists()->ShareWork();
+    DCHECK(heap_->concurrent_marking()->garbage_collector() ==
+           GarbageCollector::MARK_COMPACTOR);
     heap_->concurrent_marking()->RescheduleJobIfNeeded();
   }
 
