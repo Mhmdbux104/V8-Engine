@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226287fa_2949050e",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-23T14:18:13Z",
+      "side": 1,
+      "message": "This code was setting the `DeoptimizedCodeListHead` to the `optimized_code_list_` and vice versa. I assume that wasn\u0027t the intention?",
+      "revId": "40f4fae9e5818060493b57ef8cfd08ed8a1cf3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
