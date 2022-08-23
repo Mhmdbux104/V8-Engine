@@ -16,6 +16,41 @@
       "message": "Nice refactoring! LGTM",
       "revId": "9c3ee2bd79579bda47848e1029e90c29229d58e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828111f6_6dfdb6ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-23T08:48:22Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6598f199_3ec0621b",
+      "revId": "9c3ee2bd79579bda47848e1029e90c29229d58e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91656d6a_a6391d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-23T08:48:22Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "9c3ee2bd79579bda47848e1029e90c29229d58e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
