@@ -52,6 +52,24 @@
       "parentUuid": "434adc0d_6a76532a",
       "revId": "9615c01baaf42b668417248798c7ee594aef8e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e84d8e_72bfaf14",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-08-23T00:57:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb466eb5_3ea76418",
+      "revId": "9615c01baaf42b668417248798c7ee594aef8e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
