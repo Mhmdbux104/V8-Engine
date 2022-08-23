@@ -70,6 +70,30 @@
       },
       "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067e8622_b7e2d0bd",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T16:24:03Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s better to avoid pulling permission logic outside of V8 as long as it\u0027s doable.\nWhy/how does it fail in `new InspectorIsolateData`? Do you have a call stack?",
+      "parentUuid": "a8a4781c_19fa30da",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
