@@ -39,6 +39,30 @@
       },
       "revId": "fb5b07b939298812128f59edb996556adff58d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132f62ab_953f4e6f",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-23T14:03:28Z",
+      "side": 1,
+      "message": "Good point, thanks! I brought the `rhs_length` back now.",
+      "parentUuid": "f8161cb8_20dff487",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "fb5b07b939298812128f59edb996556adff58d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
