@@ -16,6 +16,23 @@
       "message": "Hello Leszek, would you please review this change? Thanks!\n\nAlso, I don\u0027t know much about running performance tests before landing, but I\u0027ve seen it done on other CLs; are there any performance suites you\u0027d recommend we run before landing this change?\n\nI\u0027ve also verified that Chromium\u0027s CQ dry run passes with a gin change to enable this feature: https://chromium-review.googlesource.com/c/chromium/src/+/3840309 .",
       "revId": "f49e895ffe3450c728ff20d32021f4d6bd49818f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8fb426_d93efa2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-23T09:18:01Z",
+      "side": 1,
+      "message": "Maybe instead of enabling it by default like this, enabled it behind --future (i.e. add an implication from future to this). We have separate perf bots that run --future and that way can A/B test on bots.",
+      "revId": "f49e895ffe3450c728ff20d32021f4d6bd49818f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
