@@ -3243,18 +3243,7 @@ std::atomic<size_t> Isolate::non_disposed_isolates_;
 #endif  // DEBUG
 
 // static
-Isolate* Isolate::New() { return Isolate::Allocate(false); }
-
-// static
-Isolate* Isolate::NewShared(const v8::Isolate::CreateParams& params) {
-  DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
-  Isolate* isolate = Isolate::Allocate(true);
-  v8::Isolate::Initialize(reinterpret_cast<v8::Isolate*>(isolate), params);
-  return isolate;
-}
-
-// static
-Isolate* Isolate::Allocate(bool is_shared) {
+Isolate* Isolate::New(IsolateSharedMode shared_mode) {
   // v8::V8::Initialize() must be called before creating any isolates.
   DCHECK_NOT_NULL(V8::GetCurrentPlatform());
   // IsolateAllocator allocates the memory for the Isolate object according to
@@ -3263,8 +3252,8 @@ Isolate* Isolate::Allocate(bool is_shared) {
       std::make_unique<IsolateAllocator>();
   // Construct Isolate object in the allocated memory.
   void* isolate_ptr = isolate_allocator->isolate_memory();
-  Isolate* isolate =
-      new (isolate_ptr) Isolate(std::move(isolate_allocator), is_shared);
+  Isolate* isolate = new (isolate_ptr)
+      Isolate(std::move(isolate_allocator), shared_mode == kIsShared);
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
   DCHECK(IsAligned(isolate->isolate_root(), kPtrComprCageBaseAlignment));
   DCHECK_EQ(isolate->isolate_root(), isolate->cage_base());
@@ -3293,6 +3282,8 @@ void Isolate::Delete(Isolate* isolate) {
   SetIsolateThreadLocals(isolate, nullptr);
   isolate->set_thread_id(ThreadId::Current());
 
+  Isolate* maybe_shared_isolate = isolate->shared_isolate_;
+
   isolate->Deinit();
 
 #ifdef DEBUG
@@ -3309,6 +3300,13 @@ void Isolate::Delete(Isolate* isolate) {
 
   // Restore the previous current isolate.
   SetIsolateThreadLocals(saved_isolate, saved_data);
+
+  // If there is a shared isolate and this was the last client of it, also
+  // delete the shared isolate.
+  if (maybe_shared_isolate &&
+      maybe_shared_isolate->global_safepoint()->NoClients()) {
+    Delete(maybe_shared_isolate);
+  }
 }
 
 void Isolate::SetUpFromReadOnlyArtifacts(

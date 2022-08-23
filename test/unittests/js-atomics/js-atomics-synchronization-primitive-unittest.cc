@@ -12,15 +12,16 @@
 namespace v8 {
 namespace internal {
 
-using JSAtomicsMutexTest = TestWithSharedIsolate;
-using JSAtomicsConditionTest = TestWithSharedIsolate;
+using JSAtomicsMutexTest = TestWithNativeContextWithSharedHeap;
+using JSAtomicsConditionTest = TestWithNativeContextWithSharedHeap;
 
 namespace {
 
 class ClientIsolateWithContextWrapper final {
  public:
-  explicit ClientIsolateWithContextWrapper(v8::Isolate* shared_isolate)
-      : client_isolate_wrapper_(kNoCounters, kClientIsolate, shared_isolate),
+  explicit ClientIsolateWithContextWrapper(v8::Isolate* main_isolate)
+      : client_isolate_wrapper_(kNoCounters, kClientIsolateOfSharedHeap,
+                                main_isolate),
         isolate_scope_(client_isolate_wrapper_.isolate()),
         handle_scope_(client_isolate_wrapper_.isolate()),
         context_(v8::Context::New(client_isolate_wrapper_.isolate())),
@@ -52,19 +53,19 @@ class ParkingThread : public v8::base::Thread {
 
 class LockingThread final : public ParkingThread {
  public:
-  LockingThread(v8::Isolate* shared_isolate, Handle<JSAtomicsMutex> mutex,
+  LockingThread(v8::Isolate* main_isolate, Handle<JSAtomicsMutex> mutex,
                 ParkingSemaphore* sema_ready,
                 ParkingSemaphore* sema_execute_start,
                 ParkingSemaphore* sema_execute_complete)
       : ParkingThread(Options("LockingThread")),
-        shared_isolate_(shared_isolate),
+        main_isolate_(main_isolate),
         mutex_(mutex),
         sema_ready_(sema_ready),
         sema_execute_start_(sema_execute_start),
         sema_execute_complete_(sema_execute_complete) {}
 
   void Run() override {
-    ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate_);
+    ClientIsolateWithContextWrapper client_isolate_wrapper(main_isolate_);
     Isolate* isolate = client_isolate_wrapper.isolate();
 
     sema_ready_->Signal();
@@ -81,7 +82,7 @@ class LockingThread final : public ParkingThread {
   }
 
  private:
-  v8::Isolate* shared_isolate_;
+  v8::Isolate* main_isolate_;
   Handle<JSAtomicsMutex> mutex_;
   ParkingSemaphore* sema_ready_;
   ParkingSemaphore* sema_execute_start_;
@@ -93,29 +94,25 @@ class LockingThread final : public ParkingThread {
 TEST_F(JSAtomicsMutexTest, Contention) {
   if (!IsJSSharedMemorySupported()) return;
 
-  FLAG_harmony_struct = true;
-
-  v8::Isolate* shared_isolate = v8_isolate();
-  ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate);
-
   constexpr int kThreads = 32;
 
-  Isolate* isolate = client_isolate_wrapper.isolate();
+  v8::Isolate* main_isolate = v8_isolate();
+  Isolate* i_main_isolate = i_isolate();
   Handle<JSAtomicsMutex> contended_mutex =
-      isolate->factory()->NewJSAtomicsMutex();
+      i_main_isolate->factory()->NewJSAtomicsMutex();
   ParkingSemaphore sema_ready(0);
   ParkingSemaphore sema_execute_start(0);
   ParkingSemaphore sema_execute_complete(0);
   std::vector<std::unique_ptr<LockingThread>> threads;
   for (int i = 0; i < kThreads; i++) {
     auto thread = std::make_unique<LockingThread>(
-        shared_isolate, contended_mutex, &sema_ready, &sema_execute_start,
+        main_isolate, contended_mutex, &sema_ready, &sema_execute_start,
         &sema_execute_complete);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
 
-  LocalIsolate* local_isolate = isolate->main_thread_local_isolate();
+  LocalIsolate* local_isolate = i_main_isolate->main_thread_local_isolate();
   for (int i = 0; i < kThreads; i++) {
     sema_ready.ParkedWait(local_isolate);
   }
@@ -183,17 +180,13 @@ class WaitOnConditionThread final : public ParkingThread {
 TEST_F(JSAtomicsConditionTest, NotifyAll) {
   if (!IsJSSharedMemorySupported()) return;
 
-  FLAG_harmony_struct = true;
-
-  v8::Isolate* shared_isolate = v8_isolate();
-  ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate);
-  Isolate* client_isolate = client_isolate_wrapper.isolate();
-
   constexpr uint32_t kThreads = 32;
 
-  Handle<JSAtomicsMutex> mutex = client_isolate->factory()->NewJSAtomicsMutex();
+  v8::Isolate* main_isolate = v8_isolate();
+  Isolate* i_main_isolate = i_isolate();
+  Handle<JSAtomicsMutex> mutex = i_main_isolate->factory()->NewJSAtomicsMutex();
   Handle<JSAtomicsCondition> condition =
-      client_isolate->factory()->NewJSAtomicsCondition();
+      i_main_isolate->factory()->NewJSAtomicsCondition();
 
   uint32_t waiting_threads_count = 0;
   ParkingSemaphore sema_ready(0);
@@ -201,20 +194,20 @@ TEST_F(JSAtomicsConditionTest, NotifyAll) {
   std::vector<std::unique_ptr<WaitOnConditionThread>> threads;
   for (uint32_t i = 0; i < kThreads; i++) {
     auto thread = std::make_unique<WaitOnConditionThread>(
-        shared_isolate, mutex, condition, &waiting_threads_count, &sema_ready,
+        main_isolate, mutex, condition, &waiting_threads_count, &sema_ready,
         &sema_execute_complete);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
 
-  LocalIsolate* local_isolate = client_isolate->main_thread_local_isolate();
+  LocalIsolate* local_isolate = i_main_isolate->main_thread_local_isolate();
   for (uint32_t i = 0; i < kThreads; i++) {
     sema_ready.ParkedWait(local_isolate);
   }
 
   // Wait until all threads are waiting on the condition.
   for (;;) {
-    JSAtomicsMutex::LockGuard lock_guard(client_isolate, mutex);
+    JSAtomicsMutex::LockGuard lock_guard(i_main_isolate, mutex);
     uint32_t count = waiting_threads_count;
     if (count == kThreads) break;
   }
@@ -224,7 +217,7 @@ TEST_F(JSAtomicsConditionTest, NotifyAll) {
     threads[i]->keep_waiting = false;
   }
   EXPECT_EQ(kThreads,
-            condition->Notify(client_isolate, JSAtomicsCondition::kAllWaiters));
+            condition->Notify(i_main_isolate, JSAtomicsCondition::kAllWaiters));
 
   for (uint32_t i = 0; i < kThreads; i++) {
     sema_execute_complete.ParkedWait(local_isolate);

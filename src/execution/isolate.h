@@ -626,10 +626,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Creates Isolate object. Must be used instead of constructing Isolate with
   // new operator.
-  static Isolate* New();
-
-  // Creates a new shared Isolate object.
-  static Isolate* NewShared(const v8::Isolate::CreateParams& params);
+  enum IsolateSharedMode { kNotShared, kIsShared };
+  static Isolate* New(IsolateSharedMode shared_mode = kNotShared);
 
   // Deletes Isolate object. Must be used instead of delete operator.
   // Destroys the non-default isolates.
@@ -2000,6 +1998,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     owns_shareable_data_ = false;
   }
 
+  void SetToSameSharedIsolateAs(Isolate* another_client) {
+    if (another_client && another_client->shared_isolate_ != nullptr) {
+      set_shared_isolate(another_client->shared_isolate());
+    }
+  }
+
   GlobalSafepoint* global_safepoint() const { return global_safepoint_.get(); }
 
   bool owns_shareable_data() { return owns_shareable_data_; }
@@ -2031,10 +2035,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void InitializeCodeRanges();
   void AddCodeMemoryRange(MemoryRange range);
-
-  // Common method to create an Isolate used by Isolate::New() and
-  // Isolate::NewShared().
-  static Isolate* Allocate(bool is_shared);
 
   static void RemoveContextIdCallback(const v8::WeakCallbackInfo<void>& data);
 

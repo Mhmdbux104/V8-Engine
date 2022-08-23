@@ -21,15 +21,14 @@ namespace {
 const int kNumIterations = 2000;
 
 template <typename Callback>
-void SetupClientIsolateAndRunCallback(Isolate* shared_isolate,
+void SetupClientIsolateAndRunCallback(v8::Isolate* main_isolate,
                                       Callback callback) {
   std::unique_ptr<v8::ArrayBuffer::Allocator> allocator(
       v8::ArrayBuffer::Allocator::NewDefaultAllocator());
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  create_params.experimental_attach_to_shared_isolate =
-      reinterpret_cast<v8::Isolate*>(shared_isolate);
+  create_params.experimental_attach_to_shared_heap_of = main_isolate;
   v8::Isolate* client_isolate = v8::Isolate::New(create_params);
   Isolate* i_client_isolate = reinterpret_cast<Isolate*>(client_isolate);
 
@@ -40,14 +39,14 @@ void SetupClientIsolateAndRunCallback(Isolate* shared_isolate,
 
 class SharedOldSpaceAllocationThread final : public v8::base::Thread {
  public:
-  explicit SharedOldSpaceAllocationThread(Isolate* shared)
+  explicit SharedOldSpaceAllocationThread(v8::Isolate* main)
       : v8::base::Thread(
             base::Thread::Options("SharedOldSpaceAllocationThread")),
-        shared_(shared) {}
+        main_(main) {}
 
   void Run() override {
-    SetupClientIsolateAndRunCallback(shared_, [](v8::Isolate* client_isolate,
-                                                 Isolate* i_client_isolate) {
+    SetupClientIsolateAndRunCallback(main_, [](v8::Isolate* client_isolate,
+                                               Isolate* i_client_isolate) {
       HandleScope scope(i_client_isolate);
 
       for (int i = 0; i < kNumIterations; i++) {
@@ -62,7 +61,7 @@ class SharedOldSpaceAllocationThread final : public v8::base::Thread {
     });
   }
 
-  Isolate* shared_;
+  v8::Isolate* main_;
 };
 }  // namespace
 
@@ -73,14 +72,15 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedOldSpace) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
 
   std::vector<std::unique_ptr<SharedOldSpaceAllocationThread>> threads;
   const int kThreads = 4;
 
   for (int i = 0; i < kThreads; i++) {
     auto thread =
-        std::make_unique<SharedOldSpaceAllocationThread>(shared_isolate);
+        std::make_unique<SharedOldSpaceAllocationThread>(main_isolate);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
@@ -89,20 +89,20 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedOldSpace) {
     thread->Join();
   }
 
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
 namespace {
 class SharedLargeOldSpaceAllocationThread final : public v8::base::Thread {
  public:
-  explicit SharedLargeOldSpaceAllocationThread(Isolate* shared)
+  explicit SharedLargeOldSpaceAllocationThread(v8::Isolate* main)
       : v8::base::Thread(
             base::Thread::Options("SharedOldSpaceAllocationThread")),
-        shared_(shared) {}
+        main_(main) {}
 
   void Run() override {
     SetupClientIsolateAndRunCallback(
-        shared_, [](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
+        main_, [](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
           HandleScope scope(i_client_isolate);
           const int kNumIterations = 50;
 
@@ -122,7 +122,7 @@ class SharedLargeOldSpaceAllocationThread final : public v8::base::Thread {
         });
   }
 
-  Isolate* shared_;
+  v8::Isolate* main_;
 };
 }  // namespace
 
@@ -133,14 +133,15 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedLargeOldSpace) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
 
   std::vector<std::unique_ptr<SharedLargeOldSpaceAllocationThread>> threads;
   const int kThreads = 4;
 
   for (int i = 0; i < kThreads; i++) {
     auto thread =
-        std::make_unique<SharedLargeOldSpaceAllocationThread>(shared_isolate);
+        std::make_unique<SharedLargeOldSpaceAllocationThread>(main_isolate);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
@@ -149,20 +150,20 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedLargeOldSpace) {
     thread->Join();
   }
 
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
 namespace {
 class SharedMapSpaceAllocationThread final : public v8::base::Thread {
  public:
-  explicit SharedMapSpaceAllocationThread(Isolate* shared)
+  explicit SharedMapSpaceAllocationThread(v8::Isolate* main)
       : v8::base::Thread(
             base::Thread::Options("SharedMapSpaceAllocationThread")),
-        shared_(shared) {}
+        main_(main) {}
 
   void Run() override {
     SetupClientIsolateAndRunCallback(
-        shared_, [](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
+        main_, [](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
           HandleScope scope(i_client_isolate);
 
           for (int i = 0; i < kNumIterations; i++) {
@@ -178,7 +179,7 @@ class SharedMapSpaceAllocationThread final : public v8::base::Thread {
         });
   }
 
-  Isolate* shared_;
+  v8::Isolate* main_;
 };
 }  // namespace
 
@@ -189,14 +190,15 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedMapSpace) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
 
   std::vector<std::unique_ptr<SharedMapSpaceAllocationThread>> threads;
   const int kThreads = 4;
 
   for (int i = 0; i < kThreads; i++) {
     auto thread =
-        std::make_unique<SharedMapSpaceAllocationThread>(shared_isolate);
+        std::make_unique<SharedMapSpaceAllocationThread>(main_isolate);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
@@ -205,7 +207,7 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedMapSpace) {
     thread->Join();
   }
 
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
 UNINITIALIZED_TEST(SharedCollectionWithoutClients) {
@@ -215,18 +217,21 @@ UNINITIALIZED_TEST(SharedCollectionWithoutClients) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
+  Isolate* shared_isolate =
+      reinterpret_cast<Isolate*>(main_isolate)->shared_isolate();
 
   DCHECK_NULL(shared_isolate->heap()->new_space());
   DCHECK_NULL(shared_isolate->heap()->new_lo_space());
 
   CcTest::CollectGarbage(OLD_SPACE, shared_isolate);
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
-void AllocateInSharedHeap(Isolate* shared_isolate, int iterations = 100) {
+void AllocateInSharedHeap(v8::Isolate* main_isolate, int iterations = 100) {
   SetupClientIsolateAndRunCallback(
-      shared_isolate,
+      main_isolate,
       [iterations](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
         HandleScope outer_scope(i_client_isolate);
         std::vector<Handle<FixedArray>> arrays_in_handles;
@@ -274,24 +279,25 @@ UNINITIALIZED_TEST(SharedCollectionWithOneClient) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
 
-  AllocateInSharedHeap(shared_isolate);
+  AllocateInSharedHeap(main_isolate);
 
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
 namespace {
 class SharedFixedArrayAllocationThread final : public v8::base::Thread {
  public:
-  explicit SharedFixedArrayAllocationThread(Isolate* shared)
+  explicit SharedFixedArrayAllocationThread(v8::Isolate* main)
       : v8::base::Thread(
             base::Thread::Options("SharedFixedArrayAllocationThread")),
-        shared_(shared) {}
+        main_(main) {}
 
-  void Run() override { AllocateInSharedHeap(shared_, 5); }
+  void Run() override { AllocateInSharedHeap(main_, 5); }
 
-  Isolate* shared_;
+  v8::Isolate* main_;
 };
 }  // namespace
 
@@ -303,14 +309,15 @@ UNINITIALIZED_TEST(SharedCollectionWithMultipleClients) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  Isolate* shared_isolate = Isolate::NewShared(create_params);
+  create_params.experimental_create_shared_heap = true;
+  v8::Isolate* main_isolate = v8::Isolate::New(create_params);
 
   std::vector<std::unique_ptr<SharedFixedArrayAllocationThread>> threads;
   const int kThreads = 4;
 
   for (int i = 0; i < kThreads; i++) {
     auto thread =
-        std::make_unique<SharedFixedArrayAllocationThread>(shared_isolate);
+        std::make_unique<SharedFixedArrayAllocationThread>(main_isolate);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
@@ -319,7 +326,7 @@ UNINITIALIZED_TEST(SharedCollectionWithMultipleClients) {
     thread->Join();
   }
 
-  Isolate::Delete(shared_isolate);
+  main_isolate->Dispose();
 }
 
 }  // namespace internal

@@ -291,10 +291,11 @@ class V8_EXPORT Isolate {
     OOMErrorCallback oom_error_callback = nullptr;
 
     /**
-     * The following parameter is experimental and may change significantly.
+     * The following parameters are experimental and may change significantly.
      * This is currently for internal testing.
      */
-    Isolate* experimental_attach_to_shared_isolate = nullptr;
+    bool experimental_create_shared_heap = false;
+    Isolate* experimental_attach_to_shared_heap_of = nullptr;
   };
 
   /**

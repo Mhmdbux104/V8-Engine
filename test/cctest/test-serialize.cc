@@ -135,7 +135,8 @@ class TestSerializer {
   // Creates an Isolate instance configured for testing.
   static v8::Isolate* NewIsolate(bool with_serializer, bool generate_heap,
                                  bool is_shared) {
-    i::Isolate* isolate = i::Isolate::Allocate(is_shared);
+    i::Isolate* isolate = i::Isolate::New(is_shared ? i::Isolate::kIsShared
+                                                    : i::Isolate::kNotShared);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
 
     if (with_serializer) isolate->enable_serializer();

@@ -24,7 +24,7 @@ CounterMap* kCurrentCounterMap = nullptr;
 
 IsolateWrapper::IsolateWrapper(CountersMode counters_mode,
                                IsolateSharedMode shared_mode,
-                               v8::Isolate* shared_isolate_if_client)
+                               v8::Isolate* main_isolate_if_client)
     : array_buffer_allocator_(
           v8::ArrayBuffer::Allocator::NewDefaultAllocator()) {
   CHECK_NULL(kCurrentCounterMap);
@@ -48,17 +48,16 @@ IsolateWrapper::IsolateWrapper(CountersMode counters_mode,
     };
   }
 
-  if (shared_mode == kSharedIsolate) {
-    isolate_ = reinterpret_cast<v8::Isolate*>(
-        internal::Isolate::NewShared(create_params));
+  if (shared_mode == kMainIsolateWithSharedHeap) {
+    create_params.experimental_create_shared_heap = true;
   } else {
-    if (shared_mode == kClientIsolate) {
-      CHECK_NOT_NULL(shared_isolate_if_client);
-      create_params.experimental_attach_to_shared_isolate =
-          shared_isolate_if_client;
+    if (shared_mode == kClientIsolateOfSharedHeap) {
+      CHECK_NOT_NULL(main_isolate_if_client);
+      create_params.experimental_attach_to_shared_heap_of =
+          main_isolate_if_client;
     }
-    isolate_ = v8::Isolate::New(create_params);
   }
+  isolate_ = v8::Isolate::New(create_params);
   CHECK_NOT_NULL(isolate());
 }
 

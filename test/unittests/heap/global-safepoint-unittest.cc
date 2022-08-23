@@ -14,14 +14,15 @@
 namespace v8 {
 namespace internal {
 
-using GlobalSafepointTest = TestWithSharedIsolate;
+using GlobalSafepointTest = TestWithMainIsolateWithSharedHeap;
 
 namespace {
 
 class ClientIsolateWithContextWrapper {
  public:
-  explicit ClientIsolateWithContextWrapper(v8::Isolate* shared_isolate)
-      : client_isolate_wrapper_(kNoCounters, kClientIsolate, shared_isolate),
+  explicit ClientIsolateWithContextWrapper(v8::Isolate* main_isolate)
+      : client_isolate_wrapper_(kNoCounters, kClientIsolateOfSharedHeap,
+                                main_isolate),
         isolate_scope_(client_isolate_wrapper_.isolate()),
         handle_scope_(client_isolate_wrapper_.isolate()),
         context_(v8::Context::New(client_isolate_wrapper_.isolate())),
@@ -53,18 +54,17 @@ class ParkingThread : public v8::base::Thread {
 
 class InfiniteLooperThread final : public ParkingThread {
  public:
-  InfiniteLooperThread(v8::Isolate* shared_isolate,
-                       ParkingSemaphore* sema_ready,
+  InfiniteLooperThread(v8::Isolate* main_isolate, ParkingSemaphore* sema_ready,
                        ParkingSemaphore* sema_execute_start,
                        ParkingSemaphore* sema_execute_complete)
       : ParkingThread(Options("InfiniteLooperThread")),
-        shared_isolate_(shared_isolate),
+        main_isolate_(main_isolate),
         sema_ready_(sema_ready),
         sema_execute_start_(sema_execute_start),
         sema_execute_complete_(sema_execute_complete) {}
 
   void Run() override {
-    ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate_);
+    ClientIsolateWithContextWrapper client_isolate_wrapper(main_isolate_);
     v8::Isolate* v8_isolate = client_isolate_wrapper.v8_isolate();
     v8::Isolate::Scope isolate_scope(v8_isolate);
     v8::HandleScope scope(v8_isolate);
@@ -86,7 +86,7 @@ class InfiniteLooperThread final : public ParkingThread {
   }
 
  private:
-  v8::Isolate* shared_isolate_;
+  v8::Isolate* main_isolate_;
   ParkingSemaphore* sema_ready_;
   ParkingSemaphore* sema_execute_start_;
   ParkingSemaphore* sema_execute_complete_;
@@ -97,24 +97,22 @@ class InfiniteLooperThread final : public ParkingThread {
 TEST_F(GlobalSafepointTest, Interrupt) {
   if (!IsJSSharedMemorySupported()) return;
 
-  v8::Isolate* shared_isolate = v8_isolate();
-  ClientIsolateWithContextWrapper client_isolate_wrapper(shared_isolate);
-
   constexpr int kThreads = 4;
-  Isolate* isolate = client_isolate_wrapper.isolate();
+
+  v8::Isolate* main_isolate = v8_isolate();
+  Isolate* i_main_isolate = i_isolate();
   ParkingSemaphore sema_ready(0);
   ParkingSemaphore sema_execute_start(0);
   ParkingSemaphore sema_execute_complete(0);
   std::vector<std::unique_ptr<InfiniteLooperThread>> threads;
   for (int i = 0; i < kThreads; i++) {
     auto thread = std::make_unique<InfiniteLooperThread>(
-        shared_isolate, &sema_ready, &sema_execute_start,
-        &sema_execute_complete);
+        main_isolate, &sema_ready, &sema_execute_start, &sema_execute_complete);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
   }
 
-  LocalIsolate* local_isolate = isolate->main_thread_local_isolate();
+  LocalIsolate* local_isolate = i_main_isolate->main_thread_local_isolate();
   for (int i = 0; i < kThreads; i++) {
     sema_ready.ParkedWait(local_isolate);
   }
@@ -130,10 +128,9 @@ TEST_F(GlobalSafepointTest, Interrupt) {
     // looping. Otherwise the safepoint may be reached during allocation, such
     // as of FeedbackVectors, and we wouldn't be testing the interrupt check.
     base::OS::Sleep(base::TimeDelta::FromMilliseconds(500));
-    GlobalSafepointScope global_safepoint(isolate);
-    reinterpret_cast<Isolate*>(shared_isolate)
-        ->global_safepoint()
-        ->IterateClientIsolates([](Isolate* client) {
+    GlobalSafepointScope global_safepoint(i_main_isolate);
+    i_main_isolate->shared_isolate()->global_safepoint()->IterateClientIsolates(
+        [](Isolate* client) {
           client->stack_guard()->RequestTerminateExecution();
         });
   }

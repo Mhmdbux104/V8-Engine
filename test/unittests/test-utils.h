@@ -60,7 +60,11 @@ using CounterMap = std::map<std::string, int>;
 
 enum CountersMode { kNoCounters, kEnableCounters };
 
-enum IsolateSharedMode { kStandaloneIsolate, kSharedIsolate, kClientIsolate };
+enum IsolateSharedMode {
+  kStandaloneIsolate,
+  kMainIsolateWithSharedHeap,
+  kClientIsolateOfSharedHeap
+};
 
 // RAII-like Isolate instance wrapper.
 //
@@ -68,9 +72,9 @@ enum IsolateSharedMode { kStandaloneIsolate, kSharedIsolate, kClientIsolate };
 // all client Isolates.
 class IsolateWrapper final {
  public:
-  IsolateWrapper(CountersMode counters_mode,
-                 IsolateSharedMode shared_mode = kStandaloneIsolate,
-                 v8::Isolate* shared_isolate_if_client = nullptr);
+  explicit IsolateWrapper(CountersMode counters_mode,
+                          IsolateSharedMode shared_mode = kStandaloneIsolate,
+                          v8::Isolate* main_isolate_if_client = nullptr);
 
   ~IsolateWrapper();
   IsolateWrapper(const IsolateWrapper&) = delete;
@@ -94,22 +98,28 @@ class WithIsolateMixin : public TMixin {
 
   v8::Isolate* v8_isolate() const { return isolate_wrapper_.isolate(); }
 
+  static constexpr bool kIsolateMightBeNull = false;
+
  private:
   v8::IsolateWrapper isolate_wrapper_;
 };
 
 // Warning: This is not a drop-in replacement for WithIsolateMixin!
 //
-// Users of WithMaybeSharedIsolateMixin, including TEST_F tests and classes that
-// mix this class in, must explicit check IsJSSharedMemorySupported() before
-// calling v8_isolate(). Creating shared Isolates is not supported on all build
-// configurations.
+// Users of WithMaybeMainIsolateWithSharedHeapMixin, including TEST_F tests and
+// classes that mix this class in, must explicit check
+// IsJSSharedMemorySupported() before calling v8_isolate(). Creating shared
+// Isolates is not supported on all build configurations.
 template <typename TMixin, CountersMode kCountersMode = kNoCounters>
-class WithMaybeSharedIsolateMixin : public TMixin {
+class WithMaybeMainIsolateWithSharedHeapMixin : public TMixin {
  public:
-  WithMaybeSharedIsolateMixin() {
+  WithMaybeMainIsolateWithSharedHeapMixin() {
     if (IsJSSharedMemorySupported()) {
-      isolate_wrapper_.emplace(kCountersMode, kSharedIsolate);
+      // Allow changing flags in unit tests.
+      // TODO(12887): Fix tests to avoid changing flag values after
+      // initialization.
+      i::FLAG_harmony_struct = true;
+      isolate_wrapper_.emplace(kCountersMode, kMainIsolateWithSharedHeap);
     }
   }
 
@@ -125,6 +135,8 @@ class WithMaybeSharedIsolateMixin : public TMixin {
     return isolate_wrapper_->isolate();
   }
 
+  static constexpr bool kIsolateMightBeNull = true;
+
  private:
   base::Optional<v8::IsolateWrapper> isolate_wrapper_;
 };
@@ -132,8 +144,13 @@ class WithMaybeSharedIsolateMixin : public TMixin {
 template <typename TMixin>
 class WithIsolateScopeMixin : public TMixin {
  public:
-  WithIsolateScopeMixin()
-      : isolate_scope_(this->v8_isolate()), handle_scope_(this->v8_isolate()) {}
+  WithIsolateScopeMixin() {
+    v8::Isolate* isolate = this->v8_isolate();
+    if (!TMixin::kIsolateMightBeNull || isolate) {
+      isolate_scope_.emplace(isolate);
+      handle_scope_.emplace(isolate);
+    }
+  }
   WithIsolateScopeMixin(const WithIsolateScopeMixin&) = delete;
   WithIsolateScopeMixin& operator=(const WithIsolateScopeMixin&) = delete;
 
@@ -220,15 +237,20 @@ class WithIsolateScopeMixin : public TMixin {
     return TryRunJS(this->v8_isolate(), source);
   }
 
-  v8::Isolate::Scope isolate_scope_;
-  v8::HandleScope handle_scope_;
+  base::Optional<v8::Isolate::Scope> isolate_scope_;
+  base::Optional<v8::HandleScope> handle_scope_;
 };
 
 template <typename TMixin>
 class WithContextMixin : public TMixin {
  public:
-  WithContextMixin()
-      : context_(Context::New(this->v8_isolate())), context_scope_(context_) {}
+  WithContextMixin() {
+    v8::Isolate* isolate = this->v8_isolate();
+    if (!TMixin::kIsolateMightBeNull || isolate) {
+      context_ = Context::New(this->v8_isolate());
+      context_scope_.emplace(context_);
+    }
+  }
   WithContextMixin(const WithContextMixin&) = delete;
   WithContextMixin& operator=(const WithContextMixin&) = delete;
 
@@ -244,7 +266,7 @@ class WithContextMixin : public TMixin {
 
  private:
   v8::Local<v8::Context> context_;
-  v8::Context::Scope context_scope_;
+  base::Optional<v8::Context::Scope> context_scope_;
 };
 
 using TestWithPlatform =       //
@@ -426,10 +448,19 @@ using TestWithNativeContextAndZone =               //
                         WithDefaultPlatformMixin<  //
                             ::testing::Test>>>>>>;
 
-using TestWithSharedIsolate =                       //
-    WithMaybeSharedIsolateMixin<                    //
-        WithDefaultPlatformMixin<::testing::Test>,  //
-        kNoCounters>;
+using TestWithMainIsolateWithSharedHeap =             //
+    WithInternalIsolateMixin<                         //
+        WithIsolateScopeMixin<                        //
+            WithMaybeMainIsolateWithSharedHeapMixin<  //
+                WithDefaultPlatformMixin<             //
+                    ::testing::Test>>>>;
+
+using TestWithNativeContextWithSharedHeap =               //
+    WithInternalIsolateMixin<                             //
+        WithContextMixin<                                 //
+            WithIsolateScopeMixin<                        //
+                WithMaybeMainIsolateWithSharedHeapMixin<  //
+                    WithDefaultPlatformMixin<::testing::Test>>>>>;
 
 class V8_NODISCARD SaveFlags {
  public:

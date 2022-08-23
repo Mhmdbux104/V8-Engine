@@ -178,6 +178,8 @@ class GlobalSafepoint final {
     }
   }
 
+  bool NoClients() { return clients_head_ == nullptr; }
+
   void AssertNoClients();
 
   void AssertActive() { clients_mutex_.AssertHeld(); }

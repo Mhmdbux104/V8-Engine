@@ -8702,10 +8702,8 @@ void Isolate::Initialize(Isolate* v8_isolate,
     i_isolate->stack_guard()->SetStackLimit(limit);
   }
 
-  if (params.experimental_attach_to_shared_isolate != nullptr) {
-    i_isolate->set_shared_isolate(reinterpret_cast<i::Isolate*>(
-        params.experimental_attach_to_shared_isolate));
-  }
+  i_isolate->SetToSameSharedIsolateAs(reinterpret_cast<i::Isolate*>(
+      params.experimental_attach_to_shared_heap_of));
 
   // TODO(v8:2487): Once we got rid of Isolate::Current(), we can remove this.
   Isolate::Scope isolate_scope(v8_isolate);
@@ -8750,6 +8748,14 @@ void Isolate::Initialize(Isolate* v8_isolate,
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {
   Isolate* v8_isolate = Allocate();
+  if (params.experimental_create_shared_heap) {
+    DCHECK_NULL(params.experimental_attach_to_shared_heap_of);
+    i::Isolate* i_shared_isolate;
+    i_shared_isolate = i::Isolate::New(i::Isolate::kIsShared);
+    Initialize(reinterpret_cast<Isolate*>(i_shared_isolate), params);
+    reinterpret_cast<i::Isolate*>(v8_isolate)
+        ->set_shared_isolate(i_shared_isolate);
+  }
   Initialize(v8_isolate, params);
   return v8_isolate;
 }
