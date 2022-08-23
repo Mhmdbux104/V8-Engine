@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c834ebb_b6d3d215",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-23T14:33:14Z",
+      "side": 1,
+      "message": "Is there a magic value for invalid_index?\nShould I use `std::numeric_limits\u003cuint32_t\u003e::max()` instead?",
+      "revId": "d0dd9b4710393c1647f24b506669bcaf2db53f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dccb35_9741d5cd",
+        "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-23T14:33:14Z",
+      "side": 1,
+      "message": "I checked it manually that these expand correctly into the corresponding struct and array.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "d0dd9b4710393c1647f24b506669bcaf2db53f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
