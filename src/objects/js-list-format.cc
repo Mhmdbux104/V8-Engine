@@ -212,27 +212,35 @@ Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
   return Just(result);
 }
 
-template <typename T>
-MaybeHandle<T> FormatListCommon(
-    Isolate* isolate, Handle<JSListFormat> format, Handle<FixedArray> list,
-    const std::function<MaybeHandle<T>(Isolate*, const icu::FormattedValue&)>&
-        formatToResult) {
+}  // namespace
+
+template <typename T, MaybeHandle<T> (*formatToResult)(
+                          Isolate*, const icu::FormattedValue&)>
+MaybeHandle<T> FormatListCommon(Isolate* isolate,
+                                const icu::ListFormatter& formatter,
+                                Handle<FixedArray> list) {
   DCHECK(!list->IsUndefined());
   Maybe<std::vector<icu::UnicodeString>> maybe_array =
       ToUnicodeStringArray(isolate, list);
   MAYBE_RETURN(maybe_array, Handle<T>());
   std::vector<icu::UnicodeString> array = maybe_array.FromJust();
 
-  icu::ListFormatter* formatter = format->icu_formatter().raw();
-  DCHECK_NOT_NULL(formatter);
-
   UErrorCode status = U_ZERO_ERROR;
-  icu::FormattedList formatted = formatter->formatStringsToValue(
+  icu::FormattedList formatted = formatter.formatStringsToValue(
       array.data(), static_cast<int32_t>(array.size()), status);
   if (U_FAILURE(status)) {
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), T);
   }
   return formatToResult(isolate, formatted);
+}
+
+namespace {
+template <typename T, MaybeHandle<T> (*R)(Isolate*, const icu::FormattedValue&)>
+MaybeHandle<T> FormatListCommon(Isolate* isolate, Handle<JSListFormat> format,
+                                Handle<FixedArray> list) {
+  icu::ListFormatter* formatter = format->icu_formatter().raw();
+  DCHECK_NOT_NULL(formatter);
+  return FormatListCommon<T, R>(isolate, *formatter, list);
 }
 
 Handle<String> IcuFieldIdToType(Isolate* isolate, int32_t field_id) {
@@ -278,15 +286,15 @@ MaybeHandle<JSArray> FormattedListToJSArray(
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
                                              Handle<JSListFormat> format,
                                              Handle<FixedArray> list) {
-  return FormatListCommon<String>(isolate, format, list,
-                                  Intl::FormattedToString);
+  return FormatListCommon<String, Intl::FormattedToString>(isolate, format,
+                                                           list);
 }
 
 // ecma42 #sec-formatlisttoparts
 MaybeHandle<JSArray> JSListFormat::FormatListToParts(
     Isolate* isolate, Handle<JSListFormat> format, Handle<FixedArray> list) {
-  return FormatListCommon<JSArray>(isolate, format, list,
-                                   FormattedListToJSArray);
+  return FormatListCommon<JSArray, FormattedListToJSArray>(isolate, format,
+                                                           list);
 }
 
 namespace {
