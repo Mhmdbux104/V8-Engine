@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc1b2add_d767e072",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-23T12:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49525ee2_c48fcd73",
+      "revId": "38426ea767199c0708e3f245db998c447812ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dee3945f_36a7aebe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-23T12:04:09Z",
       "side": 1,
       "message": "Nit: this could still be just a bit check.",
+      "revId": "38426ea767199c0708e3f245db998c447812ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7ac463_bc4c3630",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-23T12:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5271e4b9_320c147a",
       "revId": "38426ea767199c0708e3f245db998c447812ca3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
