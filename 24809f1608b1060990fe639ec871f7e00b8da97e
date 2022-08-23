@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61fea568_a4b757b0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T16:43:09Z",
+      "side": 1,
+      "message": "It looks like it would be nicer to define this function for all configurations and make it empty for non-PKU cases.",
+      "parentUuid": "5b46485f_1d6692c9",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cd30bd0_3e57583f",
         "filename": "src/init/v8.cc",
         "patchSetId": 19
@@ -83,6 +101,30 @@
       "writtenOn": "2022-08-19T16:19:33Z",
       "side": 1,
       "message": "This avoid `DCHECK` failed in main thread.",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 59
+      },
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3cb029_1c8c84cf",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-23T16:43:09Z",
+      "side": 1,
+      "message": "Please add a comment\n  // Set key permissions for the main thread.",
+      "parentUuid": "4cd30bd0_3e57583f",
       "range": {
         "startLine": 260,
         "startChar": 2,
