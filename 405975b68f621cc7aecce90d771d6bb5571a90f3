@@ -33,6 +33,24 @@
       "message": "Strange, this must be a new CV feature. My +1 was from patch 8 and 8..9 shows no file changes... so it should be at least a trivial rebase.",
       "revId": "405975b68f621cc7aecce90d771d6bb5571a90f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061a7597_d646aa97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-08-23T10:01:40Z",
+      "side": 1,
+      "message": "Two mips files that need to be deleted are modified in main branch, so there is a conflict.",
+      "parentUuid": "2be75d80_18cb335e",
+      "revId": "405975b68f621cc7aecce90d771d6bb5571a90f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
