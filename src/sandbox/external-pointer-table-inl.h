@@ -199,11 +199,12 @@ void ExternalPointerTable::Mark(ExternalPointerHandle handle,
 
   uint32_t index = handle_to_index(handle);
 
-  // Check if the entry should be evacuated.
-  if (IsCompacting() && index >= start_of_evacuation_area_) {
+  // Check if the entry should be evacuated for table compaction.
+  if (index >= start_of_evacuation_area()) {
+    DCHECK(IsCompacting());
     ExternalPointerHandle new_handle = AllocateEvacuationEntry();
     if (new_handle) {
-      DCHECK_LT(handle_to_index(new_handle), start_of_evacuation_area_);
+      DCHECK_LT(handle_to_index(new_handle), start_of_evacuation_area());
       uint32_t index = handle_to_index(new_handle);
       // No need for an atomic store as the entry will only be accessed during
       // sweeping.
@@ -217,7 +218,8 @@ void ExternalPointerTable::Mark(ExternalPointerHandle handle,
       // abort compaction here. Entries that have already been visited will
       // still be compacted during Sweep, but there is no guarantee that any
       // blocks at the end of the table will now be completely free.
-      start_of_evacuation_area_ = kTableCompactionAbortedMarker;
+      uint32_t marker = start_of_evacuation_area() | kCompactionAbortedMarker;
+      set_start_of_evacuation_area(marker);
     }
   }
   // Even if the entry is marked for evacuation, it still needs to be marked as
@@ -235,6 +237,10 @@ void ExternalPointerTable::Mark(ExternalPointerHandle handle,
   base::Atomic64 val = base::Relaxed_CompareAndSwap(ptr, old_val, new_val);
   DCHECK((val == old_val) || is_marked(val));
   USE(val);
+}
+
+bool ExternalPointerTable::IsCompacting() {
+  return start_of_evacuation_area() != kNotCompactingMarker;
 }
 
 }  // namespace internal
