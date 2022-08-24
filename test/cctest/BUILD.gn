@@ -217,7 +217,6 @@ v8_source_set("cctest_sources") {
     "test-usecounters.cc",
     "test-utils.cc",
     "test-verifiers.cc",
-    "test-weakmaps.cc",
     "torque/test-torque.cc",
     "trace-extension.cc",
     "trace-extension.h",
