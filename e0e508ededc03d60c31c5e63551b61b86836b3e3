@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7032cfb_e0d90ead",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-24T08:35:31Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "69743dcc_60ec0530",
+      "revId": "e0e508ededc03d60c31c5e63551b61b86836b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54dcb50_12e37dbc",
