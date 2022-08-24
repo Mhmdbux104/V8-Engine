@@ -335,7 +335,7 @@ void GlobalSafepoint::RemoveClient(Isolate* client) {
   client->shared_isolate_ = nullptr;
 }
 
-void GlobalSafepoint::AssertNoClients() { DCHECK_NULL(clients_head_); }
+void GlobalSafepoint::AssertNoClients() { DCHECK(NoClients()); }
 
 void GlobalSafepoint::EnterGlobalSafepointScope(Isolate* initiator) {
   // Safepoints need to be initiated on some main thread.
