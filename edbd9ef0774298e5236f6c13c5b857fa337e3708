@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0327bbe5_6d761f43",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-24T10:07:56Z",
+      "side": 1,
+      "message": "This is relevant e.g. if `Protocol.Runtime.runScript()` is called with a script that throws. In that case the result will be the uncaught exception.\nThere isn\u0027t any other indication that something went wrong.\nJust printing some output in case of errors is probably not ideal but that\u0027s apparently the pattern in all these inspector test cases (and at least the test will fail due to the mismatch with the expected file).",
+      "revId": "edbd9ef0774298e5236f6c13c5b857fa337e3708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
