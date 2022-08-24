@@ -46,6 +46,30 @@
       },
       "revId": "655866de4525f9c91f9c7773525b225acb68ec0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9075b1_85d1e8f7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-24T11:47:06Z",
+      "side": 0,
+      "message": "Is this already needed? We only add code when we actually need it. Applying this here, we would keep code as is for the time being and introduce `IsMarkingIncrementally()` on the base class in the CL that actually needs it.\n\nThis way code archeology works and we find the commits that depend on calls.",
+      "parentUuid": "7d3dc999_b0900015",
+      "range": {
+        "startLine": 2724,
+        "startChar": 7,
+        "endLine": 2724,
+        "endChar": 31
+      },
+      "revId": "655866de4525f9c91f9c7773525b225acb68ec0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
