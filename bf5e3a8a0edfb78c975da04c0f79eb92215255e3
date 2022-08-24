@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6743433c_95bf92a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-24T21:03:09Z",
+      "side": 1,
+      "message": "I think some of these are used by cppgc (e.g. flags_for_embedder_tracer and V8ToCppGCReferencesVisitor). Are you sure these should be deprecated as well?",
+      "revId": "bf5e3a8a0edfb78c975da04c0f79eb92215255e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
