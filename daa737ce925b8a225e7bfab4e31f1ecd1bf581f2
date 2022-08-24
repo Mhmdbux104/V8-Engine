@@ -16,6 +16,24 @@
       "message": "Nice how you only had to uncomment existing code (almost) 😄\n\nI wonder, why only new_target? Is it the only caller-saved reg in our convention? Could we add static asserts here for other relevant regs to clarify / make this safer?",
       "revId": "daa737ce925b8a225e7bfab4e31f1ecd1bf581f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fd3705_398af6c1",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-24T10:36:16Z",
+      "side": 1,
+      "message": "It is currently the only one -- I could restrict the allowed registers on RegisterInput to clarify this, let me try that.",
+      "parentUuid": "04b596b7_ae44313a",
+      "revId": "daa737ce925b8a225e7bfab4e31f1ecd1bf581f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
