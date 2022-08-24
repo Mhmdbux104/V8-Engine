@@ -1,0 +1,439 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ff5a11_76b7ab0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "That looks pretty good, thanks for introducing the register allocator, it helps a lot with readability/maintainability.\nSome comments below.\n\nA more high-level question: what is the status of the refactoring of the param conversion logic into a torque builtin? It would be good to land this refactoring first if possible, and rebase the port on top of it, so we don\u0027t have to maintain the two parallel platform-specific implementations.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474080c3_86ff4206",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "nit: I would prefer a name that reflects the current use of this register, like \"alignment_reg\" or something like this, and change it when we add stack switching.",
+      "range": {
+        "startLine": 3019,
+        "startChar": 36,
+        "endLine": 3019,
+        "endChar": 47
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3b37b0_6bb672f2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "The default scratch regs are ip0 and ip1, aka x16 and x17, which are also in kCallerSaved, so this could allocate a register that is already in use.\nThis would be fixed once you replace kCallerSaved with ALLOCATABLE_GENERAL_REGISTERS as suggested below, since this list doesn\u0027t contain the scratch registers by design. This will also ensure that existing helper functions can use the scratch regs.\nWe could also just use the main register allocator instead of a scratch register scope, both would be fine IMO.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12830c0a_d1c1516f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 3048,
+        "startChar": 38,
+        "endLine": 3048,
+        "endChar": 49
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf342f5_111519d9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3107,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "DCHECK_EQ(*reg, no_reg)\nThis prints the two values when it fails which makes it easier to debug.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf2372a_9141b1c3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3174,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Generated code uses ALLOCATABLE_GENERAL_REGISTERS (src/codegen/arm64/register-arm64.h), this is probably what we should use here too. AFAICT kCallerSaved is only meaningful in the context of C interop.",
+      "range": {
+        "startLine": 3174,
+        "startChar": 25,
+        "endLine": 3174,
+        "endChar": 37
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc2b5ff_a1c9bcbf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this is true in this port. You set the slot at the beginning of the builtin, so a GC could happen during one of the conversion builtin calls and invalidate the slot before we reload it. See also related comments below.",
+      "range": {
+        "startLine": 3200,
+        "startChar": 16,
+        "endLine": 3200,
+        "endChar": 39
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3dd693_b9e40bed",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Why do you spill the function data here? In the x64 version we keep it in a register and push/pop it to keep it live across builtin calls.\nHere you do both: you push/pop the register in PrepareForBuiltinCall / RestoreAfterBuiltinCall, and you also spill it in the dedicated spill slot at the beginning and reload it before each use. One of them is redundant. The push/pop version has the advantage that it can use the GCScanSlotCount logic to be GC safe.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130942d4_afd5b9f9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "What about the SmiTag operation after the subtraction? Isn\u0027t this going to affect the flags?",
+      "range": {
+        "startLine": 3242,
+        "startChar": 59,
+        "endLine": 3243,
+        "endChar": 31
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fad4eaf_a5f65bf7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Can we define the instance in kWasmInstanceRegister and skip the reload l.3970? The instance register is pushed/popped across builtin calls so it should still be live at the wasm call.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4879b807_897cff3d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3359,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "fp",
+      "range": {
+        "startLine": 3359,
+        "startChar": 18,
+        "endLine": 3359,
+        "endChar": 21
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b302db47_cd6f69cb",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "fp",
+      "range": {
+        "startLine": 3363,
+        "startChar": 56,
+        "endLine": 3363,
+        "endChar": 59
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e870f3_84913b17",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "nit: this comment is a bit misleading since we don\u0027t convert references, I think it should say \"We do not copy the references to the int section yet\" instead (on x64 too).",
+      "range": {
+        "startLine": 3445,
+        "startChar": 0,
+        "endLine": 3445,
+        "endChar": 49
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989dc742_ce12fabc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3454,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "param_limit?",
+      "range": {
+        "startLine": 3454,
+        "startChar": 9,
+        "endLine": 3454,
+        "endChar": 21
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677fcdae_49937c35",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "I see that we also clear these bytes on x64, but I wonder why. I would assume that the callee will always only use the four bytes of the float32.\nI tried removing the line on x64 and the tests run fine, so either we are missing a test for it, or we don\u0027t actually need to clear these bytes...",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e14789_17bcbeb5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Can you add a comment to explain why we need to reserve the space, rather than push the parameters like we do on x64?",
+      "range": {
+        "startLine": 3587,
+        "startChar": 0,
+        "endLine": 3587,
+        "endChar": 49
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67864fa8_14297b22",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3590,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "You also do this l.3541, so if there are references we do it twice. I think this can be simplified if you do it once before the branch l.3533, and then keep it live in the ResetExcept above.",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c79e9b5_0b853d87",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "See question above: I think we can define the instance in the right register initially and keep it live until here.",
+      "range": {
+        "startLine": 3790,
+        "startChar": 0,
+        "endLine": 3793,
+        "endChar": 0
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa8dfdb_ef61a8cf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3818,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Please remove this line",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248a482e_6f4e932c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3827,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Let\u0027s remove this comment until we introduce stack-switching",
+      "range": {
+        "startLine": 3825,
+        "startChar": 0,
+        "endLine": 3827,
+        "endChar": 0
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02050640_8ee2efeb",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Same here, let\u0027s re-introduce this comment when we add stack-switching",
+      "range": {
+        "startLine": 3861,
+        "startChar": 0,
+        "endLine": 3863,
+        "endChar": 0
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

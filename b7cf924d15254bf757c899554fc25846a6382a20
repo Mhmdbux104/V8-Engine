@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5706cbc2_cd021b69",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "Can you put the helper functions in an anonymous namespace, since they are not used outside of this file?",
+      "revId": "b7cf924d15254bf757c899554fc25846a6382a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045ab94f_1dcb8402",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-24T15:27:40Z",
+      "side": 1,
+      "message": "This slot is also used as an int in this version of the builtin, please update the comment.",
+      "range": {
+        "startLine": 3361,
+        "startChar": 7,
+        "endLine": 3361,
+        "endChar": 19
+      },
+      "revId": "b7cf924d15254bf757c899554fc25846a6382a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dd4a747_028ea1e0",
         "filename": "src/wasm/function-compiler.cc",
         "patchSetId": 10
