@@ -72,7 +72,8 @@ void SandboxMemoryView(const v8::FunctionCallbackInfo<v8::Value>& args) {
     isolate->ThrowError("Out of memory: MemoryView backing store");
     return;
   }
-  Handle<JSArrayBuffer> buffer = factory->NewJSArrayBuffer(std::move(memory));
+  Handle<JSArrayBuffer> buffer = factory->NewJSArrayBuffer(
+      std::move(memory), ResizableFlag::kNotResizable);
   args.GetReturnValue().Set(Utils::ToLocal(buffer));
 }
 

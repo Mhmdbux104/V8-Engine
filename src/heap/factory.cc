@@ -2972,13 +2972,13 @@ Handle<SyntheticModule> Factory::NewSyntheticModule(
 }
 
 Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
-    std::shared_ptr<BackingStore> backing_store, AllocationType allocation) {
+    std::shared_ptr<BackingStore> backing_store, ResizableFlag resizable,
+    AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
                   isolate());
   auto result =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
-  result->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
-                std::move(backing_store));
+  result->Setup(SharedFlag::kNotShared, resizable, std::move(backing_store));
   return result;
 }
 
