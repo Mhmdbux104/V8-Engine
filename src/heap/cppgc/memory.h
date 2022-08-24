@@ -84,64 +84,9 @@ V8_INLINE void SetMemoryInaccessible(void* address, size_t size) {
 #endif  // Release builds.
 }
 
-constexpr bool CheckMemoryIsInaccessibleIsNoop() {
-#if defined(V8_USE_MEMORY_SANITIZER)
+constexpr bool CheckMemoryIsInaccessibleIsNoop() { return true; }
 
-  return true;
-
-#elif defined(V8_USE_ADDRESS_SANITIZER)
-
-  return false;
-
-#elif DEBUG
-
-  return false;
-
-#else  // Release builds.
-
-  return true;
-
-#endif  // Release builds.
-}
-
-V8_INLINE void CheckMemoryIsInaccessible(const void* address, size_t size) {
-#if defined(V8_USE_MEMORY_SANITIZER)
-
-  static_assert(CheckMemoryIsInaccessibleIsNoop(),
-                "CheckMemoryIsInaccessibleIsNoop() needs to reflect "
-                "CheckMemoryIsInaccessible().");
-  // Unable to check that memory is marked as uninitialized by MSAN.
-
-#elif defined(V8_USE_ADDRESS_SANITIZER)
-
-  static_assert(!CheckMemoryIsInaccessibleIsNoop(),
-                "CheckMemoryIsInaccessibleIsNoop() needs to reflect "
-                "CheckMemoryIsInaccessible().");
-  // Only check if memory is poisoned on 64 bit, since there we make sure that
-  // object sizes and alignments are multiple of shadow memory granularity.
-#if defined(V8_TARGET_ARCH_64_BIT)
-  ASAN_CHECK_WHOLE_MEMORY_REGION_IS_POISONED(address, size);
-#endif
-  ASAN_UNPOISON_MEMORY_REGION(address, size);
-  CheckMemoryIsZero(address, size);
-  ASAN_POISON_MEMORY_REGION(address, size);
-
-#elif DEBUG
-
-  static_assert(!CheckMemoryIsInaccessibleIsNoop(),
-                "CheckMemoryIsInaccessibleIsNoop() needs to reflect "
-                "CheckMemoryIsInaccessible().");
-  CheckMemoryIsZapped(address, size);
-
-#else  // Release builds.
-
-  static_assert(CheckMemoryIsInaccessibleIsNoop(),
-                "CheckMemoryIsInaccessibleIsNoop() needs to reflect "
-                "CheckMemoryIsInaccessible().");
-  // No check in release builds.
-
-#endif  // Release builds.
-}
+V8_INLINE void CheckMemoryIsInaccessible(const void* address, size_t size) {}
 
 }  // namespace internal
 }  // namespace cppgc

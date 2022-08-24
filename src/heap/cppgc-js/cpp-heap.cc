@@ -553,17 +553,11 @@ void CppHeap::DetachIsolate() {
 
 namespace {
 
-bool IsMemoryReducingGC(CppHeap::GarbageCollectionFlags flags) {
-  return flags & CppHeap::GarbageCollectionFlagValues::kReduceMemory;
-}
-
 bool IsForceGC(CppHeap::GarbageCollectionFlags flags) {
   return flags & CppHeap::GarbageCollectionFlagValues::kForced;
 }
 
-bool ShouldReduceMemory(CppHeap::GarbageCollectionFlags flags) {
-  return IsMemoryReducingGC(flags) || IsForceGC(flags);
-}
+bool ShouldReduceMemory(CppHeap::GarbageCollectionFlags flags) { return true; }
 
 }  // namespace
 
@@ -633,12 +627,6 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
   DCHECK_IMPLIES(!isolate_,
                  (MarkingType::kAtomic == marking_config.marking_type) ||
                      force_incremental_marking_for_testing_);
-  if (ShouldReduceMemory(current_gc_flags_)) {
-    // Only enable compaction when in a memory reduction garbage collection as
-    // it may significantly increase the final garbage collection pause.
-    compactor_.InitializeIfShouldCompact(marking_config.marking_type,
-                                         marking_config.stack_state);
-  }
   marker_ = std::make_unique<UnifiedHeapMarker>(
       isolate_ ? isolate()->heap() : nullptr, AsBase(), platform_.get(),
       marking_config);
