@@ -585,9 +585,11 @@ ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {
   return ExternalReference(&FLAG_builtin_subclassing);
 }
 
+#ifdef V8_RUNTIME_CALL_STATS
 ExternalReference ExternalReference::address_of_runtime_stats_flag() {
   return ExternalReference(&TracingFlags::runtime_stats);
 }
+#endif  // V8_RUNTIME_CALL_STATS
 
 ExternalReference ExternalReference::address_of_shared_string_table_flag() {
   return ExternalReference(&FLAG_shared_string_table);
@@ -736,10 +738,6 @@ FUNCTION_REFERENCE(baseline_pc_for_next_executed_bytecode,
 ExternalReference ExternalReference::thread_in_wasm_flag_address_address(
     Isolate* isolate) {
   return ExternalReference(isolate->thread_in_wasm_flag_address_address());
-}
-
-ExternalReference ExternalReference::is_profiling_address(Isolate* isolate) {
-  return ExternalReference(isolate->is_profiling_address());
 }
 
 ExternalReference ExternalReference::invoke_function_callback() {
@@ -1181,6 +1179,10 @@ ExternalReference ExternalReference::stack_is_iterable_address(
     Isolate* isolate) {
   return ExternalReference(
       isolate->isolate_data()->stack_is_iterable_address());
+}
+
+ExternalReference ExternalReference::is_profiling_address(Isolate* isolate) {
+  return ExternalReference(isolate->isolate_data()->is_profiling_address());
 }
 
 FUNCTION_REFERENCE(call_enqueue_microtask_function,
