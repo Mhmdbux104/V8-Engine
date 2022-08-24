@@ -34,6 +34,24 @@
       "parentUuid": "04b596b7_ae44313a",
       "revId": "daa737ce925b8a225e7bfab4e31f1ecd1bf581f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f95c63_e494b4c9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-24T10:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96fd3705_398af6c1",
+      "revId": "daa737ce925b8a225e7bfab4e31f1ecd1bf581f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
