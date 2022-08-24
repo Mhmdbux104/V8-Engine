@@ -205,8 +205,16 @@ class MaglevGraphBuilder {
         DCHECK_EQ(predecessors_[offset], 0);
       }
 #endif
-      MarkBytecodeDead();
-      return;
+      if (predecessors_[offset] ==
+          0 /* && it is the start of a catch block */) {
+        // jump_targets_[offset].Reset(); // Trying this!
+        StartNewBlock(offset);
+        ResolveJumpsToBlockAtOffset(current_block_, offset);
+        // jump_targets_[offset].SetToBlockAndReturnNext(current_block_);
+      } else {
+        MarkBytecodeDead();
+        return;
+      }
     }
     DCHECK_NOT_NULL(current_block_);
     if (FLAG_trace_maglev_graph_building) {
@@ -766,7 +774,9 @@ class MaglevGraphBuilder {
                           Args&&... args) {
     BasicBlock* block =
         CreateBlock<ControlNodeT>(control_inputs, std::forward<Args>(args)...);
-    ResolveJumpsToBlockAtOffset(block, block_offset_);
+    if (NumPredecessors(block_offset_) > 0) {
+      ResolveJumpsToBlockAtOffset(block, block_offset_);
+    }
 
     // Start a new block for the fallthrough path, unless it's a merge point, in
     // which case we merge our state into it. That merge-point could also be a
@@ -895,6 +905,12 @@ class MaglevGraphBuilder {
       // TODO(leszeks): Also consider handler entries (the bytecode analysis)
       // will do this automatically I guess if we merge this into that.
     }
+    if (bytecode().handler_table_size() > 0) {
+      HandlerTable handler_table(*bytecode().object());
+      // ByteArray handler_table = bytecode().object()->handler_table();
+      USE(handler_table);
+    }
+
     if (!is_inline()) {
       DCHECK_EQ(0, predecessors_[bytecode().length()]);
     }
@@ -959,6 +975,9 @@ class MaglevGraphBuilder {
   MergePointInterpreterFrameState** merge_states_;
 
   InterpreterFrameState current_interpreter_frame_;
+
+  int catch_block_offset_ = -1;
+  Label* catch_label_;
 
 #ifdef DEBUG
   std::unordered_set<Node*> new_nodes_;

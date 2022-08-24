@@ -3003,6 +3003,17 @@ void ConstructWithSpread::GenerateCode(MaglevCodeGenState* code_gen_state,
   code_gen_state->DefineLazyDeoptPoint(lazy_deopt_info());
 }
 
+void CatchPoint::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
+void CatchPoint::GenerateCode(MaglevCodeGenState* code_gen_state,
+                              const ProcessingState& state) {
+  HandlerInfo* handler =
+      code_gen_state->compilation_info()->zone()->New<HandlerInfo>(
+          __ pc_offset_for_safepoint() -
+          0x19 /* HACK: catch point header size when debug */);
+  code_gen_state->PushHandlerInfo(handler);
+  handler->handler = catch_block_.block_ptr()->label();
+}
+
 void IncreaseInterruptBudget::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   set_temporaries_needed(1);

@@ -2640,6 +2640,29 @@ void MaglevGraphBuilder::VisitSetPendingMessage() {
 void MaglevGraphBuilder::VisitThrow() {
   ValueNode* exception = GetAccumulatorTagged();
   BuildCallRuntime(Runtime::kThrow, {exception});
+
+  int offset = iterator_.current_offset();
+
+  // This can throw, so we need to check if we are in a try block and get the
+  // offset of the catch block.
+  HandlerTable table(*bytecode().object());
+  int max_start = 0, idx = -1;
+  for (int i = 0; i < table.NumberOfRangeEntries(); ++i) {
+    int start = table.GetRangeStart(i);
+    if (offset < start) break;  // Must have found the entry.
+    int end = table.GetRangeEnd(i);
+    if (offset >= end) continue;
+    if (max_start < start) {
+      max_start = start;
+      idx = i;
+    }
+  }
+  if (idx != -1) {
+    // Inside a try block.
+    catch_block_offset_ = table.GetRangeHandler(idx);
+    catch_label_ = zone()->New<Label>();
+    AddNewNode<CatchPoint>({}, &jump_targets_[catch_block_offset_]);
+  }
   BuildAbort(AbortReason::kUnexpectedReturnFromThrow);
 }
 void MaglevGraphBuilder::VisitReThrow() {

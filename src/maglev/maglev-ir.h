@@ -183,6 +183,7 @@ class CompactInterpreterFrameState;
   V(GapMove)
 
 #define NODE_LIST(V)                  \
+  V(CatchPoint)                       \
   V(CheckMaps)                        \
   V(CheckSmi)                         \
   V(CheckNumber)                      \
@@ -3960,6 +3961,21 @@ class BranchIfReferenceCompare
 
  private:
   Operation operation_;
+};
+
+class CatchPoint : public FixedInputNodeT<0, CatchPoint> {
+  using Base = FixedInputNodeT<0, CatchPoint>;
+
+ public:
+  explicit CatchPoint(uint64_t bitfield, BasicBlockRef* catch_block)
+      : Base(bitfield), catch_block_(catch_block) {}
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  BasicBlockRef catch_block_;
 };
 
 }  // namespace maglev

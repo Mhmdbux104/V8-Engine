@@ -30,6 +30,12 @@ class DeferredCodeInfo {
   Label return_label;
 };
 
+struct HandlerInfo {
+  HandlerInfo(int pc) : handler(nullptr), pc_offset(pc) {}
+  Label* handler;
+  int pc_offset;
+};
+
 class MaglevCodeGenState {
  public:
   MaglevCodeGenState(MaglevCompilationInfo* compilation_info,
@@ -56,6 +62,9 @@ class MaglevCodeGenState {
     return lazy_deopts_;
   }
   inline void DefineLazyDeoptPoint(LazyDeoptInfo* info);
+
+  void PushHandlerInfo(HandlerInfo* handler) { handlers_.push_back(handler); }
+  const std::vector<HandlerInfo*>& handlers() const { return handlers_; }
 
   compiler::NativeContextRef native_context() const {
     return broker()->target_native_context();
@@ -119,6 +128,9 @@ class MaglevCodeGenState {
   std::vector<DeferredCodeInfo*> deferred_code_;
   std::vector<EagerDeoptInfo*> eager_deopts_;
   std::vector<LazyDeoptInfo*> lazy_deopts_;
+  std::vector<HandlerInfo*> handlers_;
+  // TODO(victorgomes): Should I add a MaglevExpectionHandlersTableBuilder?
+
   int untagged_slots_ = 0;
   int tagged_slots_ = 0;
 
