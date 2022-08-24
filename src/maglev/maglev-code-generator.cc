@@ -552,12 +552,12 @@ class MaglevCodeGeneratingNodeProcessor {
     __ bind(&deferred_call_stack_guard_);
     ASM_CODE_COMMENT_STRING(masm(), "Stack/interrupt call");
     // Save incoming new target or generator
-    // __ Push(new_target);
+    __ Push(kJavaScriptCallNewTargetRegister);
     // Push the frame size
     __ Push(Immediate(
         Smi::FromInt(code_gen_state_->stack_slots() * kSystemPointerSize)));
     __ CallRuntime(Runtime::kStackGuardWithGap, 1);
-    //__ Pop(new_target);
+    __ Pop(kJavaScriptCallNewTargetRegister);
     __ jmp(&deferred_call_stack_guard_return_);
   }
 
