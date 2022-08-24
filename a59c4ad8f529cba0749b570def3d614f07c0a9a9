@@ -16,6 +16,86 @@
       "message": "PTAL.",
       "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb13bc5d_194f0d82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-24T12:28:20Z",
+      "side": 1,
+      "message": "Looks nice! LGTM with comments / suggestions.",
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01b1f6c_9047c4c6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-24T12:28:20Z",
+      "side": 1,
+      "message": "We could DCHECK here that the register is not already in `param_regs_`, and then in the second pass we could remove processed parameters again, to have more unpinned registers. We would not rely on having more cache registers than parameter registers then.",
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f727db_903fe0bd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-24T12:28:20Z",
+      "side": 1,
+      "message": "nit: Maybe nicer to have this as a single assignment:\n    LiftoffRegList params_plus_first \u003d param_regs_ | LiftoffRegList{reg};\n  \nAnd then maybe just compute it directly in the argument below.",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 37
+      },
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f86eb4_75615f57",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-24T12:28:20Z",
+      "side": 1,
+      "message": "This should be capitalized, no? An maybe call it \"NextParam\", similar to \"NextLocation\" below.",
+      "range": {
+        "startLine": 683,
+        "startChar": 9,
+        "endLine": 683,
+        "endChar": 13
+      },
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
