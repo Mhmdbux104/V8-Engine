@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d66e7f6760c77df9ca8fe5263988e03fd0132dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e27c0f3_5d0b8e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-24T15:15:47Z",
+      "side": 1,
+      "message": "Any indication that this improves performance, and not just binary size? If so, please add it to the CL description.",
+      "revId": "d66e7f6760c77df9ca8fe5263988e03fd0132dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
