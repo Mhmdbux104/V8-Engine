@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be72d755_4dd69ce8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T15:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01b1f6c_9047c4c6",
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f727db_903fe0bd",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d21c01_a95a440a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T15:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f727db_903fe0bd",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 37
+      },
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0f86eb4_75615f57",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-08-24T12:28:20Z",
       "side": 1,
       "message": "This should be capitalized, no? An maybe call it \"NextParam\", similar to \"NextLocation\" below.",
+      "range": {
+        "startLine": 683,
+        "startChar": 9,
+        "endLine": 683,
+        "endChar": 13
+      },
+      "revId": "a59c4ad8f529cba0749b570def3d614f07c0a9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be8444d_7f7da1b5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T15:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f86eb4_75615f57",
       "range": {
         "startLine": 683,
         "startChar": 9,
