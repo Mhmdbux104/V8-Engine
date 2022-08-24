@@ -51,6 +51,24 @@
       "parentUuid": "219451f9_ed519938",
       "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b793b71d_b245baf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-08-24T07:32:44Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I\u0027ve checked the use side of BitcastWordToTaggedSigned(Int64Constant) in Builtins, and the majority are Compare and Store, which are covered in this CL.",
+      "parentUuid": "bb6c1d4e_4d640b89",
+      "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
