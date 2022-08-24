@@ -109,7 +109,8 @@ HeapStatistics HeapStatisticsCollector::CollectDetailedStatistics(
     }
   }
 
-  DCHECK_EQ(heap->stats_collector()->allocated_memory_size(),
+  // Resident size may be smaller due to discarded memory.
+  DCHECK_GE(heap->stats_collector()->allocated_memory_size(),
             stats.resident_size_bytes);
   return stats;
 }
