@@ -114,6 +114,7 @@ class MemoryChunk;
 class MemoryMeasurement;
 class MemoryReducer;
 class MinorMarkCompactCollector;
+class MinorMCJob;
 class NopRwxMemoryWriteScope;
 class ObjectIterator;
 class ObjectStats;
