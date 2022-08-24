@@ -16,6 +16,23 @@
       "message": "@Benedikt: Can you review / sign-off the changes in debug-wasm-objects.cc, please?",
       "revId": "94f92a13ae171b6587590c9916841af490c8709d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d963bc_fc329051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-08-24T11:12:12Z",
+      "side": 1,
+      "message": "LGTM (rubber-stamp) on src/debug",
+      "revId": "94f92a13ae171b6587590c9916841af490c8709d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
