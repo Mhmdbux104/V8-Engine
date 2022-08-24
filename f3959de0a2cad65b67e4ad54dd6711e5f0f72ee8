@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065aba9e_b4a2c35c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-24T12:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c89a95_46406e22",
+      "revId": "f3959de0a2cad65b67e4ad54dd6711e5f0f72ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dcee1f5_ab83e1d9",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-24T12:07:12Z",
       "side": 1,
       "message": "maybe DCHECK here that incremental marking is on as well?",
+      "revId": "f3959de0a2cad65b67e4ad54dd6711e5f0f72ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e12ce8e_c740a72b",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-24T12:47:36Z",
+      "side": 1,
+      "message": "The implication for that is a CHECK 2 lines above.",
+      "parentUuid": "4dcee1f5_ab83e1d9",
       "revId": "f3959de0a2cad65b67e4ad54dd6711e5f0f72ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
