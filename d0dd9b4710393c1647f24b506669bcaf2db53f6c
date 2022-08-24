@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d7a43c4_3a7bb58c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-24T10:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61eeda98_6362ae66",
+      "revId": "d0dd9b4710393c1647f24b506669bcaf2db53f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38dccb35_9741d5cd",
         "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
         "patchSetId": 2
