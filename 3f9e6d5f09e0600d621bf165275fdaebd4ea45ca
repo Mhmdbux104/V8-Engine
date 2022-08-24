@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2fb3a9_e6f0c4af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-24T08:22:37Z",
+      "side": 1,
+      "message": "A somewhat rubberstampy LGTM.\n\nChecked the build locally and it seems to work as intended. Very quick scan over the CL. I\u0027m okay with landing it without an in depth review, since this is only used internally.",
+      "revId": "3f9e6d5f09e0600d621bf165275fdaebd4ea45ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
