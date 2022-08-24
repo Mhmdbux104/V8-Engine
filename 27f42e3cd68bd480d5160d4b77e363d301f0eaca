@@ -56,6 +56,30 @@
       },
       "revId": "27f42e3cd68bd480d5160d4b77e363d301f0eaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94127ff0_314c2bcb",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-24T14:04:07Z",
+      "side": 1,
+      "message": "Good catch! I reverted this clang-format change. Could you please retry the CQ to see if this change cause the CQ failure?",
+      "parentUuid": "6adb2397_2aaca13f",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 71
+      },
+      "revId": "27f42e3cd68bd480d5160d4b77e363d301f0eaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
