@@ -282,7 +282,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/requests': {
-      'url': Var('chromium_url') + '/external/github.com/kennethreitz/requests.git' + '@' + 'refs/tags/v2.23.0',
+      'url': Var('chromium_url') + '/external/github.com/kennethreitz/requests.git' + '@' + '083aa67a0d3309ebe37eafbe7bfd96c235a019cf',
       'condition': 'checkout_android',
   },
   'third_party/zlib':
