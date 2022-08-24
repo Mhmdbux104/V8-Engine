@@ -499,6 +499,10 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
   return hash;
 }
 
+base::LazyMutex Isolate::process_wide_shared_isolate_mutex_ =
+    LAZY_MUTEX_INITIALIZER;
+Isolate* Isolate::process_wide_shared_isolate_{nullptr};
+
 base::Thread::LocalStorageKey Isolate::isolate_key_;
 base::Thread::LocalStorageKey Isolate::per_isolate_thread_data_key_;
 std::atomic<bool> Isolate::isolate_key_created_{false};
@@ -3243,14 +3247,60 @@ class TracingAccountingAllocator : public AccountingAllocator {
 std::atomic<size_t> Isolate::non_disposed_isolates_;
 #endif  // DEBUG
 
-// static
-Isolate* Isolate::New() { return Isolate::Allocate(false); }
+namespace {
+bool HasFlagThatRequiresSharedHeap() {
+  return i::FLAG_shared_string_table || i::FLAG_harmony_struct;
+}
+}  // namespace
 
 // static
-Isolate* Isolate::NewShared(const v8::Isolate::CreateParams& params) {
-  DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
-  Isolate* isolate = Isolate::Allocate(true);
-  v8::Isolate::Initialize(reinterpret_cast<v8::Isolate*>(isolate), params);
+Isolate* Isolate::GetProcessWideSharedIsolate() {
+  if (!V8_CAN_CREATE_SHARED_HEAP_BOOL) {
+    FATAL(
+        "Build configuration does not support creating shared heap. The RO "
+        "heap must be shared, and pointer compression must either be off or "
+        "use a shared cage. V8 is compiled with RO heap %s and pointers %s.",
+        V8_SHARED_RO_HEAP_BOOL ? "shared" : "NOT SHARED",
+        !COMPRESS_POINTERS_BOOL ? "NOT COMPRESSED"
+                                : (COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL
+                                       ? "COMPRESSED IN SHARED CAGE"
+                                       : "COMPRESSED IN PER-ISOLATE CAGE"));
+  }
+
+  base::MutexGuard guard(process_wide_shared_isolate_mutex_.Pointer());
+  if (process_wide_shared_isolate_ == nullptr) {
+    process_wide_shared_isolate_ = Allocate(true);
+    // TODO(v8:12547): Make shared heap constraints programmatically
+    // configurable and tailored for the shared heap.
+    v8::Isolate::CreateParams params;
+    size_t initial_shared_heap_size =
+        static_cast<size_t>(FLAG_initial_shared_heap_size) * MB;
+    size_t max_shared_heap_size =
+        static_cast<size_t>(FLAG_max_shared_heap_size) * MB;
+    if (initial_shared_heap_size != 0 && max_shared_heap_size != 0) {
+      params.constraints.ConfigureDefaultsFromHeapSize(initial_shared_heap_size,
+                                                       max_shared_heap_size);
+    } else {
+      params.constraints.ConfigureDefaults(
+          base::SysInfo::AmountOfPhysicalMemory(),
+          base::SysInfo::AmountOfVirtualMemory());
+    }
+    params.array_buffer_allocator =
+        v8::ArrayBuffer::Allocator::NewDefaultAllocator();
+    v8::Isolate::Initialize(
+        reinterpret_cast<v8::Isolate*>(process_wide_shared_isolate_), params);
+  }
+  return process_wide_shared_isolate_;
+}
+
+// static
+Isolate* Isolate::New() {
+  Isolate* isolate = Allocate(false);
+  // The first Isolate in the process, which is usually the main thread Isolate,
+  // creates the shared heap if needed.
+  if (HasFlagThatRequiresSharedHeap()) {
+    isolate->set_shared_isolate(GetProcessWideSharedIsolate());
+  }
   return isolate;
 }
 
@@ -3294,6 +3344,8 @@ void Isolate::Delete(Isolate* isolate) {
   SetIsolateThreadLocals(isolate, nullptr);
   isolate->set_thread_id(ThreadId::Current());
 
+  Isolate* maybe_shared_isolate = isolate->shared_isolate_;
+
   isolate->Deinit();
 
 #ifdef DEBUG
@@ -3301,7 +3353,7 @@ void Isolate::Delete(Isolate* isolate) {
 #endif  // DEBUG
 
   // Take ownership of the IsolateAllocator to ensure the Isolate memory will
-  // be available during Isolate descructor call.
+  // be available during Isolate destructor call.
   std::unique_ptr<IsolateAllocator> isolate_allocator =
       std::move(isolate->isolate_allocator_);
   isolate->~Isolate();
@@ -3310,6 +3362,21 @@ void Isolate::Delete(Isolate* isolate) {
 
   // Restore the previous current isolate.
   SetIsolateThreadLocals(saved_isolate, saved_data);
+
+  // If there is a shared isolate and this was the last client of it, also
+  // delete the shared isolate.
+  if (maybe_shared_isolate &&
+      maybe_shared_isolate->global_safepoint()->NoClients()) {
+    // Do nothing if the lock is held by someone else, as that means another
+    // Isolate is in the process of being created and will attach to the shared
+    // heap as a new client.
+    if (process_wide_shared_isolate_mutex_.Pointer()->TryLock()) {
+      delete maybe_shared_isolate->array_buffer_allocator();
+      Delete(maybe_shared_isolate);
+      process_wide_shared_isolate_ = nullptr;
+      process_wide_shared_isolate_mutex_.Pointer()->Unlock();
+    }
+  }
 }
 
 void Isolate::SetUpFromReadOnlyArtifacts(
