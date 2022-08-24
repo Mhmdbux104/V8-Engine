@@ -3,6 +3,86 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29e1f3fe_65b37585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "LGTM with nits. Thanks for fixing this!",
+      "revId": "edbd9ef0774298e5236f6c13c5b857fa337e3708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8882f996_54be480b",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "I suppose if we moved this into the if/else branches below and used the struct\u0027s/array\u0027s real type instead of `value.type()`, then that would provide a more precise type for the `Struct (anyref)` part of the test\u0027s output. It might be debatable though whether printing the static type or the actual type is more desirable there, and at any rate compared to this CL\u0027s primary purpose (which is to fix a crash) such a change can wait.",
+      "range": {
+        "startLine": 908,
+        "startChar": 6,
+        "endLine": 908,
+        "endChar": 80
+      },
+      "revId": "edbd9ef0774298e5236f6c13c5b857fa337e3708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49334485_e5c5263f",
+        "filename": "test/inspector/debugger/wasm-gc-anyref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "nit: one empty line is enough",
+      "revId": "edbd9ef0774298e5236f6c13c5b857fa337e3708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab04a01e_66eae8ac",
+        "filename": "test/inspector/debugger/wasm-gc-anyref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "nit: Comments should generally be proper sentences, with capitalization and punctuation.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "edbd9ef0774298e5236f6c13c5b857fa337e3708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0327bbe5_6d761f43",
         "filename": "test/inspector/wasm-inspector-test.js",
         "patchSetId": 4

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "61eeda98_6362ae66",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "My clangd finds 8 existing definitions of `kInvalidIndex` in various contexts 😊\n\nPlease don\u0027t rely on implicit signed/unsigned conversions (which work fine here, but some folks would like to ban them entirely for safety reasons, so while that hasn\u0027t been decided yet we at least shouldn\u0027t add more). I\u0027m fine with any of the following:\n```\nconstexpr uint32_t kNoIndex \u003d std::numeric_limits\u003cuint32_t\u003e::max();\nconstexpr uint32_t kNoIndex \u003d 0xFFFFFFFF;\nconstexpr uint32_t kNoIndex \u003d kMaxUInt32;\nconstexpr uint32_t kNoIndex \u003d ~0u;\n```",
+      "parentUuid": "5c834ebb_b6d3d215",
+      "revId": "d0dd9b4710393c1647f24b506669bcaf2db53f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38dccb35_9741d5cd",

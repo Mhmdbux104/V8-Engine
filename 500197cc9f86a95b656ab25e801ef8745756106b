@@ -22,6 +22,30 @@
       },
       "revId": "500197cc9f86a95b656ab25e801ef8745756106b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df8a83b_5bdca69e",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-24T10:31:43Z",
+      "side": 1,
+      "message": "Good question. I guess \"because Torque treads a fine balance between doing things magically and offering manual control, and that sometimes leads to suboptimal compromises and/or still leaves room for improvement\", or something like that.",
+      "parentUuid": "dc1b4085_f62b8c05",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 53
+      },
+      "revId": "500197cc9f86a95b656ab25e801ef8745756106b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
