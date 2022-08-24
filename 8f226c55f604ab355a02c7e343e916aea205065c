@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32baa769_0d5bf803",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-24T14:37:20Z",
+      "side": 1,
+      "message": "I moved this comment to here. It should be the same with `sources +\u003d [  ### gcmole(arch:x64) ###` and will not trigger a clang-format warning.",
+      "revId": "8f226c55f604ab355a02c7e343e916aea205065c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

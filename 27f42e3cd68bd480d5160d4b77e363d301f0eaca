@@ -80,6 +80,30 @@
       },
       "revId": "27f42e3cd68bd480d5160d4b77e363d301f0eaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c452d98a_099b9aed",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-24T14:37:20Z",
+      "side": 1,
+      "message": "after reading some `tools/gcmole/gcmole.py` code, I found if we clang format into `sources +\u003d [ \"test-log-stack-tracer.cc\" ]  ### gcmole(arch:x64) ###`, then `gcmole(arch:x64)` will apply to `test-stack-unwinding-win64.cc`. I think this is the reason why CQ result in gcmole error.",
+      "parentUuid": "94127ff0_314c2bcb",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 71
+      },
+      "revId": "27f42e3cd68bd480d5160d4b77e363d301f0eaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
