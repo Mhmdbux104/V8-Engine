@@ -16,12 +16,15 @@
 #include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/platform/mutex.h"
 #include "src/base/small-vector.h"
+#include "src/base/template-utils.h"
 #include "src/base/vector.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/machine-type.h"
 #include "src/common/globals.h"
 #include "src/compiler/globals.h"
+#include "src/compiler/turboshaft/utils.h"
 #include "src/compiler/write-barrier-kind.h"
 #include "src/zone/zone.h"
 
@@ -59,9 +62,10 @@ class Graph;
 //   the static `New` function, see `CallOp` for an example.
 
 #define TURBOSHAFT_OPERATION_LIST(V) \
-  V(Binop)                           \
+  V(WordBinop)                       \
+  V(FloatBinop)                      \
   V(OverflowCheckedBinop)            \
-  V(IntegerUnary)                    \
+  V(WordUnary)                       \
   V(FloatUnary)                      \
   V(Shift)                           \
   V(Equal)                           \
@@ -93,6 +97,7 @@ class Graph;
   V(Branch)                          \
   V(CatchException)                  \
   V(Switch)                          \
+  V(Tuple)                           \
   V(Projection)
 
 enum class Opcode : uint8_t {
@@ -249,8 +254,7 @@ struct OpProperties {
     return {false, false, false, true};
   }
   bool operator==(const OpProperties& other) const {
-    return can_read == other.can_read &&
-           can_write == other.can_write &&
+    return can_read == other.can_read && can_write == other.can_write &&
            can_abort == other.can_abort &&
            is_block_terminator == other.is_block_terminator;
   }
@@ -470,7 +474,55 @@ struct FixedArityOperationT : OperationT<Derived> {
   }
 };
 
-struct BinopOp : FixedArityOperationT<2, BinopOp> {
+struct SupportedOperations {
+  bool float32_round_down;
+  bool float64_round_down;
+  bool float32_round_up;
+  bool float64_round_up;
+  bool float32_round_to_zero;
+  bool float64_round_to_zero;
+  bool float32_round_ties_even;
+  bool float64_round_ties_even;
+  bool float64_round_ties_away;
+  bool int32_div_is_safe;
+  bool uint32_div_is_safe;
+  bool word32_shift_is_safe;
+  bool word32_ctz;
+  bool word64_ctz;
+  bool word64_ctz_lowerable;
+  bool word32_popcnt;
+  bool word64_popcnt;
+  bool word32_reverse_bits;
+  bool word64_reverse_bits;
+  bool float32_select;
+  bool float64_select;
+  bool int32_abs_with_overflow;
+  bool int64_abs_with_overflow;
+  bool word32_rol;
+  bool word64_rol;
+  bool word64_rol_lowerable;
+  bool sat_conversion_is_safe;
+  bool word32_select;
+  bool word64_select;
+
+  static const SupportedOperations& Get() {
+#ifdef DEBUG
+    {
+      base::MutexGuard lock(mutex_.Pointer());
+      DCHECK(initialized_);
+    }
+#endif
+    return instance_;
+  }
+  static void Initialize();
+
+ private:
+  static bool initialized_;
+  static base::LazyMutex mutex_;
+  static SupportedOperations instance_;
+};
+
+struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   enum class Kind : uint8_t {
     kAdd,
     kMul,
@@ -479,15 +531,11 @@ struct BinopOp : FixedArityOperationT<2, BinopOp> {
     kBitwiseAnd,
     kBitwiseOr,
     kBitwiseXor,
-    kMin,
-    kMax,
     kSub,
     kSignedDiv,
     kUnsignedDiv,
     kSignedMod,
     kUnsignedMod,
-    kPower,
-    kAtan2,
   };
   Kind kind;
   MachineRepresentation rep;
@@ -506,16 +554,12 @@ struct BinopOp : FixedArityOperationT<2, BinopOp> {
       case Kind::kBitwiseAnd:
       case Kind::kBitwiseOr:
       case Kind::kBitwiseXor:
-      case Kind::kMin:
-      case Kind::kMax:
         return true;
       case Kind::kSub:
       case Kind::kSignedDiv:
       case Kind::kUnsignedDiv:
       case Kind::kSignedMod:
       case Kind::kUnsignedMod:
-      case Kind::kPower:
-      case Kind::kAtan2:
         return false;
     }
   }
@@ -530,8 +574,6 @@ struct BinopOp : FixedArityOperationT<2, BinopOp> {
       case Kind::kBitwiseAnd:
       case Kind::kBitwiseOr:
       case Kind::kBitwiseXor:
-      case Kind::kMin:
-      case Kind::kMax:
         return true;
       case Kind::kSignedMulOverflownBits:
       case Kind::kUnsignedMulOverflownBits:
@@ -540,8 +582,6 @@ struct BinopOp : FixedArityOperationT<2, BinopOp> {
       case Kind::kUnsignedDiv:
       case Kind::kSignedMod:
       case Kind::kUnsignedMod:
-      case Kind::kPower:
-      case Kind::kAtan2:
         return false;
     }
   }
@@ -563,18 +603,60 @@ struct BinopOp : FixedArityOperationT<2, BinopOp> {
       case Kind::kSignedMod:
       case Kind::kUnsignedMod:
         return false;
-      case Kind::kMin:
-      case Kind::kMax:
-      case Kind::kPower:
-      case Kind::kAtan2:
-        // Doesn't apply to operations only supported on floating-point
-        // representations.
-        UNREACHABLE();
     }
   }
 
-  BinopOp(OpIndex left, OpIndex right, Kind kind, MachineRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+  WordBinopOp(OpIndex left, OpIndex right, Kind kind, MachineRepresentation rep)
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kWord32,
+                          MachineRepresentation::kWord64));
+  }
+  auto options() const { return std::tuple{kind, rep}; }
+  void PrintOptions(std::ostream& os) const;
+};
+
+struct FloatBinopOp : FixedArityOperationT<2, FloatBinopOp> {
+  enum class Kind : uint8_t {
+    kAdd,
+    kMul,
+    kMin,
+    kMax,
+    kSub,
+    kDiv,
+    kMod,
+    kPower,
+    kAtan2,
+  };
+  Kind kind;
+  MachineRepresentation rep;
+
+  static constexpr OpProperties properties = OpProperties::Pure();
+
+  OpIndex left() const { return input(0); }
+  OpIndex right() const { return input(1); }
+
+  static bool IsCommutative(Kind kind) {
+    switch (kind) {
+      case Kind::kAdd:
+      case Kind::kMul:
+      case Kind::kMin:
+      case Kind::kMax:
+        return true;
+      case Kind::kSub:
+      case Kind::kDiv:
+      case Kind::kMod:
+      case Kind::kPower:
+      case Kind::kAtan2:
+        return false;
+    }
+  }
+
+  FloatBinopOp(OpIndex left, OpIndex right, Kind kind,
+               MachineRepresentation rep)
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kFloat32,
+                          MachineRepresentation::kFloat64));
+  }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
 };
@@ -606,12 +688,15 @@ struct OverflowCheckedBinopOp
 
   OverflowCheckedBinopOp(OpIndex left, OpIndex right, Kind kind,
                          MachineRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kWord32,
+                          MachineRepresentation::kWord64));
+  }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
 };
 
-struct IntegerUnaryOp : FixedArityOperationT<1, IntegerUnaryOp> {
+struct WordUnaryOp : FixedArityOperationT<1, WordUnaryOp> {
   enum class Kind : uint8_t {
     kReverseBytes,
     kCountLeadingZeros,
@@ -622,11 +707,14 @@ struct IntegerUnaryOp : FixedArityOperationT<1, IntegerUnaryOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  explicit IntegerUnaryOp(OpIndex input, Kind kind, MachineRepresentation rep)
-      : Base(input), kind(kind), rep(rep) {}
+  explicit WordUnaryOp(OpIndex input, Kind kind, MachineRepresentation rep)
+      : Base(input), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kWord32,
+                          MachineRepresentation::kWord64));
+  }
   auto options() const { return std::tuple{kind, rep}; }
 };
-std::ostream& operator<<(std::ostream& os, IntegerUnaryOp::Kind kind);
+std::ostream& operator<<(std::ostream& os, WordUnaryOp::Kind kind);
 
 struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
   enum class Kind : uint8_t {
@@ -658,8 +746,14 @@ struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
 
   OpIndex input() const { return Base::input(0); }
 
+  static bool IsSupported(Kind kind, MachineRepresentation rep);
+
   explicit FloatUnaryOp(OpIndex input, Kind kind, MachineRepresentation rep)
-      : Base(input), kind(kind), rep(rep) {}
+      : Base(input), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kFloat32,
+                          MachineRepresentation::kFloat64));
+    DCHECK(IsSupported(kind, rep));
+  }
   auto options() const { return std::tuple{kind, rep}; }
 };
 std::ostream& operator<<(std::ostream& os, FloatUnaryOp::Kind kind);
@@ -693,9 +787,26 @@ struct ShiftOp : FixedArityOperationT<2, ShiftOp> {
         return false;
     }
   }
+  // The Word32 and Word64 versions of the operator compute the same result when
+  // truncated to 32 bit.
+  static bool AllowsWord64ToWord32Truncation(Kind kind) {
+    switch (kind) {
+      case Kind::kShiftLeft:
+        return true;
+      case Kind::kShiftRightArithmeticShiftOutZeros:
+      case Kind::kShiftRightArithmetic:
+      case Kind::kShiftRightLogical:
+      case Kind::kRotateRight:
+      case Kind::kRotateLeft:
+        return false;
+    }
+  }
 
   ShiftOp(OpIndex left, OpIndex right, Kind kind, MachineRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kWord32,
+                          MachineRepresentation::kWord64));
+  }
   auto options() const { return std::tuple{kind, rep}; }
 };
 std::ostream& operator<<(std::ostream& os, ShiftOp::Kind kind);
@@ -735,7 +846,12 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
 
   ComparisonOp(OpIndex left, OpIndex right, Kind kind,
                MachineRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK_EQ(rep, any_of(MachineRepresentation::kWord32,
+                          MachineRepresentation::kWord64,
+                          MachineRepresentation::kFloat32,
+                          MachineRepresentation::kFloat64));
+  }
   auto options() const { return std::tuple{kind, rep}; }
 };
 std::ostream& operator<<(std::ostream& os, ComparisonOp::Kind kind);
@@ -746,16 +862,17 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
     // precisely
     kSignedNarrowing,
     kUnsignedNarrowing,
-    // reduce integer bit-width, resulting in a modulo operation
-    kIntegerTruncate,
     // convert between different floating-point types
     kFloatConversion,
-    // system-specific conversion to (un)signed number
+    // conversion to signed integer, rounding towards zero,
+    // overflow behavior system-specific
     kSignedFloatTruncate,
-    kUnsignedFloatTruncate,
     // like kSignedFloatTruncate, but overflow guaranteed to result in the
     // minimal integer
     kSignedFloatTruncateOverflowToMin,
+    // JS semantics float64 to word32 truncation
+    // https://tc39.es/ecma262/#sec-touint32
+    kJSFloatTruncate,
     // convert (un)signed integer to floating-point value
     kSignedToFloat,
     kUnsignedToFloat,
@@ -1001,7 +1118,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     }
   }
 
-  bool IsIntegral(uint64_t value) const {
+  bool IsWord(uint64_t value) const {
     switch (kind) {
       case Kind::kWord32:
         return static_cast<uint32_t>(value) == word32();
@@ -1405,6 +1522,9 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
   auto options() const { return std::tuple{if_true, if_false}; }
 };
 
+// `CatchExceptionOp` has to follow a `CallOp` with a subsequent
+// `CheckLazyDeoptOp`. It provides the exception value, which might only be used
+// from the `if_exception` successor.
 struct CatchExceptionOp : FixedArityOperationT<1, CatchExceptionOp> {
   Block* if_success;
   Block* if_exception;
@@ -1446,25 +1566,27 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   auto options() const { return std::tuple{cases, default_case}; }
 };
 
+// Tuples are only used to lower operations with multiple outputs.
+// `TupleOp` should be folded away by subsequent `ProjectionOp`s.
+struct TupleOp : OperationT<TupleOp> {
+  static constexpr OpProperties properties = OpProperties::Pure();
+
+  explicit TupleOp(base::Vector<const OpIndex> inputs) : Base(inputs) {}
+  auto options() const { return std::tuple{}; }
+};
+
 // For operations that produce multiple results, we use `ProjectionOp` to
 // distinguish them.
 struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
-  enum class Kind : uint8_t { kExceptionValue, kTuple };
-  Kind kind;
   uint16_t index;
 
   static constexpr OpProperties properties = OpProperties::Pure();
 
   OpIndex input() const { return Base::input(0); }
 
-  ProjectionOp(OpIndex input, Kind kind, uint16_t index)
-      : Base(input), kind(kind), index(index) {
-    DCHECK_IMPLIES(kind != Kind::kTuple, index == 0);
-  }
-  auto options() const { return std::tuple{kind, index}; }
+  ProjectionOp(OpIndex input, uint16_t index) : Base(input), index(index) {}
+  auto options() const { return std::tuple{index}; }
 };
-
-std::ostream& operator<<(std::ostream& os, ProjectionOp::Kind kind);
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::properties,
 static constexpr OpProperties kOperationPropertiesTable[kNumberOfOpcodes] = {
