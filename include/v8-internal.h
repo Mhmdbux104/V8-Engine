@@ -539,8 +539,10 @@ class Internals {
   static const int kIsolateCageBaseOffset = 0;
   static const int kIsolateStackGuardOffset =
       kIsolateCageBaseOffset + kApiSystemPointerSize;
+  static const int kVariousBooleanFlagsOffset =
+      kIsolateStackGuardOffset + kApiSystemPointerSize;
   static const int kBuiltinTier0EntryTableOffset =
-      kIsolateStackGuardOffset + kStackGuardSize;
+      kVariousBooleanFlagsOffset + kStackGuardSize;
   static const int kBuiltinTier0TableOffset =
       kBuiltinTier0EntryTableOffset + kBuiltinTier0EntryTableSize;
   static const int kIsolateEmbedderDataOffset =
