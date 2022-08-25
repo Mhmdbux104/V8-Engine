@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f675ee6_b37355f0",
+        "filename": "tools/clusterfuzz/js_fuzzer/foozzie_launcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-25T14:10:48Z",
+      "side": 1,
+      "message": "This might actually deserve a test... but there\u0027s none yet for this kind of script. I tested this manually and locally for now on an existing foozzie bug. If it actually works, I\u0027ll think about if it\u0027s worth adding a test (that doesn\u0027t need any mocking ideally).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "e36d0477c624988f675d35371b3eaf2e60ace98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53745680_ad5f68f5",
+        "filename": "tools/clusterfuzz/js_fuzzer/foozzie_launcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-25T14:10:48Z",
+      "side": 1,
+      "message": "@ochang: Not sure if this would still return true on clusterfuzz cloud bots? No harm if it doesn\u0027t, but then this change is a no-op.",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "e36d0477c624988f675d35371b3eaf2e60ace98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
