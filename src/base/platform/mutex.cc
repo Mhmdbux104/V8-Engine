@@ -6,6 +6,8 @@
 
 #include <errno.h>
 
+#include "src/base/platform/condition-variable.h"
+
 #if DEBUG
 #include <unordered_set>
 #endif  // DEBUG
@@ -222,33 +224,65 @@ bool RecursiveMutex::TryLock() {
   return true;
 }
 
-#if V8_OS_DARWIN
+// TODO(dm): only V8_OS_DARWIN
+#if V8_OS_DARWIN || V8_OS_POSIX
 
-SharedMutex::SharedMutex() { InitializeNativeHandle(&native_handle_); }
+// The default constructors of Mutex and ConditionVariable will initialize and
+// destruct the fields of {native_handle_} automatically.
+SharedMutex::SharedMutex() = default;
+SharedMutex::~SharedMutex() = default;
 
-SharedMutex::~SharedMutex() { DestroyNativeHandle(&native_handle_); }
-
-void SharedMutex::LockShared() { LockExclusive(); }
+void SharedMutex::LockShared() {
+  LockExclusive();
+  native_handle_.shared_count++;
+  UnlockExclusive();
+}
 
 void SharedMutex::LockExclusive() {
+  // TODO(dm): is this DCHECK still valid?
   DCHECK(TryHoldSharedMutex(this));
-  LockNativeHandle(&native_handle_);
+  MutexGuard guard(&native_handle_.ex_cv_lock);
+  native_handle_.ex_lock.Lock();
+  while (native_handle_.shared_count != 0) {
+    native_handle_.ex_cv->Wait(&native_handle_.ex_cv_lock);
+  }
 }
 
-void SharedMutex::UnlockShared() { UnlockExclusive(); }
+void SharedMutex::UnlockShared() {
+  MutexGuard guard(&native_handle_.ex_cv_lock);
+  native_handle_.shared_count--;
+  native_handle_.ex_cv->NotifyOne();
+}
 
 void SharedMutex::UnlockExclusive() {
+  // TODO(dm): is this DCHECK still valid?
   DCHECK(TryReleaseSharedMutex(this));
-  UnlockNativeHandle(&native_handle_);
+  native_handle_.ex_lock.Unlock();
 }
 
-bool SharedMutex::TryLockShared() { return TryLockExclusive(); }
+bool SharedMutex::TryLockShared() {
+  if (!native_handle_.ex_lock.TryLock()) return false;
+  native_handle_.shared_count++;
+  native_handle_.ex_lock.Unlock();
+  return true;
+}
 
 bool SharedMutex::TryLockExclusive() {
+  // TODO(dm): is this DCHECK still valid?
   DCHECK(SharedMutexNotHeld(this));
-  if (!TryLockNativeHandle(&native_handle_)) return false;
-  DCHECK(TryHoldSharedMutex(this));
-  return true;
+  if (!native_handle_.ex_lock.TryLock()) return false;
+  if (native_handle_.shared_count == 0) {
+    // Is {shared_count} is 0, then all of the shared locks have been released,
+    // and there is no need to use the condition variable.
+    return true;
+  } else {
+    // Note that there is a chance that {shared_count} became 0 after we've
+    // checked if it's 0, since UnlockShared doesn't lock {ex_lock}.
+    // Nevertheless, the specification of TryLockExclusive allows to return
+    // false even though the mutex isn't already locked.
+    native_handle_.ex_lock.Unlock();
+    return false;
+  }
 }
 
 #else  // !V8_OS_DARWIN
