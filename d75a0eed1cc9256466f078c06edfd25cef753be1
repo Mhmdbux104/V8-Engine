@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee91f92a_f38ef15f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-25T07:17:14Z",
+      "side": 1,
+      "message": "FYI, binary size increases are:\n- 16.4 kB on android arm32\n- 12.3 kB on android arm64\n- 4.4 kB on ia32\n- 4.2 kB on x64\n",
+      "revId": "d75a0eed1cc9256466f078c06edfd25cef753be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
