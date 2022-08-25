@@ -16,6 +16,108 @@
       "message": "Thanks for your comments",
       "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34920a95_90ff696b",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "What\u0027s not obvious to me: IsStopped() only checks job_handle_ but that might not have been initialized in ScheduleJob because no work was left. So in that case we would reset garbage_collector_ and marking_worklists_ again in the next RescheduleJobIfNeeded invocation. I think this works but it\u0027s imho not super clear.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccb9f78_f89822f4",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "I think here we should DCHECK that the right garbage_collector_ is set.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d89e55_abe83d85",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "Nit: !FLAG_concurrent_marking \u0026\u0026 !FLAG_parallel_marking",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0ae89d_6746eb02",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "I would avoid overloading this method. Could we use only this method here? It seems like almost all uses know whether to start major or minor incremental marking, the exception might be PerformSharedGarbageCollection.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8395c413_3713472d",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "Do we need this method and should it be public? I couldn\u0027t find a user.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c288afc_4e24f689",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T20:01:19Z",
+      "side": 1,
+      "message": "I would propose to make this base::Optional\u003cGarbageCollector\u003e instead.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
