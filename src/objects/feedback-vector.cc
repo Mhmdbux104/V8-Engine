@@ -434,6 +434,7 @@ void FeedbackVector::set_tiering_state(TieringState state) {
 
 void FeedbackVector::reset_flags() {
   set_flags(TieringStateBits::encode(TieringState::kNone) |
+            LogNextExecutionBit::encode(false) |
             MaybeHasOptimizedCodeBit::encode(false) |
             OsrTieringStateBit::encode(TieringState::kNone) |
             MaybeHasOptimizedOsrCodeBit::encode(false));

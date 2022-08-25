@@ -6300,14 +6300,14 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 
 void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
     Register optimization_state, Register feedback_vector,
-    Label* has_optimized_code_or_state) {
+    Label* tiering_state_needs_processing) {
   ASM_CODE_COMMENT(this);
   Register scratch = t2;
   Lhu(optimization_state,
       FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
   And(scratch, optimization_state,
-      Operand(FeedbackVector::kHasOptimizedCodeOrTieringStateIsAnyRequestMask));
-  Branch(has_optimized_code_or_state, ne, scratch, Operand(zero_reg));
+      Operand(FeedbackVector::kTieringStateNeedsProcessing));
+  Branch(tiering_state_needs_processing, ne, scratch, Operand(zero_reg));
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
