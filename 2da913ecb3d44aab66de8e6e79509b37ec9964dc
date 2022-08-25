@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044196a8_ce067e35",
+        "filename": "test/inspector/debugger/wasm-gc-anyref-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7c46af6_9aabb7f7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3bef84_b3f7b6cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-24T15:14:59Z",
       "side": 1,
       "message": "In theory this could be `nullref` but then I\u0027d have to once again \"retrieve\" the special null type (as we have 3 now), so I decided to keep the static type here, also as it doesn\u0027t add any new information. Still, it\u0027s a bit inconsistent.",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c02319_a503109e",
+        "filename": "test/inspector/debugger/wasm-gc-anyref-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b3bef84_b3f7b6cd",
       "range": {
         "startLine": 25,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8387408c_1002e2da",
+        "filename": "test/inspector/debugger/wasm-gc-anyref-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "I think it\u0027s in `test/inspector/wasm-inspector-test.js`, specifically `function dumpTables` looks like it might be responsible for this line of output.\n\nImproving that might be worthwhile (so that these tests come closer to the interactive DevTools behavior), but can happen as a non-time-critical followup.",
+      "parentUuid": "b1a0afab_a39b0131",
+      "range": {
+        "startLine": 31,
+        "startChar": 78,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cebd6f5_92e4d8bf",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1976431e_249d4c59",
+        "filename": "test/inspector/debugger/wasm-gc-breakpoints-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cebd6f5_92e4d8bf",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a6f4bac_8074cc3a",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-08-24T15:14:59Z",
       "side": 1,
       "message": "This is a funcref to the function. As the serialization doesn\u0027t expand the proxy, this isn\u0027t visible here. In dev tools, we can see the JS variant of the function as desired.",
+      "range": {
+        "startLine": 30,
+        "startChar": 62,
+        "endLine": 30,
+        "endChar": 69
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874672c6_fb74406d",
+        "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a6f4bac_8074cc3a",
       "range": {
         "startLine": 30,
         "startChar": 62,

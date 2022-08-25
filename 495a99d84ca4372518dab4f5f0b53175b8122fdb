@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd126c6c_762ce80b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "495a99d84ca4372518dab4f5f0b53175b8122fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cac941b_a8d62495",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "This is somewhat more accurate than we can actually be sure of: it could be a JS Number that just so happened to be represented as a Smi. I\u0027d revert this part.",
+      "range": {
+        "startLine": 932,
+        "startChar": 8,
+        "endLine": 933,
+        "endChar": 59
+      },
+      "revId": "495a99d84ca4372518dab4f5f0b53175b8122fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e48b1ae_406600a4",
+        "filename": "test/inspector/debugger/wasm-gc-anyref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "nit: 80 chars per line please",
+      "range": {
+        "startLine": 77,
+        "startChar": 80,
+        "endLine": 77,
+        "endChar": 89
+      },
+      "revId": "495a99d84ca4372518dab4f5f0b53175b8122fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a1bc71_827db908",
+        "filename": "test/inspector/debugger/wasm-gc-anyref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "Please add a bit more detail to make our future lives easier. Something like: \"The problem right now is the 33-bit shift for i31ref values on non-pointer-compressed platforms, which means i31refs and Smis have different encodings there but it\u0027s impossible to tell them apart.\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "495a99d84ca4372518dab4f5f0b53175b8122fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d741f7e_3c8ff488",
+        "filename": "test/inspector/debugger/wasm-gc-anyref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "80col",
+      "range": {
+        "startLine": 113,
+        "startChar": 80,
+        "endLine": 113,
+        "endChar": 93
+      },
+      "revId": "495a99d84ca4372518dab4f5f0b53175b8122fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

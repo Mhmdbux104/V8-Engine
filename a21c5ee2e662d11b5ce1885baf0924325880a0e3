@@ -22,6 +22,30 @@
       },
       "revId": "a21c5ee2e662d11b5ce1885baf0924325880a0e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f25b4a_f8b9bbf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-25T16:58:09Z",
+      "side": 1,
+      "message": "I find this really hard to decide. For debugging, I imagine there may be value in having both bits of information: \"this needs to be an anyref, and it happens to be a struct right now\". But I can also see how using the displayed type for conveying additional information (such as the struct type\u0027s name) may be helpful.\n\nUpdate: in offline conversation, you pointed out that debuggers like GDB also only show the actual type of values; besides, static types can be determined by looking at the definition of the local or parameter. Those are good arguments for showing the actual type in the inspector side panel (as this CL does).",
+      "parentUuid": "58b1dc19_d668270c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "a21c5ee2e662d11b5ce1885baf0924325880a0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
