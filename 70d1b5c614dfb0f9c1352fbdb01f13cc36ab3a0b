@@ -16,6 +16,23 @@
       "message": "Clemens, PTAL wasm",
       "revId": "70d1b5c614dfb0f9c1352fbdb01f13cc36ab3a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13568ba_a067c61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-08-25T08:34:26Z",
+      "side": 1,
+      "message": "LGTM, thanks. Should we enable the warning in BUILD.gn, to protect against regressions?",
+      "revId": "70d1b5c614dfb0f9c1352fbdb01f13cc36ab3a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
