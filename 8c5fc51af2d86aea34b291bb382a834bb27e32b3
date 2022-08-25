@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10bd12d_4c3c12b6",
+        "filename": "test/unittests/objects/weakmaps-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-25T07:27:31Z",
+      "side": 1,
+      "message": "I guess it is this missing `ManualGCScope` caused tsan to fail. I added the missing ManualGCScope. I don\u0027t have Linux so I cannot trigger a tsan build. Could you please help to add tsan to dry run bot and let us try if this fix will work?",
+      "revId": "8c5fc51af2d86aea34b291bb382a834bb27e32b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
