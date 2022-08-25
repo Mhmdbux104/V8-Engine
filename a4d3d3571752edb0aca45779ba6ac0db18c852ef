@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d527df81_80044b47",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-25T12:20:27Z",
+      "side": 1,
+      "message": "Yes, I could do that. I thought about it, we might need to add more data to track this though. Note that this function is only called for basic blocks with no predecessor, so it is rarely called. One would also expect the table to be small (I think).",
+      "parentUuid": "d356b1f9_d6bb36e3",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "a4d3d3571752edb0aca45779ba6ac0db18c852ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1564b582_8f6211a3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-25T11:57:30Z",
       "side": 1,
       "message": "all JSCalls can throw, so just add Throw to JSCall",
+      "range": {
+        "startLine": 3353,
+        "startChar": 20,
+        "endLine": 3353,
+        "endChar": 26
+      },
+      "revId": "a4d3d3571752edb0aca45779ba6ac0db18c852ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ec98f9_c8e98283",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-25T12:20:27Z",
+      "side": 1,
+      "message": "Right! Will update this.",
+      "parentUuid": "1564b582_8f6211a3",
       "range": {
         "startLine": 3353,
         "startChar": 20,
