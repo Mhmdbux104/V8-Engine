@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e1558a_c528263d",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-25T07:54:56Z",
+      "side": 1,
+      "message": "I forgot to add the `ManualGCScope` statement in https://chromium-review.googlesource.com/c/v8/v8/+/3817621. I guess it is this missing  `ManualGCScope` caused tsan to fail. I added the missing ManualGCScope. I don\u0027t have Linux so I cannot trigger a tsan build. Could you please help to add tsan to dry run bot and let us try if this fix will work?",
+      "revId": "3f28db11c3c8c94bee1dd6aa1ea15c8b311000f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
