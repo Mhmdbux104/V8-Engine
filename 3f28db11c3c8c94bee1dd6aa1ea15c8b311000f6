@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "413ba8c3_9c39f961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-25T09:02:40Z",
+      "side": 1,
+      "message": "It seems you have to update the EmbedderHeapTracer first to not use the deprecated API.",
+      "revId": "3f28db11c3c8c94bee1dd6aa1ea15c8b311000f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8e1558a_c528263d",
         "filename": "test/unittests/heap/global-handles-unittest.cc",
         "patchSetId": 2
