@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2758488c_e1c364f4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T07:23:18Z",
+      "side": 1,
+      "message": "It feels a bit strange that we need to pair that RescheduleJobIfNeeded with that SetUp invocation. Doesn\u0027t RescheduleJobIfNeeded always know whether it wants minor or major? I guess we could pass the GarbageCollector to RescheduleJobIfNeeded directly.",
+      "revId": "0fe3e77d5505ad94ff78ef07a87c59a478fba4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4736a2_8d492594",
+        "filename": "test/cctest/heap/heap-utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-25T07:23:18Z",
+      "side": 1,
+      "message": "Is this necessary? Could we have SimulateIncrementalMarking to always perform major incremental marking and e.g. SimulateMinorIncrementalMarking for minor mc?",
+      "revId": "0fe3e77d5505ad94ff78ef07a87c59a478fba4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
