@@ -3091,9 +3091,11 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
 
   TNode<Map> lookup_start_object_map =
       LoadReceiverMap(p->receiver_and_lookup_start_object());
-  GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
+  // GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (!p->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3122,14 +3124,16 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                       &if_handler, &miss, &direct_exit);
   }
 
-  BIND(&no_feedback);
-  {
-    Comment("LoadIC_nofeedback");
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    direct_exit.ReturnCallStub(
-        Builtins::CallableFor(isolate(), Builtin::kLoadIC_NoFeedback),
-        p->context(), p->receiver(), p->name(),
-        SmiConstant(FeedbackSlotKind::kLoadProperty));
+  if (!p->IsGuranteedFeedbackVector()) {
+    BIND(&no_feedback);
+    {
+      Comment("LoadIC_nofeedback");
+      // Call into the stub that implements the non-inlined parts of LoadIC.
+      direct_exit.ReturnCallStub(
+          Builtins::CallableFor(isolate(), Builtin::kLoadIC_NoFeedback),
+          p->context(), p->receiver(), p->name(),
+          SmiConstant(FeedbackSlotKind::kLoadProperty));
+    }
   }
 
   BIND(&miss);
@@ -3146,7 +3150,9 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
       non_inlined(this, Label::kDeferred), try_polymorphic(this),
       miss(this, Label::kDeferred);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (!p->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // The lookup start object cannot be a SMI, since it's the home object's
   // prototype, and it's not possible to set SMIs as prototypes.
@@ -3165,8 +3171,10 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
                             &direct_exit);
   }
 
-  BIND(&no_feedback);
-  { LoadSuperIC_NoFeedback(p); }
+  if (!p->IsGuranteedFeedbackVector()) {
+    BIND(&no_feedback);
+    { LoadSuperIC_NoFeedback(p); }
+  }
 
   BIND(&try_polymorphic);
   TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
@@ -3285,11 +3293,15 @@ void AccessorAssembler::LoadGlobalIC(TNode<HeapObject> maybe_feedback_vector,
                                      const LazyNode<Context>& lazy_context,
                                      const LazyNode<Name>& lazy_name,
                                      TypeofMode typeof_mode,
+                                     FeedbackVectorMode feedback_mode,
                                      ExitPoint* exit_point) {
   Label try_handler(this, Label::kDeferred), miss(this, Label::kDeferred),
       no_feedback(this, Label::kDeferred);
 
-  GotoIf(IsUndefined(maybe_feedback_vector), &no_feedback);
+  if (feedback_mode == FeedbackVectorMode::kNotGuranteedFeedbackVector) {
+    GotoIf(IsUndefined(maybe_feedback_vector), &no_feedback);
+  }
+
   {
     TNode<TaggedIndex> slot = lazy_slot();
 
@@ -3314,15 +3326,17 @@ void AccessorAssembler::LoadGlobalIC(TNode<HeapObject> maybe_feedback_vector,
     }
   }
 
-  BIND(&no_feedback);
-  {
-    int ic_kind =
-        static_cast<int>((typeof_mode == TypeofMode::kInside)
-                             ? FeedbackSlotKind::kLoadGlobalInsideTypeof
-                             : FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
-    exit_point->ReturnCallStub(
-        Builtins::CallableFor(isolate(), Builtin::kLoadGlobalIC_NoFeedback),
-        lazy_context(), lazy_name(), SmiConstant(ic_kind));
+  if (feedback_mode == FeedbackVectorMode::kNotGuranteedFeedbackVector) {
+    BIND(&no_feedback);
+    {
+      int ic_kind =
+          static_cast<int>((typeof_mode == TypeofMode::kInside)
+                               ? FeedbackSlotKind::kLoadGlobalInsideTypeof
+                               : FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
+      exit_point->ReturnCallStub(
+          Builtins::CallableFor(isolate(), Builtin::kLoadGlobalIC_NoFeedback),
+          lazy_context(), lazy_name(), SmiConstant(ic_kind));
+    }
   }
 }
 
@@ -3463,7 +3477,9 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
       LoadReceiverMap(p->receiver_and_lookup_start_object());
   GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &generic);
+  if (!p->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(p->vector()), &generic);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3716,7 +3732,9 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (!p->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
@@ -3748,14 +3766,17 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
                       CAST(p->name()), &if_handler, &var_handler, &miss);
   }
 
-  BIND(&no_feedback);
-  {
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here and below when !p->IsDefineNamedOwn().
-    auto builtin = p->IsDefineNamedOwn() ? Builtin::kDefineNamedOwnIC_NoFeedback
-                                         : Builtin::kStoreIC_NoFeedback;
-    TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(), p->value(),
-                    p->slot());
+  if (!p->IsGuranteedFeedbackVector()) {
+    BIND(&no_feedback);
+    {
+      // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
+      // be called here and below when !p->IsDefineNamedOwn().
+      auto builtin = p->IsDefineNamedOwn()
+                         ? Builtin::kDefineNamedOwnIC_NoFeedback
+                         : Builtin::kStoreIC_NoFeedback;
+      TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(),
+                      p->value(), p->slot());
+    }
   }
 
   BIND(&miss);
@@ -3770,7 +3791,9 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   Label no_feedback(this, Label::kDeferred), if_lexical_var(this),
       if_heapobject(this);
-  GotoIf(IsUndefined(pp->vector()), &no_feedback);
+  if (!pp->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(pp->vector()), &no_feedback);
+  }
 
   TNode<MaybeObject> maybe_weak_ref =
       LoadFeedbackVectorSlot(CAST(pp->vector()), pp->slot());
@@ -3802,7 +3825,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
           pp->context(),
           LoadContextElement(native_context, Context::GLOBAL_PROXY_INDEX),
           pp->name(), pp->value(), pp->slot(), pp->vector(),
-          StoreICMode::kDefault);
+          StoreICMode::kDefault, pp->vector_mode());
 
       HandleStoreICHandlerCase(&p, handler, &miss, ICMode::kGlobalIC);
     }
@@ -3828,10 +3851,12 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     Return(pp->value());
   }
 
-  BIND(&no_feedback);
-  {
-    TailCallRuntime(Runtime::kStoreGlobalICNoFeedback_Miss, pp->context(),
-                    pp->value(), pp->name());
+  if (!pp->IsGuranteedFeedbackVector()) {
+    BIND(&no_feedback);
+    {
+      TailCallRuntime(Runtime::kStoreGlobalICNoFeedback_Miss, pp->context(),
+                      pp->value(), pp->name());
+    }
   }
 }
 
@@ -3914,7 +3939,9 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
-    GotoIf(IsUndefined(p->vector()), &no_feedback);
+    if (!p->IsGuranteedFeedbackVector()) {
+      GotoIf(IsUndefined(p->vector()), &no_feedback);
+    }
 
     // Check monomorphic case.
     TNode<MaybeObject> feedback =
@@ -3988,7 +4015,9 @@ void AccessorAssembler::DefineKeyedOwnIC(const StoreICParameters* p) {
     TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
-    GotoIf(IsUndefined(p->vector()), &no_feedback);
+    if (!p->IsGuranteedFeedbackVector()) {
+      GotoIf(IsUndefined(p->vector()), &no_feedback);
+    }
 
     // Check monomorphic case.
     TNode<MaybeObject> feedback =
@@ -4060,7 +4089,9 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     TNode<Map> array_map = LoadReceiverMap(p->receiver());
     GotoIf(IsDeprecatedMap(array_map), &miss);
 
-    GotoIf(IsUndefined(p->vector()), &no_feedback);
+    if (!p->IsGuranteedFeedbackVector()) {
+      GotoIf(IsUndefined(p->vector()), &no_feedback);
+    }
 
     TNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot(), CAST(p->vector()), array_map, &if_handler,
@@ -4141,11 +4172,13 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     }
   }
 
-  BIND(&no_feedback);
-  {
-    Comment("StoreInArrayLiteralIC_NoFeedback");
-    TailCallBuiltin(Builtin::kCreateDataProperty, p->context(), p->receiver(),
-                    p->name(), p->value());
+  if (!p->IsGuranteedFeedbackVector()) {
+    BIND(&no_feedback);
+    {
+      Comment("StoreInArrayLiteralIC_NoFeedback");
+      TailCallBuiltin(Builtin::kCreateDataProperty, p->context(), p->receiver(),
+                      p->name(), p->value());
+    }
   }
 
   BIND(&miss);
@@ -4154,6 +4187,148 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     TailCallRuntime(Runtime::kStoreInArrayLiteralIC_Miss, p->context(),
                     p->value(), p->slot(), p->vector(), p->receiver(),
                     p->name());
+  }
+}
+
+void AccessorAssembler::CloneObjectIC(const CloneObjectICParameters* p) {
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), miss(this, Label::kDeferred),
+      try_polymorphic(this, Label::kDeferred),
+      try_megamorphic(this, Label::kDeferred), slow(this, Label::kDeferred);
+
+  TNode<Map> source_map = LoadReceiverMap(p->source());
+  GotoIf(IsDeprecatedMap(source_map), &miss);
+
+  if (!p->IsGuranteedFeedbackVector()) {
+    GotoIf(IsUndefined(p->vector()), &slow);
+  }
+
+  TNode<MaybeObject> feedback =
+      TryMonomorphicCase(p->slot(), CAST(p->vector()), source_map, &if_handler,
+                         &var_handler, &try_polymorphic);
+
+  BIND(&if_handler);
+  {
+    Comment("CloneObjectIC_if_handler");
+
+    // Handlers for the CloneObjectIC stub are weak references to the Map of
+    // a result object.
+    TNode<Map> result_map = CAST(var_handler.value());
+    TVARIABLE(HeapObject, var_properties, EmptyFixedArrayConstant());
+    TVARIABLE(FixedArray, var_elements, EmptyFixedArrayConstant());
+
+    Label allocate_object(this);
+    GotoIf(IsNullOrUndefined(p->source()), &allocate_object);
+    CSA_SLOW_DCHECK(this, IsJSObjectMap(source_map));
+    CSA_SLOW_DCHECK(this, IsJSObjectMap(result_map));
+
+    // The IC fast case should only be taken if the result map a compatible
+    // elements kind with the source object.
+    TNode<FixedArrayBase> source_elements = LoadElements(CAST(p->source()));
+
+    auto flag = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
+    var_elements = CAST(CloneFixedArray(source_elements, flag));
+
+    // Copy the PropertyArray backing store. The source PropertyArray must be
+    // either an Smi, or a PropertyArray.
+    // FIXME: Make a CSA macro for this
+    TNode<Object> source_properties =
+        LoadObjectField(CAST(p->source()), JSObject::kPropertiesOrHashOffset);
+    {
+      GotoIf(TaggedIsSmi(source_properties), &allocate_object);
+      GotoIf(IsEmptyFixedArray(source_properties), &allocate_object);
+
+      // This IC requires that the source object has fast properties.
+      TNode<PropertyArray> source_property_array = CAST(source_properties);
+
+      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
+      GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &allocate_object);
+
+      TNode<PropertyArray> property_array = AllocatePropertyArray(length);
+      FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0), length);
+      CopyPropertyArrayValues(source_property_array, property_array, length,
+                              SKIP_WRITE_BARRIER, DestroySource::kNo);
+      var_properties = property_array;
+    }
+
+    Goto(&allocate_object);
+    BIND(&allocate_object);
+    TNode<JSObject> object = UncheckedCast<JSObject>(AllocateJSObjectFromMap(
+        result_map, var_properties.value(), var_elements.value()));
+    ReturnIf(IsNullOrUndefined(p->source()), object);
+
+    // Lastly, clone any in-object properties.
+    TNode<IntPtrT> source_start =
+        LoadMapInobjectPropertiesStartInWords(source_map);
+    TNode<IntPtrT> source_size = LoadMapInstanceSizeInWords(source_map);
+    TNode<IntPtrT> result_start =
+        LoadMapInobjectPropertiesStartInWords(result_map);
+    TNode<IntPtrT> field_offset_difference =
+        TimesTaggedSize(IntPtrSub(result_start, source_start));
+
+    // Just copy the fields as raw data (pretending that there are no mutable
+    // HeapNumbers). This doesn't need write barriers.
+    BuildFastLoop<IntPtrT>(
+        source_start, source_size,
+        [=](TNode<IntPtrT> field_index) {
+          TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
+          TNode<TaggedT> field =
+              LoadObjectField<TaggedT>(CAST(p->source()), field_offset);
+          TNode<IntPtrT> result_offset =
+              IntPtrAdd(field_offset, field_offset_difference);
+          StoreObjectFieldNoWriteBarrier(object, result_offset, field);
+        },
+        1, IndexAdvanceMode::kPost);
+
+    // We need to go through the {object} again here and properly clone them. We
+    // use a second loop here to ensure that the GC (and heap verifier) always
+    // sees properly initialized objects, i.e. never hits undefined values in
+    // double fields.
+    TNode<IntPtrT> start_offset = TimesTaggedSize(result_start);
+    TNode<IntPtrT> end_offset =
+        IntPtrAdd(TimesTaggedSize(source_size), field_offset_difference);
+    ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
+        object, start_offset, end_offset);
+
+    Return(object);
+  }
+
+  BIND(&try_polymorphic);
+  TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
+  {
+    Comment("CloneObjectIC_try_polymorphic");
+    GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
+    HandlePolymorphicCase(source_map, CAST(strong_feedback), &if_handler,
+                          &var_handler, &miss);
+  }
+
+  BIND(&try_megamorphic);
+  {
+    Comment("CloneObjectIC_try_megamorphic");
+    CSA_DCHECK(
+        this,
+        Word32Or(TaggedEqual(strong_feedback, UninitializedSymbolConstant()),
+                 TaggedEqual(strong_feedback, MegamorphicSymbolConstant())));
+    GotoIfNot(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &miss);
+    Goto(&slow);
+  }
+
+  BIND(&slow);
+  {
+    TailCallBuiltin(Builtin::kCloneObjectIC_Slow, p->context(), p->source(),
+                    p->flags(), p->slot(), p->vector());
+  }
+
+  BIND(&miss);
+  {
+    Comment("CloneObjectIC_miss");
+    TNode<HeapObject> map_or_result =
+        CAST(CallRuntime(Runtime::kCloneObjectIC_Miss, p->context(),
+                         p->source(), p->flags(), p->slot(), p->vector()));
+    var_handler = UncheckedCast<MaybeObject>(map_or_result);
+    GotoIf(IsMap(map_or_result), &if_handler);
+    CSA_DCHECK(this, IsJSObject(map_or_result));
+    Return(map_or_result);
   }
 }
 
@@ -4168,7 +4343,8 @@ void AccessorAssembler::GenerateLoadIC() {
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   LoadIC(&p);
 }
 
@@ -4222,7 +4398,8 @@ void AccessorAssembler::GenerateLoadIC_Noninlined() {
   TNode<MaybeObject> feedback_element = LoadFeedbackVectorSlot(vector, slot);
   TNode<HeapObject> feedback = CAST(feedback_element);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   TNode<Map> lookup_start_object_map = LoadReceiverMap(p.lookup_start_object());
   LoadIC_Noninlined(&p, lookup_start_object_map, feedback, &var_handler,
                     &if_handler, &miss, &direct_exit);
@@ -4249,7 +4426,8 @@ void AccessorAssembler::GenerateLoadIC_NoFeedback() {
 
   LoadICParameters p(context, receiver, name,
                      TaggedIndexConstant(FeedbackSlot::Invalid().ToInt()),
-                     UndefinedConstant());
+                     UndefinedConstant(),
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   LoadIC_NoFeedback(&p, ic_kind);
 }
 
@@ -4274,7 +4452,9 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kGuranteedFeedbackVector);
+  LoadIC(&p);
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
@@ -4301,6 +4481,7 @@ void AccessorAssembler::GenerateLoadSuperIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector,
                      lookup_start_object);
   LoadSuperIC(&p);
 }
@@ -4315,8 +4496,10 @@ void AccessorAssembler::GenerateLoadSuperICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadSuperIC, context, receiver, lookup_start_object,
-                  name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kGuranteedFeedbackVector,
+                     lookup_start_object);
+  LoadSuperIC(&p);
 }
 
 void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
@@ -4345,7 +4528,8 @@ void AccessorAssembler::GenerateLoadGlobalIC(TypeofMode typeof_mode) {
       // lazy_context
       [=] { return context; },
       // lazy_name
-      [=] { return name; }, typeof_mode, &direct_exit);
+      [=] { return name; }, typeof_mode,
+      FeedbackVectorMode::kNotGuranteedFeedbackVector, &direct_exit);
 }
 
 void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
@@ -4364,14 +4548,21 @@ void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
 void AccessorAssembler::GenerateLoadGlobalICBaseline(TypeofMode typeof_mode) {
   using Descriptor = LoadGlobalBaselineDescriptor;
 
-  auto name = Parameter<Object>(Descriptor::kName);
+  auto name = Parameter<Name>(Descriptor::kName);
   auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  Callable callable =
-      CodeFactory::LoadGlobalICInOptimizedCode(isolate(), typeof_mode);
-  TailCallStub(callable, context, name, slot, vector);
+  ExitPoint direct_exit(this);
+  LoadGlobalIC(
+      vector,
+      // lazy_slot
+      [=] { return slot; },
+      // lazy_context
+      [=] { return context; },
+      // lazy_name
+      [=] { return name; }, typeof_mode,
+      FeedbackVectorMode::kGuranteedFeedbackVector, &direct_exit);
 }
 
 void AccessorAssembler::GenerateLookupContextBaseline(TypeofMode typeof_mode) {
@@ -4443,7 +4634,8 @@ void AccessorAssembler::GenerateKeyedLoadIC() {
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedLoadIC(&p, LoadAccessMode::kLoad);
 }
 
@@ -4456,7 +4648,8 @@ void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedLoadICGeneric(&p);
 }
 
@@ -4481,7 +4674,9 @@ void AccessorAssembler::GenerateKeyedLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedLoadIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kGuranteedFeedbackVector);
+  KeyedLoadIC(&p, LoadAccessMode::kLoad);
 }
 
 void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
@@ -4506,7 +4701,8 @@ void AccessorAssembler::GenerateKeyedLoadIC_PolymorphicName() {
   auto vector = Parameter<FeedbackVector>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedLoadICPolymorphicName(&p, LoadAccessMode::kLoad);
 }
 
@@ -4520,7 +4716,8 @@ void AccessorAssembler::GenerateStoreGlobalIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, base::nullopt, name, value, slot, vector,
-                      StoreICMode::kDefault);
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   StoreGlobalIC(&p);
 }
 
@@ -4545,7 +4742,10 @@ void AccessorAssembler::GenerateStoreGlobalICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kStoreGlobalIC, context, name, value, slot, vector);
+  StoreICParameters p(context, base::nullopt, name, value, slot, vector,
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  StoreGlobalIC(&p);
 }
 
 void AccessorAssembler::GenerateStoreIC() {
@@ -4559,7 +4759,8 @@ void AccessorAssembler::GenerateStoreIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
-                      StoreICMode::kDefault);
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   StoreIC(&p);
 }
 
@@ -4587,8 +4788,10 @@ void AccessorAssembler::GenerateStoreICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kStoreIC, context, receiver, name, value, slot,
-                  vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  StoreIC(&p);
 }
 
 void AccessorAssembler::GenerateDefineNamedOwnIC() {
@@ -4602,7 +4805,8 @@ void AccessorAssembler::GenerateDefineNamedOwnIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
-                      StoreICMode::kDefineNamedOwn);
+                      StoreICMode::kDefineNamedOwn,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   // StoreIC is a generic helper than handle both set and define own
   // named stores.
   StoreIC(&p);
@@ -4632,8 +4836,12 @@ void AccessorAssembler::GenerateDefineNamedOwnICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kDefineNamedOwnIC, context, receiver, name, value,
-                  slot, vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefineNamedOwn,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  // StoreIC is a generic helper than handle both set and define own
+  // named stores.
+  StoreIC(&p);
 }
 
 void AccessorAssembler::GenerateKeyedStoreIC() {
@@ -4647,7 +4855,8 @@ void AccessorAssembler::GenerateKeyedStoreIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
-                      StoreICMode::kDefault);
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedStoreIC(&p);
 }
 
@@ -4675,8 +4884,10 @@ void AccessorAssembler::GenerateKeyedStoreICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedStoreIC, context, receiver, name, value, slot,
-                  vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  KeyedStoreIC(&p);
 }
 
 void AccessorAssembler::GenerateDefineKeyedOwnIC() {
@@ -4690,7 +4901,8 @@ void AccessorAssembler::GenerateDefineKeyedOwnIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector,
-                      StoreICMode::kDefineKeyedOwn);
+                      StoreICMode::kDefineKeyedOwn,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   DefineKeyedOwnIC(&p);
 }
 
@@ -4718,8 +4930,10 @@ void AccessorAssembler::GenerateDefineKeyedOwnICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kDefineKeyedOwnIC, context, receiver, name, value,
-                  slot, vector);
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefineKeyedOwn,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  DefineKeyedOwnIC(&p);
 }
 
 void AccessorAssembler::GenerateStoreInArrayLiteralIC() {
@@ -4733,7 +4947,8 @@ void AccessorAssembler::GenerateStoreInArrayLiteralIC() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, array, index, value, slot, vector,
-                      StoreICMode::kDefault);
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kNotGuranteedFeedbackVector);
   StoreInArrayLiteralIC(&p);
 }
 
@@ -4748,8 +4963,10 @@ void AccessorAssembler::GenerateStoreInArrayLiteralICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kStoreInArrayLiteralIC, context, array, index, value,
-                  slot, vector);
+  StoreICParameters p(context, array, index, value, slot, vector,
+                      StoreICMode::kDefault,
+                      FeedbackVectorMode::kGuranteedFeedbackVector);
+  StoreInArrayLiteralIC(&p);
 }
 
 void AccessorAssembler::GenerateCloneObjectIC_Slow() {
@@ -4815,8 +5032,9 @@ void AccessorAssembler::GenerateCloneObjectICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kCloneObjectIC, context, source, flags, slot,
-                  vector);
+  CloneObjectICParameters p(source, flags, slot, vector, context,
+                            FeedbackVectorMode::kGuranteedFeedbackVector);
+  CloneObjectIC(&p);
 }
 
 void AccessorAssembler::GenerateCloneObjectIC() {
@@ -4826,143 +5044,10 @@ void AccessorAssembler::GenerateCloneObjectIC() {
   auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
   auto maybe_vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
-  TVARIABLE(MaybeObject, var_handler);
-  Label if_handler(this, &var_handler), miss(this, Label::kDeferred),
-      try_polymorphic(this, Label::kDeferred),
-      try_megamorphic(this, Label::kDeferred), slow(this, Label::kDeferred);
 
-  TNode<Map> source_map = LoadReceiverMap(source);
-  GotoIf(IsDeprecatedMap(source_map), &miss);
-
-  GotoIf(IsUndefined(maybe_vector), &slow);
-
-  TNode<MaybeObject> feedback =
-      TryMonomorphicCase(slot, CAST(maybe_vector), source_map, &if_handler,
-                         &var_handler, &try_polymorphic);
-
-  BIND(&if_handler);
-  {
-    Comment("CloneObjectIC_if_handler");
-
-    // Handlers for the CloneObjectIC stub are weak references to the Map of
-    // a result object.
-    TNode<Map> result_map = CAST(var_handler.value());
-    TVARIABLE(HeapObject, var_properties, EmptyFixedArrayConstant());
-    TVARIABLE(FixedArray, var_elements, EmptyFixedArrayConstant());
-
-    Label allocate_object(this);
-    GotoIf(IsNullOrUndefined(source), &allocate_object);
-    CSA_SLOW_DCHECK(this, IsJSObjectMap(source_map));
-    CSA_SLOW_DCHECK(this, IsJSObjectMap(result_map));
-
-    // The IC fast case should only be taken if the result map a compatible
-    // elements kind with the source object.
-    TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
-
-    auto flag = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
-    var_elements = CAST(CloneFixedArray(source_elements, flag));
-
-    // Copy the PropertyArray backing store. The source PropertyArray must be
-    // either an Smi, or a PropertyArray.
-    // FIXME: Make a CSA macro for this
-    TNode<Object> source_properties =
-        LoadObjectField(CAST(source), JSObject::kPropertiesOrHashOffset);
-    {
-      GotoIf(TaggedIsSmi(source_properties), &allocate_object);
-      GotoIf(IsEmptyFixedArray(source_properties), &allocate_object);
-
-      // This IC requires that the source object has fast properties.
-      TNode<PropertyArray> source_property_array = CAST(source_properties);
-
-      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
-      GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &allocate_object);
-
-      TNode<PropertyArray> property_array = AllocatePropertyArray(length);
-      FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0), length);
-      CopyPropertyArrayValues(source_property_array, property_array, length,
-                              SKIP_WRITE_BARRIER, DestroySource::kNo);
-      var_properties = property_array;
-    }
-
-    Goto(&allocate_object);
-    BIND(&allocate_object);
-    TNode<JSObject> object = UncheckedCast<JSObject>(AllocateJSObjectFromMap(
-        result_map, var_properties.value(), var_elements.value()));
-    ReturnIf(IsNullOrUndefined(source), object);
-
-    // Lastly, clone any in-object properties.
-    TNode<IntPtrT> source_start =
-        LoadMapInobjectPropertiesStartInWords(source_map);
-    TNode<IntPtrT> source_size = LoadMapInstanceSizeInWords(source_map);
-    TNode<IntPtrT> result_start =
-        LoadMapInobjectPropertiesStartInWords(result_map);
-    TNode<IntPtrT> field_offset_difference =
-        TimesTaggedSize(IntPtrSub(result_start, source_start));
-
-    // Just copy the fields as raw data (pretending that there are no mutable
-    // HeapNumbers). This doesn't need write barriers.
-    BuildFastLoop<IntPtrT>(
-        source_start, source_size,
-        [=](TNode<IntPtrT> field_index) {
-          TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
-          TNode<TaggedT> field =
-              LoadObjectField<TaggedT>(CAST(source), field_offset);
-          TNode<IntPtrT> result_offset =
-              IntPtrAdd(field_offset, field_offset_difference);
-          StoreObjectFieldNoWriteBarrier(object, result_offset, field);
-        },
-        1, IndexAdvanceMode::kPost);
-
-    // We need to go through the {object} again here and properly clone them. We
-    // use a second loop here to ensure that the GC (and heap verifier) always
-    // sees properly initialized objects, i.e. never hits undefined values in
-    // double fields.
-    TNode<IntPtrT> start_offset = TimesTaggedSize(result_start);
-    TNode<IntPtrT> end_offset =
-        IntPtrAdd(TimesTaggedSize(source_size), field_offset_difference);
-    ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
-        object, start_offset, end_offset);
-
-    Return(object);
-  }
-
-  BIND(&try_polymorphic);
-  TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
-  {
-    Comment("CloneObjectIC_try_polymorphic");
-    GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
-    HandlePolymorphicCase(source_map, CAST(strong_feedback), &if_handler,
-                          &var_handler, &miss);
-  }
-
-  BIND(&try_megamorphic);
-  {
-    Comment("CloneObjectIC_try_megamorphic");
-    CSA_DCHECK(
-        this,
-        Word32Or(TaggedEqual(strong_feedback, UninitializedSymbolConstant()),
-                 TaggedEqual(strong_feedback, MegamorphicSymbolConstant())));
-    GotoIfNot(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &miss);
-    Goto(&slow);
-  }
-
-  BIND(&slow);
-  {
-    TailCallBuiltin(Builtin::kCloneObjectIC_Slow, context, source, flags, slot,
-                    maybe_vector);
-  }
-
-  BIND(&miss);
-  {
-    Comment("CloneObjectIC_miss");
-    TNode<HeapObject> map_or_result =
-        CAST(CallRuntime(Runtime::kCloneObjectIC_Miss, context, source, flags,
-                         slot, maybe_vector));
-    var_handler = UncheckedCast<MaybeObject>(map_or_result);
-    GotoIf(IsMap(map_or_result), &if_handler);
-    CSA_DCHECK(this, IsJSObject(map_or_result));
-    Return(map_or_result);
-  }
+  CloneObjectICParameters p(source, flags, slot, maybe_vector, context,
+                            FeedbackVectorMode::kNotGuranteedFeedbackVector);
+  CloneObjectIC(&p);
 }
 
 void AccessorAssembler::GenerateKeyedHasIC() {
@@ -4974,7 +5059,8 @@ void AccessorAssembler::GenerateKeyedHasIC() {
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedLoadIC(&p, LoadAccessMode::kHas);
 }
 
@@ -4987,7 +5073,9 @@ void AccessorAssembler::GenerateKeyedHasICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kKeyedHasIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kGuranteedFeedbackVector);
+  KeyedLoadIC(&p, LoadAccessMode::kHas);
 }
 
 void AccessorAssembler::GenerateKeyedHasIC_Megamorphic() {
@@ -5010,7 +5098,8 @@ void AccessorAssembler::GenerateKeyedHasIC_PolymorphicName() {
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
-  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector,
+                     FeedbackVectorMode::kNotGuranteedFeedbackVector);
   KeyedLoadICPolymorphicName(&p, LoadAccessMode::kHas);
 }
 
