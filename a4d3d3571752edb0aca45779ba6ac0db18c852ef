@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71a88c9a_f01721f8",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-25T12:35:38Z",
+      "side": 1,
+      "message": "There needs to be a lot of dead code that has no predecessor, since for other dead bytecode we will just walk them in MarkBytecodeDead. But I did not track any data. Only intuition... 😊\nBut btw I am not against to cache this info earlier when we create loop headers.",
+      "parentUuid": "8a85c8c6_4bfd74a9",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "a4d3d3571752edb0aca45779ba6ac0db18c852ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1564b582_8f6211a3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 7
