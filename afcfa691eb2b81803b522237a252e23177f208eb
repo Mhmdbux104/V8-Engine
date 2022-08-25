@@ -50,6 +50,24 @@
       "message": "Nit: I guess you could add isolate and marking_state as fields to StringForwardingTableCleaner and initialize them in the ctor.",
       "revId": "afcfa691eb2b81803b522237a252e23177f208eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c9996b_9c62f88b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T14:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3138afe_ec34ea7f",
+      "revId": "afcfa691eb2b81803b522237a252e23177f208eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
