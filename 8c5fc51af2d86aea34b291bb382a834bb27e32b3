@@ -38,6 +38,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b7d3643_64881f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-25T09:25:34Z",
+      "side": 1,
+      "message": "TSAN looks happy so lgtm.",
+      "revId": "8c5fc51af2d86aea34b291bb382a834bb27e32b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d10bd12d_4c3c12b6",
         "filename": "test/unittests/objects/weakmaps-unittest.cc",
         "patchSetId": 2
