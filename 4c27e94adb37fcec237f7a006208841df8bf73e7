@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd2ea31_7feb434c",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-25T15:49:06Z",
+      "side": 1,
+      "message": "not defined (and won\u0027t ever be true)",
+      "range": {
+        "startLine": 403,
+        "startChar": 17,
+        "endLine": 403,
+        "endChar": 32
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a9d959_7be7b561",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-25T15:49:06Z",
+      "side": 1,
+      "message": "not the same semantics as Handle?",
+      "range": {
+        "startLine": 407,
+        "startChar": 20,
+        "endLine": 407,
+        "endChar": 27
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbae722d_72abb092",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-25T15:49:06Z",
+      "side": 1,
+      "message": "also undefined?",
+      "range": {
+        "startLine": 433,
+        "startChar": 35,
+        "endLine": 433,
+        "endChar": 38
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291f8f96_2c10c61c",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-25T15:49:06Z",
+      "side": 1,
+      "message": "maybe we should remove this if it has different semantics to Handle::equals",
+      "range": {
+        "startLine": 457,
+        "startChar": 7,
+        "endLine": 457,
+        "endChar": 13
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
