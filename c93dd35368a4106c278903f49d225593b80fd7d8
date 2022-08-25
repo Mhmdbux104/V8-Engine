@@ -16,6 +16,24 @@
       "message": "There are some test failed.",
       "revId": "c93dd35368a4106c278903f49d225593b80fd7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79af4a68_c177917b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-08-25T06:26:59Z",
+      "side": 1,
+      "message": "Thanks for the heads up. Rolled back the changes in macro-assembler-riscv.cc and code-generator-riscv.cc.",
+      "parentUuid": "c2334f22_266116a8",
+      "revId": "c93dd35368a4106c278903f49d225593b80fd7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
