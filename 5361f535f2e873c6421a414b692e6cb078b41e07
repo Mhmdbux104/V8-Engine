@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d42ed8_ba339903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "Thanks for the review :)\nLet me know if you think that some of my replies warrant additional comments in the code for future reader; I\u0027ll be happy to add some.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5ca008_404cb97f",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4476117_1b6020b7",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "Because in mutex.h, I can\u0027t include condition-variable.h, because the later already includes the former. Thus, in the header I just have a forward declaration of `class ConditionVariable`, and use a pointer to a ConditionVariable. Since SharedMutex doesn\u0027t use SharedMutex (it only uses Mutex), another option could be to put SharedMutex in its own file where it could include both mutex.h and condition-variable.h. Still, just using a pointer here seemed simpler...",
+      "parentUuid": "9e5ca008_404cb97f",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "478545ac_27eda9e5",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
@@ -48,6 +83,24 @@
       "writtenOn": "2022-08-25T18:09:57Z",
       "side": 1,
       "message": "`MutexGuard guard(\u0026native_handle_.ex_lock_);`",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1791f6f4_0d1a53b1",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "478545ac_27eda9e5",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0386699_4f7f10cf",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "If a writer is waiting for `shared_count` to be 0, then he\u0027ll have the `ex_lock` already, which means that locking `ex_lock` here isn\u0027t an option.\nIt\u0027s my understanding that this lock on `ex_cv_lock` is needed to avoid this situation:\n  * writer sees that `native_handle_.shared_count !\u003d 0` and decides to wait.\n  * but writer actually gets interrupted before calling wait\n  * meanwhile, reader decrements `shared_count` which reaches 0 and calls `NotifyOne`\n  * writer is resumed and calls `wait`\nIn this situation, \"writer\" missed the NotifyOne, and there is no other NotifyOne coming. Thanks to the lock on `ex_cv_lock`, this cannot happen.\n(example inspired from https://stackoverflow.com/a/49366103/4990392)",
+      "parentUuid": "84c59f76_a3c7bcc8",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f23c4ee_583bd04a",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
@@ -82,6 +153,24 @@
       "writtenOn": "2022-08-25T18:09:57Z",
       "side": 1,
       "message": "I imagine the `--` and checking against `0` needs to be a `fetch_sub` but I\u0027m not sure the lock-freeness works here.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698131ed_41f447e9",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "Good point. I realized that this current implementation could lead to `NotifyOne` being called multiple times, but I came to the conclusion that this couldn\u0027t possibly be an issue because of the various locks. Still, `fetch_sub` would have made things cleaner :)\n\nNevertheless, having `shared_count` as an atomic might not really be needed, since most of its uses are protected by locks already (as you suggested in another one of your remarks). We can\u0027t lock `ex_lock` here, because it would cause a deadlock if a writer is already waiting. However, we could lock `ex_cv_lock` in `LockShared` (in addition to `ex_lock`, which it already locks)...\nI think I would prefer to keep `shared_count` as an atomic (using fetch_sub here), because it avoids locking two locks in `LockShared` (and avoid the headaches of debuging the potential deadlocks resulting from that). Still, I don\u0027t feel strongly about it, so if you disagree, please let me know :)",
+      "parentUuid": "0f23c4ee_583bd04a",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d9de613_7f86ea8c",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this is possible, because writers cannot `wait` without the ex_lock.",
+      "parentUuid": "737499ad_ff216921",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3555d355_45cdd084",
         "filename": "src/base/platform/mutex.h",
         "patchSetId": 6
@@ -116,6 +223,24 @@
       "writtenOn": "2022-08-25T18:09:57Z",
       "side": 1,
       "message": "Not sure why this is `atomic`, it seems simpler to reason about to have `shared_count` non-atomic and always protected by `ex_lock`.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2586d7c7_1505ea95",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-25T19:24:07Z",
+      "side": 1,
+      "message": "(answered in another thread)",
+      "parentUuid": "3555d355_45cdd084",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
