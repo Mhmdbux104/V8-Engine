@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e67ec442_1121315d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Ah yes it could be `const` in this version, but in the follow-up CL (next in the chain), it cannot anymore. So I would like to not change it here if you don\u0027t mind.",
+      "parentUuid": "360cedd7_0ce0b9aa",
+      "range": {
+        "startLine": 2815,
+        "startChar": 0,
+        "endLine": 2815,
+        "endChar": 21
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6367062d_32e07289",
         "filename": "src/objects/string-forwarding-table-inl.h",
         "patchSetId": 8
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-25T12:58:49Z",
       "side": 1,
       "message": "mini-nit: lower-case would be fine",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27954fd2_b35bda60",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6367062d_32e07289",
       "range": {
         "startLine": 144,
         "startChar": 27,
@@ -94,6 +142,30 @@
       "writtenOn": "2022-08-25T12:58:49Z",
       "side": 1,
       "message": "nit: You could add a helper and drop the comment,\n\n`if (Size() \u003d\u003d 0) return;`",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 70
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba10a4be_8b5757cd",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce2ddef_d97cc32f",
       "range": {
         "startLine": 180,
         "startChar": 1,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "452da102_6a70392b",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Same as above, cannot be `const` anymore with the next CL so would like to leave it as is.",
+      "parentUuid": "6219dda0_5a4249fc",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 40
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f24a6b0a_031cb1af",
         "filename": "src/objects/string-forwarding-table.cc",
         "patchSetId": 8
@@ -140,6 +236,30 @@
       "writtenOn": "2022-08-25T12:58:49Z",
       "side": 1,
       "message": "nit: move down to AddBlock, it\u0027s not used before",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 62
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bd1900_fa5a2676",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24a6b0a_031cb1af",
       "range": {
         "startLine": 145,
         "startChar": 0,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15161241_4dff68d4",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Renamed to `block_index`",
+      "parentUuid": "22b3c405_07378968",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce434674_4b65abef",
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94df4fad_cf6ef7c2",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce434674_4b65abef",
+      "range": {
+        "startLine": 172,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c61ab5_195e8e6d",
@@ -209,6 +377,30 @@
       "writtenOn": "2022-08-25T12:58:49Z",
       "side": 1,
       "message": "Do you plan to have more than one call-site?\nbe-friending StringForwardingTableCleaner might be ok here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab8f43a_767f40bd",
+        "filename": "src/objects/string-forwarding-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-25T13:47:20Z",
+      "side": 1,
+      "message": "I don\u0027t really like be-friending `StringForwardingTableCleaner` tbh, as I don\u0027t want to expose all the other implementation details, especially to a class that is implemented in a total different area (heap).",
+      "parentUuid": "87c61ab5_195e8e6d",
       "range": {
         "startLine": 45,
         "startChar": 0,
