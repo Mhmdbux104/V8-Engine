@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e71808b_bd71475f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-25T10:54:21Z",
+      "side": 1,
+      "message": "Good point. It makes sense to pass GarbageCollector to RescheduleJobIfNeeded instead of calling SetUp.",
+      "parentUuid": "2758488c_e1c364f4",
+      "revId": "0fe3e77d5505ad94ff78ef07a87c59a478fba4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f4736a2_8d492594",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-25T07:23:18Z",
       "side": 1,
       "message": "Is this necessary? Could we have SimulateIncrementalMarking to always perform major incremental marking and e.g. SimulateMinorIncrementalMarking for minor mc?",
+      "revId": "0fe3e77d5505ad94ff78ef07a87c59a478fba4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f6d060_fb06c0e1",
+        "filename": "test/cctest/heap/heap-utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-25T10:54:21Z",
+      "side": 1,
+      "message": "It\u0027s no longer needed. I think we could have a SimulateMinorIncrementalMarking in a subsequent CL.",
+      "parentUuid": "5f4736a2_8d492594",
       "revId": "0fe3e77d5505ad94ff78ef07a87c59a478fba4a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
