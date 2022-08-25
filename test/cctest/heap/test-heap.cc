@@ -3971,6 +3971,7 @@ TEST(IncrementalMarkingStepMakesBigProgressWithLargeObjects) {
     CcTest::heap()->StartIncrementalMarking(
         i::Heap::kNoGCFlags, i::GarbageCollectionReason::kTesting);
   }
+
   heap::SimulateIncrementalMarking(CcTest::heap());
   CHECK(marking->IsMarkingComplete());
 }
