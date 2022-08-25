@@ -32,8 +32,23 @@ class AssemblerInterface : public Superclass {
   using Superclass::Superclass;
   using Base = Superclass;
 
-  OpIndex Add(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kAdd, rep);
+  OpIndex WordAdd(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kAdd, rep);
+  }
+  OpIndex WordSub(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kSub, rep);
+  }
+  OpIndex FloatAdd(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kAdd, rep);
+  }
+  OpIndex FloatSub(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kSub, rep);
+  }
+  OpIndex FloatNegate(OpIndex value, MachineRepresentation rep) {
+    return subclass().FloatUnary(value, FloatUnaryOp::Kind::kNegate, rep);
+  }
+  OpIndex FloatRoundUp(OpIndex value, MachineRepresentation rep) {
+    return subclass().FloatUnary(value, FloatUnaryOp::Kind::kRoundUp, rep);
   }
   OpIndex AddWithOverflow(OpIndex left, OpIndex right,
                           MachineRepresentation rep) {
@@ -42,26 +57,26 @@ class AssemblerInterface : public Superclass {
     return subclass().OverflowCheckedBinop(
         left, right, OverflowCheckedBinopOp::Kind::kSignedAdd, rep);
   }
-  OpIndex Sub(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kSub, rep);
-  }
   OpIndex SubWithOverflow(OpIndex left, OpIndex right,
                           MachineRepresentation rep) {
     return subclass().OverflowCheckedBinop(
         left, right, OverflowCheckedBinopOp::Kind::kSignedSub, rep);
   }
-  OpIndex Mul(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kMul, rep);
+  OpIndex WordMul(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kMul, rep);
+  }
+  OpIndex FloatMul(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kMul, rep);
   }
   OpIndex SignedMulOverflownBits(OpIndex left, OpIndex right,
                                  MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kSignedMulOverflownBits,
-                            rep);
+    return subclass().WordBinop(
+        left, right, WordBinopOp::Kind::kSignedMulOverflownBits, rep);
   }
   OpIndex UnsignedMulOverflownBits(OpIndex left, OpIndex right,
                                    MachineRepresentation rep) {
-    return subclass().Binop(left, right,
-                            BinopOp::Kind::kUnsignedMulOverflownBits, rep);
+    return subclass().WordBinop(
+        left, right, WordBinopOp::Kind::kUnsignedMulOverflownBits, rep);
   }
   OpIndex MulWithOverflow(OpIndex left, OpIndex right,
                           MachineRepresentation rep) {
@@ -71,73 +86,84 @@ class AssemblerInterface : public Superclass {
         left, right, OverflowCheckedBinopOp::Kind::kSignedMul, rep);
   }
   OpIndex SignedDiv(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kSignedDiv, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kSignedDiv,
+                                rep);
   }
   OpIndex UnsignedDiv(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kUnsignedDiv, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kUnsignedDiv,
+                                rep);
+  }
+  OpIndex FloatDiv(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kDiv, rep);
   }
   OpIndex SignedMod(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kSignedMod, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kSignedMod,
+                                rep);
   }
   OpIndex UnsignedMod(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    return subclass().Binop(left, right, BinopOp::Kind::kUnsignedMod, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kUnsignedMod,
+                                rep);
+  }
+  OpIndex FloatMod(OpIndex left, OpIndex right, MachineRepresentation rep) {
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kMod, rep);
   }
   OpIndex BitwiseAnd(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
-    return subclass().Binop(left, right, BinopOp::Kind::kBitwiseAnd, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kBitwiseAnd,
+                                rep);
   }
   OpIndex BitwiseOr(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
-    return subclass().Binop(left, right, BinopOp::Kind::kBitwiseOr, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kBitwiseOr,
+                                rep);
   }
   OpIndex Min(OpIndex left, OpIndex right, MachineRepresentation rep) {
     DCHECK_EQ(rep, MachineRepresentation::kFloat64);
-    return subclass().Binop(left, right, BinopOp::Kind::kMin, rep);
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kMin, rep);
   }
   OpIndex Max(OpIndex left, OpIndex right, MachineRepresentation rep) {
     DCHECK_EQ(rep, MachineRepresentation::kFloat64);
-    return subclass().Binop(left, right, BinopOp::Kind::kMax, rep);
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kMax, rep);
   }
   OpIndex Power(OpIndex left, OpIndex right, MachineRepresentation rep) {
     DCHECK_EQ(rep, MachineRepresentation::kFloat64);
-    return subclass().Binop(left, right, BinopOp::Kind::kPower, rep);
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kPower, rep);
   }
   OpIndex Atan2(OpIndex left, OpIndex right, MachineRepresentation rep) {
     DCHECK_EQ(rep, MachineRepresentation::kFloat64);
-    return subclass().Binop(left, right, BinopOp::Kind::kAtan2, rep);
+    return subclass().FloatBinop(left, right, FloatBinopOp::Kind::kAtan2, rep);
   }
   OpIndex BitwiseXor(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
-    return subclass().Binop(left, right, BinopOp::Kind::kBitwiseXor, rep);
+    return subclass().WordBinop(left, right, WordBinopOp::Kind::kBitwiseXor,
+                                rep);
   }
   OpIndex ShiftLeft(OpIndex left, OpIndex right, MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
     return subclass().Shift(left, right, ShiftOp::Kind::kShiftLeft, rep);
   }
   OpIndex ShiftRightArithmetic(OpIndex left, OpIndex right,
                                MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
     return subclass().Shift(left, right, ShiftOp::Kind::kShiftRightArithmetic,
                             rep);
   }
   OpIndex ShiftRightArithmeticShiftOutZeros(OpIndex left, OpIndex right,
                                             MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
     return subclass().Shift(
         left, right, ShiftOp::Kind::kShiftRightArithmeticShiftOutZeros, rep);
   }
   OpIndex ShiftRightLogical(OpIndex left, OpIndex right,
                             MachineRepresentation rep) {
-    DCHECK(rep == MachineRepresentation::kWord32 ||
-           rep == MachineRepresentation::kWord64);
     return subclass().Shift(left, right, ShiftOp::Kind::kShiftRightLogical,
                             rep);
+  }
+  OpIndex ShiftRightLogical(OpIndex left, uint32_t right,
+                            MachineRepresentation rep) {
+    DCHECK_GE(right, 0);
+    DCHECK_LT(right, ElementSizeInBits(rep));
+    return ShiftRightLogical(left, WordConstant(right, rep), rep);
+  }
+  OpIndex ShiftRightArithmetic(OpIndex left, uint32_t right,
+                               MachineRepresentation rep) {
+    DCHECK_GE(right, 0);
+    DCHECK_LT(right, ElementSizeInBits(rep));
+    return ShiftRightArithmetic(left, WordConstant(right, rep), rep);
   }
   OpIndex RotateLeft(OpIndex left, OpIndex right, MachineRepresentation rep) {
     DCHECK(rep == MachineRepresentation::kWord32 ||
@@ -152,10 +178,16 @@ class AssemblerInterface : public Superclass {
   OpIndex Word32Constant(uint32_t value) {
     return subclass().Constant(ConstantOp::Kind::kWord32, uint64_t{value});
   }
+  OpIndex Word32Constant(int32_t value) {
+    return Word32Constant(static_cast<uint32_t>(value));
+  }
   OpIndex Word64Constant(uint64_t value) {
     return subclass().Constant(ConstantOp::Kind::kWord64, value);
   }
-  OpIndex IntegralConstant(uint64_t value, MachineRepresentation rep) {
+  OpIndex Word64Constant(int64_t value) {
+    return Word64Constant(static_cast<uint64_t>(value));
+  }
+  OpIndex WordConstant(uint64_t value, MachineRepresentation rep) {
     switch (rep) {
       case MachineRepresentation::kWord32:
         return Word32Constant(static_cast<uint32_t>(value));
@@ -171,18 +203,23 @@ class AssemblerInterface : public Superclass {
   OpIndex Float64Constant(double value) {
     return subclass().Constant(ConstantOp::Kind::kFloat64, value);
   }
-
-  OpIndex TrucateWord64ToWord32(OpIndex value) {
-    return subclass().Change(value, ChangeOp::Kind::kIntegerTruncate,
-                             MachineRepresentation::kWord64,
-                             MachineRepresentation::kWord32);
+  OpIndex FloatConstant(double value, MachineRepresentation rep) {
+    if (rep == MachineRepresentation::kFloat32) {
+      return Float32Constant(static_cast<float>(value));
+    }
+    DCHECK_EQ(rep, MachineRepresentation::kFloat64);
+    return Float64Constant(value);
   }
 
-  OpIndex ExceptionValueProjection(OpIndex value) {
-    return subclass().Projection(value, ProjectionOp::Kind::kExceptionValue, 0);
+  OpIndex ZeroExtendWord32ToWord64(OpIndex value) {
+    return subclass().Change(value, ChangeOp::Kind::kZeroExtend,
+                             MachineRepresentation::kWord32,
+                             MachineRepresentation::kWord64);
   }
-  OpIndex TupleProjection(OpIndex value, uint16_t index) {
-    return subclass().Projection(value, ProjectionOp::Kind::kTuple, index);
+
+  using Base::Tuple;
+  OpIndex Tuple(OpIndex a, OpIndex b) {
+    return subclass().Tuple(base::VectorOf({a, b}));
   }
 
  private:
@@ -263,6 +300,7 @@ class Assembler
   explicit Assembler(Graph* graph, Zone* phase_zone)
       : graph_(*graph), phase_zone_(phase_zone) {
     graph_.Reset();
+    SupportedOperations::Initialize();
   }
 
   Block* current_block() { return current_block_; }

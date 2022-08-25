@@ -209,7 +209,11 @@ base::Optional<BailoutReason> GraphBuilder::Run() {
         DCHECK_EQ(block->SuccessorCount(), 2);
         Block* if_success = Map(block->SuccessorAt(0));
         Block* if_exception = Map(block->SuccessorAt(1));
-        assembler.CatchException(Map(call), if_success, if_exception);
+        OpIndex catch_exception =
+            assembler.CatchException(Map(call), if_success, if_exception);
+        Node* if_exception_node = block->SuccessorAt(1)->NodeAt(0);
+        DCHECK_EQ(if_exception_node->opcode(), IrOpcode::kIfException);
+        op_mapping.Set(if_exception_node, catch_exception);
         break;
       }
       case BasicBlock::kTailCall:
@@ -264,8 +268,13 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kIfSuccess:
       return OpIndex::Invalid();
 
-    case IrOpcode::kIfException:
-      return assembler.ExceptionValueProjection(Map(node->InputAt(0)));
+    case IrOpcode::kIfException: {
+      // Use the `CatchExceptionOp` that has already been produced when
+      // processing the call.
+      OpIndex catch_exception = Map(node);
+      DCHECK(assembler.graph().Get(catch_exception).Is<CatchExceptionOp>());
+      return catch_exception;
+    }
 
     case IrOpcode::kParameter: {
       const ParameterInfo& info = ParameterInfoOf(op);
@@ -456,29 +465,29 @@ OpIndex GraphBuilder::Process(
                                   MachineRepresentation::kFloat64);
 
     case IrOpcode::kInt32Add:
-      return assembler.Add(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord32);
+      return assembler.WordAdd(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord32);
     case IrOpcode::kInt32AddWithOverflow:
       return assembler.AddWithOverflow(Map(node->InputAt(0)),
                                        Map(node->InputAt(1)),
                                        MachineRepresentation::kWord32);
     case IrOpcode::kInt64Add:
-      return assembler.Add(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord64);
+      return assembler.WordAdd(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord64);
     case IrOpcode::kInt64AddWithOverflow:
       return assembler.AddWithOverflow(Map(node->InputAt(0)),
                                        Map(node->InputAt(1)),
                                        MachineRepresentation::kWord64);
     case IrOpcode::kFloat64Add:
-      return assembler.Add(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat64);
+      return assembler.FloatAdd(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat64);
     case IrOpcode::kFloat32Add:
-      return assembler.Add(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat32);
+      return assembler.FloatAdd(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat32);
 
     case IrOpcode::kInt32Mul:
-      return assembler.Mul(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord32);
+      return assembler.WordMul(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord32);
     case IrOpcode::kInt32MulHigh:
       return assembler.SignedMulOverflownBits(Map(node->InputAt(0)),
                                               Map(node->InputAt(1)),
@@ -492,14 +501,14 @@ OpIndex GraphBuilder::Process(
                                        Map(node->InputAt(1)),
                                        MachineRepresentation::kWord32);
     case IrOpcode::kInt64Mul:
-      return assembler.Mul(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord64);
+      return assembler.WordMul(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord64);
     case IrOpcode::kFloat64Mul:
-      return assembler.Mul(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat64);
+      return assembler.FloatMul(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat64);
     case IrOpcode::kFloat32Mul:
-      return assembler.Mul(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat32);
+      return assembler.FloatMul(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat32);
 
     case IrOpcode::kInt32Div:
       return assembler.SignedDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
@@ -514,11 +523,11 @@ OpIndex GraphBuilder::Process(
       return assembler.UnsignedDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
                                    MachineRepresentation::kWord64);
     case IrOpcode::kFloat32Div:
-      return assembler.SignedDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 MachineRepresentation::kFloat32);
+      return assembler.FloatDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat32);
     case IrOpcode::kFloat64Div:
-      return assembler.SignedDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 MachineRepresentation::kFloat64);
+      return assembler.FloatDiv(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat64);
 
     case IrOpcode::kInt32Mod:
       return assembler.SignedMod(Map(node->InputAt(0)), Map(node->InputAt(1)),
@@ -533,29 +542,29 @@ OpIndex GraphBuilder::Process(
       return assembler.UnsignedMod(Map(node->InputAt(0)), Map(node->InputAt(1)),
                                    MachineRepresentation::kWord64);
     case IrOpcode::kFloat64Mod:
-      return assembler.SignedMod(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 MachineRepresentation::kFloat64);
+      return assembler.FloatMod(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat64);
 
     case IrOpcode::kInt32Sub:
-      return assembler.Sub(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord32);
+      return assembler.WordSub(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord32);
     case IrOpcode::kInt32SubWithOverflow:
       return assembler.SubWithOverflow(Map(node->InputAt(0)),
                                        Map(node->InputAt(1)),
                                        MachineRepresentation::kWord32);
     case IrOpcode::kInt64Sub:
-      return assembler.Sub(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kWord64);
+      return assembler.WordSub(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                               MachineRepresentation::kWord64);
     case IrOpcode::kInt64SubWithOverflow:
       return assembler.SubWithOverflow(Map(node->InputAt(0)),
                                        Map(node->InputAt(1)),
                                        MachineRepresentation::kWord64);
     case IrOpcode::kFloat64Sub:
-      return assembler.Sub(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat64);
+      return assembler.FloatSub(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat64);
     case IrOpcode::kFloat32Sub:
-      return assembler.Sub(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                           MachineRepresentation::kFloat32);
+      return assembler.FloatSub(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                                MachineRepresentation::kFloat32);
 
     case IrOpcode::kFloat64Min:
       return assembler.Min(Map(node->InputAt(0)), Map(node->InputAt(1)),
@@ -578,21 +587,21 @@ OpIndex GraphBuilder::Process(
                              MachineRepresentation::kFloat64);
 
     case IrOpcode::kWord32ReverseBytes:
-      return assembler.IntegerUnary(Map(node->InputAt(0)),
-                                    IntegerUnaryOp::Kind::kReverseBytes,
-                                    MachineRepresentation::kWord32);
+      return assembler.WordUnary(Map(node->InputAt(0)),
+                                 WordUnaryOp::Kind::kReverseBytes,
+                                 MachineRepresentation::kWord32);
     case IrOpcode::kWord64ReverseBytes:
-      return assembler.IntegerUnary(Map(node->InputAt(0)),
-                                    IntegerUnaryOp::Kind::kReverseBytes,
-                                    MachineRepresentation::kWord64);
+      return assembler.WordUnary(Map(node->InputAt(0)),
+                                 WordUnaryOp::Kind::kReverseBytes,
+                                 MachineRepresentation::kWord64);
     case IrOpcode::kWord32Clz:
-      return assembler.IntegerUnary(Map(node->InputAt(0)),
-                                    IntegerUnaryOp::Kind::kCountLeadingZeros,
-                                    MachineRepresentation::kWord32);
+      return assembler.WordUnary(Map(node->InputAt(0)),
+                                 WordUnaryOp::Kind::kCountLeadingZeros,
+                                 MachineRepresentation::kWord32);
     case IrOpcode::kWord64Clz:
-      return assembler.IntegerUnary(Map(node->InputAt(0)),
-                                    IntegerUnaryOp::Kind::kCountLeadingZeros,
-                                    MachineRepresentation::kWord64);
+      return assembler.WordUnary(Map(node->InputAt(0)),
+                                 WordUnaryOp::Kind::kCountLeadingZeros,
+                                 MachineRepresentation::kWord64);
 
     case IrOpcode::kFloat32Abs:
       return assembler.FloatUnary(Map(node->InputAt(0)),
@@ -714,9 +723,8 @@ OpIndex GraphBuilder::Process(
                                   MachineRepresentation::kFloat64);
 
     case IrOpcode::kTruncateInt64ToInt32:
-      return assembler.Change(
-          Map(node->InputAt(0)), ChangeOp::Kind::kIntegerTruncate,
-          MachineRepresentation::kWord64, MachineRepresentation::kWord32);
+      // 64- to 32-bit truncation is implicit in Turboshaft.
+      return Map(node->InputAt(0));
     case IrOpcode::kBitcastWord32ToWord64:
       return assembler.Change(Map(node->InputAt(0)), ChangeOp::Kind::kBitcast,
                               MachineRepresentation::kWord32,
@@ -773,7 +781,7 @@ OpIndex GraphBuilder::Process(
     }
     case IrOpcode::kTruncateFloat64ToWord32:
       return assembler.Change(
-          Map(node->InputAt(0)), ChangeOp::Kind::kUnsignedFloatTruncate,
+          Map(node->InputAt(0)), ChangeOp::Kind::kJSFloatTruncate,
           MachineRepresentation::kFloat64, MachineRepresentation::kWord32);
     case IrOpcode::kTruncateFloat64ToFloat32:
       return assembler.Change(
@@ -990,8 +998,7 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kProjection: {
       Node* input = node->InputAt(0);
       size_t index = ProjectionIndexOf(op);
-      return assembler.Projection(Map(input), ProjectionOp::Kind::kTuple,
-                                  index);
+      return assembler.Projection(Map(input), index);
     }
 
     default:
