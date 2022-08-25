@@ -230,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b070acc_d505f2a1",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T21:55:09Z",
+      "side": 1,
+      "message": "Ah, right. Having two mutexes here is kind confusing. I\u0027m used to the \"vanilla\" implementation with one mutex and one condition, like in [1], which I think is a bit simpler. WDYT?\n\n[1] https://eli.thegreenplace.net/2019/implementing-reader-writer-locks/#:~:text\u003dEfficient%20waiting%20with,will%20use%0Aone%3A",
+      "parentUuid": "8d9de613_7f86ea8c",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3555d355_45cdd084",
         "filename": "src/base/platform/mutex.h",
         "patchSetId": 6
