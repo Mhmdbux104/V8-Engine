@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15cbb1d6_f561c7a4",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-25T12:45:56Z",
+      "side": 1,
+      "message": "😞 Fair enough... Do you mind if I do this in the next CL? I would need to fiddle with MergePointInterpreterFrameState, since one cannot just create it in the MaglevGraphBuilder constructor, since I don\u0027t have a LoopInfo nor an IFS.",
+      "parentUuid": "5a49e9d5_643d6788",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "a4d3d3571752edb0aca45779ba6ac0db18c852ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1564b582_8f6211a3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 7
