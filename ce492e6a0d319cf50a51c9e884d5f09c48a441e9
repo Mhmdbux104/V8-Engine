@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c6f73f6_abeed79f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve removed the base class. I don\u0027t think we can use `Object` as a field though because it\u0027s a forward declaration, and if we made it `Object*` that wouldn\u0027t make much sense either as it implies handle indirection.",
+      "parentUuid": "08a02a00_8a1c1913",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6abe454d_e3b39631",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-24T15:36:58Z",
       "side": 1,
       "message": "are the definitions of these methods missing? If yes, can we drop them entirely?",
+      "range": {
+        "startLine": 382,
+        "startChar": 21,
+        "endLine": 382,
+        "endChar": 37
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388e96d7_1971bded",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6abe454d_e3b39631",
       "range": {
         "startLine": 382,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87e09dc_98751a97",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "I\u0027ve removed this and created a `ptr()` helper.",
+      "parentUuid": "6cd57de5_c2872958",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 3
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9d5f31_69d19748",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-24T15:36:58Z",
       "side": 1,
       "message": "also missing definitions here.",
+      "range": {
+        "startLine": 454,
+        "startChar": 12,
+        "endLine": 454,
+        "endChar": 24
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7919fe1_f9c5186b",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c9d5f31_69d19748",
       "range": {
         "startLine": 454,
         "startChar": 12,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2476023_cee587da",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f675a810_4427118e",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 23
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21f48f9c_3a4b8609",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497096c6_60d09d43",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21f48f9c_3a4b8609",
+      "range": {
+        "startLine": 487,
+        "startChar": 68,
+        "endLine": 488,
+        "endChar": 57
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788aa3bc_0c678154",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-08-24T15:36:58Z",
       "side": 1,
       "message": "we should never be putting direct handles into hashmaps, afaiu, so we don\u0027t need to be able to hash them.",
+      "range": {
+        "startLine": 502,
+        "startChar": 9,
+        "endLine": 502,
+        "endChar": 13
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8251d3dd_7a1a27f7",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T15:11:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "788aa3bc_0c678154",
       "range": {
         "startLine": 502,
         "startChar": 9,
