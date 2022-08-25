@@ -163,9 +163,16 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
 
       ExternalPointerHandle old_handle = *handle_location;
       ExternalPointerHandle new_handle = index_to_handle(i);
-      DCHECK_GE(handle_to_index(old_handle), first_block_of_evacuation_area);
       DCHECK_LT(handle_to_index(new_handle), first_block_of_evacuation_area);
-
+      // It can currently happen that an object changes its external pointer
+      // handle after it has already been visited and its table entry marked
+      // for evacuation. In particular, EmbedderDataSlots will re-initialize
+      // their external pointer slot when a new external pointer is stored in
+      // them. In that case we still evacuate the entry as its new entry should
+      // most of the time still be in front of the current entry.
+      // TODO(saelo) forbid re-initialization of ExternalPointerSlots and add a
+      // DCHECK_GE(handle_to_index(old_handle), first_block_of_evacuation_area);
+      // here instead.
       Address entry_to_evacuate = load(handle_to_index(old_handle));
       store(i, clear_mark_bit(entry_to_evacuate));
       *handle_location = new_handle;
