@@ -643,7 +643,9 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
       // TRACE_GC is not needed here because the caller opens the right scope.
       concurrent_marking_->RunMinor(delegate);
     } else {
-      // TODO(v8:13012): TRACE_GC_EPOCH for MinorMC here.
+      TRACE_GC_EPOCH(concurrent_marking_->heap_->tracer(),
+                     GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
+                     ThreadKind::kBackground);
       concurrent_marking_->RunMinor(delegate);
     }
   }

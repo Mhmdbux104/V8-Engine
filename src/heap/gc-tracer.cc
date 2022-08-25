@@ -1587,7 +1587,8 @@ void GCTracer::ReportFullCycleToRecorder() {
   event.total.sweep_wall_clock_duration_in_us =
       static_cast<int64_t>((sweeping_duration + sweeping_background_duration) *
                            base::Time::kMicrosecondsPerMillisecond);
-  if (current_.type == Event::INCREMENTAL_MARK_COMPACTOR) {
+  if (current_.type == Event::INCREMENTAL_MARK_COMPACTOR ||
+      current_.type == Event::INCREMENTAL_MINOR_MARK_COMPACTOR) {
     event.main_thread_incremental.mark_wall_clock_duration_in_us =
         static_cast<int64_t>(incremental_marking *
                              base::Time::kMicrosecondsPerMillisecond);

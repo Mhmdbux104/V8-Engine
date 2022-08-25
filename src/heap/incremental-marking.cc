@@ -64,14 +64,16 @@ IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
 
 void IncrementalMarking::MarkBlackAndVisitObjectDueToLayoutChange(
     HeapObject obj) {
-  // TODO(v8:13012): Add scope for MinorMC.
   TRACE_EVENT0("v8", "V8.GCIncrementalMarkingLayoutChange");
-  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_LAYOUT_CHANGE);
-  marking_state()->WhiteToGrey(obj);
   if (IsMajorMarking()) {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_LAYOUT_CHANGE);
+    marking_state()->WhiteToGrey(obj);
     major_collector_->VisitObject(obj);
   } else {
     // Not covered by tests.
+    TRACE_GC(heap()->tracer(),
+             GCTracer::Scope::MINOR_MC_INCREMENTAL_LAYOUT_CHANGE);
+    marking_state()->WhiteToGrey(obj);
     minor_collector_->VisitObject(obj);
   }
 }
@@ -164,12 +166,6 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
       static_cast<int>(gc_reason));
   NestedTimedHistogramScope incremental_marking_scope(
       counters->gc_incremental_marking_start());
-  TRACE_EVENT1(
-      "v8", "V8.GCIncrementalMarkingStart", "epoch",
-      heap_->tracer()->CurrentEpoch(GCTracer::Scope::MC_INCREMENTAL_START));
-  TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_START,
-                 ThreadKind::kMain);
-  heap_->tracer()->NotifyIncrementalMarkingStart();
 
   start_time_ms_ = heap()->MonotonicallyIncreasingTimeInMs();
   completion_task_scheduled_ = false;
@@ -182,12 +178,27 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
   bytes_marked_concurrently_ = 0;
 
   if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    TRACE_EVENT1(
+        "v8", "V8.GCIncrementalMarkingStart", "epoch",
+        heap_->tracer()->CurrentEpoch(GCTracer::Scope::MC_INCREMENTAL_START));
+    TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_START,
+                   ThreadKind::kMain);
+    heap_->tracer()->NotifyIncrementalMarkingStart();
+
     current_collector_ = CurrentCollector::kMajorMC;
     StartMarkingMajor();
     heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
                                              &new_generation_observer_);
     incremental_marking_job()->ScheduleTask();
   } else {
+    TRACE_EVENT1("v8", "V8.GCMinorMCIncrementalMarkingStart", "epoch",
+                 heap_->tracer()->CurrentEpoch(
+                     GCTracer::Scope::MINOR_MC_INCREMENTAL_START));
+    TRACE_GC_EPOCH(heap()->tracer(),
+                   GCTracer::Scope::MINOR_MC_INCREMENTAL_START,
+                   ThreadKind::kMain);
+    heap_->tracer()->NotifyIncrementalMarkingStart();
+
     current_collector_ = CurrentCollector::kMinorMC;
     // Allocation observers are not currently used by MinorMC because we don't
     // do incremental marking.

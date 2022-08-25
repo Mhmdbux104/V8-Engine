@@ -512,7 +512,7 @@
 #define WELL_KNOWN_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(V, _) \
   V(_, is_concat_spreadable_symbol, Symbol.isConcatSpreadable)
 
-#define INCREMENTAL_SCOPES(F)                                      \
+#define MAJOR_INCREMENTAL_SCOPES(F)                                \
   /* MC_INCREMENTAL is the top-level incremental marking scope. */ \
   F(MC_INCREMENTAL)                                                \
   F(MC_INCREMENTAL_EMBEDDER_PROLOGUE)                              \
@@ -524,6 +524,11 @@
   F(MC_INCREMENTAL_START)                                          \
   F(MC_INCREMENTAL_SWEEPING)
 
+#define MINOR_INCREMENTAL_SCOPES(F)     \
+  F(MINOR_MC_INCREMENTAL)               \
+  F(MINOR_MC_INCREMENTAL_LAYOUT_CHANGE) \
+  F(MINOR_MC_INCREMENTAL_START)
+
 #define TOP_MC_SCOPES(F) \
   F(MC_CLEAR)            \
   F(MC_EPILOGUE)         \
@@ -534,7 +539,7 @@
   F(MC_SWEEP)
 
 #define TRACER_SCOPES(F)                             \
-  INCREMENTAL_SCOPES(F)                              \
+  MAJOR_INCREMENTAL_SCOPES(F)                        \
   F(HEAP_EMBEDDER_TRACING_EPILOGUE)                  \
   F(HEAP_EPILOGUE)                                   \
   F(HEAP_EPILOGUE_REDUCE_NEW_SPACE)                  \
@@ -594,6 +599,7 @@
   F(MC_SWEEP_LO)                                     \
   F(MC_SWEEP_MAP)                                    \
   F(MC_SWEEP_OLD)                                    \
+  MINOR_INCREMENTAL_SCOPES(F)                        \
   F(MINOR_MARK_COMPACTOR)                            \
   F(MINOR_MC)                                        \
   F(MINOR_MC_CLEAR)                                  \

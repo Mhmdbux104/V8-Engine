@@ -2287,7 +2287,7 @@ size_t Heap::PerformGarbageCollection(
 
   tracer()->StartAtomicPause();
   if (!Heap::IsYoungGenerationCollector(collector) &&
-      incremental_marking_->IsMarking()) {
+      incremental_marking_->IsMarking()) {  // This might need a change.
     tracer()->UpdateCurrentEvent(gc_reason, collector_reason);
   }
 
