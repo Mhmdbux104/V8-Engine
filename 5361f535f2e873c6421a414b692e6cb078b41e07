@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c58ad3_9c184d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "Took a quick look, but please note I\u0027m not a src/base/ OWNER so you need OWNER reviews.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5ca008_404cb97f",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "How come you allocate the CV on the heap?",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478545ac_27eda9e5",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "`MutexGuard guard(\u0026native_handle_.ex_lock_);`",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c59f76_a3c7bcc8",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "Why is the CV lock needed here? Shouldn\u0027t this lock `ex_lock` when mutating `shared_count`?",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f23c4ee_583bd04a",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "I imagine the `--` and checking against `0` needs to be a `fetch_sub` but I\u0027m not sure the lock-freeness works here.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737499ad_ff216921",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "A `native_handle_.ex_cv-\u003eNotifyOne();` is needed here as well, in case of multiple writers waiting under contention when there are also readers.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3555d355_45cdd084",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T18:09:57Z",
+      "side": 1,
+      "message": "Not sure why this is `atomic`, it seems simpler to reason about to have `shared_count` non-atomic and always protected by `ex_lock`.",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
