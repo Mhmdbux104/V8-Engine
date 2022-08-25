@@ -16,6 +16,166 @@
       "message": "PTAL",
       "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec4a092_80d84cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "This is a beautiful CL, awesome job. I\u0027m still digesting but have some possibly naive questions below.",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d39d384_669d4f82",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5995,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "`encoding_out` is already unconditionally set above. Should this be a `DCHECK_EQ`?",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f2860f_7f779c6c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m misunderstanding `ExternalStringResource`. Why is it safe to dispose here? Can\u0027t `original_string` be using the same resource and this will end up disposing that? Are these resources refcounted?",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c37c32_3ed6c778",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "Modern C++, very cool.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a3527e_76e9208e",
+        "filename": "src/objects/string-forwarding-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "Argh `V8_EXPORT_PRIVATE` so annoying",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93326c62_318944e1",
+        "filename": "src/objects/string-forwarding-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "Typo: disposing",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3fb3c5_90f9d991",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "Good catch on preventing the leak during concurrent externalization.\n\nPlease update the comment for the public `String::MakeExternal` API to describe the contract on concurrent externalization is \"first one wins\". Notably that means for shared strings, `str-\u003eMakeExternal()` returning false no longer implies that the `str` is definitely not external.",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f6b8bb_1727f3f3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T00:27:50Z",
+      "side": 1,
+      "message": "To clarify, \"all non-external shared strings\" here includes shared strings which forward to external strings but are _not yet_ externalized because they\u0027re waiting for the next GC. Is that right?",
+      "range": {
+        "startLine": 255,
+        "startChar": 56,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
