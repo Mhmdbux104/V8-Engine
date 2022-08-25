@@ -16,6 +16,23 @@
       "message": "Like https://chromium-review.googlesource.com/c/v8/v8/+/3849037, I add ALLOW_USE_DEPRECATED to the added `v8::EmbedderHeapTracer` usage. PTAL.",
       "revId": "5712a2d79181f954aba0533f6e8ef3b47ad8e9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c7f7f2_6f01b75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-25T09:15:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5712a2d79181f954aba0533f6e8ef3b47ad8e9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
