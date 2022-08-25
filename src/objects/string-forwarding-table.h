@@ -39,12 +39,27 @@ class StringForwardingTable {
   inline bool empty() const;
   // Returns the index of the added record.
   int AddForwardString(String string, String forward_to);
+  template <typename T>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  int AddExternalResourceAndHash(String string, T* resource, uint32_t raw_hash);
+  void UpdateForwardString(int index, String forward_to);
+  // Returns true when the resource was set. When an external resource is
+  // already set for the record, false is returned and the resource not stored.
+  // The caller is responsible for disposing the resource.
+  template <typename T>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  bool TryUpdateExternalResource(int index, T* resource);
   String GetForwardString(PtrComprCageBase cage_base, int index) const;
   static Address GetForwardStringAddress(Isolate* isolate, int index);
   V8_EXPORT_PRIVATE uint32_t GetRawHash(PtrComprCageBase cage_base,
                                         int index) const;
+  v8::String::ExternalStringResourceBase* GetExternalResource(
+      int index, bool* is_one_byte) const;
+
   template <typename Func>
-  V8_INLINE void IterateElements(Isolate* isolate, Func&& callback);
+  V8_INLINE void IterateElements(Func&& callback);
+  // Dispose all external resources stored in the table.
+  void TearDown();
   void Reset();
   void UpdateAfterEvacuation();
 
