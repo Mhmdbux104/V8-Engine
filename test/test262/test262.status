@@ -604,8 +604,6 @@
   'built-ins/Temporal/Calendar/prototype/weekOfYear/argument-wrong-type': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/relativeto-wrong-type': [SKIP],
   'built-ins/Temporal/ZonedDateTime/timezone-string-multiple-offsets': [FAIL],
-  'built-ins/Temporal/Calendar/prototype/dateFromFields/missing-properties': [FAIL],
-  'built-ins/Temporal/Calendar/prototype/monthDayFromFields/missing-properties': [FAIL],
   'built-ins/Temporal/Calendar/prototype/weekOfYear/argument-leap-second': [FAIL],
   'built-ins/Temporal/Calendar/prototype/weekOfYear/argument-propertybag-calendar-leap-second': [FAIL],
   'built-ins/Temporal/Calendar/prototype/weekOfYear/argument-propertybag-calendar-year-zero': [FAIL],
