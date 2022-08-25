@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fda47d3_31053680",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-25T13:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e67ec442_1121315d",
+      "range": {
+        "startLine": 2815,
+        "startChar": 0,
+        "endLine": 2815,
+        "endChar": 21
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6367062d_32e07289",
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "Same as above, cannot be `const` anymore with the next CL so would like to leave it as is.",
       "parentUuid": "6219dda0_5a4249fc",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 40
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da6240e_23dea29b",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-25T13:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "452da102_6a70392b",
       "range": {
         "startLine": 186,
         "startChar": 0,
@@ -401,6 +449,30 @@
       "side": 1,
       "message": "I don\u0027t really like be-friending `StringForwardingTableCleaner` tbh, as I don\u0027t want to expose all the other implementation details, especially to a class that is implemented in a total different area (heap).",
       "parentUuid": "87c61ab5_195e8e6d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "34dca0997b2191b113214fd8386e85804785d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5a0d86_b7946c66",
+        "filename": "src/objects/string-forwarding-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-25T13:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ab8f43a_767f40bd",
       "range": {
         "startLine": 45,
         "startChar": 0,
