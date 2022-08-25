@@ -45,6 +45,30 @@
       },
       "revId": "e36d0477c624988f675d35371b3eaf2e60ace98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8116bb92_0552d109",
+        "filename": "tools/clusterfuzz/js_fuzzer/foozzie_launcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-25T15:09:17Z",
+      "side": 1,
+      "message": "FYI, this has worked. A bisect of https://clusterfuzz.com/testcase-detail/5010182675562496 went now much further back.",
+      "parentUuid": "53745680_ad5f68f5",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "e36d0477c624988f675d35371b3eaf2e60ace98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
