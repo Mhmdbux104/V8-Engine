@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af47eaf4_69bc389b",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-25T20:31:53Z",
+      "side": 1,
+      "message": "\u003e If a writer is waiting for  shared_count  to be 0, then he\u0027ll have the  ex_lock  already, which means that locking  ex_lock  here isn\u0027t an option.\n\nHow did a reader acquire the shared lock if there\u0027s a writer with the writer lock?",
+      "parentUuid": "f0386699_4f7f10cf",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f23c4ee_583bd04a",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
