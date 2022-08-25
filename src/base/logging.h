@@ -381,6 +381,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define CHECK_GT(lhs, rhs) CHECK_OP(GT, >, lhs, rhs)
 #define CHECK_NULL(val) CHECK((val) == nullptr)
 #define CHECK_NOT_NULL(val) CHECK((val) != nullptr)
+#define CHECK_NOT_TAGGED_NULL(val) CHECK((val) != 0x1)
 #define CHECK_IMPLIES(lhs, rhs) \
   CHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
 
@@ -399,6 +400,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_LE(lhs, rhs) DCHECK_OP(LE, <=, lhs, rhs)
 #define DCHECK_NULL(val) DCHECK((val) == nullptr)
 #define DCHECK_NOT_NULL(val) DCHECK((val) != nullptr)
+#define DCHECK_NOT_TAGGED_NULL(val) DCHECK((val) != 0x1)
 #define DCHECK_IMPLIES(lhs, rhs) \
   DCHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
 #else
@@ -411,6 +413,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_LE(v1, v2)      ((void) 0)
 #define DCHECK_NULL(val)       ((void) 0)
 #define DCHECK_NOT_NULL(val)   ((void) 0)
+#define DCHECK_NOT_TAGGED_NULL(val) ((void)0)
 #define DCHECK_IMPLIES(v1, v2) ((void) 0)
 #endif
 
