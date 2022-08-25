@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee537b4_d9a1954c",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T16:29:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abd2ea31_7feb434c",
+      "range": {
+        "startLine": 403,
+        "startChar": 17,
+        "endLine": 403,
+        "endChar": 32
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a9d959_7be7b561",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-25T15:49:06Z",
       "side": 1,
       "message": "not the same semantics as Handle?",
+      "range": {
+        "startLine": 407,
+        "startChar": 20,
+        "endLine": 407,
+        "endChar": 27
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d6012d_463032de",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T16:29:09Z",
+      "side": 1,
+      "message": "I\u0027ll remove this. I don\u0027t think the symmetry is necessary anymore.",
+      "parentUuid": "69a9d959_7be7b561",
       "range": {
         "startLine": 407,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eab4bcc_61d2a9a0",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T16:29:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbae722d_72abb092",
+      "range": {
+        "startLine": 433,
+        "startChar": 35,
+        "endLine": 433,
+        "endChar": 38
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "291f8f96_2c10c61c",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-25T15:49:06Z",
       "side": 1,
       "message": "maybe we should remove this if it has different semantics to Handle::equals",
+      "range": {
+        "startLine": 457,
+        "startChar": 7,
+        "endLine": 457,
+        "endChar": 13
+      },
+      "revId": "4c27e94adb37fcec237f7a006208841df8bf73e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613ac0cb_4f77e0ab",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-08-25T16:29:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "291f8f96_2c10c61c",
       "range": {
         "startLine": 457,
         "startChar": 7,
