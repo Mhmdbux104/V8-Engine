@@ -28,6 +28,7 @@
 //       - BuiltinFrame
 //       - JavaScriptBuiltinContinuationFrame
 //         - JavaScriptBuiltinContinuationWithCatchFrame
+//   - StubUntypedFrame
 //   - TypedFrame
 //     - NativeFrame
 //     - EntryFrame
@@ -114,6 +115,7 @@ class StackHandler {
   V(MAGLEV, MaglevFrame)                                                  \
   V(TURBOFAN, TurbofanFrame)                                              \
   V(STUB, StubFrame)                                                      \
+  V(STUB_UNTYPED, StubUntypedFrame)                                       \
   V(BUILTIN_CONTINUATION, BuiltinContinuationFrame)                       \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION, JavaScriptBuiltinContinuationFrame) \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH,                          \
@@ -542,6 +544,21 @@ class CommonFrame : public StackFrame {
  private:
   friend class StackFrame;
   friend class SafeStackFrameIterator;
+};
+
+// TODO:
+class StubUntypedFrame : public CommonFrame {
+ public:
+  Type type() const override { return STUB_UNTYPED; }
+
+  HeapObject unchecked_code() const override;
+  void Iterate(RootVisitor* v) const override;
+
+ protected:
+  inline explicit StubUntypedFrame(StackFrameIteratorBase* iterator);
+
+ private:
+  friend class StackFrameIteratorBase;
 };
 
 class TypedFrame : public CommonFrame {
@@ -997,6 +1014,8 @@ class WasmFrame : public TypedFrame {
   // Lookup exception handler for current {pc}, returns -1 if none found.
   int LookupExceptionHandlerInTable();
 
+  void Iterate(RootVisitor* v) const override;
+
   // Accessors.
   V8_EXPORT_PRIVATE WasmInstanceObject wasm_instance() const;
   V8_EXPORT_PRIVATE wasm::NativeModule* native_module() const;
@@ -1060,7 +1079,7 @@ class WasmDebugBreakFrame final : public TypedFrame {
   friend class StackFrameIteratorBase;
 };
 
-class WasmToJsFrame : public StubFrame {
+class WasmToJsFrame : public WasmFrame {
  public:
   Type type() const override { return WASM_TO_JS; }
 
