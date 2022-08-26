@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ca0171_3532bc3c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3431,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "I\u0027d like to hold off on that for this CL. Currently all client isolates have the `shared_isolate_` field so the shared isolate is easily available. The main isolate isn\u0027t as easily accessible right now, so if the main isolate owns this, the options to get the main isolate I see right now are:\n\n1. Add an `Isolate::main_isolate_` field\n2. Change the process-wide shared isolate global to hold the main isolate instead, and always use that to get the conveyors\n3. have both a `unique_ptr\u003cSharedObjectConveyors\u003e` and a `SharedObjectConveyors*` on Isolate, with the main isolate having a non-null `unique_ptr` and other isolates having simple pointers to it\n\nAll of those feel kind of weird to me and the intermediate state makes the code harder to read IMO. If possible, I prefer we keep the invariant that \"shared isolate owns shared things\" until we completely switch it over to \"main isolate owns shared things\". At that time I imagine we\u0027ll do (1) since it\u0027ll have replaced `shared_isolate_`.",
+      "parentUuid": "197d5861_7d02e264",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4544fcb_2974a3bf",
         "filename": "src/handles/shared-object-conveyors.cc",
         "patchSetId": 1
@@ -82,6 +100,24 @@
       "writtenOn": "2022-08-26T07:28:46Z",
       "side": 1,
       "message": "Nit: Maybe `DCHECK_EQ(id, conveyors_.size())` here.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f04c36_f7176e5b",
+        "filename": "src/handles/shared-object-conveyors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4544fcb_2974a3bf",
       "revId": "78e859191803c1a435d4e2993f411994c820063a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8564746e_db5aabf9",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d599200_41e29181",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd75e26_dab51631",
@@ -120,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6e829c_fcc961eb",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "Done. This was actually how I had it originally but I waffled on whether I want raw `SharedObjectConveyorHandles*` pointers to go around.",
+      "parentUuid": "fbd75e26_dab51631",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c14d36_4cdfb459",
@@ -133,6 +205,24 @@
       "writtenOn": "2022-08-26T07:28:46Z",
       "side": 1,
       "message": "Do we need to emit the shared_object_conveyor_id_ for each shared object? Looks like it should be the same id for all shared objects. It seems like the deserializer even DCHECKs this. I guess the first kSharedObject could emit a tuple like (kSharedObjectConveyorId, shared_object_conveyor_id_) first and only then emit kSharedObject. But not sure whether it is worth to optimize this.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d736a48b_623fe8c2",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "Yeah, each message should only use a single conveyor. I didn\u0027t initially want to touch the serializer tags because we frequently end up breaking stuff due to version mismatches. This is all gated behind `Delegate::SupportsSharedValues` so I think it\u0027s fine.\n\nDone.",
+      "parentUuid": "37c14d36_4cdfb459",
       "revId": "78e859191803c1a435d4e2993f411994c820063a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +258,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "49f3a69a_b21b6ff8",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcaef16_aba0bca4",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa59e5d2_456d388b",
       "revId": "78e859191803c1a435d4e2993f411994c820063a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
