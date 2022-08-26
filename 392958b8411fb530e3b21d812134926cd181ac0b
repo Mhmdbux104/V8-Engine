@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a51444_b8ab3d72",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T09:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccb9f78_f89822f4",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d89e55_abe83d85",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-25T20:01:19Z",
       "side": 1,
       "message": "Nit: !FLAG_concurrent_marking \u0026\u0026 !FLAG_parallel_marking",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba8b7ad_e9840311",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T09:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d89e55_abe83d85",
       "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f6d01f_f7a4e7cd",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T09:31:57Z",
+      "side": 1,
+      "message": "I\u0027ve changed this but I\u0027m not sure if it is cleaner.",
+      "parentUuid": "3e0ae89d_6746eb02",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8395c413_3713472d",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff991025_46005ed6",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T09:31:57Z",
+      "side": 1,
+      "message": "Good catch! It was not used anymore but actually we need it now to provide the argument to RescheduleJobIfNeeded.",
+      "parentUuid": "8395c413_3713472d",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c288afc_4e24f689",
@@ -116,6 +188,24 @@
       "writtenOn": "2022-08-25T20:01:19Z",
       "side": 1,
       "message": "I would propose to make this base::Optional\u003cGarbageCollector\u003e instead.",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a217202b_ca40003c",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T09:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c288afc_4e24f689",
       "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
