@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cd3a4eb_1055b283",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T08:11:58Z",
+      "side": 1,
+      "message": "The reader had the lock before the writer tried to take it. Which is why the writer has to wait for `shared_count` to be 0.\nIt might be a bit confusing, but the writer doesn\u0027t have the exclusive lock on `this` when he locks `ex_lock`: he only has it when he exits `LockExclusive`. Incidentally, the writer keeps `ex_lock` locked, which prevents any new writer/reader from acquiring the lock. \n\n(this won\u0027t matter if I go for the approach with 1 mutex + 1 boolean that you suggested though)",
+      "parentUuid": "af47eaf4_69bc389b",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f23c4ee_583bd04a",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "Ah, right. Having two mutexes here is kind confusing. I\u0027m used to the \"vanilla\" implementation with one mutex and one condition, like in [1], which I think is a bit simpler. WDYT?\n\n[1] https://eli.thegreenplace.net/2019/implementing-reader-writer-locks/#:~:text\u003dEfficient%20waiting%20with,will%20use%0Aone%3A",
       "parentUuid": "8d9de613_7f86ea8c",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d720dd_f4eda5bb",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T08:11:58Z",
+      "side": 1,
+      "message": "The reason I\u0027m using 2 mutexes rather than 1 is to avoid writer starvation. In the post you linked (thanks by the way, interesting reading!), this is handled by adding an additional boolean `hasWriter` telling that a writer is waiting for the lock or has the lock, which prevents other readers and writers from acquiring the lock. The downside of the implementation with a single mutex and a boolean is that when `readerCount` reaches 0, a broadcast need to be emitted, which wakes up all of the readers and writers, except that if there is a writer waiting (which is the only case where this broadcast does something), then waking up the readers (and the writers blocked on `hasWriter`) is useless. So, performance-wise, I\u0027d think that using 2 mutexes is a bit better, as it only wakes up the specific writer that can make progress.\n\nStill, I would expect that we don\u0027t have heavy loads on our SharedMutexes, so going for the probably-slightly-slower but simpler approach of 1 mutex + 1 boolean is probably worth it.",
+      "parentUuid": "4b070acc_d505f2a1",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
