@@ -8,7 +8,9 @@
 #include <iostream>
 #include <tuple>
 
+#include "src/base/functional.h"
 #include "src/base/logging.h"
+#include "src/base/vector.h"
 
 namespace v8::internal::compiler::turboshaft {
 
