@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bfd707_de218b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-26T08:51:54Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb47da51_590e7f2c",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-26T08:51:54Z",
+      "side": 1,
+      "message": "I am happy to remove this include here and fix up all the include-sites if the other parts look okay.",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
