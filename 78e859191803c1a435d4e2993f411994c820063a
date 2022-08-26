@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7aa493_d700072d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:12:39Z",
+      "side": 1,
+      "message": "PTAL, thanks.\n\nmlippautz@ I\u0027ve opted to keep these handles owned by the shared Isolate until we get rid of it, at which point it should be trivial to migrate these to the main isolate. The only reason I\u0027m not doing so now is to avoid having another process global pointing to the \"main\" isolate.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
