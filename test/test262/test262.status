@@ -689,8 +689,6 @@
   'intl402/Temporal/TimeZone/prototype/getPreviousTransition/nanoseconds-subtracted-or-added-at-dst-transition': [FAIL],
 
   'built-ins/Temporal/Duration/prototype/toString/fractionalseconddigits-non-integer': [FAIL],
-  'built-ins/Temporal/Instant/prototype/add/minimum-maximum-instant': [FAIL],
-  'built-ins/Temporal/Instant/prototype/subtract/minimum-maximum-instant': [FAIL],
   'built-ins/Temporal/Instant/prototype/toString/fractionalseconddigits-non-integer': [FAIL],
   'built-ins/Temporal/PlainDate/prototype/toString/calendar-tostring': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/toString/calendar-tostring': [FAIL],
