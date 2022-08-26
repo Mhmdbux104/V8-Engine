@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26d9af5_d39ca32d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T17:53:38Z",
+      "side": 1,
+      "message": "I think this is not possible due to the case where concurrent marking was paused (and is now being resumed) from Heap::PerformSharedGarbageCollection. Here, we need to preserve garbage_collector_ so we know which one to resume.\n\nSince we don\u0027t clear garbage_collector_ in this case, we would not go to the ScheduleJob branch.",
+      "parentUuid": "596c1e54_b69b644e",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e94b60_1e2adfd8",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff7253c_50217ad1",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T17:53:38Z",
+      "side": 1,
+      "message": "That is right. Thanks!",
+      "parentUuid": "39e94b60_1e2adfd8",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "813aca56_968f2c5d",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-08-26T14:48:38Z",
       "side": 1,
       "message": "I think you made garbage_collector() only public for this method there. What about a private Resume() method which does this + befriending Heap from ConcurrentMarking. Wdyt?",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84bcf02_9ed967b6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T17:53:38Z",
+      "side": 1,
+      "message": "Done. Why do you prefer friend class\u0027ing over declaring Resume public here?",
+      "parentUuid": "813aca56_968f2c5d",
       "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

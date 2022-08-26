@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5058fdb_0c32c46d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-08-26T17:53:38Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve removed the bailout from ScheduleJob to make this cleaner.",
+      "parentUuid": "34920a95_90ff696b",
+      "revId": "392958b8411fb530e3b21d812134926cd181ac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eccb9f78_f89822f4",
