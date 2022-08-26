@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fa5db8_6f4423a8",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T19:46:32Z",
+      "side": 1,
+      "message": "Ack. We can always move it to its own file later.",
+      "parentUuid": "d4476117_1b6020b7",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478545ac_27eda9e5",
@@ -178,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b542984_a51c1bd5",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T19:46:32Z",
+      "side": 1,
+      "message": "I had missed that `UnlockShared` locks `ex_cv_lock` but *not* `ex_lock`, while `LockShared` locks `ex_lock` but *not* `ex_cv_lock`. And that also explains why you used a `std::atomic` for `shared_count`.",
+      "parentUuid": "1cd3a4eb_1055b283",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f23c4ee_583bd04a",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
@@ -278,6 +314,24 @@
       "side": 1,
       "message": "The reason I\u0027m using 2 mutexes rather than 1 is to avoid writer starvation. In the post you linked (thanks by the way, interesting reading!), this is handled by adding an additional boolean `hasWriter` telling that a writer is waiting for the lock or has the lock, which prevents other readers and writers from acquiring the lock. The downside of the implementation with a single mutex and a boolean is that when `readerCount` reaches 0, a broadcast need to be emitted, which wakes up all of the readers and writers, except that if there is a writer waiting (which is the only case where this broadcast does something), then waking up the readers (and the writers blocked on `hasWriter`) is useless. So, performance-wise, I\u0027d think that using 2 mutexes is a bit better, as it only wakes up the specific writer that can make progress.\n\nStill, I would expect that we don\u0027t have heavy loads on our SharedMutexes, so going for the probably-slightly-slower but simpler approach of 1 mutex + 1 boolean is probably worth it.",
       "parentUuid": "4b070acc_d505f2a1",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e21f1a_7384d39b",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T19:46:32Z",
+      "side": 1,
+      "message": "I see, thanks for explaining. It\u0027d be good to have a comment somewhere explaining this, that you\u0027re favoring writers.",
+      "parentUuid": "c8d720dd_f4eda5bb",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
