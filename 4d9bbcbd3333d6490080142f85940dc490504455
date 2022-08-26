@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba624dcf_0a2ea6d5",
+        "filename": "src/builtins/accessors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1553757
+      },
+      "writtenOn": "2022-08-26T18:20:18Z",
+      "side": 1,
+      "message": "Got it, I just made the change, hope is right this time",
+      "parentUuid": "31c26e93_774315f7",
+      "revId": "4d9bbcbd3333d6490080142f85940dc490504455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee55081_5b12b9a8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-26T17:28:12Z",
       "side": 1,
       "message": "This should be like\nAccessors::kAccessorInfoCount + Accessors::kAccessorGetterCount + Accessors::kAccessorSetterCount",
+      "revId": "4d9bbcbd3333d6490080142f85940dc490504455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27dda24e_1da50be3",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1553757
+      },
+      "writtenOn": "2022-08-26T18:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee55081_5b12b9a8",
       "revId": "4d9bbcbd3333d6490080142f85940dc490504455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
