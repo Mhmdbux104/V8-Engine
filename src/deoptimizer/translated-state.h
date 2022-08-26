@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/deoptimizer/translation-array.h"
+#include "src/objects/bigint.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/shared-function-info.h"
@@ -154,6 +155,8 @@ class TranslatedValue {
     int32_t int32_value_;
     // kind is kInt64.
     int64_t int64_value_;
+    // kind is BigInt64.
+    BigInt bigint64_value_;
     // kind is kFloat
     Float32 float_value_;
     // kind is kDouble
@@ -166,6 +169,7 @@ class TranslatedValue {
   Object raw_literal() const;
   int32_t int32_value() const;
   int64_t int64_value() const;
+  BigInt bigint64_value() const;
   uint32_t uint32_value() const;
   Float32 float_value() const;
   Float64 double_value() const;

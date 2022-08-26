@@ -166,6 +166,7 @@ namespace compiler {
   V(Number,                       kOrderedNumber | kNaN) \
   V(SignedBigInt64,               kUnsignedBigInt63 | kNegativeBigInt63) \
   V(UnsignedBigInt64,             kUnsignedBigInt63 | kOtherUnsignedBigInt64) \
+  V(BigInt64,                     kSignedBigInt64 | kOtherUnsignedBigInt64) \
   V(BigInt,                       kSignedBigInt64 | kOtherUnsignedBigInt64 | \
                                   kOtherBigInt) \
   V(Numeric,                      kNumber | kBigInt) \

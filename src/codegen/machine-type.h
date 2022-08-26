@@ -86,6 +86,7 @@ enum class MachineSemantic : uint8_t {
   kUint32,
   kInt64,
   kUint64,
+  kBigInt64,
   kNumber,
   kAny
 };
@@ -192,6 +193,10 @@ class MachineType {
   constexpr static MachineType Uint64() {
     return MachineType(MachineRepresentation::kWord64,
                        MachineSemantic::kUint64);
+  }
+  constexpr static MachineType BigInt64() {
+    return MachineType(MachineRepresentation::kWord64,
+                       MachineSemantic::kBigInt64);
   }
   constexpr static MachineType Float32() {
     return MachineType(MachineRepresentation::kFloat32,
