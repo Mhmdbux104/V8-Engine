@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c26e93_774315f7",
+        "filename": "src/builtins/accessors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T17:28:12Z",
+      "side": 1,
+      "message": "Please use this list only for this new case which can\u0027t be handled by ACCESSOR_INFO_LIST_GENERATOR which is a list of known shareable AccessorInfo objects.",
+      "revId": "4d9bbcbd3333d6490080142f85940dc490504455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee55081_5b12b9a8",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T17:28:12Z",
+      "side": 1,
+      "message": "This should be like\nAccessors::kAccessorInfoCount + Accessors::kAccessorGetterCount + Accessors::kAccessorSetterCount",
+      "revId": "4d9bbcbd3333d6490080142f85940dc490504455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
