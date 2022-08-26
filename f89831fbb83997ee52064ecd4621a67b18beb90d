@@ -16,6 +16,70 @@
       "message": "Was something like this what you were thinking? Also, are we happy with the class name `DirectHandle`? It\u0027s quite verbose, and I think intended to be used in various parts of V8.",
       "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb4a0c5_46a261ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-26T11:51:41Z",
+      "side": 1,
+      "message": "I don\u0027t have strong opinions on the naming here; yes this is pretty verbose, but OTOH it\u0027s also very clear. I definitely wouldn\u0027t want any single letter abbreviations like `DHandle` just for the sake of brevity. If you want an alternative, I briefly looked into implementing a similar class (for different reasons) and calling it `TaggedPtr` or `RawPtr`, which would both be a pretty ok name for the semantics you have here, though they lose the nice analogy to Handle.",
+      "parentUuid": "47a8c56f_0b614d07",
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc26173_796a667e",
+        "filename": "src/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-26T11:51:41Z",
+      "side": 1,
+      "message": "would we ever expect to use these outside of src/handles? If not, then I\u0027d rather not define them globally like this, but keep it explicit as `CHECK_NE(ptr_, kTaggedNullAddress)`",
+      "range": {
+        "startLine": 384,
+        "startChar": 8,
+        "endLine": 384,
+        "endChar": 29
+      },
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dfc01c_de46cce4",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-26T11:51:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed, you can use Object::ptr() via operator-\u003e. Also, the comment is wrong.",
+      "range": {
+        "startLine": 404,
+        "startChar": 20,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
