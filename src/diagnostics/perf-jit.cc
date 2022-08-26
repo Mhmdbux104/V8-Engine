@@ -230,8 +230,14 @@ void LinuxPerfJitLogger::LogRecordedBuffer(
   if (perf_output_handle_ == nullptr) return;
 
   // We only support non-interpreted functions.
-  if (!abstract_code->IsCode(isolate_)) return;
-  Handle<Code> code = Handle<Code>::cast(abstract_code);
+  Handle<Code> code;
+  if (V8_REMOVE_BUILTINS_CODE_OBJECTS && abstract_code->IsCodeT(isolate_)) {
+    code = FromCodeT(Handle<CodeT>::cast(abstract_code), isolate_);
+  } else if (abstract_code->IsCode(isolate_)) {
+    code = Handle<Code>::cast(abstract_code);
+  } else {
+    return;
+  }
   DCHECK(code->raw_instruction_start() == code->address() + Code::kHeaderSize);
 
   // Debug info has to be emitted first.
