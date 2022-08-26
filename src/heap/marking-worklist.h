@@ -129,9 +129,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists final {
 
   // Per-context worklists. Objects are in the `shared_` worklist by default.
   std::vector<ContextWorklistPair> context_worklists_;
-  // Worklist used for objects that are attributed to contexts that are
-  // not being measured.
-  MarkingWorklist other_;
 };
 
 // A thread-local view of the marking worklists. It owns all local marking
@@ -201,7 +198,7 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
   bool PopContext(HeapObject* object);
   Address SwitchToContextSlow(Address context);
 
-  // Points to either `shared_`, `other_` or to a per-context worklist.
+  // Points to either `shared_`,  or to a per-context worklist.
   MarkingWorklist::Local* active_;
   MarkingWorklist::Local shared_;
   MarkingWorklist::Local on_hold_;
@@ -210,7 +207,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
   const bool is_per_context_mode_;
   const std::unordered_map<Address, std::unique_ptr<MarkingWorklist::Local>>
       worklist_by_context_;
-  MarkingWorklist::Local other_;
   std::unique_ptr<CppMarkingState> cpp_marking_state_;
 };
 

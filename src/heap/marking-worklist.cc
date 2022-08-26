@@ -25,7 +25,6 @@ void MarkingWorklists::Clear() {
   shared_.Clear();
   on_hold_.Clear();
   wrapper_.Clear();
-  other_.Clear();
   for (auto& cw : context_worklists_) {
     cw.worklist->Clear();
   }
@@ -42,7 +41,9 @@ void MarkingWorklists::CreateContextWorklists(
   DCHECK(context_worklists_.empty());
   if (contexts.empty()) return;
 
-  context_worklists_.reserve(contexts.size());
+  context_worklists_.reserve(contexts.size() + 1);
+  context_worklists_.push_back(
+      {kOtherContext, std::make_unique<MarkingWorklist>()});
   for (Address context : contexts) {
     context_worklists_.push_back(
         {context, std::make_unique<MarkingWorklist>()});
@@ -112,14 +113,12 @@ MarkingWorklists::Local::Local(
       is_per_context_mode_(!global->context_worklists().empty()),
       worklist_by_context_(
           GetLocalPerContextMarkingWorklists(is_per_context_mode_, global)),
-      other_(*global->other()),
       cpp_marking_state_(std::move(cpp_marking_state)) {}
 
 void MarkingWorklists::Local::Publish() {
   shared_.Publish();
   on_hold_.Publish();
   wrapper_.Publish();
-  other_.Publish();
   if (is_per_context_mode_) {
     for (auto& cw : worklist_by_context_) {
       cw.second->Publish();
@@ -138,8 +137,7 @@ bool MarkingWorklists::Local::IsEmpty() {
   if (!is_per_context_mode_) {
     return true;
   }
-  if (!shared_.IsLocalEmpty() || !other_.IsLocalEmpty() ||
-      !shared_.IsGlobalEmpty() || !other_.IsGlobalEmpty()) {
+  if (!shared_.IsLocalEmpty() || !shared_.IsGlobalEmpty()) {
     return false;
   }
   for (auto& cw : worklist_by_context_) {
@@ -204,7 +202,9 @@ Address MarkingWorklists::Local::SwitchToContextSlow(Address context) {
     if (context == kSharedContext) {
       SwitchToContextImpl(kSharedContext, &shared_);
     } else {
-      SwitchToContextImpl(kOtherContext, &other_);
+      SwitchToContextImpl(
+          kOtherContext,
+          worklist_by_context_.find(kOtherContext)->second.get());
     }
   } else {
     SwitchToContextImpl(it->first, it->second.get());
