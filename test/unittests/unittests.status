@@ -273,6 +273,7 @@
   'SloppyEqualityTest/*' : [SKIP],
   'DisasmX64Test.*': [SKIP],
   'RunJSOpsTest.*': [SKIP],
+  'RunJSObjectsTest.*': [SKIP],
 
   # Tests generated irregexp code.
   'RegExpTestWithContext.RegExpInterruptReentrantExecution': [SKIP],

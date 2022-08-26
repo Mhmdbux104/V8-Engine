@@ -593,7 +593,6 @@
   'test-run-jsbranches/*': [SKIP],
   'test-run-jscalls/*': [SKIP],
   'test-run-jsexceptions/*': [SKIP],
-  'test-run-jsobjects/*': [SKIP],
   'test-run-load-store/*': [SKIP],
   'test-run-machops/*': [SKIP],
   'test-run-native-calls/*': [SKIP],
