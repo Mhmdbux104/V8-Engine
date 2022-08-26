@@ -16,6 +16,23 @@
       "message": "Hi all~\n\nCan you review no-riscv64 file?",
       "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8486e5c0_21e2e58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-08-26T02:55:39Z",
+      "side": 1,
+      "message": "These failed case is UNREACHABLE CODE. May be no relate to this cl. I will fix it.",
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
