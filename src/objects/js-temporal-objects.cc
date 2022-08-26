@@ -5732,20 +5732,18 @@ Maybe<DurationRecord> DifferenceISODateTime(
   DCHECK(options->IsJSReceiver() || options->IsUndefined());
   // 3. Let timeDifference be ! DifferenceTime(h1, min1, s1, ms1, mus1, ns1, h2,
   // min2, s2, ms2, mus2, ns2).
-  TimeDurationRecord time_difference;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, time_difference,
+      isolate, result.time_duration,
       DifferenceTime(isolate, date_time1.time, date_time2.time),
       Nothing<DurationRecord>());
 
-  result.time_duration = time_difference;
   result.time_duration.days = 0;
 
   // 4. Let timeSign be ! DurationSign(0, 0, 0, timeDifference.[[Days]],
   // timeDifference.[[Hours]], timeDifference.[[Minutes]],
   // timeDifference.[[Seconds]], timeDifference.[[Milliseconds]],
   // timeDifference.[[Microseconds]], timeDifference.[[Nanoseconds]]).
-  double time_sign = DurationSign(isolate, {0, 0, 0, time_difference});
+  double time_sign = DurationSign(isolate, {0, 0, 0, result.time_duration});
   // 5. Let dateSign be ! CompareISODate(y2, mon2, d2, y1, mon1, d1).
   double date_sign = CompareISODate(date_time2.date, date_time1.date);
   // 6. Let balanceResult be ! BalanceISODate(y1, mon1, d1 +
@@ -5753,7 +5751,7 @@ Maybe<DurationRecord> DifferenceISODateTime(
   DateRecordCommon balanced = BalanceISODate(
       isolate,
       {date_time1.date.year, date_time1.date.month,
-       date_time1.date.day + static_cast<int32_t>(time_difference.days)});
+       date_time1.date.day + static_cast<int32_t>(result.time_duration.days)});
 
   // 7. If timeSign is -dateSign, then
   if (time_sign == -date_sign) {
@@ -5767,14 +5765,11 @@ Maybe<DurationRecord> DifferenceISODateTime(
     // timeDifference.[[Microseconds]], timeDifference.[[Nanoseconds]],
     // largestUnit).
 
+    result.time_duration.days = -time_sign;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result.time_duration,
-        BalanceDuration(
-            isolate, largest_unit,
-            {-time_sign, time_difference.hours, time_difference.minutes,
-             time_difference.seconds, time_difference.milliseconds,
-             time_difference.microseconds, time_difference.nanoseconds},
-            method_name),
+        BalanceDuration(isolate, largest_unit, result.time_duration,
+                        method_name),
         Nothing<DurationRecord>());
   }
   // 8. Let date1 be ? CreateTemporalDate(balanceResult.[[Year]],
@@ -5810,19 +5805,12 @@ Maybe<DurationRecord> DifferenceISODateTime(
   // timeDifference.[[Microseconds]], timeDifference.[[Nanoseconds]],
   // largestUnit).
 
-  TimeDurationRecord balance_result;
+  result.time_duration.days = date_difference->days().Number();
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, balance_result,
-      BalanceDuration(
-          isolate, largest_unit,
-          {date_difference->days().Number(), time_difference.hours,
-           time_difference.minutes, time_difference.seconds,
-           time_difference.milliseconds, time_difference.microseconds,
-           time_difference.nanoseconds},
-          method_name),
+      isolate, result.time_duration,
+      BalanceDuration(isolate, largest_unit, result.time_duration, method_name),
       Nothing<DurationRecord>());
 
-  result.time_duration = balance_result;
   // 14. Return the Record { [[Years]]: dateDifference.[[Years]], [[Months]]:
   // dateDifference.[[Months]], [[Weeks]]: dateDifference.[[Weeks]], [[Days]]:
   // balanceResult.[[Days]], [[Hours]]: balanceResult.[[Hours]], [[Minutes]]:
