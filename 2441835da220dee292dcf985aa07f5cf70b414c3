@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c332d90c_b28f39e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-08-26T00:59:12Z",
+      "side": 1,
+      "message": "Hi all~\n\nCan you review no-riscv64 file?",
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
