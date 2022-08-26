@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc370b3_aa190b48",
+        "filename": "test/inspector/debugger/wasm-gc-anyref-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-26T10:21:12Z",
+      "side": 1,
+      "message": "As this was rather trivial, I uploaded it as patchset 7, also as it restores the information in wasm-scope-info-expected.txt.",
+      "parentUuid": "8387408c_1002e2da",
+      "range": {
+        "startLine": 31,
+        "startChar": 78,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "2da913ecb3d44aab66de8e6e79509b37ec9964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cebd6f5_92e4d8bf",
