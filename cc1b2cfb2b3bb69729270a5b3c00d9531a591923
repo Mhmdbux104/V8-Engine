@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f419e3a_bd6840ba",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:16:47Z",
+      "side": 1,
+      "message": "Thanks for the explanation. What\u0027s the advantage to have these be the same type if `int32_t` does the job fine?",
+      "parentUuid": "3617eb31_e0a53008",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da91f7ae_5a8abdd1",
         "filename": "src/temporal/temporal-parser.cc",
         "patchSetId": 3
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "it worn\u0027t ever happen because ScanFractionalPart only output the out_double between 0 - 999,999,999 since it only scan up to 9 digits.",
       "parentUuid": "da91f7ae_5a8abdd1",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54231a9_45701f92",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:16:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1b014fa_9d8d66f5",
       "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
