@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0f846a4_1c0819de",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-26T01:40:46Z",
+      "side": 1,
+      "message": "Then the struct ParsedISO8601Duration need to be\n  double whole_hours;       // DurationWholeHours production\n  int32_t hours_fraction;    // DurationHoursFraction, in unit of 1e-9 hours\n  double whole_minutes;     // DurationWholeMinutes production\n  int32_t minutes_fraction;  // DurationMinuteFraction, in unit of 1e-9 minutes\n  double whole_seconds;     // DurationWholeSeconds production\n  int32_t seconds_fraction;  // DurationSecondFraction, in unit of nanosecond (\n                            // 1e-9 seconds).\n                            \nif we change to type for the fraction to int32_t. Are you ok with that?",
+      "parentUuid": "7f419e3a_bd6840ba",
+      "revId": "cc1b2cfb2b3bb69729270a5b3c00d9531a591923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da91f7ae_5a8abdd1",
         "filename": "src/temporal/temporal-parser.cc",
         "patchSetId": 3
