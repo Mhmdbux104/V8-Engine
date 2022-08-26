@@ -16,6 +16,125 @@
       "message": "PTAL, thanks.\n\nmlippautz@ I\u0027ve opted to keep these handles owned by the shared Isolate until we get rid of it, at which point it should be trivial to migrate these to the main isolate. The only reason I\u0027m not doing so now is to avoid having another process global pointing to the \"main\" isolate.",
       "revId": "78e859191803c1a435d4e2993f411994c820063a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bff0b10_7e7464d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Nice! LGTM with comments",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197d5861_7d02e264",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3431,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Nit: IMHO it would be nice if we would track the shared_object_conveyors_ directly on the main isolate. AFAICS this CL is already based on your other CL where you enforce that lifetime.\n\nMaybe there\u0027s a bit of self-interest in my comment here though 😄",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4544fcb_2974a3bf",
+        "filename": "src/handles/shared-object-conveyors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Nit: Maybe `DCHECK_EQ(id, conveyors_.size())` here.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d599200_41e29181",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Nit: Same here, we could hide where the SharedObjectConveyors is actually stored.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd75e26_dab51631",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "IMHO we could also expose ConveyorHandles, then we could add a handle without synchronization. AFAIU each invocation of PersistSharedObject would need to lock the mutex atm.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c14d36_4cdfb459",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Do we need to emit the shared_object_conveyor_id_ for each shared object? Looks like it should be the same id for all shared objects. It seems like the deserializer even DCHECKs this. I guess the first kSharedObject could emit a tuple like (kSharedObjectConveyorId, shared_object_conveyor_id_) first and only then emit kSharedObject. But not sure whether it is worth to optimize this.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f3a69a_b21b6ff8",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T07:28:46Z",
+      "side": 1,
+      "message": "Nit: I guess we could have a method like isolate_-\u003eGetSharedHeapObjectConveyors() which would load the SharedObjectConveyors from the shared isolate internally - then this code here wouldn\u0027t need to change later on when we get rid of the shared isolate.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
