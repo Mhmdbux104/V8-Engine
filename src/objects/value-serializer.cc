@@ -18,6 +18,7 @@
 #include "src/handles/global-handles-inl.h"
 #include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles-inl.h"
+#include "src/handles/shared-object-conveyors.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/heap-number-inl.h"
@@ -168,7 +169,8 @@ enum class SerializationTag : uint8_t {
   kArrayBufferView = 'V',
   // Shared array buffer. transferID:uint32_t
   kSharedArrayBuffer = 'u',
-  // A HeapObject shared across Isolates. sharedValueID:uint32_t
+  // A HeapObject shared across Isolates.
+  // conveyorID:uint32_t, sharedValueID:uint32_t
   kSharedObject = 'p',
   // A wasm module object transfer. next value is its index.
   kWasmModuleTransfer = 'w',
@@ -1105,13 +1107,20 @@ Maybe<bool> ValueSerializer::WriteSharedObject(Handle<HeapObject> object) {
   DCHECK_NOT_NULL(delegate_);
   DCHECK(delegate_->SupportsSharedValues());
 
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-  Maybe<uint32_t> index =
-      delegate_->GetSharedValueId(v8_isolate, Utils::ToLocal(object));
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
-
+  // TODO(v8:12547) The shared isolate currently owns all conveyors as it
+  // outlives all client isolates. Make the owner the main isolate once the
+  // shared isolate is removed.
+  Isolate* shared_isolate = isolate_->shared_isolate();
+  SharedObjectConveyors* conveyors = shared_isolate->shared_object_conveyors();
+  if (!shared_object_conveyor_id_) {
+    shared_object_conveyor_id_.emplace(conveyors->NewConveyor(shared_isolate));
+  }
+  uint32_t value_id =
+      conveyors->PersistSharedObject(*shared_object_conveyor_id_, *object);
   WriteTag(SerializationTag::kSharedObject);
-  WriteVarint(index.FromJust());
+  WriteVarint(*shared_object_conveyor_id_);
+  WriteVarint(value_id);
+
   return ThrowIfOutOfMemory();
 }
 
@@ -1213,6 +1222,11 @@ ValueDeserializer::~ValueDeserializer() {
   Handle<Object> transfer_map_handle;
   if (array_buffer_transfer_map_.ToHandle(&transfer_map_handle)) {
     GlobalHandles::Destroy(transfer_map_handle.location());
+  }
+
+  if (shared_object_conveyor_id_) {
+    isolate_->shared_isolate()->shared_object_conveyors()->DeleteConveyor(
+        *shared_object_conveyor_id_);
   }
 }
 
@@ -2242,17 +2256,27 @@ MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
   DCHECK(supports_shared_values_);
   DCHECK_NOT_NULL(delegate_);
   DCHECK(delegate_->SupportsSharedValues());
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-  uint32_t shared_value_id;
-  Local<Value> shared_value;
-  if (!ReadVarint<uint32_t>().To(&shared_value_id) ||
-      !delegate_->GetSharedValueFromId(v8_isolate, shared_value_id)
-           .ToLocal(&shared_value)) {
+
+  uint32_t conveyor_id;
+  uint32_t shared_object_id;
+  if (!ReadVarint<uint32_t>().To(&conveyor_id) ||
+      !ReadVarint<uint32_t>().To(&shared_object_id)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, HeapObject);
     return MaybeHandle<HeapObject>();
   }
-  Handle<HeapObject> shared_object =
-      Handle<HeapObject>::cast(Utils::OpenHandle(*shared_value));
+  if (!shared_object_conveyor_id_) {
+    shared_object_conveyor_id_.emplace(conveyor_id);
+  }
+  DCHECK_EQ(*shared_object_conveyor_id_, conveyor_id);
+
+  // TODO(v8:12547) The shared isolate currently owns all conveyors as it
+  // outlives all client isolates. Make the owner the main isolate once the
+  // shared isolate is removed.
+  Isolate* shared_isolate = isolate_->shared_isolate();
+  SharedObjectConveyors* conveyors = shared_isolate->shared_object_conveyors();
+  Handle<HeapObject> shared_object(
+      conveyors->GetPersistedSharedObject(conveyor_id, shared_object_id),
+      isolate_);
   DCHECK(shared_object->IsShared());
   return shared_object;
 }

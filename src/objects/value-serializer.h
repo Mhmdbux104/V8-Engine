@@ -186,6 +186,9 @@ class ValueSerializer {
 
   // A similar map, for transferred array buffers.
   IdentityMap<uint32_t, ZoneAllocationPolicy> array_buffer_transfer_map_;
+
+  // The conveyor used to keep shared objects alive.
+  base::Optional<uint32_t> shared_object_conveyor_id_;
 };
 
 /*
@@ -337,6 +340,9 @@ class ValueDeserializer {
   // Always global handles.
   Handle<FixedArray> id_map_;
   MaybeHandle<SimpleNumberDictionary> array_buffer_transfer_map_;
+
+  // The conveyor used to keep shared objects alive.
+  base::Optional<uint32_t> shared_object_conveyor_id_;
 };
 
 }  // namespace internal
