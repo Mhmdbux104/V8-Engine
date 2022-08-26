@@ -3993,20 +3993,15 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
   // when all the bytecodes are implemented.
   USE(status);
 
-  // TODO(v8:7700): Re-enable caching in a separate feedback vector slot. We
-  // probably shouldn't reuse the same slot as TF since that makes tiering
-  // logic from ML to TF more involved (it'd have to check the cached code
-  // kind).
-  // const bool kIsContextSpecializing = false;
-  // OptimizedCodeCache::Insert(isolate, *job->function(),
-  //                            BytecodeOffset::None(),
-  //                            job->function()->code(),
-  //                            kIsContextSpecializing);
-
   static constexpr BytecodeOffset osr_offset = BytecodeOffset::None();
   ResetTieringState(*job->function(), osr_offset);
 
   if (status == CompilationJob::SUCCEEDED) {
+    const bool kIsContextSpecializing = false;
+    OptimizedCodeCache::Insert(isolate, *job->function(),
+                               BytecodeOffset::None(), job->function()->code(),
+                               kIsContextSpecializing);
+
     // Note the finalized Code object has already been installed on the
     // function by MaglevCompilationJob::FinalizeJobImpl.
 
