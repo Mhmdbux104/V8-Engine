@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac444be_633dcb7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "I like the split of BinopOp into WordBinopOp and FloatBinopOp :)\nI\u0027ve left some comments, but I need to do another pass to better understand how things work. Still, I thought I could send some comments now, and the rest on Monday once I spend a bit more time on it :)",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8f4185_ce73ee3d",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "What do you think of \n```\n#define SET_SUPPORTED(op_ts, machine_name) \\\n  instance_.op_ts \u003d supporter \u0026 MachineOperatorBuilder::Flag::k ## machine_name; \\\n\nSET_SUPPORTED(float32_round_down, Float32RoundDown)\nSET_SUPPORTED(float64_round_down, Float64RoundDown)\n...\n```\nIt\u0027s not super important since I expect that we won\u0027t have to update this too often, but I find it a bit more pleasant to read.",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cc5498_9d5afbee",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "I liked the old formatting better, but if the linter decided that this is how it should be, then so be it :x",
+      "range": {
+        "startLine": 257,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 72
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cecdde1_ce74253f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "What about:\n```\n#define OPERATIONS_LIST(V)\\\n  V(float32_round_down) \\\n  V(float64_round_down) \\\n  ...\n\n#define DECL_OPERATION(name) bool name ## _;\n#define GET_OPERATION(name) bool name() { \\\n  if (DEBUG_BOOL) { /* a very sad if instead of a #ifdef... */ \\\n     base::MutexGuard lock(mutex_.Pointer()); \\\n     DCHECK(initialized_);\\\n  } \\\n  return name ## _; \\\n}\nOPERATIONS_LIST(DECL_OPERATION)\nOPERATIONS_LIST(GET_OPERATION)\n```\n\nTo avoid having to use `.Get().xxx` and be able to use instead `.xxx()`?\n\nYou could even modify `OPERATIONS_LIST` a bit to use it in operations.cc when initializing the operations:\n```\n#define OPERATIONS_LIST(V) \\\n  V(float32_round_down, Float32RoundDown)\n  V(float64_round_down, Float64RoundDown)\n  ...\n#define DECL_OPERATIONS(name, _unused) bool name ## _;\n```\nand later instead of calling `SET_SUPPORTED` manually for each operations as I suggested in a comment in operations.cc, just do `OPERATIONS_LIST(SET_SUPPORTED)`.",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c06cdab_0779d607",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "Could you add a small comment explaining this 4?",
+      "range": {
+        "startLine": 492,
+        "startChar": 56,
+        "endLine": 492,
+        "endChar": 57
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

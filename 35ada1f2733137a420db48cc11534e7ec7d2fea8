@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "35ada1f2733137a420db48cc11534e7ec7d2fea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914abaa6_faad133a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that always be kWord32, since it\u0027s never possible to shift something by more than 32 or 64 bits?\nUnless there is a requirement somewhere than {left} and {right} have the same MachineRepresentation as the shift itself...",
+      "range": {
+        "startLine": 160,
+        "startChar": 55,
+        "endLine": 160,
+        "endChar": 58
+      },
+      "revId": "35ada1f2733137a420db48cc11534e7ec7d2fea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c2ae3c_4f3101da",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-26T16:15:02Z",
+      "side": 1,
+      "message": "Same remark as above.",
+      "range": {
+        "startLine": 166,
+        "startChar": 58,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "35ada1f2733137a420db48cc11534e7ec7d2fea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
