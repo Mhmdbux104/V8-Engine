@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6e5312_6a506f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-26T00:48:34Z",
+      "side": 1,
+      "message": "Thank you for a thoughtful review of such gigantic CL.",
+      "revId": "5e080154970d0801cbbbd4e4198725113b365a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
