@@ -6,6 +6,8 @@
 
 #include <errno.h>
 
+#include "src/base/platform/condition-variable.h"
+
 #if DEBUG
 #include <unordered_set>
 #endif  // DEBUG
@@ -224,31 +226,77 @@ bool RecursiveMutex::TryLock() {
 
 #if V8_OS_DARWIN
 
-SharedMutex::SharedMutex() { InitializeNativeHandle(&native_handle_); }
+// The default constructors of Mutex will initialize and destruct
+// native_handle_.ex_lock and native_handle_.ex_cv_lock automatically. So, we
+// just have to take care of native_handle_.ex_cv manually, because it's a
+// pointer.
+SharedMutex::SharedMutex() { native_handle_.ex_cv = new ConditionVariable(); }
+SharedMutex::~SharedMutex() { delete native_handle_.ex_cv; }
 
-SharedMutex::~SharedMutex() { DestroyNativeHandle(&native_handle_); }
-
-void SharedMutex::LockShared() { LockExclusive(); }
+void SharedMutex::LockShared() {
+  // We need to lock {ex_lock} when taking a shared_lock, in order to prevent
+  // taking a shared lock while a thread if waiting for the exclusive lock. If a
+  // thread is already waiting for an exclusive lock, then this ex_lock.Lock()
+  // will hang until the exclusive lock is released.
+  // Once we've incremented {shared_count}, this shared lock is externally
+  // visible, and {ex_lock} is released, so that other threads can take the
+  // shared lock (or can wait for the exclusive lock).
+  MutexGuard(&native_handle_.ex_lock_);
+  native_handle_.shared_count++;
+}
 
 void SharedMutex::LockExclusive() {
   DCHECK(TryHoldSharedMutex(this));
-  LockNativeHandle(&native_handle_);
+  native_handle_.ex_lock.Lock();
+  MutexGuard guard(&native_handle_.ex_cv_lock);
+  while (native_handle_.shared_count != 0) {
+    // If {shared_count} is not 0, then some threads still have the shared lock.
+    // Once the last of them releases its lock, {shared_count} will fall to 0,
+    // and this other thread will call ex_cv->NotifyOne().
+    native_handle_.ex_cv->Wait(&native_handle_.ex_cv_lock);
+  }
+  // Once {shared_count} reaches 0, we are guaranteed that there are no more
+  // threads with the shared lock, and because we hold the lock for {ex_lock},
+  // no thread can take the shared (or exclusive) lock after we've woken from
+  // Wait or after we've checked that "shared_count != 0".
+  DCHECK_EQ(native_handle_.shared_count, 0u);
 }
 
-void SharedMutex::UnlockShared() { UnlockExclusive(); }
+void SharedMutex::UnlockShared() {
+  MutexGuard guard(&native_handle_.ex_cv_lock);
+  native_handle_.shared_count--;
+  if (native_handle_.shared_count == 0) {
+    native_handle_.ex_cv->NotifyOne();
+  }
+}
 
 void SharedMutex::UnlockExclusive() {
   DCHECK(TryReleaseSharedMutex(this));
-  UnlockNativeHandle(&native_handle_);
+  native_handle_.ex_lock.Unlock();
 }
 
-bool SharedMutex::TryLockShared() { return TryLockExclusive(); }
+bool SharedMutex::TryLockShared() {
+  if (!native_handle_.ex_lock.TryLock()) return false;
+  native_handle_.shared_count++;
+  native_handle_.ex_lock.Unlock();
+  return true;
+}
 
 bool SharedMutex::TryLockExclusive() {
   DCHECK(SharedMutexNotHeld(this));
-  if (!TryLockNativeHandle(&native_handle_)) return false;
-  DCHECK(TryHoldSharedMutex(this));
-  return true;
+  if (!native_handle_.ex_lock.TryLock()) return false;
+  if (native_handle_.shared_count == 0) {
+    // Is {shared_count} is 0, then all of the shared locks have been released,
+    // and there is no need to use the condition variable.
+    return true;
+  } else {
+    // Note that there is a chance that {shared_count} became 0 after we've
+    // checked if it's 0, since UnlockShared doesn't lock {ex_lock}.
+    // Nevertheless, the specification of TryLockExclusive allows to return
+    // false even though the mutex isn't already locked.
+    native_handle_.ex_lock.Unlock();
+    return false;
+  }
 }
 
 #else  // !V8_OS_DARWIN
