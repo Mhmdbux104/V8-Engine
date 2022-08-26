@@ -229,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86462a32_5db35fca",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3174,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-26T12:38:13Z",
+      "side": 1,
+      "message": "I still believe ALLOCATABLE_GENERAL_REGISTERS is the correct set of registers to use here. V8 doesn\u0027t follow the platform\u0027s convention, and doesn\u0027t have callee-saved registers.\n\nThe platform\u0027s callee-saved registers are saved when we enter JS, and restored when we return to C, so it is safe to use them from inside JS/wasm.",
+      "parentUuid": "1c2a0b83_b727f1c2",
+      "range": {
+        "startLine": 3174,
+        "startChar": 25,
+        "endLine": 3174,
+        "endChar": 37
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc2b5ff_a1c9bcbf",
@@ -348,6 +372,30 @@
       "side": 1,
       "message": "On ARM64 you have to use explicit instructions with S suffix(as Subs) to update FLAGS register. Smi handling code doesn\u0027t use them, so it works as expected.",
       "parentUuid": "130942d4_afd5b9f9",
+      "range": {
+        "startLine": 3242,
+        "startChar": 59,
+        "endLine": 3243,
+        "endChar": 31
+      },
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5980350_fb79bebf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-26T12:38:13Z",
+      "side": 1,
+      "message": "Ack, thanks for clarifying.",
+      "parentUuid": "f4f41b37_b7f50418",
       "range": {
         "startLine": 3242,
         "startChar": 59,
@@ -612,6 +660,24 @@
       "side": 1,
       "message": "As far as I understand called function always load 4 bytes only and zeroing unused part doesn\u0027t make a big difference of keeping any garbage there instead. I copied this logic from x64 version before testing if it is needed. Would you like to remove it?",
       "parentUuid": "677fcdae_49937c35",
+      "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efec2095_5cb60e0e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-26T12:38:13Z",
+      "side": 1,
+      "message": "Yes, let\u0027s remove it.",
+      "parentUuid": "f00424b2_8bf23f35",
       "revId": "524922f287dded44d2d185ddfd354bf043c9dae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
