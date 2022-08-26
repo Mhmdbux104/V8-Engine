@@ -16,6 +16,74 @@
       "message": "syg@ Adam is OOO so could you review this last function for Temporal. Adam previously asked me to hold the review because the spec text is way too vague w/o details. I just work with the Temporal champions to update the spec and it should be very clear how the c++ code map to that now in https://tc39.es/proposal-temporal/#sec-temporal-toisoweekofyear",
       "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb5fac6_5307a560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:10:37Z",
+      "side": 1,
+      "message": "I... guess this lgtm. That ToISOWeekOfYear AO is super cursed, but I guess it is what it is?",
+      "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a208db1f_9240f2cb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9513,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:10:37Z",
+      "side": 1,
+      "message": "Please add a comment that the `- 1` comes from the `MakeDay` AO in the spec.",
+      "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64b9e96_8e19664a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10005,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:10:37Z",
+      "side": 1,
+      "message": "This is the most cursed function I\u0027ve ever reviewed.",
+      "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952b4df4_2932247c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10029,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-26T01:10:37Z",
+      "side": 1,
+      "message": "This is an amazing computation.",
+      "revId": "0951ffe541aa4b8dce2cdd380989ff7a670ea94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
