@@ -16,6 +16,24 @@
       "message": "I am missing context but the changes look OK.",
       "revId": "fe1b8798715e6982115e932343c3bd8932362717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c7a23b_a26f6384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-26T11:05:30Z",
+      "side": 1,
+      "message": "Thanks for the review.",
+      "parentUuid": "0d5aad7b_bfc326df",
+      "revId": "fe1b8798715e6982115e932343c3bd8932362717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
