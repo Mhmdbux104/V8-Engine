@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd8f12c_6f713d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-26T08:00:26Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot again for reworking this in a way that\u0027s agnostic to our internals",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197d5861_7d02e264",
@@ -133,6 +150,24 @@
       "writtenOn": "2022-08-26T07:28:46Z",
       "side": 1,
       "message": "Nit: I guess we could have a method like isolate_-\u003eGetSharedHeapObjectConveyors() which would load the SharedObjectConveyors from the shared isolate internally - then this code here wouldn\u0027t need to change later on when we get rid of the shared isolate.",
+      "revId": "78e859191803c1a435d4e2993f411994c820063a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa59e5d2_456d388b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-26T08:00:26Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "49f3a69a_b21b6ff8",
       "revId": "78e859191803c1a435d4e2993f411994c820063a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
