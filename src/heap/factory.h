@@ -684,7 +684,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       v8::Module::SyntheticModuleEvaluationSteps evaluation_steps);
 
   Handle<JSArrayBuffer> NewJSArrayBuffer(
-      std::shared_ptr<BackingStore> backing_store,
+      std::shared_ptr<BackingStore> backing_store, ResizableFlag resizable,
       AllocationType allocation = AllocationType::kYoung);
 
   MaybeHandle<JSArrayBuffer> NewJSArrayBufferAndBackingStore(

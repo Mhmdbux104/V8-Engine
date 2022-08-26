@@ -584,7 +584,8 @@ BUILTIN(ArrayBufferPrototypeTransfer) {
     array_buffer->Detach();
 
     // 14. Return new.
-    return *isolate->factory()->NewJSArrayBuffer(std::move(from_backing_store));
+    return *isolate->factory()->NewJSArrayBuffer(std::move(from_backing_store),
+                                                 ResizableFlag::kNotResizable);
   }
 
   // Case 3: We can't reuse the same BackingStore. Copy the buffer.
