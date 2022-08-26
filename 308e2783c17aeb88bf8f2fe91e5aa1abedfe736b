@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65f9bc6a_b3b5bb6d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5995,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-26T07:07:50Z",
+      "side": 1,
+      "message": "The `encoding_out` above is based on the string instance type, assuming it is an external string.\nAs the encoding of the external resource dictates the encoding of the string when it is externalized, we do need to overwrite it here. E.g. the string could be a `SeqOneByteString` with a forwarding index, and the resource in the forwarding table is a two byte resource.",
+      "parentUuid": "1d39d384_669d4f82",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1f2860f_7f779c6c",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-25T00:27:50Z",
       "side": 1,
       "message": "Perhaps I\u0027m misunderstanding `ExternalStringResource`. Why is it safe to dispose here? Can\u0027t `original_string` be using the same resource and this will end up disposing that? Are these resources refcounted?",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944a9e97_af164a82",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-26T07:07:50Z",
+      "side": 1,
+      "message": "That\u0027s a very good question!\nI was assuming that if `MakeExternal` is called multiple times, it will be with different resources. \nBut after thinking about this in more depth due to your comment, this assumption was made out of thin air.\nI modified the code to only dispose the resource, if it is not equal to the one that\u0027s stored in the external string that was successfully transitioned.",
+      "parentUuid": "a1f2860f_7f779c6c",
       "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +174,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339d16be_f5c2e1cd",
+        "filename": "src/objects/string-forwarding-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-26T07:07:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93326c62_318944e1",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd3fb3c5_90f9d991",
@@ -157,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ced5abb_b74c8552",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-26T07:07:50Z",
+      "side": 1,
+      "message": "IMO the contract doesn\u0027t change and the comment is still correct.\nThis happens only if `MakeExternal` is called at least twice (concurrently) on the same string.\nIn this case we return `false` indicating that \"The string is already external\" (which on the API side is correct) and that is the same as if the embedder called `MakeExternal` twice on the same string in a non-concurrent scenario.\nMaybe you are referring to another comment? I was looking at v8-primitive.h and there it is nowhere stated that `str` is definitely not external when `MakeExternal` returns `false`.",
+      "parentUuid": "cd3fb3c5_90f9d991",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78f6b8bb_1727f3f3",
         "filename": "src/objects/string.cc",
         "patchSetId": 4
@@ -168,6 +246,30 @@
       "writtenOn": "2022-08-25T00:27:50Z",
       "side": 1,
       "message": "To clarify, \"all non-external shared strings\" here includes shared strings which forward to external strings but are _not yet_ externalized because they\u0027re waiting for the next GC. Is that right?",
+      "range": {
+        "startLine": 255,
+        "startChar": 56,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f372fc_a0902933",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-26T07:07:50Z",
+      "side": 1,
+      "message": "Yes. This comment refers to the actual current instance type of strings.",
+      "parentUuid": "78f6b8bb_1727f3f3",
       "range": {
         "startLine": 255,
         "startChar": 56,
