@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7a1806_c5e1378d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-26T10:12:45Z",
+      "side": 1,
+      "message": "@Benedikt: Can I get another owner approval for debug-wasm-objects.cc? 😊",
+      "revId": "eca4c4c86b87c922376323bfbd5ed4137f7a5de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
