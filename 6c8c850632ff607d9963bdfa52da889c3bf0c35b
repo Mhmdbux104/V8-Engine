@@ -16,6 +16,57 @@
       "message": "Thanks for your comments",
       "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596c1e54_b69b644e",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T14:48:38Z",
+      "side": 1,
+      "message": "I would check garbage_collector_ here instead and let ScheduleJob always initialize job_handle_. Wdyt?",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e94b60_1e2adfd8",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T14:48:38Z",
+      "side": 1,
+      "message": "That\u0027s always MARK_COMPACTOR, isn\u0027t it? We only pause major concurrent marking when it is interrupted by minor GCs.",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813aca56_968f2c5d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-26T14:48:38Z",
+      "side": 1,
+      "message": "I think you made garbage_collector() only public for this method there. What about a private Resume() method which does this + befriending Heap from ConcurrentMarking. Wdyt?",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
