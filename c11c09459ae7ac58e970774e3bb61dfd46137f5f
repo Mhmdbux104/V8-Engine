@@ -20,6 +20,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a41ee23_8a7a47f8",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "Please include \"src/base/macro.h\" where `V8_HAS_MALLOC_USABLE_SIZE` and `V8_USE_UNDEFINED_BEHAVIOR_SANITIZER` are defined.",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17d4b8c_d84d263b",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "Nit here and below: it wasn\u0027t the case for `V8_OS_STARBOARD` before but in the rest of the code we seem to go with `#if V8_OS_BLAH` style. The `V8_OS_BLAH` constants are either defined to 1 or undefined.",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca82b3d8_d1f5de5f",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "Nit here and below: It might be nicer to reorder the #ifs:\n#if V8_OS_STARBOARD\n  return SbMemoryAllocate(size);\n#elif ...\n  return ...\n#elif V8_OS_POSIX\n  return ...\n#else\n  UNREACHABLE();\n#endif",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fc8241_fef17a9d",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "Nit: why not `#if V8_OS_AIX \u0026\u0026 _LINUX_SOURCE_COMPAT` to be uniform?",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8fff77_26b8c4a7",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "Missing space after return.",
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb47da51_590e7f2c",
         "filename": "src/base/platform/wrappers.h",
         "patchSetId": 7
@@ -31,6 +116,30 @@
       "writtenOn": "2022-08-26T08:51:54Z",
       "side": 1,
       "message": "I am happy to remove this include here and fix up all the include-sites if the other parts look okay.",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ca726b_edb5d60a",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T13:38:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "bb47da51_590e7f2c",
       "range": {
         "startLine": 14,
         "startChar": 28,
