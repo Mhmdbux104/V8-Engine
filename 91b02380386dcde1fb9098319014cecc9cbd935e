@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b7226e_dcadcbc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T12:56:23Z",
+      "side": 1,
+      "message": "Since it\u0027s not a full reland, you can probably rephrase the CL comment as something along the lines of \"prepare for avoiding double initialization of ...\"",
+      "revId": "91b02380386dcde1fb9098319014cecc9cbd935e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaea3527_acf8d9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-26T12:56:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "91b02380386dcde1fb9098319014cecc9cbd935e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
