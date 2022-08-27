@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ca97fc_2989b584",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16729,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-27T02:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6230bccb_9fb109c7",
+      "revId": "896268eba51b80e2e931591d06ac053e103f5386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9895f0d_3787c6b6",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-27T00:30:32Z",
       "side": 1,
       "message": "The earlier steps also need their numbers adjusted.",
+      "revId": "896268eba51b80e2e931591d06ac053e103f5386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7975db7b_95d5bc69",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16810,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-08-27T02:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9895f0d_3787c6b6",
       "revId": "896268eba51b80e2e931591d06ac053e103f5386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
