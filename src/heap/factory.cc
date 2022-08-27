@@ -2973,18 +2973,18 @@ Handle<SyntheticModule> Factory::NewSyntheticModule(
 }
 
 Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
-    std::shared_ptr<BackingStore> backing_store, AllocationType allocation) {
+    std::shared_ptr<BackingStore> backing_store, ResizableFlag resizable,
+    AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
                   isolate());
   auto result =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
-  result->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
-                std::move(backing_store));
+  result->Setup(SharedFlag::kNotShared, resizable, std::move(backing_store));
   return result;
 }
 
 MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
-    size_t byte_length, InitializedFlag initialized,
+    size_t byte_length, InitializedFlag initialized, ResizableFlag resizable,
     AllocationType allocation) {
   std::unique_ptr<BackingStore> backing_store = nullptr;
 
@@ -2997,7 +2997,7 @@ MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
                   isolate());
   auto array_buffer =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
-  array_buffer->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
+  array_buffer->Setup(SharedFlag::kNotShared, resizable,
                       std::move(backing_store));
   return array_buffer;
 }

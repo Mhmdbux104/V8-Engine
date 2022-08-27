@@ -550,8 +550,11 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       CHECK(buffer->is_asmjs_memory());
     } else {
       // Use an empty JSArrayBuffer for degenerate asm.js modules.
+      auto is_resizable = FLAG_wasm_rab_integration
+                              ? ResizableFlag::kResizable
+                              : ResizableFlag::kNotResizable;
       memory_buffer_ = isolate_->factory()->NewJSArrayBufferAndBackingStore(
-          0, InitializedFlag::kUninitialized);
+          0, InitializedFlag::kUninitialized, is_resizable);
       if (!memory_buffer_.ToHandle(&buffer)) {
         thrower_->RangeError("Out of memory: asm.js memory");
         return {};
@@ -608,10 +611,13 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   uint32_t untagged_globals_buffer_size = module_->untagged_globals_buffer_size;
   if (untagged_globals_buffer_size > 0) {
+    auto is_resizable = FLAG_wasm_rab_integration
+                            ? ResizableFlag::kResizable
+                            : ResizableFlag::kNotResizable;
     MaybeHandle<JSArrayBuffer> result =
         isolate_->factory()->NewJSArrayBufferAndBackingStore(
             untagged_globals_buffer_size, InitializedFlag::kZeroInitialized,
-            AllocationType::kOld);
+            is_resizable, AllocationType::kOld);
 
     if (!result.ToHandle(&untagged_globals_)) {
       thrower_->RangeError("Out of memory: wasm globals");

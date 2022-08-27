@@ -563,7 +563,8 @@ BUILTIN(ArrayBufferPrototypeTransfer) {
     // 14. Return new.
     return *isolate->factory()
                 ->NewJSArrayBufferAndBackingStore(
-                    0, InitializedFlag::kUninitialized)
+                    0, InitializedFlag::kUninitialized,
+                    ResizableFlag::kNotResizable)
                 .ToHandleChecked();
   }
 
@@ -584,7 +585,8 @@ BUILTIN(ArrayBufferPrototypeTransfer) {
     array_buffer->Detach();
 
     // 14. Return new.
-    return *isolate->factory()->NewJSArrayBuffer(std::move(from_backing_store));
+    return *isolate->factory()->NewJSArrayBuffer(std::move(from_backing_store),
+                                                 ResizableFlag::kNotResizable);
   }
 
   // Case 3: We can't reuse the same BackingStore. Copy the buffer.
@@ -594,7 +596,8 @@ BUILTIN(ArrayBufferPrototypeTransfer) {
   Handle<JSArrayBuffer> new_;
   MaybeHandle<JSArrayBuffer> result =
       isolate->factory()->NewJSArrayBufferAndBackingStore(
-          new_byte_length, InitializedFlag::kUninitialized);
+          new_byte_length, InitializedFlag::kUninitialized,
+          ResizableFlag::kNotResizable);
   if (!result.ToHandle(&new_)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));

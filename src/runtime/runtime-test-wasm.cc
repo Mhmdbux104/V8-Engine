@@ -327,10 +327,12 @@ RUNTIME_FUNCTION(Runtime_SerializeWasmModule) {
   wasm::WasmSerializer wasm_serializer(native_module);
   size_t byte_length = wasm_serializer.GetSerializedNativeModuleSize();
 
+  auto is_resizable = FLAG_wasm_rab_integration ? ResizableFlag::kResizable
+                                                : ResizableFlag::kNotResizable;
   Handle<JSArrayBuffer> array_buffer =
       isolate->factory()
-          ->NewJSArrayBufferAndBackingStore(byte_length,
-                                            InitializedFlag::kUninitialized)
+          ->NewJSArrayBufferAndBackingStore(
+              byte_length, InitializedFlag::kUninitialized, is_resizable)
           .ToHandleChecked();
 
   CHECK(wasm_serializer.SerializeNativeModule(

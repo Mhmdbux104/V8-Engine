@@ -7043,7 +7043,8 @@ TEST(Regress9701) {
   for (int i = 0; i < 1000; i++) {
     HandleScope scope(heap->isolate());
     CcTest::i_isolate()->factory()->NewJSArrayBufferAndBackingStore(
-        64 * KB, InitializedFlag::kZeroInitialized);
+        64 * KB, InitializedFlag::kZeroInitialized,
+        ResizableFlag::kNotResizable);
   }
   int mark_sweep_count_after = heap->ms_count();
   // We expect only scavenges, no full GCs.
