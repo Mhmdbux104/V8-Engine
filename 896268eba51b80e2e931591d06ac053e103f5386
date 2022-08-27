@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bedd30_eb75e617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:30:32Z",
+      "side": 1,
+      "message": "lgtm % spec step renumbering",
+      "revId": "896268eba51b80e2e931591d06ac053e103f5386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6230bccb_9fb109c7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16729,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:30:32Z",
+      "side": 1,
+      "message": "This looks like it starts at step 4: https://tc39.es/proposal-temporal/#sec-temporal-temporalzoneddatetimetostring",
+      "revId": "896268eba51b80e2e931591d06ac053e103f5386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9895f0d_3787c6b6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16810,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:30:32Z",
+      "side": 1,
+      "message": "The earlier steps also need their numbers adjusted.",
+      "revId": "896268eba51b80e2e931591d06ac053e103f5386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
