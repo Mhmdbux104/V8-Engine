@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa3dc51_2cd21f76",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5995,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:45:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65f9bc6a_b3b5bb6d",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1f2860f_7f779c6c",
@@ -233,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0242a8a8_8142f105",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:45:16Z",
+      "side": 1,
+      "message": "You\u0027re right, I was mistakenly thinking that `str-\u003eMakeExternal()` required the caller to check if `str` was already external, but it doesn\u0027t, so no change in contract here.",
+      "parentUuid": "2ced5abb_b74c8552",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f6b8bb_1727f3f3",
@@ -270,6 +306,30 @@
       "side": 1,
       "message": "Yes. This comment refers to the actual current instance type of strings.",
       "parentUuid": "78f6b8bb_1727f3f3",
+      "range": {
+        "startLine": 255,
+        "startChar": 56,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430a8d68_fdf007d5",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-27T00:45:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81f372fc_a0902933",
       "range": {
         "startLine": 255,
         "startChar": 56,
