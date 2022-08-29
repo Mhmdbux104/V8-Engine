@@ -119,6 +119,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
 
   uint32_t GetFlagOperand(int operand_index) const;
+  uint32_t GetWideFlagOperand(int operand_index) const;
   uint32_t GetUnsignedImmediateOperand(int operand_index) const;
   int32_t GetImmediateOperand(int operand_index) const;
   uint32_t GetIndexOperand(int operand_index) const;
