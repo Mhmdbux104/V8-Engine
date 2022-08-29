@@ -1748,6 +1748,8 @@ class BaselineOnStackReplacementDescriptor
   static constexpr inline auto registers();
 };
 
+using MaglevOnStackReplacementDescriptor = BaselineOnStackReplacementDescriptor;
+
 class V8_EXPORT_PRIVATE InterpreterDispatchDescriptor
     : public StaticCallInterfaceDescriptor<InterpreterDispatchDescriptor> {
  public:
