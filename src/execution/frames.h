@@ -28,6 +28,7 @@
 //       - BuiltinFrame
 //       - JavaScriptBuiltinContinuationFrame
 //         - JavaScriptBuiltinContinuationWithCatchFrame
+//   - StubWithContext
 //   - TypedFrame
 //     - NativeFrame
 //     - EntryFrame
@@ -114,6 +115,7 @@ class StackHandler {
   V(MAGLEV, MaglevFrame)                                                  \
   V(TURBOFAN, TurbofanFrame)                                              \
   V(STUB, StubFrame)                                                      \
+  V(STUB_WITH_CONTEXT, StubWithContext)                                   \
   V(BUILTIN_CONTINUATION, BuiltinContinuationFrame)                       \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION, JavaScriptBuiltinContinuationFrame) \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH,                          \
@@ -503,6 +505,8 @@ class CommonFrame : public StackFrame {
   inline void SetExpression(int index, Object value);
   int ComputeExpressionsCount() const;
 
+  bool HasTaggedOutgoingParams(CodeLookupResult& code_lookup) const;
+
   Address GetCallerStackPointer() const override;
 
   // Build a list with summaries for this frame including all inlined frames.
@@ -536,12 +540,30 @@ class CommonFrame : public StackFrame {
   // and parts of the fixed part including context and code fields.
   void IterateExpressions(RootVisitor* v) const;
 
+  void IterateTurbofanOptimizedFrame(RootVisitor* v) const;
+
   // Returns the address of the n'th expression stack element.
   virtual Address GetExpressionAddress(int n) const;
 
  private:
   friend class StackFrame;
   friend class SafeStackFrameIterator;
+};
+
+// This frame is used for TF-optimized code without JS linkage, but
+// contains the context instead of a type marker.
+class StubWithContext : public CommonFrame {
+ public:
+  Type type() const override { return STUB_WITH_CONTEXT; }
+
+  HeapObject unchecked_code() const override;
+  void Iterate(RootVisitor* v) const override;
+
+ protected:
+  inline explicit StubWithContext(StackFrameIteratorBase* iterator);
+
+ private:
+  friend class StackFrameIteratorBase;
 };
 
 class TypedFrame : public CommonFrame {
@@ -951,7 +973,6 @@ class TurbofanFrame : public OptimizedFrame {
   Type type() const override { return TURBOFAN; }
 
   int ComputeParametersCount() const override;
-  bool HasTaggedOutgoingParams(CodeLookupResult& code_lookup) const;
 
   void Iterate(RootVisitor* v) const override;
 
@@ -996,6 +1017,8 @@ class WasmFrame : public TypedFrame {
 
   // Lookup exception handler for current {pc}, returns -1 if none found.
   int LookupExceptionHandlerInTable();
+
+  void Iterate(RootVisitor* v) const override;
 
   // Accessors.
   V8_EXPORT_PRIVATE WasmInstanceObject wasm_instance() const;
@@ -1060,7 +1083,7 @@ class WasmDebugBreakFrame final : public TypedFrame {
   friend class StackFrameIteratorBase;
 };
 
-class WasmToJsFrame : public StubFrame {
+class WasmToJsFrame : public WasmFrame {
  public:
   Type type() const override { return WASM_TO_JS; }
 
