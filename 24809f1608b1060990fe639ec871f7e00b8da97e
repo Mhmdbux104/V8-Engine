@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a02e55_35722e9d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-29T06:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61fea568_a4b757b0",
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd30bd0_3e57583f",
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "Please add a comment\n  // Set key permissions for the main thread.",
       "parentUuid": "4cd30bd0_3e57583f",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 59
+      },
+      "revId": "24809f1608b1060990fe639ec871f7e00b8da97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99a734a_cf28608a",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-29T06:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3cb029_1c8c84cf",
       "range": {
         "startLine": 260,
         "startChar": 2,

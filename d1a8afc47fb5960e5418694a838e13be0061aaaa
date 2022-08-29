@@ -94,6 +94,30 @@
       },
       "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5c0051_84fafc71",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-29T06:01:10Z",
+      "side": 1,
+      "message": "The call stack is\n`new InspectorIsolateData`-\u003e`Isolate::New`-\u003e`Snapshot::Initialize`-\u003e`InitWithSnapshot`-\u003e`Init`-\u003e`wasm::GetWasmEngine()-\u003eAddIsolate`-\u003e`WasmCodeManager::InitializeMemoryProtectionKeyPermissionsIfSupported`.\n\nThis call stack happened in a child thread in the `inspector-test`, In that call stack, I can\u0027t find a better place for `SetDefaultPermissionsForNewThread` except `test/inspector`, but in this folder, it will violate presubmit rules.",
+      "parentUuid": "067e8622_b7e2d0bd",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
