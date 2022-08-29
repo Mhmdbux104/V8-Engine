@@ -153,6 +153,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b29e4680_7b21baf4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:20:58Z",
+      "side": 1,
+      "message": "I think the right way would be to ensure that heap_start is properly aligned during initialization.",
+      "parentUuid": "7790b14d_fcf8c091",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ca08ea0_2db8aebf",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -200,6 +218,24 @@
       "side": 1,
       "message": "Then should I still use OBJECT_POINTER_ALIGN, or create another macro that aligns to 32 bytes when V8_COMPRESS_POINTERS_8GB is defined and does nothing otherwise?",
       "parentUuid": "1f1937c0_0296d665",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6a11bf_59ad00b1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:20:58Z",
+      "side": 1,
+      "message": "For the cases where the value is already expected to be `kTaggedSize`-aligned please use the new macro.\nI think with the current approach the OBJECT_POINTER_ALIGN should keep aligning values to `kTaggedSize`.\n\nMy ugly variant is something like `ALIGN_TO_ALLOCATION_ALIGNMENT` ))",
+      "parentUuid": "1c5b9c8d_a8f7ce04",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +318,24 @@
       "side": 1,
       "message": "I can align top at the call sites, but won\u0027t this turn into the first implementation where we modified the call sites and it didn\u0027t scale? top can be passed as old_top + object.Size() here.",
       "parentUuid": "c63c527c_8c0a6f57",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c010c2_a201f084",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:20:58Z",
+      "side": 1,
+      "message": "I think it should be fine, but let\u0027s see. \n\nIIUC the other approach didn\u0027t scale mostly because \n1) we had to manually add padding to a lot of objects with known static size,\n2) the padding size vary depending on 8/16 Gb heap mode,\n3) it wasn\u0027t clear how to align objects that have \"arrays\" at the end (especially when the entry size is non trivial), like DescriptorArray, HashTables etc,\n4) since the padding was a part of the object from GC point of view we had to ensure that the padding is cleared.",
+      "parentUuid": "80d66c82_02d3b282",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
