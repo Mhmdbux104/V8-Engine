@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59c2d82a_34a4bd49",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:28:56Z",
+      "side": 1,
+      "message": "Ah! There are two \"alignments\" we use the OBJECT_POINTER_ALIGN macro for:\n1) align something to kTaggedSize (used in some field offsets computation),\n2) align something to allocation alignment.\n\nFinding a good name becomes even harder...",
+      "parentUuid": "bd6a11bf_59ad00b1",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c81e73_3b6eb9ad",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
