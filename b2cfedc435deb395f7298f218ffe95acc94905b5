@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eca9aeb_ba13a27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "There are still comments I havent addressed as they relate to the questions I asked.",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3f2dce_ea9ba269",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-08-29T12:38:01Z",
       "side": 1,
       "message": "We\u0027re migrating from TODO(username) to TODO(v8:12345), so you can make this refer to your tracking bug instead. (Here and elsewhere.)\n\n(Or where these things you wanted to do before landing this CL? Then it doesn\u0027t matter, of course. Maybe you can mark them as FIXMEs to decrease confusion. So, FIXME -\u003e I\u0027m going to do this before landing, TODO(v8:...) -\u003e can end up in the repo)",
+      "range": {
+        "startLine": 746,
+        "startChar": 3,
+        "endLine": 746,
+        "endChar": 16
+      },
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786d4d2f_b6a3f02e",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "Yes, I intend to fix and remove these TODOs before I land this, which is why I used my LDAP, but yes, FIXME works too. If there is something I\u0027ll fix later / in another CL, I will use TODO(v8:...)",
+      "parentUuid": "6a3f2dce_ea9ba269",
       "range": {
         "startLine": 746,
         "startChar": 3,
@@ -94,6 +135,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7790b14d_fcf8c091",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "Because heap()-\u003enew_space()-\u003eSize() is calculated as top_ - heap_start. Since top_ is aligned to 32 bytes, this size is misleadingly \u003e 0. I could change the DCHECK to allow a 32-byte difference.",
+      "parentUuid": "aa122743_02661253",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ca08ea0_2db8aebf",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -129,6 +188,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c5b9c8d_a8f7ce04",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "Then should I still use OBJECT_POINTER_ALIGN, or create another macro that aligns to 32 bytes when V8_COMPRESS_POINTERS_8GB is defined and does nothing otherwise?",
+      "parentUuid": "1f1937c0_0296d665",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c81e73_3b6eb9ad",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -140,6 +217,30 @@
       "writtenOn": "2022-08-29T12:38:01Z",
       "side": 1,
       "message": "Why is this needed, since Heap::CreateFillerObjectAtRaw checks for zero right at the beginning?",
+      "range": {
+        "startLine": 3892,
+        "startChar": 2,
+        "endLine": 3892,
+        "endChar": 24
+      },
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307e5da6_e3cd0ef4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "When aligning the old an new size, they can end up being equal. Eg: old_size \u003d 20, new_size \u003d 16.",
+      "parentUuid": "f8c81e73_3b6eb9ad",
       "range": {
         "startLine": 3892,
         "startChar": 2,
@@ -163,6 +264,24 @@
       "writtenOn": "2022-08-29T12:27:24Z",
       "side": 1,
       "message": "I think in the final version we should always pass properly aligned `top` here.",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d66c82_02d3b282",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "I can align top at the call sites, but won\u0027t this turn into the first implementation where we modified the call sites and it didn\u0027t scale? top can be passed as old_top + object.Size() here.",
+      "parentUuid": "c63c527c_8c0a6f57",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -215,6 +334,24 @@
       "side": 1,
       "message": "I.e., this can be a DCHECK, right?",
       "parentUuid": "efdfdc9a_32373281",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6412f8d2_21a60981",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-29T14:02:46Z",
+      "side": 1,
+      "message": "There is no need for a DCHECK. other.Verify(); already takes care of that.",
+      "parentUuid": "bff835af_3a8ae350",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
