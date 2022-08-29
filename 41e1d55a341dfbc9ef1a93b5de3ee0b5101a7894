@@ -16,6 +16,57 @@
       "message": "Hi Igor, I update a new patchset according to your comments, but in `\ntest/inspector`, there are still some problems, because I can\u0027t find a suitable place to initialize PKU for the test thread, I posted the call stack in the comment, I would be very appriaciate if you could give me any insights, thanks!",
       "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939b8451_be30dfc3",
+        "filename": "test/cctest/test-ptr-compr-cage.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:00:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be necessary here, see the comment in `test/inspector/task-runner.cc`.",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc0d4b5_a47b922a",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:00:27Z",
+      "side": 1,
+      "message": "It\u0027s the task\u0027s responsibility to ensure that the current thread has the permissions.",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb3a89e_e83c7882",
+        "filename": "test/unittests/objects/concurrent-transition-array-unittest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:00:27Z",
+      "side": 1,
+      "message": "Here and in other tests: the need to set the permissions should be a rare case (see my comment in `test/inspector/task-runner.cc`).\n\nCould you please add explanatory comments to those cases which require setting the permissions for a real reason.",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

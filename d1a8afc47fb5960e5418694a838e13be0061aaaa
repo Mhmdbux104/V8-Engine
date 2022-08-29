@@ -118,6 +118,30 @@
       },
       "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ebf8ab_078df696",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T14:00:27Z",
+      "side": 1,
+      "message": "I see, thanks!\n\nSo, given that `Isolate::New` can be called from any thread (according to API) and given that it needs write access to the code space pages in order so be able to deserialize Code objects, the `Isolate::Init` has to do `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.\n\nAnd thus the `WasmCodeManager::InitializeMemoryProtectionKeyPermissionsIfSupported` machinery can be removed.\n\nAdditionally, it seems that we need to reset permissions in `v8::Isolate::Enter()` too: the embedder might want to run some JavaScript code from a random thread, in that case they\u0027ll have to \"attach\" a V8 isolate to current thread but nothing guarantees that the thread has the right permissions.\n\nGiven the above, it seems that it should be a rare case when the tests need to set the permissions (maybe some Wasm unittests, compiler unittests and maybe some heap unittests related to code space). The rest should be covered by updated `Enter()` implementation (and thus by `v8::Isolate::Scope` objects).",
+      "parentUuid": "ed5c0051_84fafc71",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
