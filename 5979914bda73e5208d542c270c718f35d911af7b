@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5979914bda73e5208d542c270c718f35d911af7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cedc205_d77cc677",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-29T07:59:08Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s great to split a class across files if we can avoid it.\n\nHow about completely splitting off a `HeapVerifier` with proper deps on `Heap`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "5979914bda73e5208d542c270c718f35d911af7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
