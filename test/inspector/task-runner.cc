@@ -16,6 +16,10 @@
 #include <unistd.h>
 #endif  // !defined(_WIN32) && !defined(_WIN64)
 
+// #if V8_HAS_PKU_JIT_WRITE_PROTECT
+// #include "src/common/code-memory-access.h"
+// #endif
+
 namespace v8 {
 namespace internal {
 
@@ -60,6 +64,7 @@ TaskRunner::TaskRunner(
 TaskRunner::~TaskRunner() {}
 
 void TaskRunner::Run() {
+  // RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   data_.reset(new InspectorIsolateData(this, std::move(setup_global_tasks_),
                                        startup_data_, with_inspector_));
   if (ready_semaphore_) ready_semaphore_->Signal();

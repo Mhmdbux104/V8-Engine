@@ -371,7 +371,10 @@ class MergeDeserializedCodeTest : public DeserializeTest {
     explicit MergeThread(ScriptCompiler::ConsumeCodeCacheTask* task)
         : Thread(base::Thread::Options("MergeThread")), task_(task) {}
 
-    void Run() override { task_->MergeWithExistingScript(); }
+    void Run() override {
+      internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+      task_->MergeWithExistingScript();
+    }
 
    private:
     ScriptCompiler::ConsumeCodeCacheTask* task_;

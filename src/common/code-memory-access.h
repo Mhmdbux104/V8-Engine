@@ -57,12 +57,15 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // executable pages.
   V8_INLINE static bool IsSupported();
 
+  static void SetDefaultPermissionsForNewThread();
+
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key() { return memory_protection_key_; }
 
   static void InitializeMemoryProtectionKey();
 
   static bool IsPKUWritable();
+
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
  private:
@@ -85,8 +88,19 @@ class V8_NODISCARD RwxMemoryWriteScope {
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key_;
+
 #if DEBUG
+  // The state of the PKU key permissions are inherited from the parent
+  // thread when a new thread is created. Since we don't always control
+  // the parent thread, we ensure that the new thread resets their key's
+  // permissions to the default kDisableWrite state.
+  // This flag is used for checking that threads have initialized the
+  // permissions.
+  V8_EXPORT_PRIVATE static thread_local bool
+      is_key_permissions_initialized_for_current_thread_;
   static bool pkey_initialized;
+
+  static bool is_key_permissions_initialized_for_current_thread();
 #endif
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 };
@@ -111,8 +125,8 @@ class V8_NODISCARD NopRwxMemoryWriteScope final {
 class V8_NODISCARD ResetPKUPermissionsForThreadSpawning {
  public:
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  ResetPKUPermissionsForThreadSpawning();
-  ~ResetPKUPermissionsForThreadSpawning();
+  V8_EXPORT_PRIVATE ResetPKUPermissionsForThreadSpawning();
+  V8_EXPORT_PRIVATE ~ResetPKUPermissionsForThreadSpawning();
 
  private:
   bool was_writable_;
