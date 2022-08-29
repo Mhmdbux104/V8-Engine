@@ -121,6 +121,24 @@
       "parentUuid": "813aca56_968f2c5d",
       "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029c8cb9_97155a34",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-29T08:57:49Z",
+      "side": 1,
+      "message": "I think it\u0027s good to force callers of this API to be explicit about the GC that is supposed to be resumed. PeformSharedGarbageCollection seems to be the only location where we want to stop both minor and major GCs, so imho it makes sense to provide Resume() just for this method.",
+      "parentUuid": "d84bcf02_9ed967b6",
+      "revId": "6c8c850632ff607d9963bdfa52da889c3bf0c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
