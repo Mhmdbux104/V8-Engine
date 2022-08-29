@@ -53,7 +53,8 @@ BUILTIN(WebSnapshotSerialize) {
 
   MaybeHandle<JSArrayBuffer> maybe_result =
       isolate->factory()->NewJSArrayBufferAndBackingStore(
-          snapshot_data->buffer_size, InitializedFlag::kUninitialized);
+          snapshot_data->buffer_size, InitializedFlag::kUninitialized,
+          ResizableFlag::kNotResizable);
   Handle<JSArrayBuffer> result;
   if (!maybe_result.ToHandle(&result)) {
     THROW_NEW_ERROR_RETURN_FAILURE(

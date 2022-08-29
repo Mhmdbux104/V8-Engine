@@ -7956,7 +7956,8 @@ Local<ArrayBuffer> v8::ArrayBuffer::New(Isolate* v8_isolate,
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::MaybeHandle<i::JSArrayBuffer> result =
       i_isolate->factory()->NewJSArrayBufferAndBackingStore(
-          byte_length, i::InitializedFlag::kZeroInitialized);
+          byte_length, i::InitializedFlag::kZeroInitialized,
+          i::ResizableFlag::kNotResizable);
 
   i::Handle<i::JSArrayBuffer> array_buffer;
   if (!result.ToHandle(&array_buffer)) {
@@ -7980,8 +7981,8 @@ Local<ArrayBuffer> v8::ArrayBuffer::New(
   Utils::ApiCheck(
       !i_backing_store->is_shared(), "v8_ArrayBuffer_New",
       "Cannot construct ArrayBuffer with a BackingStore of SharedArrayBuffer");
-  i::Handle<i::JSArrayBuffer> obj =
-      i_isolate->factory()->NewJSArrayBuffer(std::move(i_backing_store));
+  i::Handle<i::JSArrayBuffer> obj = i_isolate->factory()->NewJSArrayBuffer(
+      std::move(i_backing_store), i::ResizableFlag::kNotResizable);
   return Utils::ToLocal(obj);
 }
 
