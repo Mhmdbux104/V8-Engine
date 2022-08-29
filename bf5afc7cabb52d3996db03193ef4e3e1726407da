@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d56d0a0_e18cd73d",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T10:14:42Z",
+      "side": 1,
+      "message": "Right! Done!",
+      "parentUuid": "38acfe1d_ac4c0bf2",
+      "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95030415_ba0c596a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-29T07:40:08Z",
       "side": 1,
       "message": "Since you\u0027re moving them, could you please make these uint8_t to make the size explicit. \n\n..or is it clear that `bool` always allocates 8 bits? That surprised me a bit since different compilers/platforms do make different packing decisions involving bools e.g. for FLAG_foo fields.",
+      "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2047790f_ce27d7a8",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T10:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95030415_ba0c596a",
       "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
