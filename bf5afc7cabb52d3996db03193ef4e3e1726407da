@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e230129e_d8360399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-29T07:40:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38acfe1d_ac4c0bf2",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-29T07:40:08Z",
+      "side": 1,
+      "message": "This looks wrong - I\u0027d expect:\n\n```\n  static const int kVariousBooleanFlagsOffset \u003d\n      kIsolateStackGuardOffset + kStackGuardSize;\n  static const int kBuiltinTier0EntryTableOffset \u003d\n      kVariousBooleanFlagsOffset + kApiSystemPointerSize;  \n```\n      \nPlease add verification of kVariousBooleanFlagsOffset similar to other offset fields here.",
+      "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95030415_ba0c596a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-29T07:40:08Z",
+      "side": 1,
+      "message": "Since you\u0027re moving them, could you please make these uint8_t to make the size explicit. \n\n..or is it clear that `bool` always allocates 8 bits? That surprised me a bit since different compilers/platforms do make different packing decisions involving bools e.g. for FLAG_foo fields.",
+      "revId": "bf5afc7cabb52d3996db03193ef4e3e1726407da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
