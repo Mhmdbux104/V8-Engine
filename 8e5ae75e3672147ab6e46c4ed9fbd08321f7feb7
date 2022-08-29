@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac1182e_79f6ea94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-29T10:51:39Z",
+      "side": 1,
+      "message": "As mentioned offline, I think we\u0027ll need a slightly different mechanism for CodePointers so I\u0027m unsandboxing them for now so the external pointer table rollout can go ahead.",
+      "revId": "8e5ae75e3672147ab6e46c4ed9fbd08321f7feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
