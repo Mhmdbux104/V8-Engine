@@ -16,6 +16,299 @@
       "message": "ptal",
       "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4733937_86c2d42d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "General lgtm, with a couple of comments.",
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6987c8ac_5e4286ff",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "for sparkplug, we moved these no-op implementations to a single common one in builtins-internal-gen.cc",
+      "range": {
+        "startLine": 1779,
+        "startChar": 15,
+        "endLine": 1779,
+        "endChar": 48
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7e8e71_82f31e5a",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "this is already the same as InterpreterOnStackReplacementDescriptor, should we merge all three?",
+      "range": {
+        "startLine": 1751,
+        "startChar": 43,
+        "endLine": 1751,
+        "endChar": 79
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d50df9_10e12428",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "this is a pretty hacky way of making `HasAvailableHigherTierCodeThan` work here, could you maybe pass a `CodeKinds filter` to `HasAvailableHigherTierCodeThan`, or even extract out `GetAvailableCodeKinds()` here, filter out `BASELINE`, and do the \"higher than\" check inline here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 17,
+        "endLine": 269,
+        "endChar": 37
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3d4f0d_f06f0e16",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "can you note somewhere (e.g. comment or function name) that this is recursive?",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61f42f0_5ad9ea6b",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be on EagerDeoptInfo, could be a `namespace detail` free function (which would allow us to share the impl with LazyDeoptInfo in the future)",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce2b379_d040bc70",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "osr_state is only used in the cmpq below, and this is the only use of scratch1, you could use kScratchRegister and save a temporary.",
+      "range": {
+        "startLine": 3297,
+        "startChar": 12,
+        "endLine": 3297,
+        "endChar": 21
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f49f9bc_e533daa3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "cmpl to save on prefix bytes? Probably doesn\u0027t make much of a diff, especially if you use kScratchRegister which is an extended register anyway.",
+      "range": {
+        "startLine": 3303,
+        "startChar": 7,
+        "endLine": 3303,
+        "endChar": 11
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b5c870_818abd4a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "please move these into deferred code (probably by changing the above `__ j(below_equal, \u0026dont_osr)` into `JumpToDeferredIf(above, ...)`",
+      "range": {
+        "startLine": 3307,
+        "startChar": 2,
+        "endLine": 3307,
+        "endChar": 13
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75dee23_78ed90cf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "is this label unused?",
+      "range": {
+        "startLine": 3316,
+        "startChar": 11,
+        "endLine": 3316,
+        "endChar": 28
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf28e05_18ee1a7c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "can you add a TODO to consider making the snapshot location configurable?",
+      "range": {
+        "startLine": 3328,
+        "startChar": 57,
+        "endLine": 3329,
+        "endChar": 73
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9dbc92a_7aa59c9d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "not your code, but just noticed that this is missing the parent recursion via the now deleted UpdateUse. Can you add a TODO for me to fix this?",
+      "range": {
+        "startLine": 495,
+        "startChar": 20,
+        "endLine": 495,
+        "endChar": 32
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41114cf_b210a1ee",
+        "filename": "test/mjsunit/maglev/osr-from-ml-to-tf.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-29T15:39:29Z",
+      "side": 1,
+      "message": "no \"keep_going\" on this loop?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "25547b62f30685d92d371879534b4f1d90a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
