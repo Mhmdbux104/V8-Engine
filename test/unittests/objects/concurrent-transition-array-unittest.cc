@@ -37,6 +37,7 @@ class ConcurrentSearchThread : public v8::base::Thread {
         result_map_(result_map) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalHeap local_heap(heap_, ThreadKind::kBackground, std::move(ph_));
     UnparkedScope scope(&local_heap);
 
@@ -75,6 +76,7 @@ class ConcurrentSearchOnOutdatedAccessorThread final
         main_thread_finished_(main_thread_finished) {}
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     LocalHeap local_heap(heap_, ThreadKind::kBackground, std::move(ph_));
     UnparkedScope scope(&local_heap);
 

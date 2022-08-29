@@ -4003,6 +4003,7 @@ class ArchiveRestoreThread : public v8::base::Thread,
         break_count_(0) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     {
       v8::Locker locker(isolate_);
       v8::Isolate::Scope i_scope(isolate_);

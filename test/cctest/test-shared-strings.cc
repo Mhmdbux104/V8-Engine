@@ -271,6 +271,7 @@ class ConcurrentStringThreadBase : public v8::base::Thread {
   virtual void RunForString(Handle<String> string) = 0;
   virtual void Teardown() {}
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     IsolateWrapper isolate_wrapper(test_->NewClientIsolate());
     i_isolate = reinterpret_cast<Isolate*>(isolate_wrapper.isolate);
 
