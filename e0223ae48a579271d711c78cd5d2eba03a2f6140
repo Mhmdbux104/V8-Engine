@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e5a887_0b5eaff9",
+        "filename": ".gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-29T13:50:03Z",
+      "side": 1,
+      "message": "Maybe such a comment should land on the Chromium side? How often is this expected to change?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "e0223ae48a579271d711c78cd5d2eba03a2f6140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5d10e211_bd87a000",
