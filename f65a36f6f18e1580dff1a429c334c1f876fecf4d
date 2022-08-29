@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8186197e_664b1593",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-29T13:42:21Z",
+      "side": 1,
+      "message": "I kept it here but used `undef`. The feature detection generally uses compiler builtins and should be used more broadly. We do not want to have others rely on `malloc_usable_size()` too much as there\u0027s workarounds needed for e.g. UBSsan (which we handle in the callers in this file).",
+      "parentUuid": "c8063bef_9923eaf4",
+      "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e17814_5b161561",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-29T11:05:59Z",
       "side": 1,
       "message": "Here and below, `#elif` approach might look nicer.",
+      "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e66d660_b51369b8",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-08-29T13:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e17814_5b161561",
       "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
