@@ -125,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c0694b73_7d0e2925",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944a9e97_af164a82",
+      "revId": "308e2783c17aeb88bf8f2fe91e5aa1abedfe736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "62c37c32_3ed6c778",
         "filename": "src/objects/string-forwarding-table.cc",
         "patchSetId": 4

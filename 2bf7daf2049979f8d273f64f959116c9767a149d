@@ -33,6 +33,229 @@
       "message": "This mostly lgtm, I ran out of time and would like to do one more pass on Monday to make sure I understand the big picture.",
       "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714d7e53_24d36dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "I think I grasp the whole CL now. Awesome work again. Mostly nits, main remaining question is the `MigrateExternalStringResource` question.",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6237c1_7dff6b4d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2842,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Is it ever the case that `original_string` at this point, after being assigned the `actual()`, is _not_ an internalized string?",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ce45c_74b1cff2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "How does this work for an externalized internalized string?",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a203d5df_e1eb34d4",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "These comments are helpful, thanks for adding them. I want to check my understanding of the possible transitions here. It might also be worth adding a comment about the possible transitions.\n\nBelow, \u0027\u003d\u003d\u003e\u0027 means \u0027implies\u0027.\n\n- A shared string not in the forwarding table -\u003e internalized \u003d\u003d\u003e `forward_string_or_hash` is a string, `external_resource_` is 0\n\n- A shared string not in the forwarding table -\u003e externalized \u003d\u003d\u003e \u0027forward_string_or_hash\u0027 is a hash, `external_resource` is the resource\n\n- A shared string in the forwarding table being forwarded to an internalized string (i.e. string table miss) -\u003e externalized \u003d\u003d\u003e `forward_string_or_hash` is a string, and `external_resource` is the resource\n\n- A shared string in the forwarding table being forwarded to an externalized string -\u003e internalized string table miss \u003d\u003d\u003e `forward_string_or_hash` is a string, and `external_resource` is the resource",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9a5a0d_815a16f5",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "These two cases should be able to be relaxed as well, in conjunction with the comment above about `MigrateExternalStringResource`. Perhaps missing tests for uncached external strings in shared space?",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 23
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71054aec_939b0959",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Can remove this TODO now. 😊",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 46
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd24cebb_a0262499",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "`MigrateExternalStringResource` currently assumes that if `internalized` has a null resource, it is a just-allocated internalized external string made by `Factory::InternalizeExternalString`.\n\nI\u0027m not sure it \"just works\" for the shared string table as well.\n\nWhen internalizing an external string right now by copying (like due to the resource being uncached), the internalized string is first created with a null resource [0]. Then, it\u0027s this call during `MakeThin` that actually sets the resource of the internalized string.\n\nWhat happens when a shared external string gets internalized by creating a new string table entry by copy? Since the original shared external string gets a forwarding index instead of being made into a ThinString, that copied internal string table entry has a nullptr resource.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db51976_a3f912cb",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Nit: `MarkingForExternalizationDuringGC`?",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddf5bec_a5700827",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Maybe \"after creating a filler in the NotifyObjectSizeChange call\"",
+      "range": {
+        "startLine": 346,
+        "startChar": 69,
+        "endLine": 346,
+        "endChar": 75
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b14126_fc3ce836",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "Nit: These can be shortened to the newly landed `if (!V8_CAN_CREATE_SHARED_HEAP_BOOL)`",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1025,
+        "endChar": 53
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b27a6e9_3d6488e2",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-29T23:12:28Z",
+      "side": 1,
+      "message": "ExternalStrings",
+      "range": {
+        "startLine": 1170,
+        "startChar": 45,
+        "endLine": 1170,
+        "endChar": 56
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
