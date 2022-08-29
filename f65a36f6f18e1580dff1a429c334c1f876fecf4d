@@ -16,6 +16,57 @@
       "message": "thanks",
       "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067a48dd_904621f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T11:05:59Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8063bef_9923eaf4",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T11:05:59Z",
+      "side": 1,
+      "message": "This define is used only in this header. WDYT about either undeffing it at the end of the header or moving it to include/v8config.h?\nIn general, include/v8config.h seems to be a better place for such defines (most of the other V8_HAS_ are defined there) in order to avoid issues with forgetting to include this header when doing `#if` somewhere else.",
+      "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e17814_5b161561",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T11:05:59Z",
+      "side": 1,
+      "message": "Here and below, `#elif` approach might look nicer.",
+      "revId": "f65a36f6f18e1580dff1a429c334c1f876fecf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

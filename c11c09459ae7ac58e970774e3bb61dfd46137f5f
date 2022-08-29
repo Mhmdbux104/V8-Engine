@@ -262,6 +262,30 @@
       },
       "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081fc035_6ff31206",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T11:05:59Z",
+      "side": 1,
+      "message": "Follow-up CL sgtm too.",
+      "parentUuid": "450008ee_33f29bcd",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "c11c09459ae7ac58e970774e3bb61dfd46137f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
