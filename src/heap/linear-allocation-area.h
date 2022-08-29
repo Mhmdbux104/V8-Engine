@@ -9,6 +9,7 @@
 // Avoid including src/heap/ internals.
 #include "include/v8-internal.h"
 #include "src/common/checks.h"
+#include "src/common/globals.h"
 
 namespace v8 {
 namespace internal {
@@ -21,13 +22,15 @@ class LinearAllocationArea final {
  public:
   LinearAllocationArea() = default;
   LinearAllocationArea(Address top, Address limit)
-      : start_(top), top_(top), limit_(limit) {
+      : start_(OBJECT_POINTER_ALIGN(top)),
+        top_(OBJECT_POINTER_ALIGN(top)),
+        limit_(limit) {
     Verify();
   }
 
   void Reset(Address top, Address limit) {
-    start_ = top;
-    top_ = top;
+    start_ = OBJECT_POINTER_ALIGN(top);
+    top_ = OBJECT_POINTER_ALIGN(top);
     limit_ = limit;
     Verify();
   }
@@ -41,7 +44,7 @@ class LinearAllocationArea final {
 
   V8_INLINE Address IncrementTop(size_t bytes) {
     Address old_top = top_;
-    top_ += bytes;
+    top_ += OBJECT_POINTER_ALIGN(bytes);
     Verify();
     return old_top;
   }
@@ -49,7 +52,7 @@ class LinearAllocationArea final {
   V8_INLINE bool DecrementTopIfAdjacent(Address new_top, size_t bytes) {
     Verify();
     if ((new_top + bytes) == top_) {
-      top_ = new_top;
+      top_ = OBJECT_POINTER_ALIGN(new_top);
       if (start_ > top_) {
         ResetStart();
       }
@@ -98,7 +101,10 @@ class LinearAllocationArea final {
 #ifdef DEBUG
     SLOW_DCHECK(start_ <= top_);
     SLOW_DCHECK(top_ <= limit_);
-    SLOW_DCHECK(top_ == kNullAddress || (top_ & kHeapObjectTagMask) == 0);
+    if (V8_COMPRESS_POINTERS_8GB_BOOL)
+      SLOW_DCHECK(IsAligned(top_, kObjectAlignment8GbHeap));
+    else
+      SLOW_DCHECK(top_ == kNullAddress || (top_ & kHeapObjectTagMask) == 0);
 #endif  // DEBUG
   }
 

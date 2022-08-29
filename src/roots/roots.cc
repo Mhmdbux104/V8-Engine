@@ -4,6 +4,7 @@
 
 #include "src/roots/roots.h"
 
+#include "src/common/globals.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/visitors.h"
@@ -39,7 +40,8 @@ void ReadOnlyRoots::VerifyNameForProtectors() {
     if (root_index != RootIndex::kFirstNameForProtector) {
       // Make sure the objects are adjacent in memory.
       CHECK_LT(prev.address(), current.address());
-      Address computed_address = prev.address() + prev.Size();
+      Address computed_address =
+          OBJECT_POINTER_ALIGN(prev.address() + prev.Size());
       CHECK_EQ(computed_address, current.address());
     }
     prev = current;

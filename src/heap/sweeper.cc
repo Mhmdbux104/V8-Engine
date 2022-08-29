@@ -407,8 +407,8 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
     Map map = object.map(cage_base, kAcquireLoad);
     DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
     int size = object.SizeFromMap(map);
-    live_bytes += size;
-    free_start = free_end + size;
+    live_bytes += OBJECT_POINTER_ALIGN(size);
+    free_start = OBJECT_POINTER_ALIGN(free_end + size);
 
     if (active_system_pages_after_sweeping) {
       active_system_pages_after_sweeping->Add(

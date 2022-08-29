@@ -42,7 +42,8 @@ size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
 }
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
-  return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize, kDoubleSize);
+  return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize,
+                 kObjectAlignment8GbHeap);
 }
 
 size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(

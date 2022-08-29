@@ -335,11 +335,13 @@ class BasicMemoryChunk {
   }
 
   void IncreaseAllocatedBytes(size_t bytes) {
+    bytes = OBJECT_POINTER_ALIGN(bytes);
     DCHECK_LE(bytes, area_size());
     allocated_bytes_ += bytes;
   }
 
   void DecreaseAllocatedBytes(size_t bytes) {
+    bytes = OBJECT_POINTER_ALIGN(bytes);
     DCHECK_LE(bytes, area_size());
     DCHECK_GE(allocated_bytes(), bytes);
     allocated_bytes_ -= bytes;

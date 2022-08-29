@@ -436,7 +436,7 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
       }
       HeapObject obj = HeapObject::FromAddress(cur_addr_);
       const int obj_size = obj.Size();
-      cur_addr_ += obj_size;
+      cur_addr_ += OBJECT_POINTER_ALIGN(obj_size);
       DCHECK_LE(cur_addr_, cur_end_);
       if (!obj.IsFreeSpaceOrFiller()) {
         if (obj.IsCode()) {
@@ -617,7 +617,8 @@ HeapObject ReadOnlySpace::TryAllocateLinearlyAligned(
   Address current_top = top_;
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
 
-  Address new_top = current_top + filler_size + size_in_bytes;
+  Address new_top =
+      OBJECT_POINTER_ALIGN(current_top + filler_size + size_in_bytes);
   if (new_top > limit_) return HeapObject();
 
   // Allocation always occurs in the last chunk for RO_SPACE.
@@ -660,7 +661,7 @@ AllocationResult ReadOnlySpace::AllocateRawUnaligned(int size_in_bytes) {
   DCHECK(!IsDetached());
   EnsureSpaceForAllocation(size_in_bytes);
   Address current_top = top_;
-  Address new_top = current_top + size_in_bytes;
+  Address new_top = OBJECT_POINTER_ALIGN(current_top + size_in_bytes);
   DCHECK_LE(new_top, limit_);
   top_ = new_top;
   HeapObject object = HeapObject::FromAddress(current_top);
