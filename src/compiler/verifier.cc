@@ -252,6 +252,10 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
   }
 
   switch (node->opcode()) {
+    case IrOpcode::kEnterMachineGraph:
+    case IrOpcode::kExitMachineGraph:
+      // TODO(nicohartmann@): Might check something here.
+      break;
     case IrOpcode::kStart: {
       // Start has no inputs.
       CHECK_EQ(0, input_count);
@@ -313,7 +317,16 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CHECK_EQ(1, count_true);
       CHECK_EQ(1, count_false);
       // The condition must be a Boolean.
-      CheckValueInputIs(node, 0, Type::Boolean());
+      switch (BranchParametersOf(node->op()).semantics()) {
+        case BranchSemantics::kJS:
+        case BranchSemantics::kUnspecified:
+          CheckValueInputIs(node, 0, Type::Boolean());
+          break;
+        case BranchSemantics::kMachine:
+          // We don't type machine operators.
+          CheckNotTyped(node);
+          break;
+      }
       CheckNotTyped(node);
       break;
     }
@@ -416,6 +429,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     }
     case IrOpcode::kInt32Constant:  // TODO(turbofan): rename Word32Constant?
+      CheckTypeIs(node, TypeCache::Get()->kInt32);
+      break;
     case IrOpcode::kInt64Constant:  // TODO(turbofan): rename Word64Constant?
     case IrOpcode::kFloat32Constant:
     case IrOpcode::kFloat64Constant: {

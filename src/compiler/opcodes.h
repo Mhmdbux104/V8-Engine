@@ -74,7 +74,9 @@
   V(Retain)                 \
   V(MapGuard)               \
   V(FoldConstant)           \
-  V(TypeGuard)
+  V(TypeGuard)              \
+  V(EnterMachineGraph)      \
+  V(ExitMachineGraph)
 
 #define COMMON_OP_LIST(V) \
   CONSTANT_OP_LIST(V)     \
@@ -88,12 +90,13 @@
 
 // Opcodes for JavaScript operators.
 // Arguments are JSName (the name with a 'JS' prefix), and Name.
-#define JS_COMPARE_BINOP_LIST(V)        \
-  V(JSEqual, Equal)                     \
-  V(JSStrictEqual, StrictEqual)         \
-  V(JSLessThan, LessThan)               \
-  V(JSGreaterThan, GreaterThan)         \
-  V(JSLessThanOrEqual, LessThanOrEqual) \
+#define JS_COMPARE_BINOP_LIST(V)                                       \
+  V(JSEqual,                                                           \
+    Equal) /* This has to be first, because it is used by IsJsOpcode*/ \
+  V(JSStrictEqual, StrictEqual)                                        \
+  V(JSLessThan, LessThan)                                              \
+  V(JSGreaterThan, GreaterThan)                                        \
+  V(JSLessThanOrEqual, LessThanOrEqual)                                \
   V(JSGreaterThanOrEqual, GreaterThanOrEqual)
 
 #define JS_BITWISE_BINOP_LIST(V) \
@@ -207,36 +210,37 @@
   V(JSConstructWithArrayLike)   \
   V(JSConstructWithSpread)
 
-#define JS_OTHER_OP_LIST(V)            \
-  JS_CALL_OP_LIST(V)                   \
-  JS_CONSTRUCT_OP_LIST(V)              \
-  V(JSAsyncFunctionEnter)              \
-  V(JSAsyncFunctionReject)             \
-  V(JSAsyncFunctionResolve)            \
-  V(JSCallRuntime)                     \
-  V(JSForInEnumerate)                  \
-  V(JSForInNext)                       \
-  V(JSForInPrepare)                    \
-  V(JSGetIterator)                     \
-  V(JSLoadMessage)                     \
-  V(JSStoreMessage)                    \
-  V(JSLoadModule)                      \
-  V(JSStoreModule)                     \
-  V(JSGetImportMeta)                   \
-  V(JSGeneratorStore)                  \
-  V(JSGeneratorRestoreContinuation)    \
-  V(JSGeneratorRestoreContext)         \
-  V(JSGeneratorRestoreRegister)        \
-  V(JSGeneratorRestoreInputOrDebugPos) \
-  V(JSFulfillPromise)                  \
-  V(JSPerformPromiseThen)              \
-  V(JSPromiseResolve)                  \
-  V(JSRejectPromise)                   \
-  V(JSResolvePromise)                  \
-  V(JSStackCheck)                      \
-  V(JSObjectIsArray)                   \
-  V(JSRegExpTest)                      \
-  V(JSDebugger)
+#define JS_OTHER_OP_LIST(V)                                                   \
+  JS_CALL_OP_LIST(V)                                                          \
+  JS_CONSTRUCT_OP_LIST(V)                                                     \
+  V(JSAsyncFunctionEnter)                                                     \
+  V(JSAsyncFunctionReject)                                                    \
+  V(JSAsyncFunctionResolve)                                                   \
+  V(JSCallRuntime)                                                            \
+  V(JSForInEnumerate)                                                         \
+  V(JSForInNext)                                                              \
+  V(JSForInPrepare)                                                           \
+  V(JSGetIterator)                                                            \
+  V(JSLoadMessage)                                                            \
+  V(JSStoreMessage)                                                           \
+  V(JSLoadModule)                                                             \
+  V(JSStoreModule)                                                            \
+  V(JSGetImportMeta)                                                          \
+  V(JSGeneratorStore)                                                         \
+  V(JSGeneratorRestoreContinuation)                                           \
+  V(JSGeneratorRestoreContext)                                                \
+  V(JSGeneratorRestoreRegister)                                               \
+  V(JSGeneratorRestoreInputOrDebugPos)                                        \
+  V(JSFulfillPromise)                                                         \
+  V(JSPerformPromiseThen)                                                     \
+  V(JSPromiseResolve)                                                         \
+  V(JSRejectPromise)                                                          \
+  V(JSResolvePromise)                                                         \
+  V(JSStackCheck)                                                             \
+  V(JSObjectIsArray)                                                          \
+  V(JSRegExpTest)                                                             \
+  V(JSDebugger) /* This has to be last, because it is used as last JSOperator \
+                   in IsJsOpcode */
 
 #define JS_OP_LIST(V)     \
   JS_SIMPLE_BINOP_LIST(V) \
@@ -538,6 +542,13 @@
   SIMPLIFIED_OTHER_OP_LIST(V)
 
 // Opcodes for Machine-level operators.
+#define MACHINE_UNOP_32_LIST(V)                                      \
+  V(Word32Clz) /* Marks first operator for IsNonSimdMachineOpcode */ \
+  V(Word32Ctz)                                                       \
+  V(Int32AbsWithOverflow)                                            \
+  V(Word32ReverseBits)                                               \
+  V(Word32ReverseBytes)
+
 #define MACHINE_COMPARE_BINOP_LIST(V) \
   V(Word32Equal)                      \
   V(Word64Equal)                      \
@@ -555,13 +566,6 @@
   V(Float64Equal)                     \
   V(Float64LessThan)                  \
   V(Float64LessThanOrEqual)
-
-#define MACHINE_UNOP_32_LIST(V) \
-  V(Word32Clz)                  \
-  V(Word32Ctz)                  \
-  V(Int32AbsWithOverflow)       \
-  V(Word32ReverseBits)          \
-  V(Word32ReverseBytes)
 
 #define MACHINE_BINOP_32_LIST(V) \
   V(Word32And)                   \
@@ -787,244 +791,244 @@
   V(SignExtendWord16ToInt64)             \
   V(SignExtendWord32ToInt64)             \
   V(StackPointerGreaterThan)             \
-  V(TraceInstruction)
+  V(TraceInstruction) /* Marks last operator for IsNonSimdMachineOpcode */
 
-#define MACHINE_SIMD_OP_LIST(V)  \
-  V(F64x2Splat)                  \
-  V(F64x2ExtractLane)            \
-  V(F64x2ReplaceLane)            \
-  V(F64x2Abs)                    \
-  V(F64x2Neg)                    \
-  V(F64x2Sqrt)                   \
-  V(F64x2Add)                    \
-  V(F64x2Sub)                    \
-  V(F64x2Mul)                    \
-  V(F64x2Div)                    \
-  V(F64x2Min)                    \
-  V(F64x2Max)                    \
-  V(F64x2Eq)                     \
-  V(F64x2Ne)                     \
-  V(F64x2Lt)                     \
-  V(F64x2Le)                     \
-  V(F64x2Qfma)                   \
-  V(F64x2Qfms)                   \
-  V(F64x2Pmin)                   \
-  V(F64x2Pmax)                   \
-  V(F64x2Ceil)                   \
-  V(F64x2Floor)                  \
-  V(F64x2Trunc)                  \
-  V(F64x2NearestInt)             \
-  V(F64x2ConvertLowI32x4S)       \
-  V(F64x2ConvertLowI32x4U)       \
-  V(F64x2PromoteLowF32x4)        \
-  V(F32x4Splat)                  \
-  V(F32x4ExtractLane)            \
-  V(F32x4ReplaceLane)            \
-  V(F32x4SConvertI32x4)          \
-  V(F32x4UConvertI32x4)          \
-  V(F32x4Abs)                    \
-  V(F32x4Neg)                    \
-  V(F32x4Sqrt)                   \
-  V(F32x4Add)                    \
-  V(F32x4Sub)                    \
-  V(F32x4Mul)                    \
-  V(F32x4Div)                    \
-  V(F32x4Min)                    \
-  V(F32x4Max)                    \
-  V(F32x4Eq)                     \
-  V(F32x4Ne)                     \
-  V(F32x4Lt)                     \
-  V(F32x4Le)                     \
-  V(F32x4Gt)                     \
-  V(F32x4Ge)                     \
-  V(F32x4Qfma)                   \
-  V(F32x4Qfms)                   \
-  V(F32x4Pmin)                   \
-  V(F32x4Pmax)                   \
-  V(F32x4Ceil)                   \
-  V(F32x4Floor)                  \
-  V(F32x4Trunc)                  \
-  V(F32x4NearestInt)             \
-  V(F32x4DemoteF64x2Zero)        \
-  V(I64x2Splat)                  \
-  V(I64x2SplatI32Pair)           \
-  V(I64x2ExtractLane)            \
-  V(I64x2ReplaceLane)            \
-  V(I64x2ReplaceLaneI32Pair)     \
-  V(I64x2Abs)                    \
-  V(I64x2Neg)                    \
-  V(I64x2SConvertI32x4Low)       \
-  V(I64x2SConvertI32x4High)      \
-  V(I64x2UConvertI32x4Low)       \
-  V(I64x2UConvertI32x4High)      \
-  V(I64x2BitMask)                \
-  V(I64x2Shl)                    \
-  V(I64x2ShrS)                   \
-  V(I64x2Add)                    \
-  V(I64x2Sub)                    \
-  V(I64x2Mul)                    \
-  V(I64x2Eq)                     \
-  V(I64x2Ne)                     \
-  V(I64x2GtS)                    \
-  V(I64x2GeS)                    \
-  V(I64x2ShrU)                   \
-  V(I64x2ExtMulLowI32x4S)        \
-  V(I64x2ExtMulHighI32x4S)       \
-  V(I64x2ExtMulLowI32x4U)        \
-  V(I64x2ExtMulHighI32x4U)       \
-  V(I32x4Splat)                  \
-  V(I32x4ExtractLane)            \
-  V(I32x4ReplaceLane)            \
-  V(I32x4SConvertF32x4)          \
-  V(I32x4SConvertI16x8Low)       \
-  V(I32x4SConvertI16x8High)      \
-  V(I32x4Neg)                    \
-  V(I32x4Shl)                    \
-  V(I32x4ShrS)                   \
-  V(I32x4Add)                    \
-  V(I32x4Sub)                    \
-  V(I32x4Mul)                    \
-  V(I32x4MinS)                   \
-  V(I32x4MaxS)                   \
-  V(I32x4Eq)                     \
-  V(I32x4Ne)                     \
-  V(I32x4LtS)                    \
-  V(I32x4LeS)                    \
-  V(I32x4GtS)                    \
-  V(I32x4GeS)                    \
-  V(I32x4UConvertF32x4)          \
-  V(I32x4UConvertI16x8Low)       \
-  V(I32x4UConvertI16x8High)      \
-  V(I32x4ShrU)                   \
-  V(I32x4MinU)                   \
-  V(I32x4MaxU)                   \
-  V(I32x4LtU)                    \
-  V(I32x4LeU)                    \
-  V(I32x4GtU)                    \
-  V(I32x4GeU)                    \
-  V(I32x4Abs)                    \
-  V(I32x4BitMask)                \
-  V(I32x4DotI16x8S)              \
-  V(I32x4ExtMulLowI16x8S)        \
-  V(I32x4ExtMulHighI16x8S)       \
-  V(I32x4ExtMulLowI16x8U)        \
-  V(I32x4ExtMulHighI16x8U)       \
-  V(I32x4ExtAddPairwiseI16x8S)   \
-  V(I32x4ExtAddPairwiseI16x8U)   \
-  V(I32x4TruncSatF64x2SZero)     \
-  V(I32x4TruncSatF64x2UZero)     \
-  V(I16x8Splat)                  \
-  V(I16x8ExtractLaneU)           \
-  V(I16x8ExtractLaneS)           \
-  V(I16x8ReplaceLane)            \
-  V(I16x8SConvertI8x16Low)       \
-  V(I16x8SConvertI8x16High)      \
-  V(I16x8Neg)                    \
-  V(I16x8Shl)                    \
-  V(I16x8ShrS)                   \
-  V(I16x8SConvertI32x4)          \
-  V(I16x8Add)                    \
-  V(I16x8AddSatS)                \
-  V(I16x8Sub)                    \
-  V(I16x8SubSatS)                \
-  V(I16x8Mul)                    \
-  V(I16x8MinS)                   \
-  V(I16x8MaxS)                   \
-  V(I16x8Eq)                     \
-  V(I16x8Ne)                     \
-  V(I16x8LtS)                    \
-  V(I16x8LeS)                    \
-  V(I16x8GtS)                    \
-  V(I16x8GeS)                    \
-  V(I16x8UConvertI8x16Low)       \
-  V(I16x8UConvertI8x16High)      \
-  V(I16x8ShrU)                   \
-  V(I16x8UConvertI32x4)          \
-  V(I16x8AddSatU)                \
-  V(I16x8SubSatU)                \
-  V(I16x8MinU)                   \
-  V(I16x8MaxU)                   \
-  V(I16x8LtU)                    \
-  V(I16x8LeU)                    \
-  V(I16x8GtU)                    \
-  V(I16x8GeU)                    \
-  V(I16x8RoundingAverageU)       \
-  V(I16x8Q15MulRSatS)            \
-  V(I16x8Abs)                    \
-  V(I16x8BitMask)                \
-  V(I16x8ExtMulLowI8x16S)        \
-  V(I16x8ExtMulHighI8x16S)       \
-  V(I16x8ExtMulLowI8x16U)        \
-  V(I16x8ExtMulHighI8x16U)       \
-  V(I16x8ExtAddPairwiseI8x16S)   \
-  V(I16x8ExtAddPairwiseI8x16U)   \
-  V(I8x16Splat)                  \
-  V(I8x16ExtractLaneU)           \
-  V(I8x16ExtractLaneS)           \
-  V(I8x16ReplaceLane)            \
-  V(I8x16SConvertI16x8)          \
-  V(I8x16Neg)                    \
-  V(I8x16Shl)                    \
-  V(I8x16ShrS)                   \
-  V(I8x16Add)                    \
-  V(I8x16AddSatS)                \
-  V(I8x16Sub)                    \
-  V(I8x16SubSatS)                \
-  V(I8x16MinS)                   \
-  V(I8x16MaxS)                   \
-  V(I8x16Eq)                     \
-  V(I8x16Ne)                     \
-  V(I8x16LtS)                    \
-  V(I8x16LeS)                    \
-  V(I8x16GtS)                    \
-  V(I8x16GeS)                    \
-  V(I8x16UConvertI16x8)          \
-  V(I8x16AddSatU)                \
-  V(I8x16SubSatU)                \
-  V(I8x16ShrU)                   \
-  V(I8x16MinU)                   \
-  V(I8x16MaxU)                   \
-  V(I8x16LtU)                    \
-  V(I8x16LeU)                    \
-  V(I8x16GtU)                    \
-  V(I8x16GeU)                    \
-  V(I8x16RoundingAverageU)       \
-  V(I8x16Popcnt)                 \
-  V(I8x16Abs)                    \
-  V(I8x16BitMask)                \
-  V(S128Zero)                    \
-  V(S128Const)                   \
-  V(S128Not)                     \
-  V(S128And)                     \
-  V(S128Or)                      \
-  V(S128Xor)                     \
-  V(S128Select)                  \
-  V(S128AndNot)                  \
-  V(I8x16Swizzle)                \
-  V(I8x16RelaxedLaneSelect)      \
-  V(I16x8RelaxedLaneSelect)      \
-  V(I32x4RelaxedLaneSelect)      \
-  V(I64x2RelaxedLaneSelect)      \
-  V(F32x4RelaxedMin)             \
-  V(F32x4RelaxedMax)             \
-  V(F64x2RelaxedMin)             \
-  V(F64x2RelaxedMax)             \
-  V(I32x4RelaxedTruncF32x4S)     \
-  V(I32x4RelaxedTruncF32x4U)     \
-  V(I32x4RelaxedTruncF64x2SZero) \
-  V(I32x4RelaxedTruncF64x2UZero) \
-  V(I16x8RelaxedQ15MulRS)        \
-  V(I16x8DotI8x16I7x16S)         \
-  V(I32x4DotI8x16I7x16AddS)      \
-  V(I8x16Shuffle)                \
-  V(V128AnyTrue)                 \
-  V(I64x2AllTrue)                \
-  V(I32x4AllTrue)                \
-  V(I16x8AllTrue)                \
-  V(I8x16AllTrue)                \
-  V(LoadTransform)               \
-  V(LoadLane)                    \
-  V(StoreLane)
+#define MACHINE_SIMD_OP_LIST(V)                                    \
+  V(F64x2Splat) /* Marks first operator for IsSimdMachineOpcode */ \
+  V(F64x2ExtractLane)                                              \
+  V(F64x2ReplaceLane)                                              \
+  V(F64x2Abs)                                                      \
+  V(F64x2Neg)                                                      \
+  V(F64x2Sqrt)                                                     \
+  V(F64x2Add)                                                      \
+  V(F64x2Sub)                                                      \
+  V(F64x2Mul)                                                      \
+  V(F64x2Div)                                                      \
+  V(F64x2Min)                                                      \
+  V(F64x2Max)                                                      \
+  V(F64x2Eq)                                                       \
+  V(F64x2Ne)                                                       \
+  V(F64x2Lt)                                                       \
+  V(F64x2Le)                                                       \
+  V(F64x2Qfma)                                                     \
+  V(F64x2Qfms)                                                     \
+  V(F64x2Pmin)                                                     \
+  V(F64x2Pmax)                                                     \
+  V(F64x2Ceil)                                                     \
+  V(F64x2Floor)                                                    \
+  V(F64x2Trunc)                                                    \
+  V(F64x2NearestInt)                                               \
+  V(F64x2ConvertLowI32x4S)                                         \
+  V(F64x2ConvertLowI32x4U)                                         \
+  V(F64x2PromoteLowF32x4)                                          \
+  V(F32x4Splat)                                                    \
+  V(F32x4ExtractLane)                                              \
+  V(F32x4ReplaceLane)                                              \
+  V(F32x4SConvertI32x4)                                            \
+  V(F32x4UConvertI32x4)                                            \
+  V(F32x4Abs)                                                      \
+  V(F32x4Neg)                                                      \
+  V(F32x4Sqrt)                                                     \
+  V(F32x4Add)                                                      \
+  V(F32x4Sub)                                                      \
+  V(F32x4Mul)                                                      \
+  V(F32x4Div)                                                      \
+  V(F32x4Min)                                                      \
+  V(F32x4Max)                                                      \
+  V(F32x4Eq)                                                       \
+  V(F32x4Ne)                                                       \
+  V(F32x4Lt)                                                       \
+  V(F32x4Le)                                                       \
+  V(F32x4Gt)                                                       \
+  V(F32x4Ge)                                                       \
+  V(F32x4Qfma)                                                     \
+  V(F32x4Qfms)                                                     \
+  V(F32x4Pmin)                                                     \
+  V(F32x4Pmax)                                                     \
+  V(F32x4Ceil)                                                     \
+  V(F32x4Floor)                                                    \
+  V(F32x4Trunc)                                                    \
+  V(F32x4NearestInt)                                               \
+  V(F32x4DemoteF64x2Zero)                                          \
+  V(I64x2Splat)                                                    \
+  V(I64x2SplatI32Pair)                                             \
+  V(I64x2ExtractLane)                                              \
+  V(I64x2ReplaceLane)                                              \
+  V(I64x2ReplaceLaneI32Pair)                                       \
+  V(I64x2Abs)                                                      \
+  V(I64x2Neg)                                                      \
+  V(I64x2SConvertI32x4Low)                                         \
+  V(I64x2SConvertI32x4High)                                        \
+  V(I64x2UConvertI32x4Low)                                         \
+  V(I64x2UConvertI32x4High)                                        \
+  V(I64x2BitMask)                                                  \
+  V(I64x2Shl)                                                      \
+  V(I64x2ShrS)                                                     \
+  V(I64x2Add)                                                      \
+  V(I64x2Sub)                                                      \
+  V(I64x2Mul)                                                      \
+  V(I64x2Eq)                                                       \
+  V(I64x2Ne)                                                       \
+  V(I64x2GtS)                                                      \
+  V(I64x2GeS)                                                      \
+  V(I64x2ShrU)                                                     \
+  V(I64x2ExtMulLowI32x4S)                                          \
+  V(I64x2ExtMulHighI32x4S)                                         \
+  V(I64x2ExtMulLowI32x4U)                                          \
+  V(I64x2ExtMulHighI32x4U)                                         \
+  V(I32x4Splat)                                                    \
+  V(I32x4ExtractLane)                                              \
+  V(I32x4ReplaceLane)                                              \
+  V(I32x4SConvertF32x4)                                            \
+  V(I32x4SConvertI16x8Low)                                         \
+  V(I32x4SConvertI16x8High)                                        \
+  V(I32x4Neg)                                                      \
+  V(I32x4Shl)                                                      \
+  V(I32x4ShrS)                                                     \
+  V(I32x4Add)                                                      \
+  V(I32x4Sub)                                                      \
+  V(I32x4Mul)                                                      \
+  V(I32x4MinS)                                                     \
+  V(I32x4MaxS)                                                     \
+  V(I32x4Eq)                                                       \
+  V(I32x4Ne)                                                       \
+  V(I32x4LtS)                                                      \
+  V(I32x4LeS)                                                      \
+  V(I32x4GtS)                                                      \
+  V(I32x4GeS)                                                      \
+  V(I32x4UConvertF32x4)                                            \
+  V(I32x4UConvertI16x8Low)                                         \
+  V(I32x4UConvertI16x8High)                                        \
+  V(I32x4ShrU)                                                     \
+  V(I32x4MinU)                                                     \
+  V(I32x4MaxU)                                                     \
+  V(I32x4LtU)                                                      \
+  V(I32x4LeU)                                                      \
+  V(I32x4GtU)                                                      \
+  V(I32x4GeU)                                                      \
+  V(I32x4Abs)                                                      \
+  V(I32x4BitMask)                                                  \
+  V(I32x4DotI16x8S)                                                \
+  V(I32x4ExtMulLowI16x8S)                                          \
+  V(I32x4ExtMulHighI16x8S)                                         \
+  V(I32x4ExtMulLowI16x8U)                                          \
+  V(I32x4ExtMulHighI16x8U)                                         \
+  V(I32x4ExtAddPairwiseI16x8S)                                     \
+  V(I32x4ExtAddPairwiseI16x8U)                                     \
+  V(I32x4TruncSatF64x2SZero)                                       \
+  V(I32x4TruncSatF64x2UZero)                                       \
+  V(I16x8Splat)                                                    \
+  V(I16x8ExtractLaneU)                                             \
+  V(I16x8ExtractLaneS)                                             \
+  V(I16x8ReplaceLane)                                              \
+  V(I16x8SConvertI8x16Low)                                         \
+  V(I16x8SConvertI8x16High)                                        \
+  V(I16x8Neg)                                                      \
+  V(I16x8Shl)                                                      \
+  V(I16x8ShrS)                                                     \
+  V(I16x8SConvertI32x4)                                            \
+  V(I16x8Add)                                                      \
+  V(I16x8AddSatS)                                                  \
+  V(I16x8Sub)                                                      \
+  V(I16x8SubSatS)                                                  \
+  V(I16x8Mul)                                                      \
+  V(I16x8MinS)                                                     \
+  V(I16x8MaxS)                                                     \
+  V(I16x8Eq)                                                       \
+  V(I16x8Ne)                                                       \
+  V(I16x8LtS)                                                      \
+  V(I16x8LeS)                                                      \
+  V(I16x8GtS)                                                      \
+  V(I16x8GeS)                                                      \
+  V(I16x8UConvertI8x16Low)                                         \
+  V(I16x8UConvertI8x16High)                                        \
+  V(I16x8ShrU)                                                     \
+  V(I16x8UConvertI32x4)                                            \
+  V(I16x8AddSatU)                                                  \
+  V(I16x8SubSatU)                                                  \
+  V(I16x8MinU)                                                     \
+  V(I16x8MaxU)                                                     \
+  V(I16x8LtU)                                                      \
+  V(I16x8LeU)                                                      \
+  V(I16x8GtU)                                                      \
+  V(I16x8GeU)                                                      \
+  V(I16x8RoundingAverageU)                                         \
+  V(I16x8Q15MulRSatS)                                              \
+  V(I16x8Abs)                                                      \
+  V(I16x8BitMask)                                                  \
+  V(I16x8ExtMulLowI8x16S)                                          \
+  V(I16x8ExtMulHighI8x16S)                                         \
+  V(I16x8ExtMulLowI8x16U)                                          \
+  V(I16x8ExtMulHighI8x16U)                                         \
+  V(I16x8ExtAddPairwiseI8x16S)                                     \
+  V(I16x8ExtAddPairwiseI8x16U)                                     \
+  V(I8x16Splat)                                                    \
+  V(I8x16ExtractLaneU)                                             \
+  V(I8x16ExtractLaneS)                                             \
+  V(I8x16ReplaceLane)                                              \
+  V(I8x16SConvertI16x8)                                            \
+  V(I8x16Neg)                                                      \
+  V(I8x16Shl)                                                      \
+  V(I8x16ShrS)                                                     \
+  V(I8x16Add)                                                      \
+  V(I8x16AddSatS)                                                  \
+  V(I8x16Sub)                                                      \
+  V(I8x16SubSatS)                                                  \
+  V(I8x16MinS)                                                     \
+  V(I8x16MaxS)                                                     \
+  V(I8x16Eq)                                                       \
+  V(I8x16Ne)                                                       \
+  V(I8x16LtS)                                                      \
+  V(I8x16LeS)                                                      \
+  V(I8x16GtS)                                                      \
+  V(I8x16GeS)                                                      \
+  V(I8x16UConvertI16x8)                                            \
+  V(I8x16AddSatU)                                                  \
+  V(I8x16SubSatU)                                                  \
+  V(I8x16ShrU)                                                     \
+  V(I8x16MinU)                                                     \
+  V(I8x16MaxU)                                                     \
+  V(I8x16LtU)                                                      \
+  V(I8x16LeU)                                                      \
+  V(I8x16GtU)                                                      \
+  V(I8x16GeU)                                                      \
+  V(I8x16RoundingAverageU)                                         \
+  V(I8x16Popcnt)                                                   \
+  V(I8x16Abs)                                                      \
+  V(I8x16BitMask)                                                  \
+  V(S128Zero)                                                      \
+  V(S128Const)                                                     \
+  V(S128Not)                                                       \
+  V(S128And)                                                       \
+  V(S128Or)                                                        \
+  V(S128Xor)                                                       \
+  V(S128Select)                                                    \
+  V(S128AndNot)                                                    \
+  V(I8x16Swizzle)                                                  \
+  V(I8x16RelaxedLaneSelect)                                        \
+  V(I16x8RelaxedLaneSelect)                                        \
+  V(I32x4RelaxedLaneSelect)                                        \
+  V(I64x2RelaxedLaneSelect)                                        \
+  V(F32x4RelaxedMin)                                               \
+  V(F32x4RelaxedMax)                                               \
+  V(F64x2RelaxedMin)                                               \
+  V(F64x2RelaxedMax)                                               \
+  V(I32x4RelaxedTruncF32x4S)                                       \
+  V(I32x4RelaxedTruncF32x4U)                                       \
+  V(I32x4RelaxedTruncF64x2SZero)                                   \
+  V(I32x4RelaxedTruncF64x2UZero)                                   \
+  V(I16x8RelaxedQ15MulRS)                                          \
+  V(I16x8DotI8x16I7x16S)                                           \
+  V(I32x4DotI8x16I7x16AddS)                                        \
+  V(I8x16Shuffle)                                                  \
+  V(V128AnyTrue)                                                   \
+  V(I64x2AllTrue)                                                  \
+  V(I32x4AllTrue)                                                  \
+  V(I16x8AllTrue)                                                  \
+  V(I8x16AllTrue)                                                  \
+  V(LoadTransform)                                                 \
+  V(LoadLane)                                                      \
+  V(StoreLane) /* Marks last operator for IsSimdMachineOpcode */
 
 #define VALUE_OP_LIST(V)  \
   COMMON_OP_LIST(V)       \
@@ -1062,6 +1066,21 @@ class V8_EXPORT_PRIVATE IrOpcode {
   // Returns true if opcode for common operator.
   static bool IsCommonOpcode(Value value) {
     return kStart <= value && value <= kStaticAssert;
+  }
+
+  // Returns true if opcode for simd machine operator.
+  static bool IsSimdMachineOpcode(Value value) {
+    return kF64x2Splat <= value && value <= kStoreLane;
+  }
+
+  // Returns true if opcode for non-simd machine operator.
+  static bool IsNonSimdMachineOpcode(Value value) {
+    return kWord32Clz <= value && value <= kTraceInstruction;
+  }
+
+  // Returns true if opcode for machine operator.
+  static bool IsMachineOpcode(Value value) {
+    return IsSimdMachineOpcode(value) || IsNonSimdMachineOpcode(value);
   }
 
   // Returns true if opcode for control operator.

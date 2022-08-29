@@ -857,6 +857,15 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     return jsgraph()->graph()->NewNode(
         jsgraph()->common()->DeadValue(MachineRepresentation::kWord32), node);
   } else if (output_rep == MachineRepresentation::kBit) {
+    if (IrOpcode::IsMachineOpcode(use_node->opcode()) ||
+        (use_node->opcode() == IrOpcode::kBranch &&
+         BranchParametersOf(use_node->op()).semantics() ==
+             BranchSemantics::kMachine)) {
+      // We allow the early construction of machine branches, which have machine
+      // operator inputs that cannot be typed better than Any.
+      CHECK(use_info.truncation().IsUsedAsWord32());
+      return node;
+    }
     CHECK(output_type.Is(Type::Boolean()));
     if (use_info.truncation().IsUsedAsWord32()) {
       return node;
