@@ -16,6 +16,24 @@
       "message": "I initially though this must be atomic: However, only push on succesful Mark() and in order to for an object to show up here (in a different thread), we need to go through Worklist publish which establishes a full barrier. The markbits are immutable after initially setting them.\n\nAny idea what\u0027s off?\n\nTo turn this around: Doesn\u0027t racing here mean we have an unmarked object on the worklist in first place?",
       "revId": "5c75b3f5890a2ea515a362c978c06817db3bbb17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72168f47_fa7b563a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-08-29T12:27:48Z",
+      "side": 1,
+      "message": "As discussed offline, this is a simple race between a CAS with failed path and non-atomic load.",
+      "parentUuid": "6f255ac3_3a0710e1",
+      "revId": "5c75b3f5890a2ea515a362c978c06817db3bbb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
