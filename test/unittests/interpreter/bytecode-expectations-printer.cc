@@ -198,6 +198,10 @@ void BytecodeExpectationsPrinter::PrintBytecodeOperand(
         *stream << 'U' << size_tag << '(';
         *stream << bytecode_iterator.GetFlagOperand(op_index);
         break;
+      case OperandType::kFlag16:
+        *stream << 'U' << size_tag << '(';
+        *stream << bytecode_iterator.GetWideFlagOperand(op_index);
+        break;
       case OperandType::kIdx: {
         *stream << 'U' << size_tag << '(';
         *stream << bytecode_iterator.GetIndexOperand(op_index);

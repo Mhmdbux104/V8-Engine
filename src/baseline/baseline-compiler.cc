@@ -405,6 +405,9 @@ uint32_t BaselineCompiler::Index(int operand_index) {
 uint32_t BaselineCompiler::Flag(int operand_index) {
   return iterator().GetFlagOperand(operand_index);
 }
+uint32_t BaselineCompiler::WideFlag(int operand_index) {
+  return iterator().GetWideFlagOperand(operand_index);
+}
 uint32_t BaselineCompiler::RegisterCount(int operand_index) {
   return iterator().GetRegisterCountOperand(operand_index);
 }
@@ -422,6 +425,9 @@ Smi BaselineCompiler::IntAsSmi(int operand_index) {
 }
 Smi BaselineCompiler::FlagAsSmi(int operand_index) {
   return Smi::FromInt(Flag(operand_index));
+}
+Smi BaselineCompiler::WideFlagAsSmi(int operand_index) {
+  return Smi::FromInt(WideFlag(operand_index));
 }
 
 MemOperand BaselineCompiler::FeedbackVector() {
@@ -1750,7 +1756,7 @@ void BaselineCompiler::VisitCreateRegExpLiteral() {
       FeedbackVector(),         // feedback vector
       IndexAsTagged(1),         // slot
       Constant<HeapObject>(0),  // pattern
-      FlagAsSmi(2));            // flags
+      WideFlagAsSmi(2));        // flags
 }
 
 void BaselineCompiler::VisitCreateArrayLiteral() {

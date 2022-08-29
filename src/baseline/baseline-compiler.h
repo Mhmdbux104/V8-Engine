@@ -90,12 +90,14 @@ class BaselineCompiler {
   int32_t Int(int operand_index);
   uint32_t Index(int operand_index);
   uint32_t Flag(int operand_index);
+  uint32_t WideFlag(int operand_index);
   uint32_t RegisterCount(int operand_index);
   TaggedIndex IndexAsTagged(int operand_index);
   TaggedIndex UintAsTagged(int operand_index);
   Smi IndexAsSmi(int operand_index);
   Smi IntAsSmi(int operand_index);
   Smi FlagAsSmi(int operand_index);
+  Smi WideFlagAsSmi(int operand_index);
 
   // Jump helpers.
   Label* NewLabel();

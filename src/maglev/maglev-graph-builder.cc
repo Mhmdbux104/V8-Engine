@@ -2160,7 +2160,7 @@ void MaglevGraphBuilder::VisitCreateRegExpLiteral() {
   // CreateRegExpLiteral <pattern_idx> <literal_idx> <flags>
   compiler::StringRef pattern = GetRefOperand<String>(0);
   FeedbackSlot slot = GetSlotOperand(1);
-  uint32_t flags = GetFlagOperand(2);
+  uint32_t flags = GetWideFlagOperand(2);
   compiler::FeedbackSource feedback_source{feedback(), slot};
   // TODO(victorgomes): Inline allocation if feedback has a RegExpLiteral.
   SetAccumulator(
