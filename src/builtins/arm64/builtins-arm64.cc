@@ -2013,6 +2013,13 @@ void Builtins::Generate_BaselineOnStackReplacement(MacroAssembler* masm) {
                      D::MaybeTargetCodeRegister());
 }
 
+void Builtins::Generate_MaglevOnStackReplacement(MacroAssembler* masm) {
+  using D = MaglevOnStackReplacementDescriptor;
+  static_assert(D::kParameterCount == 1);
+  // TODO(v8:7700): Implement when Maglev is supported on this platform.
+  __ Trap();
+}
+
 // static
 void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------

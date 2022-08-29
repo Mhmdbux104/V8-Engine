@@ -19,7 +19,7 @@
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
-#include "src/maglev/maglev-ir.h"
+#include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-regalloc-data.h"
 
 namespace v8 {
@@ -472,9 +472,19 @@ void StraightForwardRegisterAllocator::UpdateUse(
 
 void StraightForwardRegisterAllocator::UpdateUse(
     const EagerDeoptInfo& deopt_info) {
-  int index = 0;
-  UpdateUse(deopt_info.unit, &deopt_info.state, deopt_info.input_locations,
-            index);
+  deopt_info.ForEachInput(
+      [&](ValueNode* node, interpreter::Register reg, InputLocation* input) {
+        if (FLAG_trace_maglev_regalloc) {
+          printing_visitor_->os()
+              << "- using " << PrintNodeLabel(graph_labeller(), node) << "\n";
+        }
+        // We might have dropped this node without spilling it. Spill it now.
+        if (!node->has_register() && !node->is_loadable()) {
+          Spill(node);
+        }
+        input->InjectLocation(node->allocation());
+        UpdateUse(node, input);
+      });
 }
 
 void StraightForwardRegisterAllocator::UpdateUse(
@@ -491,30 +501,6 @@ void StraightForwardRegisterAllocator::UpdateUse(
               << "- using " << PrintNodeLabel(graph_labeller(), node) << "\n";
         }
         InputLocation* input = &deopt_info.input_locations[index++];
-        // We might have dropped this node without spilling it. Spill it now.
-        if (!node->has_register() && !node->is_loadable()) {
-          Spill(node);
-        }
-        input->InjectLocation(node->allocation());
-        UpdateUse(node, input);
-      });
-}
-
-void StraightForwardRegisterAllocator::UpdateUse(
-    const MaglevCompilationUnit& unit,
-    const CheckpointedInterpreterState* state, InputLocation* input_locations,
-    int& index) {
-  if (state->parent) {
-    UpdateUse(*unit.caller(), state->parent, input_locations, index);
-  }
-  const CompactInterpreterFrameState* checkpoint_state = state->register_frame;
-  checkpoint_state->ForEachValue(
-      unit, [&](ValueNode* node, interpreter::Register reg) {
-        if (FLAG_trace_maglev_regalloc) {
-          printing_visitor_->os()
-              << "- using " << PrintNodeLabel(graph_labeller(), node) << "\n";
-        }
-        InputLocation* input = &input_locations[index++];
         // We might have dropped this node without spilling it. Spill it now.
         if (!node->has_register() && !node->is_loadable()) {
           Spill(node);

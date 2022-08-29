@@ -195,6 +195,9 @@ namespace internal {
   ASM(BaselineOrInterpreterEnterAtNextBytecode, Void)                          \
   ASM(InterpreterOnStackReplacement_ToBaseline, Void)                          \
                                                                                \
+  /* Maglev Compiler */                                                        \
+  ASM(MaglevOnStackReplacement, MaglevOnStackReplacement)                      \
+                                                                               \
   /* Code life-cycle */                                                        \
   TFC(CompileLazy, JSTrampoline)                                               \
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
