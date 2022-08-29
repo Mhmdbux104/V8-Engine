@@ -914,10 +914,13 @@ MaybeHandle<WasmMemoryObject> WasmMemoryObject::New(
 
   if (!backing_store) return {};
 
+  auto is_resizable = FLAG_wasm_rab_integration ? ResizableFlag::kResizable
+                                                : ResizableFlag::kNotResizable;
   Handle<JSArrayBuffer> buffer =
       (shared == SharedFlag::kShared)
           ? isolate->factory()->NewJSSharedArrayBuffer(std::move(backing_store))
-          : isolate->factory()->NewJSArrayBuffer(std::move(backing_store));
+          : isolate->factory()->NewJSArrayBuffer(std::move(backing_store),
+                                                 is_resizable);
 
   return New(isolate, buffer, maximum);
 }
@@ -1022,8 +1025,11 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   if (result_inplace.has_value()) {
     // Detach old and create a new one with the grown backing store.
     old_buffer->Detach(true);
-    Handle<JSArrayBuffer> new_buffer =
-        isolate->factory()->NewJSArrayBuffer(std::move(backing_store));
+    auto is_resizable = FLAG_wasm_rab_integration
+                            ? ResizableFlag::kResizable
+                            : ResizableFlag::kNotResizable;
+    Handle<JSArrayBuffer> new_buffer = isolate->factory()->NewJSArrayBuffer(
+        std::move(backing_store), is_resizable);
     memory_object->update_instances(isolate, new_buffer);
     // For debugging purposes we memorize a link from the JSArrayBuffer
     // to it's owning WasmMemoryObject instance.
@@ -1062,8 +1068,10 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
 
   // Detach old and create a new one with the new backing store.
   old_buffer->Detach(true);
-  Handle<JSArrayBuffer> new_buffer =
-      isolate->factory()->NewJSArrayBuffer(std::move(new_backing_store));
+  auto is_resizable = FLAG_wasm_rab_integration ? ResizableFlag::kResizable
+                                                : ResizableFlag::kNotResizable;
+  Handle<JSArrayBuffer> new_buffer = isolate->factory()->NewJSArrayBuffer(
+      std::move(new_backing_store), is_resizable);
   memory_object->update_instances(isolate, new_buffer);
   // For debugging purposes we memorize a link from the JSArrayBuffer
   // to it's owning WasmMemoryObject instance.
@@ -1107,9 +1115,13 @@ MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
 
     Handle<JSArrayBuffer> untagged_buffer;
     if (!maybe_untagged_buffer.ToHandle(&untagged_buffer)) {
+      auto is_resizable = FLAG_wasm_rab_integration
+                              ? ResizableFlag::kResizable
+                              : ResizableFlag::kNotResizable;
       MaybeHandle<JSArrayBuffer> result =
           isolate->factory()->NewJSArrayBufferAndBackingStore(
-              offset + type_size, InitializedFlag::kZeroInitialized);
+              offset + type_size, InitializedFlag::kZeroInitialized,
+              is_resizable);
 
       if (!result.ToHandle(&untagged_buffer)) return {};
     }

@@ -591,9 +591,12 @@ Handle<JSArray> GetCustomSections(Isolate* isolate,
 
     // Make a copy of the payload data in the section.
     size_t size = section.payload.length();
+    auto is_resizable = FLAG_wasm_rab_integration
+                            ? ResizableFlag::kResizable
+                            : ResizableFlag::kNotResizable;
     MaybeHandle<JSArrayBuffer> result =
         isolate->factory()->NewJSArrayBufferAndBackingStore(
-            size, InitializedFlag::kUninitialized);
+            size, InitializedFlag::kUninitialized, is_resizable);
     Handle<JSArrayBuffer> array_buffer;
     if (!result.ToHandle(&array_buffer)) {
       thrower->RangeError("out of memory allocating custom section data");

@@ -20,9 +20,12 @@ TEST(Run_WasmModule_Buffer_Externalized_Detach) {
     // https://bugs.chromium.org/p/chromium/issues/detail?id=731046
     Isolate* isolate = CcTest::InitIsolateOnce();
     HandleScope scope(isolate);
+    auto is_resizable = FLAG_wasm_rab_integration
+                            ? ResizableFlag::kResizable
+                            : ResizableFlag::kNotResizable;
     MaybeHandle<JSArrayBuffer> result =
         isolate->factory()->NewJSArrayBufferAndBackingStore(
-            kWasmPageSize, InitializedFlag::kZeroInitialized);
+            kWasmPageSize, InitializedFlag::kZeroInitialized, is_resizable);
     Handle<JSArrayBuffer> buffer = result.ToHandleChecked();
 
     // Embedder requests contents.
