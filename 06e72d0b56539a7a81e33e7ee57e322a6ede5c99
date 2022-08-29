@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa45688_a893a296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-29T15:16:08Z",
+      "side": 1,
+      "message": "PTAL! That\u0027s the same behaviour in Chrome.",
+      "revId": "06e72d0b56539a7a81e33e7ee57e322a6ede5c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
