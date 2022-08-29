@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299b7d21_8243bd42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-29T16:05:11Z",
+      "side": 1,
+      "message": "Hi! Oh interesting, thank\u0027s for letting me know!\nIs this only happening on a specific platform? If so, I think the best fix would just be to turn the `kBlockSize` into something like\n```\n#if PLATFORM_X\n// Platform X uses 64KB pages, and this must be a multiple of the page size.\nstatic constexpr size_t kBlockSize \u003d 64 * KB;\n#else\nstatic constexpr size_t kBlockSize \u003d 16 * KB;\n#endif\n```\nWould that work?\nWe could also make the block size a variable, but a fair amount of code relies on the block size, so keeping it a compile-time constant would be preferable.",
+      "parentUuid": "e1a7cd3f_0d41be62",
+      "revId": "76d7448925720510dde106da724370bce87d49fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b2ecc0_8ccb569d",
