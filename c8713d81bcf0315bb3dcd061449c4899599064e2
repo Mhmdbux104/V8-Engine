@@ -69,6 +69,40 @@
       "parentUuid": "9f23181d_fcbe74e9",
       "revId": "c8713d81bcf0315bb3dcd061449c4899599064e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5a2b07_ed37609c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T12:31:47Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "c8713d81bcf0315bb3dcd061449c4899599064e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72156db1_17707681",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-29T12:31:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also be reported as OOM?",
+      "revId": "c8713d81bcf0315bb3dcd061449c4899599064e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
