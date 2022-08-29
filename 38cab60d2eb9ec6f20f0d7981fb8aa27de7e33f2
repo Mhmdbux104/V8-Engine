@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1a3324_29cb99e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-29T15:36:56Z",
+      "side": 1,
+      "message": "PTAL! Jakob as the Wasm expert! :)",
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
