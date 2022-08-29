@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef219d1a_639fc6f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-29T15:39:05Z",
+      "side": 1,
+      "message": "Typing fixed, PTAL (had to touch a new file -\u003e CR+1 vote was dropped).",
+      "revId": "15d8a12847deceb9565b5a6a0d716ddee2a03bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
