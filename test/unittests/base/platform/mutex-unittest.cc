@@ -4,6 +4,14 @@
 
 #include "src/base/platform/mutex.h"
 
+#include <chrono>              // NOLINT(build/c++11)
+#include <condition_variable>  // NOLINT(build/c++11)
+#include <cstdlib>
+#include <mutex>  // NOLINT(build/c++11)
+#include <queue>
+#include <thread>  // NOLINT(build/c++11)
+
+#include "src/base/utils/random-number-generator.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
@@ -85,6 +93,141 @@ TEST(Mutex, MultipleRecursiveMutexes) {
   recursive_mutex1.Unlock();
   recursive_mutex2.Unlock();
   recursive_mutex1.Unlock();
+}
+
+TEST(Mutex, SharedMutexSimple) {
+  SharedMutex mutex;
+  mutex.LockShared();
+  mutex.UnlockShared();
+  mutex.LockExclusive();
+  mutex.UnlockExclusive();
+  mutex.LockShared();
+  mutex.UnlockShared();
+}
+
+class SharedMutexTestWorker {
+ public:
+  explicit SharedMutexTestWorker(SharedMutex* shared_mutex) {
+    thread_ = new std::thread([=]() { WorkLoop(shared_mutex); });
+  }
+
+  enum class Action {
+    kLockShared,
+    kUnlockShared,
+    kLockExclusive,
+    kUnlockExclusive,
+    kSleep,
+    kEnd
+  };
+
+  void Do(Action what) {
+    std::lock_guard<std::mutex> lk(queue_mutex_);
+    actions_.push(what);
+    cv_.notify_one();
+  }
+
+  void End() {
+    Do(Action::kEnd);
+    thread_->join();
+  }
+
+ private:
+  static constexpr int kSleepTimeMs = 5;
+
+  void WorkLoop(SharedMutex* shared_mutex) {
+    while (true) {
+      std::unique_lock<std::mutex> lk(queue_mutex_);
+      while (actions_.empty()) {
+        cv_.wait(lk);
+      }
+      Action action = actions_.front();
+      actions_.pop();
+      // Unblock the queue before processing the action, in order to not block
+      // the queue if the action is blocked.
+      queue_mutex_.unlock();
+      switch (action) {
+        case Action::kLockShared:
+          shared_mutex->LockShared();
+          break;
+        case Action::kUnlockShared:
+          shared_mutex->UnlockShared();
+          break;
+        case Action::kLockExclusive:
+          shared_mutex->LockExclusive();
+          break;
+        case Action::kUnlockExclusive:
+          shared_mutex->UnlockExclusive();
+          break;
+        case Action::kSleep:
+          std::this_thread::sleep_for(std::chrono::milliseconds(kSleepTimeMs));
+          break;
+        case Action::kEnd:
+          return;
+      }
+    }
+  }
+
+  std::mutex queue_mutex_;
+  std::condition_variable cv_;
+  std::queue<Action> actions_;
+  std::thread* thread_;
+};
+
+TEST(Mutex, SharedMutexThreads) {
+  // A simple hand-written scenario involving 3 threads using the SharedMutex.
+  SharedMutex mutex;
+
+  SharedMutexTestWorker worker1(&mutex);
+  SharedMutexTestWorker worker2(&mutex);
+  SharedMutexTestWorker worker3(&mutex);
+
+  worker1.Do(SharedMutexTestWorker::Action::kLockShared);
+  worker2.Do(SharedMutexTestWorker::Action::kLockShared);
+  worker3.Do(SharedMutexTestWorker::Action::kLockExclusive);
+  worker3.Do(SharedMutexTestWorker::Action::kSleep);
+  worker1.Do(SharedMutexTestWorker::Action::kUnlockShared);
+  worker1.Do(SharedMutexTestWorker::Action::kLockExclusive);
+  worker2.Do(SharedMutexTestWorker::Action::kUnlockShared);
+  worker2.Do(SharedMutexTestWorker::Action::kLockShared);
+  worker2.Do(SharedMutexTestWorker::Action::kSleep);
+  worker1.Do(SharedMutexTestWorker::Action::kUnlockExclusive);
+  worker3.Do(SharedMutexTestWorker::Action::kUnlockExclusive);
+  worker2.Do(SharedMutexTestWorker::Action::kUnlockShared);
+
+  worker1.End();
+  worker2.End();
+  worker3.End();
+}
+
+TEST(Mutex, SharedMutexThreadsFuzz) {
+  SharedMutex mutex;
+
+  static constexpr int kThreadCount = 50;
+  static constexpr int kActionPerWorker = 10;
+  static constexpr int kReadToWriteRatio = 5;
+
+  SharedMutexTestWorker* workers[kThreadCount];
+  for (int i = 0; i < kThreadCount; i++) {
+    workers[i] = new SharedMutexTestWorker(&mutex);
+  }
+
+  base::RandomNumberGenerator rand_gen(::testing::FLAGS_gtest_random_seed);
+  for (int i = 0; i < kActionPerWorker; i++) {
+    for (int j = 0; j < kThreadCount; j++) {
+      if (rand_gen.NextInt() % kReadToWriteRatio == 0) {
+        workers[j]->Do(SharedMutexTestWorker::Action::kLockExclusive);
+        workers[j]->Do(SharedMutexTestWorker::Action::kSleep);
+        workers[j]->Do(SharedMutexTestWorker::Action::kUnlockExclusive);
+      } else {
+        workers[j]->Do(SharedMutexTestWorker::Action::kLockShared);
+        workers[j]->Do(SharedMutexTestWorker::Action::kSleep);
+        workers[j]->Do(SharedMutexTestWorker::Action::kUnlockShared);
+      }
+    }
+  }
+  for (int i = 0; i < kThreadCount; i++) {
+    workers[i]->End();
+  }
 }
 
 }  // namespace base
