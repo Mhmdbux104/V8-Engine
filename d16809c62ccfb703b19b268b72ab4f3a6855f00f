@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a488109_62a6a4b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-29T23:45:25Z",
+      "side": 1,
+      "message": "Bot fails look like infra issues. ",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cb4894_089d116c",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-29T23:45:25Z",
+      "side": 1,
+      "message": "I expect this as well as the assertion below to change with API changes that change the .buffer constructor to be fixed length. Adding this to test the expected behavior with the current API. I\u0027m also hoping we hear back to get some feedback about the API from the tools here: https://github.com/WebAssembly/spec/pull/1300.",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
