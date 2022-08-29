@@ -50,6 +50,16 @@ inline size_t hash_value(StackCheckKind kind) {
   return static_cast<size_t>(kind);
 }
 
+enum class CheckForMinusZeroMode : uint8_t {
+  kCheckForMinusZero,
+  kDontCheckForMinusZero,
+};
+
+size_t hash_value(CheckForMinusZeroMode);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           CheckForMinusZeroMode);
+
 // The CallFeedbackRelation provides the meaning of the call feedback for a
 // TurboFan JSCall operator
 // - kReceiver: The call target was Function.prototype.apply and its receiver
