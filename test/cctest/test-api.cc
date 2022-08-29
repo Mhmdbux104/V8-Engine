@@ -85,6 +85,10 @@
 #include "test/common/wasm/wasm-macro-gen.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/common/code-memory-access.h"
+#endif
+
 static const bool kLogThreading = false;
 
 using ::v8::Array;
@@ -13013,6 +13017,7 @@ bool ApiTestFuzzer::NextThread() {
 
 
 void ApiTestFuzzer::Run() {
+  v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   // When it is our turn...
   gate_.Wait();
   {
@@ -18531,6 +18536,7 @@ class IsolateThread : public v8::base::Thread {
       : Thread(Options("IsolateThread")), fib_limit_(fib_limit), result_(0) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     v8::Isolate::CreateParams create_params;
     create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
     v8::Isolate* isolate = v8::Isolate::New(create_params);
@@ -18610,6 +18616,7 @@ class InitDefaultIsolateThread : public v8::base::Thread {
         result_(false) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     v8::Isolate::CreateParams create_params;
     create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
     v8::Isolate* isolate = v8::Isolate::New(create_params);

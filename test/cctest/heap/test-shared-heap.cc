@@ -46,6 +46,7 @@ class SharedOldSpaceAllocationThread final : public v8::base::Thread {
         shared_(shared) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     SetupClientIsolateAndRunCallback(shared_, [](v8::Isolate* client_isolate,
                                                  Isolate* i_client_isolate) {
       HandleScope scope(i_client_isolate);
@@ -101,6 +102,7 @@ class SharedMapSpaceAllocationThread final : public v8::base::Thread {
         shared_(shared) {}
 
   void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     SetupClientIsolateAndRunCallback(
         shared_, [](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
           HandleScope scope(i_client_isolate);
@@ -229,7 +231,10 @@ class SharedFixedArrayAllocationThread final : public v8::base::Thread {
             base::Thread::Options("SharedFixedArrayAllocationThread")),
         shared_(shared) {}
 
-  void Run() override { AllocateInSharedHeap(shared_, 5); }
+  void Run() override {
+    v8::internal::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+    AllocateInSharedHeap(shared_, 5);
+  }
 
   Isolate* shared_;
 };

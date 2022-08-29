@@ -53,6 +53,7 @@ class FeedbackVectorExplorationThread final : public v8::base::Thread {
   }
 
   void Run() override {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     Isolate* isolate = heap_->isolate();
     LocalHeap local_heap(heap_, ThreadKind::kBackground, std::move(ph_));
     UnparkedScope scope(&local_heap);
