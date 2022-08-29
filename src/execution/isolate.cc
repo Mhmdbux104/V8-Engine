@@ -34,6 +34,7 @@
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/flush-instruction-cache.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
@@ -4449,8 +4450,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // Isolate initialization allocates long living objects that should be
   // pretentured to old space.
-  DCHECK_IMPLIES(heap()->new_space(), (heap()->new_space()->Size() == 0) &&
-                                          (heap()->gc_count() == 0));
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) {
+    DCHECK_IMPLIES(heap()->new_space(), (heap()->new_space()->Size() == 0) &&
+                                            (heap()->gc_count() == 0));
+  }
 
   initialized_ = true;
 

@@ -16,6 +16,7 @@
 #include "src/base/bits.h"
 #include "src/base/flags.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/base/once.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/wrappers.h"
@@ -3222,6 +3223,8 @@ namespace {
 void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
                               ClearFreedMemoryMode clear_memory_mode) {
   if (size == 0) return;
+  DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
+                 IsAligned(addr, kObjectAlignment8GbHeap));
   HeapObject filler = HeapObject::FromAddress(addr);
   ReadOnlyRoots roots(heap);
   if (size == kTaggedSize) {
@@ -3883,10 +3886,13 @@ void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
   const ClearFreedMemoryMode clear_memory_mode =
       ClearFreedMemoryMode::kDontClearFreedMemory;
 
-  const Address filler = object.address() + new_size;
-  const int filler_size = old_size - new_size;
-  CreateFillerObjectAtRaw(filler, filler_size, clear_memory_mode,
-                          clear_recorded_slots, verify_no_slots_recorded);
+  const Address filler = OBJECT_POINTER_ALIGN(object.address() + new_size);
+  const int filler_size =
+      OBJECT_POINTER_ALIGN(old_size) - OBJECT_POINTER_ALIGN(new_size);
+  if (filler_size > 0) {
+    CreateFillerObjectAtRaw(filler, filler_size, clear_memory_mode,
+                            clear_recorded_slots, verify_no_slots_recorded);
+  }
 }
 
 void Heap::UpdateInvalidatedObjectSize(HeapObject object, int new_size) {
