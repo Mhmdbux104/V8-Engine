@@ -36,6 +36,10 @@ class RegisterTransferWriter final
     builder_->OutputMovRaw(input, output);
   }
 
+  void PatchOperand(std::vector<size_t>& list) override {
+    builder_->bytecode_array_writer()->PatchOperand(list);
+  }
+
  private:
   BytecodeArrayBuilder* builder_;
 };
@@ -168,7 +172,11 @@ void BytecodeArrayBuilder::AttachOrEmitDeferredSourceInfo(BytecodeNode* node) {
 
 void BytecodeArrayBuilder::Write(BytecodeNode* node) {
   AttachOrEmitDeferredSourceInfo(node);
-  bytecode_array_writer_.Write(node);
+
+  if (register_optimizer_)
+    bytecode_array_writer_.Write(node, register_optimizer_);
+  else
+    bytecode_array_writer_.Write(node);
 }
 
 void BytecodeArrayBuilder::WriteJump(BytecodeNode* node, BytecodeLabel* label) {

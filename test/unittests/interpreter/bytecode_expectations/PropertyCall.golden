@@ -51,7 +51,7 @@ snippet: "
   function f(a, b) { return a.func(b + b, b); }
   f(new (function Obj() { this.func = function() { return; }})(), 1)
 "
-frame size: 3
+frame size: 2
 parameter count: 3
 bytecode array length: 18
 bytecodes: [
@@ -59,8 +59,8 @@ bytecodes: [
                 B(Star0),
                 B(Ldar), R(arg1),
   /*   35 E> */ B(Add), R(arg1), U8(2),
-                B(Star2),
-  /*   28 E> */ B(CallProperty2), R(0), R(arg0), R(2), R(arg1), U8(3),
+                B(Star1),
+  /*   28 E> */ B(CallProperty2), R(0), R(arg0), R(1), R(arg1), U8(3),
   /*   43 S> */ B(Return),
 ]
 constant pool: [
@@ -484,15 +484,15 @@ snippet: "
   function f(a) { return a.func(1).func(2).func(3); }
   f(new (function Obj() { this.func = function(a) { return this; }})())
 "
-frame size: 5
+frame size: 4
 parameter count: 2
 bytecode array length: 42
 bytecodes: [
   /*   25 S> */ B(GetNamedProperty), R(arg0), U8(0), U8(0),
                 B(Star2),
                 B(LdaSmi), I8(1),
-                B(Star4),
-  /*   25 E> */ B(CallProperty1), R(2), R(arg0), R(4), U8(2),
+                B(Star3),
+  /*   25 E> */ B(CallProperty1), R(2), R(arg0), R(3), U8(2),
                 B(Star2),
   /*   32 E> */ B(GetNamedProperty), R(2), U8(0), U8(4),
                 B(Star1),

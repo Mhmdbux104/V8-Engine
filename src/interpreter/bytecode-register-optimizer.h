@@ -35,6 +35,20 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     virtual void EmitLdar(Register input) = 0;
     virtual void EmitStar(Register output) = 0;
     virtual void EmitMov(Register input, Register output) = 0;
+    virtual void PatchOperand(std::vector<size_t>& list) = 0;
+  };
+
+  // Make it public for unit test only
+  struct PatchCandidate {
+    int reg_index;
+    size_t bytecode_offset;
+    bool initialized;  // initialized after allocation.
+
+    PatchCandidate(int index, size_t offset, bool inited) {
+      reg_index = index;
+      bytecode_offset = offset;
+      initialized = inited;
+    }
   };
 
   BytecodeRegisterOptimizer(Zone* zone,
@@ -123,6 +137,11 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   int maxiumum_register_index() const { return max_register_index_; }
 
+  void AddPatchCandidates(uint32_t operand, size_t offset);
+  void AddPatchSta(Register reg, size_t offset);
+  // For unittest only
+  ZoneVector<PatchCandidate>& patch_candidates() { return patch_candidates_; }
+
  private:
   static const uint32_t kInvalidEquivalenceId;
 
@@ -133,6 +152,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void RegisterListAllocateEvent(RegisterList reg_list) override;
   void RegisterListFreeEvent(RegisterList reg) override;
   void RegisterFreeEvent(Register reg) override;
+
+  void PatchForElidedRegister(RegisterInfo* info);
 
   // Update internal state for register transfer from |input| to |output|
   void RegisterTransfer(RegisterInfo* input, RegisterInfo* output);
@@ -148,6 +169,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
                            RegisterInfo* non_set_member);
 
   void PushToRegistersNeedingFlush(RegisterInfo* reg);
+  void ReplaceEquivalenceSet(RegisterInfo* from, RegisterInfo* to);
+
   // Methods for finding and creating metadata for each register.
   RegisterInfo* GetRegisterInfo(Register reg) {
     size_t index = GetRegisterInfoTableIndex(reg);
@@ -208,6 +231,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   int register_info_table_offset_;
 
   ZoneDeque<RegisterInfo*> registers_needing_flushed_;
+
+  ZoneVector<PatchCandidate> patch_candidates_;
 
   // Counter for equivalence sets identifiers.
   uint32_t equivalence_id_;

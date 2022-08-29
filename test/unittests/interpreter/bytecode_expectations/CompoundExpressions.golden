@@ -72,17 +72,17 @@ handlers: [
 snippet: "
   var a = { 1: 2 }; a[1] ^= 2;
 "
-frame size: 3
+frame size: 2
 parameter count: 1
 bytecode array length: 20
 bytecodes: [
   /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(0), U8(41),
                 B(Star0),
   /*   52 S> */ B(LdaSmi), I8(1),
-                B(Star2),
+                B(Star1),
                 B(GetKeyedProperty), R(0), U8(1),
                 B(BitwiseXorSmi), I8(2), U8(3),
-  /*   57 E> */ B(SetKeyedProperty), R(0), R(2), U8(4),
+  /*   57 E> */ B(SetKeyedProperty), R(0), R(1), U8(4),
                 B(LdaUndefined),
   /*   63 S> */ B(Return),
 ]

@@ -42,6 +42,17 @@ class BytecodeRegisterOptimizerTest
   void EmitMov(Register input, Register output) override {
     output_.push_back({Bytecode::kMov, input, output});
   }
+  void PatchOperand(std::vector<size_t>& list) override {
+    for (auto offset : list) {
+      if (output_[offset].input.is_valid()) {
+        int index = output_[offset].input.index();
+        output_[offset].input = Register(index - 1);
+      } else if (output_[offset].output.is_valid()) {
+        int index = output_[offset].output.index();
+        output_[offset].output = Register(index - 1);
+      }
+    }
+  }
 
   BytecodeRegisterAllocator* allocator() { return register_allocator_; }
   BytecodeRegisterOptimizer* optimizer() { return register_optimizer_; }
@@ -216,6 +227,36 @@ TEST_F(BytecodeRegisterOptimizerTest, RangeOfTemporariesMaterializedForInput) {
   CHECK_EQ(output()->at(1).bytecode, Bytecode::kMov);
   CHECK_EQ(output()->at(1).input.index(), parameter.index());
   CHECK_EQ(output()->at(1).output.index(), temp1.index());
+}
+
+TEST_F(BytecodeRegisterOptimizerTest, PatchOperandForElideRegister) {
+  Initialize(2, 0);
+  Register parameter = Register::FromParameterIndex(1);
+  Register temp0 = NewTemporary();
+  optimizer()->DoLdar(parameter);
+  optimizer()->DoStar(temp0);
+  CHECK_EQ(write_count(), 0u);
+
+  optimizer()
+      ->PrepareForBytecode<Bytecode::kGetNamedProperty,
+                           ImplicitRegisterUse::kWriteAccumulator>();
+
+  Register reg = optimizer()->GetInputRegister(temp0);
+  CHECK_EQ(reg.index(), parameter.index());
+
+  Register temp1 = NewTemporary();
+  optimizer()->DoStar(temp1);
+
+  optimizer()
+      ->PrepareForBytecode<Bytecode::kGetNamedProperty,
+                           ImplicitRegisterUse::kWriteAccumulator>();
+
+  optimizer()->patch_candidates().emplace_back(temp1.index(), 0, true);
+  ReleaseTemporaries(temp0);
+
+  CHECK_EQ(write_count(), 1u);
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp0.index());
 }
 
 }  // namespace interpreter

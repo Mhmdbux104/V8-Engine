@@ -19,7 +19,7 @@ snippet: "
   var test = A;
   new test;
 "
-frame size: 4
+frame size: 3
 parameter count: 1
 bytecode array length: 28
 bytecodes: [
@@ -29,10 +29,10 @@ bytecodes: [
                 B(CallProperty0), R(1), R(this), U8(2),
                 B(Mov), R(this), R(0),
   /*   44 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
-                B(Star3),
+                B(Star2),
                 B(LdaImmutableCurrentContextSlot), U8(3),
   /*   59 E> */ B(GetKeyedProperty), R(this), U8(4),
-  /*   52 E> */ B(SetKeyedProperty), R(this), R(3), U8(6),
+  /*   52 E> */ B(SetKeyedProperty), R(this), R(2), U8(6),
                 B(LdaUndefined),
   /*   65 S> */ B(Return),
 ]
@@ -58,7 +58,7 @@ snippet: "
   var test = B;
   new test;
 "
-frame size: 4
+frame size: 3
 parameter count: 1
 bytecode array length: 28
 bytecodes: [
@@ -68,10 +68,10 @@ bytecodes: [
                 B(CallProperty0), R(1), R(this), U8(2),
                 B(Mov), R(this), R(0),
   /*   44 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
-                B(Star3),
+                B(Star2),
                 B(LdaImmutableCurrentContextSlot), U8(3),
   /*   59 E> */ B(GetKeyedProperty), R(this), U8(4),
-  /*   52 E> */ B(SetKeyedProperty), R(this), R(3), U8(6),
+  /*   52 E> */ B(SetKeyedProperty), R(this), R(2), U8(6),
                 B(LdaUndefined),
   /*   65 S> */ B(Return),
 ]

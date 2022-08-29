@@ -53,14 +53,14 @@ snippet: "
   function f(a) { a[100] = \"val\"; }
   f({100 : \"test\"})
 "
-frame size: 2
+frame size: 1
 parameter count: 2
 bytecode array length: 11
 bytecodes: [
   /*   16 S> */ B(LdaSmi), I8(100),
-                B(Star1),
+                B(Star0),
                 B(LdaConstant), U8(0),
-  /*   23 E> */ B(SetKeyedProperty), R(arg0), R(1), U8(0),
+  /*   23 E> */ B(SetKeyedProperty), R(arg0), R(0), U8(0),
                 B(LdaUndefined),
   /*   32 S> */ B(Return),
 ]

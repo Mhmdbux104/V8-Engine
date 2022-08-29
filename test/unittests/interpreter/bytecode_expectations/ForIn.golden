@@ -188,7 +188,7 @@ snippet: "
   var x = [ 10, 11, 12 ] ;
   for (x[0] in [1,2,3]) { return x[3]; }
 "
-frame size: 9
+frame size: 8
 parameter count: 1
 bytecode array length: 56
 bytecodes: [
@@ -207,9 +207,9 @@ bytecodes: [
                 B(JumpIfUndefined), U8(17),
                 B(Star6),
                 B(LdaZero),
-                B(Star8),
+                B(Star7),
                 B(Ldar), R(6),
-  /*   65 E> */ B(SetKeyedProperty), R(0), R(8), U8(3),
+  /*   65 E> */ B(SetKeyedProperty), R(0), R(7), U8(3),
   /*   83 S> */ B(LdaSmi), I8(3),
   /*   91 E> */ B(GetKeyedProperty), R(0), U8(5),
   /*   95 S> */ B(Return),

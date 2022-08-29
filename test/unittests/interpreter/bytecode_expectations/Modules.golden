@@ -449,7 +449,7 @@ snippet: "
   import * as foo from \"bar\"
   foo.f(foo, foo.x);
 "
-frame size: 7
+frame size: 5
 parameter count: 1
 bytecode array length: 67
 bytecodes: [
@@ -475,8 +475,8 @@ bytecodes: [
   /*   31 S> */ B(GetNamedProperty), R(1), U8(3), U8(0),
                 B(Star3),
   /*   42 E> */ B(GetNamedProperty), R(1), U8(4), U8(2),
-                B(Star6),
-  /*   31 E> */ B(CallProperty2), R(3), R(1), R(1), R(6), U8(4),
+                B(Star4),
+  /*   31 E> */ B(CallProperty2), R(3), R(1), R(1), R(4), U8(4),
                 B(Star2),
   /*   46 S> */ B(Return),
 ]

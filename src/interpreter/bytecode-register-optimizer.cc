@@ -23,6 +23,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         allocated_(allocated),
         needs_flush_(false),
         var_in_reg_(nullptr),
+        initialized_(false),
+        prev_max_register_index_(-1),
         next_(this),
         prev_(this) {}
   RegisterInfo(const RegisterInfo&) = delete;
@@ -31,6 +33,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   void AddToEquivalenceSetOf(RegisterInfo* info);
   void MoveToNewEquivalenceSet(uint32_t equivalence_id, bool materialized,
                                Variable* var = nullptr);
+  void ReplaceEquivalenceSet(RegisterInfo* info);
   bool IsOnlyMemberOfEquivalenceSet() const;
   bool IsOnlyMaterializedMemberOfEquivalenceSet() const;
   bool IsInSameEquivalenceSet(RegisterInfo* info) const;
@@ -81,6 +84,20 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   Variable* var_in_reg() const { return var_in_reg_; }
   void set_var_in_reg(Variable* var) { var_in_reg_ = var; }
 
+  // It is possible that register maybe reused using its old materialized value
+  // after allocation. Use the initialize status to indicates whether the
+  // register value is reset.
+  bool initialized() const { return initialized_; }
+  void set_initialized(bool initialized) { initialized_ = initialized; }
+  void set_bytecode_offset_start(size_t index) {
+    bytecode_offset_start_ = index;
+  }
+  size_t bytecode_start_offset() const { return bytecode_offset_start_; }
+  int prev_max_register_index() { return prev_max_register_index_; }
+  void set_prev_max_register_index(int index) {
+    prev_max_register_index_ = index;
+  }
+
  private:
   Register register_;
   uint32_t equivalence_id_;
@@ -88,6 +105,9 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   bool allocated_;
   bool needs_flush_;
   Variable* var_in_reg_;
+  size_t bytecode_offset_start_;
+  bool initialized_;
+  int prev_max_register_index_;
 
   // Equivalence set pointers.
   RegisterInfo* next_;
@@ -118,6 +138,25 @@ void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
   equivalence_id_ = equivalence_id;
   materialized_ = materialized;
   var_in_reg_ = var;
+}
+
+void BytecodeRegisterOptimizer::RegisterInfo::ReplaceEquivalenceSet(
+    RegisterInfo* from) {
+  DCHECK(this->IsOnlyMemberOfEquivalenceSet());
+  next_ = (from->next_ != from) ? from->next_ : this;
+  prev_ = (from->prev_ != from) ? from->prev_ : this;
+  next_->prev_ = this;
+  prev_->next_ = this;
+  equivalence_id_ = from->equivalence_id_;
+  materialized_ = from->materialized_;
+  from->next_ = from;
+  from->prev_ = from;
+}
+
+void BytecodeRegisterOptimizer::ReplaceEquivalenceSet(RegisterInfo* from,
+                                                      RegisterInfo* to) {
+  to->ReplaceEquivalenceSet(from);
+  if (from->needs_flush()) PushToRegistersNeedingFlush(to);
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::IsOnlyMemberOfEquivalenceSet()
@@ -249,6 +288,7 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
       max_register_index_(fixed_registers_count - 1),
       register_info_table_(zone),
       registers_needing_flushed_(zone),
+      patch_candidates_(zone),
       equivalence_id_(0),
       bytecode_writer_(bytecode_writer),
       flush_required_(false),
@@ -329,7 +369,7 @@ void BytecodeRegisterOptimizer::Flush() {
         equivalent->set_needs_flush(false);
       }
     } else {
-      // Equivalernce class containing only unallocated registers.
+      // Equivalence class containing only unallocated registers.
       DCHECK_NULL(reg_info->GetAllocatedEquivalent());
       reg_info->MoveToNewEquivalenceSet(NextEquivalenceId(), false);
     }
@@ -425,6 +465,8 @@ void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
   // Add |output_info| to new equivalence set.
   if (!in_same_equivalence_set) {
     AddToEquivalenceSet(input_info, output_info);
+    if (!output_is_observable && output_info != accumulator_info_)
+      output_info->set_initialized(true);
   }
 
   if (output_is_observable) {
@@ -450,6 +492,7 @@ void BytecodeRegisterOptimizer::PrepareOutputRegister(Register reg) {
   reg_info->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
   max_register_index_ =
       std::max(max_register_index_, reg_info->register_value().index());
+  if (RegisterIsTemporary(reg)) reg_info->set_initialized(true);
 }
 
 void BytecodeRegisterOptimizer::PrepareOutputRegisterList(
@@ -506,9 +549,14 @@ void BytecodeRegisterOptimizer::GrowRegisterMap(Register reg) {
 
 void BytecodeRegisterOptimizer::AllocateRegister(RegisterInfo* info) {
   info->set_allocated(true);
+
   if (!info->materialized()) {
     info->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+    info->set_initialized(true);
   }
+
+  info->set_prev_max_register_index(max_register_index_);
+  info->set_bytecode_offset_start(patch_candidates_.size());
 }
 
 void BytecodeRegisterOptimizer::RegisterAllocateEvent(Register reg) {
@@ -528,13 +576,92 @@ void BytecodeRegisterOptimizer::RegisterListAllocateEvent(
 
 void BytecodeRegisterOptimizer::RegisterListFreeEvent(RegisterList reg_list) {
   int first_index = reg_list.first_register().index();
-  for (int i = 0; i < reg_list.register_count(); i++) {
-    GetRegisterInfo(Register(first_index + i))->set_allocated(false);
+  for (int i = reg_list.register_count() - 1; i >= 0; i--) {
+    RegisterFreeEvent(Register(first_index + i));
   }
 }
 
 void BytecodeRegisterOptimizer::RegisterFreeEvent(Register reg) {
-  GetRegisterInfo(reg)->set_allocated(false);
+  RegisterInfo* info = GetRegisterInfo(reg);
+  info->set_allocated(false);
+  PatchForElidedRegister(info);
+  info->set_initialized(false);
+
+  if (reg == temporary_base_) patch_candidates_.clear();
+}
+
+void BytecodeRegisterOptimizer::AddPatchCandidates(uint32_t operand,
+                                                   size_t offset) {
+  Register reg = Register::FromOperand(static_cast<int32_t>(operand));
+  if (reg.index() != 0 && RegisterIsTemporary(reg)) {
+    RegisterInfo* info = GetRegisterInfo(reg);
+    patch_candidates_.emplace_back(reg.index(), offset, info->initialized());
+  }
+}
+
+void BytecodeRegisterOptimizer::AddPatchSta(Register reg, size_t offset) {
+  if (RegisterIsTemporary(reg)) {
+    RegisterInfo* info = GetRegisterInfo(reg);
+    patch_candidates_.emplace_back(reg.index(), offset, info->initialized());
+  }
+}
+
+void BytecodeRegisterOptimizer::PatchForElidedRegister(RegisterInfo* info) {
+  DCHECK(!info->allocated());
+  if (!info->materialized()) {
+    std::unordered_set<int> initialized_registers;
+    std::vector<size_t> registers_patch_loc;
+    std::vector<size_t> candidates_indices;
+    int new_max_register_index = 0;
+
+    for (size_t i = info->bytecode_start_offset(); i < patch_candidates_.size();
+         i++) {
+      int reg = patch_candidates_[i].reg_index;
+      if (reg == info->register_value().index()) return;
+      if (reg < info->register_value().index()) continue;
+
+      if (initialized_registers.find(reg) == initialized_registers.end() &&
+          patch_candidates_[i].initialized) {
+        initialized_registers.insert(reg);
+      }
+
+      if (initialized_registers.find(reg) != initialized_registers.end()) {
+        registers_patch_loc.push_back(patch_candidates_[i].bytecode_offset);
+        candidates_indices.push_back(i);
+      } else {
+        // We need to make sure reg is not used before initialized to new
+        // equivalence set. We may skip patch whenever encounter non-initialized
+        // register
+        return;
+      }
+
+      new_max_register_index = std::max(new_max_register_index, reg);
+    }
+    if (registers_patch_loc.empty()) return;
+
+    // Patch code
+    bytecode_writer_->PatchOperand(registers_patch_loc);
+    for (auto id : candidates_indices) patch_candidates_[id].reg_index--;
+
+    // Update equ set if needed
+    auto id = NextEquivalenceId();
+    info->MoveToNewEquivalenceSet(id, false);
+
+    // Update equivalent set after patch
+    RegisterInfo* prev_info = info;
+    for (int i = info->register_value().index() + 1;
+         i <= new_max_register_index; i++) {
+      RegisterInfo* reg_info = GetRegisterInfo(Register(i));
+      if (initialized_registers.find(i) == initialized_registers.end())
+        continue;
+      ReplaceEquivalenceSet(reg_info, prev_info);
+      prev_info = reg_info;
+    }
+    prev_info->MoveToNewEquivalenceSet(id, false);
+
+    max_register_index_ =
+        std::max(new_max_register_index - 1, info->prev_max_register_index());
+  }
 }
 
 }  // namespace interpreter

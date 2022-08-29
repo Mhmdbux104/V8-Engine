@@ -111,7 +111,6 @@ class V8_EXPORT_PRIVATE BytecodeNode final {
     return operands_[i];
   }
   const uint32_t* operands() const { return operands_; }
-
   void update_operand0(uint32_t operand0) { SetOperand(0, operand0); }
 
   int operand_count() const { return operand_count_; }

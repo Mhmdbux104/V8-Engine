@@ -91,7 +91,7 @@ handlers: [
 snippet: "
   var a = { val: 1 }; return a.val++;
 "
-frame size: 4
+frame size: 3
 parameter count: 1
 bytecode array length: 22
 bytecodes: [
@@ -99,11 +99,11 @@ bytecodes: [
                 B(Star0),
   /*   54 S> */ B(GetNamedProperty), R(0), U8(1), U8(1),
                 B(ToNumeric), U8(3),
-                B(Star2),
+                B(Star1),
                 B(Inc), U8(3),
-                B(Star3),
+                B(Star2),
   /*   66 E> */ B(SetNamedProperty), R(0), U8(1), U8(4),
-                B(Ldar), R(2),
+                B(Ldar), R(1),
   /*   69 S> */ B(Return),
 ]
 constant pool: [
@@ -117,7 +117,7 @@ handlers: [
 snippet: "
   var a = { val: 1 }; return --a.val;
 "
-frame size: 3
+frame size: 2
 parameter count: 1
 bytecode array length: 19
 bytecodes: [
@@ -125,9 +125,9 @@ bytecodes: [
                 B(Star0),
   /*   54 S> */ B(GetNamedProperty), R(0), U8(1), U8(1),
                 B(Dec), U8(3),
-                B(Star2),
+                B(Star1),
   /*   65 E> */ B(SetNamedProperty), R(0), U8(1), U8(4),
-                B(Ldar), R(2),
+                B(Ldar), R(1),
   /*   69 S> */ B(Return),
 ]
 constant pool: [
@@ -141,7 +141,7 @@ handlers: [
 snippet: "
   var name = 'var'; var a = { val: 1 }; return a[name]--;
 "
-frame size: 6
+frame size: 4
 parameter count: 1
 bytecode array length: 26
 bytecodes: [
@@ -152,11 +152,11 @@ bytecodes: [
   /*   72 S> */ B(Ldar), R(0),
   /*   81 E> */ B(GetKeyedProperty), R(1), U8(1),
                 B(ToNumeric), U8(3),
-                B(Star4),
+                B(Star2),
                 B(Dec), U8(3),
-                B(Star5),
+                B(Star3),
   /*   86 E> */ B(SetKeyedProperty), R(1), R(0), U8(4),
-                B(Ldar), R(4),
+                B(Ldar), R(2),
   /*   89 S> */ B(Return),
 ]
 constant pool: [
@@ -170,7 +170,7 @@ handlers: [
 snippet: "
   var name = 'var'; var a = { val: 1 }; return ++a[name];
 "
-frame size: 5
+frame size: 3
 parameter count: 1
 bytecode array length: 23
 bytecodes: [
@@ -181,9 +181,9 @@ bytecodes: [
   /*   72 S> */ B(Ldar), R(0),
   /*   83 E> */ B(GetKeyedProperty), R(1), U8(1),
                 B(Inc), U8(3),
-                B(Star4),
+                B(Star2),
   /*   87 E> */ B(SetKeyedProperty), R(1), R(0), U8(4),
-                B(Ldar), R(4),
+                B(Ldar), R(2),
   /*   89 S> */ B(Return),
 ]
 constant pool: [
@@ -252,7 +252,7 @@ handlers: [
 snippet: "
   var idx = 1; var a = [1, 2]; return a[idx++] = 2;
 "
-frame size: 5
+frame size: 4
 parameter count: 1
 bytecode array length: 26
 bytecodes: [
@@ -262,13 +262,13 @@ bytecodes: [
                 B(Star1),
   /*   63 S> */ B(Ldar), R(0),
                 B(ToNumeric), U8(1),
-                B(Star3),
+                B(Star2),
                 B(Inc), U8(1),
                 B(Star0),
                 B(LdaSmi), I8(2),
-                B(Star4),
-  /*   79 E> */ B(SetKeyedProperty), R(1), R(3), U8(2),
-                B(Ldar), R(4),
+                B(Star3),
+  /*   79 E> */ B(SetKeyedProperty), R(1), R(2), U8(2),
+                B(Ldar), R(3),
   /*   83 S> */ B(Return),
 ]
 constant pool: [

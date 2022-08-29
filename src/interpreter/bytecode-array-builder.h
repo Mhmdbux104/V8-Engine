@@ -578,6 +578,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
   Zone* zone() const { return zone_; }
 
+  BytecodeArrayWriter* bytecode_array_writer() {
+    return &bytecode_array_writer_;
+  }
+
  private:
   friend class BytecodeRegisterAllocator;
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use,
@@ -629,9 +633,6 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use>
   void PrepareToOutputBytecode();
 
-  BytecodeArrayWriter* bytecode_array_writer() {
-    return &bytecode_array_writer_;
-  }
   ConstantArrayBuilder* constant_array_builder() {
     return &constant_array_builder_;
   }
