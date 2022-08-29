@@ -39,6 +39,30 @@
       },
       "revId": "5979914bda73e5208d542c270c718f35d911af7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77db89ee_9462cb34",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-29T08:03:50Z",
+      "side": 1,
+      "message": "I am currently working on that CL - I didn\u0027t want to change this in this CL to make the review and landing simpler.",
+      "parentUuid": "0cedc205_d77cc677",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "5979914bda73e5208d542c270c718f35d911af7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
