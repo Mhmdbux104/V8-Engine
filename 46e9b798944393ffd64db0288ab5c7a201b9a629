@@ -56,6 +56,30 @@
       },
       "revId": "46e9b798944393ffd64db0288ab5c7a201b9a629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1e1dd9_a6d83938",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-08-29T11:32:26Z",
+      "side": 1,
+      "message": "oh wait, it should definitely be https://\nIt somehow works here: https://v8.dev/tools/versions\nso maybe we\u0027re good?",
+      "parentUuid": "6cf695ff_7c6392da",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "46e9b798944393ffd64db0288ab5c7a201b9a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
