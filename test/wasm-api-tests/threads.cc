@@ -4,6 +4,10 @@
 
 #include "test/wasm-api-tests/wasm-api-test.h"
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/common/code-memory-access.h"
+#endif
+
 #include <mutex>
 #include <thread>
 

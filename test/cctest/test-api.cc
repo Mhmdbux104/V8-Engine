@@ -85,6 +85,10 @@
 #include "test/common/wasm/wasm-macro-gen.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#include "src/common/code-memory-access.h"
+#endif
+
 static const bool kLogThreading = false;
 
 using ::v8::Array;

@@ -4106,6 +4106,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   DCHECK_EQ(create_heap_objects, startup_snapshot_data == nullptr);
   DCHECK_EQ(create_heap_objects, shared_heap_snapshot_data == nullptr);
 
+  RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   base::ElapsedTimer timer;
   if (create_heap_objects && FLAG_profile_deserialization) timer.Start();
 
@@ -4458,6 +4459,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 }
 
 void Isolate::Enter() {
+  RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   Isolate* current_isolate = nullptr;
   PerIsolateThreadData* current_data = CurrentPerIsolateThreadData();
   if (current_data != nullptr) {
