@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4559c9a_92391361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T15:04:55Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4e2ee92bf8d3e71686c6dd7ada354bc0c02f90be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fd9b08_2e9b6497",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T15:04:55Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "4e2ee92bf8d3e71686c6dd7ada354bc0c02f90be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
