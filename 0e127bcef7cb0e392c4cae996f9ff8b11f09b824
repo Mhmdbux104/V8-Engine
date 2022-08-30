@@ -16,6 +16,24 @@
       "message": "Did something change recently here? I\u0027m seeing the following message on a build without any v8 or GN changes:\n\n```\nc$ autoninja -C out/release\nninja: Entering directory `out/release\u0027\n[0/1] Regenerating ninja files\n[75357/83006] ACTION //v8:run_mksnapshot_default(//build/toolchain/linux:clang_x64)\nNo branch hints were found in log file.\nSee the description of v8_builtins_profiling_log_file in BUILD.gn\nfor instructions on how to produce hints from a profiled v8.log file\n[82917/82917] STAMP obj/gn_all.stamp\n```",
       "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34ab5e5_9d8b4e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-08-30T09:34:11Z",
+      "side": 1,
+      "message": "Hi Daniel, the PGO files (arm64.profile, x64.profile) in tools/builtins-pgo have been emptied in order to turn off PGO on the main branch. This is due to it causing CI issues, more details can be found here: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10470#c25 .\nYou can also generate your own profile data and store it in the relevant file, or change the file you take your profile data from using FLAG_turbo_profiling_input.",
+      "parentUuid": "a1dabe9c_fc9a6613",
+      "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
