@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b14e34_62dc8da0",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T12:54:33Z",
+      "side": 1,
+      "message": "I\u0027d be fine with any name, e.g. `ArrayLenTypeImm` or sth. similar.",
+      "revId": "202af50750df2ac7ebe96f27520ddd9998026ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541f26be_25bb8b5b",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T12:54:33Z",
+      "side": 1,
+      "message": "Just to make sure I didn\u0027t break anything.",
+      "range": {
+        "startLine": 836,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "202af50750df2ac7ebe96f27520ddd9998026ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
