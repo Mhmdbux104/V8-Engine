@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39e25dc_d6af7dae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T16:09:40Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the `turbo_rewrite_far_jumps` flag but I find this statement contradicting to the previous one: `... for platforms such as arm64 that do not support it.`. Why does it increase builtins size if the optimization doesn\u0027t do anything?",
+      "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
