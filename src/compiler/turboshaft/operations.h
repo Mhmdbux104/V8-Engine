@@ -262,6 +262,17 @@ std::ostream& operator<<(std::ostream& os, OpProperties opProperties);
 // `OpIndex` inputs.
 struct alignas(OpIndex) Operation {
   const Opcode opcode;
+
+  // The number of uses of this operation in the current graph.
+  // Instead of overflowing, we saturate the value if it reaches the maximum. In
+  // this case, the true number of uses is unknown.
+  // We use such a small type to save memory and because nodes with a high
+  // number of uses are rare. Additionally, we usually only care if the number
+  // of uses is 0, 1 or bigger than 1.
+  uint8_t saturated_use_count = 0;
+  static constexpr uint8_t kUnknownUseCount =
+      std::numeric_limits<uint8_t>::max();
+
   const uint16_t input_count;
 
   // The inputs are stored adjacent in memory, right behind the `Operation`
@@ -331,6 +342,8 @@ inline std::ostream& operator<<(std::ostream& os, const Operation& op) {
 inline void Print(const Operation& op) { std::cout << op << "\n"; }
 
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
+template <class Op>
+void IncrementUses(Graph* graph, Op* op);
 
 // This template knows the complete type of the operation and is plugged into
 // the inheritance hierarchy. It removes boilerplate from the concrete
