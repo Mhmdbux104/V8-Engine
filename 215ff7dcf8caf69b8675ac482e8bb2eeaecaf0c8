@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859ed15f_4cbb9278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-08-30T17:00:30Z",
+      "side": 1,
+      "message": "Hi,\n\nDo you have any views on this CL? It looks significant but it actually makes V8 in line with the default Chromium configuration, where this is already on by default. The trybots are happy, however I wonder if changing the default could have an impact in other uses of V8 (node, pdfium, ...).\n\nAdded Tobias given this mostly impacts code generation, and Igor for a second opinion. Let me know if somebody else should be reviewing this instead!\n\nThanks,\nPierre",
+      "revId": "215ff7dcf8caf69b8675ac482e8bb2eeaecaf0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
