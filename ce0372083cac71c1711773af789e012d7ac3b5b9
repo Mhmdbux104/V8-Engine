@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281b6a06_35a90eb9",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "I see you addressed this.",
+      "parentUuid": "a38490ec_71ca4fb8",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 59
+      },
+      "revId": "ce0372083cac71c1711773af789e012d7ac3b5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13f5a00_08f4541f",

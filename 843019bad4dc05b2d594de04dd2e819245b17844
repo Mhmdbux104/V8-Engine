@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671700eb_1c3b04f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "Idea for a follow-up CL: we can stress test that the tasks have the default permissions by \"resetting\" the permissions at the end of various tasks. This will simulate the situation when a task is executed in a \"fresh\" thread and allow us to catch missing calls to `RwxMemoryWriteScope::SetDefaultPermissionsForNewThread()`.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111af6bd_813996af",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "If you remove the new use of this class in the tests, then these changes are no longer necessary.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccdb5123_3a8296f0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "```\n// Code space setup require the permissions to be set to default state.\n```\n\nSince you added this here and since you modified `Isolate::Enter` the `WasmCodeManager::InitializeMemoryProtectionKeyPermissionsIfSupported()` doesn\u0027t seem necessary.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668a703f_aee400cd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "I\u0027m still not sure this modification is necessary. Is it because the permissions are still in no-access mode?\nThe main thread should already has the permissions via Isolate::Enter() and the background GC tasks should ensure that they initialize the default permissions.\nIIUC it\u0027s the `PageEvacuationJob` task who runs this code.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ac769d_e5b065ab",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "IIRC this job just unmaps the pages, it might not need the read access.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5abdb60_8df8dfe8",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "// The task accesses code pages and thus the permissions must be set to default state.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

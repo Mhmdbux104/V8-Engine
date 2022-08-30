@@ -575,6 +575,24 @@
       "message": "The mid-term plan would be to stop using this scope in favour of resetting the permissions from the threads/tasks.",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2ced90_6f422bdc",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:05:09Z",
+      "side": 1,
+      "message": "Given that you modified the `ConcurrentRecordRelocSlotThread::Run` this scope doesn\u0027t seem necessary anymore.",
+      "parentUuid": "07bb41ae_a573c6a8",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
