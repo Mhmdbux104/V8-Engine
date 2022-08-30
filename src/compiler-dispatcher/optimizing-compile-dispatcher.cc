@@ -58,6 +58,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
             dispatcher_->recompilation_delay_));
       }
 
+      RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
       dispatcher_->CompileNext(dispatcher_->NextInput(&local_isolate),
                                &local_isolate);
     }

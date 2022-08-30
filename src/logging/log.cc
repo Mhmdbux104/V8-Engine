@@ -1039,6 +1039,10 @@ class Ticker : public sampler::Sampler {
              perThreadData_->thread_id()) ||
          perThreadData_->thread_state() != nullptr))
       return;
+    {
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "For Singnal resetting PKU.");
+    }
     TickSample sample;
     sample.Init(isolate, state, TickSample::kIncludeCEntryFrame, true);
     profiler_->Insert(&sample);
