@@ -39,6 +39,30 @@
       },
       "revId": "215ff7dcf8caf69b8675ac482e8bb2eeaecaf0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb07256_d7bfa42e",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-08-30T18:48:06Z",
+      "side": 1,
+      "message": "\u003e arm (32) doesn\u0027t have this feature?\n\nIndeed, this is arm64-only.\n\n\u003e What V8 architecture is actually in use on current arm64 Android devices? Is it arm or arm64?\n\nI haven\u0027t double-checked recently, but I recall that it\u0027s a mix today where:\n- Webview is arm64\n- Android Q+ with at least 8G of RAM are arm64, otherwise 32-bit arm. (this was from M89, https://blog.chromium.org/2021/03/advanced-memory-management-and-more.html, I don\u0027t know if things have changed since then)\n  \nWhen it comes to CFI support however, only recently released phones have the feature today. However the instructions are designed in such a way as to be no-ops on previous CPUs so there\u0027s no need to ship multiple binaries on arm64.\n\n\u003e Also: I assume this has and impact on Mac M1, right? Or is this guarded by Linux or Android OS guards somewhere? Or is arm_control_flow_integrity \u003d\u003d \"none\" on the M1s?\n\nThis does not impact MacOS at the moment, it is indeed set to \"none\" there (including on Windows, Fuchsia and ChromeOS)  https://source.chromium.org/chromium/chromium/src/+/main:build/config/arm.gni;l\u003d142;drc\u003dfaf5498aa79af3a7ceb13d0626645db78a409a52\n\nI\u0027m unsure what the rollout plans may be on non-Android and non-Linux platforms, I believe this is still TBD.\n\nHope this clears things up! You may also find more information on the CFI rollout in chrome here: \n- PAC (backward edge CFI) https://docs.google.com/document/d/1mmXakwgqUXB8nHvCrk6q3Ek2kg8z9z1-rnram6Rp9Rs\n- BTI (forward edge CFI) https://docs.google.com/document/d/1qdDudJ9KP-yrn723Z41TT-vAaTVs7baE",
+      "parentUuid": "c3ed1ae4_9196ad5d",
+      "range": {
+        "startLine": 291,
+        "startChar": 25,
+        "endLine": 291,
+        "endChar": 30
+      },
+      "revId": "215ff7dcf8caf69b8675ac482e8bb2eeaecaf0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
