@@ -74,6 +74,30 @@
       },
       "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad53ef9c_a8d5eed3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-08-30T16:42:28Z",
+      "side": 1,
+      "message": "That sounds acceptable, as long as no one is already turning it off on x64 or ia32.",
+      "parentUuid": "97a7f065_691355f1",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 51
+      },
+      "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
