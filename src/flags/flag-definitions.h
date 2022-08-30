@@ -904,7 +904,12 @@ DEFINE_IMPLICATION(turbo_stress_instruction_scheduling,
 DEFINE_BOOL(turbo_store_elimination, true,
             "enable store-store elimination in TurboFan")
 DEFINE_BOOL(trace_store_elimination, false, "trace store elimination")
-DEFINE_BOOL(turbo_rewrite_far_jumps, true,
+DEFINE_BOOL(turbo_rewrite_far_jumps,
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
+            true,
+#else
+            false,
+#endif
             "rewrite far to near jumps (ia32,x64)")
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
