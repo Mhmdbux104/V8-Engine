@@ -640,6 +640,15 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
     BytecodeArray::cast(raw_obj).set_bytecode_age(0);
   }
 
+  // Make sure EphemeronHashTables have valid HeapObject keys, so we fill the
+  // elements with undefined value.
+  if (raw_obj.IsEphemeronHashTable()) {
+    EphemeronHashTable table = EphemeronHashTable::cast(raw_obj);
+    MemsetTagged(table.RawField(table.kElementsStartOffset),
+                 ReadOnlyRoots(isolate()).undefined_value(),
+                 (size_in_bytes - table.kElementsStartOffset) / kTaggedSize);
+  }
+
 #ifdef DEBUG
   PtrComprCageBase cage_base(isolate());
   // We want to make sure that all embedder pointers are initialized to null.
