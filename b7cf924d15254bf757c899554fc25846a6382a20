@@ -115,6 +115,24 @@
       "message": "I\u0027m wondering if we should be more careful with shipping this new wrapper, e.g. staging it first behind --future to get some fuzzer coverage first, or even shipping it with finch.",
       "revId": "b7cf924d15254bf757c899554fc25846a6382a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c761343_6a861d80",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-30T15:43:46Z",
+      "side": 1,
+      "message": "I added Arm64 wrapper under a flag, so we can roll it out gradually.",
+      "parentUuid": "3dd4a747_028ea1e0",
+      "revId": "b7cf924d15254bf757c899554fc25846a6382a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
