@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75b76bc_cae59fad",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T10:19:05Z",
+      "side": 1,
+      "message": "Resolved as of https://chromium-review.googlesource.com/c/v8/v8/+/3852485",
+      "parentUuid": "10e1a3b9_60453358",
+      "revId": "e969b2b34cb1462de3fc3bde64151d58a4a9f3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e5f4a8_4a5a5026",
