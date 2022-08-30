@@ -338,8 +338,10 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kSimd128:
       opcode = kX64Movdqu;
       break;
-    case MachineRepresentation::kSimd256:  // Fall through.
-    case MachineRepresentation::kNone:     // Fall through.
+    case MachineRepresentation::kSimd256:
+      opcode = kX64Movdqu256;
+      break;
+    case MachineRepresentation::kNone:  // Fall through.
     case MachineRepresentation::kMapWord:
       UNREACHABLE();
   }
@@ -376,8 +378,9 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
       return kX64MovqEncodeSandboxedPointer;
     case MachineRepresentation::kSimd128:
       return kX64Movdqu;
-    case MachineRepresentation::kSimd256:  // Fall through.
-    case MachineRepresentation::kNone:     // Fall through.
+    case MachineRepresentation::kSimd256:
+      return kX64Movdqu256;
+    case MachineRepresentation::kNone:  // Fall through.
     case MachineRepresentation::kMapWord:
       UNREACHABLE();
   }
@@ -509,6 +512,13 @@ void InstructionSelector::VisitLoadTransform(Node* node) {
       break;
     case LoadTransformation::kS128Load64Zero:
       opcode = kX64Movsd;
+      break;
+    // Simd256
+    case LoadTransformation::kS256Load32Splat:
+      opcode = kX64S256Load32Splat;
+      break;
+    case LoadTransformation::kS256Load64Splat:
+      opcode = kX64S256Load64Splat;
       break;
     default:
       UNREACHABLE();
@@ -3329,6 +3339,16 @@ VISIT_ATOMIC_BINOP(Xor)
   V(S128Or)                        \
   V(S128Xor)
 
+#define SIMD256_BINOP_SSE_AVX_LIST(V) \
+  V(F32x8Add)                         \
+  V(F32x8Sub)                         \
+  V(F32x8Mul)                         \
+  V(F32x8Div)                         \
+  V(F32x8Lt)                          \
+  V(F32x8Le)                          \
+  V(F32x8Eq)                          \
+  V(F32x8Ne)
+
 #define SIMD_BINOP_LIST(V) \
   V(F64x2Min)              \
   V(F64x2Max)              \
@@ -3575,9 +3595,19 @@ SIMD_BINOP_LIST(VISIT_SIMD_BINOP)
            g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1))); \
     }                                                                         \
   }
+#define VISIT_SIMD256_BINOP(Opcode)                                         \
+  void InstructionSelector::Visit##Opcode(Node* node) {                     \
+    X64OperandGenerator g(this);                                            \
+    Emit(kX64##Opcode, g.DefineAsRegister(node),                            \
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1))); \
+  }
+
 SIMD_BINOP_SSE_AVX_LIST(VISIT_SIMD_BINOP)
+SIMD256_BINOP_SSE_AVX_LIST(VISIT_SIMD256_BINOP)
 #undef VISIT_SIMD_BINOP
+#undef VISIT_SIMD256_BINOP
 #undef SIMD_BINOP_SSE_AVX_LIST
+#undef SIMD256_BINOP_SSE_AVX_LIST
 
 void InstructionSelector::VisitV128AnyTrue(Node* node) {
   X64OperandGenerator g(this);
@@ -3591,6 +3621,21 @@ void InstructionSelector::VisitS128Select(Node* node) {
       IsSupported(AVX) ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);
   Emit(kX64S128Select, dst, g.UseRegister(node->InputAt(0)),
        g.UseRegister(node->InputAt(1)), g.UseRegister(node->InputAt(2)));
+}
+
+void InstructionSelector::VisitS256Select(Node* node) {
+  X64OperandGenerator g(this);
+  InstructionOperand dst =
+      IsSupported(AVX) ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);
+  Emit(kX64S256Select, dst, g.UseRegister(node->InputAt(0)),
+       g.UseRegister(node->InputAt(1)), g.UseRegister(node->InputAt(2)));
+}
+
+void InstructionSelector::VisitExtractF128(Node* node) {
+  X64OperandGenerator g(this);
+  int32_t lane = OpParameter<int32_t>(node->op());
+  Emit(kX64ExtractF128, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), g.UseImmediate(lane));
 }
 
 void InstructionSelector::VisitS128AndNot(Node* node) {
@@ -4144,6 +4189,14 @@ void InstructionSelector::VisitF32x4Pmin(Node* node) {
 
 void InstructionSelector::VisitF32x4Pmax(Node* node) {
   VisitMinOrMax(this, node, kX64Maxps, true);
+}
+
+void InstructionSelector::VisitF32x8Pmin(Node* node) {
+  VisitMinOrMax(this, node, kX64Minps256, true);
+}
+
+void InstructionSelector::VisitF32x8Pmax(Node* node) {
+  VisitMinOrMax(this, node, kX64Maxps256, true);
 }
 
 void InstructionSelector::VisitF64x2Pmin(Node* node) {

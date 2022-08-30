@@ -165,19 +165,29 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64F32x4Neg:
     case kX64F32x4Sqrt:
     case kX64F32x4Add:
+    case kX64F32x8Add:
     case kX64F32x4Sub:
+    case kX64F32x8Sub:
     case kX64F32x4Mul:
+    case kX64F32x8Mul:
     case kX64F32x4Div:
+    case kX64F32x8Div:
     case kX64F32x4Min:
     case kX64F32x4Max:
     case kX64F32x4Eq:
+    case kX64F32x8Eq:
     case kX64F32x4Ne:
+    case kX64F32x8Ne:
     case kX64F32x4Lt:
+    case kX64F32x8Lt:
     case kX64F32x4Le:
+    case kX64F32x8Le:
     case kX64F32x4Qfma:
     case kX64F32x4Qfms:
     case kX64Minps:
+    case kX64Minps256:
     case kX64Maxps:
+    case kX64Maxps256:
     case kX64F32x4Round:
     case kX64F32x4DemoteF64x2Zero:
     case kX64I64x2Splat:
@@ -312,6 +322,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64S128Xor:
     case kX64S128Not:
     case kX64S128Select:
+    case kX64S256Select:
     case kX64S128Const:
     case kX64S128Zero:
     case kX64S128AllOnes:
@@ -352,6 +363,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64V128AnyTrue:
     case kX64I8x16AllTrue:
     case kX64Pblendvb:
+    case kX64ExtractF128:
       return (instr->addressing_mode() == kMode_None)
                  ? kNoOpcodeFlags
                  : kIsLoadOperation | kHasSideEffect;
@@ -404,10 +416,13 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Movsd:
     case kX64Movss:
     case kX64Movdqu:
+    case kX64Movdqu256:
     case kX64S128Load8Splat:
     case kX64S128Load16Splat:
     case kX64S128Load32Splat:
+    case kX64S256Load32Splat:
     case kX64S128Load64Splat:
+    case kX64S256Load64Splat:
     case kX64S128Load8x8S:
     case kX64S128Load8x8U:
     case kX64S128Load16x4S:
