@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b712bb2_316569f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T14:10:07Z",
+      "side": 1,
+      "message": "@Manos: I put you as a reviewer as you seem to have implemented all the type canonicalization stuff. Could you check and consider if this CL is indeed sufficient for multi-module use cases and if there might be some other edge cases?",
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0eee52_22cfb6b2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T14:10:07Z",
+      "side": 1,
+      "message": "From my current impression (and based on my unit-test) my feeling is that the indices are actually the canonicalized ones and so this check might already be all that is needed?",
+      "range": {
+        "startLine": 2506,
+        "startChar": 12,
+        "endLine": 2506,
+        "endChar": 75
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca37388_869346b5",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T14:10:07Z",
+      "side": 1,
+      "message": "I guess, this could be a nice feature in the future to have type group support in the wasm builder? I didn\u0027t remember that it isn\u0027t sufficient that types are equivalent for the canonicalization but that the whole type group has to be equivalent.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 34
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

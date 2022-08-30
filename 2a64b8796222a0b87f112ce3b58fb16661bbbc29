@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363c70c7_be467940",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-30T14:10:07Z",
+      "side": 0,
+      "message": "I removed the function according to this TODO. Still, if you preferred to keep it for explicitness and consistency, I can add it back. 😊",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 63
+      },
+      "revId": "2a64b8796222a0b87f112ce3b58fb16661bbbc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
