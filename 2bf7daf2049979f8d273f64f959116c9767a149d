@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac2d39d5_34e2e4b3",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T23:30:06Z",
+      "side": 1,
+      "message": "By \"hidden\" I meant it\u0027s hard kind of hard to discover from just code reading.",
+      "parentUuid": "2dfa76ca_4e958ded",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 23
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71054aec_939b0959",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 6
