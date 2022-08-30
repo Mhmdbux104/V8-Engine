@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401123a1_2a36768a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "I like where it goes )) mostly nits",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6cc58ce_68df6aa1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "Please change this to\n```\n#ifdef V8_COMPRESS_POINTERS_8GB\n#define ...\n#else\n#define ...\n#endif  // V8_COMPRESS_POINTERS_8GB\n```\nto make it more clear that the macro is nop when the new mode is not enabled and add a comment why it\u0027s nop.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a51044_324ae467",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "It might be nicer to just align the incoming sizes at the beginning of the function.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ef9bb7_b9914574",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "Could you please check what is this function supposed to do? Aligning top up doesn\u0027t seem right for \"DecrementTop\" operation.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc1463e_881876f7",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "Please simplify this side too: `IsAligned(top_, kObjectAlignment)`.",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b92947_42c97f08",
+        "filename": "src/heap/memory-chunk-layout.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "Please keep it rounding to kDoubleSize when your mode is off.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e89f623_2791650e",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "Passing here unaligned size might not guarantee that the aligned size will fit into the free area. Aligning the size upfront should be safer.",
+      "range": {
+        "startLine": 662,
+        "startChar": 27,
+        "endLine": 662,
+        "endChar": 40
+      },
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0ac455_74be6916",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T09:30:43Z",
+      "side": 1,
+      "message": "It might be nicer to align `size` once instead.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
