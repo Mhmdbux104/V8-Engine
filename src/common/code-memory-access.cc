@@ -12,11 +12,19 @@ thread_local int RwxMemoryWriteScope::code_space_write_nesting_level_ = 0;
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
+
 int RwxMemoryWriteScope::memory_protection_key_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
 
 #if DEBUG
+thread_local bool
+    RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread_ =
+        false;
 bool RwxMemoryWriteScope::pkey_initialized = false;
+
+bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {
+  return is_key_permissions_initialized_for_current_thread_;
+}
 #endif
 
 void RwxMemoryWriteScope::InitializeMemoryProtectionKey() {
@@ -36,23 +44,49 @@ bool RwxMemoryWriteScope::IsPKUWritable() {
 
 ResetPKUPermissionsForThreadSpawning::ResetPKUPermissionsForThreadSpawning() {
   if (!RwxMemoryWriteScope::IsSupported()) return;
-  int pkey = RwxMemoryWriteScope::memory_protection_key();
-  was_writable_ = base::MemoryProtectionKey::GetKeyPermission(pkey) ==
-                  base::MemoryProtectionKey::kNoRestrictions;
+  was_writable_ = RwxMemoryWriteScope::IsPKUWritable();
   if (was_writable_) {
     base::MemoryProtectionKey::SetPermissionsForKey(
-        pkey, base::MemoryProtectionKey::kDisableWrite);
+        RwxMemoryWriteScope::memory_protection_key(),
+        base::MemoryProtectionKey::kDisableWrite);
   }
 }
 
 ResetPKUPermissionsForThreadSpawning::~ResetPKUPermissionsForThreadSpawning() {
   if (!RwxMemoryWriteScope::IsSupported()) return;
-  int pkey = RwxMemoryWriteScope::memory_protection_key();
   if (was_writable_) {
     base::MemoryProtectionKey::SetPermissionsForKey(
-        pkey, base::MemoryProtectionKey::kNoRestrictions);
+        RwxMemoryWriteScope::memory_protection_key(),
+        base::MemoryProtectionKey::kNoRestrictions);
   }
 }
+
+void RwxMemoryWriteScope::SetDefaultPermissionsForNewThread() {
+  // TODO(v8:13023): consider initializing the permissions only once per thread
+  // if the SetPermissionsForKey() call is too heavy.
+  if (RwxMemoryWriteScope::IsSupported() &&
+      base::MemoryProtectionKey::GetKeyPermission(
+          RwxMemoryWriteScope::memory_protection_key()) ==
+          base::MemoryProtectionKey::kDisableAccess) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        RwxMemoryWriteScope::memory_protection_key(),
+        base::MemoryProtectionKey::kDisableWrite);
+  }
+#if DEBUG
+  is_key_permissions_initialized_for_current_thread_ = true;
+#endif
+}
+
+#else
+
+void RwxMemoryWriteScope::SetDefaultPermissionsForNewThread() {}
+
+#if DEBUG
+bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {
+  return true;
+}
+#endif
+
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
 RwxMemoryWriteScopeForTesting::RwxMemoryWriteScopeForTesting()

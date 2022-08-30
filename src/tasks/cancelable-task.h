@@ -11,6 +11,7 @@
 #include "include/v8-platform.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
+#include "src/common/code-memory-access.h"
 
 namespace v8 {
 namespace internal {
@@ -151,6 +152,7 @@ class V8_EXPORT_PRIVATE CancelableTask : public Cancelable,
 
   // Task overrides.
   void Run() final {
+    RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     if (TryRun()) {
       RunInternal();
     }
