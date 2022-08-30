@@ -384,6 +384,9 @@ void FeedbackVector::AddToVectorsForProfilingTools(
 void FeedbackVector::SaturatingIncrementProfilerTicks() {
   int ticks = profiler_ticks();
   if (ticks < Smi::kMaxValue) set_profiler_ticks(ticks + 1);
+  if (FLAG_profile_guided_tierup_delay_sparkplug) {
+    shared_function_info().set_execute_more_than_one_tick(true);
+  }
 }
 
 void FeedbackVector::SetOptimizedCode(CodeT code) {
