@@ -3,25 +3,958 @@
 // found in the LICENSE file.
 
 // Flags: --harmony-rab-gsab --allow-natives-syntax --turbofan
+// Flags: --no-always-turbofan
+
 
 "use strict";
 
 d8.file.execute('test/mjsunit/typedarray-helpers.js');
 
-(function TypedArrayLength() {
-  for(let ctor of ctors) {
-    // We have to make sure that we construct a new string for each case to
-    // prevent the compiled function from being reused with spoiled feedback.
-    const test = new Function('\
-      const rab = CreateResizableArrayBuffer(16, 40); \
-      const ta = new ' + ctor.name + '(rab); \
-      rab.resize(32); \
-      return ta.length;');
+(function Test_TA_RAB_LengthTracking_Mixed() {
+    function GetLength(ta) { return ta.length; }
 
-    %PrepareFunctionForOptimization(test);
-    assertEquals(32 / ctor.BYTES_PER_ELEMENT, test(ctor));
-    assertEquals(32 / ctor.BYTES_PER_ELEMENT, test(ctor));
-    %OptimizeFunctionOnNextCall(test);
-    assertEquals(32 / ctor.BYTES_PER_ELEMENT, test(ctor));
-  }
+    const ab = new ArrayBuffer(32);
+    const rab = CreateResizableArrayBuffer(16, 40);
+    let ta_int8 = new Int8Array(ab);
+    let ta_uint16 = new Uint16Array(rab);
+    let ta_float32 = new Float32Array(ab);
+    let ta_bigint64 = new BigInt64Array(rab);
+
+    // Train with feedback for all elements kinds.
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(32, GetLength(ta_int8));
+    assertEquals(8, GetLength(ta_uint16));
+    assertEquals(8, GetLength(ta_float32));
+    assertEquals(2, GetLength(ta_bigint64));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(32, GetLength(ta_int8));
+    assertEquals(8, GetLength(ta_uint16));
+    assertEquals(8, GetLength(ta_float32));
+    assertEquals(2, GetLength(ta_bigint64));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
+  function GetLength(ta) { return ta.length; }
+
+  const rab = CreateResizableArrayBuffer(16, 40);
+  let ta_int8 = new Int8Array(rab);
+  let ta_float64 = new Float64Array(rab);
+
+  // Train with feedback for Int8Array and Float64Array.
+  %PrepareFunctionForOptimization(GetLength);
+  assertEquals(16, GetLength(ta_int8));
+  assertEquals(2, GetLength(ta_float64));
+  %OptimizeFunctionOnNextCall(GetLength);
+  assertEquals(16, GetLength(ta_int8));
+  assertEquals(2, GetLength(ta_float64));
+  assertOptimized(GetLength);
+
+  let ta_uint32 = new Uint32Array(rab);
+  let ta_bigint64 = new BigInt64Array(rab);
+  // Calling with Uint32Array will deopt because of the map check on length.
+  assertEquals(4, GetLength(ta_uint32));
+  assertUnoptimized(GetLength);
+  %PrepareFunctionForOptimization(GetLength);
+  assertEquals(2, GetLength(ta_bigint64));
+  // Recompile with additional feedback for Uint32Array and BigInt64Array.
+  %OptimizeFunctionOnNextCall(GetLength);
+  assertEquals(2, GetLength(ta_bigint64));
+  assertOptimized(GetLength);
+
+  // GetLength handles all four TypedArrays without deopting.
+  assertEquals(16, GetLength(ta_int8));
+  assertEquals(2, GetLength(ta_float64));
+  assertEquals(4, GetLength(ta_uint32));
+  assertEquals(2, GetLength(ta_bigint64));
+  assertOptimized(GetLength);
+
+  // GetLength handles corresponding gsab-backed TypedArrays without deopting.
+  const gsab = CreateGrowableSharedArrayBuffer(16, 40);
+  let ta2_uint32 = new Uint32Array(gsab, 8);
+  let ta2_float64 = new Float64Array(gsab, 8);
+  let ta2_bigint64 = new BigInt64Array(gsab, 8);
+  let ta2_int8 = new Int8Array(gsab, 8);
+  assertEquals(8, GetLength(ta2_int8));
+  assertEquals(1, GetLength(ta2_float64));
+  assertEquals(2, GetLength(ta2_uint32));
+  assertEquals(1, GetLength(ta2_bigint64));
+  assertOptimized(GetLength);
+
+  // Test GetLength after rab has been resized to a smaller size.
+  rab.resize(5);
+  assertEquals(5, GetLength(ta_int8));
+  assertEquals(0, GetLength(ta_float64));
+  assertEquals(1, GetLength(ta_uint32));
+  assertEquals(0, GetLength(ta_bigint64));
+  assertOptimized(GetLength);
+
+  // Test GetLength after rab has been resized to a larger size.
+  rab.resize(40);
+  assertEquals(40, GetLength(ta_int8));
+  assertEquals(5, GetLength(ta_float64));
+  assertEquals(10, GetLength(ta_uint32));
+  assertEquals(5, GetLength(ta_bigint64));
+  assertOptimized(GetLength);
+
+  // Test GetLength after gsab has been grown to a larger size.
+  gsab.grow(25);
+  assertEquals(17, GetLength(ta2_int8));
+  assertEquals(2, GetLength(ta2_float64));
+  assertEquals(4, GetLength(ta2_uint32));
+  assertEquals(2, GetLength(ta2_bigint64));
+  assertOptimized(GetLength);
 })();
+
+(function Test_AB_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
+  function GetLength(ta) { return ta.length; }
+
+  let ab = new ArrayBuffer(32);
+  let rab = CreateResizableArrayBuffer(16, 40);
+  let gsab = CreateGrowableSharedArrayBuffer(16, 40);
+
+  let ta_ab_int32 = new Int32Array(ab, 8, 3);
+  let ta_rab_int32 = new Int32Array(rab, 4);
+  let ta_gsab_float64 = new Float64Array(gsab);
+  let ta_gsab_bigint64 = new BigInt64Array(gsab, 0, 2);
+
+  // Optimize GetLength with polymorphic feedback.
+  %PrepareFunctionForOptimization(GetLength);
+  assertEquals(3, GetLength(ta_ab_int32));
+  assertEquals(3, GetLength(ta_rab_int32));
+  assertEquals(2, GetLength(ta_gsab_float64));
+  assertEquals(2, GetLength(ta_gsab_bigint64));
+  %OptimizeFunctionOnNextCall(GetLength);
+  assertEquals(3, GetLength(ta_ab_int32));
+  assertEquals(3, GetLength(ta_rab_int32));
+  assertEquals(2, GetLength(ta_gsab_float64));
+  assertEquals(2, GetLength(ta_gsab_bigint64));
+  assertOptimized(GetLength);
+
+  // Test resizing and growing the underlying rab/gsab buffers.
+  rab.resize(8);
+  gsab.grow(36);
+  assertEquals(3, GetLength(ta_ab_int32));
+  assertEquals(1, GetLength(ta_rab_int32));
+  assertEquals(4, GetLength(ta_gsab_float64));
+  assertEquals(2, GetLength(ta_gsab_bigint64));
+  assertOptimized(GetLength);
+
+  // Construct additional TypedArrays with the same ElementsKind.
+  let ta2_ab_bigint64 = new BigInt64Array(ab, 0, 1);
+  let ta2_gsab_int32 = new Int32Array(gsab, 16);
+  let ta2_rab_float64 = new Float64Array(rab, 8);
+  let ta2_rab_int32 = new Int32Array(rab, 0, 1);
+  assertEquals(1, GetLength(ta2_ab_bigint64));
+  assertEquals(5, GetLength(ta2_gsab_int32));
+  assertEquals(0, GetLength(ta2_rab_float64));
+  assertEquals(1, GetLength(ta2_rab_int32));
+  assertOptimized(GetLength);
+})();
+
+(function Test_RAB_LengthTracking_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Int8Array(rab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(16, GetLength(ta));
+    assertEquals(16, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(16, GetLength(ta));
+    rab.resize(32);
+    assertEquals(32, GetLength(ta));
+    rab.resize(9);
+    assertEquals(9, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTracking_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Uint32Array(rab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(4, GetLength(ta));
+    assertEquals(4, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(4, GetLength(ta));
+    rab.resize(32);
+    assertEquals(8, GetLength(ta));
+    rab.resize(9);
+    assertEquals(2, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTracking_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Float64Array(rab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    rab.resize(32);
+    assertEquals(4, GetLength(ta));
+    rab.resize(9);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTracking_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new BigInt64Array(rab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    rab.resize(32);
+    assertEquals(4, GetLength(ta));
+    rab.resize(9);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+
+(function Test_RAB_LengthTrackingWithOffset_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Int8Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(8, GetLength(ta));
+    assertEquals(8, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(8, GetLength(ta));
+    rab.resize(34);
+    assertEquals(26, GetLength(ta));
+    rab.resize(9);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(10, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Uint32Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    rab.resize(34);
+    assertEquals(6, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(2, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Float64Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(1, GetLength(ta));
+    assertEquals(1, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(1, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new BigInt64Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(1, GetLength(ta));
+    assertEquals(1, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(1, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+(function Test_RAB_FixedLength_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new Int8Array(rab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(9);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(3);
+    assertEquals(3, GetLength(ta));
+    rab.resize(2);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLength_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new Uint32Array(rab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(19);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(12);
+    assertEquals(3, GetLength(ta));
+    rab.resize(11);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLength_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new Float64Array(rab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(29);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(24);
+    assertEquals(3, GetLength(ta));
+    rab.resize(23);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(28);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLength_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new BigInt64Array(rab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(29);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(24);
+    assertEquals(3, GetLength(ta));
+    rab.resize(23);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(28);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+(function Test_RAB_FixedLengthWithOffset_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new Int8Array(rab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(19);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(11);
+    assertEquals(3, GetLength(ta));
+    rab.resize(10);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLengthWithOffset_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(32, 40);
+    const ta = new Uint32Array(rab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(29);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(20);
+    assertEquals(3, GetLength(ta));
+    rab.resize(19);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(28);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLengthWithOffset_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(36, 40);
+    const ta = new Float64Array(rab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(40);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(32);
+    assertEquals(3, GetLength(ta));
+    rab.resize(31);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(38);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_FixedLengthWithOffset_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(36, 40);
+    const ta = new BigInt64Array(rab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    rab.resize(40);
+    assertEquals(3, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(32);
+    assertEquals(3, GetLength(ta));
+    rab.resize(31);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(38);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+(function Test_GSAB_LengthTracking_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(16, 40);
+    const ta = new Int8Array(gsab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(16, GetLength(ta));
+    assertEquals(16, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(16, GetLength(ta));
+    gsab.grow(32);
+    assertEquals(32, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(40, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_LengthTracking_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(16, 40);
+    const ta = new Uint32Array(gsab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(4, GetLength(ta));
+    assertEquals(4, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(4, GetLength(ta));
+    gsab.grow(32);
+    assertEquals(8, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(10, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_LengthTracking_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(16, 40);
+    const ta = new Float64Array(gsab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    gsab.grow(32);
+    assertEquals(4, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(5, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_LengthTracking_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(16, 40);
+    const ta = new BigInt64Array(gsab);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    gsab.grow(32);
+    assertEquals(4, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(5, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+(function Test_RAB_LengthTrackingWithOffset_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Int8Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(8, GetLength(ta));
+    assertEquals(8, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(8, GetLength(ta));
+    rab.resize(34);
+    assertEquals(26, GetLength(ta));
+    rab.resize(9);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(10, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Uint32Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(2, GetLength(ta));
+    assertEquals(2, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(2, GetLength(ta));
+    rab.resize(34);
+    assertEquals(6, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(2, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new Float64Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(1, GetLength(ta));
+    assertEquals(1, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(1, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_RAB_LengthTrackingWithOffset_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    const ta = new BigInt64Array(rab, 8);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(1, GetLength(ta));
+    assertEquals(1, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(1, GetLength(ta));
+    rab.resize(34);
+    assertEquals(3, GetLength(ta));
+    rab.resize(9);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test out of bounds access.
+    rab.resize(7);
+    assertEquals(0, GetLength(ta));
+    rab.resize(6);
+    // Out of bounds access should return 0.
+    assertEquals(0, GetLength(ta));
+    rab.resize(18);
+    assertEquals(1, GetLength(ta));
+    assertOptimized(GetLength);
+
+    // Test detached access.
+    %ArrayBufferDetach(rab);
+    assertEquals(0, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+
+(function Test_GSAB_FixedLength_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new Int8Array(gsab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLength_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new Uint32Array(gsab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLength_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new Float64Array(gsab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLength_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new BigInt64Array(gsab, 0, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLengthWithOffset_Int8Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new Int8Array(gsab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLengthWithOffset_Uint32Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(32, 40);
+    const ta = new Uint32Array(gsab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(34);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLengthWithOffset_Float64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(36, 40);
+    const ta = new Float64Array(gsab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
+
+(function Test_GSAB_FixedLengthWithOffset_BigInt64Array() {
+    function GetLength(ta) { return ta.length; }
+
+    const gsab = CreateGrowableSharedArrayBuffer(36, 40);
+    const ta = new BigInt64Array(gsab, 8, 3);
+
+    %PrepareFunctionForOptimization(GetLength);
+    assertEquals(3, GetLength(ta));
+    assertEquals(3, GetLength(ta));
+    %OptimizeFunctionOnNextCall(GetLength);
+    assertEquals(3, GetLength(ta));
+    gsab.grow(40);
+    assertEquals(3, GetLength(ta));
+    assertOptimized(GetLength);
+}());
