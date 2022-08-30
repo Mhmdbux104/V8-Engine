@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dfcf1e3_f09b4d73",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-30T22:43:44Z",
+      "side": 1,
+      "message": "Based on our discussion in the issue, I assumed that we would need this to be standardized in JS before we can merge into the Spec, and it needs to be merged into the Spec before we can ship. And this is one way to decouple those separate requirements. This is usually the default workflow for JS integrations, but I\u0027m not opposed to just using the harmony flag too, if we decide to ship before it\u0027s merged.",
+      "parentUuid": "f528cd63_76750784",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb7eb69_0d3353dc",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 6
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91992aa4_d709039a",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-30T22:43:44Z",
+      "side": 1,
+      "message": "Had this to begin with, but I was running into a crash during GC, where the Flag is somehow reset and the DCHECK fails, but that could have been due to a different issue (which doesn\u0027t make sense as I type it out), I\u0027ll try this again.",
+      "parentUuid": "dbb7eb69_0d3353dc",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce62279_d59c9de9",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 6
@@ -82,6 +118,24 @@
       "writtenOn": "2022-08-30T21:12:36Z",
       "side": 1,
       "message": "I expected this method to reuse the resizable buffer if `FLAG_wasm_rab_integration` is true. Perhaps you\u0027re leaving it for a future CL?",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d156738_58f2dbd2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-30T22:43:44Z",
+      "side": 1,
+      "message": "Yeah, my intent was to decouple API changes and backing store changes for ease of testing. This CL is changing the default to resizable backing stores, and the next one will have the API changes. The Memory.Grow call is an API change, and the overlap there is less clear compared to the rest of this CL. I\u0027ll add a todo here.",
+      "parentUuid": "bce62279_d59c9de9",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +171,24 @@
       "side": 1,
       "message": "Wait, I\u0027m confused, since as you say the proposed behavior in #1300 is that WebAssembly.Memory aren\u0027t reflected as resizable buffers (to keep backwards compat) until `toResizableBuffer()` is called.\n\nIs this CL meant to be an intermediate state to implement the proposed behavior in https://github.com/WebAssembly/spec/pull/1300 later?",
       "parentUuid": "72cb4894_089d116c",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d617d9ca_e2d5d57f",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-30T22:43:44Z",
+      "side": 1,
+      "message": "Yeah, basically I\u0027m using this as a way to test that the change in default from fixed-length -\u003e resizable does happen. In the absence of the other API methods, this seems like the easiest way to do so.",
+      "parentUuid": "685d358d_35b935a3",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
