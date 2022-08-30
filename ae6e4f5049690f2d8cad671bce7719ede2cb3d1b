@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ea21ff_f3225db4",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6cc58ce_68df6aa1",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a51044_324ae467",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae2e65d_d6da15dd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a51044_324ae467",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83ef9bb7_b9914574",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-08-30T09:30:43Z",
       "side": 1,
       "message": "Could you please check what is this function supposed to do? Aligning top up doesn\u0027t seem right for \"DecrementTop\" operation.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3e0992_b56272da",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "You\u0027re right. `DecrementTopIfAdjacent` is only called using the address of an existing object, which is aligned.",
+      "parentUuid": "83ef9bb7_b9914574",
       "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d4fd2d_11cf430e",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc1463e_881876f7",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b92947_42c97f08",
@@ -105,6 +183,24 @@
       "writtenOn": "2022-08-30T09:30:43Z",
       "side": 1,
       "message": "Please keep it rounding to kDoubleSize when your mode is off.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15245957_79160f63",
+        "filename": "src/heap/memory-chunk-layout.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b92947_42c97f08",
       "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a5e280_81a75fd3",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "I also did this for `AllocateRawAligned`, as the use case was similar.",
+      "parentUuid": "4e89f623_2791650e",
+      "range": {
+        "startLine": 662,
+        "startChar": 27,
+        "endLine": 662,
+        "endChar": 40
+      },
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f0ac455_74be6916",
@@ -145,6 +265,24 @@
       "writtenOn": "2022-08-30T09:30:43Z",
       "side": 1,
       "message": "It might be nicer to align `size` once instead.",
+      "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14af1b6_6302e73d",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T16:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0ac455_74be6916",
       "revId": "ae6e4f5049690f2d8cad671bce7719ede2cb3d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
