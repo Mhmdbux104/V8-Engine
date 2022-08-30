@@ -50,6 +50,24 @@
       "message": "suggestion: Flag8/Flag16 here and elsewhere. imo it\u0027s a clearer name, especially for Flag8 vs. Flag; and it matches the bytecode operand terms.\n\nOTOH it\u0027s slightly more intrusive to rename all existing functions for Flag8, so there\u0027s that.\n\nWdyt?",
       "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa60ff7_1da6898a",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T07:04:16Z",
+      "side": 1,
+      "message": "I used Flag16 initially, but `GetFlag16Operand` and co somehow felt awkward to read.\nNo strong opinion though.",
+      "parentUuid": "ca0117f4_8a03212f",
+      "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
