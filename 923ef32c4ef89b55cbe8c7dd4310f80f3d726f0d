@@ -68,6 +68,24 @@
       "parentUuid": "ca0117f4_8a03212f",
       "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ee8d34_712df063",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T08:50:13Z",
+      "side": 1,
+      "message": "I think I also have a (weak) preference for Flag8/Flag16 for consistency with bytecode, renaming Flag to Flag8 is a bit annoying but better to be consistent than have tech debt.",
+      "parentUuid": "0fa60ff7_1da6898a",
+      "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
