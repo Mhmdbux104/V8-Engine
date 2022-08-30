@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512d0c0d_9f98b984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "thanks for working on this! some comments...",
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80277057_781418ac",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "This file could be landed in a separate CL as pre-work.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10b3e20_5e75fabb",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "Would it also be possible to separate the general TF changes in a separate CL? This is getting massive!",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc85c46_de6b1ba7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "This function could use a comment",
+      "range": {
+        "startLine": 1206,
+        "startChar": 15,
+        "endLine": 1206,
+        "endChar": 69
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918be097_895b6be4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "This could use a comment. What are we doing here? Why do we care about whether there\u0027s exactly 1 rab/gsab kind? What if there are 2 but they share the same size?",
+      "range": {
+        "startLine": 1214,
+        "startChar": 0,
+        "endLine": 1223,
+        "endChar": 3
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1675d7_2d58bb14",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "Why is this correct? Why do we keep the non-rab/gsab elements kinds here but not the rab/gsab kinds (or, the non-rab/gsab corresponding to them)? elements_kinds might or might not have the corresponding non-rab/gsab kind and looks like this would behave differently depending on whether it has it or not. Doesn\u0027t this work incorrectly in the case where there\u0027s no corresponding rab/gsab kind?\n\nSay it has rab-gsab-4, rab-gsab-8, normal-2 and normal-1, it removes the rab-gsab ones, and generates this code:\n\nif (normalize(kind) \u003d\u003d normal-2) { return 2; } else { return 1; }\n\nIs this case already covered in tests?\n\n(And if I\u0027m just confused, which is very well possible, you might want to add a comment here anyway, clarifying this.)",
+      "range": {
+        "startLine": 1257,
+        "startChar": 4,
+        "endLine": 1257,
+        "endChar": 64
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618e458b_9a0183ee",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "Would it be possible to do this with math instead of generating an if statement? E.g., use the elements kind to index into an array where the sizes are.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 39,
+        "endLine": 1281,
+        "endChar": 72
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ab0fa6_5d733448",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7694,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "It shouldn\u0027t matter here, but generally in the case offset \u003d\u003d byte_length, the length-tracking AB is not OOB, it\u0027s just zero length.\n\nHere it doesn\u0027t matter since (byte_length - offset) / element_size is also 0 in that case, but maybe for consistency it\u0027s better to have the cases be like:\noffset \u003c\u003d byte_length -\u003e not oob\noffset \u003e byte_length -\u003e oob\n\nin case this logic gets copied somewhere else.",
+      "range": {
+        "startLine": 7694,
+        "startChar": 18,
+        "endLine": 7694,
+        "endChar": 77
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c073e4d_17738c72",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7711,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "Can you assert here that the length tracking bit is set?",
+      "range": {
+        "startLine": 7711,
+        "startChar": 25,
+        "endLine": 7711,
+        "endChar": 54
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deccccae_b3ee103b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "You could add a comment explaining why we don\u0027t need to check offset \u003c\u003d byte_length here.",
+      "range": {
+        "startLine": 7720,
+        "startChar": 12,
+        "endLine": 7721,
+        "endChar": 75
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8311b2_7a7fe0b0",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-08-30T11:11:22Z",
+      "side": 1,
+      "message": "Nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
