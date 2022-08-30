@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3df2c9_d14654d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-30T06:09:35Z",
+      "side": 1,
+      "message": "+Leszek for OWNERs and the discussion below. The context of this CL is that a 9th regexp flag is being added.",
+      "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0117f4_8a03212f",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-30T06:09:35Z",
+      "side": 1,
+      "message": "suggestion: Flag8/Flag16 here and elsewhere. imo it\u0027s a clearer name, especially for Flag8 vs. Flag; and it matches the bytecode operand terms.\n\nOTOH it\u0027s slightly more intrusive to rename all existing functions for Flag8, so there\u0027s that.\n\nWdyt?",
+      "revId": "923ef32c4ef89b55cbe8c7dd4310f80f3d726f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
