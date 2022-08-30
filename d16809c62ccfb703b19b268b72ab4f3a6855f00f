@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d0d4b7_794b92a7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T23:38:50Z",
+      "side": 1,
+      "message": "Ah, good point. That\u0027s a good reason to have 2 flags.",
+      "parentUuid": "3dfcf1e3_f09b4d73",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb7eb69_0d3353dc",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Had this to begin with, but I was running into a crash during GC, where the Flag is somehow reset and the DCHECK fails, but that could have been due to a different issue (which doesn\u0027t make sense as I type it out), I\u0027ll try this again.",
       "parentUuid": "dbb7eb69_0d3353dc",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80c17a4_79eabf5a",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T23:38:50Z",
+      "side": 1,
+      "message": "That sounds very weird. I can try to take a look locally too if you encounter this again.",
+      "parentUuid": "91992aa4_d709039a",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +225,24 @@
       "side": 1,
       "message": "Yeah, basically I\u0027m using this as a way to test that the change in default from fixed-length -\u003e resizable does happen. In the absence of the other API methods, this seems like the easiest way to do so.",
       "parentUuid": "685d358d_35b935a3",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2eed4ea_39261fd0",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T23:38:50Z",
+      "side": 1,
+      "message": "I find this odd because:\n\n1. The API change would change the default *back* to non-resizable.\n2. The intermediate state (after this CL lands and before the API change CL lands) is neither the current semantics nor the the proposed semantics in the CL.\n\nIs the plan to shake out issues by making all buffers resizable for now, then do the API change",
+      "parentUuid": "d617d9ca_e2d5d57f",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
