@@ -5689,6 +5689,10 @@ void Heap::StartTearDown() {
 
   memory_allocator()->unmapper()->EnsureUnmappingCompleted();
 
+  if (FLAG_concurrent_marking) {
+    concurrent_marking()->Pause();
+  }
+
   SetGCState(TEAR_DOWN);
 
   // Background threads may allocate and block until GC is performed. However
