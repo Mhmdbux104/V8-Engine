@@ -116,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34503da2_b503903c",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8544654_0b1847f8",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa122743_02661253",
@@ -165,6 +183,24 @@
       "side": 1,
       "message": "I think the right way would be to ensure that heap_start is properly aligned during initialization.",
       "parentUuid": "7790b14d_fcf8c091",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e495acb5_473a803b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29e4680_7b21baf4",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -254,6 +290,24 @@
       "side": 1,
       "message": "Ah! There are two \"alignments\" we use the OBJECT_POINTER_ALIGN macro for:\n1) align something to kTaggedSize (used in some field offsets computation),\n2) align something to allocation alignment.\n\nFinding a good name becomes even harder...",
       "parentUuid": "bd6a11bf_59ad00b1",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44be6f3_20ae9260",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c2d82a_34a4bd49",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -358,6 +412,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36280757_4e56bfa2",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c010c2_a201f084",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa72b54e_a93e717a",
@@ -371,6 +443,24 @@
       "writtenOn": "2022-08-29T12:27:24Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e691d1_c8dee786",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa72b54e_a93e717a",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
