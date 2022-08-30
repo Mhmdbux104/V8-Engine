@@ -369,7 +369,10 @@ void IncrementalMarking::StartMarkingMinor() {
 
   local_marking_worklists()->Publish();
 
-  // TODO(v8:13012): Schedule concurrent marking.
+  if (FLAG_concurrent_marking && !heap_->IsTearingDown()) {
+    heap_->concurrent_marking()->ScheduleJob(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+  }
 
   if (FLAG_trace_incremental_marking) {
     heap()->isolate()->PrintWithTimestamp(
