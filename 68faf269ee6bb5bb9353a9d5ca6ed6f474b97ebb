@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e0bde5_eaf04761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-08-30T15:26:59Z",
+      "side": 1,
+      "message": "The existence of a non-null pointer to the jump optimization object causes alignment to not be applied in the builtins, we can avoid this issue by turning off jump optimization for all platforms that don\u0027t support it.",
+      "revId": "68faf269ee6bb5bb9353a9d5ca6ed6f474b97ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
