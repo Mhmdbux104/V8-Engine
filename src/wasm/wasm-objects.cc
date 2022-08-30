@@ -149,12 +149,7 @@ Handle<WasmTableObject> WasmTableObject::New(
     Isolate* isolate, Handle<WasmInstanceObject> instance, wasm::ValueType type,
     uint32_t initial, bool has_maximum, uint32_t maximum,
     Handle<FixedArray>* entries, Handle<Object> initial_value) {
-  // TODO(7748): Make this work with other types when spec clears up.
-  {
-    const WasmModule* module =
-        instance.is_null() ? nullptr : instance->module();
-    CHECK(wasm::WasmTable::IsValidTableType(type, module));
-  }
+  CHECK(type.is_object_reference());
 
   Handle<FixedArray> backing_store = isolate->factory()->NewFixedArray(initial);
   for (int i = 0; i < static_cast<int>(initial); ++i) {
@@ -292,12 +287,17 @@ int WasmTableObject::Grow(Isolate* isolate, Handle<WasmTableObject> table,
         UNREACHABLE();
       default:
         DCHECK(!table->instance().IsUndefined());
-        // TODO(7748): Relax this once we have struct/array/i31ref tables.
-        DCHECK(WasmInstanceObject::cast(table->instance())
-                   .module()
-                   ->has_signature(table->type().ref_index()));
-        init_value = i::WasmInternalFunction::FromExternal(init_value, isolate)
-                         .ToHandleChecked();
+        const bool kIsFunc = WasmInstanceObject::cast(table->instance())
+                                 .module()
+                                 ->has_signature(table->type().ref_index());
+        if (kIsFunc) {
+          init_value =
+              i::WasmInternalFunction::FromExternal(init_value, isolate)
+                  .ToHandleChecked();
+        } else if (!i::FLAG_wasm_gc_js_interop &&
+                   entry_repr == ValueRepr::kJS) {
+          i::wasm::TryUnpackObjectWrapper(isolate, init_value);
+        }
     }
   }
 
@@ -401,12 +401,18 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
       UNREACHABLE();
     default:
       DCHECK(!table->instance().IsUndefined());
-      // TODO(7748): Relax this once we have struct/array/i31ref tables.
-      DCHECK(WasmInstanceObject::cast(table->instance())
-                 .module()
-                 ->has_signature(table->type().ref_index()));
-      SetFunctionTableEntry(isolate, table, entries, entry_index, entry,
-                            entry_repr);
+      if (WasmInstanceObject::cast(table->instance())
+              .module()
+              ->has_signature(table->type().ref_index())) {
+        SetFunctionTableEntry(isolate, table, entries, entry_index, entry,
+                              entry_repr);
+        return;
+      }
+      // Indexed struct and array types.
+      if (!i::FLAG_wasm_gc_js_interop && entry_repr == ValueRepr::kJS) {
+        i::wasm::TryUnpackObjectWrapper(isolate, entry);
+      }
+      entries->set(entry_index, *entry);
       return;
   }
 }
@@ -465,10 +471,23 @@ Handle<Object> WasmTableObject::Get(Isolate* isolate,
       UNREACHABLE();
     default:
       DCHECK(!table->instance().IsUndefined());
-      // TODO(7748): Relax this once we have struct/array/i31ref tables.
-      DCHECK(WasmInstanceObject::cast(table->instance())
-                 .module()
-                 ->has_signature(table->type().ref_index()));
+      const WasmModule* module =
+          WasmInstanceObject::cast(table->instance()).module();
+      if (module->has_array(table->type().ref_index()) ||
+          module->has_struct(table->type().ref_index())) {
+        if (as_repr == ValueRepr::kJS && !FLAG_wasm_gc_js_interop &&
+            entry->IsWasmObject()) {
+          // Transform wasm object into JS-compliant representation.
+          Handle<JSObject> wrapper =
+              isolate->factory()->NewJSObject(isolate->object_function());
+          JSObject::AddProperty(
+              isolate, wrapper,
+              isolate->factory()->wasm_wrapped_object_symbol(), entry, NONE);
+          return wrapper;
+        }
+        return entry;
+      }
+      DCHECK(module->has_signature(table->type().ref_index()));
       if (entry->IsWasmInternalFunction()) {
         return as_repr == ValueRepr::kJS
                    ? handle(
@@ -2472,13 +2491,25 @@ bool TypecheckJSObject(Isolate* isolate, const WasmModule* module,
                 "function object";
 
             return false;
+          } else {
+            // A struct or array type with index is expected.
+            DCHECK(module->has_struct(expected.ref_index()) ||
+                   module->has_array(expected.ref_index()));
+            if (!value->IsWasmStruct() && !value->IsWasmArray() &&
+                (FLAG_wasm_gc_js_interop ||
+                 !TryUnpackObjectWrapper(isolate, value))) {
+              *error_message = "object incompatible with wasm type";
+              return false;
+            }
+            auto wasm_obj = Handle<WasmObject>::cast(value);
+            uint32_t idx = wasm_obj->map().wasm_type_info().type_index();
+            // FIXME(mliedtke): How to do this in case of multiple modules?
+            if (idx != expected.ref_index()) {
+              *error_message = "object incompatible with wasm type";
+              return false;
+            }
+            return true;
           }
-          // TODO(7748): Implement when the JS API for structs/arrays is decided
-          // on.
-          *error_message =
-              "passing struct/array-typed objects between Webassembly and "
-              "Javascript is not supported yet.";
-          return false;
       }
     }
     case kRtt:
