@@ -921,9 +921,7 @@ class ModuleDecoderTemplate : public Decoder {
 
       ValueType table_type = consume_value_type();
       if (!WasmTable::IsValidTableType(table_type, module_.get())) {
-        error(type_position,
-              "Currently, only externref and function references are allowed "
-              "as table types");
+        error(type_position, "Only reference types can be used as table types");
         continue;
       }
       if (!has_initializer && !table_type.is_defaultable()) {
