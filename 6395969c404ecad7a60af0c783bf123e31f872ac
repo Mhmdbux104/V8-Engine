@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4ba0f5_66dd4ad1",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-30T15:25:01Z",
+      "side": 1,
+      "message": "Note that this one has actually cause known test failures on lite mode. I\u0027m not aware of test failures of the other 2 changes. Maybe those skips aren\u0027t actually necessary... but that\u0027s not so important.\n\nActually I think that the unittests are only run in default variant anyways? So the nooptimization below is probably a no-op.",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
