@@ -138,6 +138,9 @@ class Accessors : public AllStatic {
       Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter,
       AccessorNameBooleanSetterCallback setter);
 
+  V8_EXPORT_PRIVATE static Handle<AccessorInfo> MakeLazyAccessor(
+      Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter);
+
  private:
 #define ACCESSOR_INFO_DECLARATION(_, accessor_name, AccessorName, ...) \
   static Handle<AccessorInfo> Make##AccessorName##Info(Isolate* isolate);

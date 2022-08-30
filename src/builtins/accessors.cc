@@ -44,6 +44,25 @@ Handle<AccessorInfo> Accessors::MakeAccessor(
   return info;
 }
 
+Handle<AccessorInfo> Accessors::MakeLazyAccessor(
+    Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter) {
+  Factory* factory = isolate->factory();
+  Handle<AccessorInfo> info = factory->NewAccessorInfo();
+  info->set_all_can_read(false);
+  info->set_all_can_write(false);
+  info->set_is_special_data_property(true);
+  info->set_is_sloppy(false);
+  info->set_replace_on_access(true);
+  info->set_getter_side_effect_type(SideEffectType::kHasSideEffect);
+  info->set_setter_side_effect_type(SideEffectType::kHasSideEffect);
+  name = factory->InternalizeName(name);
+  info->set_name(*name);
+  info->set_getter(isolate, reinterpret_cast<Address>(getter));
+  info->set_setter(isolate,
+                   reinterpret_cast<Address>(&ReconfigureToDataProperty));
+  return info;
+}
+
 static V8_INLINE bool CheckForName(Isolate* isolate, Handle<Name> name,
                                    Handle<String> property_name, int offset,
                                    FieldIndex::Encoding encoding,
