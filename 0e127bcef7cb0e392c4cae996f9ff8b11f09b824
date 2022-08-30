@@ -34,6 +34,24 @@
       "parentUuid": "a1dabe9c_fc9a6613",
       "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574017db_244f483b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2022-08-30T09:51:44Z",
+      "side": 1,
+      "message": "In general, I think we\u0027ve tried to make it so that a clean build shouldn\u0027t be generating spurious messages like this. So if there\u0027s a way to suppress this for \"default\" configs without breaking other workflows, that would be appreciated.",
+      "parentUuid": "e34ab5e5_9d8b4e55",
+      "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
