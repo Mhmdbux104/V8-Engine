@@ -290,4 +290,38 @@
   'RegExpTestWithContext.UnicodePropertyEscapeCodeSize': [SKIP],
 }],  # no_i18n == True
 
+################################################################################
+['is_fuchsia', {
+  'BytecodeGeneratorTest.AssignmentsInBinaryExpression':[SKIP],
+  'BytecodeGeneratorTest.AsyncGenerators':[SKIP],
+  'BytecodeGeneratorTest.CallAndSpread':[SKIP],
+  'BytecodeGeneratorTest.ClassAndSuperClass':[SKIP],
+  'BytecodeGeneratorTest.CompareNil':[SKIP],
+  'BytecodeGeneratorTest.CompoundExpressions':[SKIP],
+  'BytecodeGeneratorTest.ContextVariables':[SKIP],
+  'BytecodeGeneratorTest.CountOperators':[SKIP],
+  'BytecodeGeneratorTest.DeleteLookupSlotInEval':[SKIP],
+  'BytecodeGeneratorTest.DestructuringAssignment':[SKIP],
+  'BytecodeGeneratorTest.DoDebugger':[SKIP],
+  'BytecodeGeneratorTest.Eval':[SKIP],
+  'BytecodeGeneratorTest.ForAwaitOf':[SKIP],
+  'BytecodeGeneratorTest.ForOf':[SKIP],
+  'BytecodeGeneratorTest.ForOfLoop':[SKIP],
+  'BytecodeGeneratorTest.FunctionLiterals':[SKIP],
+  'BytecodeGeneratorTest.Generators':[SKIP],
+  'BytecodeGeneratorTest.LookupSlot':[SKIP],
+  'BytecodeGeneratorTest.PrimitiveExpressions':[SKIP],
+  'BytecodeGeneratorTest.PrivateAccessorDeclaration':[SKIP],
+  'BytecodeGeneratorTest.PrivateMethodAccess':[SKIP],
+  'BytecodeGeneratorTest.PropertyLoads':[SKIP],
+  'BytecodeGeneratorTest.PublicClassFields':[SKIP],
+  'BytecodeGeneratorTest.StandardForLoop':[SKIP],
+  'BytecodeGeneratorTest.StaticPrivateMethodDeclaration':[SKIP],
+  'BytecodeGeneratorTest.StoreGlobal':[SKIP],
+  'BytecodeGeneratorTest.Switch':[SKIP],
+  'BytecodeGeneratorTest.TryCatch':[SKIP],
+  'BytecodeGeneratorTest.TryFinally':[SKIP],
+  'BytecodeGeneratorTest.UnaryOperators':[SKIP],
+}],
+
 ]

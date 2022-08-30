@@ -166,6 +166,8 @@ class BaseTestRunner(object):
       args = self._parse_test_args(args)
 
       with os_context(self.target_os, self.options) as ctx:
+        assert ctx, "Context was not resolved"
+        assert ctx.command, f"Context {type(ctx)} has no command builder"
         names = self._args_to_suite_names(args)
         tests = self._load_testsuite_generators(ctx, names)
         self._setup_env()
@@ -326,6 +328,8 @@ class BaseTestRunner(object):
     # Android, which is determined by build output.
     if self.build_config.is_android:
       self.target_os = 'android'
+    if self.build_config.is_fuchsia:
+      self.target_os = 'fuchsia'
     else:
       self.target_os = utils.GuessOS()
 
@@ -560,6 +564,8 @@ class BaseTestRunner(object):
             self.options.isolates,
         "is_clang":
             self.build_config.is_clang,
+        "is_fuchsia":
+            self.build_config.is_fuchsia,
         "is_full_debug":
             self.build_config.is_full_debug,
         "mips_arch_variant":
