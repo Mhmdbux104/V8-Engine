@@ -249,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "403c4f74_b7257bfd",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:58:38Z",
+      "side": 1,
+      "message": "+1 for `fetch_sub` to make things simpler.",
+      "parentUuid": "698131ed_41f447e9",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "737499ad_ff216921",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 6
@@ -367,6 +385,24 @@
       "side": 1,
       "message": "(answered in another thread)",
       "parentUuid": "3555d355_45cdd084",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a91dce_3af6709a",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:58:38Z",
+      "side": 1,
+      "message": "Anyway, do we still require full fence when accessing the count? Shouldn\u0027t we use `std::memory_order_relaxed` memory order instead?",
+      "parentUuid": "2586d7c7_1505ea95",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
