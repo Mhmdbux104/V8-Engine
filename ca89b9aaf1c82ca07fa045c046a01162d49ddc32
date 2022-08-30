@@ -18,6 +18,207 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fba450_77ba9965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Overall, LGTM! :)\nFeel free to disregard my comments suggesting to use macros. And, if you use the macros, feel free to disregard my comments suggesting additional DCHECK, as they would be hard to add with the macros. ",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9d9172_fada6323",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "As we discussed offline, it could be nice to factorize a bit those definitions. Something like:\n```\n#define DECL_BINOP(op, type) \\\n  OpIndex type ## op(OpIndex left, OpIndex right, MachineRepresentation rep) { \\\n    return subclass().type ## Binop(left, right, type ## BinopOp::Kind::k##op, rep);  \\\n  } \\\n\nDECL_BINOP(Add, Word)\nDECL_BINOP(Sub, Word)\nDECL_BINOP(Add, Float)\nDECL_BINOP(Sub, Float)\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf63959_95be4c8c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Maybe `DCHECK_EQ(rep, MachineRepresentation::kWord32)`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48fdc17_a9f85295",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Maybe `DCHECK_EQ(rep, MachineRepresentation::kWord32)` as well?",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0233fc7f_063b45b8",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Can you have kWord64 here? There is no `Int64MulWithOverflow` machine operator...",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf48764a_1e14eb26",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Maybe `DCHECK_EQ(rep, MachineRepresentation::kFloat64)`?",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bb3694_afeb5f1f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Would it make sense to add a `DCHECK_EQ(value \u0026 0xffffffff, value)` or something similar to make sure that we don\u0027t lose non-zero bits?",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 8
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37ef246_82f41596",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "Could you maybe write this as a switch on `rep`, like `OpIndex WordConstant(uint64_t value, MachineRepresentation rep)` does (see a few lines above), just to have a more uniform code base?",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 34
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29b6859_b46dcad5",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T12:01:50Z",
+      "side": 1,
+      "message": "What would you think of?\n```\n#define BUILD_BINOP(tf_opcode, ts_func, rep) \\\n  case IrOpcode::k ## tf_opcode: \\\n    return assembler.ts_func(Map(node-\u003eInputAt(0)), Map(node-\u003eInputAt(1)), MachineRepresentation::k ## rep); \\\n\nBUILD_BINOP(Int32Add, WordAdd, Word32)\nBUILD_BINOP(Int32AddWithOverflow, AddWithOverflow, Word32)\nBUILD_BINOP(Int64Add, WordAdd, Word64)\n....\n```\n(yeah, I feel in a macro-mood lately...)",
+      "range": {
+        "startLine": 467,
+        "startChar": 3,
+        "endLine": 467,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8f4185_ce73ee3d",
