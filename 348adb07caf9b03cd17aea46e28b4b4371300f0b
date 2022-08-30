@@ -16,6 +16,24 @@
       "message": "Accidental line deletion?",
       "revId": "348adb07caf9b03cd17aea46e28b4b4371300f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4b7202_63dbf6e1",
+        "filename": "src/objects/string-table-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b753f0c2_5c98fdc9",
+      "revId": "348adb07caf9b03cd17aea46e28b4b4371300f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

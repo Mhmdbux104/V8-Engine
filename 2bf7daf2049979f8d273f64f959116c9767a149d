@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c740766f_170fbf12",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2842,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "No it is not. I didn\u0027t add a DCHECK here as we don\u0027t really rely on that fact here and it is checked during heap verification (`ThinString::actual()` is always an `InternalizedString`).",
+      "parentUuid": "0f6237c1_7dff6b4d",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b47ce45c_74b1cff2",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 6
@@ -121,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be62c0b_44f9add3",
+        "filename": "src/objects/string-forwarding-table-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "This is correct.\nAdded comments as you suggested.",
+      "parentUuid": "a203d5df_e1eb34d4",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e9a5a0d_815a16f5",
@@ -146,6 +182,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c3a91b_5ac8da67",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "I don\u0027t think we can relax these cases. We will never hit them for shared external strings (see my comment on `MigrateExternalStringResource`). However the DCHECK with TODO is obviously not what we want (tbh I missed these after I reasoned that we will never hit this path for shared external strings).\n\nI don\u0027t actually think we can support these \"optimizations\" of not copying the content when we share the string table.\nAs you pointed out, the internalized external string in the string table has a null resource until the resource is set in `MakeThin`.\nThere could be a race if another thread looks up the string (which results in a string table hit) before the thread that internalized the external string \"finishes the internalization\" by completing `MakeThin`.\ne.g.:\nT1 internalizes a cached external (non-shared) string S1 and is paused between inserting the newly created internalized external string (without resource) and calling `MakeThin`.\nT2 looks up a string S2 with the same content as S1, resulting in a string table hit and returning the internalized external string without resource.\nDoes this make sense?\n\nTo prevent this, I included `FLAG_shared_string_table` in the conditions instead of DCHECKing. Hopefully this scenario is rare enough that this isn\u0027t an issue (at least for now).\nWDYT?",
+      "parentUuid": "5e9a5a0d_815a16f5",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 23
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71054aec_939b0959",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 6
@@ -157,6 +217,30 @@
       "writtenOn": "2022-08-29T23:12:28Z",
       "side": 1,
       "message": "Can remove this TODO now. 😊",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 46
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e594756_aff6b879",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71054aec_939b0959",
       "range": {
         "startLine": 435,
         "startChar": 0,
@@ -192,6 +276,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a286ccc9_883843ee",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "This won\u0027t happen, as shared external strings are always in-place internalizable.\nI added DCHECKS to ensure the external strings are not shared when we initialize them with a null resource and rely on `MakeThin` to set the correct resource.",
+      "parentUuid": "fd24cebb_a0262499",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db51976_a3f912cb",
         "filename": "src/objects/string.cc",
         "patchSetId": 6
@@ -203,6 +311,24 @@
       "writtenOn": "2022-08-29T23:12:28Z",
       "side": 1,
       "message": "Nit: `MarkingForExternalizationDuringGC`?",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced9c2ef_c0ceca6a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db51976_a3f912cb",
       "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +346,30 @@
       "writtenOn": "2022-08-29T23:12:28Z",
       "side": 1,
       "message": "Maybe \"after creating a filler in the NotifyObjectSizeChange call\"",
+      "range": {
+        "startLine": 346,
+        "startChar": 69,
+        "endLine": 346,
+        "endChar": 75
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "689fc458_b13096b1",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ddf5bec_a5700827",
       "range": {
         "startLine": 346,
         "startChar": 69,
@@ -253,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e5a5eb_f5e5bbaf",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b14126_fc3ce836",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1025,
+        "endChar": 53
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b27a6e9_3d6488e2",
@@ -266,6 +440,30 @@
       "writtenOn": "2022-08-29T23:12:28Z",
       "side": 1,
       "message": "ExternalStrings",
+      "range": {
+        "startLine": 1170,
+        "startChar": 45,
+        "endLine": 1170,
+        "endChar": 56
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23fe27d_f1a138ef",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b27a6e9_3d6488e2",
       "range": {
         "startLine": 1170,
         "startChar": 45,
