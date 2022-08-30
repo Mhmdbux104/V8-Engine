@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1db64ce_744c1330",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-30T16:21:43Z",
+      "side": 1,
+      "message": "nit: Are there any other cases here other than null? If not, maybe it\u0027s more clear to write \n`!entry-\u003eIsNull()`.",
+      "range": {
+        "startLine": 479,
+        "startChar": 12,
+        "endLine": 479,
+        "endChar": 33
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e89a3b9_48f50664",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-30T16:21:43Z",
+      "side": 1,
+      "message": "First, please use the new syntax for accessing v8 flags.\nSecond, I feel the condition should be \n```\nv8_flags.wasm_gc_interop ? !TryUnpackObjectWrapper(isolate, value)\n                         : !value-\u003eIsWasmStruct() \u0026\u0026 !value-\u003eIsWasmArray()\n```",
+      "range": {
+        "startLine": 2498,
+        "startChar": 16,
+        "endLine": 2500,
+        "endChar": 57
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de0eee52_22cfb6b2",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -41,6 +87,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d400781e_4429d78d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-30T16:21:43Z",
+      "side": 1,
+      "message": "This is not the canonicalized type: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-instantiate.cc;drc\u003dc4977018143e1fe7e98e11abde44db45b87fe0dd;l\u003d734\n\nTo find the module that defines the type, you can go through\n`wasm_obj-\u003emap().wasm_type_info().instance().module()`.",
+      "parentUuid": "de0eee52_22cfb6b2",
+      "range": {
+        "startLine": 2506,
+        "startChar": 12,
+        "endLine": 2506,
+        "endChar": 75
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1621370b_8ee89317",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-30T16:21:43Z",
+      "side": 1,
+      "message": "This is too strict: We need a subtyping check instead.",
+      "range": {
+        "startLine": 2507,
+        "startChar": 16,
+        "endLine": 2507,
+        "endChar": 43
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2ca37388_869346b5",
@@ -54,6 +147,30 @@
       "writtenOn": "2022-08-30T14:10:07Z",
       "side": 1,
       "message": "I guess, this could be a nice feature in the future to have type group support in the wasm builder? I didn\u0027t remember that it isn\u0027t sufficient that types are equivalent for the canonicalization but that the whole type group has to be equivalent.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 34
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3addb261_a4dab617",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-30T16:21:43Z",
+      "side": 1,
+      "message": "We definitely want to support arbitrary recursive groups. There has been a TODO in the code about this for a while.",
+      "parentUuid": "2ca37388_869346b5",
       "range": {
         "startLine": 428,
         "startChar": 0,
