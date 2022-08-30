@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "350446d6_cd9625ac",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "356afefb_774ca35e",
+      "range": {
+        "startLine": 1211,
+        "startChar": 16,
+        "endLine": 1211,
+        "endChar": 23
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "714cad52_395d4dc4",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-08-29T17:14:49Z",
       "side": 1,
       "message": "nit: inline this?",
+      "range": {
+        "startLine": 1224,
+        "startChar": 7,
+        "endLine": 1224,
+        "endChar": 54
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed7a2c2_e7306904",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714cad52_395d4dc4",
       "range": {
         "startLine": 1224,
         "startChar": 7,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c919209_f7fae5b1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76adc9cb_2c5f5771",
+      "range": {
+        "startLine": 1242,
+        "startChar": 6,
+        "endLine": 1242,
+        "endChar": 22
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc46a7ff_caa31f39",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec99bfd_0f4803d9",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc46a7ff_caa31f39",
+      "range": {
+        "startLine": 1326,
+        "startChar": 2,
+        "endLine": 1326,
+        "endChar": 54
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6850337b_65fa80f1",
@@ -157,6 +253,30 @@
       "writtenOn": "2022-08-29T17:14:49Z",
       "side": 1,
       "message": "same here: this is a size, not a slot count",
+      "range": {
+        "startLine": 1332,
+        "startChar": 6,
+        "endLine": 1332,
+        "endChar": 22
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c40cd4d_09bcdb5f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6850337b_65fa80f1",
       "range": {
         "startLine": 1332,
         "startChar": 6,
@@ -204,6 +324,30 @@
       "side": 1,
       "message": "FWIW, I\u0027d be fine with the existing name. Between Leszek\u0027s two suggestions, I prefer `TurbofanStubWithContextFrame`, because the latter (\"NonJS...\") is both less descriptive, and sounds like it might include TF-optimized Wasm frames.",
       "parentUuid": "48812a5d_15018161",
+      "range": {
+        "startLine": 556,
+        "startChar": 6,
+        "endLine": 556,
+        "endChar": 26
+      },
+      "revId": "38cab60d2eb9ec6f20f0d7981fb8aa27de7e33f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ee609b_c248cfbc",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-30T07:20:39Z",
+      "side": 1,
+      "message": "I used StubWithContext, since StubFrame was already something we use. But I agree TurbofanStubWithContextFrame is more expressive.\nDone.",
+      "parentUuid": "f9a89de3_c6ba09bd",
       "range": {
         "startLine": 556,
         "startChar": 6,
