@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1bafd2_8c6c7e1b",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:15:25Z",
+      "side": 1,
+      "message": "Nit: basically it\u0027s `MakeAccessor(isolate, name, getter, nullptr)`. Let\u0027s use that instead.",
+      "revId": "1b9d9cc2ac5fee98faa0936ca2eb93eeed3d8658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0086babd_8aa83778",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4878,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T11:15:25Z",
+      "side": 1,
+      "message": "Given that it was already ok during actual bootstrapping (see the calls to `isolate_-\u003eobject_function()`) it should definitely be fine doing from inside the getter callback.",
+      "revId": "1b9d9cc2ac5fee98faa0936ca2eb93eeed3d8658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
