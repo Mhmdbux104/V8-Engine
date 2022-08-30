@@ -16,6 +16,24 @@
       "message": "This has somehow not worked, see: https://crbug.com/v8/13240",
       "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59759576_87c949f7",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-30T10:53:03Z",
+      "side": 1,
+      "message": "I think the / is wrong, since the test name is:\nSloppyEqualityTest.SloppyEqualityTest",
+      "parentUuid": "224bcf7e_7bf65728",
+      "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
