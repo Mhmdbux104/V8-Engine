@@ -2033,8 +2033,6 @@ void TurboAssembler::JumpHelper(int64_t offset, RelocInfo::Mode rmode,
 
 // The calculated offset is either:
 // * the 'target' input unmodified if this is a Wasm call, or
-// * the offset of the target from the code range start, if this is a call to
-//   un-embedded builtin, or
 // * the offset of the target from the current PC, in instructions, for any
 //   other type of call.
 int64_t TurboAssembler::CalculateTargetOffset(Address target,
@@ -2045,18 +2043,7 @@ int64_t TurboAssembler::CalculateTargetOffset(Address target,
     // address at this point, and needs to be encoded as-is.
     return offset;
   }
-  if (RelocInfo::IsRuntimeEntry(rmode)) {
-    // The runtime entry targets are used for generating short builtin calls
-    // from JIT-compiled code (it's not used during snapshot creation).
-    // The value is encoded as an offset from the code range (see
-    // Assembler::runtime_entry_at()).
-    // Note, that builtin-to-builitin calls use different OFF_HEAP_TARGET mode
-    // and therefore are encoded differently.
-    DCHECK_NE(options().code_range_base, 0);
-    offset -= static_cast<int64_t>(options().code_range_base);
-  } else {
-    offset -= reinterpret_cast<int64_t>(pc);
-  }
+  offset -= reinterpret_cast<int64_t>(pc);
   DCHECK_EQ(offset % kInstrSize, 0);
   offset = offset / static_cast<int>(kInstrSize);
   return offset;
@@ -2066,6 +2053,13 @@ void TurboAssembler::Jump(Address target, RelocInfo::Mode rmode,
                           Condition cond) {
   int64_t offset = CalculateTargetOffset(target, rmode, pc_);
   JumpHelper(offset, rmode, cond);
+}
+
+void TurboAssembler::Jump(Builtin builtin, RelocInfo::Mode rmode,
+                          Condition cond) {
+  DCHECK(Builtins::IsBuiltinId(builtin));
+  DCHECK(RelocInfo::IsRelativeBuiltinEntry(rmode));
+  JumpHelper(static_cast<int64_t>(builtin), rmode, cond);
 }
 
 void TurboAssembler::Jump(Handle<CodeT> code, RelocInfo::Mode rmode,
@@ -2110,6 +2104,12 @@ void TurboAssembler::Call(Address target, RelocInfo::Mode rmode) {
   } else {
     IndirectCall(target, rmode);
   }
+}
+
+void TurboAssembler::Call(Builtin builtin, RelocInfo::Mode rmode) {
+  DCHECK(Builtins::IsBuiltinId(builtin));
+  DCHECK(RelocInfo::IsRelativeBuiltinEntry(rmode));
+  near_call(static_cast<int>(builtin), rmode);
 }
 
 void TurboAssembler::Call(Handle<CodeT> code, RelocInfo::Mode rmode) {
@@ -2194,7 +2194,7 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
       break;
     }
     case BuiltinCallJumpMode::kPCRelative:
-      Call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
+      Call(builtin, RelocInfo::RELATIVE_BUILTIN_ENTRY);
       break;
     case BuiltinCallJumpMode::kIndirect: {
       UseScratchRegisterScope temps(this);
@@ -2242,7 +2242,7 @@ void TurboAssembler::TailCallBuiltin(Builtin builtin, Condition cond) {
       break;
     }
     case BuiltinCallJumpMode::kPCRelative:
-      Jump(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY, cond);
+      Jump(builtin, RelocInfo::RELATIVE_BUILTIN_ENTRY, cond);
       break;
     case BuiltinCallJumpMode::kIndirect: {
       LoadEntryFromBuiltin(builtin, temp);

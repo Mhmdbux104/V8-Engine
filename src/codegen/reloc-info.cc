@@ -345,8 +345,8 @@ void RelocInfo::set_wasm_stub_call_address(Address address,
 void RelocInfo::set_target_address(Address target,
                                    WriteBarrierMode write_barrier_mode,
                                    ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTargetMode(rmode_) || IsRuntimeEntry(rmode_) ||
-         IsWasmCall(rmode_));
+  DCHECK(IsCodeTargetMode(rmode_) || IsRelativeBuiltinEntry(rmode_) ||
+         IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
   Assembler::set_target_address_at(pc_, constant_pool_, target,
                                    icache_flush_mode);
   if (!host().is_null() && IsCodeTargetMode(rmode_) &&
@@ -406,6 +406,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "code target";
     case RELATIVE_CODE_TARGET:
       return "relative code target";
+    case RELATIVE_BUILTIN_ENTRY:
+      return "relative builtin target";
     case RUNTIME_ENTRY:
       return "runtime entry";
     case EXTERNAL_REFERENCE:
@@ -522,6 +524,13 @@ void RelocInfo::Verify(Isolate* isolate) {
     }
     case OFF_HEAP_TARGET: {
       Address addr = target_off_heap_target();
+      CHECK_NE(addr, kNullAddress);
+      CHECK(Builtins::IsBuiltinId(
+          OffHeapInstructionStream::TryLookupCode(isolate, addr)));
+      break;
+    }
+    case RELATIVE_BUILTIN_ENTRY: {
+      Address addr = target_address();
       CHECK_NE(addr, kNullAddress);
       CHECK(Builtins::IsBuiltinId(
           OffHeapInstructionStream::TryLookupCode(isolate, addr)));
