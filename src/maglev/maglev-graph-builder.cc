@@ -530,15 +530,12 @@ void MaglevGraphBuilder::VisitCompareOperation() {
       ValueNode *left, *right;
       if (IsRegisterEqualToAccumulator(0)) {
         left = right = LoadRegisterTagged(0);
-        AddNewNode<CheckHeapObject>({left});
-        AddNewNode<CheckSymbol>({left});
+        BuildCheckSymbol(left);
       } else {
         left = LoadRegisterTagged(0);
         right = GetAccumulatorTagged();
-        AddNewNode<CheckHeapObject>({left});
-        AddNewNode<CheckSymbol>({left});
-        AddNewNode<CheckHeapObject>({right});
-        AddNewNode<CheckSymbol>({right});
+        BuildCheckSymbol(left);
+        BuildCheckSymbol(right);
       }
       if (TryBuildCompareOperation<BranchIfReferenceCompare>(kOperation, left,
                                                              right)) {
@@ -879,13 +876,103 @@ void MaglevGraphBuilder::VisitStaLookupSlot() {
   SetAccumulator(BuildCallRuntime(StaLookupSlotFunction(flags), {name, value}));
 }
 
+void MaglevGraphBuilder::BuildCheckSmi(ValueNode* object) {
+  NodeInfo* known_info =
+      current_interpreter_frame_.known_node_aspects().GetInfoFor(object);
+  if (known_info != nullptr && known_info->is_smi()) return;
+
+  // TODO(leszeks): Figure out a way to also handle CheckedSmiUntag.
+  AddNewNode<CheckSmi>({object});
+  if (known_info == nullptr) {
+    current_interpreter_frame_.known_node_aspects().InsertNewInfo(
+        object, {NodeType::kSmi});
+  } else {
+    known_info->type = NodeType::kSmi;
+  }
+}
+
+void MaglevGraphBuilder::BuildCheckHeapObject(ValueNode* object) {
+  NodeInfo* known_info =
+      current_interpreter_frame_.known_node_aspects().GetInfoFor(object);
+  if (known_info != nullptr && known_info->is_heap_object()) return;
+
+  AddNewNode<CheckHeapObject>({object});
+  if (known_info == nullptr) {
+    current_interpreter_frame_.known_node_aspects().InsertNewInfo(
+        object, {NodeType::kAnyHeapObject});
+  } else {
+    known_info->type = NodeType::kAnyHeapObject;
+  }
+}
+
+void MaglevGraphBuilder::BuildCheckString(ValueNode* object) {
+  NodeInfo* known_info =
+      current_interpreter_frame_.known_node_aspects().GetInfoFor(object);
+  if (known_info != nullptr && known_info->is_string()) return;
+
+  if (known_info == nullptr || !known_info->is_heap_object()) {
+    AddNewNode<CheckHeapObject>({object});
+  }
+  AddNewNode<CheckString>({object});
+  if (known_info == nullptr) {
+    current_interpreter_frame_.known_node_aspects().InsertNewInfo(
+        object, {NodeType::kString});
+  } else {
+    known_info->type = NodeType::kString;
+  }
+}
+
+void MaglevGraphBuilder::BuildCheckSymbol(ValueNode* object) {
+  NodeInfo* known_info =
+      current_interpreter_frame_.known_node_aspects().GetInfoFor(object);
+  if (known_info != nullptr && known_info->is_symbol()) return;
+
+  if (known_info == nullptr || !known_info->is_heap_object()) {
+    AddNewNode<CheckHeapObject>({object});
+  }
+  AddNewNode<CheckSymbol>({object});
+  if (known_info == nullptr) {
+    current_interpreter_frame_.known_node_aspects().InsertNewInfo(
+        object, {NodeType::kSymbol});
+  } else {
+    known_info->type = NodeType::kSymbol;
+  }
+}
+
 void MaglevGraphBuilder::BuildMapCheck(ValueNode* object,
                                        const compiler::MapRef& map) {
-  AddNewNode<CheckHeapObject>({object});
+  auto& map_of_maps =
+      map.is_stable()
+          ? current_interpreter_frame_.known_node_aspects().stable_maps
+          : current_interpreter_frame_.known_node_aspects().unstable_maps;
+  auto it = map_of_maps.find(object);
+  if (it != map_of_maps.end()) {
+    if (it->second.equals(map)) {
+      // Map is already checked.
+      return;
+    }
+    // TODO(leszeks): Insert an unconditional deopt if the known type doesn't
+    // match the required type.
+  }
+  NodeInfo* known_info =
+      current_interpreter_frame_.known_node_aspects().GetInfoFor(object);
+  if (known_info == nullptr || !known_info->is_heap_object()) {
+    AddNewNode<CheckHeapObject>({object});
+  }
   if (map.is_migration_target()) {
     AddNewNode<CheckMapsWithMigration>({object}, map);
   } else {
     AddNewNode<CheckMaps>({object}, map);
+  }
+  map_of_maps.emplace(object, map);
+  if (map.is_stable()) {
+    compilation_unit_->broker()->dependencies()->DependOnStableMap(map);
+  }
+  if (known_info == nullptr) {
+    current_interpreter_frame_.known_node_aspects().InsertNewInfo(
+        object, {NodeType::kHeapObjectWithMap});
+  } else {
+    known_info->type = NodeType::kHeapObjectWithMap;
   }
 }
 
@@ -962,8 +1049,7 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
     // Check for string maps before checking if we need to do an access check.
     // Primitive strings always get the prototype from the native context
     // they're operated on, so they don't need the access check.
-    AddNewNode<CheckHeapObject>({object});
-    AddNewNode<CheckString>({object});
+    BuildCheckString(object);
   } else if (do_access_check_on_lookup_start_object) {
     return false;
   } else {
@@ -1190,7 +1276,7 @@ bool MaglevGraphBuilder::TryBuildMonomorphicStoreFromSmiHandler(
 
   ValueNode* value = GetAccumulatorTagged();
   if (representation == Representation::kSmi) {
-    AddNewNode<CheckSmi>({value});
+    BuildCheckSmi(value);
     AddNewNode<StoreTaggedFieldNoWriteBarrier>({store_target, value}, offset);
     return true;
   }
@@ -1215,7 +1301,7 @@ bool MaglevGraphBuilder::TryBuildMonomorphicStoreFromSmiHandler(
 
       BuildMapCheck(value, *maybe_field_map);
     } else {
-      AddNewNode<CheckHeapObject>({value});
+      BuildCheckHeapObject(value);
     }
   }
   AddNewNode<StoreTaggedFieldWithWriteBarrier>({store_target, value}, offset);
@@ -2120,7 +2206,7 @@ void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
   switch (broker()->GetFeedbackForBinaryOperation(
       compiler::FeedbackSource(feedback(), slot))) {
     case BinaryOperationHint::kSignedSmall:
-      AddNewNode<CheckSmi>({value});
+      BuildCheckSmi(value);
       break;
     case BinaryOperationHint::kSignedSmallInputs:
       UNREACHABLE();

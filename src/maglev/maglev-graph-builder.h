@@ -310,12 +310,18 @@ class MaglevGraphBuilder {
 
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(size_t input_count, Args&&... args) {
+    if (NodeT::kProperties.non_memory_side_effects()) {
+      current_interpreter_frame_.known_node_aspects().unstable_maps.clear();
+    }
     return AddNode(
         CreateNewNode<NodeT>(input_count, std::forward<Args>(args)...));
   }
 
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args) {
+    if (NodeT::kProperties.non_memory_side_effects()) {
+      current_interpreter_frame_.known_node_aspects().unstable_maps.clear();
+    }
     return AddNode(CreateNewNode<NodeT>(inputs, std::forward<Args>(args)...));
   }
 
@@ -506,12 +512,16 @@ class MaglevGraphBuilder {
   ValueNode* GetConstant(const compiler::ObjectRef& ref) {
     if (ref.IsSmi()) return GetSmiConstant(ref.AsSmi());
 
-    // TODO(verwaest): Cache and handle roots.
+    // TODO(verwaest): Handle roots.
     const compiler::HeapObjectRef& constant = ref.AsHeapObject();
-    Constant* node = CreateNewNode<Constant>(0, constant);
-    if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
-    graph_->AddConstant(node);
-    return node;
+    auto it = graph_->constants().find(constant);
+    if (it == graph_->constants().end()) {
+      Constant* node = CreateNewNode<Constant>(0, constant);
+      if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
+      graph_->constants().emplace(constant, node);
+      return node;
+    }
+    return it->second;
   }
 
   bool IsConstantNodeTheHole(ValueNode* value) {
@@ -865,6 +875,10 @@ class MaglevGraphBuilder {
   bool TryBuildPropertyCellAccess(
       const compiler::GlobalAccessFeedback& global_access_feedback);
 
+  void BuildCheckSmi(ValueNode* object);
+  void BuildCheckHeapObject(ValueNode* object);
+  void BuildCheckString(ValueNode* object);
+  void BuildCheckSymbol(ValueNode* object);
   void BuildMapCheck(ValueNode* object, const compiler::MapRef& map);
 
   bool TryBuildMonomorphicLoad(ValueNode* object, const compiler::MapRef& map,

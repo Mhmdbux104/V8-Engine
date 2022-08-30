@@ -24,21 +24,129 @@ namespace maglev {
 class BasicBlock;
 class MergePointInterpreterFrameState;
 
+template <typename LeftMap, typename RightMap, typename MergeFunc>
+void DestructivelyIntersect(LeftMap& lhs_map, const RightMap& rhs_map,
+                            MergeFunc&& func) {
+  auto lhs_it = lhs_map.begin();
+  auto rhs_it = rhs_map.begin();
+  while (lhs_it != lhs_map.end() && rhs_it != rhs_map.end()) {
+    if (lhs_it->first < rhs_it->first) {
+      // Remove from LHS elements that are not in RHS.
+      lhs_it = lhs_map.erase(lhs_it);
+    } else if (rhs_it->first < lhs_it->first) {
+      // Skip over elements that are only in RHS.
+      ++rhs_it;
+    } else {
+      // Apply the merge function to the two iterators. The iterators are
+      // post-incremented so that the function can safely erase them without
+      // affecting the iteration.
+      func(lhs_it++, rhs_it++);
+    }
+  }
+}
+
+enum class NodeType {
+  kUnknown = 0,
+  kSmi = 0b1,
+  kAnyHeapObject = 0b000010,
+  kString = 0b000110,
+  kSymbol = 0b001010,
+  kHeapNumber = 0b010010,
+  kHeapObjectWithMap = 0b100010,
+};
+
+struct NodeInfo {
+  NodeType type;
+  // TODO(leszeks): Consider adding more info for nodes here, e.g. alternative
+  // representations or previously loaded fields.
+
+  bool is_smi() const { return type == NodeType::kSmi; }
+  bool is_heap_object() const {
+    return static_cast<int>(type) & static_cast<int>(NodeType::kAnyHeapObject);
+  }
+  bool is_string() const { return type == NodeType::kString; }
+  bool is_symbol() const { return type == NodeType::kSymbol; }
+};
+
+struct KnownNodeAspects {
+  explicit KnownNodeAspects(Zone* zone)
+      : node_infos(zone), stable_maps(zone), unstable_maps(zone) {}
+
+  KnownNodeAspects(const KnownNodeAspects& other) = delete;
+  KnownNodeAspects& operator=(const KnownNodeAspects& other) = delete;
+  KnownNodeAspects(KnownNodeAspects&& other) = delete;
+  KnownNodeAspects& operator=(KnownNodeAspects&& other) = delete;
+
+  KnownNodeAspects* Clone(Zone* zone) const {
+    KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
+    clone->node_infos = node_infos;
+    clone->stable_maps = stable_maps;
+    clone->unstable_maps = unstable_maps;
+    return clone;
+  }
+
+  // Loop headers can safely clone the node types, since those won't be
+  // invalidated in the loop body, and similarly stable maps will have
+  // dependencies installed. Unstable maps however might be invalidated by
+  // calls, and we don't know about these until it's too late.
+  KnownNodeAspects* CloneWithoutUnstableMaps(Zone* zone) const {
+    KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
+    clone->node_infos = node_infos;
+    clone->stable_maps = stable_maps;
+    return clone;
+  }
+
+  NodeInfo* GetInfoFor(ValueNode* node) {
+    auto it = node_infos.find(node);
+    if (it == node_infos.end()) return nullptr;
+    return &it->second;
+  }
+
+  void InsertNewInfo(ValueNode* node, NodeInfo info) {
+    node_infos.emplace(node, info);
+  }
+
+  void Merge(const KnownNodeAspects& other) {
+    DestructivelyIntersect(
+        node_infos, other.node_infos, [&](auto lhs_it, auto rhs_it) {
+          lhs_it->second.type =
+              static_cast<NodeType>(static_cast<int>(lhs_it->second.type) &
+                                    static_cast<int>(rhs_it->second.type));
+          if (lhs_it->second.type == NodeType::kUnknown) {
+            node_infos.erase(lhs_it);
+          }
+        });
+    DestructivelyIntersect(stable_maps, other.stable_maps,
+                           [&](auto lhs_it, auto rhs_it) {
+                             if (!lhs_it->second.equals(rhs_it->second)) {
+                               stable_maps.erase(lhs_it);
+                             }
+                           });
+    DestructivelyIntersect(unstable_maps, other.unstable_maps,
+                           [&](auto lhs_it, auto rhs_it) {
+                             if (!lhs_it->second.equals(rhs_it->second)) {
+                               unstable_maps.erase(lhs_it);
+                             }
+                           });
+  }
+
+  // TODO(leszeks): Store these more efficiently than with std::map -- in
+  // particular, clear out entries that are no longer reachable, perhaps also
+  // allow lookup by interpreter register rather than by node pointer.
+
+  // Permanently true if checked in a dominator.
+  ZoneMap<ValueNode*, NodeInfo> node_infos;
+  // True across side-effecting calls, as long as we install a dependency.
+  ZoneMap<ValueNode*, compiler::MapRef> stable_maps;
+  // Flushed after side-effecting calls.
+  ZoneMap<ValueNode*, compiler::MapRef> unstable_maps;
+};
+
 class InterpreterFrameState {
  public:
   explicit InterpreterFrameState(const MaglevCompilationUnit& info)
-      : frame_(info) {}
-
-  InterpreterFrameState(const MaglevCompilationUnit& info,
-                        const InterpreterFrameState& state)
-      : frame_(info) {
-    frame_.CopyFrom(info, state.frame_, nullptr);
-  }
-
-  void CopyFrom(const MaglevCompilationUnit& info,
-                const InterpreterFrameState& state) {
-    frame_.CopyFrom(info, state.frame_, nullptr);
-  }
+      : frame_(info),
+        known_node_aspects_(info.zone()->New<KnownNodeAspects>(info.zone())) {}
 
   inline void CopyFrom(const MaglevCompilationUnit& info,
                        const MergePointInterpreterFrameState& state);
@@ -69,8 +177,14 @@ class InterpreterFrameState {
 
   const RegisterFrameArray<ValueNode*>& frame() const { return frame_; }
 
+  KnownNodeAspects& known_node_aspects() { return *known_node_aspects_; }
+  const KnownNodeAspects& known_node_aspects() const {
+    return *known_node_aspects_;
+  }
+
  private:
   RegisterFrameArray<ValueNode*> frame_;
+  KnownNodeAspects* known_node_aspects_;
 };
 
 class CompactInterpreterFrameState {
@@ -255,7 +369,8 @@ class MergePointInterpreterFrameState {
         predecessors_so_far_(1),
         is_loop_header_(false),
         predecessors_(info.zone()->NewArray<BasicBlock*>(predecessor_count)),
-        frame_state_(info, liveness, state) {
+        frame_state_(info, liveness, state),
+        known_node_aspects_(state.known_node_aspects().Clone(info.zone())) {
     predecessors_[0] = predecessor;
   }
 
@@ -295,6 +410,16 @@ class MergePointInterpreterFrameState {
     DCHECK_GT(predecessor_count_, 1);
     DCHECK_LT(predecessors_so_far_, predecessor_count_);
     predecessors_[predecessors_so_far_] = predecessor;
+
+    if (known_node_aspects_ == nullptr) {
+      DCHECK(is_unmerged_loop());
+      DCHECK_EQ(predecessors_so_far_, 0);
+      known_node_aspects_ =
+          unmerged.known_node_aspects().CloneWithoutUnstableMaps(
+              compilation_unit.zone());
+    } else {
+      known_node_aspects_->Merge(unmerged.known_node_aspects());
+    }
 
     if (FLAG_trace_maglev_graph_building) {
       std::cout << "Merging..." << std::endl;
@@ -614,6 +739,7 @@ class MergePointInterpreterFrameState {
 
   CompactInterpreterFrameState frame_state_;
   MergePointRegisterState register_state_;
+  KnownNodeAspects* known_node_aspects_ = nullptr;
 };
 
 void InterpreterFrameState::CopyFrom(
@@ -623,6 +749,9 @@ void InterpreterFrameState::CopyFrom(
       info, [&](ValueNode* value, interpreter::Register reg) {
         frame_[reg] = value;
       });
+  // Move "what we know" across without copying, since we can safely mutate it
+  // now.
+  known_node_aspects_ = state.known_node_aspects_;
 }
 
 }  // namespace maglev
