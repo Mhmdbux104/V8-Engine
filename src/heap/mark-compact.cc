@@ -367,7 +367,7 @@ void EvacuationVerifier::VerifyEvacuationOnPage(Address start, Address end) {
     if (!object.IsFreeSpaceOrFiller(cage_base())) {
       object.Iterate(cage_base(), this);
     }
-    current += object.Size(cage_base());
+    current += ALIGN_TO_ALLOCATION_ALIGNMENT(object.Size(cage_base()));
   }
 }
 

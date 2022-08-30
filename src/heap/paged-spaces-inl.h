@@ -30,7 +30,7 @@ HeapObject PagedSpaceObjectIterator::FromCurrentPage() {
   while (cur_addr_ != cur_end_) {
     HeapObject obj = HeapObject::FromAddress(cur_addr_);
     const int obj_size = obj.Size(cage_base());
-    cur_addr_ += obj_size;
+    cur_addr_ += ALIGN_TO_ALLOCATION_ALIGNMENT(obj_size);
     DCHECK_LE(cur_addr_, cur_end_);
     if (!obj.IsFreeSpaceOrFiller(cage_base())) {
       if (obj.IsCode(cage_base())) {
