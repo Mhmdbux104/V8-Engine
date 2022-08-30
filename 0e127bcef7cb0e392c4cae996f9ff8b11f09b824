@@ -52,6 +52,24 @@
       "parentUuid": "e34ab5e5_9d8b4e55",
       "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03605f3f_f8bea6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-08-30T09:56:01Z",
+      "side": 1,
+      "message": "That warning has now been removed.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3859851",
+      "parentUuid": "574017db_244f483b",
+      "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
