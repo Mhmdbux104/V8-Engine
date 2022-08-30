@@ -5877,65 +5877,87 @@ MaybeHandle<BigInt> AddInstant(Isolate* isolate,
                                Handle<BigInt> epoch_nanoseconds,
                                const TimeDurationRecord& addend) {
   TEMPORAL_ENTER_FUNC();
+  Factory* factory = isolate->factory();
 
   // 1. Assert: hours, minutes, seconds, milliseconds, microseconds, and
   // nanoseconds are integer Number values.
   // 2. Let result be epochNanoseconds + ℤ(nanoseconds) +
   // ℤ(microseconds) × 1000ℤ + ℤ(milliseconds) × 10^6ℤ + ℤ(seconds) × 10^9ℤ +
   // ℤ(minutes) × 60ℤ × 10^9ℤ + ℤ(hours) × 3600ℤ × 10^9ℤ.
-  Handle<BigInt> result;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result,
-      BigInt::Add(isolate, epoch_nanoseconds,
-                  BigInt::FromInt64(isolate, addend.nanoseconds)),
-      BigInt);
-  Handle<BigInt> temp;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, BigInt::FromInt64(isolate, addend.microseconds),
-                       BigInt::FromInt64(isolate, 1000)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
-                             BigInt::Add(isolate, result, temp), BigInt);
-
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, BigInt::FromInt64(isolate, addend.milliseconds),
-                       BigInt::FromInt64(isolate, 1000000)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
-                             BigInt::Add(isolate, result, temp), BigInt);
-
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, BigInt::FromInt64(isolate, addend.seconds),
-                       BigInt::FromInt64(isolate, 1000000000)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
-                             BigInt::Add(isolate, result, temp), BigInt);
-
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, BigInt::FromInt64(isolate, addend.minutes),
-                       BigInt::FromInt64(isolate, 1000000000)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, temp, BigInt::FromInt64(isolate, 60)), BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
-                             BigInt::Add(isolate, result, temp), BigInt);
-
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, BigInt::FromInt64(isolate, addend.hours),
-                       BigInt::FromInt64(isolate, 1000000000)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temp,
-      BigInt::Multiply(isolate, temp, BigInt::FromInt64(isolate, 3600)),
-      BigInt);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
-                             BigInt::Add(isolate, result, temp), BigInt);
+  //
+  // epochNanoseconds + ℤ(nanoseconds)
+  Handle<BigInt> thousand =
+      BigInt::FromNumber(isolate, factory->NewNumber(1e3)).ToHandleChecked();
+  Handle<BigInt> million =
+      BigInt::FromNumber(isolate, factory->NewNumber(1e6)).ToHandleChecked();
+  Handle<BigInt> billion =
+      BigInt::FromNumber(isolate, factory->NewNumber(1e9)).ToHandleChecked();
+  Handle<BigInt> result =
+      BigInt::Add(
+          isolate,
+          BigInt::Add(
+              isolate,
+              BigInt::Add(
+                  isolate,
+                  BigInt::Add(
+                      isolate, epoch_nanoseconds,
+                      BigInt::FromNumber(isolate,
+                                         factory->NewNumber(addend.nanoseconds))
+                          .ToHandleChecked())
+                      .ToHandleChecked(),
+                  BigInt::Multiply(
+                      isolate,
+                      BigInt::FromNumber(
+                          isolate, factory->NewNumber(addend.microseconds))
+                          .ToHandleChecked(),
+                      thousand)
+                      .ToHandleChecked())
+                  .ToHandleChecked(),
+              BigInt::Add(
+                  isolate,
+                  BigInt::Multiply(
+                      isolate,
+                      BigInt::FromNumber(
+                          isolate, factory->NewNumber(addend.milliseconds))
+                          .ToHandleChecked(),
+                      million)
+                      .ToHandleChecked(),
+                  BigInt::Multiply(
+                      isolate,
+                      BigInt::FromNumber(isolate,
+                                         factory->NewNumber(addend.seconds))
+                          .ToHandleChecked(),
+                      billion)
+                      .ToHandleChecked())
+                  .ToHandleChecked())
+              .ToHandleChecked(),
+          BigInt::Add(isolate,
+                      BigInt::Multiply(
+                          isolate,
+                          BigInt::FromNumber(isolate, factory->NewNumber(60))
+                              .ToHandleChecked(),
+                          BigInt::Multiply(
+                              isolate,
+                              BigInt::FromNumber(
+                                  isolate, factory->NewNumber(addend.minutes))
+                                  .ToHandleChecked(),
+                              billion)
+                              .ToHandleChecked())
+                          .ToHandleChecked(),
+                      BigInt::Multiply(
+                          isolate,
+                          BigInt::FromNumber(isolate, factory->NewNumber(3600))
+                              .ToHandleChecked(),
+                          BigInt::Multiply(
+                              isolate,
+                              BigInt::FromNumber(
+                                  isolate, factory->NewNumber(addend.hours))
+                                  .ToHandleChecked(),
+                              billion)
+                              .ToHandleChecked())
+                          .ToHandleChecked())
+              .ToHandleChecked())
+          .ToHandleChecked();
 
   // 3. If ! IsValidEpochNanoseconds(result) is false, throw a RangeError
   // exception.
