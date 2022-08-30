@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c168c69_4cf56064",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T08:37:21Z",
+      "side": 1,
+      "message": "Use Drop(2) instead of two Pops",
+      "range": {
+        "startLine": 1086,
+        "startChar": 7,
+        "endLine": 1086,
+        "endChar": 10
+      },
+      "revId": "c74c0e8f8976b78979f200716265ec88451feb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db52db9e_ed967bac",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T08:37:21Z",
+      "side": 1,
+      "message": "Drop",
+      "range": {
+        "startLine": 1241,
+        "startChar": 7,
+        "endLine": 1241,
+        "endChar": 10
+      },
+      "revId": "c74c0e8f8976b78979f200716265ec88451feb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384bd31f_f859aea9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T08:37:21Z",
+      "side": 1,
+      "message": "use padreg here",
+      "range": {
+        "startLine": 1244,
+        "startChar": 13,
+        "endLine": 1244,
+        "endChar": 14
+      },
+      "revId": "c74c0e8f8976b78979f200716265ec88451feb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c1d5b5_7535f974",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T08:37:21Z",
+      "side": 1,
+      "message": "here Pop is fine because it generates shorter code than Drop",
+      "range": {
+        "startLine": 1680,
+        "startChar": 5,
+        "endLine": 1680,
+        "endChar": 8
+      },
+      "revId": "c74c0e8f8976b78979f200716265ec88451feb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
