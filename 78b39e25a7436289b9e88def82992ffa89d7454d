@@ -16,6 +16,41 @@
       "message": "This CL can eliminate redundant jump and move instructions, which can reduce the binary size of d8 by ~3KB. PTAL, thanks!",
       "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eab90c4_7aae8221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-08-30T02:58:28Z",
+      "side": 1,
+      "message": "The pinpoint test results showed ~1% performance improvement for Speedometer2.\nAnd the built-in code size was reduced by about 0.7% on the x64 platform.",
+      "parentUuid": "664325df_82e16e7d",
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae787252_f0f3b8b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-08-30T02:58:28Z",
+      "side": 1,
+      "message": "\u003e Patch Set 4:\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e This change is ready for review.\n\n",
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
