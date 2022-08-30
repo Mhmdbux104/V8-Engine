@@ -245,6 +245,24 @@
       "parentUuid": "d617d9ca_e2d5d57f",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4822d1d5_c110ab2a",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T23:39:24Z",
+      "side": 1,
+      "message": "s/proposed semantics in the CL/proposed semantics in the PR #1300/",
+      "parentUuid": "f2eed4ea_39261fd0",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
