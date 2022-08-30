@@ -322,6 +322,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e71397_05d492b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-08-30T06:30:34Z",
+      "side": 1,
+      "message": "After looking into deleting the property from V8\u0027s side, I think it would be easier to do this from the embedder instead, because deletion could cause modification to the map which can lead to garbage collection. So far Error.stackTraceLimit seems to be one of the very few exceptions that need to be clean up (another one is the console methods installed by the inspector, though embedders can choose not to enable the inspector during the snapshot buidling to work around that), we can revisit if more cleanup like these end up being necessary.",
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693d7ca9_fe0203b2",
