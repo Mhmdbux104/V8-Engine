@@ -928,7 +928,7 @@ DEFINE_BOOL(turbo_profiling_log_builtins, false,
             "emit data about basic block usage in builtins to v8.log (requires "
             "that V8 was built with v8_enable_builtins_profiling=true)")
 DEFINE_BOOL(
-    warn_about_builtin_profile_data, false,
+    warn_about_builtin_profile_data, true,
     "flag for mksnapshot, emit warnings when applying builtin profile data")
 DEFINE_BOOL(turbo_verify_allocation, DEBUG_BOOL,
             "verify register allocation in TurboFan")
@@ -949,7 +949,12 @@ DEFINE_IMPLICATION(turbo_stress_instruction_scheduling,
 DEFINE_BOOL(turbo_store_elimination, true,
             "enable store-store elimination in TurboFan")
 DEFINE_BOOL(trace_store_elimination, false, "trace store elimination")
-DEFINE_BOOL(turbo_rewrite_far_jumps, true,
+DEFINE_BOOL(turbo_rewrite_far_jumps,
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
+            true,
+#else
+            false,
+#endif
             "rewrite far to near jumps (ia32,x64)")
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
