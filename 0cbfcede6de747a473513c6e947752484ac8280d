@@ -34,6 +34,24 @@
       "parentUuid": "224bcf7e_7bf65728",
       "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9dd607_05eda2b3",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-30T10:57:05Z",
+      "side": 1,
+      "message": "\u003e I think the / is wrong, since the test name is:\n\u003e SloppyEqualityTest.SloppyEqualityTest\n\nThanks for catching this problem. I will create a fix CL soon.",
+      "parentUuid": "59759576_87c949f7",
+      "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
