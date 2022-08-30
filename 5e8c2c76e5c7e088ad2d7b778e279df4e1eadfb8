@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63411732_896461b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-30T14:58:24Z",
+      "side": 1,
+      "message": "Victor, Jakob, please both PTAL.\n\nI\u0027m very not sure this is the architecture we want for forward info propagation but it\u0027s a reasonably bottlenecked first attempt. I\u0027m collecting some numbers locally to see the impact.",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
