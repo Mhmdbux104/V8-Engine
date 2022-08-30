@@ -52,6 +52,24 @@
       "parentUuid": "59759576_87c949f7",
       "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de11115_b5398f67",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-30T15:10:28Z",
+      "side": 1,
+      "message": "Created https://chromium-review.googlesource.com/c/v8/v8/+/3864190 to fix this bug.",
+      "parentUuid": "fc9dd607_05eda2b3",
+      "revId": "0cbfcede6de747a473513c6e947752484ac8280d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
