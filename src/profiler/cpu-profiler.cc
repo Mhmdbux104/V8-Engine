@@ -48,6 +48,10 @@ class CpuSampler : public sampler::Sampler {
           ProfilerStats::Reason::kIsolateNotLocked);
       return;
     }
+    {
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "For Singnal resetting PKU.");
+    }
     TickSample* sample = processor_->StartTickSample();
     if (sample == nullptr) {
       ProfilerStats::Instance()->AddReason(
