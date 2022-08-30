@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48b5f67_d313035c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2842,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T18:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c740766f_170fbf12",
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47ce45c_74b1cff2",
@@ -206,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dfa76ca_4e958ded",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T18:14:08Z",
+      "side": 1,
+      "message": "Yep, gating this optimization on the flag sgtm. As far as optimizations go this one is hidden, I wonder how important it is...",
+      "parentUuid": "e4c3a91b_5ac8da67",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 23
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71054aec_939b0959",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 6
@@ -312,6 +354,30 @@
       "side": 1,
       "message": "Sorry I was not very precise: shared *cached* external strings are always in-place internalizable. And uncached external strings are never internalized, instead a new copy (just internalized) is created and the resource disposed. This is also tested in `cctest/test-shared-strings/InternalizeSharedExternalString`",
       "parentUuid": "a286ccc9_883843ee",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a206f3c7_c9a94ef2",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T18:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0607129_3e5e9c75",
       "range": {
         "startLine": 157,
         "startChar": 0,
