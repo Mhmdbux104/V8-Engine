@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "657d2e8a_b1bed81f",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "I agree. Will do.",
+      "parentUuid": "80277057_781418ac",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a10b3e20_5e75fabb",
         "filename": "src/compiler/common-operator.h",
         "patchSetId": 10
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42763eb4_90d74d80",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "In principle: Yes. But we don\u0027t have any uses then, so no coverage. I\u0027d rather land this together.",
+      "parentUuid": "a10b3e20_5e75fabb",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dc85c46_de6b1ba7",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 10
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-30T11:11:22Z",
       "side": 1,
       "message": "This function could use a comment",
+      "range": {
+        "startLine": 1206,
+        "startChar": 15,
+        "endLine": 1206,
+        "endChar": 69
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f5713b_44d5dff4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Added a comment and simplified the logic significantly.",
+      "parentUuid": "5dc85c46_de6b1ba7",
       "range": {
         "startLine": 1206,
         "startChar": 15,
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56b0d5a_bbe9c5d3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Yes, there was a bug. Fixed it by removing some of the optimizations. After all there cannot be more than 4 different cases anyway because then length property access is megamorphic and not optimized anymore.",
+      "parentUuid": "bd1675d7_2d58bb14",
+      "range": {
+        "startLine": 1257,
+        "startChar": 4,
+        "endLine": 1257,
+        "endChar": 64
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618e458b_9a0183ee",
@@ -158,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4d31554_bb83e4d5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Probably. Ideally, we would be able to load the element size from somewhere (e.g. the map?)",
+      "parentUuid": "618e458b_9a0183ee",
+      "range": {
+        "startLine": 1281,
+        "startChar": 39,
+        "endLine": 1281,
+        "endChar": 72
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ab0fa6_5d733448",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 10
@@ -169,6 +289,30 @@
       "writtenOn": "2022-08-30T11:11:22Z",
       "side": 1,
       "message": "It shouldn\u0027t matter here, but generally in the case offset \u003d\u003d byte_length, the length-tracking AB is not OOB, it\u0027s just zero length.\n\nHere it doesn\u0027t matter since (byte_length - offset) / element_size is also 0 in that case, but maybe for consistency it\u0027s better to have the cases be like:\noffset \u003c\u003d byte_length -\u003e not oob\noffset \u003e byte_length -\u003e oob\n\nin case this logic gets copied somewhere else.",
+      "range": {
+        "startLine": 7694,
+        "startChar": 18,
+        "endLine": 7694,
+        "endChar": 77
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda05dfa_8062a54f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7694,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ab0fa6_5d733448",
       "range": {
         "startLine": 7694,
         "startChar": 18,
@@ -204,6 +348,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfc92325_f0724d21",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7711,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "That would mean generating the corresponding runtime checks here, right?",
+      "parentUuid": "4c073e4d_17738c72",
+      "range": {
+        "startLine": 7711,
+        "startChar": 25,
+        "endLine": 7711,
+        "endChar": 54
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "deccccae_b3ee103b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 10
@@ -215,6 +383,30 @@
       "writtenOn": "2022-08-30T11:11:22Z",
       "side": 1,
       "message": "You could add a comment explaining why we don\u0027t need to check offset \u003c\u003d byte_length here.",
+      "range": {
+        "startLine": 7720,
+        "startChar": 12,
+        "endLine": 7721,
+        "endChar": 75
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58242c08_d1dbe09d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deccccae_b3ee103b",
       "range": {
         "startLine": 7720,
         "startChar": 12,
@@ -238,6 +430,30 @@
       "writtenOn": "2022-08-30T11:11:22Z",
       "side": 1,
       "message": "Nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b606725_e7f38b9f",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-08-30T16:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8311b2_7a7fe0b0",
       "range": {
         "startLine": 1,
         "startChar": 13,
