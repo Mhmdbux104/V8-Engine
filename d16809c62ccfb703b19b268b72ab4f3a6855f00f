@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f528cd63_76750784",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T21:12:36Z",
+      "side": 1,
+      "message": "Is there a reason to have a separate flag for the Wasm integration instead of using the same harmony flag?",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb7eb69_0d3353dc",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T21:12:36Z",
+      "side": 1,
+      "message": "`DCHECK_IMPLIES(!FLAG_wasm_rab_integration, !is_resizable_);`",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce62279_d59c9de9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T21:12:36Z",
+      "side": 1,
+      "message": "I expected this method to reuse the resizable buffer if `FLAG_wasm_rab_integration` is true. Perhaps you\u0027re leaving it for a future CL?",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72cb4894_089d116c",
         "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
         "patchSetId": 6
@@ -48,6 +99,24 @@
       "writtenOn": "2022-08-29T23:45:25Z",
       "side": 1,
       "message": "I expect this as well as the assertion below to change with API changes that change the .buffer constructor to be fixed length. Adding this to test the expected behavior with the current API. I\u0027m also hoping we hear back to get some feedback about the API from the tools here: https://github.com/WebAssembly/spec/pull/1300.",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685d358d_35b935a3",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T21:12:36Z",
+      "side": 1,
+      "message": "Wait, I\u0027m confused, since as you say the proposed behavior in #1300 is that WebAssembly.Memory aren\u0027t reflected as resizable buffers (to keep backwards compat) until `toResizableBuffer()` is called.\n\nIs this CL meant to be an intermediate state to implement the proposed behavior in https://github.com/WebAssembly/spec/pull/1300 later?",
+      "parentUuid": "72cb4894_089d116c",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
