@@ -16,6 +16,23 @@
       "message": "ptal.\n\nYou can use https://docs.google.com/document/d/1v0h73QAAKFQr6_wcTsIsRFuk-2zXSn_OupPJnstH5hw/edit?usp\u003dsharing as a reference for the intended state to help the review.",
       "revId": "e2f5c231ca0fde9055e4c4df42fe0538024f5d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91aa014_2029361b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-30T18:41:28Z",
+      "side": 1,
+      "message": "Moving mlippautz to cc since he\u0027s OOO.",
+      "revId": "e2f5c231ca0fde9055e4c4df42fe0538024f5d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
