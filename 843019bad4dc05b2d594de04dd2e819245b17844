@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "157d6280_cd39c27f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T15:48:58Z",
+      "side": 1,
+      "message": "My main motivation was to make this CL landable sooner. But your point is valid too - since we are not going to enable the PKU for V8 heap this additional testing machinery might complicate things in this CL.\n\nBTW, could you please double check that the changes that I suggested for Wasm code didn\u0027t break things in case your flag is disabled. I completely forgot about this aspect.",
+      "parentUuid": "dd42f85f_9f8182e1",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "111af6bd_813996af",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 28
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "I found there are some failed in test cases, the failed is in `MemoryAllocator::AllocateUninitializedChunk`-\u003e...-\u003e`ZapBlock`.\nBecause Apple Silicon set MAP_JIT for all code rage(code header and code body ...), so here we could just use `CodePageHeaderModificationScope`, it was `RwxMemoryWriteScope`, but PKU just be setted for code body, so here `CodePageHeaderModificationScope` is `NopRwxMemoryWriteScope`. But in the follow up logic, there is possiable to modify code body, so I suppose we have to modify the `CodePageHeaderModificationScope`.",
       "parentUuid": "668a703f_aee400cd",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60badd3a_4e5866b3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-30T15:48:58Z",
+      "side": 1,
+      "message": "I think the right fix should be along the lines of initializing permissions for a thing that does allocation. At the moment we do `MemoryAllocator::AllocateUninitializedChunk` for a code page we must already have the write access to the protected memory (otherwise ZapBlock would have crashed even in non-PKU mode). But probably the key permissions are still set to `kDisableAccess` could you please try to debug this?",
+      "parentUuid": "4a7d6a66_5bcbe354",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
