@@ -2078,6 +2078,7 @@ TEST_F(WasmModuleVerifyTest, NullableTableIllegalInitializer) {
       "section was shorter than expected size (8 bytes expected, 5 decoded)");
 }
 
+// FIXME(mliedtke): Convert to real test.
 TEST_F(WasmModuleVerifyTest, IllegalTableTypes) {
   WASM_FEATURE_SCOPE(typed_funcref);
   WASM_FEATURE_SCOPE(gc);
@@ -2100,10 +2101,7 @@ TEST_F(WasmModuleVerifyTest, IllegalTableTypes) {
     data.insert(data.end(), {byte{0}, byte{10}});
 
     auto result = DecodeModule(data.data(), data.data() + data.size());
-
-    EXPECT_NOT_OK(result,
-                  "Currently, only externref and function references are "
-                  "allowed as table types");
+    EXPECT_OK(result);
   }
 }
 
