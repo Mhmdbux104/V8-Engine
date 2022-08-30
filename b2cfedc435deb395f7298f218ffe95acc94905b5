@@ -205,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3c87d1_1b94577e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:50:55Z",
+      "side": 1,
+      "message": "I didn\u0027t actually need this `if` after all. I guess some other change I made later fixed this as well.",
+      "parentUuid": "e495acb5_473a803b",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca08ea0_2db8aebf",
@@ -426,6 +444,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "d1c010c2_a201f084",
+      "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74224727_c1f5d4b6",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-08-30T08:50:55Z",
+      "side": 1,
+      "message": "Turns out these alignments weren\u0027t needed. I was just too paranoid. All callers pass aligned `top`s.",
+      "parentUuid": "36280757_4e56bfa2",
       "revId": "b2cfedc435deb395f7298f218ffe95acc94905b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
