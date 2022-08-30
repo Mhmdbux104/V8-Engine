@@ -538,7 +538,7 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
             string_size;
       }
 
-      current_address += size;
+      current_address += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
     } else {
       // At end of page, switch to next page.
       page = page->next_page();

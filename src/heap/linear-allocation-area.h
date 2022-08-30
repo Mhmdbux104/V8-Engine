@@ -9,6 +9,7 @@
 // Avoid including src/heap/ internals.
 #include "include/v8-internal.h"
 #include "src/common/checks.h"
+#include "src/common/globals.h"
 
 namespace v8 {
 namespace internal {
@@ -41,7 +42,7 @@ class LinearAllocationArea final {
 
   V8_INLINE Address IncrementTop(size_t bytes) {
     Address old_top = top_;
-    top_ += bytes;
+    top_ += ALIGN_TO_ALLOCATION_ALIGNMENT(bytes);
     Verify();
     return old_top;
   }
@@ -98,7 +99,10 @@ class LinearAllocationArea final {
 #ifdef DEBUG
     SLOW_DCHECK(start_ <= top_);
     SLOW_DCHECK(top_ <= limit_);
-    SLOW_DCHECK(top_ == kNullAddress || (top_ & kHeapObjectTagMask) == 0);
+    if (V8_COMPRESS_POINTERS_8GB_BOOL)
+      SLOW_DCHECK(IsAligned(top_, kObjectAlignment8GbHeap));
+    else
+      SLOW_DCHECK(IsAligned(top_, kObjectAlignment));
 #endif  // DEBUG
   }
 

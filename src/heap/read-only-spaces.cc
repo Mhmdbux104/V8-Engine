@@ -436,7 +436,7 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
       }
       HeapObject obj = HeapObject::FromAddress(cur_addr_);
       const int obj_size = obj.Size();
-      cur_addr_ += obj_size;
+      cur_addr_ += ALIGN_TO_ALLOCATION_ALIGNMENT(obj_size);
       DCHECK_LE(cur_addr_, cur_end_);
       if (!obj.IsFreeSpaceOrFiller()) {
         if (obj.IsCode()) {
@@ -617,7 +617,8 @@ HeapObject ReadOnlySpace::TryAllocateLinearlyAligned(
   Address current_top = top_;
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
 
-  Address new_top = current_top + filler_size + size_in_bytes;
+  Address new_top =
+      ALIGN_TO_ALLOCATION_ALIGNMENT(current_top + filler_size + size_in_bytes);
   if (new_top > limit_) return HeapObject();
 
   // Allocation always occurs in the last chunk for RO_SPACE.
@@ -639,14 +640,19 @@ AllocationResult ReadOnlySpace::AllocateRawAligned(
     int size_in_bytes, AllocationAlignment alignment) {
   DCHECK(!FLAG_enable_third_party_heap);
   DCHECK(!IsDetached());
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
   int allocation_size = size_in_bytes;
 
   HeapObject object = TryAllocateLinearlyAligned(allocation_size, alignment);
   if (object.is_null()) {
     // We don't know exactly how much filler we need to align until space is
     // allocated, so assume the worst case.
-    EnsureSpaceForAllocation(allocation_size +
-                             Heap::GetMaximumFillToAlign(alignment));
+    if (V8_COMPRESS_POINTERS_8GB_BOOL) {
+      EnsureSpaceForAllocation(allocation_size);
+    } else {
+      EnsureSpaceForAllocation(allocation_size +
+                               Heap::GetMaximumFillToAlign(alignment));
+    }
     allocation_size = size_in_bytes;
     object = TryAllocateLinearlyAligned(size_in_bytes, alignment);
     CHECK(!object.is_null());
@@ -658,6 +664,7 @@ AllocationResult ReadOnlySpace::AllocateRawAligned(
 
 AllocationResult ReadOnlySpace::AllocateRawUnaligned(int size_in_bytes) {
   DCHECK(!IsDetached());
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
   EnsureSpaceForAllocation(size_in_bytes);
   Address current_top = top_;
   Address new_top = current_top + size_in_bytes;

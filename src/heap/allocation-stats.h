@@ -59,6 +59,7 @@ class AllocationStats {
 #endif
 
   void IncreaseAllocatedBytes(size_t bytes, const BasicMemoryChunk* page) {
+    bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(bytes);
 #ifdef DEBUG
     size_t size = size_;
     DCHECK_GE(size + bytes, size);
@@ -70,6 +71,7 @@ class AllocationStats {
   }
 
   void DecreaseAllocatedBytes(size_t bytes, const BasicMemoryChunk* page) {
+    bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(bytes);
     DCHECK_GE(size_, bytes);
     size_.fetch_sub(bytes);
 #ifdef DEBUG
@@ -79,12 +81,14 @@ class AllocationStats {
   }
 
   void DecreaseCapacity(size_t bytes) {
+    bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(bytes);
     DCHECK_GE(capacity_, bytes);
     DCHECK_GE(capacity_ - bytes, size_);
     capacity_ -= bytes;
   }
 
   void IncreaseCapacity(size_t bytes) {
+    bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(bytes);
     DCHECK_GE(capacity_ + bytes, capacity_);
     capacity_ += bytes;
     if (capacity_ > max_capacity_) {

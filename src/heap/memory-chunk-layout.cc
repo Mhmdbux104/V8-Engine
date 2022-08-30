@@ -42,7 +42,12 @@ size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
 }
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
-  return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize, kDoubleSize);
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) {
+    return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize,
+                   kObjectAlignment8GbHeap);
+  } else {
+    return RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize, kDoubleSize);
+  }
 }
 
 size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
