@@ -16,6 +16,24 @@
       "message": "I think I\u0027m at least convinced now that the 2-mutex implementation is correct. My understanding is:\n\n- `ex_lock` totally orders calls to `LockShared`, `LockExclusive`, and `UnlockExclusive`\n- `ex_cv_lock` totally orders calls to `UnlockShared` and `LockExclusive` to favor directly waking up writers during contention\n- No lock orders `UnlockShared` wrt to `LockShared`, `LockExclusive`, and `UnlockExclusive` from other threads. That ordering is instead enforced by using a seq_cst `std::atomic` for `shared_count`.\n\nAIs:\n\n1. I\u0027d appreciate a unified block comment explaining this implementation given that it\u0027s different vanilla RW lock algorithms\n\n2. Some unit tests would be good\n\n\n+1\u0027ing here for correctness. Will defer to `src/base/` OWNER for whether complexity is worth it -- I\u0027d be satisfied with a good explanation of why it\u0027s correct.",
       "revId": "4e8b6e1e6af999b359491eee853889ca77cf67cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3eba108_efe5d2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done.\n\nUnit tests found a bug (a `DCHECK(TryHoldSharedMutex(this));` was missing in `TryLockExclusive`), so, good suggestion :D",
+      "parentUuid": "165a7114_e35d05c4",
+      "revId": "4e8b6e1e6af999b359491eee853889ca77cf67cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5d15a5d_ea708219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95ddef4_bdf10ff7",
+      "revId": "069bc04862a7369d4496e3d51475f55d8ca30c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8edade41_7240dba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95ddef4_bdf10ff7",
+      "revId": "069bc04862a7369d4496e3d51475f55d8ca30c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c0aa83d_34025e48",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -48,6 +84,30 @@
       "writtenOn": "2022-08-30T11:58:38Z",
       "side": 1,
       "message": "// TODO(v8:...): Consider moving SharedMutex to a separate file to solve this.",
+      "range": {
+        "startLine": 286,
+        "startChar": 15,
+        "endLine": 286,
+        "endChar": 55
+      },
+      "revId": "069bc04862a7369d4496e3d51475f55d8ca30c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cab57cb_7be8137a",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f3e6ed_7d519bc4",
       "range": {
         "startLine": 286,
         "startChar": 15,

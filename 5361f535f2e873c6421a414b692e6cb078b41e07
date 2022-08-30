@@ -265,6 +265,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba285624_98e867b2",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403c4f74_b7257bfd",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737499ad_ff216921",
@@ -354,6 +372,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0b3172_cdeb1930",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e21f1a_7384d39b",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3555d355_45cdd084",
@@ -403,6 +439,24 @@
       "side": 1,
       "message": "Anyway, do we still require full fence when accessing the count? Shouldn\u0027t we use `std::memory_order_relaxed` memory order instead?",
       "parentUuid": "2586d7c7_1505ea95",
+      "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2ed8ac_c4d32351",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-30T14:02:15Z",
+      "side": 1,
+      "message": "Yes, good point, `memory_order_relaxed` should be enough.",
+      "parentUuid": "29a91dce_3af6709a",
       "revId": "5361f535f2e873c6421a414b692e6cb078b41e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
