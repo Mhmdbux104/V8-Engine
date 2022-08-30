@@ -300,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0607129_3e5e9c75",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-08-30T17:13:10Z",
+      "side": 1,
+      "message": "Sorry I was not very precise: shared *cached* external strings are always in-place internalizable. And uncached external strings are never internalized, instead a new copy (just internalized) is created and the resource disposed. This is also tested in `cctest/test-shared-strings/InternalizeSharedExternalString`",
+      "parentUuid": "a286ccc9_883843ee",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "2bf7daf2049979f8d273f64f959116c9767a149d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db51976_a3f912cb",
         "filename": "src/objects/string.cc",
         "patchSetId": 6
