@@ -2851,6 +2851,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   if (type == StackFrame::INTERNAL
 #if V8_ENABLE_WEBASSEMBLY
       || type == StackFrame::WASM_DEBUG_BREAK
+      || type == StackFrame::JS_TO_WASM
 #endif  // V8_ENABLE_WEBASSEMBLY
   ) {
     Register type_reg = temps.AcquireX();
