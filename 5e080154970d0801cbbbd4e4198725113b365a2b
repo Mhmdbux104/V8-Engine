@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6340c89e_212f8bfe",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3590,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-30T00:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b010ce42_aeffa439",
+      "range": {
+        "startLine": 3589,
+        "startChar": 68,
+        "endLine": 3590,
+        "endChar": 8
+      },
+      "revId": "5e080154970d0801cbbbd4e4198725113b365a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cfe32e2_5d6eec77",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-26T12:38:13Z",
       "side": 1,
       "message": "The formatting looks off here, but this should be fixed after you run \"git cl format\".",
+      "revId": "5e080154970d0801cbbbd4e4198725113b365a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c960bc3f_d8ab1324",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-30T00:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfe32e2_5d6eec77",
       "revId": "5e080154970d0801cbbbd4e4198725113b365a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
