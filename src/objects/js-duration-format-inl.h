@@ -1,0 +1,96 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_INTL_SUPPORT
+#error Internationalization is expected to be enabled.
+#endif  // V8_INTL_SUPPORT
+
+#ifndef V8_OBJECTS_JS_DURATION_FORMAT_INL_H_
+#define V8_OBJECTS_JS_DURATION_FORMAT_INL_H_
+
+#include "src/objects/js-duration-format.h"
+#include "src/objects/objects-inl.h"
+
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+namespace v8 {
+namespace internal {
+
+#include "torque-generated/src/objects/js-duration-format-tq-inl.inc"
+
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSDurationFormat)
+
+ACCESSORS(JSDurationFormat, icu_locale, Managed<icu::Locale>, kIcuLocaleOffset)
+
+#define IMPL_INLINE_SETTER_GETTER(T, n, B, f, M)           \
+  inline void JSDurationFormat::set_##n(T value) {         \
+    DCHECK_GE(R::M, value);                                \
+    set_##f(B::update(f(), value));                        \
+  }                                                        \
+  inline JSDurationFormat::T JSDurationFormat::n() const { \
+    return B::decode(f());                                 \
+  }
+
+#define IMPL_INLINE_DISPLAY_SETTER_GETTER(f, R) \
+  IMPL_INLINE_SETTER_GETTER(Display, f##_display, R, display_flags, kMax);
+
+#define IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER(f, R) \
+  IMPL_INLINE_SETTER_GETTER(FieldStyle, f##_style, R, style_flags, kNarrow);
+
+#define IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(f, R) \
+  IMPL_INLINE_SETTER_GETTER(FieldStyle, f##_style, R, style_flags, k2Digit);
+
+IMPL_INLINE_DISPLAY_SETTER_GETTER(years, YearsDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(months, MonthsDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(weeks, WeeksDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(days, DaysDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(hours, HoursDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(minutes, MinutesDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(seconds, SecondsDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(milliseconds, MillisecondsDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(microseconds, MicrosecondsDisplayBit)
+IMPL_INLINE_DISPLAY_SETTER_GETTER(nanoseconds, NanosecondsDisplayBit)
+
+IMPL_INLINE_SETTER_GETTER(Style, style, StyleBits, style_flags, kMax);
+
+IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER(years, YearsStyleBits);
+IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER(months, MonthsStyleBits);
+IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER(weeks, WeeksStyleBits);
+IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER(days, DaysStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(hours, HoursStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(minutes, MinutesStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(seconds, SecondsStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(milliseconds, MillisecondsStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(microseconds, MicrosecondsStyleBits);
+IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER(nanoseconds, NanosecondsStyleBits);
+
+#undef IMPL_INLINE_SETTER_GETTER
+#undef IMPL_INLINE_DISPLAY_SETTER_GETTER
+#undef IMPL_INLINE_FIELD_STYLE3_SETTER_GETTER
+#undef IMPL_INLINE_FIELD_STYLE5_SETTER_GETTER
+
+inline void JSDurationFormat::set_fractional_digits(int32_t digits) {
+  CHECK_GE(9, digits);
+  CHECK_LE(0, digits);
+  int hints = display_flags();
+  hints = FractionalDigitsBits::update(hints, digits);
+  set_display_flags(hints);
+}
+inline int32_t JSDurationFormat::fractional_digits() const {
+  int32_t v = FractionalDigitsBits::decode(display_flags());
+  CHECK_GE(9, v);
+  CHECK_LE(0, v);
+  return v;
+}
+
+ACCESSORS(JSDurationFormat, icu_number_formatter,
+          Managed<icu::number::LocalizedNumberFormatter>,
+          kIcuNumberFormatterOffset)
+}  // namespace internal
+}  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+
+#endif  // V8_OBJECTS_JS_DURATION_FORMAT_INL_H_
