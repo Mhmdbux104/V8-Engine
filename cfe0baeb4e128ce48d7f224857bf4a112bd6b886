@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d459c236_d8a437b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-08-30T08:04:51Z",
+      "side": 1,
+      "message": "Let\u0027s give this another shot this week (assuming the EmbedderDataSlots don\u0027t cause too much trouble)",
+      "revId": "cfe0baeb4e128ce48d7f224857bf4a112bd6b886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
