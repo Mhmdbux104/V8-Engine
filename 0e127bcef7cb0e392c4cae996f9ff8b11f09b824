@@ -70,6 +70,24 @@
       "parentUuid": "574017db_244f483b",
       "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0016ac_253e8f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-30T09:58:25Z",
+      "side": 1,
+      "message": "fyi: I think we all agree that a normal build should be silent - as George says, the message has been removed and we will find a better solution as we improve integration into the V8 release process.",
+      "parentUuid": "574017db_244f483b",
+      "revId": "0e127bcef7cb0e392c4cae996f9ff8b11f09b824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
