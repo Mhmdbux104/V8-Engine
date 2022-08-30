@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d685ce5b_dced22b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Hi Igor, I updated this patch and remove some redundant PKU permission resetting, PTAL, and if you think this way to initialize PKU permission for threads is suitable, could you please help me add reviewers for other files, thanks!",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

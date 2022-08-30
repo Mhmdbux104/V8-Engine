@@ -142,6 +142,30 @@
       },
       "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e06c4cc_1938fba2",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Thanks for your insights! I updated this patchset, but I\u0027m not very clear about what\u0027s race here, because I understand that there is a local `is_key_permissions_initialized_for_current_thread_` in each thread, so other thread can\u0027t access this value, is it correct?",
+      "parentUuid": "06ebf8ab_078df696",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

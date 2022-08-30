@@ -593,6 +593,24 @@
       "parentUuid": "07bb41ae_a573c6a8",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f561fd27_6d245721",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "In `test-concurrent-allocation/ConcurrentRecordRelocSlot` case, we will create a thread in `CodePageCollectionMemoryModificationScopeForTesting`, so `ResetPKUPermissionsForThreadSpawning` is used to set permission from `kNoRestrictions` to `kDisableWrite`, but `SetDefaultPermissionsForNewThread()` just set `kDisableAccess` to `kDisableWrite`, but I add a todo here, we may combain these two method in a follow-up CL.",
+      "parentUuid": "9a2ced90_6f422bdc",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

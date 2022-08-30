@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd42f85f_9f8182e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "That\u0027s a good idea! but why we not do this in this CL, do you mean that if we don\u0027t \nfind other tasks which modify code range in follow-up CL, we could just revert this follow-up checking CL, instead of reverting this CL?",
+      "parentUuid": "671700eb_1c3b04f8",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "111af6bd_813996af",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dcf1c0_b20c8e75",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "We may not able to remove this now, please see comment in `test/cctest/heap/test-concurrent-allocation.cc`.",
+      "parentUuid": "111af6bd_813996af",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccdb5123_3a8296f0",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "```\n// Code space setup require the permissions to be set to default state.\n```\n\nSince you added this here and since you modified `Isolate::Enter` the `WasmCodeManager::InitializeMemoryProtectionKeyPermissionsIfSupported()` doesn\u0027t seem necessary.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1594e159_602716dd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccdb5123_3a8296f0",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a7d6a66_5bcbe354",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "I found there are some failed in test cases, the failed is in `MemoryAllocator::AllocateUninitializedChunk`-\u003e...-\u003e`ZapBlock`.\nBecause Apple Silicon set MAP_JIT for all code rage(code header and code body ...), so here we could just use `CodePageHeaderModificationScope`, it was `RwxMemoryWriteScope`, but PKU just be setted for code body, so here `CodePageHeaderModificationScope` is `NopRwxMemoryWriteScope`. But in the follow up logic, there is possiable to modify code body, so I suppose we have to modify the `CodePageHeaderModificationScope`.",
+      "parentUuid": "668a703f_aee400cd",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61ac769d_e5b065ab",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 28
@@ -82,6 +154,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "IIRC this job just unmaps the pages, it might not need the read access.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd589bc_54f8f98f",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ac769d_e5b065ab",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +189,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "// The task accesses code pages and thus the permissions must be set to default state.",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6041a55_9933e0e1",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5abdb60_8df8dfe8",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

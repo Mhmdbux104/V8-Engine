@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90947c8_474d4c88",
+        "filename": "test/cctest/test-ptr-compr-cage.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939b8451_be30dfc3",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecc0d4b5_a47b922a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a6f486_9a3b15a7",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc0d4b5_a47b922a",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cb3a89e_e83c7882",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-08-29T14:00:27Z",
       "side": 1,
       "message": "Here and in other tests: the need to set the permissions should be a rare case (see my comment in `test/inspector/task-runner.cc`).\n\nCould you please add explanatory comments to those cases which require setting the permissions for a real reason.",
+      "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4eaa1f_1063a01c",
+        "filename": "test/unittests/objects/concurrent-transition-array-unittest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "It\u0027s a redundant resetting, I removed it.",
+      "parentUuid": "5cb3a89e_e83c7882",
       "revId": "41e1d55a341dfbc9ef1a93b5de3ee0b5101a7894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

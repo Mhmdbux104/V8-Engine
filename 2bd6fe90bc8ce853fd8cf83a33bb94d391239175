@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e415fa2_6f068b8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aded8f31_10891688",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46030f9f_80363b1d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6213bb3d_86520a16",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46030f9f_80363b1d",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034f7992_4329b8c2",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "#else  // !V8_HAS_PKU_JIT_WRITE_PROTECT",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625a8df2_f42222fc",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034f7992_4329b8c2",
       "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40c01b3_53e209d0",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98fa86ab_748cea20",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cd322b2_c094d933",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "Please remove this call since we can\u0027t and shouldn\u0027t rely on worker threads to have the default permissions.",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd03db0f_8bb39d7f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd322b2_c094d933",
       "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55141705_975e3586",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4462,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e21bc5_f8792a46",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c5ce2_f9286dea",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "Given that now we do this in `Isolate::Init` this call here might be redundant. Could you please try to remove it?",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d58ec3_cfac7bed",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499c5ce2_f9286dea",
       "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dc7ba3_f09b0ee9",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21fef06_3fea4085",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c63b963d_5b65dff5",
@@ -156,6 +306,24 @@
       "writtenOn": "2022-08-30T11:05:09Z",
       "side": 1,
       "message": "Could you please try to move this call to those task subclasses that really need it? There should be only a few of them.",
+      "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf511c4_52f8b0c5",
+        "filename": "src/tasks/cancelable-task.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-30T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63b963d_5b65dff5",
       "revId": "2bd6fe90bc8ce853fd8cf83a33bb94d391239175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
