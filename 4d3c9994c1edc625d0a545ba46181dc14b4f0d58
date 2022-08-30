@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099eb132_473e6042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T19:06:14Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "4d3c9994c1edc625d0a545ba46181dc14b4f0d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d29bc33_4a94c027",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 14316,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-30T19:06:14Z",
+      "side": 1,
+      "message": "Is this change just fixing an existing bug?",
+      "revId": "4d3c9994c1edc625d0a545ba46181dc14b4f0d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
