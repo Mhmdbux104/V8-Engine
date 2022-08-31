@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f89284c_73d4bb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-31T14:43:07Z",
+      "side": 1,
+      "message": "The in-memory cache won\u0027t be affected by this because Sparkplug code persists in that cache. I thought I recall you saying in previous work that you had to hack Speedometer2 to make it use the disk cache?",
+      "parentUuid": "63f02796_b794bcf2",
+      "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b3fb56_c4314686",
