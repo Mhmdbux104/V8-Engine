@@ -16,6 +16,261 @@
       "message": "Victor, Jakob, please both PTAL.\n\nI\u0027m very not sure this is the architecture we want for forward info propagation but it\u0027s a reasonably bottlenecked first attempt. I\u0027m collecting some numbers locally to see the impact.",
       "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0684a71_0f06c3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "Looking good with some requests for clarification :)\n\nAny ideas how this will fit in with possible future optimizations to remove duplicate nodes referencing the same value?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276597bc_74ab50cc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "optional suggestion: a sentinel kNoNodeInfo object would help avoid all these nullptr checks (instead we could directly check `is_string`).",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c59078_595d5647",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "suggestion: extract the insert-or-update pattern",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1c0da5_84f54e33",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "nit: please spell out the type where it isn\u0027t clear (we don\u0027t even need more lines here)",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09138845_cbf1aa36",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "Is checking here (vs. the AddNode bottleneck) future-safe? Note we already have another node-\u003eproperties() check there.",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78330009_0b80c626",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "A short comment would help me out here (and below).",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8d11a6_b53beb09",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "nit: [ref, constant]?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67446453_48cf0d8c",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "A comment please :) The intent is that lhs is `lhs_and_result_map`, i.e. `lhs \u0026\u003d rhs`?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab8d320_b050e680",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "Please comment these special encodings (e.g. that all types below are also kAnyHeapObject). It\u0027s also interesting that types are combined with \u0026.",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ed28a1_07ee89e4",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "Is this also an overlapping type?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fa156c_819f8e45",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "suggestion: imo is_any_heap_object is slightly clearer at callsites",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16a65e4_a61fb0a3",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s much we can do about it in general, but `first/second` especially in combination with `auto`, is pretty hard to read (wtf is first/second, and what type is it??).\n\nBut actually, here you reference lhs_it-\u003esecond often enough that creating a var for it would actually be reasonable.",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6867b702_53b4c69e",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "Suggestion: \u0027valid\u0027 instead of \u0027true\u0027 here and below for clarity. Or actually, thinking about it more, I find the comments a bit misleading since the info in the maps below should always hold - we clear out stale infos at appropriate spots, no?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a16001_f2c0743a",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "\u0027can safely mutate\u0027 why?",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9508f3dd_7070c3c3",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T07:48:46Z",
+      "side": 1,
+      "message": "[ref,",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
