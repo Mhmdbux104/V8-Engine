@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb757c3d_66a0e5cd",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-31T11:03:40Z",
+      "side": 1,
+      "message": "You\u0027re right, null should be the only valid alternative. I changed it now.",
+      "parentUuid": "b1db64ce_744c1330",
+      "range": {
+        "startLine": 479,
+        "startChar": 12,
+        "endLine": 479,
+        "endChar": 33
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e89a3b9_48f50664",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-30T16:21:43Z",
       "side": 1,
       "message": "First, please use the new syntax for accessing v8 flags.\nSecond, I feel the condition should be \n```\nv8_flags.wasm_gc_interop ? !TryUnpackObjectWrapper(isolate, value)\n                         : !value-\u003eIsWasmStruct() \u0026\u0026 !value-\u003eIsWasmArray()\n```",
+      "range": {
+        "startLine": 2498,
+        "startChar": 16,
+        "endLine": 2500,
+        "endChar": 57
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be45c9e_1ceb8ac6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-31T11:03:40Z",
+      "side": 1,
+      "message": "I\u0027ll change the syntax.\nRegarding the other points:\n- There is some really unfortunate situation where this function is used to check values provided by e.g. element segments. (`WasmTableObject::Set()` has a `DCHECK(IsValidElement())` which calls `TypeCheckJSObject()` which is why we can get an array or struct directly. I guess, this should be split into the two cases whether the value is a JS value or not, but right now it isn\u0027t, so the function has to be able to identify both JS and WASM values.\n- If the unpacking succeeded, I think it is guaranteed that the value is a valid `WasmObject` (see cast below), as only `WasmObjects` should be wrapped in the wasm wrapper.\n- The wrapper is used if `wasm_gc_interop` is false. If it is true, we expect not having to do any wrapping/unwrapping business as the interop should mean that wasm objects are just passed directly to JS.\n\nDoes this make sense?",
+      "parentUuid": "1e89a3b9_48f50664",
       "range": {
         "startLine": 2498,
         "startChar": 16,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56793700_c305b820",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-31T11:03:40Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "d400781e_4429d78d",
+      "range": {
+        "startLine": 2506,
+        "startChar": 12,
+        "endLine": 2506,
+        "endChar": 75
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1621370b_8ee89317",
@@ -124,6 +196,30 @@
       "writtenOn": "2022-08-30T16:21:43Z",
       "side": 1,
       "message": "This is too strict: We need a subtyping check instead.",
+      "range": {
+        "startLine": 2507,
+        "startChar": 16,
+        "endLine": 2507,
+        "endChar": 43
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9e51de_9726a553",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-31T11:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1621370b_8ee89317",
       "range": {
         "startLine": 2507,
         "startChar": 16,
