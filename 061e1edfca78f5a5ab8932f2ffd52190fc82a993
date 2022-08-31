@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd1511e_6e5f877d",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-31T07:33:43Z",
+      "side": 0,
+      "message": "1:1 copy of the code from mock_archs.js",
+      "revId": "061e1edfca78f5a5ab8932f2ffd52190fc82a993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da30429d_3120f532",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock_archs.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-31T07:33:43Z",
+      "side": 0,
+      "message": "I keep this file to not need to rip out the logic from the foozzie harness. It\u0027d be easy to add arch-specific stuff back at some point (e.g. when the bug gets fixed).",
+      "revId": "061e1edfca78f5a5ab8932f2ffd52190fc82a993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
