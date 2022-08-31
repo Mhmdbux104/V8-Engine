@@ -18,6 +18,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d447fee_3022167d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-31T13:11:40Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8f7310_463874d3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-31T13:11:40Z",
+      "side": 1,
+      "message": "nit: typo (alignment)",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4751986_d24750c7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-31T13:11:40Z",
+      "side": 1,
+      "message": "nit: Why did you remove the `Register closure \u003d function_data` alias that was there in a previous patch set? I think it made it a bit clearer that this register holds the closure initially, and not the function data. A comment would also be fine.",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a46a1b_35b39758",
