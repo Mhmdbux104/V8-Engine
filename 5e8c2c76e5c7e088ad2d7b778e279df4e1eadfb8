@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db25f95_3a40c3b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-31T09:04:15Z",
+      "side": 1,
+      "message": "Just worried about what has already being described in the CL description: too much memory (map for every node) and slow down compilation (linear search in these maps during merges). Otherwise LGTM!",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "276597bc_74ab50cc",
@@ -167,6 +184,29 @@
       "writtenOn": "2022-08-31T07:48:46Z",
       "side": 1,
       "message": "Please comment these special encodings (e.g. that all types below are also kAnyHeapObject). It\u0027s also interesting that types are combined with \u0026.",
+      "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc778db1_ad43d421",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-08-31T09:04:15Z",
+      "side": 1,
+      "message": "What about `kString \u003d 0b000100 | kAnyHeapObject` to indicate that we have a heap object here?\nBetter yet, why not:\n```\nkUnknown \u003d 0\nkSmi \u003d (1 \u003c\u003c 0)\nkAnyHeapObject \u003d (1 \u003c\u003c 1)\nkString \u003d (1 \u003c\u003c 2) | kAnyHeapObject\n...\n```\nIt clearly show when we have a fresh bit used.",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 21
+      },
       "revId": "5e8c2c76e5c7e088ad2d7b778e279df4e1eadfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
