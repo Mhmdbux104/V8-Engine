@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab836260_a29eb637",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-08-31T13:27:15Z",
+      "side": 1,
+      "message": "Yes, it makes sense. Now my biggest concern is `IsValidElement`. It\u0027s pretty much the same as `TypeCheckJSObject` with the only difference that it also accepts internal wasm functions.\nSo what are the different use cases of the two functions? Given that `entry_repr \u003d\u003d kJS`, I guess, I can also assume that functions will be in its external representation and I can use `TypeCheckJSObject()` and the only reason for not doing it would be that `IsValidElement` helps me out by figuring out the module pointer?\n\nI\u0027m fine leaving it as is but I feel, these two functions could cause some confusion.\nEven more as one could think \"Hm, anything that is stored inside a Table, has to be a valid element of the table by definition\". `IsValidElement` however would now expect the corresponding external representation of the element (e.g. wrapped).",
+      "parentUuid": "d8d08aaa_b2ef4408",
+      "range": {
+        "startLine": 2498,
+        "startChar": 16,
+        "endLine": 2500,
+        "endChar": 57
+      },
+      "revId": "6b4fb7529e4c8f23bf308ca5c97b66228097c9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de0eee52_22cfb6b2",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
