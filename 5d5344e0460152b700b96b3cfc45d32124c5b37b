@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe432281_6b6c4a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-31T14:13:17Z",
+      "side": 1,
+      "message": "LGTM, great work!",
+      "revId": "5d5344e0460152b700b96b3cfc45d32124c5b37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07f7a6e_f0c84eda",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-08-31T14:13:17Z",
+      "side": 1,
+      "message": "nit: It is very likely we will allow any JS numbers in range to be valid i31refs. Please add a TODO to sync with the spec.",
+      "range": {
+        "startLine": 2390,
+        "startChar": 13,
+        "endLine": 2390,
+        "endChar": 27
+      },
+      "revId": "5d5344e0460152b700b96b3cfc45d32124c5b37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
