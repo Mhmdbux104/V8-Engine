@@ -316,4 +316,12 @@
   'SloppyEqualityTest/*' : [SKIP],
 }],  # variant == nooptimization
 
+################################################################################
+['is_fuchsia', {
+  'BackingStoreTest.GrowSharedWasmMemoryInPlace':[SKIP],
+  'BackingStoreTest.GrowWasmMemoryInPlace':[SKIP],
+  'BackingStoreTest.RacyGrowWasmMemoryInPlace':[SKIP],
+  'BytecodeGeneratorTest.*':[SKIP],
+}],
+
 ]
