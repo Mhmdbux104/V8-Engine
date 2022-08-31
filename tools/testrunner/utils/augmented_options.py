@@ -75,3 +75,9 @@ class AugmentedOptions(optparse.Values):
     if self.combine_tests:
       return 1
     return self.tests_count
+
+  def fuchsia_fars(self):
+    return [
+      os.path.join(self.outdir, 'gen', 'test', 'unittests', 'v8_unittests',
+          'v8_unittests.far'),
+    ]
