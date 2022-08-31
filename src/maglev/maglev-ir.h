@@ -670,6 +670,7 @@ class ExceptionHandlerInfo {
   }
 
   BasicBlockRef catch_block;
+  Label trampoline_entry;
   int pc_offset;
 };
 
@@ -3657,7 +3658,7 @@ class UnconditionalControlNodeT : public UnconditionalControlNode {
 
 class ConditionalControlNode : public ControlNode {
  public:
-  ConditionalControlNode(uint64_t bitfield) : ControlNode(bitfield) {}
+  explicit ConditionalControlNode(uint64_t bitfield) : ControlNode(bitfield) {}
 };
 
 class BranchControlNode : public ConditionalControlNode {
