@@ -740,6 +740,11 @@ UNINITIALIZED_TEST(PromotionScavenge) {
 }
 
 UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
+  if (FLAG_minor_mc) {
+    // Promoting from new space directly to shared heap is not implemented in
+    // MinorMC.
+    return;
+  }
   if (FLAG_single_generation) return;
   if (!ReadOnlyHeap::IsReadOnlySpaceShared()) return;
   if (!COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) return;
@@ -824,7 +829,18 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     CHECK(
         RememberedSet<OLD_TO_NEW>::Contains(old_object_chunk, slot.address()));
 
+    MemoryChunk* one_byte_seq_chunk =
+        MemoryChunk::FromHeapObject(*one_byte_seq);
     heap->CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
+    if (one_byte_seq_chunk == MemoryChunk::FromHeapObject(*one_byte_seq)) {
+      // Sufficiently full pages are promoted as is from new space to old space.
+      // If the page containing one_byte_seq is sufficiently full, individual
+      // objects won't be evacuated. Forcing another GC to make sure
+      // one_byte_seq evacuated.
+      CHECK(!MemoryChunk::FromHeapObject(*one_byte_seq)->InYoungGeneration());
+      heap::ForceEvacuationCandidate(Page::FromHeapObject(*one_byte_seq));
+      heap->CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
+    }
 
     // In-place-internalizable strings are promoted into the shared heap when
     // sharing.
