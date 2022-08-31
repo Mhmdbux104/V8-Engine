@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2957ff9a_f368f89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-31T22:09:01Z",
+      "side": 1,
+      "message": "Overenthusiastic sounds about right, I wasn\u0027t as thorough with this as I should have been, thanks for the review! Fixed in some places, left comments in the ones I didn\u0027t. ",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a0a25f_b9504d8a",
@@ -65,6 +82,30 @@
       "writtenOn": "2022-08-31T16:53:11Z",
       "side": 1,
       "message": "nit: please move this to a place that isn\u0027t right between `DEFINE(...dynamic_tiering)` and `IMPLICATION(...dynamic_tiering)`. E.g. between lines 981 and 982 would be a better fit.",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 40
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8196b048_5a00be52",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-31T22:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a0a25f_b9504d8a",
       "range": {
         "startLine": 987,
         "startChar": 0,
@@ -177,6 +218,24 @@
       "side": 1,
       "message": "That sounds very weird. I can try to take a look locally too if you encounter this again.",
       "parentUuid": "91992aa4_d709039a",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5453ae95_f78a0c57",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-31T22:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80c17a4_79eabf5a",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +369,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03406fc6_b80f1ad6",
+        "filename": "test/cctest/wasm/test-backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-31T22:09:01Z",
+      "side": 1,
+      "message": "Looking at this test + linked bug, I think it should reflect whatever the underlying backing store of a Wasm module is so I\u0027ll leave this in. This test should probably also be modified to use the buffer from a Wasm module, instead of a standalone JSArrayBuffer.",
+      "parentUuid": "a2361ec0_58ae48d0",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72cb4894_089d116c",
         "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
         "patchSetId": 6
@@ -393,6 +476,24 @@
       "side": 1,
       "message": "s/proposed semantics in the CL/proposed semantics in the PR #1300/",
       "parentUuid": "f2eed4ea_39261fd0",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0102d84_c71ec099",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-08-31T22:09:01Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d like to make sure making all memory buffers resizable sticks  independently of the API. The reason I don\u0027t find this too weird because the test verifies that without any change to the API, the default backing for Wasm memories are RABs. The alternatives as I see them are: \n - Don\u0027t test this now, and only test when the API is there\n - Add the APIs as well so that this can be tested end-to-end\n Maybe there\u0027s an alternative I\u0027m missing?",
+      "parentUuid": "4822d1d5_c110ab2a",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
