@@ -111,6 +111,30 @@
       },
       "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135fcfbd_bbb5c801",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-31T15:28:03Z",
+      "side": 1,
+      "message": "I have no idea why CodeGenTest don\u0027t fail on on lite mode. do you have some thought?",
+      "parentUuid": "fd392c91_e80030a5",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
