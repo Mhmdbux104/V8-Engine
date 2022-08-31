@@ -323,9 +323,12 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       const ZoneVector<MachineType>* machine_types = MachineTypesOf(node->op());
       for (int i = 0; i < static_cast<int>(machine_types->size()); ++i) {
         // Inputs must not be truncated.
-        CHECK_EQ(InputTruncation(node, i), Truncation::Any());
-        CHECK(IsNonTruncatingMachineTypeFor(machine_types->at(i),
-                                            InputType(node, i)));
+        // TODO(panq)
+        if (!InputType(node, i).Is(Type::BigInt())) {
+          CHECK_EQ(InputTruncation(node, i), Truncation::Any());
+          CHECK(IsNonTruncatingMachineTypeFor(machine_types->at(i),
+                                              InputType(node, i)));
+        }
       }
       break;
     }
