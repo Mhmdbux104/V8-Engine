@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9097b4f4_6a60ad4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-08-31T15:48:45Z",
+      "side": 1,
+      "message": "Right, well if we don\u0027t see statistically significant improvements on the benchmarks (which we don\u0027t on Pinpoint), and we can\u0027t explain why there would be any (since there\u0027s no reason the disk cache should be used and I don\u0027t think the \u0027else\u0027 case you gave is proof that is is used), I think this patch is too much of an ad-hoc tiering special case to accept.\n\nThanks nevertheless for trying the idea out.",
+      "parentUuid": "b5d5a8c9_111d6da1",
+      "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b3fb56_c4314686",
