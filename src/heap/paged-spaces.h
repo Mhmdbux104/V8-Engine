@@ -31,6 +31,7 @@ class HeapObject;
 class Isolate;
 class ObjectVisitor;
 class PagedSpaceBase;
+class Sweeper;
 
 // -----------------------------------------------------------------------------
 // Heap object iterator in paged spaces.
@@ -281,7 +282,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   // Refills the free list from the corresponding free list filled by the
   // sweeper.
-  virtual void RefillFreeList();
+  void RefillFreeList(Sweeper* sweeper);
 
   base::Mutex* mutex() { return &space_mutex_; }
 
