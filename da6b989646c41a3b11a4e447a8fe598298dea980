@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6a429e_b44811fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-31T11:03:56Z",
+      "side": 1,
+      "message": "LGTM with one suggestion",
+      "revId": "da6b989646c41a3b11a4e447a8fe598298dea980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10be007a_f737c264",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-08-31T11:03:56Z",
+      "side": 1,
+      "message": "Can we relax this to `g.UseRegister(node-\u003eInputAt(1))`?\nI see why we cannot do this on the first input, the `movdqa` in the non-AVX lowering overwrites the `dst` register so we want to make sure that `dst !\u003d src1`. But AFAICT aliasing `src2` is fine.\nThis would reduce register pressure slightly, and we can also skip the `movdqa` in the assembler if `dst \u003d\u003d src2`.",
+      "revId": "da6b989646c41a3b11a4e447a8fe598298dea980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
