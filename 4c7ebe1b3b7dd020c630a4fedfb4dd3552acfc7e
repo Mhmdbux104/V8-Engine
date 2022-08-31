@@ -525,6 +525,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4db337a_5a31662f",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75161f5e_c14e653e",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f817430a_ae39fdc6",

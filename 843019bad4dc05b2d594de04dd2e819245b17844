@@ -249,6 +249,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512ba0bd_09d1bab6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Yes, you\u0027re exactly right, we may need to reset the permission in both MAP_JIT and PKU scenarios at here.",
+      "parentUuid": "e58376dc_138a9c1a",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ac769d_e5b065ab",

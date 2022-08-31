@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83128cf3_77247937",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ea8284_726557fa",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19668a9b_7a456215",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-31T13:21:27Z",
       "side": 1,
       "message": "// Sets key\u0027s permissions to default state (kDisableWrite) for current thread if it wasn\u0027t done before.\n// V8 doesn\u0027t have control of the worker threads used by v8::TaskRunner and thus it\u0027s not guaranteed that a thread executing a V8 task has the right\n// permissions for the key. V8 tasks that access code page bodies must call this function to ensure that they have at least read access.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90fedfcc_38f2b737",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19668a9b_7a456215",
       "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a37ffd_fe64fb99",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48aab3f_0e7506dd",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "435809a3_938a1cfe",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c088e37_75fc4b43",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435809a3_938a1cfe",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45917b4_7bda75fe",
@@ -116,6 +188,30 @@
       "writtenOn": "2022-08-31T13:21:27Z",
       "side": 1,
       "message": "requires",
+      "range": {
+        "startLine": 4109,
+        "startChar": 22,
+        "endLine": 4109,
+        "endChar": 29
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057476cc_f43d0cd0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45917b4_7bda75fe",
       "range": {
         "startLine": 4109,
         "startChar": 22,
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eeccc20_5a1f996c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5903,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5eeeee8_ff8c292a",
+      "range": {
+        "startLine": 5903,
+        "startChar": 49,
+        "endLine": 5903,
+        "endChar": 56
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f70810f_6ad4a342",
@@ -162,6 +282,30 @@
       "writtenOn": "2022-08-31T13:21:27Z",
       "side": 1,
       "message": "\"Signal handlers set PKU key permissions to \u0027disable access\u0027, set them back\nto \u0027read access\u0027.\"",
+      "range": {
+        "startLine": 1044,
+        "startChar": 11,
+        "endLine": 1044,
+        "endChar": 37
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf8699b_10a16048",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f70810f_6ad4a342",
       "range": {
         "startLine": 1044,
         "startChar": 11,
@@ -189,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44a18b3_bf78b871",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed5cf6d_dcc0dd09",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "763fccef_14dda0f9",
@@ -206,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4d9f6a_e0c91f44",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "763fccef_14dda0f9",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996ad996_068433e6",
@@ -219,6 +399,30 @@
       "writtenOn": "2022-08-31T13:21:27Z",
       "side": 1,
       "message": "Please remove extra (.",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 15
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ff5d94_dc25d6ea",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996ad996_068433e6",
       "range": {
         "startLine": 519,
         "startChar": 14,

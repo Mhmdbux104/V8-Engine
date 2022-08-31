@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd883f2a_85b5ce5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T15:06:58Z",
+      "side": 1,
+      "message": "Hi Igor, thanks for your comments, I addressed them ,if you think they\u0027re ok, could you please add the owners for other files, thanks!",
+      "revId": "18ea0dbcf804d02e51f0afb05e2e95176128a28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
