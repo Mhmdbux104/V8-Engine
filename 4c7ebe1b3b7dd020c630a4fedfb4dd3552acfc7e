@@ -629,6 +629,24 @@
       "parentUuid": "f561fd27_6d245721",
       "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66f9097_d7d31b25",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T05:28:12Z",
+      "side": 1,
+      "message": "I will try it in follow-up CL.",
+      "parentUuid": "c53fb5fe_1a850931",
+      "revId": "4c7ebe1b3b7dd020c630a4fedfb4dd3552acfc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

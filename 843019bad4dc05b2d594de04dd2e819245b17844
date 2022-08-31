@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "120bd785_e4cfc097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T05:28:12Z",
+      "side": 1,
+      "message": "Yes, we could submit a follow-up CL to do stress test with your suggestion.\n\nI tried to set `V8_HEAP_USE_PKU_JIT_WRITE_PROTECT` as `false`, and run test in DEBUG model, there is no errors.",
+      "parentUuid": "157d6280_cd39c27f",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "111af6bd_813996af",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 28
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I think the right fix should be along the lines of initializing permissions for a thing that does allocation. At the moment we do `MemoryAllocator::AllocateUninitializedChunk` for a code page we must already have the write access to the protected memory (otherwise ZapBlock would have crashed even in non-PKU mode). But probably the key permissions are still set to `kDisableAccess` could you please try to debug this?",
       "parentUuid": "4a7d6a66_5bcbe354",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7525b1b8_3e4bf054",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T05:28:12Z",
+      "side": 1,
+      "message": "I\u0027m sorry, there may be some errors in previous comment, the really crash position is `PageEvacuationJob` in a worker thread, this job will call `RawEvacuatePage`, it will call `CodePageHeaderModificationScope` before really modifying code range, it\u0027s `RwxMemoryWriteScope` in Apple Silicon, so it will reset permission, but as PKU, it\u0027s `NopRwxMemoryWriteScope`, so it will crash, because we don\u0027t reset permission here.",
+      "parentUuid": "60badd3a_4e5866b3",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

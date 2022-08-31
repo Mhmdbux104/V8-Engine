@@ -190,6 +190,30 @@
       },
       "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81cca44_e5420cb4",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-08-31T05:28:12Z",
+      "side": 1,
+      "message": "Sorry, I may get something wrong... Please ignore previous comment.",
+      "parentUuid": "33c467d0_28e7d24f",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d1a8afc47fb5960e5418694a838e13be0061aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
