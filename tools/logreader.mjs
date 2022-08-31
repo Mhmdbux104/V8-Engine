@@ -240,12 +240,12 @@ export class LogReader {
    */
   async processLogLine_(line) {
     if (line.length > 0) {
-      try {
+      // try {
         const fields = this.csvParser_.parseLine(line);
         await this.dispatchLogRow_(fields);
-      } catch (e) {
-        this.printError(`line ${this.lineNum_ + 1}: ${e.message || e}\n${e.stack}`);
-      }
+      // } catch (e) {
+      //   this.printError(`line ${this.lineNum_ + 1}: ${e.message || e}\n${e.stack}`);
+      // }
     }
     this.lineNum_++;
   }
