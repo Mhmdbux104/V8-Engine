@@ -425,10 +425,6 @@
   'built-ins/RegExp/prototype/Symbol.replace/get-flags-err': [FAIL],
   'built-ins/RegExp/prototype/Symbol.replace/get-unicode-error': [FAIL],
 
-  # PlainTime RelativeTime
-  # https://github.com/tc39/proposal-temporal/pull/1862
-  'built-ins/Temporal/Duration/prototype/total/timezone-getpossibleinstantsfor-iterable': [FAIL],
-
   # TimeZone name test should move to intl402
   # https://github.com/tc39/test262/issues/3253
   'built-ins/Temporal/Duration/prototype/add/relativeto-string-datetime': [FAIL],
@@ -578,7 +574,6 @@
 
   'built-ins/Temporal/Duration/prototype/round/relativeto-wrong-type': [SKIP],
   'built-ins/Temporal/ZonedDateTime/timezone-string-multiple-offsets': [FAIL],
-  'built-ins/Temporal/Duration/prototype/add/relativeto-year': [FAIL],
   'built-ins/Temporal/Instant/from/argument-string': [FAIL],
   'intl402/Temporal/Calendar/prototype/dateFromFields/order-of-operations': [FAIL],
   'intl402/Temporal/Calendar/prototype/monthDayFromFields/order-of-operations': [FAIL],
@@ -614,7 +609,6 @@
   'staging/Temporal/Regex/old/timezone': [FAIL],
   'staging/Temporal/TimeZone/old/getNextTransition': [FAIL],
   'staging/Temporal/TimeZone/old/subminute-offset': [FAIL],
-  'staging/Temporal/UserCalendar/old/trivial-protocol-implementation': [FAIL],
   'staging/Temporal/ZonedDateTime/old/construction-and-properties': [FAIL],
   'staging/Temporal/ZonedDateTime/old/dst-math': [FAIL],
   'staging/Temporal/ZonedDateTime/old/dst-properties': [FAIL],
@@ -629,12 +623,11 @@
   'staging/Temporal/ZonedDateTime/old/until': [FAIL],
   'staging/Temporal/ZonedDateTime/old/with': [FAIL],
 
-  # UBSan complain about static_cast<int32_t> from double in AddISODate()
-  'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [SKIP],
-
+  # https://github.com/tc39/proposal-temporal/issues/2396
+  'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [FAIL],
   # Flaky and cause timeout sometimes
-  'built-ins/Temporal/Duration/prototype/add/days-is-number-max-value-with-zoneddatetime': [SKIP],
-  'built-ins/Temporal/Duration/prototype/subtract/days-is-number-max-value-with-zoneddatetime': [SKIP],
+  'built-ins/Temporal/Duration/prototype/add/days-is-number-max-value-with-zoneddatetime': [FAIL],
+  'built-ins/Temporal/Duration/prototype/subtract/days-is-number-max-value-with-zoneddatetime': [FAIL],
 
   'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 
