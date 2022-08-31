@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f02796_b794bcf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-08-31T14:32:59Z",
+      "side": 1,
+      "message": "I think those benchmarks use the code cache. The code cache is in both in-memory isolate cache and serialized on-disk cache. In-memory isolate cache is used by inner iterations of those benchmarks even though clear disk cache before running those benchmarks. If clear disk cache before running those benchmarks, I saw Speedometer2 was impacted 17 times, JetStream2 was impacted 3992 times.",
+      "parentUuid": "00426dfc_1725de06",
+      "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b3fb56_c4314686",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "(See also my previous comment on PS5.)",
       "parentUuid": "03b3fb56_c4314686",
+      "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ba0da4_7c3255fb",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-08-31T14:32:59Z",
+      "side": 1,
+      "message": "I got your point that the tiering-related change should not increase complexity unless it worth enough. I have no problem at all if this patch should be abandoned because of high complexity and low value.",
+      "parentUuid": "c302c5c5_98f1a0c9",
       "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
