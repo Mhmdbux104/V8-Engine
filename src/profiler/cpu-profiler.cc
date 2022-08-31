@@ -48,6 +48,13 @@ class CpuSampler : public sampler::Sampler {
           ProfilerStats::Reason::kIsolateNotLocked);
       return;
     }
+    {
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "Signal handlers set PKU key permissions to 'disable access', set "
+          "them back to 'read access'.");
+#endif
+    }
     TickSample* sample = processor_->StartTickSample();
     if (sample == nullptr) {
       ProfilerStats::Instance()->AddReason(
