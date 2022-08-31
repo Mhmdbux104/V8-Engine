@@ -904,8 +904,16 @@ DEFINE_IMPLICATION(turbo_stress_instruction_scheduling,
 DEFINE_BOOL(turbo_store_elimination, true,
             "enable store-store elimination in TurboFan")
 DEFINE_BOOL(trace_store_elimination, false, "trace store elimination")
-DEFINE_BOOL(turbo_rewrite_far_jumps, true,
-            "rewrite far to near jumps (ia32,x64)")
+
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
+#define REWRITE_FAR_JUMPS_BOOL true
+#else
+#define REWRITE_FAR_JUMPS_BOOL false
+#endif
+DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, REWRITE_FAR_JUMPS_BOOL,
+                     "rewrite far to near jumps (ia32,x64)")
+#undef REWRITE_FAR_JUMPS_BOOL
+
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
