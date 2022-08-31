@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f296fa8_2d3ad926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T11:06:53Z",
+      "side": 1,
+      "message": "PTAL - this just (somewhat) preserves old OSR timing so we don\u0027t go off by a factor of 10. But precise timing will still differ from the TF pipeline because ML code tiers up much earlier so we potentially hit OSR detection earlier as well.",
+      "revId": "f7df86e76555f1f33bc4a02e53fda868c6733373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
