@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ce7e3b_7475b407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T06:57:25Z",
+      "side": 1,
+      "message": "masm looking good, just one suggestion.",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a46a1b_35b39758",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T06:57:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the difference between this branch and in line 2851 above. The different move/push order seems to accomplish the same in 2 different ways. \n\nIt looks like the only diff is pushing `padreg` vs. pushing `kWasmInstanceRegister`? And actually, same below for CONSTRUCT frames with `cp`.\n\nIf yes, I\u0027d suggest refactoring to clarify this:\n\n```\nif (StackFrame::IsJavaScript(type)) {\n    ...\n} else {\n    DCHECK(type \u003d\u003d CONSTRUCT || type \u003d\u003d /* ... */);\n    Register type_reg \u003d temps.AcquireX();\n    Mov(type_reg, StackFrame::TypeToMarker(type));\n    const Register fourth_reg \u003d /* dispatch on `type` here. */\n    Push\u003cTurboAssembler::kSignLR\u003e(lr, fp, type_reg, fourth_reg);\n    static constexpr int kSPToFPDelta  \u003d 2 * kSystemPointerSize;\n    Add(fp, sp, kSPToFPDelta);\n}\n```\n\n(I removed the `TypedFrameConstants::kFixedFrameSizeFromFp` use because it\u0027s super obscure.. We just pushed the stack slots one line above so it\u0027s much clearer to me to simply bump fp by 2 slots..)\n\nWdyt?",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
