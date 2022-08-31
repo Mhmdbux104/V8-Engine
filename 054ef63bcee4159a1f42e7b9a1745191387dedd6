@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e79321_59e103fe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4713,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-31T16:27:08Z",
+      "side": 1,
+      "message": "Please rename this to e.g. CheckSlotForOldToSharedUntyped (respectively *Typed) since this isn\u0027t only about OLD_TO_NEW anymore.",
+      "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1d7e88_22909e71",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-08-31T16:27:08Z",
+      "side": 1,
+      "message": "I think it makes sense to add a separate test for OLD_TO_OLD and let this one only test OLD_TO_NEW.",
+      "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
