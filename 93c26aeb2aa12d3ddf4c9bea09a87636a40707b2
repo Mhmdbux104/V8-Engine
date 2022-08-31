@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d5a8c9_111d6da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-08-31T15:40:26Z",
+      "side": 1,
+      "message": "Oh, I got your question.\nYes, I hacked Speedomter2 impacted functions to simulate it use the disk cache. I didn\u0027t hack in this work. The number Speedometer2 was impacted 17 times and JetStream2 was impacted 3992 times was collected by adding code \"else if (function-\u003efeedback_vector().profiler_ticks() \u003c\u003d 2) { accumulate impaction times }\" after I modified if condition in tiering-manager.cc with clearing disk cache before running benchmarks (for simulating pinpoint test). \nSorry, I\u0027m not familiar with the relation of SFI, Ignition bytecode, Sparkplug code, code cache in-memory cache and code cache in serialized disk cache. What I\u0027m sure of is SFI is shared between isolate and process. I can\u0027t direct answer your previous question why see improvements on benchmarks and why benchmarks are impacted with clearing disk cache before running benchmarks.",
+      "parentUuid": "9f89284c_73d4bb08",
+      "revId": "93c26aeb2aa12d3ddf4c9bea09a87636a40707b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b3fb56_c4314686",
