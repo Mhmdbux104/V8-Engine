@@ -46,8 +46,7 @@ assertOptimized(unaryMinusTest);
 
 // Deopt on kMinInt
 unaryMinusTest(31);
-// The following is normally true, but not with --stress-opt. :-/
-// assertUnoptimized(unaryMinusTest);
+assertUnoptimized(unaryMinusTest);
 %PrepareFunctionForOptimization(unaryMinusTest);
 
 // We should have learned something from the deopt.
