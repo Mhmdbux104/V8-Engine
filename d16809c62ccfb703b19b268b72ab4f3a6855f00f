@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbe4612_2794d44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "LGTM with comments. Maybe I\u0027m missing something about the proposed spec, but as it is I think some of the changes are a bit over-enthusiastic 😊",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a0a25f_b9504d8a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "nit: please move this to a place that isn\u0027t right between `DEFINE(...dynamic_tiering)` and `IMPLICATION(...dynamic_tiering)`. E.g. between lines 981 and 982 would be a better fit.",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 40
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f528cd63_76750784",
@@ -143,6 +183,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b10a39b_ab38492c",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "Why? These aren\u0027t Wasm memories, they\u0027re serialized modules exposed only for tests.",
+      "range": {
+        "startLine": 330,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 75
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94be2ef_1d8b957e",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "Why should ArrayBuffers representing the contents of custom sections be resizable? These aren\u0027t Wasm memories.",
+      "range": {
+        "startLine": 595,
+        "startChar": 30,
+        "endLine": 595,
+        "endChar": 55
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce62279_d59c9de9",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 6
@@ -172,6 +258,52 @@
       "side": 1,
       "message": "Yeah, my intent was to decouple API changes and backing store changes for ease of testing. This CL is changing the default to resizable backing stores, and the next one will have the API changes. The Memory.Grow call is an API change, and the overlap there is less clear compared to the rest of this CL. I\u0027ll add a todo here.",
       "parentUuid": "bce62279_d59c9de9",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a591437_88c30fca",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "Why? This isn\u0027t a Wasm memory, it\u0027s an internally-used buffer serving as the backing store for non-ref-type Wasm globals.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 26,
+        "endLine": 1119,
+        "endChar": 57
+      },
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2361ec0_58ae48d0",
+        "filename": "test/cctest/wasm/test-backing-store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T16:53:11Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this buffer to be resizable: it never leaves this test, and is never used as a Wasm memory. (OTOH it doesn\u0027t hurt.)",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 55
+      },
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
