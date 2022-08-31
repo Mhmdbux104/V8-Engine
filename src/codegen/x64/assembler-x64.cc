@@ -998,6 +998,16 @@ void Assembler::call(Address entry, RelocInfo::Mode rmode) {
   emit_runtime_entry(entry, rmode);
 }
 
+void Assembler::call(Builtin builtin, RelocInfo::Mode rmode) {
+  DCHECK(Builtins::IsBuiltinId(builtin));
+  DCHECK(RelocInfo::IsNearBuiltinEntry(rmode));
+  EnsureSpace ensure_space(this);
+  // 1110 1000 #32-bit disp.
+  emit(0xE8);
+  RecordRelocInfo(rmode);
+  emitl(static_cast<uint32_t>(builtin));
+}
+
 void Assembler::call(Handle<CodeT> target, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK(FromCodeT(*target).IsExecutable());
@@ -1417,6 +1427,16 @@ void Assembler::jmp(Address entry, RelocInfo::Mode rmode) {
   // 1110 1001 #32-bit disp.
   emit(0xE9);
   emit_runtime_entry(entry, rmode);
+}
+
+void Assembler::jmp(Builtin builtin, RelocInfo::Mode rmode) {
+  DCHECK(Builtins::IsBuiltinId(builtin));
+  DCHECK(RelocInfo::IsNearBuiltinEntry(rmode));
+  EnsureSpace ensure_space(this);
+  // 1110 1001 #32-bit disp.
+  emit(0xE9);
+  RecordRelocInfo(rmode);
+  emitl(static_cast<uint32_t>(builtin));
 }
 
 void Assembler::jmp_rel(int32_t offset) {
@@ -4462,6 +4482,7 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data) {
 
 const int RelocInfo::kApplyMask =
     RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+    RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
     RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
     RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
     RelocInfo::ModeMask(RelocInfo::WASM_CALL);
