@@ -16,6 +16,217 @@
       "message": "Hi Igor, I updated this patch and remove some redundant PKU permission resetting, PTAL, and if you think this way to initialize PKU permission for threads is suitable, could you please help me add reviewers for other files, thanks!",
       "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4704a602_f93b2a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Please address the last comments and then we can send the CL to other component\u0027s owners.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ea8284_726557fa",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Please remove this change.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19668a9b_7a456215",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "// Sets key\u0027s permissions to default state (kDisableWrite) for current thread if it wasn\u0027t done before.\n// V8 doesn\u0027t have control of the worker threads used by v8::TaskRunner and thus it\u0027s not guaranteed that a thread executing a V8 task has the right\n// permissions for the key. V8 tasks that access code page bodies must call this function to ensure that they have at least read access.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48aab3f_0e7506dd",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Please remove this change.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435809a3_938a1cfe",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "// DEBUG",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45917b4_7bda75fe",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "requires",
+      "range": {
+        "startLine": 4109,
+        "startChar": 22,
+        "endLine": 4109,
+        "endChar": 29
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5eeeee8_ff8c292a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 5903,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "instead",
+      "range": {
+        "startLine": 5903,
+        "startChar": 49,
+        "endLine": 5903,
+        "endChar": 56
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f70810f_6ad4a342",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "\"Signal handlers set PKU key permissions to \u0027disable access\u0027, set them back\nto \u0027read access\u0027.\"",
+      "range": {
+        "startLine": 1044,
+        "startChar": 11,
+        "endLine": 1044,
+        "endChar": 37
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5cf6d_dcc0dd09",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Please wrap this block to #if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763fccef_14dda0f9",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996ad996_068433e6",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Please remove extra (.",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 15
+      },
+      "revId": "5bf4c47d665c930507cc8a58c6896180cbf26bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

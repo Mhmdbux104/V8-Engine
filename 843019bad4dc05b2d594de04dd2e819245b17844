@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8feada_67f4f612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "120bd785_e4cfc097",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "111af6bd_813996af",
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "I\u0027m sorry, there may be some errors in previous comment, the really crash position is `PageEvacuationJob` in a worker thread, this job will call `RawEvacuatePage`, it will call `CodePageHeaderModificationScope` before really modifying code range, it\u0027s `RwxMemoryWriteScope` in Apple Silicon, so it will reset permission, but as PKU, it\u0027s `NopRwxMemoryWriteScope`, so it will crash, because we don\u0027t reset permission here.",
       "parentUuid": "60badd3a_4e5866b3",
+      "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58376dc_138a9c1a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T13:21:27Z",
+      "side": 1,
+      "message": "Ah. Finally I understood the source of my confusion:\n1) The `CodeSpaceMemoryModificationScope` happens on the main thread but this job happens on the worker thread. \n2) I put the `CodePageHeaderModificationScope` here because `VisitBlackObjects()` has to clear the markbits in code page headers but I missed the fact that it also \"silently\" handled the case allowing write access to the page bodies for actual evacuation of objects.\n\nSo, using `CodePageHeaderModificationScope` was indeed wrong here.\nPlease put this string as a comment for the rwx_write_scope:\n`\"Evacuation of objects in Code space requires write access for the current worker thread\"`.",
+      "parentUuid": "7525b1b8_3e4bf054",
       "revId": "843019bad4dc05b2d594de04dd2e819245b17844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
