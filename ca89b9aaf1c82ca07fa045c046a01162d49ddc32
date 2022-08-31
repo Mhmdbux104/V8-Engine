@@ -545,6 +545,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bc3056_eaa7e461",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-31T09:32:35Z",
+      "side": 1,
+      "message": "Right, I forgot about `if constexpr`, and with it, it\u0027s indeed not so sad anymore :)",
+      "parentUuid": "b0ba9559_4e9a5548",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c06cdab_0779d607",

@@ -16,6 +16,23 @@
       "message": "I addressed the comments, I need another +1...",
       "revId": "06fe1a9616c7cde8f813c0510432e5d042dfa537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c4a2cf_b5703da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-08-31T09:32:35Z",
+      "side": 1,
+      "message": "So many macros, wow, so nice! :D\nStill lgtm! Or rather, lebtm (Looks Even Better To Me)! ;)",
+      "revId": "06fe1a9616c7cde8f813c0510432e5d042dfa537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
