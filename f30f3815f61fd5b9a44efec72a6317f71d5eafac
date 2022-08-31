@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b10f56_53e82282",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-08-31T08:17:13Z",
+      "side": 0,
+      "message": "Should we really remove the absolute call/jmp primitives? I\u0027d say no, instead add call/jmp(Builtin) overloads.",
+      "revId": "f30f3815f61fd5b9a44efec72a6317f71d5eafac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
