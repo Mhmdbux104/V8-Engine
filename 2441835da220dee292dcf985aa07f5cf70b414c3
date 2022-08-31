@@ -84,6 +84,138 @@
       "message": "Hi Jakob\n\nCan you review these no-riscv64 file?",
       "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1528f49_aa84cdab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "Some comments.\n\nThis simplification is nice.\n\nI still think that there is a fundamental issue with the `IsDoubleZeroRegSet()` approach. I don\u0027t have a repro that actually misbehaves, but consider this test:\n\n```\nvar buf \u003d new Float64Array(2);\n\nfunction fill(condition) {\n  if (condition \u003d\u003d\u003d true) buf[0] \u003d 0;\n  buf[1] \u003d 0;\n};\n\n%PrepareFunctionForOptimization(fill);\nfor (let i \u003d 0; i \u003c 3; i++) {\n  fill(false);\n  fill(true);\n}\n%OptimizeFunctionOnNextCall(fill);\nbuf.fill(NaN);\nfill(false);\n```\n\nIf you look at the generated optimized code, you\u0027ll see (relevant snippets only):\n```\n b8  03c0006f       j         60 -\u003e 0x7fe7a0803154  \u003c+0xf4\u003e  ;; condition !\u003d\u003d true\n...\n ec  d2200cd3       fcvt.d.l  fs9, zero_reg\n f0  01973027       fsd       fs9, 0(a4)     ;; buf[0] \u003d 0\n f4  ...                                     ;; end of `if` block\n...\n10c  01963427       fsd       fs9, 8(a2)     ;; buf[1] \u003d 0\n```\nSo if `condition \u003d\u003d\u003d false`, then the `fcvt.d.l` instruction will be jumped over. If `fs9` happens to contain something other than zero when entering the function, the code will write this incorrect value to `buf[1]`. I haven\u0027t found a way to create that condition; in the test as written, the non-optimized executions always have a side effect of leaving `fs9` set to zero... but if you could generally rely on that, you wouldn\u0027t need `fcvt.d.l fs9, zero_reg` at all.",
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72938e6_5a89d417",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "Use the compact header: replace lines 2-26 with\n```\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```\n(See e.g. register-riscv.h for an example.)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee06096f_f5846384",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "`1` is enough, and speeds up the test.",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267fe7fb_22d58967",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "Shorter:\n```\nbuf[0] \u003d 0;\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933e47db_63149ffc",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "Please flip these arguments around for a better error message (which expects the order to be `expected, actual`). Same in line 50.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c68b765_20c29513",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:00Z",
+      "side": 1,
+      "message": "No need for this; tests should run (and pass) everywhere.",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 43
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
