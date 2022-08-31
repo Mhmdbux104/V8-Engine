@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47066f2a_08410254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-31T15:25:18Z",
+      "side": 1,
+      "message": "+jkummerow@ for OWNER stamps on src/api/ and src/execution/",
+      "revId": "29bb0814d136ca89003db7eb048b14c945d4c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
