@@ -87,6 +87,30 @@
       },
       "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd392c91_e80030a5",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-08-31T15:26:18Z",
+      "side": 1,
+      "message": "\u003e Actually I think that the unittests are only run in default variant anyways? So the nooptimization below is probably a no-op.\n\nYes. Currently no builder run unittests or cctest in nooptimization variant, the nooptimization below is probably a no-op.\n\nShould we add an nooptimization builder?",
+      "parentUuid": "e4009d7e_d7a90904",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
