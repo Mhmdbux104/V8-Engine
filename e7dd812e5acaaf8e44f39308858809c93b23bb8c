@@ -16,6 +16,23 @@
       "message": "PTAL, this CL is a reland without any changes.",
       "revId": "e7dd812e5acaaf8e44f39308858809c93b23bb8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85741a40_83f0d7ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-31T14:33:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e7dd812e5acaaf8e44f39308858809c93b23bb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
