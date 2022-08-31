@@ -135,6 +135,30 @@
       },
       "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5ce4c6_6942e533",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-08-31T17:39:48Z",
+      "side": 1,
+      "message": "The unittests run only in default variant by design. They should not test things that are sensitive to V8 feature flags. Unless they test that feature, then they should enable it in the code.\n\nI have no cycles to look into particular test skips. One way to approach this could be to just drop the skips. If nothing fails, they were superfluous...",
+      "parentUuid": "135fcfbd_bbb5c801",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "6395969c404ecad7a60af0c783bf123e31f872ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
