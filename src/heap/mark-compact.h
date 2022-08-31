@@ -836,6 +836,7 @@ class MinorMarkCompactCollector final : public CollectorBase {
   void Evacuate();
   void EvacuatePagesInParallel();
   void UpdatePointersAfterEvacuation();
+  void FinishConcurrentMarking();
 
   std::unique_ptr<UpdatingItem> CreateToSpaceUpdatingItem(MemoryChunk* chunk,
                                                           Address start,
