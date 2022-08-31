@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f94bb83_335f7acd",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd9d9172_fada6323",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdf63959_95be4c8c",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-08-30T12:01:50Z",
       "side": 1,
       "message": "Maybe `DCHECK_EQ(rep, MachineRepresentation::kWord32)`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6440866f_bf4dbd2b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "I added the DCHECK to the operator class instead.",
+      "parentUuid": "fdf63959_95be4c8c",
       "range": {
         "startLine": 73,
         "startChar": 3,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90577dfe_39f81074",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48fdc17_a9f85295",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0233fc7f_063b45b8",
@@ -134,6 +206,30 @@
       "writtenOn": "2022-08-30T12:01:50Z",
       "side": 1,
       "message": "Can you have kWord64 here? There is no `Int64MulWithOverflow` machine operator...",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d7e1e2_79819396",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Right, I changed the DCHECK in the operator class.",
+      "parentUuid": "0233fc7f_063b45b8",
       "range": {
         "startLine": 84,
         "startChar": 11,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17cea2e_8abe149c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf48764a_1e14eb26",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bb3694_afeb5f1f",
@@ -180,6 +300,30 @@
       "writtenOn": "2022-08-30T12:01:50Z",
       "side": 1,
       "message": "Would it make sense to add a `DCHECK_EQ(value \u0026 0xffffffff, value)` or something similar to make sure that we don\u0027t lose non-zero bits?",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 8
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe09896_204e64fd",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "29bb3694_afeb5f1f",
       "range": {
         "startLine": 193,
         "startChar": 7,
@@ -213,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5382ac9_837a763e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37ef246_82f41596",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 34
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a29b6859_b46dcad5",
@@ -226,6 +394,30 @@
       "writtenOn": "2022-08-30T12:01:50Z",
       "side": 1,
       "message": "What would you think of?\n```\n#define BUILD_BINOP(tf_opcode, ts_func, rep) \\\n  case IrOpcode::k ## tf_opcode: \\\n    return assembler.ts_func(Map(node-\u003eInputAt(0)), Map(node-\u003eInputAt(1)), MachineRepresentation::k ## rep); \\\n\nBUILD_BINOP(Int32Add, WordAdd, Word32)\nBUILD_BINOP(Int32AddWithOverflow, AddWithOverflow, Word32)\nBUILD_BINOP(Int64Add, WordAdd, Word64)\n....\n```\n(yeah, I feel in a macro-mood lately...)",
+      "range": {
+        "startLine": 467,
+        "startChar": 3,
+        "endLine": 467,
+        "endChar": 4
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e320c54_71a3f322",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done :)\nI added enough helpers to the `AssemblerInterface` so this macro becomes even simpler.",
+      "parentUuid": "a29b6859_b46dcad5",
       "range": {
         "startLine": 467,
         "startChar": 3,
@@ -253,6 +445,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf8b4c1_523da1fc",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8f4185_ce73ee3d",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33cc5498_9d5afbee",
@@ -266,6 +476,30 @@
       "writtenOn": "2022-08-26T16:15:02Z",
       "side": 1,
       "message": "I liked the old formatting better, but if the linter decided that this is how it should be, then so be it :x",
+      "range": {
+        "startLine": 257,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 72
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afd40e2_193c4ef2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Yeah, difficult to fight the formatter...",
+      "parentUuid": "33cc5498_9d5afbee",
       "range": {
         "startLine": 257,
         "startChar": 11,
@@ -293,6 +527,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ba9559_4e9a5548",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Good idea! It\u0027s especially valuable since it avoids the bug of adding a new field but forgetting to initialize it.\nRegarding no `#ifdef`, with `if constexpr`, I actually don\u0027t find it sad, maybe even preferable.",
+      "parentUuid": "9cecdde1_ce74253f",
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c06cdab_0779d607",
@@ -306,6 +558,30 @@
       "writtenOn": "2022-08-26T16:15:02Z",
       "side": 1,
       "message": "Could you add a small comment explaining this 4?",
+      "range": {
+        "startLine": 492,
+        "startChar": 56,
+        "endLine": 492,
+        "endChar": 57
+      },
+      "revId": "ca89b9aaf1c82ca07fa045c046a01162d49ddc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19bfe46_8d2c0ea3",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c06cdab_0779d607",
       "range": {
         "startLine": 492,
         "startChar": 56,

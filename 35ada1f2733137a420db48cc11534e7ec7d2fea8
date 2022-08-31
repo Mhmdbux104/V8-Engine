@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2afe2cd_f0c0ac90",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914abaa6_faad133a",
+      "range": {
+        "startLine": 160,
+        "startChar": 55,
+        "endLine": 160,
+        "endChar": 58
+      },
+      "revId": "35ada1f2733137a420db48cc11534e7ec7d2fea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c2ae3c_4f3101da",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-26T16:15:02Z",
       "side": 1,
       "message": "Same remark as above.",
+      "range": {
+        "startLine": 166,
+        "startChar": 58,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "35ada1f2733137a420db48cc11534e7ec7d2fea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809908e5_beb4c9c6",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-08-31T09:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c2ae3c_4f3101da",
       "range": {
         "startLine": 166,
         "startChar": 58,
