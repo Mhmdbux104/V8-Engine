@@ -369,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb7f797_810d0aef",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-31T23:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d156738_58f2dbd2",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a591437_88c30fca",
@@ -566,6 +584,24 @@
       "side": 1,
       "message": "Yeah, I\u0027d like to make sure making all memory buffers resizable sticks  independently of the API. The reason I don\u0027t find this too weird because the test verifies that without any change to the API, the default backing for Wasm memories are RABs. The alternatives as I see them are: \n - Don\u0027t test this now, and only test when the API is there\n - Add the APIs as well so that this can be tested end-to-end\n Maybe there\u0027s an alternative I\u0027m missing?",
       "parentUuid": "4822d1d5_c110ab2a",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17148cd7_7f7c30bd",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-08-31T23:05:00Z",
+      "side": 1,
+      "message": "I see, thanks for explaining. Making sure that all Wasm.Memory buffers can be made resizable is a good goal.\n\nSo Deepti and I chatted more in person and the confusion here comes from the BackingStore\u0027s `is_resizable_` bit having to match the JS ArrayBuffer object\u0027s `is_resizable` bit. This needs to be relaxed for Wasm integration because the point of the Wasm API proposed in https://github.com/WebAssembly/spec/pull/1300 was to be able to vend resizable or fixed length ArrayBuffers that are backed by the same Wasm BackingStore. Wasm BackingStores, which currently are `!is_resizable_`, can nevertheless grow in-place.\n\nMarja, how do you think we should relax that requirement?",
+      "parentUuid": "d0102d84_c71ec099",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
