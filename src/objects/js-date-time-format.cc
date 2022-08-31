@@ -871,7 +871,9 @@ Maybe<DateTimeValueRecord> TemporalToRecord(
       isolate, plain_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{temporal->iso_year(), temporal->iso_month(), temporal->iso_day()},
+          {{static_cast<double>(temporal->iso_year()),
+            static_cast<double>(temporal->iso_month()),
+            static_cast<double>(temporal->iso_day())},
            {12, 0, 0, 0, 0, 0}},
           calendar),
       Nothing<DateTimeValueRecord>());
@@ -1060,9 +1062,12 @@ Maybe<DateTimeValueRecord> HandleDateTimeTemporalTime(
       temporal::CreateTemporalDateTime(
           isolate,
           {{1970, 1, 1},
-           {temporal_time->iso_hour(), temporal_time->iso_minute(),
-            temporal_time->iso_second(), temporal_time->iso_millisecond(),
-            temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
+           {static_cast<double>(temporal_time->iso_hour()),
+            static_cast<double>(temporal_time->iso_minute()),
+            static_cast<double>(temporal_time->iso_second()),
+            static_cast<double>(temporal_time->iso_millisecond()),
+            static_cast<double>(temporal_time->iso_microsecond()),
+            static_cast<double>(temporal_time->iso_nanosecond())}},
           iso_calendar),
       Nothing<DateTimeValueRecord>());
   return TemporalPlainDateTimeToRecord(isolate, date_time_format,
