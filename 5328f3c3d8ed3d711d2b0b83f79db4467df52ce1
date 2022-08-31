@@ -51,6 +51,24 @@
       "parentUuid": "dfdd8139_b76716b5",
       "revId": "5328f3c3d8ed3d711d2b0b83f79db4467df52ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cceea9_21c84b42",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T11:53:09Z",
+      "side": 1,
+      "message": "As discussed offline we\u0027ll call them BUILTIN_ENTRY and NEAR_BUILTIN_ENTRY.",
+      "parentUuid": "d96bdbbf_3d51d64c",
+      "revId": "5328f3c3d8ed3d711d2b0b83f79db4467df52ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
