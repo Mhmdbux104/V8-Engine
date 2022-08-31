@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff7e826_6aa8052b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-31T14:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8f7310_463874d3",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4751986_d24750c7",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc033ac_1428db74",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-31T14:31:48Z",
+      "side": 1,
+      "message": "Good point. `Register closure \u003d function_data` is returned.",
+      "parentUuid": "e4751986_d24750c7",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a46a1b_35b39758",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-08-31T06:57:25Z",
       "side": 1,
       "message": "I\u0027m not sure I understand the difference between this branch and in line 2851 above. The different move/push order seems to accomplish the same in 2 different ways. \n\nIt looks like the only diff is pushing `padreg` vs. pushing `kWasmInstanceRegister`? And actually, same below for CONSTRUCT frames with `cp`.\n\nIf yes, I\u0027d suggest refactoring to clarify this:\n\n```\nif (StackFrame::IsJavaScript(type)) {\n    ...\n} else {\n    DCHECK(type \u003d\u003d CONSTRUCT || type \u003d\u003d /* ... */);\n    Register type_reg \u003d temps.AcquireX();\n    Mov(type_reg, StackFrame::TypeToMarker(type));\n    const Register fourth_reg \u003d /* dispatch on `type` here. */\n    Push\u003cTurboAssembler::kSignLR\u003e(lr, fp, type_reg, fourth_reg);\n    static constexpr int kSPToFPDelta  \u003d 2 * kSystemPointerSize;\n    Add(fp, sp, kSPToFPDelta);\n}\n```\n\n(I removed the `TypedFrameConstants::kFixedFrameSizeFromFp` use because it\u0027s super obscure.. We just pushed the stack slots one line above so it\u0027s much clearer to me to simply bump fp by 2 slots..)\n\nWdyt?",
+      "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddced8a3_022438d7",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-08-31T14:31:48Z",
+      "side": 1,
+      "message": "I totally agree. EnterFrame for Arm64 looks overengineered. I believe it is a result of incremental development. X64 version is almost the same as you refactored, up to arm64 alignment constraints. Also, I don\u0027t think we need DCHECK in else branch, because padreg is reasonable choice for all frame types, until a special handling required(as in x64, but it doesn\u0027t need padding).\n```\nvoid TurboAssembler::EnterFrame(StackFrame::Type type) {\n  ASM_CODE_COMMENT(this);\n  pushq(rbp);\n  movq(rbp, rsp);\n  if (!StackFrame::IsJavaScript(type)) {\n    Push(Immediate(StackFrame::TypeToMarker(type)));\n  }\n#if V8_ENABLE_WEBASSEMBLY\n  if (type \u003d\u003d StackFrame::WASM) Push(kWasmInstanceRegister);\n#endif  // V8_ENABLE_WEBASSEMBLY\n}\n```\nSo, I refactored the way you proposed. Thanks!",
+      "parentUuid": "57a46a1b_35b39758",
       "revId": "8b384f22eaa2c8dc6e68de73278a2d2a5c924f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
