@@ -357,11 +357,9 @@ void MaglevPrintingVisitor::PreProcessBasicBlock(
 
   int block_id = graph_labeller->BlockId(block);
   os_ << "Block b" << block_id;
-#ifdef DEBUG
   if (block->is_exception_handler_block()) {
     os_ << " (exception handler)";
   }
-#endif  // DEBUG
   os_ << "\n";
 
   MaglevPrintingVisitorOstream::cast(os_for_additional_info_)->set_padding(1);
@@ -465,15 +463,20 @@ void MaglevPrintingVisitor::Process(Phi* phi, const ProcessingState& state) {
 
   PrintVerticalArrows(os_, targets_);
   PrintPaddedId(os_, graph_labeller, max_node_id_, phi);
-  os_ << "φ (";
-  // Manually walk Phi inputs to print just the node labels, without
-  // input locations (which are shown in the predecessor block's gap
-  // moves).
-  for (int i = 0; i < phi->input_count(); ++i) {
-    if (i > 0) os_ << ", ";
-    os_ << PrintNodeLabel(graph_labeller, phi->input(i).node());
+  if (phi->input_count() == 0) {
+    os_ << "φₑ " << phi->owner().ToString();
+  } else {
+    os_ << "φ (";
+    // Manually walk Phi inputs to print just the node labels, without
+    // input locations (which are shown in the predecessor block's gap
+    // moves).
+    for (int i = 0; i < phi->input_count(); ++i) {
+      if (i > 0) os_ << ", ";
+      os_ << PrintNodeLabel(graph_labeller, phi->input(i).node());
+    }
+    os_ << ")";
   }
-  os_ << ") → " << phi->result().operand() << "\n";
+  os_ << " → " << phi->result().operand() << "\n";
 
   MaglevPrintingVisitorOstream::cast(os_for_additional_info_)
       ->set_padding(MaxIdWidth(graph_labeller, max_node_id_, 2));
