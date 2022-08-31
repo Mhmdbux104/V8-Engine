@@ -98,6 +98,30 @@
       },
       "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5a7f57_c2fb940c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T17:53:08Z",
+      "side": 1,
+      "message": "IIUC Tobias meant to make it readonly and false for non-Intel archs and make it writable and true for Intels.",
+      "parentUuid": "ad53ef9c_a8d5eed3",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 51
+      },
+      "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
