@@ -103,6 +103,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1eb30c9_d61c6120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-08-31T15:40:54Z",
+      "side": 1,
+      "message": "To clarify: I\u0027m fine with landing this CL when you\u0027ve addressed my specific comments on the test. Fixing the larger issue can wait.",
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72938e6_5a89d417",
