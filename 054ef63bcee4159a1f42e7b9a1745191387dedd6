@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468634d3_bfc350ea",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4713,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-31T21:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2e79321_59e103fe",
+      "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1d7e88_22909e71",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "The second test for OLD_TO_OLD could allocate the string in old space directly.",
       "parentUuid": "ad1d7e88_22909e71",
+      "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed851f49_a210eda4",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-08-31T21:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204d6cd2_727b1f8b",
       "revId": "054ef63bcee4159a1f42e7b9a1745191387dedd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
