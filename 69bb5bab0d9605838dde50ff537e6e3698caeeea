@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c276a90_6a5fa345",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T18:15:20Z",
+      "side": 1,
+      "message": "Note, I\u0027m now explicitly use `near_call`/`near_jump` for `kPCRelative` cases.",
+      "revId": "69bb5bab0d9605838dde50ff537e6e3698caeeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

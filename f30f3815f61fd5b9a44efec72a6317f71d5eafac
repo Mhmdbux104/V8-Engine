@@ -34,6 +34,24 @@
       "parentUuid": "b4b10f56_53e82282",
       "revId": "f30f3815f61fd5b9a44efec72a6317f71d5eafac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732e4442_44f5e560",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-08-31T18:15:20Z",
+      "side": 0,
+      "message": "In order to keep this CL simple, I\u0027m not removing these functions.",
+      "parentUuid": "8c9ffd37_c4cfb25a",
+      "revId": "f30f3815f61fd5b9a44efec72a6317f71d5eafac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
