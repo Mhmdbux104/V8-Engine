@@ -764,6 +764,7 @@ class MaglevCodeGeneratorImpl final {
     processor_.ProcessGraph(graph_);
     EmitDeferredCode();
     EmitDeopts();
+    EmitExceptionHandlersTrampolines();
   }
 
   void EmitDeferredCode() {
@@ -809,6 +810,60 @@ class MaglevCodeGeneratorImpl final {
     }
   }
 
+  void EmitExceptionHandlersTrampolines() {
+    if (code_gen_state_.handlers().size() > 0) {
+      __ RecordComment("-- Exception handlers trampolines");
+    }
+
+    for (ExceptionHandlerInfo* info : code_gen_state_.handlers()) {
+      BasicBlock* block = info->catch_block.block_ptr();
+      __ bind(&info->trampoline_entry);
+      for (Phi* phi : *block->phis()) {
+        // It is an exception phi.
+        DCHECK_EQ(phi->input_count(), 0);
+        ValueNode* node =
+            info->state.register_frame->GetValueOf(phi->owner(), info->unit);
+        DCHECK_NOT_NULL(node);
+        // TODO(victorgomes): We might need to do parallel moves here.
+        if (phi->result().operand().IsRegister()) {
+          Register dst =
+              compiler::AllocatedOperand::cast(phi->result().operand())
+                  .GetRegister();
+          if (node->allocation().IsConstant()) {
+            node->LoadToRegister(&code_gen_state_, dst);
+          } else if (node->allocation().IsRegister()) {
+            Register src = compiler::AllocatedOperand::cast(node->allocation())
+                               .GetRegister();
+            if (src != dst) {
+              __ movq(dst, src);
+            }
+          } else {
+            DCHECK(node->allocation().IsStackSlot());
+            __ movq(dst, code_gen_state_.ToMemOperand(node->allocation()));
+          }
+        } else {
+          DCHECK(phi->result().operand().IsStackSlot());
+          MemOperand dst =
+              code_gen_state_.ToMemOperand(phi->result().operand());
+          if (node->allocation().IsConstant()) {
+            node->LoadToRegister(&code_gen_state_, kScratchRegister);
+            __ movq(dst, kScratchRegister);
+          } else if (node->allocation().IsRegister()) {
+            Register src = compiler::AllocatedOperand::cast(node->allocation())
+                               .GetRegister();
+            __ movq(dst, src);
+          } else {
+            DCHECK(node->allocation().IsStackSlot());
+            __ movq(kScratchRegister,
+                    code_gen_state_.ToMemOperand(node->allocation()));
+            __ movq(dst, kScratchRegister);
+          }
+        }
+      }
+      __ jmp(block->label());
+    }
+  }
+
   void EmitMetadata() {
     // Final alignment before starting on the metadata section.
     masm()->Align(Code::kMetadataAlignment);
@@ -818,9 +873,8 @@ class MaglevCodeGeneratorImpl final {
     // Exception handler table.
     handler_table_offset_ = HandlerTable::EmitReturnTableStart(masm());
     for (ExceptionHandlerInfo* info : code_gen_state_.handlers()) {
-      HandlerTable::EmitReturnEntry(
-          masm(), info->pc_offset,
-          info->catch_block.block_ptr()->label()->pos());
+      HandlerTable::EmitReturnEntry(masm(), info->pc_offset,
+                                    info->trampoline_entry.pos());
     }
   }
 

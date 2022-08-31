@@ -312,7 +312,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     BasicBlock* block = *block_it_;
 
     // Restore mergepoint state.
-    if (block->has_state()) {
+    if (block->has_state() && !block->state()->is_exception_handler()) {
       InitializeRegisterValues(block->state()->register_state());
     } else if (block->is_empty_block()) {
       InitializeRegisterValues(block->empty_block_register_state());

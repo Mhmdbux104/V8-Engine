@@ -659,18 +659,29 @@ class ExceptionHandlerInfo {
  public:
   const int kNoExceptionHandlerPCOffsetMarker = 0xdeadbeef;
 
-  ExceptionHandlerInfo()
-      : catch_block(), pc_offset(kNoExceptionHandlerPCOffsetMarker) {}
+  explicit ExceptionHandlerInfo(const MaglevCompilationUnit& compilation_unit)
+      : unit(compilation_unit),
+        catch_block(),
+        pc_offset(kNoExceptionHandlerPCOffsetMarker),
+        state() {}
 
-  explicit ExceptionHandlerInfo(BasicBlockRef* catch_block_ref)
-      : catch_block(catch_block_ref), pc_offset(-1) {}
+  explicit ExceptionHandlerInfo(const MaglevCompilationUnit& compilation_unit,
+                                BasicBlockRef* catch_block_ref,
+                                CheckpointedInterpreterState checkpoint)
+      : unit(compilation_unit),
+        catch_block(catch_block_ref),
+        pc_offset(-1),
+        state(checkpoint) {}
 
   bool HasExceptionHandler() {
     return pc_offset != kNoExceptionHandlerPCOffsetMarker;
   }
 
+  const MaglevCompilationUnit& unit;
   BasicBlockRef catch_block;
+  Label trampoline_entry;
   int pc_offset;
+  CheckpointedInterpreterState state;
 };
 
 // Dummy type for the initial raw allocation.
@@ -3657,7 +3668,7 @@ class UnconditionalControlNodeT : public UnconditionalControlNode {
 
 class ConditionalControlNode : public ControlNode {
  public:
-  ConditionalControlNode(uint64_t bitfield) : ControlNode(bitfield) {}
+  explicit ConditionalControlNode(uint64_t bitfield) : ControlNode(bitfield) {}
 };
 
 class BranchControlNode : public ConditionalControlNode {
