@@ -189,6 +189,30 @@
       },
       "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46019fc7_8d6f35a5",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T14:54:08Z",
+      "side": 1,
+      "message": "Ahhh! Please add this \n// This task doesn\u0027t modify code objects but it needs a read access to the code space\n// in order to be able to get a bytecode array from a baseline code. See SharedFunctionInfo::GetActiveBytecodeArray() for details.",
+      "parentUuid": "510a7ce7_cd1ce159",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
