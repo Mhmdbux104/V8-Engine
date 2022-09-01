@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a0b575_4332de9d",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-01T11:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db77ec8_7cff4dec",
+      "revId": "593164ca049cb74892b65f0a707a25da69c1c8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7158fa9_79d013e9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-22T06:36:24Z",
       "side": 1,
       "message": "The LogFirstExecution calls here and below don\u0027t log the first execution though - they log completion of the Compile fn (even if the generated code is never called). \n\nI\u0027m confused now as to how first-exec logging should behave. Should it log each fn once, or once for each newly produced Code object? Should it log the first execution, or once when the Compiler call completes (note with concurrent compilation, we\u0027re even still in the old tier at that point).",
+      "revId": "593164ca049cb74892b65f0a707a25da69c1c8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace4a010_47a4c6ae",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-01T11:46:12Z",
+      "side": 1,
+      "message": "The idea is to get a log entry for every newly compiled (byte-)code object we call.\n\nI have to add the code-object\u0027s address to the log, so we can figure out if we ended up dropping the code object between installing it and calling it.\n\n\nIf I\u0027m not mistaken, the code objects returned by the functions here are always tail-called to.\n\nI think mainly the call to CompileLazy above is broken ( CodeStubAssembler::AllocateFunctionWithMapAndContext), but we don\u0027t have to log anything for baseline code anyway.",
+      "parentUuid": "b7158fa9_79d013e9",
       "revId": "593164ca049cb74892b65f0a707a25da69c1c8c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
