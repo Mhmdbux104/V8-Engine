@@ -16,28 +16,41 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/remembered-set.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
 namespace internal {
 
+namespace {
+static const int kInitialLocalPretenuringFeedbackCapacity = 256;
+}  // namespace
+
 class Sweeper::ConcurrentSweeper final {
  public:
-  explicit ConcurrentSweeper(Sweeper* sweeper) : sweeper_(sweeper) {}
+  explicit ConcurrentSweeper(Sweeper* sweeper)
+      : sweeper_(sweeper),
+        local_pretenuring_feedback_(kInitialLocalPretenuringFeedbackCapacity) {}
 
   bool ConcurrentSweepSpace(AllocationSpace identity, JobDelegate* delegate) {
     while (!delegate->ShouldYield()) {
       Page* page = sweeper_->GetSweepingPageSafe(identity);
       if (page == nullptr) return true;
-      sweeper_->ParallelSweepPage(page, identity,
+      sweeper_->ParallelSweepPage(page, identity, &local_pretenuring_feedback_,
                                   SweepingMode::kLazyOrConcurrent);
     }
     return false;
   }
 
+  Heap::PretenuringFeedbackMap* local_pretenuring_feedback() {
+    return &local_pretenuring_feedback_;
+  }
+
  private:
   Sweeper* const sweeper_;
+  Heap::PretenuringFeedbackMap local_pretenuring_feedback_;
 };
 
 class Sweeper::SweeperJob final : public JobTask {
@@ -80,8 +93,7 @@ class Sweeper::SweeperJob final : public JobTask {
     ConcurrentSweeper& sweeper = (*concurrent_sweepers_)[offset];
     for (int i = 0; i < kNumberOfSweepingSpaces; i++) {
       const AllocationSpace space_id = static_cast<AllocationSpace>(
-          FIRST_GROWABLE_PAGED_SPACE +
-          ((i + offset) % kNumberOfSweepingSpaces));
+          FIRST_SWEEPABLE_SPACE + ((i + offset) % kNumberOfSweepingSpaces));
       DCHECK(IsValidSweepingSpace(space_id));
       if (!sweeper.ConcurrentSweepSpace(space_id, delegate)) return;
     }
@@ -96,9 +108,13 @@ Sweeper::Sweeper(Heap* heap, NonAtomicMarkingState* marking_state)
     : heap_(heap),
       marking_state_(marking_state),
       sweeping_in_progress_(false),
-      should_reduce_memory_(false) {}
+      should_reduce_memory_(false),
+      local_pretenuring_feedback_(kInitialLocalPretenuringFeedbackCapacity) {}
 
-Sweeper::~Sweeper() { DCHECK(concurrent_sweepers_.empty()); }
+Sweeper::~Sweeper() {
+  DCHECK(concurrent_sweepers_.empty());
+  DCHECK(local_pretenuring_feedback_.empty());
+}
 
 Sweeper::PauseScope::PauseScope(Sweeper* sweeper) : sweeper_(sweeper) {
   if (!sweeper_->sweeping_in_progress()) return;
@@ -143,11 +159,10 @@ void Sweeper::TearDown() {
 }
 
 void Sweeper::StartSweeping() {
+  DCHECK(local_pretenuring_feedback_.empty());
   sweeping_in_progress_ = true;
   should_reduce_memory_ = heap_->ShouldReduceMemory();
-  NonAtomicMarkingState* marking_state =
-      heap_->mark_compact_collector()->non_atomic_marking_state();
-  ForAllSweepingSpaces([this, marking_state](AllocationSpace space) {
+  ForAllSweepingSpaces([this](AllocationSpace space) {
     // Sorting is done in order to make compaction more efficient: by sweeping
     // pages with the most free bytes first, we make it more likely that when
     // evacuating a page, already swept pages will have enough free bytes to
@@ -158,7 +173,7 @@ void Sweeper::StartSweeping() {
     int space_index = GetSweepSpaceIndex(space);
     std::sort(
         sweeping_list_[space_index].begin(), sweeping_list_[space_index].end(),
-        [marking_state](Page* a, Page* b) {
+        [marking_state = marking_state_](Page* a, Page* b) {
           return marking_state->live_bytes(a) > marking_state->live_bytes(b);
         });
   });
@@ -213,7 +228,14 @@ void Sweeper::EnsureCompleted() {
     CHECK(sweeping_list_[GetSweepSpaceIndex(space)].empty());
   });
 
+  heap_->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
+  for (ConcurrentSweeper& concurrent_sweeper : concurrent_sweepers_) {
+    heap_->MergeAllocationSitePretenuringFeedback(
+        *concurrent_sweeper.local_pretenuring_feedback());
+  }
+  local_pretenuring_feedback_.clear();
   concurrent_sweepers_.clear();
+
   sweeping_in_progress_ = false;
 }
 
@@ -322,13 +344,15 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(Page* page,
   DCHECK_EQ(live_bytes, page->allocated_bytes());
 }
 
-int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-                      SweepingMode sweeping_mode,
-                      const base::MutexGuard& page_guard) {
+int Sweeper::RawSweep(
+    Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
+    SweepingMode sweeping_mode, const base::MutexGuard& page_guard,
+    Heap::PretenuringFeedbackMap* local_pretenuring_feedback) {
   Space* space = p->owner();
   DCHECK_NOT_NULL(space);
   DCHECK(space->identity() == OLD_SPACE || space->identity() == CODE_SPACE ||
-         space->identity() == MAP_SPACE);
+         space->identity() == MAP_SPACE ||
+         (space->identity() == NEW_SPACE && FLAG_minor_mc));
   DCHECK(!p->IsEvacuationCandidate() && !p->SweepingDone());
 
   // Phase 1: Prepare the page for sweeping.
@@ -410,6 +434,10 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
     live_bytes += size;
     free_start = free_end + size;
 
+    if (p->InYoungGeneration()) {
+      heap_->UpdateAllocationSite(map, object, local_pretenuring_feedback);
+    }
+
     if (active_system_pages_after_sweeping) {
       active_system_pages_after_sweeping->Add(
           free_end - p->address(), free_start - p->address(),
@@ -456,7 +484,9 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
 size_t Sweeper::ConcurrentSweepingPageCount() {
   base::MutexGuard guard(&mutex_);
   return sweeping_list_[GetSweepSpaceIndex(OLD_SPACE)].size() +
-         sweeping_list_[GetSweepSpaceIndex(MAP_SPACE)].size();
+         sweeping_list_[GetSweepSpaceIndex(MAP_SPACE)].size() +
+         (FLAG_minor_mc ? sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].size()
+                        : 0);
 }
 
 int Sweeper::ParallelSweepSpace(AllocationSpace identity,
@@ -466,7 +496,8 @@ int Sweeper::ParallelSweepSpace(AllocationSpace identity,
   int pages_freed = 0;
   Page* page = nullptr;
   while ((page = GetSweepingPageSafe(identity)) != nullptr) {
-    int freed = ParallelSweepPage(page, identity, sweeping_mode);
+    int freed = ParallelSweepPage(page, identity, &local_pretenuring_feedback_,
+                                  sweeping_mode);
     ++pages_freed;
     if (page->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
       // Free list of a never-allocate page will be dropped later on.
@@ -481,8 +512,10 @@ int Sweeper::ParallelSweepSpace(AllocationSpace identity,
   return max_freed;
 }
 
-int Sweeper::ParallelSweepPage(Page* page, AllocationSpace identity,
-                               SweepingMode sweeping_mode) {
+int Sweeper::ParallelSweepPage(
+    Page* page, AllocationSpace identity,
+    Heap::PretenuringFeedbackMap* local_pretenuring_feedback,
+    SweepingMode sweeping_mode) {
   DCHECK(IsValidSweepingSpace(identity));
 
   // The Scavenger may add already swept pages back.
@@ -503,7 +536,8 @@ int Sweeper::ParallelSweepPage(Page* page, AllocationSpace identity,
     const FreeSpaceTreatmentMode free_space_treatment_mode =
         Heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
                                  : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-    max_freed = RawSweep(page, free_space_treatment_mode, sweeping_mode, guard);
+    max_freed = RawSweep(page, free_space_treatment_mode, sweeping_mode, guard,
+                         local_pretenuring_feedback);
     DCHECK(page->SweepingDone());
   }
 
@@ -522,7 +556,8 @@ void Sweeper::EnsurePageIsSwept(Page* page) {
   if (IsValidSweepingSpace(space)) {
     if (TryRemoveSweepingPageSafe(space, page)) {
       // Page was successfully removed and can now be swept.
-      ParallelSweepPage(page, space, SweepingMode::kLazyOrConcurrent);
+      ParallelSweepPage(page, space, &local_pretenuring_feedback_,
+                        SweepingMode::kLazyOrConcurrent);
     } else {
       // Some sweeper task already took ownership of that page, wait until
       // sweeping is finished.
@@ -578,8 +613,14 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
   });
 #endif  // DEBUG
   page->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kPending);
-  heap_->paged_space(space)->IncreaseAllocatedBytes(
-      marking_state_->live_bytes(page), page);
+  PagedSpaceBase* paged_space;
+  if (space == NEW_SPACE) {
+    DCHECK(FLAG_minor_mc);
+    paged_space = heap_->paged_new_space()->paged_space();
+  } else {
+    paged_space = heap_->paged_space(space);
+  }
+  paged_space->IncreaseAllocatedBytes(marking_state_->live_bytes(page), page);
 }
 
 Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
