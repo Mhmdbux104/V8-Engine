@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this UNREACHABLE now like kObjectsOldToOld? AFAIU we don\u0027t promote individual objects into old space.",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290ac7f1_1f4c17ec",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T10:00:49Z",
+      "side": 1,
+      "message": "No, this is still reachable. There is no kNone option for evacuation mode. It returns either kPageNewToOld (if the page is full enough) or kObjectNewToOld. MinorMC simply ignores kObjectNewToOld. If we eventually need to reintroduce compaction when there is no stack, this is also where it will go.",
+      "parentUuid": "c4b8d69b_798e11f7",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
