@@ -16,6 +16,23 @@
       "message": "Thanks for all comments! I updated the patchset, PTAL, thanks!",
       "revId": "10b06687923e4c74a75b71f4b9e8bdf3688cb5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b02d48_5a68fd5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:56:57Z",
+      "side": 1,
+      "message": "Hi Igor and Leszek, I rebase this CL to main branch due to merge conflict, it looks like it lost the LGTMs on all component, is there anything I did wrong caused that? should I add all reviewer to take action again?",
+      "revId": "10b06687923e4c74a75b71f4b9e8bdf3688cb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
