@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92a768b_fb61d3c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-01T09:56:15Z",
+      "side": 1,
+      "message": "LGTM with one request.",
+      "revId": "bd1903d42ed3d50299961f2b11762b95b8a5511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2589809_878a8b25",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-01T09:56:15Z",
+      "side": 1,
+      "message": "Since this is a basic utility, we should try to optimize a bit and only call `begin` / `end` once per method. I.e. store it in a local first.\n(This applies to all functions of course.)",
+      "revId": "bd1903d42ed3d50299961f2b11762b95b8a5511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
