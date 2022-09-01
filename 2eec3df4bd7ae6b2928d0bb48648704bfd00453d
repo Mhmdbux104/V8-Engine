@@ -16,6 +16,23 @@
       "message": "The remaining 8 (out of 31) direct GC invocations will require a larger refactoring of the code used to access heap internals from testing. I\u0027m leaving it for a subsequent CL, after we discuss it.",
       "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a9576b_eea811d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T22:23:05Z",
+      "side": 1,
+      "message": "CL lgtm, but would it really help later?\nAssuming the CSS argument will have a default value, before this CL you would have had to update all callsites that require a non-default value. After this CL I suspect that is still the case. What do we gain?",
+      "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
