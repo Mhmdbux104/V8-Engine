@@ -171,6 +171,11 @@ void WasmGlobalObject::SetExternRef(Handle<Object> value) {
   tagged_buffer().set(offset(), *value);
 }
 
+void WasmGlobalObject::SetAnyRef(Handle<Object> value) {
+  DCHECK(type().is_reference_to(wasm::HeapType::kAny));
+  tagged_buffer().set(offset(), *value);
+}
+
 bool WasmGlobalObject::SetFuncRef(Isolate* isolate, Handle<Object> value) {
   DCHECK_EQ(type(), wasm::kWasmFuncRef);
   if (value->IsNull() ||
