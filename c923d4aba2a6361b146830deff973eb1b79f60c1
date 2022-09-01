@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "757cc339_3e02c4d3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:46:56Z",
+      "side": 1,
+      "message": "Don\u0027t we already add all those pages to the sweeper in StartSweepNewSpace()?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4ff9eca_66246969",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 8
