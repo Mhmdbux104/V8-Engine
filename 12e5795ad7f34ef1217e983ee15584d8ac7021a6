@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b164000_16b54fdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-01T11:06:56Z",
+      "side": 1,
+      "message": "Thanks for your comment",
+      "revId": "12e5795ad7f34ef1217e983ee15584d8ac7021a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c9d87c_3cddaae9",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-09-01T10:58:51Z",
       "side": 1,
       "message": "nit: Why not do it now?",
+      "range": {
+        "startLine": 786,
+        "startChar": 5,
+        "endLine": 786,
+        "endChar": 19
+      },
+      "revId": "12e5795ad7f34ef1217e983ee15584d8ac7021a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cc859e_48b8badb",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-01T11:06:56Z",
+      "side": 1,
+      "message": "As discussed offline, we add it in the follow-up CL.",
+      "parentUuid": "c8c9d87c_3cddaae9",
       "range": {
         "startLine": 786,
         "startChar": 5,
