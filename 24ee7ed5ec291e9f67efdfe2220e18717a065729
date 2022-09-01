@@ -34,6 +34,24 @@
       "parentUuid": "a9ecb234_df094852",
       "revId": "24ee7ed5ec291e9f67efdfe2220e18717a065729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7085016_788ef4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-01T17:51:40Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ve create this cl to skip it: https://chromium-review.googlesource.com/c/v8/v8/+/3868500",
+      "parentUuid": "8a9bfe13_5e0fe467",
+      "revId": "24ee7ed5ec291e9f67efdfe2220e18717a065729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
