@@ -117,6 +117,30 @@
       },
       "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77e3116_74243fcb",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T14:02:43Z",
+      "side": 1,
+      "message": "What\u0027s the call stack of that read access? Let\u0027s add a comment about why this call is necessary here.",
+      "parentUuid": "3773dd39_2f551fe6",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
