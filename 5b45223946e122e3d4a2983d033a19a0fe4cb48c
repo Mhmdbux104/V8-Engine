@@ -56,6 +56,30 @@
       },
       "revId": "5b45223946e122e3d4a2983d033a19a0fe4cb48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaf193d_6b84d48f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-01T12:18:48Z",
+      "side": 1,
+      "message": "I\u0027ll leave it as is for now pending a MaglevAssembler, otherwise I have to pass in a bunch of stuff.",
+      "parentUuid": "58203bc2_cad45d26",
+      "range": {
+        "startLine": 1519,
+        "startChar": 0,
+        "endLine": 1524,
+        "endChar": 3
+      },
+      "revId": "5b45223946e122e3d4a2983d033a19a0fe4cb48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
