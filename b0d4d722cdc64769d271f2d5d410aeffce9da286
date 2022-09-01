@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20787193_5ed94367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-01T10:56:58Z",
+      "side": 1,
+      "message": "@Manos: Please take a look. @Jakob: FYI.",
+      "revId": "b0d4d722cdc64769d271f2d5d410aeffce9da286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daa8456_0ecc8dfa",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-01T10:56:58Z",
+      "side": 1,
+      "message": "This is a case that my Table tests are missing, so I will reiterate this and I\u0027ll also add tests for Table\u003cany\u003e, Table\u003cstringviewwtf8\u003e, Table\u003cstringviewwtf16\u003e and Table\u003cstringviewiter\u003e.",
+      "revId": "b0d4d722cdc64769d271f2d5d410aeffce9da286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d88e3a_536ed63b",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-01T10:56:58Z",
+      "side": 1,
+      "message": "I\u0027ll create a follow-up CL for this as it\u0027s unrelated.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "b0d4d722cdc64769d271f2d5d410aeffce9da286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
