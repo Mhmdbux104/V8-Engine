@@ -1039,6 +1039,13 @@ class Ticker : public sampler::Sampler {
              perThreadData_->thread_id()) ||
          perThreadData_->thread_state() != nullptr))
       return;
+    {
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+      internal::RwxMemoryWriteScope reset_pku_scope(
+          "Signal handlers set PKU key permissions to 'disable access', set "
+          "them back to 'read access'.");
+#endif
+    }
     TickSample sample;
     sample.Init(isolate, state, TickSample::kIncludeCEntryFrame, true);
     profiler_->Insert(&sample);
