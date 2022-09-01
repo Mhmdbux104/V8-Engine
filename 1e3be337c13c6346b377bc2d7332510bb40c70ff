@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2c7f9a_ba69f4d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-01T07:10:59Z",
+      "side": 1,
+      "message": "Feel free to set auto-commit in the future... When I +1 I\u0027ll be also around to watch the bots afterwards...",
+      "revId": "1e3be337c13c6346b377bc2d7332510bb40c70ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
