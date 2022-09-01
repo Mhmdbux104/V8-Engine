@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae8b90e_de131367",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "nit: Please fix the line length so that it doesn\u0027t wrap",
+      "range": {
+        "startLine": 12,
+        "startChar": 66,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016e6c5e_7eefad89",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 852,
+        "startChar": 17,
+        "endLine": 852,
+        "endChar": 29
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631d653a_5c7a65af",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "MinorMC assumes no interleaved GCs. This condition should always be false. The PauseScope should not be needed anymore either imo.\nCan you replace this condition with a DCHECK?",
+      "range": {
+        "startLine": 2645,
+        "startChar": 2,
+        "endLine": 2645,
+        "endChar": 48
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d3282c_c28e6cd7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "This part happens in both branches. You could simply move it to after the branch.",
+      "range": {
+        "startLine": 2662,
+        "startChar": 0,
+        "endLine": 2666,
+        "endChar": 0
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccc63bb_16d9d88d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "Can this condition be a DCHECK?",
+      "range": {
+        "startLine": 1056,
+        "startChar": 2,
+        "endLine": 1056,
+        "endChar": 4
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea68d439_e8d65fcc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T11:22:23Z",
+      "side": 1,
+      "message": "nit: Replace with IsMajor() similar to what we have for incremental marking.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 36,
+        "endLine": 1056,
+        "endChar": 53
+      },
+      "revId": "e77d9c00ef93560f7145f1dfd1a6c479a881a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
