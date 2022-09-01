@@ -826,7 +826,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 // Registers optimization_state and feedback_vector must be aliased.
 void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
     Register optimization_state, XMMRegister saved_feedback_vector,
-    CodeKind current_code_kind, Label* has_optimized_code_or_state) {
+    CodeKind current_code_kind, Label* tiering_state_needs_processing) {
   ASM_CODE_COMMENT(this);
   DCHECK(CodeKindCanTierUp(current_code_kind));
   Register feedback_vector = optimization_state;
@@ -839,26 +839,31 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
 
   // Check if there is optimized code or a tiering state that needes to be
   // processed.
-  test_w(
-      optimization_state,
-      Immediate(
-          current_code_kind == CodeKind::MAGLEV
-              ? FeedbackVector::kHasTurbofanCodeOrTieringStateIsAnyRequestMask
-              : FeedbackVector::
-                    kHasAnyOptimizedCodeOrTieringStateIsAnyRequestMask));
-  j(not_zero, has_optimized_code_or_state);
+  test_w(optimization_state,
+         Immediate(
+             current_code_kind == CodeKind::MAGLEV
+                 ? FeedbackVector::kHasTurbofanCodeOrTieringStateNeedsProcessing
+                 : FeedbackVector::
+                       kHasAnyOptimizedCodeOrTieringStateNeedsProcessing));
+  j(not_zero, tiering_state_needs_processing);
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
     Register optimization_state, XMMRegister saved_feedback_vector) {
   ASM_CODE_COMMENT(this);
-  Label maybe_has_optimized_code;
+  Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   test(optimization_state,
        Immediate(FeedbackVector::kTieringStateIsAnyRequestMask));
-  j(zero, &maybe_has_optimized_code);
+  j(zero, &maybe_needs_logging);
 
   GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
+
+  bind(&maybe_needs_logging);
+  test(optimization_state,
+       Immediate(FeedbackVector::LogNextExecutionBit::kMask));
+  j(zero, &maybe_has_optimized_code);
+  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
 
   bind(&maybe_has_optimized_code);
   Register optimized_code_entry = optimization_state;
