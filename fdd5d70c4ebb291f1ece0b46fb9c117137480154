@@ -33,6 +33,91 @@
       "message": "wasm LGTM",
       "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021ab119_a6e37b7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T12:22:48Z",
+      "side": 1,
+      "message": "more nits",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74305a3f_f58354a3",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T12:22:48Z",
+      "side": 1,
+      "message": "DCHECK(is_key_permissions_initialized_for_current_thread_);\n\nAnd please move this function down right after SetDefaultPermissionsForNewThread().",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a216d1_1da54230",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T12:22:48Z",
+      "side": 1,
+      "message": "// Linux resets key\u0027s permissions to kDisableAccess before executing signal handlers. If the handler requires access to code page bodies it should take care of changing permissions to the default state (kDisableWrite).",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c24366_e87bb6d8",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T12:22:48Z",
+      "side": 1,
+      "message": "Please remove the block.",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8019e270_d2bf3f8f",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T12:22:48Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
