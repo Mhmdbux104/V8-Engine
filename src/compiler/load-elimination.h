@@ -136,8 +136,10 @@ class V8_EXPORT_PRIVATE LoadElimination final
 
     AbstractField const* Extend(Node* object, FieldInfo info,
                                 Zone* zone) const {
-      AbstractField* that = zone->New<AbstractField>(zone);
-      that->info_for_node_ = this->info_for_node_;
+      AbstractField* that = zone->New<AbstractField>(*this);
+      if (that->info_for_node_.size() >= kMaxTrackedObjects) {
+        that->info_for_node_.erase(that->info_for_node_.begin());
+      }
       that->info_for_node_[object] = info;
       return that;
     }
@@ -171,6 +173,7 @@ class V8_EXPORT_PRIVATE LoadElimination final
   };
 
   static size_t const kMaxTrackedFields = 32;
+  static size_t const kMaxTrackedObjects = 100;
 
   // Abstract state to approximate the current map of an object along the
   // effect paths through the graph.
