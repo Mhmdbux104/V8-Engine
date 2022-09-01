@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1b2bd3_5f98b0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-01T19:39:28Z",
+      "side": 1,
+      "message": "As discovered by tebbi@ as part of fixing https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1356308",
+      "revId": "d660a6c15fc1a75a620f313474e733370bc3c439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
