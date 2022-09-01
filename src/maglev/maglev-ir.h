@@ -672,6 +672,7 @@ class ExceptionHandlerInfo {
   }
 
   BasicBlockRef catch_block;
+  Label trampoline_entry;
   int pc_offset;
 };
 
