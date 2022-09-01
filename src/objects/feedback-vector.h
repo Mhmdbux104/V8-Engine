@@ -210,10 +210,15 @@ class FeedbackVector
       MaybeHasMaglevCodeBit::kMask | MaybeHasTurbofanCodeBit::kMask;
   static constexpr uint32_t kTieringStateIsAnyRequestMask =
       kNoneOrInProgressMask << TieringStateBits::kShift;
-  static constexpr uint32_t kHasTurbofanCodeOrTieringStateIsAnyRequestMask =
-      MaybeHasTurbofanCodeBit::kMask | kTieringStateIsAnyRequestMask;
-  static constexpr uint32_t kHasAnyOptimizedCodeOrTieringStateIsAnyRequestMask =
-      kHasAnyOptimizedCodeMask | kTieringStateIsAnyRequestMask;
+  static constexpr uint32_t kTieringStateNeedsProcessing =
+      LogNextExecutionBit::kMask | kHasAnyOptimizedCodeMask |
+      kTieringStateIsAnyRequestMask;
+  static constexpr uint32_t kHasTurbofanCodeOrTieringStateNeedsProcessing =
+      LogNextExecutionBit::kMask | MaybeHasTurbofanCodeBit::kMask |
+      kTieringStateIsAnyRequestMask;
+  static constexpr uint32_t kHasAnyOptimizedCodeOrTieringStateNeedsProcessing =
+      LogNextExecutionBit::kMask | kHasAnyOptimizedCodeMask |
+      kTieringStateIsAnyRequestMask;
 
   inline bool is_empty() const;
 
@@ -253,13 +258,15 @@ class FeedbackVector
   inline CodeT optimized_code() const;
   // Whether maybe_optimized_code contains a cached Code object.
   inline bool has_optimized_code() const;
-  // Similar to above, but represented internally as a bit that can be
-  // efficiently checked by generated code. May lag behind the actual state of
-  // the world, thus 'maybe'.
+
+  inline bool log_next_execution() const;
+  inline void set_log_next_execution(bool value = true);
+
   inline bool maybe_has_maglev_code() const;
   inline void set_maybe_has_maglev_code(bool value);
   inline bool maybe_has_turbofan_code() const;
   inline void set_maybe_has_turbofan_code(bool value);
+
   void SetOptimizedCode(CodeT code);
   void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);
