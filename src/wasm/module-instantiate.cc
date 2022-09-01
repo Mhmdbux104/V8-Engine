@@ -1542,6 +1542,8 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     if (IsSubtypeOf(global.type, kWasmFuncRef, module_) && !value->IsNull()) {
       value =
           WasmInternalFunction::FromExternal(value, isolate_).ToHandleChecked();
+    } else if (!v8_flags.wasm_gc_js_interop && !value->IsNull()) {
+      TryUnpackObjectWrapper(isolate_, value);
     }
     WriteGlobalValue(global, WasmValue(value, global.type));
     return true;
