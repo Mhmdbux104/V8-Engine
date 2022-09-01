@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6f8c27_fb24a291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T10:58:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "12e5795ad7f34ef1217e983ee15584d8ac7021a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9d87c_3cddaae9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T10:58:51Z",
+      "side": 1,
+      "message": "nit: Why not do it now?",
+      "range": {
+        "startLine": 786,
+        "startChar": 5,
+        "endLine": 786,
+        "endChar": 19
+      },
+      "revId": "12e5795ad7f34ef1217e983ee15584d8ac7021a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
