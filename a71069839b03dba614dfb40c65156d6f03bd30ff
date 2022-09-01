@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a953a05_e49bdba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-01T04:49:55Z",
+      "side": 1,
+      "message": "Hi, I am very sorry to bother you. I try to keep the implementation compatible with previous tests. In runtime function. e.g. BUILTIN(FinalizationRegistryUnregister), I can use v8_flags.harmony_symbol_as_weakmap_key to check if FLAG_harmony_symbol_as_weak_map_key is enabled. I wonder how I could do the same thing in CSA, e.g. in BaseCollectionsAssembler::GotoIfCannotBeWeakKey, I want to check if FLAG_harmony_symbol_as_weak_map_key is enabled. CSA code is generated at mksnapshot time, and I don\u0027t find a proper way to do this. Could you give me some guidance about this? Thanks a lot!",
+      "revId": "a71069839b03dba614dfb40c65156d6f03bd30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
