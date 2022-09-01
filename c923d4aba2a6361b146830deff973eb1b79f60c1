@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6db438_49bc14d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6e57c6_f29f62ca",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d00ab8_d8bf28f1",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-09-01T10:04:03Z",
       "side": 1,
       "message": "Nit: sweeper() here as well",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469e0b84_4fd77ddb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d00ab8_d8bf28f1",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcccfa5_29014592",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941d2475_5b35491f",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aec9f63_477a900a",
@@ -100,6 +154,24 @@
       "writtenOn": "2022-09-01T10:04:03Z",
       "side": 1,
       "message": "Nit: Parens aren\u0027t necessary here.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01c44f7_845aa856",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aec9f63_477a900a",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81592624_02e93955",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4555,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "How strongly do you feel about this?\nI would prefer to keep this as is. There are 2 reasons why:\n1) I like that it\u0027s clear from the code which flag enables this path.\n2) In theory I think we could scavenge a paged space and sweep a semi space. The fact that we need to sweep here is not because the space is a paged space but because we\u0027re using MinorMC. I\u0027d prefer for the condition to reflect the cause rather than a side effect of it.",
+      "parentUuid": "4286240c_29b3233f",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "757cc339_3e02c4d3",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 8
@@ -134,6 +224,24 @@
       "writtenOn": "2022-09-01T10:46:56Z",
       "side": 1,
       "message": "Don\u0027t we already add all those pages to the sweeper in StartSweepNewSpace()?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9393ae_492ace0f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "StartSweepNewSpace happens before Evacuate. StartSweepNewSpace doesn\u0027t know which pages we will promote and which will remain to sweep. As a result, StartSweepNewSpace only had pages with no live objects, and evacuation adds the rest.\n\nIt\u0027s actually similar to what we do for other paged spaces, only there we add pages that are not evacuation candidates and here non evacuation candidates are just pages with no empty pages.",
+      "parentUuid": "757cc339_3e02c4d3",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c391c52_b7557caa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5453,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "See previous comment regarding this.",
+      "parentUuid": "b4ff9eca_66246969",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519b0870_c8603001",
@@ -168,6 +294,24 @@
       "writtenOn": "2022-09-01T10:04:03Z",
       "side": 1,
       "message": "Can we DCHECK this somehow?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ce104f_319da50f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5894,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done. We can check that all remaining objects are white (these pages are not swept and markbits are still in tact).",
+      "parentUuid": "519b0870_c8603001",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de3b6d7_cf15c15b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0040fe_5136580e",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad4376d_0f1c0b13",
@@ -238,6 +400,24 @@
       "writtenOn": "2022-09-01T10:04:03Z",
       "side": 1,
       "message": "Couldn\u0027t we also compute sweeper from identity() instead of updating all call sites?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d4af02_5f0af6f3",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "New space may need to use either the MinorMC sweeper or the full GC sweeper, so identity is not enough here.\nIdeally I want to move the sweeper to the heap and use the same one for both GCs, and then we can simplify this part.",
+      "parentUuid": "cad4376d_0f1c0b13",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +441,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7b107cb_357fe7b9",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "We could but this method is only used internally in PagedSpaceBase.\nI don\u0027t think we should move it but I made it private right now.",
+      "parentUuid": "555359bf_960b4f7e",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a584268e_b5ea4063",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 8
@@ -272,6 +470,24 @@
       "writtenOn": "2022-09-01T11:26:04Z",
       "side": 1,
       "message": "Could this be a DCHECK instead? I suppose the sweeper doesn\u0027t even see NEW_SPACE pages in case we don\u0027t use the paged new space.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d69e30_6343ea70",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "We can\u0027t DCHECK that because the loop goes over all sweepable spaces, not just spaces that have pages to sweep. However, we can the branch here because there will be no pages to sweep for new space if we don\u0027t use paged new space so sweeping it will (almost) a no-op.",
+      "parentUuid": "a584268e_b5ea4063",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -289,6 +505,24 @@
       "writtenOn": "2022-09-01T11:26:04Z",
       "side": 1,
       "message": "Nit: I suppose capturing this is a bit discouraged, I guess in this case we only need to capture marking_state, don\u0027t we?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa5ed97_bfd576f5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62fb8d2_39c51af9",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -312,6 +546,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70b01cec_5b4f7051",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "I added `Heap::paged_new_space()` and used it instead of `PagedNewSpace::From(heap_-\u003enew_space())` where it makes sense (not all callsites make sense to me to replace).\nI prefer to keep the condition on FLAG_minor_mc explicit, so the new method will crash if a semi space new space is used.",
+      "parentUuid": "8a393653_8ee1130b",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15e86224_07c26aa7",
         "filename": "src/heap/sweeper.h",
         "patchSetId": 8
@@ -323,6 +575,24 @@
       "writtenOn": "2022-09-01T11:26:04Z",
       "side": 1,
       "message": "That may be a bit confusing, I guess we could add a comment here that we need to add an additional 1 for NEW_SPACE.\n\nAlternatively I guess we could define FIRST/LAST_SWEEPABLE_PAGED_SPACE in globals.h as well and use that in the sweeper.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04092c58_519a2770",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e86224_07c26aa7",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -344,6 +614,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "274bfd5a_6c43cdb6",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34feca00_66aca0af",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa52f791_9a1b842e",
@@ -357,6 +645,24 @@
       "writtenOn": "2022-09-01T11:26:04Z",
       "side": 1,
       "message": "I think there is this very subtle assumption that NEW_SPACE follows directly after LAST_GROWABLE_PAGED_SPACE, I think adding something like FIRST/LAST_SWEEPABLE_PAGED_SPACE would make this more clear.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd67c05_527bc16b",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T13:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa52f791_9a1b842e",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
