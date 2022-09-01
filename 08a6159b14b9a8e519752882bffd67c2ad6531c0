@@ -16,6 +16,63 @@
       "message": "Hi Thibaud/Deepti,YMM register is added in register allocation, which can be use in wasm simd revectorization. The following URL is the design doc of revectorization, https://docs.google.com/document/d/1VWZbkO5c_DdxlJObmSLN_9zQUZELVgXyudbpzv5WQM0/edit?usp\u003dsharing, PTAL,Thanks!",
       "revId": "08a6159b14b9a8e519752882bffd67c2ad6531c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00beeb5f_91e9d640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-01T16:30:49Z",
+      "side": 1,
+      "message": "Thanks, looks good overall but I am confused about the use of the \"fixed_simd256_live_ranges_\" list, which I think shouldn\u0027t be needed on intel. See inline comment for details.",
+      "revId": "08a6159b14b9a8e519752882bffd67c2ad6531c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87382773_8f611b4b",
+        "filename": "src/codegen/register-configuration.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-01T16:30:49Z",
+      "side": 1,
+      "message": "Can we factorize the platform-independent assignments? Something like:\n\n      num_float_registers_ \u003d num_simd128_registers_ \u003d num_double_registers_;\n      ...\n    #if V8_TARGET_ARCH_X64\n      num_simd256_registers_ \u003d num_double_registers_;\n      ...\n    #endif",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 0
+      },
+      "revId": "08a6159b14b9a8e519752882bffd67c2ad6531c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff949d4_673e5b41",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-01T16:30:49Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed. This block is intended for arm, which is the only arch where `kFPAliasing \u003d\u003d kCombine`. This \"aliasing kind\" means that there is not a 1:1 mapping between double/SIMD registers of different sizes.\nOn intel the aliasing kind is `kOverlap`, and we just use the same list for all double/SIMD widths since there is a 1:1 mapping.\nSame for other changes below that are in a \"kCombine\" block, I think they can be removed.",
+      "revId": "08a6159b14b9a8e519752882bffd67c2ad6531c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
