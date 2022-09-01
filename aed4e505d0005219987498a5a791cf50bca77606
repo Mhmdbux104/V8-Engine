@@ -16,6 +16,40 @@
       "message": "This CL introduce PKU for V8 heap, because there is some difference between x64 PKU and Apple Silicon MAP_JIT, we add some addtional logic to cover this, like resetting PKU permission in both signal handler and new task in child thread. PTAL, thanks!",
       "revId": "aed4e505d0005219987498a5a791cf50bca77606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0d78cf_00e4ff25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T08:03:01Z",
+      "side": 1,
+      "message": "lgtm with the very last nit",
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e5353f_6efb1a6d",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T08:03:01Z",
+      "side": 1,
+      "message": "Nit: could you please try to change the code to\n```\n#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT\n  if () {\n    ...\n  } else\n#endif  // V8_HEAP_USE_PKU_JIT_WRITE_PROTECT\n  {\n    ...\n  }\n```\n\nThis will allow us to avoid code duplication.",
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
