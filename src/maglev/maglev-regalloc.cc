@@ -312,7 +312,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     BasicBlock* block = *block_it_;
 
     // Restore mergepoint state.
-    if (block->has_state()) {
+    if (block->has_state() && !block->state()->is_exception_handler()) {
       InitializeRegisterValues(block->state()->register_state());
     } else if (block->is_empty_block()) {
       InitializeRegisterValues(block->empty_block_register_state());
@@ -372,6 +372,23 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         if (!phi->has_valid_live_range()) continue;
         phi->SetNoSpillOrHint();
         TryAllocateToInput(phi);
+      }
+      if (block->is_exception_handler_block()) {
+        // If we are in exception handler block, then we find the ExceptionPhi
+        // that is marked with the virtual_accumulator and force
+        // kReturnRegister0.
+        for (Phi* phi : *block->phis()) {
+          if (phi->owner() == interpreter::Register::virtual_accumulator()) {
+            DCHECK_EQ(phi->input_count(), 0);
+            phi->result().SetAllocated(ForceAllocate(kReturnRegister0, phi));
+            if (FLAG_trace_maglev_regalloc) {
+              printing_visitor_->Process(
+                  phi, ProcessingState(compilation_info_, block_it_));
+              printing_visitor_->os()
+                  << "phi (new reg) " << phi->result().operand() << std::endl;
+            }
+          }
+        }
       }
       // Secondly try to assign the phi to a free register.
       for (Phi* phi : *block->phis()) {
