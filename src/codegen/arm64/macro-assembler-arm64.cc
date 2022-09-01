@@ -1427,7 +1427,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 // is optimized code or a tiering state that needs to be processed.
 void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
     Register optimization_state, Register feedback_vector,
-    CodeKind current_code_kind, Label* has_optimized_code_or_state) {
+    CodeKind current_code_kind, Label* tiering_state_needs_processing) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   DCHECK(CodeKindCanTierUp(current_code_kind));
@@ -1436,22 +1436,27 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   TestAndBranchIfAnySet(
       optimization_state,
       current_code_kind == CodeKind::MAGLEV
-          ? FeedbackVector::kHasTurbofanCodeOrTieringStateIsAnyRequestMask
-          : FeedbackVector::kHasAnyOptimizedCodeOrTieringStateIsAnyRequestMask,
-      has_optimized_code_or_state);
+          ? FeedbackVector::kHasTurbofanCodeOrTieringStateNeedsProcessing
+          : FeedbackVector::kHasAnyOptimizedCodeOrTieringStateNeedsProcessing,
+      tiering_state_needs_processing);
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
     Register optimization_state, Register feedback_vector) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimization_state, feedback_vector));
-  Label maybe_has_optimized_code;
+  Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   TestAndBranchIfAllClear(optimization_state,
                           FeedbackVector::kTieringStateIsAnyRequestMask,
-                          &maybe_has_optimized_code);
-
+                          &maybe_needs_logging);
   GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
+
+  bind(&maybe_needs_logging);
+  TestAndBranchIfAllClear(optimization_state,
+                          FeedbackVector::LogNextExecutionBit::kMask,
+                          &maybe_has_optimized_code);
+  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
 
   bind(&maybe_has_optimized_code);
   Register optimized_code_entry = x7;

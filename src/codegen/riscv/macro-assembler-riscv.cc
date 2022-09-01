@@ -190,7 +190,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 // is optimized code or a tiering state that needs to be processed.
 void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
     Register optimization_state, Register feedback_vector,
-    CodeKind current_code_kind, Label* has_optimized_code_or_state) {
+    CodeKind current_code_kind, Label* tiering_state_needs_processing) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimization_state, feedback_vector));
   DCHECK(CodeKindCanTierUp(current_code_kind));
@@ -201,10 +201,10 @@ void MacroAssembler::LoadTieringStateAndJumpIfNeedsProcessing(
   And(scratch, optimization_state,
       Operand(
           current_code_kind == CodeKind::MAGLEV
-              ? FeedbackVector::kHasTurbofanCodeOrTieringStateIsAnyRequestMask
+              ? FeedbackVector::kHasTurbofanCodeOrTieringStateNeedsProcessing
               : FeedbackVector::
-                    kHasAnyOptimizedCodeOrTieringStateIsAnyRequestMask));
-  Branch(has_optimized_code_or_state, ne, scratch, Operand(zero_reg));
+                    kHasAnyOptimizedCodeOrTieringStateNeedsProcessing));
+  Branch(tiering_state_needs_processing, ne, scratch, Operand(zero_reg));
 }
 
 void MacroAssembler::MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
