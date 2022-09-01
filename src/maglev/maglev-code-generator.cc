@@ -458,13 +458,13 @@ class MaglevCodeGeneratingNodeProcessor {
           feedback_vector, FieldOperand(feedback_vector, Cell::kValueOffset));
       __ AssertFeedbackVector(feedback_vector);
 
-      Label has_optimized_code_or_state, next;
+      Label tiering_state_needs_processing, next;
       __ LoadTieringStateAndJumpIfNeedsProcessing(
           optimization_state, feedback_vector, CodeKind::MAGLEV,
-          &has_optimized_code_or_state);
+          &tiering_state_needs_processing);
       __ jmp(&next);
 
-      __ bind(&has_optimized_code_or_state);
+      __ bind(&tiering_state_needs_processing);
       {
         ASM_CODE_COMMENT_STRING(masm(), "Optimized marker check");
         __ MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
