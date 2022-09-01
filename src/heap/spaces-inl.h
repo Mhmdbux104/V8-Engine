@@ -6,12 +6,14 @@
 #define V8_HEAP_SPACES_INL_H_
 
 #include "src/base/atomic-utils.h"
+#include "src/base/logging.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/memory-chunk-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/spaces.h"
@@ -328,6 +330,71 @@ AllocationResult SpaceWithLinearArea::AllocateRawSlow(
           ? AllocateRawAligned(size_in_bytes, alignment, origin)
           : AllocateRawUnaligned(size_in_bytes, origin);
   return result;
+}
+
+YoungGenerationMemoryChunkIterator::YoungGenerationMemoryChunkIterator(
+    Heap* heap)
+    : new_iterator_(new_space_first_page(heap)),
+      new_lo_iterator_(new_lo_space_first_page(heap)) {}
+
+Page* YoungGenerationMemoryChunkIterator::new_space_first_page(Heap* heap) {
+  if (!heap->new_space()) return nullptr;
+  return static_cast<Page*>(heap->new_space()->first_page());
+}
+
+LargePage* YoungGenerationMemoryChunkIterator::new_lo_space_first_page(
+    Heap* heap) {
+  if (!heap->new_lo_space()) return nullptr;
+  return heap->new_lo_space()->first_page();
+}
+
+MemoryChunk* YoungGenerationMemoryChunkIterator::Next() {
+  if (*new_iterator_) {
+    MemoryChunk* result = *new_iterator_;
+    new_iterator_++;
+    return result;
+  }
+
+  if (*new_lo_iterator_) {
+    MemoryChunk* result = *new_lo_iterator_;
+    new_lo_iterator_++;
+    return result;
+  }
+
+  return nullptr;
+}
+
+MemoryChunkHeapObjectIterator::MemoryChunkHeapObjectIterator(MemoryChunk* chunk,
+                                                             Isolate* isolate)
+    : current_(chunk->area_start()),
+      area_end_(chunk->area_end()),
+      cage_base_(isolate) {
+  DCHECK_LE(current_, area_end_);
+}
+
+HeapObject MemoryChunkHeapObjectIterator::Next() {
+  while (current_ != area_end_) {
+    HeapObject object = HeapObject::FromAddress(current_);
+    const int object_size = object.Size(cage_base_);
+    current_ += object_size;
+    DCHECK_LE(current_, area_end_);
+    if (!object.IsFreeSpaceOrFiller(cage_base_)) {
+#if DEBUG
+      if (object.IsCode(cage_base_)) {
+        Space* space = MemoryChunk::FromHeapObject(object)->owner();
+        DCHECK_EQ(space->identity(), CODE_SPACE);
+        PagedSpace* paged_space = static_cast<PagedSpace*>(space);
+        DCHECK_CODEOBJECT_SIZE(object_size, paged_space);
+      } else {
+        DCHECK_OBJECT_SIZE(object_size);
+      }
+#endif  // DEBUG
+      return object;
+    }
+  }
+
+  DCHECK_EQ(current_, area_end_);
+  return HeapObject();
 }
 
 }  // namespace internal

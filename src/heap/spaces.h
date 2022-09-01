@@ -655,6 +655,33 @@ class MemoryChunkIterator {
   MemoryChunk* current_chunk_ = nullptr;
 };
 
+class YoungGenerationMemoryChunkIterator {
+ public:
+  V8_INLINE explicit YoungGenerationMemoryChunkIterator(Heap* heap);
+
+  V8_INLINE MemoryChunk* Next();
+
+ private:
+  static V8_INLINE Page* new_space_first_page(Heap* heap);
+  static V8_INLINE LargePage* new_lo_space_first_page(Heap* heap);
+
+  PageIterator new_iterator_;
+  LargePageIterator new_lo_iterator_;
+};
+
+class MemoryChunkHeapObjectIterator {
+ public:
+  V8_INLINE explicit MemoryChunkHeapObjectIterator(MemoryChunk* chunk,
+                                                   Isolate* isolate);
+
+  V8_INLINE HeapObject Next();
+
+ private:
+  Address current_;
+  Address area_end_;
+  PtrComprCageBase cage_base_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
