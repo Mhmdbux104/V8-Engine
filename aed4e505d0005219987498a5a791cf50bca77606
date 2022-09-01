@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baacc581_23c902af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-01T09:08:18Z",
+      "side": 1,
+      "message": "profiler lgtm",
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4e5353f_6efb1a6d",
@@ -48,6 +65,29 @@
       "writtenOn": "2022-09-01T08:03:01Z",
       "side": 1,
       "message": "Nit: could you please try to change the code to\n```\n#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT\n  if () {\n    ...\n  } else\n#endif  // V8_HEAP_USE_PKU_JIT_WRITE_PROTECT\n  {\n    ...\n  }\n```\n\nThis will allow us to avoid code duplication.",
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2569332_956196a6",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-01T09:08:18Z",
+      "side": 1,
+      "message": "nit: it\u0027s a bit weird to have a scope object but no work happening in the scope. \nShould we add a helper on RwxMemoryWriteScope or so that just does the writable \u003d\u003e executable actions in sequence?",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 51
+      },
       "revId": "aed4e505d0005219987498a5a791cf50bca77606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
