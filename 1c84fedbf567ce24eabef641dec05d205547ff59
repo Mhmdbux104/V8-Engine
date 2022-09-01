@@ -34,6 +34,24 @@
       "parentUuid": "00c6b775_026560c4",
       "revId": "1c84fedbf567ce24eabef641dec05d205547ff59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b71b2f_8debf4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-01T17:59:25Z",
+      "side": 1,
+      "message": "Applying a new patch should be just fine, thank you for your help.",
+      "parentUuid": "6992f58d_f7492b82",
+      "revId": "1c84fedbf567ce24eabef641dec05d205547ff59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
