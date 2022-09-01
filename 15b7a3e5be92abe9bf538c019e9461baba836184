@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25c437f_4975d0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-01T10:39:27Z",
+      "side": 1,
+      "message": "I don\u0027t have a minimised test. It is already tested in mjsunit if we support exception handlers. It happened inside dispatchLogRow_ in logreader.mjs.",
+      "parentUuid": "103aeff5_fd4b495f",
+      "revId": "15b7a3e5be92abe9bf538c019e9461baba836184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ebff0e_b6a52b99",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-01T08:31:31Z",
       "side": 1,
       "message": "use OptimizedOutValue",
+      "range": {
+        "startLine": 2798,
+        "startChar": 56,
+        "endLine": 2798,
+        "endChar": 71
+      },
+      "revId": "15b7a3e5be92abe9bf538c019e9461baba836184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed434ea_2e1fb0f8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2798,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-01T10:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ebff0e_b6a52b99",
       "range": {
         "startLine": 2798,
         "startChar": 56,
