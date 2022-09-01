@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f77dd2_ab9b1edd",
+        "filename": "test/mjsunit/wasm/reference-globals-import.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-01T13:14:10Z",
+      "side": 1,
+      "message": "I realized that another way of creating globals is `new WebAssembly.Global` which doesn\u0027t work yet (`UNIMPLEMENTED()`);\nI\u0027ll take a look into it and might either append it here or push it as a follow-up CL depending on size.",
+      "revId": "5f6e05be2235fe4fdf674efd0dab5f724923eb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
