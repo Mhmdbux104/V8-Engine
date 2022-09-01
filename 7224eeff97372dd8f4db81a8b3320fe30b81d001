@@ -16,6 +16,24 @@
       "message": "Can you CHECK that this string is in old space as well (and not already in the shared heap)? AFAIK this method always \"refines\" that AllocationType to kSharedOld.",
       "revId": "7224eeff97372dd8f4db81a8b3320fe30b81d001",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e209af_97892894",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-01T10:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcea437a_9efadc37",
+      "revId": "7224eeff97372dd8f4db81a8b3320fe30b81d001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
