@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42471f0_a12a2e46",
+        "filename": "src/compiler-dispatcher/lazy-compile-dispatcher.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-01T13:09:41Z",
+      "side": 1,
+      "message": "is this needed? I don\u0027t think this allocates code, does it?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea31b2c_c9062cba",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-01T13:09:41Z",
+      "side": 1,
+      "message": "does this generate code? I thought only FinalizeJob does?",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "353bf086f4a6c2b4ec7bf5a70ff00e34ed08eb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
