@@ -664,6 +664,24 @@
       "parentUuid": "d483b87e_b0167a3f",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b59950_0523e1f6",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-01T21:47:56Z",
+      "side": 1,
+      "message": "The invariant seems fine, but I\u0027ll ask the question here that I asked Shu previously, why does the backing store need to maintain state about being resizable or not? I would expect that the JSArrayBuffers, or Wasm memories should maintain state at the API level about whether they are resizable or not, but it doesn\u0027t seem relevant at the backing store level, so I\u0027m curious why that is? Is it so that we don\u0027t reserve memory up front for objects that aren\u0027t resizable? Or is it so that the state is preserved on the backing store serializing/deserializing SABs on post message? Or some other reason?\n\nIIUC, nothing breaks right now, but there are asserts that indicate that state should be matched. \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-array-buffer.cc;l\u003d74\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/deserializer.cc;l\u003d406\n\nI\u0027d like to understand the rationale, so we can relax the parts that make sense for Wasm memories. The restriction that the backing store, and the ArrayBuffer properties need to match would result in extra copies of the backing store when we can simultaneously have both resizable/fixed-length buffers being vended by the Wasm JS API that point to the same backing store. The model of how this previously worked, i.e backing store is just the pointer to memory that doesn\u0027t impose other restrictions is the one that makes most sense to me. \n\nWe do treat Wasm memories to always be resizable, so merging the logic for both the cases makes sense, though we would need to separate out some of the tracing code that\u0027s Wasm specific.",
+      "parentUuid": "133e2b33_92c340b5",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
