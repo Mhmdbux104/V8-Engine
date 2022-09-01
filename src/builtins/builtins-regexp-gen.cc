@@ -1075,6 +1075,7 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
     CASE_FOR_FLAG("unicode", JSRegExp::kUnicode);
     CASE_FOR_FLAG("sticky", JSRegExp::kSticky);
     CASE_FOR_FLAG("hasIndices", JSRegExp::kHasIndices);
+    CASE_FOR_FLAG("unicodeSets", JSRegExp::kUnicodeSets);
 #undef CASE_FOR_FLAG
 
 #define CASE_FOR_FLAG(NAME, V8_FLAG_EXTERN_REF, FLAG)                      \
