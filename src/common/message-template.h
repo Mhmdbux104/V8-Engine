@@ -686,15 +686,22 @@ namespace internal {
   /* Weak refs */                                                              \
   T(WeakRefsUnregisterTokenMustBeObject,                                       \
     "unregisterToken ('%') must be an object")                                 \
+  T(WeakRefsUnregisterTokenMustBeObjectOrSymbol,                               \
+    "unregisterToken ('%') must be an object or a non-registered symbol")      \
   T(WeakRefsCleanupMustBeCallable,                                             \
     "FinalizationRegistry: cleanup must be callable")                          \
   T(WeakRefsRegisterTargetMustBeObject,                                        \
     "FinalizationRegistry.prototype.register: target must be an object")       \
+  T(WeakRefsRegisterTargetMustBeObjectOrSymbol,                                \
+    "FinalizationRegistry.prototype.register: target must be an object or a "  \
+    "non-registered symbol")                                                   \
   T(WeakRefsRegisterTargetAndHoldingsMustNotBeSame,                            \
     "FinalizationRegistry.prototype.register: target and holdings must not "   \
     "be same")                                                                 \
   T(WeakRefsWeakRefConstructorTargetMustBeObject,                              \
     "WeakRef: target must be an object")                                       \
+  T(WeakRefsWeakRefConstructorTargetMustBeObjectOrSymbol,                      \
+    "WeakRef: target must be an object or a non-registered symbol")            \
   T(OptionalChainingNoNew, "Invalid optional chain from new expression")       \
   T(OptionalChainingNoSuper, "Invalid optional chain from super property")     \
   T(OptionalChainingNoTemplate, "Invalid tagged template on optional chain")   \
