@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2e1fb5_fb915f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T04:47:10Z",
+      "side": 1,
+      "message": "This CL introduce PKU for V8 heap, because there is some difference between x64 PKU and Apple Silicon MAP_JIT, we add some addtional logic to cover this, like resetting PKU permission in both signal handler and new task in child thread. PTAL, thanks!",
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
