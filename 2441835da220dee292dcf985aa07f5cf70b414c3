@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffd4f0f_ef48fa07",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-01T01:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72938e6_5a89d417",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee06096f_f5846384",
@@ -156,6 +180,30 @@
       "writtenOn": "2022-08-31T15:40:00Z",
       "side": 1,
       "message": "`1` is enough, and speeds up the test.",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2281ffe9_fbbee7cf",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-01T01:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee06096f_f5846384",
       "range": {
         "startLine": 30,
         "startChar": 27,
@@ -189,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6250008_7a787a29",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-01T01:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267fe7fb_22d58967",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "933e47db_63149ffc",
@@ -212,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c4aad8_a2f618dd",
+        "filename": "test/mjsunit/canonicalize-nan.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-01T01:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "933e47db_63149ffc",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c68b765_20c29513",
@@ -225,6 +321,30 @@
       "writtenOn": "2022-08-31T15:40:00Z",
       "side": 1,
       "message": "No need for this; tests should run (and pass) everywhere.",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 43
+      },
+      "revId": "2441835da220dee292dcf985aa07f5cf70b414c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed227856_d527c885",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-01T01:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c68b765_20c29513",
       "range": {
         "startLine": 931,
         "startChar": 0,
