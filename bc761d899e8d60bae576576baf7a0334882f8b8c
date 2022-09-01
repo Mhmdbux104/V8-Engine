@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d782122_d396eaa4",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-01T10:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863622dc_694c3e26",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 29
+      },
+      "revId": "bc761d899e8d60bae576576baf7a0334882f8b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43d2b372_8c8ecc8a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-01T08:58:17Z",
       "side": 1,
       "message": "Shouldn\u0027t this be\n```\nvalue1 || unobservable_-\u003eGet(offset).Get(node)) \u0026\u0026\nvalue2 || other.unobservable_-\u003eGet(offset).Get(node))\n```\ninstead?\nAlso I think it is easier to read if variables were named e.g. `value` and `other_value` instead of `value1` and `value2`.",
+      "range": {
+        "startLine": 493,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 61
+      },
+      "revId": "bc761d899e8d60bae576576baf7a0334882f8b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab104a72_b74d413f",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-01T10:07:04Z",
+      "side": 1,
+      "message": "Good catch! Thanks!",
+      "parentUuid": "43d2b372_8c8ecc8a",
       "range": {
         "startLine": 493,
         "startChar": 6,
