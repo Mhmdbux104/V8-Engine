@@ -628,6 +628,24 @@
       "parentUuid": "d0102d84_c71ec099",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d483b87e_b0167a3f",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-01T08:55:35Z",
+      "side": 1,
+      "message": "Is there an assert somewhere that the resizable flag of the backing store matches the resizable flag of the JSArrayBuffer? Or, what breaks if we allow them to mismatch?\n\nIt might be that no actual behavior breaks, just asserts.\n\nIf the invariant is:\n\n!is_wasm_memory_ -\u003e (buffer-\u003eis_resizable_ \u003d\u003d backing_store-\u003eis_resizable_)\nis_wasm_memory_ -\u003e (backing_store-\u003eis_resizable \u003d\u003d false)\n\nwe should document that with asserts then.\n\nOr, alternatively:\n\nbuffer-\u003eis_resizable_ -\u003e (backing_store-\u003eis_resizable_ || backing_store-\u003eis_wasm_memory_)\n\n\n(Sorry, not a super useful answer because I don\u0027t fully understand what breaks currently.)",
+      "parentUuid": "17148cd7_7f7c30bd",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
